@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Fit an editable DayZ stone-arch bridge to the surveyed Monbijou deck and game terrain."""
+"""Fit the surveyed Monbijou bridge decks to the game terrain."""
 
 import argparse
 import bisect
 import json
 import math
 from pathlib import Path
+from statistics import median
 import sys
 import tempfile
 
@@ -15,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dayz_assets"))
 from check_placements import Terrain
 
 
-NAME = "berlin_monbijou_sued"
+NAMES = {"south": "berlin_monbijou_sued", "north": "berlin_monbijou_nord"}
 ROAD_GAP = 0.08
 RAMP_END_LIFT = 0.08
 # Artist profile for the unsurveyed intrados. It does not specify navigation clearance.
@@ -29,11 +30,12 @@ def interpolate(a, b, amount):
 
 
 class Axis:
-    def __init__(self, surveyed, terrain, water):
+    def __init__(self, surveyed, terrain, water, span="south"):
         deck = surveyed["deckProfile"]
         self.length = deck[-1]["fromSouthEndpointM"]
         self.width = surveyed["officialDimensionsM"][1]
         self.half_arch = surveyed["osmWaterIntersection"][0]["lengthAlongDeckM"] / 2
+        self.span = span
         self.terrain = terrain
         self.water = water
         south = [
@@ -44,7 +46,7 @@ class Axis:
             (self.length + row["outsideDeckM"], (*row["utmEN"], row["dgm12"]))
             for row in surveyed["approachNorth"]
         ]
-        body = [(row["fromSouthEndpointM"], (*row["utmEN"], (row["bdom1"] + row["alsDom1"]) / 2))
+        body = [(row["fromSouthEndpointM"], (*row["utmEN"], self.deck_observation(row)))
                 for row in deck]
         series = south + body + north
         self.stations = [distance for distance, _ in series]
@@ -52,10 +54,19 @@ class Axis:
         dx, dy = (b - a for a, b in zip(body[0][1][:2], body[-1][1][:2]))
         length = math.hypot(dx, dy)
         self.across = (-dy / length, dx / length)
-        self.approach_south = south[0][0]
+        self.approach_south = -8 if span == "north" else south[0][0]
         self.approach_north = self.length + 12
         self.origin = tuple(round(v, 3) for v in self.profile(self.length / 2))
         self.start_y, self.end_y = body[0][1][2], body[-1][1][2]
+
+    def deck_observation(self, row):
+        samples = [row["bdom1"], row["alsDom1"]]
+        if self.span == "north":
+            # Some centerline DSM cells include above-deck objects. Compare
+            # both surveys at the center and at 2 m on both sides.
+            samples.extend(row["offsetHeights"][offset][source]
+                           for offset in ("-2", "2") for source in ("bdom1", "alsDom1"))
+        return median(samples)
 
     def profile(self, station):
         i = min(max(bisect.bisect_right(self.stations, station) - 1, 0), len(self.stations) - 2)
@@ -91,6 +102,13 @@ class Axis:
         return land_y + k * ((self.start_y if south else self.end_y) - land_y)
 
     def intrados(self, station):
+        if self.span == "north":
+            # Approximate the girder and facing below the surveyed deck. The
+            # two end segments meet the modeled stone abutments near the banks.
+            if min(station, self.length - station) <= 0.75:
+                return ARCH_FOOT_NHN
+            curve = abs(2 * station / self.length - 1)
+            return self.profile(station)[2] - 0.86 - 0.38 * curve * curve
         # The nominal arch opening is tied to the measured shoreline intersection.
         t = abs((station - self.length / 2) / self.half_arch)
         if t <= 1:
@@ -123,16 +141,16 @@ class Mesh:
         return obj
 
 
-def solid(visual, top, bottom, surface, side, collider_offset=0):
+def solid(visual, top, bottom, surface, side, collider_offset=0, underside=None):
     """Emit a convex solid bounded by two planes over a triangle or planar quad."""
-    def mesh(above, below, target, upper=None, wall=None):
+    def mesh(above, below, target, upper=None, wall=None, lower=None):
         target.add(above, upper)
-        target.add(tuple(reversed(below)), wall)
+        target.add(tuple(reversed(below)), wall if lower is None else lower)
         for i in range(len(above)):
             j = (i + 1) % len(above)
             target.add((below[i], below[j], above[j], above[i]), wall)
 
-    mesh(top, bottom, visual, surface, side)
+    mesh(top, bottom, visual, surface, side, underside)
     collider = Mesh()
     adjusted = [(x, y, round(z - collider_offset, 5)) for x, y, z in top]
     mesh(adjusted, bottom, collider)
@@ -155,7 +173,8 @@ def slab(axis, stations, visual, road):
             base = [axis.point(s, u, axis.intrados(s) if body else
                                min(axis.deck_height(s, u) - 0.45, axis.terrain.height(*axis.xy(s, u)) - 0.35))
                     for s, u in piece]
-            colliders.append(solid(visual, top, base, "deck" if body else "grit", "stone", ROAD_GAP))
+            underside = "metal" if body and axis.span == "north" else None
+            colliders.append(solid(visual, top, base, "deck" if body else "grit", "stone", ROAD_GAP, underside))
 
         # Clip the Roadway edges against the parapet without changing the triangle planes
         # of the ramps. Ramp ends have surveyed terrain heights at the outer edges.
@@ -238,7 +257,7 @@ def make_plan(axis, mesh, origin):
               record("north_deck", "deck", f * 0.84),
               record("north_ramp", "deck", f + 4),
               record("water_under_arch", "water", f / 2)]
-    return {"schema": 1, "world": "berlinfull", "bridge": NAME, "points": points}
+    return {"schema": 1, "world": "berlinfull", "bridge": NAMES[axis.span], "points": points}
 
 
 def measurements(axis, road):
@@ -257,32 +276,54 @@ def measurements(axis, road):
             "maximumRoadwayAboveTerrainM": round(max(gaps), 3)}
 
 
-def design(survey, terrain, water):
+def deck_lanes(axis, sections, mesh):
+    # Retain exactly the same top surface while distinguishing the central
+    # paving from the two granite footways.
+    retained = [(face, label) for face, label in zip(mesh.faces, mesh.material) if label != "deck"]
+    mesh.faces = [face for face, _ in retained]
+    mesh.material = [label for _, label in retained]
+    half = axis.width / 2
+    for a, b in zip(sections, sections[1:]):
+        for left, right, color in ((-half, -3.4, "granite"), (-3.4, 3.4, "sett"), (3.4, half, "granite")):
+            outline = ((a, left), (b, left), (b, right), (a, right))
+            mesh.add([axis.point(s, u, axis.deck_height(s, u)) for s, u in outline], color)
+
+
+def design(survey, terrain, water, span="south"):
     if (survey["crs"] != "EPSG:25833" or survey["terrainOriginEN"] != [368000, 5796000]
             or water["world"] != "berlinfull"):
         raise ValueError("Bridge survey, water and terrain must share the BerlinFull frame")
-    station = survey["spans"]["south"]
-    axis = Axis(station, terrain, water["stageReference"]["metresNHN"])
-    south_arch, north_arch = axis.length / 2 - axis.half_arch, axis.length / 2 + axis.half_arch
-    arch = [south_arch + (north_arch - south_arch) * i / 10 for i in range(11)]
-    bridge_sections = [0, south_arch - 0.45, *arch, north_arch + 0.45, axis.length]
+    station = survey["spans"][span]
+    axis = Axis(station, terrain, water["stageReference"]["metresNHN"], span)
+    if span == "north":
+        bridge_sections = [0, 0.7, 2.0, *(axis.length * i / 11 for i in range(1, 11)),
+                           axis.length - 2.0, axis.length - 0.7, axis.length]
+    else:
+        south_arch, north_arch = axis.length / 2 - axis.half_arch, axis.length / 2 + axis.half_arch
+        arch = [south_arch + (north_arch - south_arch) * i / 10 for i in range(11)]
+        bridge_sections = [0, south_arch - 0.45, *arch, north_arch + 0.45, axis.length]
     stations = [axis.approach_south, -4, 0, *bridge_sections[1:],
                 axis.length + 4, axis.length + 8, axis.approach_north]
     visual, road = Mesh(), Mesh()
     colliders = slab(axis, stations, visual, road)
     colliders += parapets(axis, visual, bridge_sections)
+    if span == "north":
+        deck_lanes(axis, bridge_sections, visual)
     surfaces = measurements(axis, road)
     plan = make_plan(axis, road, survey["terrainOriginEN"])
     metadata = {
-        "world": "berlinfull", "name": NAME, "crs": survey["crs"], "verticalDatum": survey["officialVerticalDatum"],
+        "world": "berlinfull", "name": NAMES[span], "crs": survey["crs"], "verticalDatum": survey["officialVerticalDatum"],
         "bbox": [368000, 5796000, 417152, 5845152], "terrainBuilderOrigin": [200000, 0],
         "officialSibId": station["officialSibId"], "officialDimensionsM": station["officialDimensionsM"],
         "osmDeckLengthM": axis.length, "approachRampLengthsM": [-axis.approach_south, 12],
         "approachRampEndLiftM": RAMP_END_LIFT,
-        "modeledArchOpeningM": axis.half_arch * 2, "modelUnderside": "Artist interpretation; no survey of arch intrados",
+        "officialStructure": station["officialStructure"],
+        "modelUnderside": "Artist interpretation of girder" if span == "north" else "Artist interpretation of arch intrados",
         "modelWaterClearanceIsUnverified": True, "primarySources": survey["primarySources"], **surfaces,
     }
-    geometry = {"name": NAME, "originUtm": list(axis.origin),
+    if span == "south":
+        metadata["modeledArchOpeningM"] = axis.half_arch * 2
+    geometry = {"name": NAMES[span], "originUtm": list(axis.origin),
                 "visual": visual.payload(), "roadway": road.payload(), "colliders": colliders}
     return geometry, metadata, plan
 
@@ -291,6 +332,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("survey", "terrain", "water", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--span", choices=tuple(NAMES), default="south")
     args = parser.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if args.out.exists():
@@ -299,7 +341,7 @@ def main():
     try:
         survey = json.loads(args.survey.read_text(encoding="utf-8"))
         water = json.loads(args.water.read_text(encoding="utf-8"))
-        results = design(survey, Terrain(args.terrain), water)
+        results = design(survey, Terrain(args.terrain), water, args.span)
         with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
             path = Path(temp) / "design"
             path.mkdir()

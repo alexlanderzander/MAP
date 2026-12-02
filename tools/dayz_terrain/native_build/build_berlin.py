@@ -203,7 +203,7 @@ def bridge_model_files(metadata, models):
     return [model, *model_texture_files(metadata.get("textures", []), models)]
 
 
-def stage_bridge(bridge, addon, imports, terrain_manifest):
+def stage_bridge(bridge, addon, imports, terrain_manifest, separate=False):
     metadata = load_model_metadata(bridge / "manifest.json")
     if any(metadata.get(field) != terrain_manifest.get(field) or metadata.get(field) != value
            for field, value in BERLIN_FRAME.items()):
@@ -231,11 +231,48 @@ def stage_bridge(bridge, addon, imports, terrain_manifest):
     if (len(rows) != 1 or len(rows[0]) != 8 or rows[0][0] != metadata["name"]
             or not all(math.isclose(float(value), n, abs_tol=0.001) for value, n in zip(rows[0][1:], expected))):
         raise BuildError("Der Brückenimport muss die absolute Position aus dem Manifest verwenden")
-    copy_files(bridge / "models", addon / "models" / "bridge", files)
-    copy_files(bridge, imports / "bridge", ("manifest.json", "template-names.csv", "terrain-builder-bridge.txt"))
+    model_destination = addon / "models" / "bridge"
+    if (model_destination / files[0]).exists():
+        raise BuildError(f"Brückenmodell mehrfach angegeben: {files[0]}")
+    for name in files:
+        target = model_destination / name
+        if target.exists():
+            if file_sha256(target) != hashes[name]:
+                raise BuildError(f"Unterschiedliche Brückentexturen verwenden denselben Dateinamen: {name}")
+        else:
+            copy_files(bridge / "models", model_destination, (name,))
+    bridge_imports = imports / "bridge"
+    if separate:
+        bridge_imports /= metadata["name"]
+    copy_files(bridge, bridge_imports, ("manifest.json", "template-names.csv", "terrain-builder-bridge.txt"))
+
+
+def staged_bridge_files(imports, models):
+    legacy = imports / "manifest.json"
+    manifests = sorted(imports.glob("*/manifest.json"))
+    if legacy.is_file():
+        manifests.insert(0, legacy)
+    assets = {}
+    for manifest in manifests:
+        metadata = load_model_metadata(manifest)
+        files = bridge_model_files(metadata, models)
+        if files[0] in assets:
+            raise BuildError(f"Brückenmodell mehrfach angegeben: {files[0]}")
+        hashes = metadata.get("fileSha256", {})
+        if not isinstance(hashes, dict):
+            raise BuildError(f"Ungültige Brückenprüfsummen: {manifest}")
+        for name in files:
+            if name in assets and assets[name] != hashes.get(name):
+                raise BuildError(f"Unterschiedliche Brückentexturen verwenden denselben Dateinamen: {name}")
+            assets[name] = hashes.get(name)
+    unlisted_models = set(pilot_model_files(models)) - assets.keys()
+    if unlisted_models:
+        raise BuildError(f"Für Brückenmodelle fehlen die Importmanifeste: {', '.join(sorted(unlisted_models))}")
+    return sorted(assets)
 
 
 def stage(terrain, drive, pilot, textures=None, labels=None, bridge=None):
+    bridges = (bridge,) if isinstance(bridge, Path) else tuple(bridge or ())
     if not drive.is_dir():
         raise BuildError(f"Arbeitslaufwerk fehlt: {drive}")
     source_addon = terrain / "addon" / "berlinfull"
@@ -262,8 +299,8 @@ def stage(terrain, drive, pilot, textures=None, labels=None, bridge=None):
             copy_files(terrain, staged_imports, IMPORT_FILES)
         if labels:
             stage_labels(labels, staged_addon, staged_imports, manifest)
-        if bridge:
-            stage_bridge(bridge, staged_addon, staged_imports, manifest)
+        for package in bridges:
+            stage_bridge(package, staged_addon, staged_imports, manifest, separate=len(bridges) > 1)
         if pilot:
             pilot_import = staged_imports / "pilot"
             copy_files(pilot, pilot_import, PILOT_IMPORT_FILES)
@@ -302,7 +339,7 @@ def stage(terrain, drive, pilot, textures=None, labels=None, bridge=None):
         print(f"Kartenbeschriftung: {addon / 'cfgNames.hpp'}")
     if pilot:
         print(f"Ersatzlisten und Mengenabgleich für den Pilotbereich: {imports / 'pilot'}")
-    if bridge:
+    if bridges:
         print(f"Brückenimport: {imports / 'bridge'}")
 
 
@@ -412,6 +449,13 @@ def check_pbo(path, pilot, pilot_textures=(), expected_models=None, bridge_files
         for name in bridge_files:
             if not members.get(f"models/bridge/{name}".encode("ascii"), (0, 0, 0))[2]:
                 raise BuildError(f"PBO: Brückenmodell oder Textur fehlt: {name}")
+        if bridge_files:
+            declared_paths = {f"models/bridge/{name}".encode("ascii") for name in bridge_files}
+            unlisted_paths = {name for name in members if name.startswith(b"models/bridge/")
+                              and name.endswith((b".p3d", b".paa"))} - declared_paths
+            if unlisted_paths:
+                names = ", ".join(name.decode("ascii", errors="backslashreplace") for name in sorted(unlisted_paths))
+                raise BuildError(f"PBO: Nicht deklarierte Brückenmodelle oder Texturen: {names}")
         offset, method, _ = members[b"berlinfull.wrp"]
         if method == 0:
             stream.seek(offset, 1)
@@ -434,10 +478,7 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
         for name in expected_models:
             require_file(pilot_models / name)
     pilot_textures = model_texture_files(pilot_metadata.get("pilotTextures", []), pilot_models)
-    bridge_manifest = import_dir / "bridge" / "manifest.json"
-    bridge_files = ()
-    if bridge_manifest.is_file():
-        bridge_files = bridge_model_files(load_model_metadata(bridge_manifest), addon / "models" / "bridge")
+    bridge_files = staged_bridge_files(import_dir / "bridge", addon / "models" / "bridge")
     if addon.resolve() in out.resolve().parents:
         raise BuildError("Die Ausgabe muss außerhalb des Addon-Quellordners liegen")
     if existing_pbo:
@@ -508,7 +549,8 @@ def arguments():
     stage_parser.add_argument("--pilot", type=Path)
     stage_parser.add_argument("--textures", type=Path, help="Luftbildpaket mit PNG-Paar und photoreal.json")
     stage_parser.add_argument("--labels", type=Path, help="Kartenbeschriftung mit cfgNames.hpp und labels.json")
-    stage_parser.add_argument("--bridge", type=Path, help="Importpaket der Monbijoubrücke mit Modell und Objektliste")
+    stage_parser.add_argument("--bridge", type=Path, action="append", default=[],
+                              help="Brückenpaket mit Modell und Objektliste, mehrfach verwendbar")
     key_parser = commands.add_parser("keygen", help="Neues lokales Schlüsselpaar anlegen")
     key_parser.add_argument("--tools", required=True, type=Path)
     key_parser.add_argument("--out", required=True, type=Path)
@@ -529,7 +571,7 @@ def main():
         if args.command == "stage":
             stage(args.terrain.absolute(), args.work_drive.absolute(), args.pilot and args.pilot.absolute(),
                   args.textures and args.textures.absolute(), args.labels and args.labels.absolute(),
-                  args.bridge and args.bridge.absolute())
+                  [path.absolute() for path in args.bridge])
         elif args.command == "keygen":
             keygen(args.tools.absolute(), args.out.absolute(), args.name)
         else:

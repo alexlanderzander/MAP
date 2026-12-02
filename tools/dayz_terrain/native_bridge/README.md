@@ -1,10 +1,12 @@
-# Südliche Monbijoubrücke für DayZ
+# Monbijoubrücke für DayZ
 
 Der Blender-Export erzeugt neben der `.blend` ein editierbares MLOD-Quellmodell, eine absolute Terrain-Builder-Platzierung und ein Manifest. Das Modell hat Resolution, Roadway, Geometry, View Geometry und Fire Geometry. Weise beim Import den Modellnamen ohne `.p3d` als Terrain-Builder-Template zu und importiere die Platzierung mit **Absolute** als Höhe. [Bohemia · LODs](https://community.bistudio.com/wiki/LOD) · [DayZ · Kartenobjekte](https://community.bistudio.com/wiki/DayZ:Configuring_2D_Map)
 
-Die Südbrücke ist ein historischer Steinbogen mit 18 m Nennlänge und 14 m Breite. Die OSM-Gehachse einschließlich Landungen misst 24,57 m. Das Modell folgt der aus zwei amtlichen 1-m-Oberflächenmodellen abgeleiteten Deckhöhe von rund 35,97 bis 36,43 m NHN. Die Bogenunterseite und die Balustraden sind stilisiert. Die seitlichen Rampen verlängern das Modell um 8 m und 12 m, um das 12-m-Raster der Spielwelt zu treffen. Die Geländehöhen wurden an 570 Punkten mit der begehbaren Fläche abgeglichen. [Amtliche Brückenliste](https://www.berlin.de/sen/uvk/_assets/verkehr/infrastruktur/brueckenbau/masterplan-bruecken-berlin/mpb_anhang_1_brueckenliste_bestand.pdf) · [OSM-Gehachse](https://www.openstreetmap.org/way/23852038)
+Die Südbrücke ist ein historischer Steinbogen mit 18 m Nennlänge und 14 m Breite. Ihre OSM-Gehachse einschließlich Landungen misst 24,57 m. Die Nordbrücke ist eine stählerne Hohlkastenbrücke von 2006 mit 41,5 m Nennlänge und 14,52 m Breite. Die nördliche Gehachse misst 40,05 m. Die Modelle folgen den Höhen aus zwei amtlichen 1-m-Oberflächenmodellen. Die Unterseiten, Balustraden und Materialien sind stilisiert. [Amtliche Brückenliste](https://www.berlin.de/sen/uvk/_assets/verkehr/infrastruktur/brueckenbau/masterplan-bruecken-berlin/mpb_anhang_1_brueckenliste_bestand.pdf) · [OSM · Südbrücke](https://www.openstreetmap.org/way/23852038) · [OSM · Nordbrücke](https://www.openstreetmap.org/way/23852032)
 
-Verwende beim Windows-Import `--bridge .\Bridge`. Die P3D- und PAA-Dateien landen unter `P:\riffy\berlinfull\models\bridge`. `berlinfull_import\bridge\template-names.csv` und `terrain-builder-bridge.txt` enthalten die exakte Zuordnung und Platzierung. Im Spiel prüft die optionale Messung die Treffer auf dem eingebauten Roadway-Modell. Teste danach die Überquerung in beiden Richtungen. [Nativer Build](../native_build/README.md) · [DayZDiag-Probe](probe.md)
+Die modellierten Rampen sind an das 12-m-Terrain angepasst. Auf der Museumsinsel verbindet ein 6,63 m langer trockener Bodenabschnitt die beiden Rampen. Der zusammenhängende Weg ist für den Spieltest durch neun Kontrollpunkte markiert. [OSM-Gehachse Museumsinsel](https://www.openstreetmap.org/way/23852035) · [Test beider Überquerungen](walk_route.md)
+
+Verwende beim Windows-Import `--bridge .\BridgeSouth --bridge .\BridgeNorth`. Die P3D- und PAA-Dateien landen gemeinsam unter `P:\riffy\berlinfull\models\bridge`. Die Unterordner von `berlinfull_import\bridge` enthalten je `template-names.csv` und `terrain-builder-bridge.txt` für die exakte Zuordnung und Platzierung. Die optionale DayZDiag-Messung fragt das unter den Füßen erkannte Roadway-Modell ab. [Nativer Build](../native_build/README.md) · [Messung einzelner Brückenpunkte](probe.md)
 
 ## Quelldaten und Export
 
@@ -15,10 +17,12 @@ Der Geometrieexport `design_bridge.py` verwendet den mitgelieferten georeferenzi
   --survey /path/to/monbijou-bridge-evidence.json \
   --terrain GeneratedBerlin/DayZ-PBF/berlin-height.tif \
   --water GeneratedBerlin/NativeWater/Spree-Monbijou/spree-manifest.json \
-  --out GeneratedBerlin/DayZ-Bridge/design
+  --span south --out GeneratedBerlin/DayZ-Bridge/design-south
 ```
 
-`name` ist der kleingeschriebene Modellname `berlin_*`. `originUtm` enthält Ost, Nord und die absolute Höhe des Modellursprungs in Metern. `visual`, `roadway` und jeder Eintrag in `colliders` enthalten `vertices` mit lokalen Meterkoordinaten in der Reihenfolge Ost, Nord, oben und `faces` mit nullbasierten, gegen den Uhrzeigersinn geordneten Dreiecks- oder Vierecksindizes. `visual.material` enthält pro Fläche einen Eintrag aus `stone`, `dark_stone`, `grit`, `deck`, `metal`, `rail`, `support` und `joint`.
+Verwende für die Nordbrücke `--span north --out GeneratedBerlin/DayZ-Bridge/design-north`. Die nördliche Deckhöhe verwendet zusätzlich Messungen zwei Meter neben der Achse, um Störpunkte aus beiden Oberflächenmodellen abzufangen. Der Positionsabgleich prüft die getrennten Roadway-Flächen und den Kontrollpunkt dazwischen.
+
+`name` ist der kleingeschriebene Modellname `berlin_*`. `originUtm` enthält Ost, Nord und die absolute Höhe des Modellursprungs in Metern. `visual`, `roadway` und jeder Eintrag in `colliders` enthalten `vertices` mit lokalen Meterkoordinaten in der Reihenfolge Ost, Nord, oben und `faces` mit nullbasierten, gegen den Uhrzeigersinn geordneten Dreiecks- oder Vierecksindizes. `visual.material` enthält pro Fläche einen im Exporter definierten Materialnamen wie `stone`, `granite` oder `sett`.
 
 Die Roadway-Normalen zeigen nach oben. Jede Kollisionskomponente ist ein geschlossenes konvexes Volumen mit nach außen zeigenden Normalen. Halte die Roadway-Fläche oberhalb der Deckkollision und innerhalb der Geländer. Jede Roadway-Fläche referenziert die DayZ-Oberfläche `dz\surfaces\data\roadway\concrete_ext.paa`. [Bohemia · Roadway und Geometry](https://community.bistudio.com/wiki/LOD#Roadway) · [DayZ · Surfaces](https://community.bistudio.com/wiki/DayZ:Surfaces)
 

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -139,21 +140,27 @@ class BerlinBuildTest(unittest.TestCase):
         self.assertEqual((self.source / "addon/berlinfull/cfgNames.hpp").read_bytes(), b"test fixture")
         self.assertEqual(json.loads((self.imports / "wayfinding/labels.json").read_text()), metadata)
 
-    def test_bridge_stage_and_pbo_match_the_declared_source(self):
-        bridge = self.root / "Bridge"
-        name = "berlin_monbijou_sued"
+    def bridge_package(self, directory, name, textures):
+        bridge = self.root / directory
         model = f"{name}.p3d"
-        texture = "berlin_bridge_stone_co.paa"
-        assets = {model: b"MLOD bridge fixture", texture: b"\x01\xffDXT1 bridge texture"}
+        assets = {model: b"MLOD bridge fixture", **textures}
         for filename, payload in assets.items():
             write(bridge / "models" / filename, payload)
         metadata = {**berlin.BERLIN_FRAME, "name": name, "model": f"models/{model}",
-                    "originUtm": [391014, 5820300, 36.43], "textures": [texture],
+                    "originUtm": [391014, 5820300, 36.43], "textures": list(textures),
                     "fileSha256": {file: hashlib.sha256(data).hexdigest() for file, data in assets.items()}}
         write(bridge / "manifest.json", json.dumps(metadata).encode())
         write(bridge / "template-names.csv",
               f"template,work_drive_model\n{name},P:\\riffy\\berlinfull\\models\\bridge\\{model}\n".encode())
         placement = f'"{name}";223014;24300;0;0;0;1;36.430\n'.encode()
+        write(bridge / "terrain-builder-bridge.txt", placement)
+        return bridge, assets, placement
+
+    def test_bridge_stage_and_pbo_match_the_declared_source(self):
+        name = "berlin_monbijou_sued"
+        model = f"{name}.p3d"
+        texture = "berlin_bridge_stone_co.paa"
+        bridge, assets, placement = self.bridge_package("Bridge", name, {texture: b"\x01\xffDXT1 bridge texture"})
         write(bridge / "terrain-builder-bridge.txt", placement.replace(b"36.430", b"0"))
         with self.assertRaisesRegex(berlin.BuildError, "absolute Position"):
             berlin.stage(self.source, self.drive, None, bridge=bridge)
@@ -174,6 +181,53 @@ class BerlinBuildTest(unittest.TestCase):
         extra[f"models\\bridge\\{texture}".encode()] = assets[texture]
         write(pbo, pbo_bytes(extra=extra))
         berlin.check_pbo(pbo, False, bridge_files=assets)
+
+    def test_multiple_bridges_share_matching_textures_and_verify_all_assets(self):
+        texture = "berlin_bridge_stone_co.paa"
+        north_texture = "berlin_bridge_north_co.paa"
+        shared = {texture: b"\x01\xffsame stone"}
+        south, south_assets, south_placement = self.bridge_package("BridgeSouth", "berlin_monbijou_sued", shared)
+        north, north_assets, north_placement = self.bridge_package(
+            "BridgeNorth", "berlin_monbijou_nord", {**shared, north_texture: b"\x01\xffnorth texture"})
+        args = ["build_berlin.py", "stage", "--terrain", str(self.source), "--work-drive", str(self.drive),
+                "--bridge", str(south), "--bridge", str(north)]
+        with patch.object(sys, "argv", args):
+            berlin.main()
+        for folder, placement in (("berlin_monbijou_sued", south_placement), ("berlin_monbijou_nord", north_placement)):
+            self.assertEqual((self.imports / "bridge" / folder / "terrain-builder-bridge.txt").read_bytes(), placement)
+        assets = {**south_assets, **north_assets}
+        model_directory = self.addon / "models" / "bridge"
+        self.assertEqual({path.name: path.read_bytes() for path in model_directory.iterdir()}, assets)
+        self.assertEqual(berlin.staged_bridge_files(self.imports / "bridge", model_directory), sorted(assets))
+
+        write(self.private)
+        write(self.public)
+        pbo = self.root / "berlinfull.pbo"
+        members = {f"models\\bridge\\{name}".encode(): payload for name, payload in assets.items()}
+        incomplete = {name: payload for name, payload in members.items() if not name.endswith(north_texture.encode())}
+        write(pbo, pbo_bytes(extra=incomplete))
+        with patch.object(berlin.subprocess, "run", side_effect=self.simulate_native_tools) as tools:
+            with self.assertRaisesRegex(berlin.BuildError, north_texture):
+                berlin.build(self.drive, self.tools, self.private, self.public, self.dest, pbo)
+            repeated = {**members, f"MODELS/Bridge/{texture}".encode(): b"duplicate path"}
+            write(pbo, pbo_bytes(extra=repeated))
+            with self.assertRaisesRegex(berlin.BuildError, "ungültiger Verzeichniseintrag"):
+                berlin.build(self.drive, self.tools, self.private, self.public, self.dest, pbo)
+            self.assertEqual(tools.call_count, 0)
+            self.assertFalse(self.dest.exists())
+            write(pbo, pbo_bytes(extra=members))
+            berlin.build(self.drive, self.tools, self.private, self.public, self.dest, pbo)
+            self.assertEqual(tools.call_count, 2)
+
+    def test_multiple_bridges_reject_duplicate_models_and_conflicting_textures(self):
+        texture = "berlin_bridge_stone_co.paa"
+        south, _, _ = self.bridge_package("BridgeSouth", "berlin_monbijou_sued", {texture: b"\x01\xfffirst stone"})
+        north, _, _ = self.bridge_package("BridgeNorth", "berlin_monbijou_nord", {texture: b"\x01\xffother stone"})
+        for second, error in ((south, "Brückenmodell mehrfach"), (north, "denselben Dateinamen")):
+            with self.subTest(second=second), self.assertRaisesRegex(berlin.BuildError, error):
+                berlin.stage(self.source, self.drive, None, bridge=[south, second])
+            self.assertFalse(self.addon.exists())
+            self.assertFalse(self.imports.exists())
 
     def test_stage_optional_pilot_uses_separate_replacement_files(self):
         pilot = self.root / "Pilot"

@@ -29,6 +29,8 @@ COLORS = {
     "rail": (0.44, 0.40, 0.34, 1.0),
     "support": (0.43, 0.37, 0.30, 1.0),
     "joint": (0.29, 0.26, 0.23, 1.0),
+    "granite": (0.52, 0.52, 0.49, 1.0),
+    "sett": (0.39, 0.39, 0.37, 1.0),
 }
 ROADWAY_TEXTURE = r"dz\surfaces\data\roadway\concrete_ext.paa"
 BRIDGE_TEXTURE_PATH = "riffy\\berlinfull\\models\\bridge\\"
@@ -154,6 +156,11 @@ def bridge_materials(labels, out, converter):
             blocks = (x * 3 + courses % 2 * 0.5) % 1
             joint = (y * 6 % 1 < 0.035) | (blocks < 0.03)
             roughness -= joint * 18
+        if label in {"granite", "sett"}:
+            columns, rows = (3, 5) if label == "granite" else (12, 16)
+            courses = np.floor(y * rows).astype(int)
+            blocks = (x * columns + courses % 2 * 0.5) % 1
+            roughness -= ((y * rows % 1 < 0.036) | (blocks < 0.035)) * 27
         pixels = np.asarray(COLORS[label][:3]) * 255 + roughness[:, :, None]
         path = sources / f"berlin_bridge_{label}_co.png"
         write_png(path, pixels)
