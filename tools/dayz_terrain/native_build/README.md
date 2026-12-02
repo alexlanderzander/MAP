@@ -1,0 +1,45 @@
+# BerlinFull unter Windows bauen
+
+Der Helfer bereitet den Terrain-Builder-Import vor und erstellt nach dem WRP-Export mit den offiziellen DayZ Tools den signierten Mod `@BerlinFull`. Er benötigt Python 3.8 oder neuer. Für den WRP-Export und die Binarisierung brauchst du DayZ und DayZ Tools in Steam auf Windows. Richte im DayZ Tools Launcher das Arbeitslaufwerk `P:` ein und extrahiere die Spieldaten darauf. [DayZ Terrain Sample](https://community.bistudio.com/wiki/DayZ:Terrain_sample) · [DayZ Modding Basics](https://community.bistudio.com/wiki/DayZ:Modding_Basics)
+
+## Terrain-Builder-Import
+
+Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.
+
+```powershell
+py -3 .\NativeBuild\build_berlin.py stage --terrain .\TerrainBuilder --work-drive P:\ --pilot .\Pilot
+```
+
+Für einen Repository-Checkout ist `tools\dayz_terrain\native_build\build_berlin.py` der Skriptpfad. `--terrain` verweist auf den Ordner mit `manifest.json`, `heightmap.asc` und dem Unterordner `addon\berlinfull`.
+
+1. Speichere das Terrain-Builder-Projekt in `P:\riffy\berlinfull_import`. Importiere dort Höhenraster, Satellitenbild und Maske mit dem Mapframe bei Ost 200.000 m und Nord 0 m. Das Gelände misst 49.152 × 49.152 m bei 4096 × 4096 Höhenzellen à 12 m. Bild und Maske haben jeweils 8192 × 8192 Pixel. Verwende zunächst Texturlayer von 48 m und Satellitenkacheln von 1024 px.
+2. Generiere die Layer aus `P:\riffy\berlinfull\source\layers.cfg` in `P:\riffy\berlinfull\data\layers`. Öffne Buldozer, kontrolliere die Geländeauflage und prüfe, ob im Ausgabeordner `.paa` und `.rvmat` vorliegen.
+3. Importiere `BerlinFull.tml` aus `P:\riffy\berlinfull_import`. Für die Grundkarte liegen dort die beiden `objects-*.txt`. Beim Pilotbau verwende für beide Objektlisten den Unterordner `pilot`. Lege anhand von `template-names.csv` die zwölf zusätzlichen Terrain-Builder-Templates an. Die Modelle dafür liegen in `P:\riffy\berlinfull\models\pilot`. Importiere anschließend zusätzlich `pilot\terrain-builder-pilot.txt`. Wähle **Absolute** als Höhe für alle Objektlisten.
+4. Überprüfe die importierten Objekte und exportiere das WRP nach `P:\riffy\berlinfull\berlinfull.wrp`.
+
+Das Staging erwartet neue Zielordner. Bereits vorhandene Terrain-Builder-Projekte können direkt ab dem WRP-Export weiterverwendet werden. [Terrain Builder und Buldozer](https://community.bistudio.com/wiki/DayZ:Buldozer_for_Terrain_Builder)
+
+## Mod packen und signieren
+
+Passe den Steam-Pfad an deine Installation an. Verwende ein vorhandenes Schlüsselpaar oder führe `keygen` einmalig mit einem neuen lokalen Verzeichnis aus. Verwahre die Datei `.biprivatekey` im lokalen Schlüsselverzeichnis.
+
+```powershell
+$tools = 'C:\Program Files (x86)\Steam\steamapps\common\DayZ Tools'
+$keys = Join-Path $env:LOCALAPPDATA 'Riffy\BerlinKeys'
+py -3 .\NativeBuild\build_berlin.py keygen --tools $tools --out $keys
+```
+
+Das Ausgabeverzeichnis in diesem Beispiel wird beim erfolgreichen Build angelegt. Verwende für einen weiteren Build einen neuen übergeordneten Ordner.
+
+```powershell
+py -3 .\NativeBuild\build_berlin.py build --work-drive P:\ --tools $tools `
+  --private-key (Join-Path $keys 'riffy_berlin.biprivatekey') `
+  --public-key (Join-Path $keys 'riffy_berlin.bikey') `
+  --out .\Release\@BerlinFull
+```
+
+Der Helfer setzt den Prefix `riffy\berlinfull`. Er verlangt im PBO eine binäre Konfiguration, das WRP und generierte Terrain-Layer. Bei einem Pilotbau erwartet er außerdem alle zwölf Modelle im PBO. Anschließend signiert `DSSignFile` das Archiv. `DSCheckSignatures` prüft es mit dem öffentlichen Schlüssel. `@BerlinFull` enthält danach `addons\berlinfull.pbo`, die passende `.bisign`, `keys\*.bikey` und `mod.cpp`. [Addon Builder](https://community.bistudio.com/wiki/Addon_Builder) · [DSCreateKey](https://community.bistudio.com/wiki/DSCreateKey) · [DSSignFile](https://community.bistudio.com/wiki/DSSignFile) · [DSCheckSignatures](https://community.bistudio.com/wiki/DSCheckSignatures)
+
+Wenn die installierte Addon-Builder-Version ihre Texturoptionen über die Oberfläche benötigt, packe `P:\riffy\berlinfull` dort in einen leeren Ausgabeordner. Verwende den gleichen Prefix und aktiviere **Binarize** sowie **Binarize all textures**. Übergib dann die erstellte `berlinfull.pbo` mit `--existing-pbo <Pfad>` zusätzlich zum obigen `build`-Aufruf. Die Archiv- und Signaturprüfung läuft auch in diesem Ablauf. [DayZ Terrain Sample](https://community.bistudio.com/wiki/DayZ:Terrain_sample)
+
+Die Paketprüfung läuft vor dem Riffy-Start. Zur Spielprüfung gehören anschließend der DayZ-Start mit dem Terrain-Mod, der Central-Economy-Export in DayZDiag und ein Client-Beitritt mit demselben signierten Mod.

@@ -18,6 +18,8 @@ Für den Aufbau von eigenen Gebäudemodellen gibt es georeferenzierte Blender- u
 
 Zwölf Pilotgebäude rund um die Riffy-Sektoren stehen als Blender- und editierbare P3D-Quellen mit konvexen Kollisionskomponenten bereit. [Gebäudemodelle und Platzierungsprüfung](../tools/dayz_terrain/dayz_assets/README.md)
 
+Die optionale Pilotvariante filtert voraussichtlich überlappende Standardobjekte und liefert die vollständigen alternativen Importlisten. Straßenachsen und Gewässer sind außerdem als Shape-Quellen im Terrain-Builder-Koordinatenrahmen verfügbar. [Pilotgebäude einbauen](../tools/dayz_terrain/native_pilot/README.md) · [Straßen- und Gewässerquellen](../tools/dayz_terrain/native_roads/README.md)
+
 ## Quelldaten und Export
 
 Benötigt werden Python 3.11+, GDAL mit Python-Bindings und dem OSM-Treiber, NumPy, Pillow und die Schrift DejaVu Sans. Der GLB-Export und die Blender-Datei verwenden Blender 4.3.2.
@@ -61,10 +63,12 @@ blender --background --python-exit-code 1 \
 
 ## WRP und lokalen Mod bauen
 
+Das Windows-Buildskript legt die fertig erzeugten Importquellen auf dem Projektlaufwerk ab und verpackt und signiert nach dem Export die WRP aus Terrain Builder. [Buildskript und Befehle](../tools/dayz_terrain/native_build/README.md)
+
 1. Öffne [DayZ Tools](https://store.steampowered.com/app/830640/DayZ_Tools/) auf Windows, richte das Projektlaufwerk `P:` ein und extrahiere die Spieldaten über DayZ Tools.
 2. Kopiere `GeneratedBerlin/DayZ/addon/berlinfull` nach `P:\riffy\berlinfull`. Lege das Terrain-Builder-Projekt im Unterordner `source` an. Importiere `heightmap.asc` und setze den Mapframe auf E 200 000 / N 0. Verwende die Rasterwerte aus der Tabelle. Für die Textur-Layer kannst du mit 48 m und 1024 px großen Satellitenkacheln beginnen. Prüfe die Abdeckung und Übergänge in Buldozer.
 3. Importiere `satellite_lco.png` und `mask_lca.png` mit identischer Position und Ausdehnung und generiere die Material-Layer nach `data/layers` mit `source/layers.cfg`. Prüfe, dass die generierten Materialpfade mit `riffy\berlinfull` anfangen.
-4. Importiere `BerlinFull.tml` und die zwei `objects-*.txt`-Listen. Die letzte Spalte enthält die am Höhenraster interpolierte absolute Höhe. Prüfe in Buldozer Geländeauflage, Drehung und Gebäudeeingänge, besonders im Spielbereich zwischen Monbijoupark und Marienkirchhof. Verwende Terrain Builder zum Nachjustieren der Gebäude auf dem Boden.
+4. Importiere `BerlinFull.tml` und die zwei `objects-*.txt`-Listen über **File → Import → Objects** mit **Absolute** als Höhe. Die letzte Spalte enthält die am Höhenraster interpolierte absolute Höhe. Prüfe in Buldozer Geländeauflage, Drehung und Gebäudeeingänge, besonders im Spielbereich zwischen Monbijoupark und Marienkirchhof. Verwende Terrain Builder zum Nachjustieren der Gebäude auf dem Boden.
 5. Exportiere `P:\riffy\berlinfull\berlinfull.wrp` und packe den Ordner mit Addon Builder mit Binarisierung und Prefix `riffy\berlinfull`. Der Mod-Ordner auf Server und Clients heißt `@BerlinFull`. Er enthält `addons/berlinfull.pbo`, die passende `.bisign`, `keys/<Schlüssel>.bikey` und optional `mod.cpp` am Mod-Wurzelpfad. Halte den privaten Signaturschlüssel lokal.
 6. Starte die [Riffy-Exportmission](https://github.com/alexlanderzander/riffy/blob/berlin-dayz/outputs/berlin/README.md) mit DayZDiag und übernimm deren `mapgrouppos.xml` in die eigentliche Servermission. Die Engine liefert so die tatsächlichen Positionen und Höhen der Loot-Proxys aus dem WRP.
 
