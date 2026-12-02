@@ -146,6 +146,7 @@ fn download(path: &Path, url: &str, validate: impl Fn(&Path) -> Result<()>) -> R
                 "1800",
                 "--retry",
                 "2",
+                "--retry-all-errors",
                 "--user-agent",
                 "Riffy Berlin geodata importer",
                 "--output",

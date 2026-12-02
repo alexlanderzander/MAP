@@ -5,6 +5,10 @@ use std::collections::{BTreeMap, HashSet};
 use std::fs;
 use std::path::Path;
 
+const MAX_ANCHORS: usize = 600_000;
+const MAX_MANIFEST_BYTES: u64 = 128 * 1024 * 1024;
+const MAX_ANCHORS_PER_CELL: usize = 2048;
+
 const STOCK_LOOT: &[&str] = &[
     "BandageDressing",
     "DisinfectantAlcohol",
@@ -83,8 +87,7 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
                 && STOCK_LOOT.contains(&anchor.item.as_str())
                 && (0.0..WORLD_SIZE).contains(&anchor.x)
                 && (0.0..WORLD_SIZE).contains(&anchor.z)
-                && anchor.y.is_finite()
-                && anchor.y.abs() < 1000.0,
+                && (-100.0..=1000.0).contains(&anchor.y),
             "Invalid native loot point {}",
             anchor.id
         );
@@ -98,13 +101,17 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
             .and_modify(|count| *count += 1)
             .or_insert(1);
         ensure!(
-            *count <= 2048,
+            *count <= MAX_ANCHORS_PER_CELL,
             "Unexpected number of loot points in {cell:?}"
         );
         let key = anchor.id.clone();
         ensure!(
             by_point.insert(key.clone(), anchor).is_none(),
             "Repeated loot point {key}"
+        );
+        ensure!(
+            by_point.len() <= MAX_ANCHORS,
+            "Too many supplemental loot points"
         );
     }
     ensure!(
@@ -117,6 +124,10 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
         anchors: by_point.into_values().collect(),
     };
     write_json(output, &catalog)?;
+    if fs::metadata(output)?.len() > MAX_MANIFEST_BYTES {
+        fs::remove_file(output)?;
+        anyhow::bail!("Loot catalog exceeds the relay size limit");
+    }
     println!(
         "{} supplemental loot points in {} cells; {bypassed} points left to Central Economy",
         catalog.anchors.len(),
