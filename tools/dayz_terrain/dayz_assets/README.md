@@ -14,6 +14,12 @@ Die Modelle verwenden lokale Meterkoordinaten. Blender zeigt X nach Osten, Y nac
 
 Blender 4.3.2 hat die Kollisionskomponenten auf geschlossene Kanten und positive Volumina geprüft. Jeder P3D-Export ist wieder eingelesen und auf LODs, benannte Komponenten, Geometriemasse und unveränderte lokale Koordinaten geprüft. Die binarisierte WRP und PBO, ihre Signaturen und der Ingame-Test in DayZDiag folgen mit DayZ Tools. Für betretbare Innenräume, Türen und Gebäude-Loot werden eigene Innenflächen und getestete Speicherpunkte benötigt. [Bohemia · Validating Geometries](https://community.bistudio.com/wiki/Validating_Geometries) · [Bohemia · Gebäudetüren](https://community.bistudio.com/wiki/DayZ:Doors_on_buildings)
 
+## Gebäudetexturen
+
+Für Fassaden, Fenster, Ziegel und Dächer gibt es eine Variante mit eigenen prozeduralen Texturen. Die Gebäudeform und Lage stammen weiterhin aus dem amtlichen LoD2. Fassadenfarben, Öffnungen und Dachbedeckung sind gestalterische Annäherungen ohne Aufnahmen der jeweiligen Gebäude. Fenster sind Teil der Textur. Die Variante enthält renderfähige Materialien in Blender, acht bearbeitbare 512 × 512-PNGs und die kompilierten DXT1-PAA-Texturen mit Mipmaps für den nativen Addon-Build. [Bohemia · Texturkonventionen](https://community.bistudio.com/wiki/Arma%3A_Texture_Naming_Rules)
+
+Ergänze beim Blender-Export `--dayzmake /path/to/dayzmake` und verwende einen neuen Ausgabeordner. Der Export prüft die UVs und Texturreferenzen aller P3Ds nach dem erneuten Einlesen. Gib den Ausgabeordner als `--models` an die Pilot-Aufbereitung weiter. Für manuelles Staging die PAA-Dateien neben die P3Ds in `P:\riffy\berlinfull\models\pilot` legen. [dayzmake 3.2.1](https://github.com/bzed/dayzmake/tree/v3.2.1#inspecting-models-and-checking-their-textures) · [Pilot-Aufbereitung](../native_pilot/README.md)
+
 ## Export reproduzieren
 
 Verwende die CityGML-ZIPs und das Manifest aus dem LoD2-Export. Für die Aufbereitung der Geometrie werden NumPy und Mapbox Earcut benötigt. Als Blender-Exporter wurde der Quellstand `9f2b8bc` von Arma 3 Object Builder verwendet. [LoD2-Workflow](../../../Documentation~/LOD2_BERLIN.md) · [Exporter](https://github.com/MrClock8163/Arma3ObjectBuilder/commit/9f2b8bc2320688a4c817be3650278c5f9122ce0d)

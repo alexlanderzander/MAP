@@ -2,6 +2,7 @@
 """Stage BerlinFull sources and package the exported world with official DayZ Tools."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -9,11 +10,18 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import zlib
 
 
 PREFIX = r"riffy\berlinfull"
+TEXTURE_FILES = ("satellite_lco.png", "mask_lca.png")
+BERLIN_FRAME = {
+    "world": "berlinfull",
+    "bbox": [368000, 5796000, 417152, 5845152],
+    "terrainBuilderOrigin": [200000, 0],
+}
 IMPORT_FILES = (
-    "manifest.json", "heightmap.asc", "satellite_lco.png", "mask_lca.png",
+    "manifest.json", "heightmap.asc", *TEXTURE_FILES,
     "BerlinFull.tml", "objects-buildings.txt", "objects-trees.txt",
 )
 ADDON_FILES = (
@@ -56,13 +64,73 @@ def validate_addon(addon):
         raise BuildError(f"Der Addon-Prefix muss {PREFIX} sein: {addon}")
 
 
-def stage(terrain, drive, pilot):
+def stage_textures(textures, imports, manifest):
+    patch = json.loads(require_file(textures / "photoreal.json").read_text(encoding="utf-8-sig"))
+    if not isinstance(patch, dict):
+        raise BuildError("Luftbild-Metadaten müssen ein JSON-Objekt sein")
+    for field, expected in BERLIN_FRAME.items():
+        if manifest.get(field) != expected or patch.get(field) != expected:
+            raise BuildError(f"Luftbild und Terrain müssen denselben Berlin-Kartenrahmen haben ({field})")
+    for field in ("crs", "terrainGrid", "cellMeters"):
+        if field in patch and manifest.get(field) != patch[field]:
+            raise BuildError(f"Luftbild und Terrain müssen dieselben Geodaten verwenden ({field})")
+    grid = patch.get("textureGrid")
+    if type(grid) is not int or grid not in (8192, 16384):
+        raise BuildError("Luftbild und Maske müssen 8192 oder 16384 Pixel je Seite haben")
+    expected_hashes = patch.get("fileSha256")
+    if expected_hashes is not None and not isinstance(expected_hashes, dict):
+        raise BuildError("Luftbild-Prüfsummen müssen ein JSON-Objekt sein")
+    copy_files(textures, imports, TEXTURE_FILES)
+    for name in TEXTURE_FILES:
+        with (imports / name).open("rb") as stream:
+            header = stream.read(33)
+            if expected_hashes is not None:
+                checksum = hashlib.sha256(header)
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    checksum.update(block)
+                if checksum.hexdigest() != expected_hashes.get(name):
+                    raise BuildError(f"Falsche SHA-256-Prüfsumme im Luftbildpaket: {name}")
+        if len(header) != 33 or not header.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"):
+            raise BuildError(f"Ungültiger PNG-Dateikopf: {name}")
+        width, height, depth, color, compression, filtering, interlace = struct.unpack(
+            ">IIBBBBB", header[16:29]
+        )
+        crc = struct.unpack(">I", header[29:33])[0]
+        if crc != zlib.crc32(header[12:29]) or compression or filtering or interlace not in (0, 1):
+            raise BuildError(f"Ungültiger PNG-Dateikopf: {name}")
+        if (width, height, depth, color) != (grid, grid, 8, 2):
+            raise BuildError(f"Erwartet wird ein RGB8-PNG mit {grid} × {grid} Pixeln: {name}")
+    manifest["textureGrid"] = grid
+    manifest["orthophoto"] = patch
+    (imports / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def pilot_texture_files(manifest, models):
+    if not manifest.is_file():
+        return []
+    metadata = json.loads(require_file(manifest).read_text(encoding="utf-8-sig"))
+    if not isinstance(metadata, dict):
+        raise BuildError("Die Pilot-Metadaten müssen ein JSON-Objekt sein")
+    names = metadata.get("pilotTextures", [])
+    if not isinstance(names, list) or any(
+        not isinstance(name, str) or not re.fullmatch(r"berlin_[a-z0-9_]+_co\.paa", name)
+        for name in names
+    ) or len(names) != len(set(names)):
+        raise BuildError("Pilottexturen müssen eindeutige PAA-Dateinamen der Form berlin_*_co.paa sein")
+    for name in names:
+        with require_file(models / name).open("rb") as stream:
+            if stream.read(2) != b"\x01\xff":
+                raise BuildError(f"Erwartet wird eine DXT1-Pilottextur: {models / name}")
+    return names
+
+
+def stage(terrain, drive, pilot, textures=None):
     if not drive.is_dir():
         raise BuildError(f"Arbeitslaufwerk fehlt: {drive}")
     source_addon = terrain / "addon" / "berlinfull"
     validate_addon(source_addon)
     manifest = json.loads(require_file(terrain / "manifest.json").read_text(encoding="utf-8-sig"))
-    if manifest.get("world") != "berlinfull":
+    if not isinstance(manifest, dict) or manifest.get("world") != "berlinfull":
         raise BuildError(f"Unerwarteter Terrain-Name im Manifest: {terrain}")
 
     parent = drive / "riffy"
@@ -75,7 +143,12 @@ def stage(terrain, drive, pilot):
         staged_addon = Path(tmp) / addon.name
         staged_imports = Path(tmp) / imports.name
         copy_files(source_addon, staged_addon, ADDON_FILES)
-        copy_files(terrain, staged_imports, IMPORT_FILES)
+        if textures:
+            stage_textures(textures, staged_imports, manifest)
+            copy_files(terrain, staged_imports, (name for name in IMPORT_FILES
+                                                if name not in ("manifest.json", *TEXTURE_FILES)))
+        else:
+            copy_files(terrain, staged_imports, IMPORT_FILES)
         if pilot:
             pilot_import = staged_imports / "pilot"
             copy_files(pilot, pilot_import, PILOT_IMPORT_FILES)
@@ -87,6 +160,7 @@ def stage(terrain, drive, pilot):
                 raise BuildError(f"Es werden 12 Pilot-Modelle erwartet: {models}")
             model_destination = staged_addon / "models" / "pilot"
             copy_files(models, model_destination, p3d_files)
+            copy_files(models, model_destination, pilot_texture_files(pilot / "manifest.json", models))
             for model_config in (models / "model.cfg", pilot / "model.cfg"):
                 if model_config.is_file():
                     shutil.copyfile(require_file(model_config), model_destination / "model.cfg")
@@ -101,6 +175,8 @@ def stage(terrain, drive, pilot):
             addon.rename(staged_addon)
             raise
     print(f"Addon: {addon}\nTerrain-Builder-Import: {imports}")
+    if textures:
+        print(f"Luftbild und Maske: {manifest['textureGrid']} × {manifest['textureGrid']} Pixel")
     if pilot:
         print(f"Ersatzlisten und Mengenabgleich für den Pilotbereich: {imports / 'pilot'}")
 
@@ -156,7 +232,7 @@ def read_pbo_string(stream):
         value.extend(char)
 
 
-def check_pbo(path, pilot):
+def check_pbo(path, pilot, pilot_textures=()):
     # Only the small metadata and file directory are read into memory.
     with path.open("rb") as stream:
         if stream.read(1) != b"\x00":
@@ -196,6 +272,9 @@ def check_pbo(path, pilot):
                           for name, (_, _, size) in members.items())
         if pilot and pilot_count != 12:
             raise BuildError(f"PBO enthält {pilot_count} von 12 Pilotmodellen")
+        for name in pilot_textures:
+            if not members.get(f"models/pilot/{name}".encode("ascii"), (0, 0, 0))[2]:
+                raise BuildError(f"PBO: Pilottextur fehlt: {name}")
         offset, method, _ = members[b"berlinfull.wrp"]
         if method == 0:
             stream.seek(offset, 1)
@@ -209,6 +288,9 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
     require_new(out)
     addon = drive / "riffy" / "berlinfull"
     validate_addon(addon)
+    pilot_models = addon / "models" / "pilot"
+    pilot_textures = pilot_texture_files(drive / "riffy" / "berlinfull_import" / "pilot" / "manifest.json",
+                                         pilot_models)
     if addon.resolve() in out.resolve().parents:
         raise BuildError("Die Ausgabe muss außerhalb des Addon-Quellordners liegen")
     if existing_pbo:
@@ -251,7 +333,7 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
             includes.write_text("*.paa", encoding="ascii")
             run_tool(packer, (addon, pbo_dir, f"-prefix={PREFIX}", f"-project={drive}",
                               f"-temp={cache}", f"-include={includes}"))
-        check_pbo(require_file(pbo), (addon / "models" / "pilot").is_dir())
+        check_pbo(require_file(pbo), pilot_models.is_dir(), pilot_textures)
         run_tool(signer, (private_key, pbo))
         signatures = list(pbo_dir.glob("berlinfull.pbo.*.bisign"))
         if len(signatures) != 1:
@@ -277,6 +359,7 @@ def arguments():
     stage_parser.add_argument("--terrain", required=True, type=Path)
     stage_parser.add_argument("--work-drive", required=True, type=Path)
     stage_parser.add_argument("--pilot", type=Path)
+    stage_parser.add_argument("--textures", type=Path, help="Luftbildpaket mit PNG-Paar und photoreal.json")
     key_parser = commands.add_parser("keygen", help="Neues lokales Schlüsselpaar anlegen")
     key_parser.add_argument("--tools", required=True, type=Path)
     key_parser.add_argument("--out", required=True, type=Path)
@@ -295,7 +378,8 @@ def main():
     parser, args = arguments()
     try:
         if args.command == "stage":
-            stage(args.terrain.absolute(), args.work_drive.absolute(), args.pilot and args.pilot.absolute())
+            stage(args.terrain.absolute(), args.work_drive.absolute(), args.pilot and args.pilot.absolute(),
+                  args.textures and args.textures.absolute())
         elif args.command == "keygen":
             keygen(args.tools.absolute(), args.out.absolute(), args.name)
         else:

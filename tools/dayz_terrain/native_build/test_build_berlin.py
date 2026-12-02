@@ -1,11 +1,14 @@
 import contextlib
+import hashlib
 import io
+import json
 from pathlib import Path
 import struct
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import zlib
 
 import build_berlin as berlin
 
@@ -15,7 +18,12 @@ def write(path, content=b"test fixture"):
     path.write_bytes(content)
 
 
-def pbo_bytes(*, prefix=berlin.PREFIX, wrp=b"OPRW fake world", private_key=False):
+def png_header(grid, *, depth=8, color=2):
+    ihdr = b"IHDR" + struct.pack(">IIBBBBB", grid, grid, depth, color, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n\x00\x00\x00\r" + ihdr + struct.pack(">I", zlib.crc32(ihdr))
+
+
+def pbo_bytes(*, prefix=berlin.PREFIX, wrp=b"OPRW fake world", private_key=False, extra=None):
     files = {
         b"config.bin": b"\x00raP fixture",
         b"berlinfull.wrp": wrp,
@@ -24,6 +32,7 @@ def pbo_bytes(*, prefix=berlin.PREFIX, wrp=b"OPRW fake world", private_key=False
     }
     if private_key:
         files[b"wrong.biprivatekey"] = b"private fixture"
+    files.update(extra or {})
     properties = b"\x00sreV" + bytes(16) + b"prefix\x00" + prefix.encode() + b"\x00\x00"
     members = b"".join(name + b"\x00" + struct.pack("<5I", 0, 0, 0, 0, len(data))
                        for name, data in files.items())
@@ -47,7 +56,8 @@ class BerlinBuildTest(unittest.TestCase):
         self.public = self.keys / "riffy_berlin.bikey"
         for name in berlin.IMPORT_FILES:
             write(self.source / name)
-        write(self.source / "manifest.json", b'{"world": "berlinfull"}')
+        self.terrain_manifest = {**berlin.BERLIN_FRAME, "textureGrid": 8192, "terrainGrid": 4096, "cellMeters": 12}
+        write(self.source / "manifest.json", json.dumps(self.terrain_manifest).encode())
         for name in berlin.ADDON_FILES:
             write(self.source / "addon" / "berlinfull" / name)
         write(self.source / "addon" / "berlinfull" / "$PBOPREFIX$", berlin.PREFIX.encode())
@@ -93,6 +103,7 @@ class BerlinBuildTest(unittest.TestCase):
         berlin.stage(self.source, self.drive, None)
         self.assertEqual((self.imports / "heightmap.asc").read_bytes(), b"test fixture")
         self.assertFalse((self.addon / "heightmap.asc").exists())
+        self.assertEqual((self.imports / "manifest.json").read_bytes(), (self.source / "manifest.json").read_bytes())
         with self.assertRaisesRegex(berlin.BuildError, "existiert bereits"):
             berlin.stage(self.source, self.drive, None)
 
@@ -109,11 +120,79 @@ class BerlinBuildTest(unittest.TestCase):
         self.assertEqual((self.addon / "models/pilot/model.cfg").read_bytes(), b"optional config")
         self.assertEqual(len(list((self.addon / "models/pilot").glob("*.p3d"))), 12)
 
+    def test_pilot_textures_are_staged_and_required_in_the_pbo(self):
+        pilot = self.root / "Pilot"
+        model_names = [f"pilot_{number:02d}" for number in range(12)]
+        texture_names = ["berlin_roof_clay_co.paa", "berlin_wall_plaster_co.paa"]
+        for name in berlin.PILOT_IMPORT_FILES:
+            write(pilot / name)
+        for name in model_names:
+            write(pilot / "models" / f"{name}.p3d")
+        for name in texture_names:
+            write(pilot / "models" / name, b"\x01\xffDXT1 fixture")
+        write(pilot / "manifest.json", json.dumps({"pilotTextures": texture_names}).encode())
+        berlin.stage(self.source, self.drive, pilot)
+        self.assertEqual(sorted(path.name for path in (self.addon / "models/pilot").glob("*_co.paa")), texture_names)
+        pbo_contents = {f"models\\pilot\\{name}.p3d".encode(): b"model fixture" for name in model_names}
+        pbo = self.root / "pilot.pbo"
+        write(pbo, pbo_bytes(extra=pbo_contents))
+        with self.assertRaisesRegex(berlin.BuildError, "Pilottextur fehlt"):
+            berlin.check_pbo(pbo, True, texture_names)
+        pbo_contents.update({f"models\\pilot\\{name}".encode(): b"texture fixture" for name in texture_names})
+        write(pbo, pbo_bytes(extra=pbo_contents))
+        berlin.check_pbo(pbo, True, texture_names)
+
     def test_failed_stage_leaves_no_partial_addon(self):
         with self.assertRaises(berlin.BuildError):
             berlin.stage(self.source, self.drive, self.root / "missing pilot")
         self.assertFalse(self.addon.exists())
         self.assertFalse(self.imports.exists())
+
+    def test_stage_photoreal_pair_preserves_map_geometry_and_records_license(self):
+        for grid in (8192, 16384):
+            with self.subTest(grid=grid):
+                drive = self.root / str(grid)
+                drive.mkdir()
+                textures = self.root / f"Textures {grid}"
+                checksums = {}
+                for name in berlin.TEXTURE_FILES:
+                    texture = png_header(grid) + name.encode()
+                    write(textures / name, texture)
+                    checksums[name] = hashlib.sha256(texture).hexdigest()
+                metadata = {**berlin.BERLIN_FRAME, "textureGrid": grid, "attribution": "Orthophoto credits",
+                            "fileSha256": checksums}
+                write(textures / "photoreal.json", json.dumps(metadata).encode())
+                berlin.stage(self.source, drive, None, textures)
+                imports = drive / "riffy/berlinfull_import"
+                staged = json.loads((imports / "manifest.json").read_text())
+                self.assertEqual(staged, {**self.terrain_manifest, "textureGrid": grid, "orthophoto": metadata})
+                for name in berlin.TEXTURE_FILES:
+                    self.assertEqual((imports / name).read_bytes(), (textures / name).read_bytes())
+                    self.assertEqual((self.source / name).read_bytes(), b"test fixture")
+                self.assertEqual((imports / "heightmap.asc").read_bytes(), (self.source / "heightmap.asc").read_bytes())
+
+    def test_rejects_mismatched_texture_frame_and_unsupported_png_headers(self):
+        textures = self.root / "Textures"
+        metadata = {**berlin.BERLIN_FRAME, "textureGrid": 16384}
+        write(textures / "satellite_lco.png", png_header(16384))
+        for patch, mask, failure in (
+            ({"world": "other"}, png_header(16384), "world"),
+            ({"bbox": [0, 0, 1, 1]}, png_header(16384), "bbox"),
+            ({"terrainBuilderOrigin": [0, 0]}, png_header(16384), "terrainBuilderOrigin"),
+            ({"terrainGrid": 8192, "cellMeters": 6}, png_header(16384), "terrainGrid"),
+            ({"textureGrid": 4096}, png_header(4096), "8192 oder 16384"),
+            ({"fileSha256": {}}, png_header(16384), "SHA-256"),
+            ({}, png_header(8192), "RGB8-PNG"),
+            ({}, png_header(16384, color=6), "RGB8-PNG"),
+            ({}, png_header(16384, depth=16), "RGB8-PNG"),
+            ({}, b"damaged", "PNG-Dateikopf"),
+        ):
+            with self.subTest(patch=patch, mask=mask), self.assertRaisesRegex(berlin.BuildError, failure):
+                write(textures / "photoreal.json", json.dumps({**metadata, **patch}).encode())
+                write(textures / "mask_lca.png", mask)
+                berlin.stage(self.source, self.drive, None, textures)
+            self.assertFalse(self.addon.exists())
+            self.assertFalse(self.imports.exists())
 
     def test_pbo_validation_rejects_bad_prefix_wrp_keys_and_truncation(self):
         pbo = self.root / "test.pbo"

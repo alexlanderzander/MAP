@@ -77,6 +77,21 @@ def stage_pilot(terrain_dir, geometry_path, model_dir, out):
                            "foundationDeltaMetres": [round(min(offsets), 2), round(max(offsets), 2)]})
     if shapes.keys() != built.keys():
         raise ValueError("Pilot input geometry differs from exported model set")
+    textures = set()
+    for model in built.values():
+        declared = model.get("textures", [])
+        if not isinstance(declared, list):
+            raise ValueError(f"Expected a list of diffuse textures: {model['name']}")
+        for texture in declared:
+            if not isinstance(texture, str) or not re.fullmatch(r"berlin_[a-z0-9_]+_co\.paa", texture):
+                raise ValueError(f"Invalid pilot diffuse texture name: {texture}")
+            textures.add(texture)
+    for texture in sorted(textures):
+        source = model_dir / "models" / texture
+        with source.open("rb") as stream:
+            if stream.read(2) != b"\x01\xff":
+                raise ValueError(f"Expected a DXT1 PAA: {source}")
+        shutil.copyfile(source, out / "models" / texture)
     shutil.copyfile(model_dir / "terrain-builder-pilot.txt", out / "terrain-builder-pilot.txt")
 
     def hits(e, n, radius):
@@ -130,6 +145,9 @@ def stage_pilot(terrain_dir, geometry_path, model_dir, out):
               "terrainBuilderOrigin": [tb_x, tb_z], "pilotBuildings": len(shapes),
               "stockPlacements": counts, "foundationReview": review,
               "attribution": [geometry["attribution"], terrain["elevationAttribution"], terrain["osmAttribution"]]}
+    if textures:
+        result["pilotTextures"] = sorted(textures)
+        result["surfaceDetail"] = model_data["surfaceDetail"]
     (out / "manifest.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 

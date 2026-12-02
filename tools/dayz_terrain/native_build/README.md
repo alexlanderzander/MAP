@@ -12,7 +12,19 @@ py -3 .\NativeBuild\build_berlin.py stage --terrain .\TerrainBuilder --work-driv
 
 Für einen Repository-Checkout ist `tools\dayz_terrain\native_build\build_berlin.py` der Skriptpfad. `--terrain` verweist auf den Ordner mit `manifest.json`, `heightmap.asc` und dem Unterordner `addon\berlinfull`.
 
-1. Speichere das Terrain-Builder-Projekt in `P:\riffy\berlinfull_import`. Importiere dort Höhenraster, Satellitenbild und Maske mit dem Mapframe bei Ost 200.000 m und Nord 0 m. Das Gelände misst 49.152 × 49.152 m bei 4096 × 4096 Höhenzellen à 12 m. Bild und Maske haben jeweils 8192 × 8192 Pixel. Verwende zunächst Texturlayer von 48 m und Satellitenkacheln von 1024 px.
+### Optionales Luftbild
+
+Ergänze `--textures <Ordner>` um das Luftbildpaket zu verwenden. Der Ordner enthält `satellite_lco.png`, `mask_lca.png` und `photoreal.json`. Der Helfer prüft die Deckung mit dem Berlin-Kartenrahmen, die RGB8-PNG-Köpfe und die mitgelieferten Prüfsummen. Die Quellenangaben des Luftbilds stehen anschließend im `manifest.json` des Importordners. Das Höhenraster und die Objektkoordinaten der Grundkarte gelten auch für diese Variante.
+
+```powershell
+py -3 .\NativeBuild\build_berlin.py stage --terrain .\TerrainBuilder --work-drive P:\ --pilot .\Pilot --textures .\Textures\16K
+```
+
+Wähle die beiden Bilder aus derselben Variante. Das Luftbildpaket mit 16.384 × 16.384 Pixeln entspricht 3 m/Pixel. Das Paket mit 8192 × 8192 Pixeln entspricht 6 m/Pixel und eignet sich als Ausweichoption, wenn Terrain Builder beim größeren Paar an die Speichergrenze kommt. Prüfe mit der aktuellen DayZ-Tools-Version die Randkacheln, Übergänge und generierten Layer. [DayZ-Patchnotes zu Terrain Builder](https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes)
+
+### Mapframe und WRP
+
+1. Speichere das Terrain-Builder-Projekt in `P:\riffy\berlinfull_import`. Importiere dort Höhenraster, Satellitenbild und Maske mit dem Mapframe bei Ost 200.000 m und Nord 0 m. Das Gelände misst 49.152 × 49.152 m bei 4096 × 4096 Höhenzellen à 12 m. Stelle die Bildgröße und Auflösung nach `textureGrid` im Importmanifest ein. Verwende zunächst Texturlayer von 48 m, Satellitenkacheln von 1024 px und einen gewünschten Overlap von 16 px. Kontrolliere den von Terrain Builder berechneten tatsächlichen Overlap.
 2. Generiere die Layer aus `P:\riffy\berlinfull\source\layers.cfg` in `P:\riffy\berlinfull\data\layers`. Öffne Buldozer, kontrolliere die Geländeauflage und prüfe, ob im Ausgabeordner `.paa` und `.rvmat` vorliegen.
 3. Importiere `BerlinFull.tml` aus `P:\riffy\berlinfull_import`. Für die Grundkarte liegen dort die beiden `objects-*.txt`. Beim Pilotbau verwende für beide Objektlisten den Unterordner `pilot`. Lege anhand von `template-names.csv` die zwölf zusätzlichen Terrain-Builder-Templates an. Die Modelle dafür liegen in `P:\riffy\berlinfull\models\pilot`. Importiere anschließend zusätzlich `pilot\terrain-builder-pilot.txt`. Wähle **Absolute** als Höhe für alle Objektlisten.
 4. Überprüfe die importierten Objekte und exportiere das WRP nach `P:\riffy\berlinfull\berlinfull.wrp`.
@@ -38,7 +50,7 @@ py -3 .\NativeBuild\build_berlin.py build --work-drive P:\ --tools $tools `
   --out .\Release\@BerlinFull
 ```
 
-Der Helfer setzt den Prefix `riffy\berlinfull`. Er verlangt im PBO eine binäre Konfiguration, das WRP und generierte Terrain-Layer. Bei einem Pilotbau erwartet er außerdem alle zwölf Modelle im PBO. Anschließend signiert `DSSignFile` das Archiv. `DSCheckSignatures` prüft es mit dem öffentlichen Schlüssel. `@BerlinFull` enthält danach `addons\berlinfull.pbo`, die passende `.bisign`, `keys\*.bikey` und `mod.cpp`. [Addon Builder](https://community.bistudio.com/wiki/Addon_Builder) · [DSCreateKey](https://community.bistudio.com/wiki/DSCreateKey) · [DSSignFile](https://community.bistudio.com/wiki/DSSignFile) · [DSCheckSignatures](https://community.bistudio.com/wiki/DSCheckSignatures)
+Der Helfer setzt den Prefix `riffy\berlinfull`. Er verlangt im PBO eine binäre Konfiguration, das WRP und generierte Terrain-Layer. Bei einem Pilotbau erwartet er außerdem alle zwölf Modelle und die im Pilotmanifest aufgeführten Gebäudetexturen. Anschließend signiert `DSSignFile` das Archiv. `DSCheckSignatures` prüft es mit dem öffentlichen Schlüssel. `@BerlinFull` enthält danach `addons\berlinfull.pbo`, die passende `.bisign`, `keys\*.bikey` und `mod.cpp`. [Addon Builder](https://community.bistudio.com/wiki/Addon_Builder) · [DSCreateKey](https://community.bistudio.com/wiki/DSCreateKey) · [DSSignFile](https://community.bistudio.com/wiki/DSSignFile) · [DSCheckSignatures](https://community.bistudio.com/wiki/DSCheckSignatures)
 
 Wenn die installierte Addon-Builder-Version ihre Texturoptionen über die Oberfläche benötigt, packe `P:\riffy\berlinfull` dort in einen leeren Ausgabeordner. Verwende den gleichen Prefix und aktiviere **Binarize** sowie **Binarize all textures**. Übergib dann die erstellte `berlinfull.pbo` mit `--existing-pbo <Pfad>` zusätzlich zum obigen `build`-Aufruf. Die Archiv- und Signaturprüfung läuft auch in diesem Ablauf. [DayZ Terrain Sample](https://community.bistudio.com/wiki/DayZ:Terrain_sample)
 

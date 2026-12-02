@@ -20,6 +20,8 @@ Zwölf Pilotgebäude rund um die Riffy-Sektoren stehen als Blender- und editierb
 
 Die optionale Pilotvariante filtert voraussichtlich überlappende Standardobjekte und liefert die vollständigen alternativen Importlisten. Straßenachsen und Gewässer sind außerdem als Shape-Quellen im Terrain-Builder-Koordinatenrahmen verfügbar. [Pilotgebäude einbauen](../tools/dayz_terrain/native_pilot/README.md) · [Straßen- und Gewässerquellen](../tools/dayz_terrain/native_roads/README.md)
 
+Ein optionaler Import ergänzt amtliche Luftbilder für den gesamten Kartenrahmen mit bis zu 16 384 × 16 384 Pixeln. Dazu gibt es eine neue OSM-Materialmaske und detailliertere Oberflächen für die zwölf LoD2-Pilotgebäude. [Fotoreal-Quellen für DayZ Tools](../tools/dayz_terrain/photoreal/README.md)
+
 ## Quelldaten und Export
 
 Benötigt werden Python 3.11+, GDAL mit Python-Bindings und dem OSM-Treiber, NumPy, Pillow und die Schrift DejaVu Sans. Der GLB-Export und die Blender-Datei verwenden Blender 4.3.2.

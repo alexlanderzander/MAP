@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import addon_utils
 import bmesh
 import bpy
-from mathutils import Euler
+from mathutils import Euler, Vector
 
 
 def new_object(name, vertices, faces, collection, lod):
@@ -37,7 +37,7 @@ def color_material(color):
     return material
 
 
-def create_visual(model, collection, lod):
+def create_visual(model, collection, lod, flat_colors=True):
     vertices, faces, colors = [], [], []
     for surface in model["visualSurfaces"]:
         start = len(vertices)
@@ -45,6 +45,8 @@ def create_visual(model, collection, lod):
         faces.extend(tuple(start + i for i in face) for face in surface["faces"])
         colors.extend([tuple(surface["color"])] * len(surface["faces"]))
     obj = new_object(model["name"] + " Visual", vertices, faces, collection, lod)
+    if not flat_colors:
+        return obj
     color_ids = {}
     for face, color in zip(obj.data.polygons, colors):
         if color not in color_ids:
@@ -99,7 +101,7 @@ def create_collision(model, collection, lod_types):
     return obj
 
 
-def validate_p3d(path, model, p3d, lod_types):
+def validate_p3d(path, model, p3d, lod_types, textures=None):
     exported = p3d.P3D_MLOD.read_file(str(path))
     expected = {lod_types.VISUAL, lod_types.GEOMETRY, lod_types.VIEW_GEOMETRY, lod_types.FIRE_GEOMETRY}
     actual = {lod.resolution.lod: lod for lod in exported.lods}
@@ -118,8 +120,18 @@ def validate_p3d(path, model, p3d, lod_types):
     if len(mass) != len(geometry.verts) or not math.isclose(sum(mass), 1000, abs_tol=0.1):
         raise ValueError(f"{path}: missing or incorrect Geometry LOD mass")
     visual = actual[lod_types.VISUAL]
-    if not any(face[3].startswith("#(argb,") for face in visual.faces):
-        raise ValueError(f"{path}: missing procedural color material")
+    if textures is None:
+        if not any(face[3].startswith("#(argb,") for face in visual.faces):
+            raise ValueError(f"{path}: missing procedural color material")
+    else:
+        from pilot_materials import triangle_area
+
+        if {face[3] for face in visual.faces} != set(textures):
+            raise ValueError(f"{path}: missing or incorrect diffuse texture references")
+        for indices, _, uvs, texture, _, _ in visual.faces:
+            a, b, c = (Vector(visual.verts[index][:3]) for index in indices)
+            if (b - a).cross(c - a).length > 1e-6 and triangle_area(uvs) <= 1e-10:
+                raise ValueError(f"{path}: non-degenerate face has collapsed UVs for {texture}")
     expected_x, expected_y = zip(*(point for outline in model["collisionComponents"] for point in outline))
     for coordinates, axis in zip((expected_x, expected_y, [model["collisionBottom"], model["collisionTop"]]),
                                  zip(*(vertex[:3] for vertex in geometry.verts))):
@@ -141,7 +153,7 @@ def configure_viewport():
                 viewport.region_3d.view_rotation = Euler((math.radians(47), 0, math.radians(16))).to_quaternion()
 
 
-def build(extract, out, addon):
+def build(extract, out, addon, converter=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sys.path.insert(0, str(addon))
     if not addon_utils.enable("Arma3ObjectBuilder", default_set=True):
@@ -165,9 +177,17 @@ def build(extract, out, addon):
     models.mkdir(parents=True)
     summary = {k: v for k, v in extract.items() if k != "buildings"}
     summary["buildings"] = []
+    materials = None
+    if converter:
+        from pilot_materials import apply_materials, build_materials
+
+        materials = build_materials(out, converter)
+        summary["surfaceDetail"] = "Original procedural diffuse detail. Facades do not reproduce the surveyed buildings' appearance."
+        scene["surface_detail"] = summary["surfaceDetail"]
 
     for model in extract["buildings"]:
-        visual = create_visual(model, visual_collection, LOD.VISUAL)
+        visual = create_visual(model, visual_collection, LOD.VISUAL, flat_colors=materials is None)
+        textures = apply_materials(visual, model, materials) if materials else None
         collider = create_collision(model, collision_collection, LOD)
         bpy.ops.object.select_all(action="DESELECT")
         visual.select_set(True)
@@ -178,13 +198,15 @@ def build(extract, out, addon):
         bpy.ops.a3ob.export_p3d(filepath=str(path), use_selection=True, apply_transforms=False,
                                apply_modifiers=False, validate_lods=True,
                                validate_lods_warning_errors=False, generate_components=False)
-        lods = validate_p3d(path, model, p3d, LOD)
+        lods = validate_p3d(path, model, p3d, LOD, textures)
         x, y, z = model["originUtm"]
         visual.location = collider.location = (x - ox, y - oy, z - oz)
         visual["sourceCityGmlId"] = collider["sourceCityGmlId"] = model["cityGmlId"]
         collider.hide_set(True)
         record = {k: v for k, v in model.items() if k not in ("visualSurfaces", "collisionComponents")}
         record.update(file="models/" + filename, lods=lods, collisionComponents=len(model["collisionComponents"]))
+        if textures is not None:
+            record["textures"] = [texture.rsplit("\\", 1)[-1] for texture in textures]
         summary["buildings"].append(record)
 
     bpy.ops.object.select_all(action="DESELECT")
@@ -210,6 +232,7 @@ def main():
     parser.add_argument("--geometry", type=Path, required=True)
     parser.add_argument("--exporter", type=Path, required=True, help="Checkout containing Arma3ObjectBuilder/")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--dayzmake", type=Path, help="Enable textured models and convert diffuse maps to PAA with this dayzmake executable")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     extract = json.loads(args.geometry.read_text(encoding="utf-8"))
     target = args.out.resolve()
@@ -218,7 +241,8 @@ def main():
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as temp:
         stage = Path(temp) / "buildings"
-        build(extract, stage, args.exporter.resolve())
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        build(extract, stage, args.exporter.resolve(), args.dayzmake and args.dayzmake.resolve())
         stage.rename(target)
 
 
