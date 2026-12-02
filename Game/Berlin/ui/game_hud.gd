@@ -8,6 +8,7 @@ const PANEL_COLOR := Color(0.055, 0.086, 0.071, 0.94)
 const MENU_COLOR := Color("#14201a")
 const BORDER := Color(0.63, 0.72, 0.61, 0.30)
 const DEFAULT_BOUNDS := Rect2(-24576, -24576, 49152, 49152)
+const WALK_KEYS := "WASD  Bewegen   ·   Maus  Umsehen   ·   Shift  Sprinten   ·   Leertaste  Springen   ·   M  Karte   ·   R  Startpunkt"
 
 signal travel_requested(id: String)
 signal reset_requested
@@ -21,6 +22,9 @@ var _district_buttons := {}
 var _selected_id := ""
 var _next := 0
 var _menu_open := false
+var _swimming := false
+var _underwater := false
+var _water_access_enabled := false
 var _position := Vector3.ZERO
 var _yaw := 0.0
 var _map_texture: Texture2D
@@ -34,12 +38,14 @@ var _route_card: PanelContainer
 var _route_status: Label
 var _next_name: Label
 var _next_distance: Label
+var _control_help: Label
 var _district_list: VBoxContainer
 var _district_name: Label
 var _district_detail: Label
 var _travel_button: Button
 var _city_button: Button
 var _route_button: Button
+var _water_access_button: Button
 var _map: MapView
 
 
@@ -161,8 +167,8 @@ func _build_play() -> void:
 	var keys := _panel(_play, PANEL_COLOR, 9)
 	keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place(keys, Vector2(0.0, 1.0), Rect2(24, -61, 0, 37))
-	_label(keys, "WASD  Bewegen   ·   Maus  Umsehen   ·   Shift  Sprinten   ·   Leertaste  Springen   ·   M  Karte   ·   R  Startpunkt",
-		14, MUTED)
+	_control_help = _label(keys, WALK_KEYS, 14, MUTED)
+	_refresh_controls()
 
 
 func _place(control: Control, anchor: Vector2, box: Rect2) -> void:
@@ -237,7 +243,18 @@ func _build_menu() -> void:
 	_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_child(_map)
 	_map.district_selected.connect(_select_district)
-	var reset := _button(right, "Zum Startpunkt zurück")
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	right.add_child(actions)
+	_water_access_button = _button(actions, "Zum Spreeufer", true)
+	_water_access_button.visible = _water_access_enabled
+	_water_access_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_water_access_button.pressed.connect(func() -> void:
+		travel_requested.emit("spreeufer")
+		set_menu_open(false)
+	)
+	var reset := _button(actions, "Zum Startpunkt zurück")
+	reset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reset.pressed.connect(func() -> void:
 		reset_requested.emit()
 		set_menu_open(false)
@@ -312,6 +329,36 @@ func _travel() -> void:
 	if not _selected_id.is_empty():
 		travel_requested.emit(_selected_id)
 		set_menu_open(false)
+
+
+func enable_water_access(enabled: bool) -> void:
+	_water_access_enabled = enabled
+	if is_instance_valid(_water_access_button):
+		_water_access_button.visible = enabled
+
+
+func update_swimming(swimming: bool) -> void:
+	_swimming = swimming
+	if not swimming:
+		_underwater = false
+	_refresh_controls()
+
+
+func update_underwater(underwater: bool) -> void:
+	_underwater = underwater
+	_refresh_controls()
+
+
+func _refresh_controls() -> void:
+	if not is_instance_valid(_control_help):
+		return
+	if _swimming:
+		var status := "Unter Wasser" if _underwater else "Im Wasser"
+		_control_help.text = "%s   ·   WASD  Schwimmen   ·   Leertaste  Aufsteigen   ·   C  Tauchen   ·   M  Karte   ·   R  Startpunkt" % status
+		_control_help.add_theme_color_override("font_color", Color("#cee8ed"))
+	else:
+		_control_help.text = WALK_KEYS
+		_control_help.add_theme_color_override("font_color", MUTED)
 
 
 func update_frame(district_name: String, world_position: Vector3, player_yaw: float) -> void:

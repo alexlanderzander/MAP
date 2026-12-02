@@ -17,8 +17,10 @@ const SHARD_CACHE_LIMIT := 16 * 1024 * 1024
 @export var instance_budget := 85000
 
 var _tiles: Dictionary = {}
+var _tile_centers: Dictionary = {}
 var _shards: Dictionary = {}
 var _resident: Dictionary = {}
+var _exact_tiles: Dictionary = {}
 var _cache: Dictionary = {}
 var _collision_indexes: Dictionary = {}
 var _active_shapes: Dictionary = {}
@@ -90,6 +92,7 @@ func setup(manifest_path: String, height_sampler: Callable = Callable(),
 			push_error("Berliner Gebäudekatalog enthält eine ungültige Kachel")
 			return false
 		tiles[center] = info
+		_tile_centers[info["id"]] = center
 		box_count += int(info["near"])
 	if tiles.is_empty() or box_count <= 0:
 		return false
@@ -148,12 +151,28 @@ func stats() -> Dictionary:
 	var total := 0
 	var near := 0
 	for entry: Dictionary in _resident.values():
-		total += int(entry["count"])
+		if entry["node"].visible:
+			total += int(entry["count"])
 		near += int(entry["level"] == "near")
 	return {"city_tiles": _tiles.size(), "city_buildings": _manifest_instances,
 		"near_tiles": near, "far_tiles": _resident.size() - near,
 		"visible_instances": total, "colliders": _active_shapes.size(),
-		"cached_bytes": _cache_bytes, "pending_tiles": _tasks.size(), "failed_loads": _failures}
+		"cached_bytes": _cache_bytes, "pending_tiles": _tasks.size(), "failed_loads": _failures,
+		"exact_tiles": _exact_tiles.size()}
+
+
+func set_tile_exact(tile_id: String, enabled: bool) -> void:
+	# Precise visuals replace the proxy mesh after streaming, while proxy shapes
+	# still provide local physics and the hidden mesh remains available as fallback.
+	if not _tile_centers.has(tile_id):
+		return
+	var center: Vector2i = _tile_centers[tile_id]
+	if enabled:
+		_exact_tiles[center] = true
+	else:
+		_exact_tiles.erase(center)
+	if _resident.has(center):
+		_resident[center]["node"].visible = not enabled
 
 
 func blocked_at(x: float, z: float, radius: float = 0.45) -> bool:
@@ -280,6 +299,7 @@ func _mount_next() -> void:
 	node.name = String(_tiles[center]["id"])
 	node.position = Vector3(center.x, 0, center.y)
 	node.multimesh = instances
+	node.visible = not _exact_tiles.has(center)
 	if level == "far":
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)

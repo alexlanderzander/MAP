@@ -24,6 +24,7 @@ var _bridge_materials: Dictionary = {}
 var _bridge_road_vertices: Dictionary = {}
 var _approach_triangles := PackedVector3Array()
 var _shell_materials: Dictionary = {}
+var _detail_textures: Dictionary = {}
 var _footprints: Array[PackedVector2Array] = []
 var _footprint_bounds: Array[Rect2] = []
 var _footprint_cells: Dictionary = {}
@@ -85,7 +86,8 @@ func _face_triangles(points: Array, faces: Array) -> PackedVector3Array:
 	return triangles
 
 
-func _add_surface(mesh: ArrayMesh, triangles: PackedVector3Array, material: Material, with_uv: bool) -> void:
+func _add_surface(mesh: ArrayMesh, triangles: PackedVector3Array, material: Material,
+		with_uv: bool, supplied_uvs := PackedVector2Array()) -> void:
 	var normals := PackedVector3Array()
 	var uv := PackedVector2Array()
 	for index in range(0, triangles.size(), 3):
@@ -110,6 +112,8 @@ func _add_surface(mesh: ArrayMesh, triangles: PackedVector3Array, material: Mate
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	if with_uv:
 		arrays[Mesh.ARRAY_TEX_UV] = uv
+	elif not supplied_uvs.is_empty():
+		arrays[Mesh.ARRAY_TEX_UV] = supplied_uvs
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(mesh.get_surface_count() - 1, material)
 
@@ -259,15 +263,101 @@ func _shell_material(rgba: Array) -> StandardMaterial3D:
 	return _shell_materials[color]
 
 
+func _detail_material(file: String, repeated: bool) -> StandardMaterial3D:
+	if file.is_empty():
+		return null
+	if not _detail_textures.has(file):
+		var path := DATA_ROOT + "building_textures/" + file
+		var material: StandardMaterial3D = null
+		if ResourceLoader.exists(path):
+			material = StandardMaterial3D.new()
+			material.resource_name = file
+			material.roughness = 0.86
+			material.albedo_texture = load(path) as Texture2D
+			material.texture_repeat = repeated
+		_detail_textures[file] = material
+	return _detail_textures[file]
+
+
+func _roof_uvs(points: Array[Vector3], offset: Vector2, scale: Vector2) -> PackedVector2Array:
+	var uvs := PackedVector2Array()
+	for point: Vector3 in points:
+		# Godot's negative north and top-left image origin make v increase towards the south.
+		var uv := offset + Vector2(point.x, point.z) * scale
+		if not Rect2(-0.00001, -0.00001, 1.00002, 1.00002).has_point(uv):
+			return PackedVector2Array()
+		uvs.append(uv.clamp(Vector2.ZERO, Vector2.ONE))
+	if absf((uvs[1] - uvs[0]).cross(uvs[2] - uvs[0])) <= 0.0000000001:
+		return PackedVector2Array()
+	return uvs
+
+
+func _building_uvs(points: Array[Vector3], normal: Vector3, metres_u: float, metres_v: float) -> PackedVector2Array:
+	# Project in the face plane. Vertical roofs and façades cannot collapse into a line.
+	var tangent := normal.cross(Vector3.UP)
+	if tangent.length_squared() < 0.03:
+		tangent = Vector3.RIGHT - normal.x * normal
+	tangent = tangent.normalized()
+	var up := tangent.cross(normal)
+	var uvs := PackedVector2Array()
+	for point: Vector3 in points:
+		uvs.append(Vector2(point.dot(tangent) / metres_u, -point.dot(up) / metres_v))
+	return uvs
+
+
 func _add_building(data: Dictionary) -> void:
 	var body := _add_body(data)
 	body.set_meta("city_gml_id", data["cityGmlId"])
 	var mesh := ArrayMesh.new()
 	var shell := PackedVector3Array()
+	var materials: Dictionary = {}
+	var wall_file: String = data.get("wallMaterial", "")
+	var fallback_roof: String = data.get("roofMaterial", "")
+	var roof: Dictionary = data.get("roofAtlas", {})
+	var photo := _detail_material(roof.get("file", ""), false)
+	var photo_offset := Vector2.ZERO
+	var photo_scale := Vector2.ZERO
+	if photo != null:
+		var bounds: Array = roof["bounds"]
+		var origin: Array = data["originUtm"]
+		var width := float(bounds[2]) - float(bounds[0])
+		var depth := float(bounds[3]) - float(bounds[1])
+		photo_scale = Vector2(1.0 / width, 1.0 / depth)
+		photo_offset = Vector2((float(origin[0]) - float(bounds[0])) / width,
+			(float(bounds[3]) - float(origin[1])) / depth)
 	for surface: Dictionary in data["visualSurfaces"]:
 		var triangles := _face_triangles(surface["vertices"], surface["faces"])
-		_add_surface(mesh, triangles, _shell_material(surface["color"]), false)
 		shell.append_array(triangles)
+		var rgba: Array = surface["color"]
+		var is_roof := is_equal_approx(float(rgba[0]), 0.38)
+		var is_wall := is_equal_approx(float(rgba[0]), 0.66)
+		var pattern := "masonry" if not wall_file.is_empty() else ""
+		if is_roof:
+			pattern = fallback_roof
+		elif is_wall:
+			pattern = wall_file
+		var palette := _detail_material("berlin_%s_co.png" % pattern if not pattern.is_empty() else "", true)
+		var fallback := palette if palette != null else _shell_material(rgba)
+		var scale_u := 3.3 if is_roof else 2.8 if pattern == "masonry" else 5.6
+		var scale_v := 5.2 if is_roof else 2.8 if pattern == "masonry" else float(data.get("floorHeightMetres", 3.3)) * 2.0
+		for i in range(0, triangles.size(), 3):
+			var points: Array[Vector3] = [triangles[i], triangles[i + 1], triangles[i + 2]]
+			var normal := (points[2] - points[0]).cross(points[1] - points[0]).normalized()
+			var material := fallback
+			var uvs := PackedVector2Array()
+			if is_roof and photo != null and normal.y >= 0.35:
+				uvs = _roof_uvs(points, photo_offset, photo_scale)
+				if not uvs.is_empty():
+					material = photo
+			if uvs.is_empty() and palette != null:
+				uvs = _building_uvs(points, normal, scale_u, scale_v)
+			if not materials.has(material):
+				materials[material] = {"points": [], "uvs": []}
+			materials[material]["points"].append_array(points)
+			materials[material]["uvs"].append_array(uvs)
+	for material: StandardMaterial3D in materials:
+		var batch: Dictionary = materials[material]
+		_add_surface(mesh, PackedVector3Array(batch["points"]), material, false, PackedVector2Array(batch["uvs"]))
 	_add_render(body, mesh)
 	_add_concave(body, shell, "Lod2Shell")
 

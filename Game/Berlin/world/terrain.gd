@@ -15,21 +15,48 @@ const WEST := -23500.0
 const NORTH := -24652.0
 const TILE_DIRECTORY := "res://assets/terrain"
 const WORLD_BOUNDS := Rect2(WEST, NORTH, TILE_METRES * TILE_COUNT, TILE_METRES * TILE_COUNT)
+const SPREE_PHOTO := preload("res://assets/spree/truedop-2025.jpg")
+const SPREE_PHOTO_BOUNDS := Rect2(-540.0, 20.0, 480.0, 400.0)
+const SPREE_PHOTO_SHADER := """
+shader_type spatial;
+
+uniform sampler2D base_photo : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D detail_photo : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec2 photo_corner;
+uniform vec2 photo_size;
+varying vec2 world_xz;
+
+void vertex() {
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+
+void fragment() {
+	vec2 p = world_xz - photo_corner;
+	vec2 edge = min(p, photo_size - p);
+	float blend = smoothstep(0.0, 16.0, min(edge.x, edge.y));
+	ALBEDO = mix(texture(base_photo, UV).rgb, texture(detail_photo, p / photo_size).rgb, blend);
+	ROUGHNESS = 1.0;
+}
+"""
 
 var _center := Vector2i(-200, -200)
 var _active: Dictionary = {}
 var _cache: Dictionary = {}
 var _cache_order: Array[Vector2i] = []
+var _bed_vertices: Array = []
 var _pending: Array[Vector2i] = []
 var _wood: CylinderMesh
 var _canopy: Array[Mesh] = []
+var _photo_overlay := Shader.new()
 
 
-func setup() -> bool:
+func setup(bed_vertices: Array = []) -> bool:
 	var manifest = JSON.parse_string(FileAccess.get_file_as_string(TILE_DIRECTORY + "/manifest.json"))
 	if not manifest is Dictionary or manifest.get("tilesPerSide") != TILE_COUNT:
 		push_error("Die Berliner Geländedaten fehlen oder sind ungültig.")
 		return false
+	_bed_vertices = bed_vertices
+	_photo_overlay.code = SPREE_PHOTO_SHADER
 	_create_tree_meshes()
 	return true
 
@@ -60,6 +87,13 @@ func _read(key: Vector2i) -> PackedByteArray:
 	if HEADER_BYTES + HEIGHT_BYTES + jpeg_size + tree_count * 6 != data.size():
 		push_error("Beschädigte Geländekachel " + path)
 		return PackedByteArray()
+	var start := key * CELLS
+	for vertex: Array in _bed_vertices:
+		var i := int(vertex[0]) - start.x
+		var j := int(vertex[1]) - start.y
+		if i >= 0 and i <= CELLS and j >= 0 and j <= CELLS:
+			var offset := HEADER_BYTES + 2 * (j * SAMPLES + i)
+			data.encode_u16(offset, mini(data.decode_u16(offset), roundi(float(vertex[2]) * 100.0)))
 	_cache[key] = data
 	_cache_order.append(key)
 	if _cache_order.size() > 84:
@@ -197,14 +231,14 @@ func _add_tile(key: Vector2i, near: bool) -> void:
 	var jpg_start := HEADER_BYTES + HEIGHT_BYTES
 	var jpeg_size := data.decode_u32(4)
 	var image := Image.new()
-	var material := StandardMaterial3D.new()
-	material.roughness = 1.0
 	if image.load_jpg_from_buffer(data.slice(jpg_start, jpg_start + jpeg_size)) == OK:
 		image.generate_mipmaps()
-		material.albedo_texture = ImageTexture.create_from_image(image)
+		instance.material_override = _tile_material(corner, ImageTexture.create_from_image(image))
 	else:
+		var material := StandardMaterial3D.new()
 		material.albedo_color = Color("#777d5d")
-	instance.material_override = material
+		material.roughness = 1.0
+		instance.material_override = material
 	if near:
 		var body := StaticBody3D.new()
 		body.name = "Ground"
@@ -218,6 +252,21 @@ func _add_tile(key: Vector2i, near: bool) -> void:
 		root.add_child(body)
 		_add_trees(root, data, jpg_start + jpeg_size)
 	_active[key] = {"node": root, "near": near}
+
+
+func _tile_material(corner: Vector2, base_photo: Texture2D) -> Material:
+	if Rect2(corner, Vector2.ONE * TILE_METRES).intersects(SPREE_PHOTO_BOUNDS):
+		var overlay := ShaderMaterial.new()
+		overlay.shader = _photo_overlay
+		overlay.set_shader_parameter("base_photo", base_photo)
+		overlay.set_shader_parameter("detail_photo", SPREE_PHOTO)
+		overlay.set_shader_parameter("photo_corner", SPREE_PHOTO_BOUNDS.position)
+		overlay.set_shader_parameter("photo_size", SPREE_PHOTO_BOUNDS.size)
+		return overlay
+	var material := StandardMaterial3D.new()
+	material.roughness = 1.0
+	material.albedo_texture = base_photo
+	return material
 
 
 func _create_tree_meshes() -> void:
