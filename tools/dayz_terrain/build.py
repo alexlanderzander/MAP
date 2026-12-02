@@ -293,18 +293,27 @@ def template_library(samples, out):
     ET.ElementTree(library).write(out / "BerlinFull.tml", encoding="utf-8", xml_declaration=True)
 
 
-def world_names(district_geometries, area, out):
+def district_name_records(district_geometries, area):
     west, south, _, _ = area["bbox"]
-    classes = []
+    records = []
     for index, (name, geometry) in enumerate(sorted(district_geometries.items())):
         point = geometry.PointOnSurface()
-        # Terrain Builder uses X/northing for 2D labels, the same as the DayZ X/Z map.
+        # CfgWorlds Names uses DayZ X/Z, measured from the UTM origin of the map.
+        records.append({"id": f"district{index:02d}", "name": name, "type": "City", "group": "district",
+                        "position": [round(point.GetX() - west, 2), round(point.GetY() - south, 2)]})
+    return records
+
+
+def write_world_names(path, records):
+    classes = []
+    for entry in records:
+        x, z = entry["position"]
+        name = json.dumps(entry["name"], ensure_ascii=False)
         classes.append(
-            f'class district{index:02d}\n{{\n    name = "{name}";\n'
-            f'    position[] = {{{point.GetX() - west:.2f}, {point.GetY() - south:.2f}}};\n'
-            '    type = "NameCity";\n    radiusA = 500;\n    radiusB = 500;\n};\n'
+            f'class {entry["id"]}\n{{\n    name = {name};\n'
+            f'    position[] = {{{x:.2f}, {z:.2f}}};\n    type = "{entry["type"]}";\n}};\n'
         )
-    (out / "cfgNames.hpp").write_text("\n".join(classes), encoding="utf-8")
+    path.write_text("\n".join(classes), encoding="utf-8")
 
 
 def polygon_rings(geometry):
@@ -388,7 +397,7 @@ def build(args, out, temp):
     print("Placing native DayZ building and forest templates", flush=True)
     building_count, tree_count = placements(source, out, area, classes, heights)
     addon = assets(out, args.samples)
-    world_names(boroughs, area, addon)
+    write_world_names(addon / "cfgNames.hpp", district_name_records(boroughs, area))
     overview(out, classes, heights, city, boroughs, area)
     left, right, bottom, top = city.GetEnvelope()
     manifest = {

@@ -20,6 +20,10 @@ Ergänze `--textures <Ordner>` um das Luftbildpaket zu verwenden. Der Ordner ent
 py -3 .\NativeBuild\build_berlin.py stage --terrain .\TerrainBuilder --work-drive P:\ --pilot .\Pilot --textures .\Textures\16K
 ```
 
+Ergänze `--labels .\Wayfinding` für die optionalen Kartennamen. Der Ordner enthält `cfgNames.hpp` und `labels.json` mit Positions- und Quellenangaben. Der Helfer setzt die geprüfte Beschriftung in die Addon-Quellen für die native DayZ-2D-Karte ein. [Kartenbeschriftung](../native_labels/README.md)
+
+Ergänze `--bridge .\Bridge` für die südliche Monbijoubrücke. Der Helfer prüft P3D, Texturen, Kartenrahmen, absolute Position und Template-Zuordnung. Er legt das Modell unter `P:\riffy\berlinfull\models\bridge` und die Importdateien unter `P:\riffy\berlinfull_import\bridge` ab. Beim Packen müssen die deklarierten Brückendateien im PBO enthalten sein. [Monbijoubrücke und Prüfung](../native_bridge/README.md)
+
 Wähle die beiden Bilder aus derselben Variante. Das Luftbildpaket mit 16.384 × 16.384 Pixeln entspricht 3 m/Pixel. Das Paket mit 8192 × 8192 Pixeln entspricht 6 m/Pixel und eignet sich als Ausweichoption, wenn Terrain Builder beim größeren Paar an die Speichergrenze kommt. Prüfe mit der aktuellen DayZ-Tools-Version die Randkacheln, Übergänge und generierten Layer. [DayZ-Patchnotes zu Terrain Builder](https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes)
 
 ### Mapframe und WRP
@@ -27,7 +31,7 @@ Wähle die beiden Bilder aus derselben Variante. Das Luftbildpaket mit 16.384 ×
 1. Speichere das Terrain-Builder-Projekt in `P:\riffy\berlinfull_import`. Importiere dort Höhenraster, Satellitenbild und Maske mit dem Mapframe bei Ost 200.000 m und Nord 0 m. Das Gelände misst 49.152 × 49.152 m bei 4096 × 4096 Höhenzellen à 12 m. Stelle die Bildgröße und Auflösung nach `textureGrid` im Importmanifest ein. Verwende zunächst Texturlayer von 48 m, Satellitenkacheln von 1024 px und einen gewünschten Overlap von 16 px. Kontrolliere den von Terrain Builder berechneten tatsächlichen Overlap.
 2. Generiere die Layer aus `P:\riffy\berlinfull\source\layers.cfg` in `P:\riffy\berlinfull\data\layers`. Öffne Buldozer, kontrolliere die Geländeauflage und prüfe, ob im Ausgabeordner `.paa` und `.rvmat` vorliegen.
 3. Importiere `BerlinFull.tml` aus `P:\riffy\berlinfull_import`. Für die Grundkarte liegen dort die beiden `objects-*.txt`. Beim Pilotbau verwende für beide Objektlisten den Unterordner `pilot`. Lege anhand von `template-names.csv` die zusätzlichen Terrain-Builder-Templates an. Die Modelle dafür liegen in `P:\riffy\berlinfull\models\pilot`. Importiere anschließend zusätzlich `pilot\terrain-builder-pilot.txt`. Wähle **Absolute** als Höhe für alle Objektlisten.
-4. Überprüfe die importierten Objekte und exportiere das WRP nach `P:\riffy\berlinfull\berlinfull.wrp`.
+4. Lege beim Brückenbau das Template aus `bridge\template-names.csv` an und importiere `bridge\terrain-builder-bridge.txt` mit **Absolute**. Überprüfe die Rampenübergänge und exportiere das WRP nach `P:\riffy\berlinfull\berlinfull.wrp`.
 
 Das Staging erwartet neue Zielordner. Bereits vorhandene Terrain-Builder-Projekte können direkt ab dem WRP-Export weiterverwendet werden. [Terrain Builder und Buldozer](https://community.bistudio.com/wiki/DayZ:Buldozer_for_Terrain_Builder)
 

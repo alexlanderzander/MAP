@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path, PureWindowsPath
 import re
 import shutil
@@ -59,6 +60,14 @@ def copy_files(source, dest, files):
         shutil.copyfile(require_file(source / name), target)
 
 
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def validate_addon(addon):
     for name in ADDON_FILES:
         require_file(addon / name)
@@ -107,12 +116,12 @@ def stage_textures(textures, imports, manifest):
     (imports / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def load_pilot_metadata(manifest):
+def load_model_metadata(manifest):
     if not manifest.exists():
         return {}
     metadata = json.loads(require_file(manifest).read_text(encoding="utf-8-sig"))
     if not isinstance(metadata, dict):
-        raise BuildError("Die Pilot-Metadaten müssen ein JSON-Objekt sein")
+        raise BuildError(f"Die Modell-Metadaten müssen ein JSON-Objekt sein: {manifest}")
     return metadata
 
 
@@ -143,8 +152,8 @@ def validate_pilot_models(expected, present, location):
                          f"(fehlen: {', '.join(missing) or '–'}, zusätzlich: {', '.join(unexpected) or '–'})")
 
 
-def validate_pilot_templates(path, models):
-    directory = PureWindowsPath(r"P:\riffy\berlinfull\models\pilot")
+def validate_pilot_templates(path, models, model_folder="pilot"):
+    directory = PureWindowsPath(r"P:\riffy\berlinfull\models") / model_folder
     expected = {PureWindowsPath(name).stem: directory / name for name in models}
     seen = set()
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -157,21 +166,76 @@ def validate_pilot_templates(path, models):
         raise BuildError(f"Modellzuordnungen fehlen in {path.name}: {', '.join(sorted(expected.keys() - seen))}")
 
 
-def pilot_texture_files(metadata, models):
-    names = metadata.get("pilotTextures", [])
+def model_texture_files(names, models):
     if not isinstance(names, list) or any(
         not isinstance(name, str) or not re.fullmatch(r"berlin_[a-z0-9_]+_co\.paa", name)
         for name in names
     ) or len(names) != len(set(names)):
-        raise BuildError("Pilottexturen müssen eindeutige PAA-Dateinamen der Form berlin_*_co.paa sein")
+        raise BuildError("Modelltexturen müssen eindeutige PAA-Dateinamen der Form berlin_*_co.paa sein")
     for name in names:
         with require_file(models / name).open("rb") as stream:
             if stream.read(2) != b"\x01\xff":
-                raise BuildError(f"Erwartet wird eine DXT1-Pilottextur: {models / name}")
+                raise BuildError(f"Erwartet wird eine DXT1-Modelltextur: {models / name}")
     return names
 
 
-def stage(terrain, drive, pilot, textures=None):
+def stage_labels(labels, addon, imports, terrain_manifest):
+    metadata = json.loads(require_file(labels / "labels.json").read_text(encoding="utf-8-sig"))
+    if not isinstance(metadata, dict) or any(
+        metadata.get(field) != terrain_manifest.get(field) or metadata.get(field) != value
+        for field, value in BERLIN_FRAME.items()
+    ):
+        raise BuildError("Kartenbeschriftung und Terrain müssen denselben Berlin-Kartenrahmen haben")
+    source = require_file(labels / "cfgNames.hpp")
+    if file_sha256(source) != metadata.get("cfgNamesSha256"):
+        raise BuildError("Prüfsumme der Kartenbeschriftung weicht ab")
+    copy_files(labels, addon, ("cfgNames.hpp",))
+    copy_files(labels, imports / "wayfinding", ("labels.json",))
+
+
+def bridge_model_files(metadata, models):
+    name = metadata.get("name")
+    model = f"{name}.p3d"
+    if (not isinstance(name, str) or not re.fullmatch(r"berlin_[a-z0-9_]+", name)
+            or metadata.get("model") != f"models/{model}"):
+        raise BuildError("Ungültiger Modellname im Brückenpaket")
+    require_file(models / model)
+    return [model, *model_texture_files(metadata.get("textures", []), models)]
+
+
+def stage_bridge(bridge, addon, imports, terrain_manifest):
+    metadata = load_model_metadata(bridge / "manifest.json")
+    if any(metadata.get(field) != terrain_manifest.get(field) or metadata.get(field) != value
+           for field, value in BERLIN_FRAME.items()):
+        raise BuildError("Brücke und Terrain müssen denselben Berlin-Kartenrahmen haben")
+    files = bridge_model_files(metadata, bridge / "models")
+    with (bridge / "models" / files[0]).open("rb") as stream:
+        if stream.read(4) != b"MLOD":
+            raise BuildError("Es wird ein editierbares MLOD-Brückenmodell erwartet")
+    hashes = metadata.get("fileSha256")
+    if not isinstance(hashes, dict) or any(file_sha256(bridge / "models" / name) != hashes.get(name) for name in files):
+        raise BuildError("Prüfsumme für Brückenmodell oder Textur weicht ab")
+    validate_pilot_templates(require_file(bridge / "template-names.csv"), files[:1], "bridge")
+    point = metadata.get("originUtm")
+    if not isinstance(point, list) or len(point) != 3 or not all(
+        type(value) in (float, int) and math.isfinite(value) for value in point
+    ):
+        raise BuildError("Die Brücke muss einen gültigen Ursprung in UTM haben")
+    west, south, east, north = BERLIN_FRAME["bbox"]
+    if not (west < point[0] < east and south < point[1] < north):
+        raise BuildError("Der Brückenursprung liegt außerhalb von BerlinFull")
+    with require_file(bridge / "terrain-builder-bridge.txt").open(encoding="ascii", newline="") as stream:
+        rows = list(csv.reader(stream, delimiter=";"))
+    expected = (point[0] - west + BERLIN_FRAME["terrainBuilderOrigin"][0], point[1] - south,
+                0, 0, 0, 1, point[2])
+    if (len(rows) != 1 or len(rows[0]) != 8 or rows[0][0] != metadata["name"]
+            or not all(math.isclose(float(value), n, abs_tol=0.001) for value, n in zip(rows[0][1:], expected))):
+        raise BuildError("Der Brückenimport muss die absolute Position aus dem Manifest verwenden")
+    copy_files(bridge / "models", addon / "models" / "bridge", files)
+    copy_files(bridge, imports / "bridge", ("manifest.json", "template-names.csv", "terrain-builder-bridge.txt"))
+
+
+def stage(terrain, drive, pilot, textures=None, labels=None, bridge=None):
     if not drive.is_dir():
         raise BuildError(f"Arbeitslaufwerk fehlt: {drive}")
     source_addon = terrain / "addon" / "berlinfull"
@@ -196,12 +260,16 @@ def stage(terrain, drive, pilot, textures=None):
                                                 if name not in ("manifest.json", *TEXTURE_FILES)))
         else:
             copy_files(terrain, staged_imports, IMPORT_FILES)
+        if labels:
+            stage_labels(labels, staged_addon, staged_imports, manifest)
+        if bridge:
+            stage_bridge(bridge, staged_addon, staged_imports, manifest)
         if pilot:
             pilot_import = staged_imports / "pilot"
             copy_files(pilot, pilot_import, PILOT_IMPORT_FILES)
             if (pilot / "manifest.json").exists():
                 copy_files(pilot, pilot_import, ("manifest.json",))
-            pilot_metadata = load_pilot_metadata(pilot_import / "manifest.json")
+            pilot_metadata = load_model_metadata(pilot_import / "manifest.json")
             models = pilot / "models"
             p3d_files = pilot_model_files(models)
             expected_models = declared_pilot_models(pilot_metadata)
@@ -213,7 +281,7 @@ def stage(terrain, drive, pilot, textures=None):
                 validate_pilot_templates(pilot_import / "template-names.csv", expected_models)
             model_destination = staged_addon / "models" / "pilot"
             copy_files(models, model_destination, p3d_files)
-            copy_files(models, model_destination, pilot_texture_files(pilot_metadata, models))
+            copy_files(models, model_destination, model_texture_files(pilot_metadata.get("pilotTextures", []), models))
             for model_config in (models / "model.cfg", pilot / "model.cfg"):
                 if model_config.is_file():
                     shutil.copyfile(require_file(model_config), model_destination / "model.cfg")
@@ -230,8 +298,12 @@ def stage(terrain, drive, pilot, textures=None):
     print(f"Addon: {addon}\nTerrain-Builder-Import: {imports}")
     if textures:
         print(f"Luftbild und Maske: {manifest['textureGrid']} × {manifest['textureGrid']} Pixel")
+    if labels:
+        print(f"Kartenbeschriftung: {addon / 'cfgNames.hpp'}")
     if pilot:
         print(f"Ersatzlisten und Mengenabgleich für den Pilotbereich: {imports / 'pilot'}")
+    if bridge:
+        print(f"Brückenimport: {imports / 'bridge'}")
 
 
 def find_tool(tools, *parts):
@@ -285,7 +357,7 @@ def read_pbo_string(stream):
         value.extend(char)
 
 
-def check_pbo(path, pilot, pilot_textures=(), expected_models=None):
+def check_pbo(path, pilot, pilot_textures=(), expected_models=None, bridge_files=()):
     # Only the small metadata and file directory are read into memory.
     with path.open("rb") as stream:
         if stream.read(1) != b"\x00":
@@ -337,6 +409,9 @@ def check_pbo(path, pilot, pilot_textures=(), expected_models=None):
         for name in pilot_textures:
             if not members.get(f"models/pilot/{name}".encode("ascii"), (0, 0, 0))[2]:
                 raise BuildError(f"PBO: Pilottextur fehlt: {name}")
+        for name in bridge_files:
+            if not members.get(f"models/bridge/{name}".encode("ascii"), (0, 0, 0))[2]:
+                raise BuildError(f"PBO: Brückenmodell oder Textur fehlt: {name}")
         offset, method, _ = members[b"berlinfull.wrp"]
         if method == 0:
             stream.seek(offset, 1)
@@ -351,13 +426,18 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
     addon = drive / "riffy" / "berlinfull"
     validate_addon(addon)
     pilot_models = addon / "models" / "pilot"
-    pilot_metadata = load_pilot_metadata(drive / "riffy" / "berlinfull_import" / "pilot" / "manifest.json")
+    import_dir = drive / "riffy" / "berlinfull_import"
+    pilot_metadata = load_model_metadata(import_dir / "pilot" / "manifest.json")
     expected_models = declared_pilot_models(pilot_metadata)
     if expected_models is not None:
         validate_pilot_models(expected_models, pilot_model_files(pilot_models), pilot_models)
         for name in expected_models:
             require_file(pilot_models / name)
-    pilot_textures = pilot_texture_files(pilot_metadata, pilot_models)
+    pilot_textures = model_texture_files(pilot_metadata.get("pilotTextures", []), pilot_models)
+    bridge_manifest = import_dir / "bridge" / "manifest.json"
+    bridge_files = ()
+    if bridge_manifest.is_file():
+        bridge_files = bridge_model_files(load_model_metadata(bridge_manifest), addon / "models" / "bridge")
     if addon.resolve() in out.resolve().parents:
         raise BuildError("Die Ausgabe muss außerhalb des Addon-Quellordners liegen")
     if existing_pbo:
@@ -400,7 +480,7 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
             includes.write_text("*.paa", encoding="ascii")
             run_tool(packer, (addon, pbo_dir, f"-prefix={PREFIX}", f"-project={drive}",
                               f"-temp={cache}", f"-include={includes}"))
-        check_pbo(require_file(pbo), pilot_models.is_dir(), pilot_textures, expected_models)
+        check_pbo(require_file(pbo), pilot_models.is_dir(), pilot_textures, expected_models, bridge_files)
         run_tool(signer, (private_key, pbo))
         signatures = list(pbo_dir.glob("berlinfull.pbo.*.bisign"))
         if len(signatures) != 1:
@@ -427,6 +507,8 @@ def arguments():
     stage_parser.add_argument("--work-drive", required=True, type=Path)
     stage_parser.add_argument("--pilot", type=Path)
     stage_parser.add_argument("--textures", type=Path, help="Luftbildpaket mit PNG-Paar und photoreal.json")
+    stage_parser.add_argument("--labels", type=Path, help="Kartenbeschriftung mit cfgNames.hpp und labels.json")
+    stage_parser.add_argument("--bridge", type=Path, help="Importpaket der Monbijoubrücke mit Modell und Objektliste")
     key_parser = commands.add_parser("keygen", help="Neues lokales Schlüsselpaar anlegen")
     key_parser.add_argument("--tools", required=True, type=Path)
     key_parser.add_argument("--out", required=True, type=Path)
@@ -446,7 +528,8 @@ def main():
     try:
         if args.command == "stage":
             stage(args.terrain.absolute(), args.work_drive.absolute(), args.pilot and args.pilot.absolute(),
-                  args.textures and args.textures.absolute())
+                  args.textures and args.textures.absolute(), args.labels and args.labels.absolute(),
+                  args.bridge and args.bridge.absolute())
         elif args.command == "keygen":
             keygen(args.tools.absolute(), args.out.absolute(), args.name)
         else:

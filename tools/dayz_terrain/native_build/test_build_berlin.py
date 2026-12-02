@@ -123,6 +123,58 @@ class BerlinBuildTest(unittest.TestCase):
         with self.assertRaisesRegex(berlin.BuildError, "existiert bereits"):
             berlin.stage(self.source, self.drive, None)
 
+    def test_optional_location_labels_replace_only_the_staged_include(self):
+        labels = self.root / "Wayfinding"
+        contents = b'class district00 { name = "Mitte"; position[] = {20000, 25000}; type = "City"; };'
+        write(labels / "cfgNames.hpp", contents)
+        metadata = {**berlin.BERLIN_FRAME, "cfgNamesSha256": hashlib.sha256(contents).hexdigest()}
+        write(labels / "labels.json", json.dumps({**metadata, "world": "wrong"}).encode())
+        with self.assertRaisesRegex(berlin.BuildError, "Berlin-Kartenrahmen"):
+            berlin.stage(self.source, self.drive, None, labels=labels)
+        self.assertFalse(self.addon.exists())
+        self.assertFalse(self.imports.exists())
+        write(labels / "labels.json", json.dumps(metadata).encode())
+        berlin.stage(self.source, self.drive, None, labels=labels)
+        self.assertEqual((self.addon / "cfgNames.hpp").read_bytes(), contents)
+        self.assertEqual((self.source / "addon/berlinfull/cfgNames.hpp").read_bytes(), b"test fixture")
+        self.assertEqual(json.loads((self.imports / "wayfinding/labels.json").read_text()), metadata)
+
+    def test_bridge_stage_and_pbo_match_the_declared_source(self):
+        bridge = self.root / "Bridge"
+        name = "berlin_monbijou_sued"
+        model = f"{name}.p3d"
+        texture = "berlin_bridge_stone_co.paa"
+        assets = {model: b"MLOD bridge fixture", texture: b"\x01\xffDXT1 bridge texture"}
+        for filename, payload in assets.items():
+            write(bridge / "models" / filename, payload)
+        metadata = {**berlin.BERLIN_FRAME, "name": name, "model": f"models/{model}",
+                    "originUtm": [391014, 5820300, 36.43], "textures": [texture],
+                    "fileSha256": {file: hashlib.sha256(data).hexdigest() for file, data in assets.items()}}
+        write(bridge / "manifest.json", json.dumps(metadata).encode())
+        write(bridge / "template-names.csv",
+              f"template,work_drive_model\n{name},P:\\riffy\\berlinfull\\models\\bridge\\{model}\n".encode())
+        placement = f'"{name}";223014;24300;0;0;0;1;36.430\n'.encode()
+        write(bridge / "terrain-builder-bridge.txt", placement.replace(b"36.430", b"0"))
+        with self.assertRaisesRegex(berlin.BuildError, "absolute Position"):
+            berlin.stage(self.source, self.drive, None, bridge=bridge)
+        self.assertFalse(self.addon.exists())
+        write(bridge / "terrain-builder-bridge.txt", placement)
+        write(bridge / "models" / model, b"MLOD mismatched bridge")
+        with self.assertRaisesRegex(berlin.BuildError, "Prüfsumme"):
+            berlin.stage(self.source, self.drive, None, bridge=bridge)
+        write(bridge / "models" / model, assets[model])
+        berlin.stage(self.source, self.drive, None, bridge=bridge)
+        self.assertEqual((self.imports / "bridge/terrain-builder-bridge.txt").read_bytes(), placement)
+        self.assertEqual((self.addon / "models/bridge" / texture).read_bytes(), assets[texture])
+        pbo = self.root / "berlinfull.pbo"
+        extra = {f"models\\bridge\\{model}".encode(): b"compiled bridge fixture"}
+        write(pbo, pbo_bytes(extra=extra))
+        with self.assertRaisesRegex(berlin.BuildError, "Brückenmodell oder Textur fehlt"):
+            berlin.check_pbo(pbo, False, bridge_files=assets)
+        extra[f"models\\bridge\\{texture}".encode()] = assets[texture]
+        write(pbo, pbo_bytes(extra=extra))
+        berlin.check_pbo(pbo, False, bridge_files=assets)
+
     def test_stage_optional_pilot_uses_separate_replacement_files(self):
         pilot = self.root / "Pilot"
         for name in berlin.PILOT_IMPORT_FILES:

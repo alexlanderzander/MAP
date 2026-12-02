@@ -24,6 +24,8 @@ Ein optionaler Import ergänzt amtliche Luftbilder für den gesamten Kartenrahme
 
 Die erweiterte Pilotvariante ergänzt sieben Standorte in Mitte mit georeferenzierten LoD2-Modellen und Dachtexturen aus amtlichen Sommerluftbildern. Für den Bereich am Monbijoupark gibt es einen getrennten Spree-Piloten mit Querprofilen und DayZDiag-Prüfpunkten. [Wahrzeichen-Pilot](../tools/dayz_terrain/native_landmarks/README.md) · [Spree-Pilot](../tools/dayz_terrain/native_water/README.md)
 
+Die südliche Monbijoubrücke steht als editierbares P3D mit begehbarer Roadway-Fläche und georeferenzierten Anschlüssen bereit. Ein optionales natives Kartenpaket ergänzt 22 Orientierungspunkte zu den zwölf Bezirksnamen. [Monbijoubrücke](../tools/dayz_terrain/native_bridge/README.md) · [Kartenbeschriftung](../tools/dayz_terrain/native_labels/README.md)
+
 ## Quelldaten und Export
 
 Benötigt werden Python 3.11+, GDAL mit Python-Bindings und dem OSM-Treiber, NumPy, Pillow und die Schrift DejaVu Sans. Der GLB-Export und die Blender-Datei verwenden Blender 4.3.2.
