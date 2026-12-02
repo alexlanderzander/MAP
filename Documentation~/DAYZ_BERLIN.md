@@ -16,6 +16,8 @@ Der Prototyp verwendet amtliche Geländehöhen, OSM-Flächen und aus Gebäudegru
 
 Für den Aufbau von eigenen Gebäudemodellen gibt es georeferenzierte Blender- und glTF-Exporte aus Berlins amtlichen CityGML-Daten. [Berlin LoD2](LOD2_BERLIN.md)
 
+Zwölf Pilotgebäude rund um die Riffy-Sektoren stehen als Blender- und editierbare P3D-Quellen mit konvexen Kollisionskomponenten bereit. [Gebäudemodelle und Platzierungsprüfung](../tools/dayz_terrain/dayz_assets/README.md)
+
 ## Quelldaten und Export
 
 Benötigt werden Python 3.11+, GDAL mit Python-Bindings und dem OSM-Treiber, NumPy, Pillow und die Schrift DejaVu Sans. Der GLB-Export und die Blender-Datei verwenden Blender 4.3.2.
