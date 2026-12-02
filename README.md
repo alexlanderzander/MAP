@@ -2,6 +2,8 @@
 
 A storage-conscious **1:1-scale Berlin open world** for Unity. The project now has two coordinated layers: a tiny semantic/gameplay representation and an optional exact-source visual layer built from the official textured Berlin 3D mesh.
 
+The [Berlin DayZ terrain workflow](Documentation~/DAYZ_BERLIN.md) builds a separate full-city source export for DayZ Terrain Builder, with an editable Blender overview and an optional glTF tile.
+
 ## Current milestone: Hackescher Markt v0.4 exact visual mode
 
 The validation area is a tile-aligned **1 km × 1 km around Hackescher Markt, Berlin-Mitte**. `1 Unity unit = 1 metre`; coordinates are tied to `EPSG:25833` and translated around a local origin at E 391500 / N 5820500 for floating-point precision.

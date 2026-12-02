@@ -1,0 +1,26 @@
+{
+  "id": "berlin-full-dayz",
+  "name": "Berlin",
+  "world": "berlinfull",
+  "crs": "EPSG:25833",
+  "bbox": [368000, 5796000, 417152, 5845152],
+  "terrainGrid": 4096,
+  "cellMeters": 12,
+  "textureGrid": 8192,
+  "terrainBuilderOrigin": [200000, 0],
+  "cityBoundaryOsmId": "62422",
+  "districts": [
+    "Charlottenburg-Wilmersdorf",
+    "Friedrichshain-Kreuzberg",
+    "Lichtenberg",
+    "Marzahn-Hellersdorf",
+    "Mitte",
+    "Neukölln",
+    "Pankow",
+    "Reinickendorf",
+    "Spandau",
+    "Steglitz-Zehlendorf",
+    "Tempelhof-Schöneberg",
+    "Treptow-Köpenick"
+  ]
+}
