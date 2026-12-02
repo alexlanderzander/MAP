@@ -99,6 +99,22 @@ class BerlinBuildTest(unittest.TestCase):
             stdout = b"Signature berlinfull.pbo.riffy_berlin.bisign is OK\n"
         return subprocess.CompletedProcess(argv, 0, stdout, b"")
 
+    def expanded_pilot(self):
+        pilot = self.root / "Expanded Pilot"
+        models = [f"berlin_model_{index:02}.p3d" for index in range(15)]
+        texture = "berlin_roof_clay_co.paa"
+        for name in berlin.PILOT_IMPORT_FILES:
+            write(pilot / name)
+        for name in models:
+            write(pilot / "models" / name, b"MLOD fixture")
+        write(pilot / "models" / texture, b"\x01\xffDXT1 fixture")
+        templates = ["template,work_drive_model"]
+        templates.extend(f"{name[:-4]},P:\\riffy\\berlinfull\\models\\pilot\\{name}" for name in models)
+        write(pilot / "template-names.csv", "\n".join(templates).encode())
+        metadata = {"pilotModels": models, "pilotTextures": [texture]}
+        write(pilot / "manifest.json", json.dumps(metadata).encode())
+        return pilot, models, texture
+
     def test_base_stage_keeps_raw_imports_out_of_addon(self):
         berlin.stage(self.source, self.drive, None)
         self.assertEqual((self.imports / "heightmap.asc").read_bytes(), b"test fixture")
@@ -141,6 +157,49 @@ class BerlinBuildTest(unittest.TestCase):
         pbo_contents.update({f"models\\pilot\\{name}".encode(): b"texture fixture" for name in texture_names})
         write(pbo, pbo_bytes(extra=pbo_contents))
         berlin.check_pbo(pbo, True, texture_names)
+
+    def test_expanded_pilot_stages_and_signs_only_the_declared_models(self):
+        pilot, models, texture = self.expanded_pilot()
+        berlin.stage(self.source, self.drive, pilot)
+        self.assertEqual(sorted(path.name for path in (self.addon / "models/pilot").glob("*.p3d")), models)
+        write(self.private)
+        write(self.public)
+        gui_output = self.root / "GUI output" / "berlinfull.pbo"
+        members = {f"models\\pilot\\{name}".encode(): b"compiled fixture" for name in models}
+        members[f"models\\pilot\\{texture}".encode()] = b"texture fixture"
+        replacement = dict(members)
+        del replacement[f"models\\pilot\\{models[0]}".encode()]
+        replacement[b"models\\pilot\\berlin_other.p3d"] = b"unlisted fixture"
+        write(gui_output, pbo_bytes(extra=replacement))
+        with patch.object(berlin.subprocess, "run", side_effect=self.simulate_native_tools) as tools:
+            with self.assertRaisesRegex(berlin.BuildError, "entsprechen nicht pilotModels"):
+                berlin.build(self.drive, self.tools, self.private, self.public, self.dest, gui_output)
+            self.assertEqual(tools.call_count, 0)
+            self.assertFalse(self.dest.exists())
+            write(gui_output, pbo_bytes(extra=members))
+            berlin.build(self.drive, self.tools, self.private, self.public, self.dest, gui_output)
+            self.assertEqual(tools.call_count, 2)
+        self.assertTrue((self.dest / "addons/berlinfull.pbo").is_file())
+
+    def test_expanded_pilot_rejects_bad_manifests_and_template_mapping(self):
+        pilot, models, _ = self.expanded_pilot()
+        templates = (pilot / "template-names.csv").read_bytes()
+        for listed, template_csv, error in (
+            (None, templates, "12 Pilot-Modelle"),
+            ([*models[:-1], "../berlin_outside.p3d"], templates, "eindeutige P3D"),
+            ([*models, models[0]], templates, "eindeutige P3D"),
+            (models[:-1], templates, "entsprechen nicht pilotModels"),
+            (models, templates.replace(b"\\pilot\\", b"\\wrong\\", 1), "Ungültige Modellzuordnung"),
+            (models, b"\n".join(templates.splitlines()[:-1]), "Modellzuordnungen fehlen"),
+        ):
+            with self.subTest(expected_error=error, model_count=listed and len(listed)):
+                metadata = {"pilotModels": listed} if listed is not None else {}
+                write(pilot / "manifest.json", json.dumps(metadata).encode())
+                write(pilot / "template-names.csv", template_csv)
+                with self.assertRaisesRegex(berlin.BuildError, error):
+                    berlin.stage(self.source, self.drive, pilot)
+                self.assertFalse(self.addon.exists())
+                self.assertFalse(self.imports.exists())
 
     def test_failed_stage_leaves_no_partial_addon(self):
         with self.assertRaises(berlin.BuildError):

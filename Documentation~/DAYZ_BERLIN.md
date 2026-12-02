@@ -22,6 +22,8 @@ Die optionale Pilotvariante filtert voraussichtlich überlappende Standardobjekt
 
 Ein optionaler Import ergänzt amtliche Luftbilder für den gesamten Kartenrahmen mit bis zu 16 384 × 16 384 Pixeln. Dazu gibt es eine neue OSM-Materialmaske und detailliertere Oberflächen für die zwölf LoD2-Pilotgebäude. [Fotoreal-Quellen für DayZ Tools](../tools/dayz_terrain/photoreal/README.md)
 
+Die erweiterte Pilotvariante ergänzt sieben Standorte in Mitte mit georeferenzierten LoD2-Modellen und Dachtexturen aus amtlichen Sommerluftbildern. Für den Bereich am Monbijoupark gibt es einen getrennten Spree-Piloten mit Querprofilen und DayZDiag-Prüfpunkten. [Wahrzeichen-Pilot](../tools/dayz_terrain/native_landmarks/README.md) · [Spree-Pilot](../tools/dayz_terrain/native_water/README.md)
+
 ## Quelldaten und Export
 
 Benötigt werden Python 3.11+, GDAL mit Python-Bindings und dem OSM-Treiber, NumPy, Pillow und die Schrift DejaVu Sans. Der GLB-Export und die Blender-Datei verwenden Blender 4.3.2.

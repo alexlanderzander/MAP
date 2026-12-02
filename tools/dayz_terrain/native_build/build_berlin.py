@@ -2,9 +2,10 @@
 """Stage BerlinFull sources and package the exported world with official DayZ Tools."""
 
 import argparse
+import csv
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import struct
@@ -32,6 +33,7 @@ PILOT_IMPORT_FILES = (
     "objects-buildings.txt", "objects-trees.txt", "terrain-builder-pilot.txt",
     "template-names.csv", "removed-objects.csv",
 )
+LEGACY_PILOT_MODEL_COUNT = 12
 LAYERS = "data/layers"
 
 
@@ -105,12 +107,57 @@ def stage_textures(textures, imports, manifest):
     (imports / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def pilot_texture_files(manifest, models):
-    if not manifest.is_file():
-        return []
+def load_pilot_metadata(manifest):
+    if not manifest.exists():
+        return {}
     metadata = json.loads(require_file(manifest).read_text(encoding="utf-8-sig"))
     if not isinstance(metadata, dict):
         raise BuildError("Die Pilot-Metadaten müssen ein JSON-Objekt sein")
+    return metadata
+
+
+def declared_pilot_models(metadata):
+    if "pilotModels" not in metadata:
+        return None
+    names = metadata["pilotModels"]
+    if not isinstance(names, list) or not names or any(
+        not isinstance(name, str) or not re.fullmatch(r"berlin_[a-z0-9_]+\.p3d", name)
+        for name in names
+    ) or len(names) != len(set(names)):
+        raise BuildError("pilotModels muss eindeutige P3D-Dateinamen der Form berlin_*.p3d enthalten")
+    return names
+
+
+def pilot_model_files(directory):
+    if not directory.is_dir():
+        return []
+    return sorted(path.name for path in directory.iterdir() if path.suffix.lower() == ".p3d")
+
+
+def validate_pilot_models(expected, present, location):
+    expected, present = set(expected), set(present)
+    missing = sorted(expected - present)
+    unexpected = sorted(present - expected)
+    if missing or unexpected:
+        raise BuildError(f"{location}: Pilotmodelle entsprechen nicht pilotModels "
+                         f"(fehlen: {', '.join(missing) or '–'}, zusätzlich: {', '.join(unexpected) or '–'})")
+
+
+def validate_pilot_templates(path, models):
+    directory = PureWindowsPath(r"P:\riffy\berlinfull\models\pilot")
+    expected = {PureWindowsPath(name).stem: directory / name for name in models}
+    seen = set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            name, model_path = row.get("template"), row.get("work_drive_model")
+            if name in seen or name not in expected or not model_path or PureWindowsPath(model_path) != expected[name]:
+                raise BuildError(f"Ungültige Modellzuordnung in {path.name}: {name!r}")
+            seen.add(name)
+    if seen != expected.keys():
+        raise BuildError(f"Modellzuordnungen fehlen in {path.name}: {', '.join(sorted(expected.keys() - seen))}")
+
+
+def pilot_texture_files(metadata, models):
     names = metadata.get("pilotTextures", [])
     if not isinstance(names, list) or any(
         not isinstance(name, str) or not re.fullmatch(r"berlin_[a-z0-9_]+_co\.paa", name)
@@ -154,13 +201,19 @@ def stage(terrain, drive, pilot, textures=None):
             copy_files(pilot, pilot_import, PILOT_IMPORT_FILES)
             if (pilot / "manifest.json").exists():
                 copy_files(pilot, pilot_import, ("manifest.json",))
+            pilot_metadata = load_pilot_metadata(pilot_import / "manifest.json")
             models = pilot / "models"
-            p3d_files = sorted(p.name for p in models.glob("*.p3d"))
-            if len(p3d_files) != 12:
-                raise BuildError(f"Es werden 12 Pilot-Modelle erwartet: {models}")
+            p3d_files = pilot_model_files(models)
+            expected_models = declared_pilot_models(pilot_metadata)
+            if expected_models is None:
+                if len(p3d_files) != LEGACY_PILOT_MODEL_COUNT:
+                    raise BuildError(f"Es werden {LEGACY_PILOT_MODEL_COUNT} Pilot-Modelle erwartet: {models}")
+            else:
+                validate_pilot_models(expected_models, p3d_files, models)
+                validate_pilot_templates(pilot_import / "template-names.csv", expected_models)
             model_destination = staged_addon / "models" / "pilot"
             copy_files(models, model_destination, p3d_files)
-            copy_files(models, model_destination, pilot_texture_files(pilot / "manifest.json", models))
+            copy_files(models, model_destination, pilot_texture_files(pilot_metadata, models))
             for model_config in (models / "model.cfg", pilot / "model.cfg"):
                 if model_config.is_file():
                     shutil.copyfile(require_file(model_config), model_destination / "model.cfg")
@@ -232,7 +285,7 @@ def read_pbo_string(stream):
         value.extend(char)
 
 
-def check_pbo(path, pilot, pilot_textures=()):
+def check_pbo(path, pilot, pilot_textures=(), expected_models=None):
     # Only the small metadata and file directory are read into memory.
     with path.open("rb") as stream:
         if stream.read(1) != b"\x00":
@@ -268,10 +321,19 @@ def check_pbo(path, pilot, pilot_textures=()):
         if any(not any(name.startswith(b"data/layers/") and name.endswith(extension) and size
                        for name, (_, _, size) in members.items()) for extension in (b".paa", b".rvmat")):
             raise BuildError("PBO: generierte PAA- oder RVMAT-Terrain-Layer fehlen")
-        pilot_count = sum(name.startswith(b"models/pilot/") and name.endswith(b".p3d") and size > 0
-                          for name, (_, _, size) in members.items())
-        if pilot and pilot_count != 12:
-            raise BuildError(f"PBO enthält {pilot_count} von 12 Pilotmodellen")
+        pilot_folder = b"models/pilot/"
+        pilot_members = {name[len(pilot_folder):].decode("ascii", errors="backslashreplace"): size
+                         for name, (_, _, size) in members.items()
+                         if name.startswith(pilot_folder) and name.endswith(b".p3d")}
+        if expected_models is not None:
+            validate_pilot_models(expected_models, pilot_members, "PBO")
+            for name in expected_models:
+                if not pilot_members[name]:
+                    raise BuildError(f"PBO: Pilotmodell ist leer: {name}")
+        elif pilot:
+            pilot_count = sum(size > 0 for size in pilot_members.values())
+            if pilot_count != LEGACY_PILOT_MODEL_COUNT:
+                raise BuildError(f"PBO enthält {pilot_count} von {LEGACY_PILOT_MODEL_COUNT} Pilotmodellen")
         for name in pilot_textures:
             if not members.get(f"models/pilot/{name}".encode("ascii"), (0, 0, 0))[2]:
                 raise BuildError(f"PBO: Pilottextur fehlt: {name}")
@@ -289,8 +351,13 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
     addon = drive / "riffy" / "berlinfull"
     validate_addon(addon)
     pilot_models = addon / "models" / "pilot"
-    pilot_textures = pilot_texture_files(drive / "riffy" / "berlinfull_import" / "pilot" / "manifest.json",
-                                         pilot_models)
+    pilot_metadata = load_pilot_metadata(drive / "riffy" / "berlinfull_import" / "pilot" / "manifest.json")
+    expected_models = declared_pilot_models(pilot_metadata)
+    if expected_models is not None:
+        validate_pilot_models(expected_models, pilot_model_files(pilot_models), pilot_models)
+        for name in expected_models:
+            require_file(pilot_models / name)
+    pilot_textures = pilot_texture_files(pilot_metadata, pilot_models)
     if addon.resolve() in out.resolve().parents:
         raise BuildError("Die Ausgabe muss außerhalb des Addon-Quellordners liegen")
     if existing_pbo:
@@ -333,7 +400,7 @@ def build(drive, tools, private_key, public_key, out, existing_pbo=None):
             includes.write_text("*.paa", encoding="ascii")
             run_tool(packer, (addon, pbo_dir, f"-prefix={PREFIX}", f"-project={drive}",
                               f"-temp={cache}", f"-include={includes}"))
-        check_pbo(require_file(pbo), pilot_models.is_dir(), pilot_textures)
+        check_pbo(require_file(pbo), pilot_models.is_dir(), pilot_textures, expected_models)
         run_tool(signer, (private_key, pbo))
         signatures = list(pbo_dir.glob("berlinfull.pbo.*.bisign"))
         if len(signatures) != 1:
@@ -385,7 +452,7 @@ def main():
         else:
             build(args.work_drive.absolute(), args.tools.absolute(), args.private_key.absolute(),
                   args.public_key.absolute(), args.out.absolute(), args.existing_pbo and args.existing_pbo.absolute())
-    except (BuildError, OSError, ValueError) as exc:
+    except (BuildError, OSError, ValueError, csv.Error) as exc:
         parser.exit(1, f"Fehler: {exc}\n")
 
 

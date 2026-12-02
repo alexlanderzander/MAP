@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "altes_museum",
+    "label": "Altes Museum",
+    "tile": "LoD2_391_5819",
+    "cityGmlId": "DEBE01YYK00000kr",
+    "bounds": [
+      391305.057,
+      5819974.844,
+      391407.51,
+      5820065.901
+    ],
+    "wallMaterial": "masonry",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/relation/3619",
+      "percentageOfCityGmlGroundInOsmFootprint": 98.1,
+      "percentageOsmFootprintCoveredByCityGmlGround": 98.8
+    }
+  },
+  {
+    "slug": "james_simon_galerie",
+    "label": "James-Simon-Galerie",
+    "tile": "LoD2_391_5820",
+    "cityGmlId": "DEBE01AL3jA00008",
+    "bounds": [
+      391191.187,
+      5820030.227,
+      391283.957,
+      5820130.497
+    ],
+    "wallMaterial": "masonry",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/way/194422265",
+      "percentageOfCityGmlGroundInOsmFootprint": 90.6,
+      "percentageOsmFootprintCoveredByCityGmlGround": 96.3
+    }
+  },
+  {
+    "slug": "hackesche_hoefe",
+    "label": "Hackesche Höfe · Straßenfront",
+    "tile": "LoD2_391_5820",
+    "cityGmlId": "DEBE01YYK00009PF",
+    "bounds": [
+      391558.769,
+      5820497.491,
+      391631.885,
+      5820562.906
+    ],
+    "wallMaterial": "masonry",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/way/337201828",
+      "percentageOfCityGmlGroundInOsmFootprint": 99.2,
+      "percentageOsmFootprintCoveredByCityGmlGround": 19.4
+    }
+  },
+  {
+    "slug": "marienkirche",
+    "label": "St. Marienkirche",
+    "tile": "LoD2_391_5820",
+    "cityGmlId": "DEBE01YYK000006X",
+    "bounds": [
+      391890.467,
+      5820112.305,
+      391971.81,
+      5820147.594
+    ],
+    "wallMaterial": "masonry",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/way/474111581",
+      "percentageOfCityGmlGroundInOsmFootprint": 98.8,
+      "percentageOsmFootprintCoveredByCityGmlGround": 99.5
+    }
+  },
+  {
+    "slug": "rotes_rathaus",
+    "label": "Rotes Rathaus",
+    "tile": "LoD2_391_5819",
+    "cityGmlId": "DEBE01YYK00000wg",
+    "bounds": [
+      391950.535,
+      5819809.923,
+      392082.059,
+      5819939.865
+    ],
+    "wallMaterial": "brick_russet",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/relation/4211905",
+      "percentageOfCityGmlGroundInOsmFootprint": 99.8,
+      "percentageOsmFootprintCoveredByCityGmlGround": 99.0
+    }
+  },
+  {
+    "slug": "bode_museum",
+    "label": "Bode-Museum",
+    "tile": "LoD2_391_5820",
+    "cityGmlId": "DEBE01YYK00002jp",
+    "bounds": [
+      391037.314,
+      5820219.972,
+      391180.488,
+      5820324.181
+    ],
+    "wallMaterial": "masonry",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/relation/4211594",
+      "percentageOfCityGmlGroundInOsmFootprint": 98.5,
+      "percentageOsmFootprintCoveredByCityGmlGround": 95.2
+    }
+  },
+  {
+    "slug": "neues_museum",
+    "label": "Neues Museum",
+    "tile": "LoD2_391_5820",
+    "cityGmlId": "DEBE01YYK00001VG",
+    "bounds": [
+      391240.221,
+      5820050.313,
+      391334.034,
+      5820155.87
+    ],
+    "wallMaterial": "masonry",
+    "osmMatch": {
+      "url": "https://www.openstreetmap.org/way/18578139",
+      "percentageOfCityGmlGroundInOsmFootprint": 97.3,
+      "percentageOsmFootprintCoveredByCityGmlGround": 81.5
+    }
+  }
+]

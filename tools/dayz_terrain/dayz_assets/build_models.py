@@ -56,13 +56,14 @@ def create_visual(model, collection, lod, flat_colors=True):
     return obj
 
 
-def prism_mesh(parts, bottom, top):
+def prism_mesh(parts, bottom, top, limits=None):
     vertices, faces, component_vertices = [], [], []
-    for outline in parts:
+    heights = [(bottom, top)] * len(parts) if limits is None else limits
+    for outline, (low, high) in zip(parts, heights, strict=True):
         count = len(outline)
         base = len(vertices)
         roof = base + count
-        vertices.extend((x, y, height) for height in (bottom, top) for x, y in outline)
+        vertices.extend((x, y, height) for height in (low, high) for x, y in outline)
         component_vertices.append(list(range(base, base + count * 2)))
         for i in range(1, count - 1):
             faces.extend(((base, base + i + 1, base + i), (roof, roof + i, roof + i + 1)))
@@ -74,7 +75,8 @@ def prism_mesh(parts, bottom, top):
 
 def create_collision(model, collection, lod_types):
     vertices, faces, components = prism_mesh(model["collisionComponents"],
-                                            model["collisionBottom"], model["collisionTop"])
+                                            model["collisionBottom"], model["collisionTop"],
+                                            model.get("collisionLimits"))
     obj = new_object(model["name"] + " Collision", vertices, faces, collection, lod_types.GEOMETRY)
     obj.display_type = "WIRE"
     obj.hide_render = True
@@ -101,16 +103,20 @@ def create_collision(model, collection, lod_types):
     return obj
 
 
-def validate_p3d(path, model, p3d, lod_types, textures=None):
+def validate_p3d(path, model, p3d, lod_types, textures=None, far_resolution=None):
     exported = p3d.P3D_MLOD.read_file(str(path))
-    expected = {lod_types.VISUAL, lod_types.GEOMETRY, lod_types.VIEW_GEOMETRY, lod_types.FIRE_GEOMETRY}
-    actual = {lod.resolution.lod: lod for lod in exported.lods}
+    near_key = (lod_types.VISUAL, 1)
+    collision_lods = (lod_types.GEOMETRY, lod_types.VIEW_GEOMETRY, lod_types.FIRE_GEOMETRY)
+    expected = {near_key, *((kind, 0) for kind in collision_lods)}
+    if far_resolution is not None:
+        expected.add((lod_types.VISUAL, far_resolution))
+    actual = {lod.resolution.get(): lod for lod in exported.lods}
     if len(exported.lods) != len(expected) or actual.keys() != expected:
         raise ValueError(f"{path}: missing or duplicate P3D LOD")
-    geometry = actual[lod_types.GEOMETRY]
+    geometry = actual[lod_types.GEOMETRY, 0]
     component_count = len(model["collisionComponents"])
-    for lod_type in (lod_types.GEOMETRY, lod_types.VIEW_GEOMETRY, lod_types.FIRE_GEOMETRY):
-        lod = actual[lod_type]
+    for lod_type in collision_lods:
+        lod = actual[lod_type, 0]
         if len(lod.faces) != len(geometry.faces):
             raise ValueError(f"{path}: inconsistent collision faces")
         selections = {tag.name.lower() for tag in lod.taggs if tag.name.lower().startswith("component")}
@@ -119,7 +125,27 @@ def validate_p3d(path, model, p3d, lod_types, textures=None):
     mass = next((tag.data.masses for tag in geometry.taggs if tag.name == "#Mass#"), [])
     if len(mass) != len(geometry.verts) or not math.isclose(sum(mass), 1000, abs_tol=0.1):
         raise ValueError(f"{path}: missing or incorrect Geometry LOD mass")
-    visual = actual[lod_types.VISUAL]
+    near = actual[near_key]
+    validate_visual(path, near, textures)
+    if far_resolution is not None:
+        far = actual[lod_types.VISUAL, far_resolution]
+        validate_visual(path, far, textures)
+        if not 0 < len(far.faces) < len(near.faces):
+            raise ValueError(f"{path}: secondary Resolution LOD must reduce the visual face count")
+    expected_x, expected_y = zip(*(point for outline in model["collisionComponents"] for point in outline))
+    for coordinates, axis in zip((expected_x, expected_y, [model["collisionBottom"], model["collisionTop"]]),
+                                 zip(*(vertex[:3] for vertex in geometry.verts))):
+        if not (math.isclose(min(coordinates), min(axis), abs_tol=0.001)
+                and math.isclose(max(coordinates), max(axis), abs_tol=0.001)):
+            raise ValueError(f"{path}: exported collision does not preserve the local model bounds")
+    lods = {str(kind): {"vertices": len(lod.verts), "faces": len(lod.faces)}
+            for (kind, resolution), lod in actual.items() if not resolution or (kind, resolution) == near_key}
+    if far_resolution is not None:
+        lods[f"{lod_types.VISUAL}:{far_resolution}"] = {"vertices": len(far.verts), "faces": len(far.faces)}
+    return lods
+
+
+def validate_visual(path, visual, textures):
     if textures is None:
         if not any(face[3].startswith("#(argb,") for face in visual.faces):
             raise ValueError(f"{path}: missing procedural color material")
@@ -132,14 +158,6 @@ def validate_p3d(path, model, p3d, lod_types, textures=None):
             a, b, c = (Vector(visual.verts[index][:3]) for index in indices)
             if (b - a).cross(c - a).length > 1e-6 and triangle_area(uvs) <= 1e-10:
                 raise ValueError(f"{path}: non-degenerate face has collapsed UVs for {texture}")
-    expected_x, expected_y = zip(*(point for outline in model["collisionComponents"] for point in outline))
-    for coordinates, axis in zip((expected_x, expected_y, [model["collisionBottom"], model["collisionTop"]]),
-                                 zip(*(vertex[:3] for vertex in geometry.verts))):
-        if not (math.isclose(min(coordinates), min(axis), abs_tol=0.001)
-                and math.isclose(max(coordinates), max(axis), abs_tol=0.001)):
-            raise ValueError(f"{path}: exported collision does not preserve the local model bounds")
-    return {str(kind): {"vertices": len(lod.verts), "faces": len(lod.faces)}
-            for kind, lod in actual.items()}
 
 
 def configure_viewport():
@@ -153,7 +171,9 @@ def configure_viewport():
                 viewport.region_3d.view_rotation = Euler((math.radians(47), 0, math.radians(16))).to_quaternion()
 
 
-def build(extract, out, addon, converter=None):
+def build(extract, out, addon, converter=None, far_lod=False, roof_atlases=None):
+    if roof_atlases is not None and converter is None:
+        raise ValueError("Roof atlases require a texture converter")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sys.path.insert(0, str(addon))
     if not addon_utils.enable("Arma3ObjectBuilder", default_set=True):
@@ -173,6 +193,13 @@ def build(extract, out, addon, converter=None):
     scene.collection.children.link(visual_collection)
     collision_collection = bpy.data.collections.new("Convex collision components")
     scene.collection.children.link(collision_collection)
+    if far_lod:
+        from resolution_lod import create_far_visual
+
+        far_collection = bpy.data.collections.new("Secondary Resolution LODs")
+        scene.collection.children.link(far_collection)
+    if roof_atlases is not None:
+        from landmark_materials import apply_roof_atlas
     models = out / "models"
     models.mkdir(parents=True)
     summary = {k: v for k, v in extract.items() if k != "buildings"}
@@ -188,21 +215,31 @@ def build(extract, out, addon, converter=None):
     for model in extract["buildings"]:
         visual = create_visual(model, visual_collection, LOD.VISUAL, flat_colors=materials is None)
         textures = apply_materials(visual, model, materials) if materials else None
+        if roof_atlases is not None:
+            textures = apply_roof_atlas(visual, model, out, converter, roof_atlases)
+        far = create_far_visual(visual, far_collection) if far_lod else None
         collider = create_collision(model, collision_collection, LOD)
         bpy.ops.object.select_all(action="DESELECT")
         visual.select_set(True)
         collider.select_set(True)
+        if far is not None:
+            far.select_set(True)
         bpy.context.view_layer.objects.active = visual
         filename = model["name"] + ".p3d"
         path = models / filename
         bpy.ops.a3ob.export_p3d(filepath=str(path), use_selection=True, apply_transforms=False,
                                apply_modifiers=False, validate_lods=True,
                                validate_lods_warning_errors=False, generate_components=False)
-        lods = validate_p3d(path, model, p3d, LOD, textures)
+        far_resolution = far.a3ob_properties_object.resolution if far is not None else None
+        lods = validate_p3d(path, model, p3d, LOD, textures, far_resolution=far_resolution)
         x, y, z = model["originUtm"]
         visual.location = collider.location = (x - ox, y - oy, z - oz)
         visual["sourceCityGmlId"] = collider["sourceCityGmlId"] = model["cityGmlId"]
         collider.hide_set(True)
+        if far is not None:
+            far.location = visual.location
+            far["sourceCityGmlId"] = model["cityGmlId"]
+            far.hide_set(True)
         record = {k: v for k, v in model.items() if k not in ("visualSurfaces", "collisionComponents")}
         record.update(file="models/" + filename, lods=lods, collisionComponents=len(model["collisionComponents"]))
         if textures is not None:
@@ -233,7 +270,11 @@ def main():
     parser.add_argument("--exporter", type=Path, required=True, help="Checkout containing Arma3ObjectBuilder/")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--dayzmake", type=Path, help="Enable textured models and convert diffuse maps to PAA with this dayzmake executable")
+    parser.add_argument("--far-lod", action="store_true", help="Add a simpler Resolution LOD to qualifying visual meshes")
+    parser.add_argument("--roof-atlases", type=Path, help="Use projected orthophoto atlases for landmark roofs")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    if args.roof_atlases and not args.dayzmake:
+        parser.error("--roof-atlases requires --dayzmake")
     extract = json.loads(args.geometry.read_text(encoding="utf-8"))
     target = args.out.resolve()
     if target.exists():
@@ -242,7 +283,8 @@ def main():
     with TemporaryDirectory(dir=target.parent) as temp:
         stage = Path(temp) / "buildings"
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        build(extract, stage, args.exporter.resolve(), args.dayzmake and args.dayzmake.resolve())
+        build(extract, stage, args.exporter.resolve(), args.dayzmake and args.dayzmake.resolve(),
+              far_lod=args.far_lod, roof_atlases=args.roof_atlases and args.roof_atlases.resolve())
         stage.rename(target)
 
 

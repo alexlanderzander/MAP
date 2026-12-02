@@ -51,7 +51,7 @@ def stage_pilot(terrain_dir, geometry_path, model_dir, out):
             name = model["name"]
             e, n, h = model["originUtm"]
             x, z = e - west, n - south
-            if (not re.fullmatch(r"berlin_[a-z0-9]+", name) or name in shapes
+            if (not re.fullmatch(r"berlin_[a-z0-9_]+", name) or name in shapes
                     or not (west < e < east and south < n < north)):
                 raise ValueError(f"Invalid Berlin pilot model or position: {name}")
             pos = (tb_x + x, tb_z + z, 0, 0, 0, 1, h)
@@ -71,8 +71,9 @@ def stage_pilot(terrain_dir, geometry_path, model_dir, out):
                 raise ValueError(f"Model has empty or invalid clearance footprints: {name}")
             shapes[name] = [(shape, shape.GetEnvelope()) for shape in footprints]
             # Report foundation alignment to review in Buldozer. Keep original CityGML datum.
-            offsets = [h + model["collisionBottom"] - dem.height(px, pz)
-                       for part in parts for px, pz in part]
+            limits = model.get("collisionLimits", [[model["collisionBottom"], model["collisionTop"]]] * len(parts))
+            offsets = [h + bottom - dem.height(px, pz)
+                       for part, (bottom, _) in zip(parts, limits, strict=True) for px, pz in part]
             review.append({"template": name, "dayzXYZ": [round(x, 3), h, round(z, 3)],
                            "foundationDeltaMetres": [round(min(offsets), 2), round(max(offsets), 2)]})
     if shapes.keys() != built.keys():
@@ -143,11 +144,15 @@ def stage_pilot(terrain_dir, geometry_path, model_dir, out):
 
     result = {"world": terrain["world"], "terrainBBox": terrain["bbox"],
               "terrainBuilderOrigin": [tb_x, tb_z], "pilotBuildings": len(shapes),
+              "pilotModels": [f"{name}.p3d" for name in sorted(shapes)],
               "stockPlacements": counts, "foundationReview": review,
               "attribution": [geometry["attribution"], terrain["elevationAttribution"], terrain["osmAttribution"]]}
     if textures:
         result["pilotTextures"] = sorted(textures)
         result["surfaceDetail"] = model_data["surfaceDetail"]
+    if "landmarks" in model_data:
+        result["landmarks"] = model_data["landmarks"]
+        result["roofImagery"] = model_data["roofImagery"]
     (out / "manifest.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 

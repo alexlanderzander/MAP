@@ -20,6 +20,12 @@ Für Fassaden, Fenster, Ziegel und Dächer gibt es eine Variante mit eigenen pro
 
 Ergänze beim Blender-Export `--dayzmake /path/to/dayzmake` und verwende einen neuen Ausgabeordner. Der Export prüft die UVs und Texturreferenzen aller P3Ds nach dem erneuten Einlesen. Gib den Ausgabeordner als `--models` an die Pilot-Aufbereitung weiter. Für manuelles Staging die PAA-Dateien neben die P3Ds in `P:\riffy\berlinfull\models\pilot` legen. [dayzmake 3.2.1](https://github.com/bzed/dayzmake/tree/v3.2.1#inspecting-models-and-checking-their-textures) · [Pilot-Aufbereitung](../native_pilot/README.md)
 
+## Zweite sichtbare Detailstufe
+
+Ergänze `--far-lod`, damit geeignete Modelle zusätzlich den Resolution LOD `3` erhalten. Der Export übernimmt ihn ab 128 Dreiecken, wenn er mindestens 20 Prozent und mindestens 24 Dreiecke einspart. Die Vereinfachung erhält die Außenmaße und prüft die Flächen jeder Materialgruppe in beiden Richtungen. Kanten und UV-Übergänge begrenzen die Vereinfachung. Im Manifest zeigt `lods["0:3"]` die Anzahl der Dreiecke und Eckpunkte der zweiten Detailstufe. [Bohemia · Resolution LOD](https://community.bistudio.com/wiki/LOD#Resolution)
+
+Beim Test mit dem texturierten Zwölfer-Piloten erhielten drei Gebäude den zusätzlichen Resolution LOD. Ihre Dreieckszahlen sanken von 150 auf 116, von 152 auf 116 und von 302 auf 232. Die detaillierten Modelle und die drei Kollisions-LODs stimmten nach dem erneuten Einlesen mit einem Export ohne `--far-lod` überein. Die Auswahl der Detailstufe im Spiel ist Teil des DayZDiag-Tests.
+
 ## Export reproduzieren
 
 Verwende die CityGML-ZIPs und das Manifest aus dem LoD2-Export. Für die Aufbereitung der Geometrie werden NumPy und Mapbox Earcut benötigt. Als Blender-Exporter wurde der Quellstand `9f2b8bc` von Arma 3 Object Builder verwendet. [LoD2-Workflow](../../../Documentation~/LOD2_BERLIN.md) · [Exporter](https://github.com/MrClock8163/Arma3ObjectBuilder/commit/9f2b8bc2320688a4c817be3650278c5f9122ce0d)

@@ -185,7 +185,7 @@ def project(chart, mesh, color, facade, roof, floor_height):
 
 def apply_materials(obj, model, materials):
     seed = int.from_bytes(hashlib.sha256(model["name"].encode()).digest()[:4])
-    facade = tuple(FACADES)[seed % len(FACADES)]
+    facade = model.get("wallMaterial", tuple(FACADES)[seed % len(FACADES)])
     roof = tuple(ROOFS)[(seed // len(FACADES)) % len(ROOFS)]
     uv = obj.data.uv_layers.new(name="Diffuse")
     offset = 0
