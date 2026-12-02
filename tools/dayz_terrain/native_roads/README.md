@@ -32,3 +32,69 @@ Der Export legt die realen Berliner Straßenmittelachsen und Gewässer in den Ko
 Python benötigt GDAL/OGR mit GEOS, NumPy und Pillow. Als `--osm` funktioniert ein EPSG:25833-GeoPackage aus dem Gelände-Export oder das Berliner OSM-Extrakt als PBF. Mit OGR lassen sich Geometrie, Koordinatenrahmen und Attribute kontrollieren. Die Vorschau im DayZ Terrain Builder und der WRP-Export sind die anschließenden Prüfungen der nativen Werkzeuge.
 
 Straßen und Gewässer stammen aus OpenStreetMap unter der ODbL 1.0. Die Geländeprüfung greift auf das bereits erzeugte Berliner Höhenraster zurück. [Berliner OSM-Extrakt](https://download.geofabrik.de/europe/germany/berlin.html) · [OpenStreetMap-Attribution](https://www.openstreetmap.org/copyright) · [Höhenquellen für Berlin](../../../Documentation~/DAYZ_BERLIN.md)
+
+## Zusammenhängende Strecken vorbereiten
+
+`build_connected_route.py` liest die für die Bezirksabdeckung verwendete OSM-Datei. Der Graph verbindet Straßen über gemeinsame Original-Knoten, berücksichtigt Straßenklassen, Basiszugang und Einbahnrichtungen und erfasst Brücken, Tunnel, Furten und abweichende Ebenen. Die Wege vom Großen Wannsee bis zum Hackeschen Markt werden getrennt für Fuß und Fahrzeug berechnet. Die Ausgabe hält die Abstände der ersten und letzten Straßennetzpunkte zu den angeforderten Startpunkten fest. Verkehrsrelationen wie individuelle Abbiegeverbote werden dabei nicht ausgewertet.
+
+```bash
+python3 tools/dayz_terrain/native_roads/build_connected_route.py \
+  --mode drive --coverage /path/to/coverage.json --shore /path/to/WannseeProbePlan.json \
+  --osm /path/to/berlin.osm.pbf --out /path/to/wannsee-mitte-drive.json
+
+python3 tools/dayz_terrain/native_roads/build_connected_route.py \
+  --mode walk --coverage /path/to/coverage.json --shore /path/to/WannseeProbePlan.json \
+  --osm /path/to/berlin.osm.pbf --out /path/to/wannsee-mitte-walk.json
+```
+
+`build_routes.py` schreibt daraus ein Manifest für Lauf- und Fahrtests. Es enthält die geprüfte Eingabedatei-Prüfsumme, die 97 Ortsteil-Routen, die beiden Wannsee-Uferzugänge, die neun Stationen der Monbijou-Runde und das native Straßenpilotstück. `dayzPoints` sind geordnete Weltkoordinaten X/Z in Metern. `criticalCrossings` verweist auf die Start- und Endindizes der Bauwerke in derselben Route. Die OSM-Fernstrecken tragen `source_only`. Ihre Topologie ist als Eingabe für den Bau verwendbar. Die native Kollision entlang dieser Strecken muss getestet werden.
+
+```bash
+python3 tools/dayz_terrain/native_roads/build_routes.py \
+  --coverage /path/to/coverage.json --shore /path/to/WannseeProbePlan.json \
+  --bridge /path/to/WalkPlan.json --pilot /path/to/road-pilot/manifest.json \
+  --terrain /path/to/@BerlinFull/addons/berlinfull.pbo \
+  --connections /path/to/native-connection-candidates.json \
+  --connected /path/to/wannsee-mitte-drive.json /path/to/wannsee-mitte-walk.json \
+  --road-poses /path/to/road-pilot/objects-road.txt --road-templates /path/to/road-pilot/template-names.csv \
+  --object-spawner-out /path/to/berlin_road_pilot.json --out /path/to/routes.json
+```
+
+Der ObjectSpawner-Export überträgt die drei gemessenen `asf3_12`-Straßenteile. Der Raumprüfer vergleicht jeden Mittelpunkt, Winkel und die absolute Höhe mit dem 36-m-Abschnitt. Die Modellreferenz verweist auf die installierten DayZ-Assets. Der Layer enthält keine Bohemia-P3D-Dateien.
+
+## Fahrbahn und Gewässer an Übergängen prüfen
+
+`build_road_calibration.py` erzeugt unabhängige ObjectSpawner- und Messpläne. Die Prüfhöhe liegt 0,20 m über dem ersten Pilotstück. Jeder Plan misst mittig, in beiden Radspuren und außerhalb beider Fahrbahnränder. Je Testlauf gehört nur ein Layer in die Mission. Das installierte P3D hat eine sichtbare Breite von 7 m, eine Roadway-Fläche von 5,85 × 12,5 m auf lokaler Höhe 0 und die Längsachse +Z. Das Geometry-LOD enthält keine festen Kollisionskörper.
+
+Der native Matrix-Test dieses P3D hat gezeigt, dass `CreateStaticObjectUsingP3D` den Drehwinkel in Radiant liest und den Modellursprung um 6,25 m entlang der Welt-Z-Achse verschiebt. Der ObjectSpawner-Export korrigiert beides für genau das gemessene Modell und den Maßstab 1. Für Terrain Builder gelten weiter die ursprünglichen Winkel in Grad und die vermessenen Koordinaten.
+
+`build_crossing_profiles.py` verbindet die markierten OSM-Bauwerke mit dem Höhenraster, bewahrt die Richtungswechsel der Original-Knoten und erfasst je Bauwerk bis zu 25 m Zufahrt pro Seite. Mit `--probe-out` entsteht zusätzlich ein DayZ-Messplan für Bauwerk und Zufahrten. Die 3,65 m der Französischen Straße sind in OSM als Gebäudedurchfahrt erfasst. Bei den Wasserquerungen braucht das spätere Modell getrennte Roadway- und Geometry-Flächen für das Deck sowie native Messungen auf den Zufahrten.
+
+`build_road_water_inventory.py` erfasst geometrische Überschneidungen des Straßenexports mit Gewässerflächen und kreuzende Gewässerachsen, einschließlich der markierten Straßenobjekte in allen zwölf Bezirken. `--official-water` prüft die kritischen Abschnitte zusätzlich gegen Berliner Gewässerflächen, Schleusen und verrohrte Achsen. Die Angaben eignen sich zur Auswahl der nächsten Fahrtests. Die Wassertiefe und Deckauflage werden in DayZ gemessen.
+
+Für die trockenen Zufahrten lässt sich das Rust-Modul `road-core::grading` aus dem eingesetzten Terrain-Tool wiederverwenden. `design_profile` berechnet die Längshöhen anhand von Steigungs-, Einschnitt- und Aufschüttungsgrenzen. `apply_earthwork` passt das Quellraster anhand der gemessenen Modellumrisse an. Begrenze diesen Schritt auf die jeweiligen Zufahrten, damit die Deckhöhe über Gewässern und die Gewässersohle getrennt bleiben.
+
+## Zusammenhängende Straßenstücke aus Originalmodellen erzeugen
+
+DayZ verwendet Straßenstücke als einzelne World-Objekte. Eine Polylinien-Datei ist eine Grundlage für das Ausrichten dieser Objekte. `newRoadsShape` und `RoadsLib.cfg` sind von Bohemia für Arma 3 dokumentiert. [DayZ Road Tool](https://community.bistudio.com/wiki/DayZ:Using_Road_Tool_in_Terrain_Builder) · [Arma 3 CfgWorlds](https://community.bistudio.com/wiki/CfgWorlds_Config_Reference#newRoadsShape)
+
+`fit_stock_corridor.rs` liest den OSM-Fahrweg, das Berlin-Höhenraster, beide Gewässer-Layer und die bereits installierten `asf3`-Straßenteile. Der Rust-Straßeneditor passt ihre gemessenen Memory-Anschlüsse in drei Dimensionen zusammen. Der Export enthält absolute Terrain-Builder-Koordinaten, die Profile der verbauten Roadway-Flächen und ein ObjectSpawner-JSON für isolierte Tests. Die Laufzeitdatei verwendet Radiant und die pro P3D gemessene BoundingCenter-Korrektur. Innen- und Außenspuren prüfen die Platzierung in DayZ.
+
+`--expand` schreibt versuchsweise platzierbare Abschnitte und eine Übersicht für die ganze OSM-Fahrstrecke. Der Stand vom 1. Dezember 2026 ergab 64 Abschnitte mit 904 Modellen auf 17,293 von 21,706 km. Die verbleibenden Abschnitte stehen mit ihrer Ursache und den exakten Endpunkten in `route-coverage.json`. Hierzu gehören Brücken, eine Gebäudedurchfahrt, Gelände über 10 Prozent Steigung und Abschnitte, die sich mit dem gelesenen Stock-Katalog nicht innerhalb von 3 m anpassen ließen. Die Übergänge zwischen unabhängig gefitteten Abschnitten brauchen eigene Prüfungen und gegebenenfalls Kreuzungsmodelle.
+
+Der native 350-m-Versuch auf der Hauptstraße platzierte 17 Stock-Modelle. Nach dem Anheben um 0,25 m erkannte DayZ 438 von 444 beabsichtigten Auflageproben und keine der 40 seitlichen Kontrollproben als Straße. Alle vier Testräder erkannten die Roadway-Oberfläche. Ein tatsächlich fahrender Client und befahrbare Übergänge zum Gelände gehören zur nächsten Abnahme.
+
+## Potsdamer Brücke über den Landwehrkanal
+
+`measure_stock_bridge.rs` vermisst die physische Geometry und getrennte Roadway eines installierten 25-m-Steinbrückenmodells. `prepare_potsdamer_channel.py` prüft darunter einen lokalen Kanalausschnitt in der realen 12-m-Karte. Beim ersten Bettentwurf lagen die trockenen Landungen des Stock-Decks bis zu 2,00 m unter der Fahrbahn. Das 40-m-Originaldeck und der tiefere lokale Schnitt hielten in beiden geprüften Gittertriangulationen alle 41 Achspunkte mindestens 0,9 m unter dem Wasserspiegel. Bei den sechs Landungsprofilen blieben die höchste Steigung bei 10,7 Prozent und der maximale Höhenversatz bei 0,103 m. Die Kontrollpunkte im Wassermodell blieben innerhalb der amtlichen Fläche.
+
+`../native_bridge/export_bridge_mlod.rs` schreibt aus dem Originalentwurf eine editierbare P3D-Datei ohne Blender. Der Export prüft fünf geschlossene konvexe Kollisionskörper, die getrennte Roadway, View Geometry, Fire Geometry und die absolute Placement-Datei. Er schreibt die Roadway-Flächen im gleichen Umlaufsinn wie das Monbijou-Quellmodell, dessen Flächen nach Binarize nach oben zeigen. Die erzeugten Deck- und Tiefenproben gehören in denselben isolierten Test. Unter der Brücke liefern Tiefenmessungen den Wasserstand auch dann, wenn der obere Oberflächentest zuerst das Deck trifft. Der Pilot verwendet den historischen Landwehrkanal-Mittelwert 32,03 m NHN am Pegel Zoo. [Wasserstände Land Berlin 2011–2020](https://www.berlin.de/sen/uvk/_assets/umwelt/wasser-und-geologie/oberflaechengewaesser/berlin_hauptwerte_wasserstaende.pdf#page=1)
+
+## Nativ abnehmen
+
+1. Das 36-m-Pilotstück in einem isolierten DayZ-Lauf mit dem Objekt-Layer prüfen. Auflage und Material an beiden Fugen und unter beiden Radspuren messen. Danach zu Fuß und mit einem DayZ-Fahrzeug hin- und zurückfahren.
+2. Gerade, Kurve und Kreuzung mit eigenen Roadway-Prüfpunkten verbinden. Das installierte `structures_roads.pbo` enthält unter anderem `asf3_6.p3d`, `asf3_12.p3d`, `asf3_25.p3d`, `asf3_10 25.p3d` und `kr_t_asf1_asf3.p3d`. Für eine T-Kreuzung gehören alle drei Arme und ihre Anschlüsse zum Test.
+3. Die kritischen Wegeabschnitte zuerst prüfen. Brücken benötigen eigene Deck- und Rampenpunkte oberhalb des Untergrundes. Tunnel, Furten und getrennte Ebenen brauchen eigene Streckenführung und dürfen bei der Prüfung nicht als durchgehende Fahrbahn gezählt werden, solange ihre native Geometrie fehlt.
+4. Die vollständige Route abschnittsweise als WRP-Objekte in Terrain Builder übernehmen und die verbauten Anschlüsse erfassen. Nach dem Export die geänderte Paket-Prüfsumme, durchgehende Fahr- und Fußtests, sichere Querungen und neue CE- und Navmesh-Nachweise gemeinsam ablegen. [Bohemia Interactive · natives Road Tool](https://community.bistudio.com/wiki/DayZ:Using_Road_Tool_in_Terrain_Builder)
+
+Die Offline-Fixtures in `test_routes.py` prüfen Topologie, Zugang, Sperren, genaue Platzierung, Höheninterpolation und Gewässerquerungen. Die Werkzeuge verwenden PyOsmium, PyProj, PyShp und Shapely wie die Werkzeuge unter `native_coverage`.

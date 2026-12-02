@@ -281,7 +281,14 @@ def placements(source, out, area, classes, heights):
 
 def template_library(samples, out):
     templates = set(BUILDINGS + TREES)
-    library = ET.Element("Library")
+    library = ET.Element(
+        "Library",
+        name="BerlinFull",
+        shape="rectangle",
+        default_fill="-6908266",
+        default_outline="-1",
+        tex="0",
+    )
     template_dir = samples / "Test_Terrain/source/TemplateLibs"
     for name in ("residential", "industrial", "plantsnew"):
         for template in ET.parse(template_dir / f"{name}.tml").getroot():

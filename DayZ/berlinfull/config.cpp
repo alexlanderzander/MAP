@@ -28,6 +28,7 @@ class CfgWorlds
         description = "Berlin";
         worldName = "riffy\berlinfull\berlinfull.wrp";
         cutscenes[] = {"BerlinFullMenu"};
+        ceFiles = "riffy\berlinfull\ce";
         longitude = 13.40;
         latitude = -52.52;
         centerPosition[] = {24576, 24576, 100};
@@ -48,7 +49,7 @@ class CfgWorlds
 
         class OutsideTerrain
         {
-            enableTerrainSynth = false;
+            enableTerrainSynth = 0;
         };
 
         class Names

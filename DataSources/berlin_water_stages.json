@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:25833",
+  "verticalDatum": "m NHN",
+  "basins": {
+    "wannsee": {
+      "name": "Wannsee and Lower Havel",
+      "surfaceHeight": 29.41,
+      "stageSource": "https://www.berlin.de/sen/uvk/_assets/umwelt/wasser-und-geologie/oberflaechengewaesser/berlin_hauptwerte_wasserstaende.pdf",
+      "station": "Pfaueninsel 5803500",
+      "period": "2011–2020 mean water level",
+      "stageBasis": "Representative Lower Havel system level for the connected Wannsee lakes, not a simultaneous water-level survey at both shorelines",
+      "waterBodies": [
+        {"name": "Großer Wannsee", "osmId": "4436463", "probePrefix": "grosser"},
+        {"name": "Kleiner Wannsee", "osmId": "4423275", "probePrefix": "kleiner"}
+      ]
+    }
+  }
+}

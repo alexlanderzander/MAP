@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "verticalDatum": "m NHN",
+  "bodies": {
+    "451908": {
+      "name": "Tegeler See",
+      "stageM": 31.38,
+      "station": "Tegelort 5815911",
+      "period": "2011–2020 Mittelwasser",
+      "source": "https://www.berlin.de/sen/uvk/_assets/umwelt/wasser-und-geologie/oberflaechengewaesser/berlin_hauptwerte_wasserstaende.pdf",
+      "basis": "Tegelort is at the open connection between the lake at Tegelort and the upper Havel pool. The historic mean of the local connected reach is used as the model horizon."
+    },
+    "6306415": {
+      "name": "Spree at Museum Island and Monbijou",
+      "stageM": 30.791,
+      "station": "BERLIN-MÜHLENDAMM UP, WSV 09e15cf6-f155-4b76-b92f-6c260839121c",
+      "period": "2010-11-01 to 2020-10-31 Mittelwasser",
+      "source": "https://pegelonline.wsv.de/webservice/dokuRestapi",
+      "basis": "The Museum Island and Monbijou reach is downstream of Mühlendamm between the Mühlendamm lower stage and the Charlottenburg upper stage. Restrict this fixture to the mapped downstream OSM river polygon around Monbijou and to the documented DayZ rectangle.",
+      "dayzBounds": [22400, 23600, 23700, 24550]
+    }
+  }
+}
