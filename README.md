@@ -4,6 +4,8 @@ A storage-conscious **1:1-scale Berlin open world** for Unity. The project now h
 
 The [Berlin DayZ terrain workflow](Documentation~/DAYZ_BERLIN.md) builds a separate full-city source export for DayZ Terrain Builder, with an editable Blender overview and an optional glTF tile.
 
+The [playable Godot project](Game/Berlin/README.md) streams the full 49.152 km Berlin map frame and includes outdoor collisions, first-person exploration, travel to all twelve boroughs, and both Monbijou crossings.
+
 ## Current milestone: Hackescher Markt v0.4 exact visual mode
 
 The validation area is a tile-aligned **1 km × 1 km around Hackescher Markt, Berlin-Mitte**. `1 Unity unit = 1 metre`; coordinates are tied to `EPSG:25833` and translated around a local origin at E 391500 / N 5820500 for floating-point precision.

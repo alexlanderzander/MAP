@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "world": "berlinfull",
+  "route": "monbijou_roundtrip",
+  "checkpoints": [
+    {
+      "id": "suedufer",
+      "kind": "ground",
+      "x": -502.5572,
+      "z": 213.5452,
+      "y": 35.5604,
+      "radius": 0.7,
+      "tolerance": 0.5
+    },
+    {
+      "id": "sued_anfang",
+      "kind": "deck",
+      "x": -492.5487,
+      "z": 205.3568,
+      "y": 36.1556,
+      "radius": 1.25,
+      "tolerance": 0.5,
+      "model": "berlin_monbijou_sued"
+    },
+    {
+      "id": "sued_mitte",
+      "kind": "deck",
+      "x": -486.1001,
+      "z": 200.0445,
+      "y": 36.4302,
+      "radius": 1.25,
+      "tolerance": 0.5,
+      "model": "berlin_monbijou_sued"
+    },
+    {
+      "id": "sued_ende",
+      "kind": "deck",
+      "x": -479.6514,
+      "z": 194.7321,
+      "y": 36.3016,
+      "radius": 1.25,
+      "tolerance": 0.5,
+      "model": "berlin_monbijou_sued"
+    },
+    {
+      "id": "museumsinsel",
+      "kind": "ground",
+      "x": -467.1619,
+      "z": 180.3154,
+      "y": 36.0417,
+      "radius": 1.15,
+      "tolerance": 0.55
+    },
+    {
+      "id": "nord_anfang",
+      "kind": "deck",
+      "x": -461.0127,
+      "z": 163.6924,
+      "y": 36.9208,
+      "radius": 1.25,
+      "tolerance": 0.5,
+      "model": "berlin_monbijou_nord"
+    },
+    {
+      "id": "nord_mitte",
+      "kind": "deck",
+      "x": -456.2517,
+      "z": 150.9347,
+      "y": 37.479,
+      "radius": 1.25,
+      "tolerance": 0.5,
+      "model": "berlin_monbijou_nord"
+    },
+    {
+      "id": "nord_ende",
+      "kind": "deck",
+      "x": -451.4908,
+      "z": 138.1769,
+      "y": 36.791,
+      "radius": 1.25,
+      "tolerance": 0.5,
+      "model": "berlin_monbijou_nord"
+    },
+    {
+      "id": "monbijoupark",
+      "kind": "ground",
+      "x": -444.771,
+      "z": 118.9095,
+      "y": 35.8137,
+      "radius": 1.25,
+      "tolerance": 0.5
+    }
+  ],
+  "source": {
+    "dryGroundAlongIslandMetres": 6.632,
+    "minimumRoadwaySeparationMetres": 5.837,
+    "directCheckpointDistanceMetres": 114.08,
+    "islandOsmWay": "23852035"
+  }
+}

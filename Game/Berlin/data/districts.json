@@ -1,0 +1,74 @@
+[
+  {
+    "id": "district00",
+    "name": "Charlottenburg-Wilmersdorf",
+    "x": -8745.56,
+    "z": 1565.49
+  },
+  {
+    "id": "district01",
+    "name": "Friedrichshain-Kreuzberg",
+    "x": 3355.29,
+    "z": 1912.42
+  },
+  {
+    "id": "district02",
+    "name": "Lichtenberg",
+    "x": 6106.22,
+    "z": -732.74
+  },
+  {
+    "id": "district03",
+    "name": "Marzahn-Hellersdorf",
+    "x": 12575.02,
+    "z": 423.47
+  },
+  {
+    "id": "district04",
+    "name": "Mitte",
+    "x": -2574.68,
+    "z": -1080.8
+  },
+  {
+    "id": "district05",
+    "name": "Neukölln",
+    "x": 2665.25,
+    "z": 8751.41
+  },
+  {
+    "id": "district06",
+    "name": "Pankow",
+    "x": 2529.43,
+    "z": -8141.05
+  },
+  {
+    "id": "district07",
+    "name": "Reinickendorf",
+    "x": -7360.51,
+    "z": -9203.63
+  },
+  {
+    "id": "district08",
+    "name": "Spandau",
+    "x": -14861.36,
+    "z": 87.03
+  },
+  {
+    "id": "district09",
+    "name": "Steglitz-Zehlendorf",
+    "x": -11156.37,
+    "z": 10205.25
+  },
+  {
+    "id": "district10",
+    "name": "Tempelhof-Schöneberg",
+    "x": -1042.99,
+    "z": 9162.6
+  },
+  {
+    "id": "district11",
+    "name": "Treptow-Köpenick",
+    "x": 15110.02,
+    "z": 11975.73
+  }
+]
