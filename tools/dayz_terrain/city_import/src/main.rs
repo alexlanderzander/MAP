@@ -1,0 +1,136 @@
+use anyhow::{bail, ensure, Context, Result};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
+use std::env;
+use std::fs::{File, OpenOptions};
+use std::io::{BufReader, BufWriter, Write};
+use std::path::{Path, PathBuf};
+
+mod fetch;
+mod loot;
+mod models;
+mod trees;
+mod world;
+
+const CRS: &str = "EPSG:25833";
+const HEIGHT_DATUM: &str = "DHHN2016";
+const ORIGIN: [f64; 2] = [368_000.0, 5_796_000.0];
+const WORLD_SIZE: f64 = 49_152.0;
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+struct Bounds([f64; 4]);
+
+impl Bounds {
+    fn entire_world() -> Self {
+        Self([
+            ORIGIN[0],
+            ORIGIN[1],
+            ORIGIN[0] + WORLD_SIZE,
+            ORIGIN[1] + WORLD_SIZE,
+        ])
+    }
+
+    fn validate(self) -> Result<Self> {
+        let [w, s, e, n] = self.0;
+        let [min_e, min_n, max_e, max_n] = Self::entire_world().0;
+        ensure!(
+            w >= min_e && s >= min_n && e <= max_e && n <= max_n && w < e && s < n,
+            "Bounds must be inside the BerlinFull frame in EPSG:25833"
+        );
+        Ok(self)
+    }
+
+    fn overlaps(self, other: Self) -> bool {
+        self.0[0] < other.0[2]
+            && self.0[1] < other.0[3]
+            && self.0[2] > other.0[0]
+            && self.0[3] > other.0[1]
+    }
+}
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
+    let file = File::open(path).with_context(|| format!("Opening {}", path.display()))?;
+    serde_json::from_reader(BufReader::new(file))
+        .with_context(|| format!("Reading {}", path.display()))
+}
+
+fn write_json<T: Serialize>(path: &Path, value: &T) -> Result<()> {
+    let file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)
+        .with_context(|| format!("Creating {}", path.display()))?;
+    let mut buffer = BufWriter::new(file);
+    serde_json::to_writer(&mut buffer, value)?;
+    buffer.write_all(b"\n")?;
+    buffer.flush().context("Flushing JSON")
+}
+
+fn parse_fetch(args: &[String]) -> Result<(Bounds, BTreeSet<&str>)> {
+    let mut bounds = Bounds::entire_world();
+    let mut sources = BTreeSet::new();
+    let mut args = args;
+    while let Some((flag, rest)) = args.split_first() {
+        match (flag.as_str(), rest) {
+            ("--only", [source, remaining @ ..]) => {
+                ensure!(fetch::is_source(source), "Unknown source {source}");
+                sources.insert(source.as_str());
+                args = remaining;
+            }
+            ("--bounds", [w, s, e, n, remaining @ ..]) => {
+                bounds = Bounds([w.parse()?, s.parse()?, e.parse()?, n.parse()?]).validate()?;
+                args = remaining;
+            }
+            _ => bail!("Unexpected or incomplete download option {flag}"),
+        }
+    }
+    Ok((bounds, sources))
+}
+
+fn main() -> Result<()> {
+    let args: Vec<String> = env::args().skip(1).collect();
+    match args.as_slice() {
+        [cmd, cache, options @ ..] if cmd == "inventory" || cmd == "fetch" => {
+            let (bounds, sources) = parse_fetch(options)?;
+            fetch::collect(Path::new(cache), bounds, &sources, cmd == "fetch")
+        }
+        [cmd, manifest] if cmd == "verify" => fetch::verify(Path::new(manifest)),
+        [cmd, manifest, dgm, output] if cmd == "trees" => {
+            trees::export(Path::new(manifest), Path::new(dgm), Path::new(output))
+        }
+        [cmd, geometry, wrp, models, output] if cmd == "model-plan" => models::prepare(
+            Path::new(geometry), Path::new(wrp), Path::new(models), Path::new(output),
+        ),
+        [cmd, placements, ce, pbo, output] if cmd == "loot" => {
+            loot::export(Path::new(placements), Path::new(ce), Path::new(pbo), Path::new(output))
+        }
+        [cmd, source, plan, models, output] if cmd == "compose" => {
+            world::compose(Path::new(source), Path::new(plan), Path::new(models), Path::new(output))
+        }
+        [cmd, source, compiled] if cmd == "check-bake" => {
+            world::check_bake(Path::new(source), Path::new(compiled))
+        }
+        _ => bail!(concat!(
+            "riffy-berlin-city inventory CACHE [--only SOURCE] [--bounds W S E N]\n",
+            "riffy-berlin-city fetch CACHE [--only SOURCE] [--bounds W S E N]\n",
+            "riffy-berlin-city verify MANIFEST.json\n",
+            "riffy-berlin-city trees MANIFEST.json SOURCE.wrp NEW_TREES.tsv\n",
+            "riffy-berlin-city model-plan GEOMETRY_ROOT SOURCE.wrp STOCK_MODEL_ROOT NEW_DIRECTORY\n",
+            "riffy-berlin-city loot LOOT_POINTS.tsv CE_BUILDING_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
+            "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
+            "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp",
+        )),
+    }
+}
+
+fn file_in(root: &Path, relative: &str) -> Result<PathBuf> {
+    let path = Path::new(relative);
+    ensure!(
+        !relative.is_empty()
+            && path
+                .components()
+                .all(|part| matches!(part, std::path::Component::Normal(_))),
+        "Unsafe cache path {relative:?}"
+    );
+    Ok(root.join(path))
+}

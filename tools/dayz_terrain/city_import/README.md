@@ -1,0 +1,38 @@
+# BerlinFull aus amtlichen Geodaten
+
+Der Rust-Helfer inventarisiert Berlins Quellen, lädt einen wiederholbaren Datenstand und bereitet absolute Platzierungen für BerlinFull vor. Er benötigt Cargo und curl. Die Gebäudemodelle werden mit dem vorhandenen Blender-Exporter und den DayZ Tools gebaut. [Gebäudeexport](../dayz_assets/README.md)
+
+## Quellen sichern
+
+```bash
+cargo build --locked --release
+./target/release/riffy-berlin-city inventory /data/berlin-cache
+./target/release/riffy-berlin-city fetch /data/berlin-cache
+./target/release/riffy-berlin-city verify /data/berlin-cache/sources-<hash>.json
+```
+
+Ohne Auswahl werden alle Quellen im vorhandenen 49.152-m-Kartenrahmen berücksichtigt. Die Inventur lädt nur die Metadaten der ATOM-Kataloge. `fetch` sichert auch die ZIP-Archive und paginiert die WFS-Daten. `--only` begrenzt den Abruf auf eine oder mehrere benannte Quellen. `--bounds` verwendet vier Werte in EPSG:25833 und begrenzt den Abruf anhand der räumlichen Metadaten; die TrueDOP-Bezirksarchive liegen als vollständiger Satz vor. Das Manifest enthält Quellen-URL, Lizenz, Abrufzeit, Größe und SHA-256. Die WFS-Prüfung zählt eindeutige Objekt-IDs und erkennt einen Datenwechsel während des Abrufs.
+
+## Native Platzierungen vorbereiten
+
+```bash
+./target/release/riffy-berlin-city trees sources-<hash>.json korrigiert.wrp baum-platzierungen.tsv
+./target/release/riffy-berlin-city model-plan gebaeude-ausgabe korrigiert.wrp odol-modellwurzel neues-modellpaket
+./target/release/riffy-berlin-city compose korrigiert.wrp neues-modellpaket/import-plan.json odol-modellwurzel stadtquelle.wrp
+```
+
+Die Bäume übernehmen die Standorte aus den amtlichen Straßen- und Anlagenbaumdaten. Die Bodenhöhe stammt aus dem vorhandenen Spielraster. Die Baumhöhe skaliert das native Modell, falls sie erfasst ist. Der erste Modellbestand nutzt zwei DayZ-Baumtypen nach Gattung. Die Position und die Höhenquelle sind unabhängig von der optischen Baumart.
+
+`model-plan` übernimmt die absoluten Gebäudeanker aus den vom Stadt-Extractor geschriebenen `placements.json`. Es prüft die tatsächlichen Quellgrundrisse gegen die gedrehten Begrenzungsmaße der bisherigen Standardmodelle und schreibt die zu ersetzenden WRP-Objekt-IDs in den Plan. Innenhöfe bleiben bei diesem Vergleich frei. `compose` kopiert Raster, Materialien und alle übrigen Objekte unverändert in eine neue 1WZD-Quelldatei. Neue Platzierungen verwenden den gemessenen Mittelpunkt des endgültigen ODOL. Die Modellwurzel muss die virtuellen Modellpfade klein geschrieben auflösen. Sie muss sowohl die verwendeten Standardmodelle aus der installierten DayZ-Version als auch die kompilierten eigenen Modelle bereitstellen.
+
+Für den gleichen WRP können mehrere Listen im Feld `placements` des Plans kombiniert werden. Jede Liste nutzt die TSV-Spalten `id, model, x, y, z, yaw, scale, height`. `height` ist optional. `remove_ids` enthält eindeutige IDs aus genau dem gewählten Quell-WRP. Nach Binarize vergleicht `check-bake stadtquelle.wrp kompiliert.wrp` jede native Objekt-ID und Position mit dem jeweiligen Quelldatensatz. [Nativer Terrain-Build](../native_build/README.md)
+
+## Loot-Katalog erzeugen
+
+Der Hilfslauf für Gebäude speichert mögliche Lootpunkte als `loot-candidates.tsv`. Prüfe Boden, Türen und Item-Positionen in der nativen Engine. Die geprüfte Liste geht in `loot` ein. Die zweite Eingabe enthält die amtlichen IDs der Gebäude, die bereits von der nativen Central Economy versorgt werden. Der Katalog wird an den SHA-256 des tatsächlich signierten Gelände-PBO gebunden.
+
+```bash
+./target/release/riffy-berlin-city loot gepruefte-punkte.tsv ce-gebaeude-ids.txt berlinfull.pbo berlin-city-loot.json
+```
+
+Die Aktivierung und der isolierte Mehrspielertest stehen in der Loot-Dokumentation des Riffy-Repos. Rohdaten, private Signaturschlüssel, Spielstände und generierte Binärdateien liegen außerhalb des Quellverlaufs.

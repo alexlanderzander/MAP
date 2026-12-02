@@ -1,0 +1,20 @@
+# Vermessungsmodell der Potsdamer Brücke
+
+Das Modell verwendet die amtliche ALKIS-Fläche `DEBE01YYK0002PDv` mit 32 Punkten und 1.150,860 m², die 24 zugehörigen Widerlagerlinien und die beiden Straßenachsen `3446063A1` und `3446063A2`. Das bDOM liefert 1.152 Höhensamples im Brückenumriss. Von den bereinigten Samples leitet der Generator die Deckhöhe in Metern über NHN ab. Beide Fahrbahnachsen bleiben im Dreiecksnetz erhalten. Die amtliche Brückenliste führt zwei 30,2 × 18 m große Überbauten. [ALKIS-Datenschema](https://gdi.berlin.de/data/alkis/docs/datenformatbeschreibung_alkis_berlin.pdf) · [Detailnetz Berlin](https://daten.berlin.de/datensaetze/detailnetz-berlin-wfs-4f2045ef) · [Berliner Höhenmodell](https://daten.berlin.de/datensaetze/bdom-bildbasiertes-digitales-oberflachenmodell-967420e0)
+
+Der Schnappschuss in [DataSources](../../../DataSources/potsdamer-bridge-survey.json) enthält ausschließlich die für die Brücke benötigten öffentlich nutzbaren Geodaten, die Abrufadressen und die SHA-256-Prüfsummen der Antworten. Die Quelldaten stammen vom Geoportal Berlin und stehen unter der Datenlizenz Deutschland – Zero 2.0. Bauwerkspläne wären erforderlich, um Maße der Unterseite, Widerlagertiefe, Geländerprofil und die innere Trennfuge zu überprüfen. Diese Bauteile sind im Modell als Annahmen ausgewiesen. [Datenlizenz](https://www.govdata.de/dl-de/zero-2-0)
+
+## Erzeugen und prüfen
+
+Verwende Python mit Shapely ab 2.1 und einen neuen Ausgabeordner. Der zweite Aufruf erzeugt das Roadway-Netz, konvexe Kollisionskörper, die Platzierung und das Prüfprofil. Der vorhandene Rust-Exporter schreibt und prüft das MLOD.
+
+```bash
+python tools/dayz_terrain/native_roads/prepare_potsdamer_survey.py build \
+  DataSources/potsdamer-bridge-survey.json /tmp/potsdamer-survey
+export-bridge-mlod /tmp/potsdamer-survey/bridge-geometry.json /tmp/potsdamer-survey/bridge
+python -B -m unittest discover -s tools/dayz_terrain/native_roads -p test_potsdamer_survey.py
+```
+
+Der optionale Befehl `capture /tmp/potsdamer-survey-snapshot.json` liest die Geoportal-Dienste erneut. Prüfe neue Messstände und ihre Prüfsummen vor dem Ersetzen des vorhandenen Schnappschusses.
+
+Der Runtime-Ursprung liegt in DayZ bei `21255.784 37.230 22573.264`. Verwende nach Binarize das neue Modell `riffy\berlinfull\models\bridge\berlin_potsdamer_survey.p3d` aus dem erzeugten Brückenpaket. Ersetze in der Testmission den früheren Potsdamer-Pilot durch die neue Platzierungsdatei. Prüfe dabei die Platzierung am Ursprung, das Vorzeichen der Roadway-Normalen im ODOL, beide Fahrbahnen, die sechs äußeren Deckproben und die Übergänge zu den Ufern. Verwende für die Windows-Prüfung dasselbe signierte Paket und dieselbe Mission.
