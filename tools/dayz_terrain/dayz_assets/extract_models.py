@@ -71,13 +71,17 @@ def convex_components(polygon, base):
             for start in range(0, len(indices), 3)]
 
 
-def mesh_surfaces(building, origin):
+def mesh_surfaces(building, origin, preserve_kind=False):
     visual = {}
     for part in building.iter():
         if part.tag not in SURFACES:
             continue
         name, color = SURFACES[part.tag]
-        mesh = visual.setdefault(name, {"color": color, "vertices": [], "faces": []})
+        kind = part.tag.rsplit("}", 1)[-1].removesuffix("Surface").lower()
+        key = (name, kind) if preserve_kind else name
+        mesh = visual.setdefault(key, {"color": color, "vertices": [], "faces": []})
+        if preserve_kind:
+            mesh["kind"] = kind
         for polygon in part.iter(GML + "Polygon"):
             result = triangulate(polygon)
             if result is None:

@@ -5,6 +5,7 @@ import csv
 import json
 import math
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 
@@ -103,6 +104,20 @@ def create_collision(model, collection, lod_types):
     return obj
 
 
+def create_roadway(model, collection, lod_types):
+    settings = model["roadway"]
+    obj = new_object(model["name"] + " Roadway", settings["vertices"], settings["faces"], collection, lod_types.ROADWAY)
+    name = settings["surface"]
+    material = bpy.data.materials.get(name)
+    if material is None:
+        material = bpy.data.materials.new(name)
+        props = material.a3ob_properties_material
+        props.texture_type = "CUSTOM"
+        props.color_raw = name
+    obj.data.materials.append(material)
+    return obj
+
+
 def validate_p3d(path, model, p3d, lod_types, textures=None, far_resolution=None):
     exported = p3d.P3D_MLOD.read_file(str(path))
     near_key = (lod_types.VISUAL, 1)
@@ -110,6 +125,8 @@ def validate_p3d(path, model, p3d, lod_types, textures=None, far_resolution=None
     expected = {near_key, *((kind, 0) for kind in collision_lods)}
     if far_resolution is not None:
         expected.add((lod_types.VISUAL, far_resolution))
+    if "roadway" in model:
+        expected.add((lod_types.ROADWAY, 0))
     actual = {lod.resolution.get(): lod for lod in exported.lods}
     if len(exported.lods) != len(expected) or actual.keys() != expected:
         raise ValueError(f"{path}: missing or duplicate P3D LOD")
@@ -125,6 +142,12 @@ def validate_p3d(path, model, p3d, lod_types, textures=None, far_resolution=None
     mass = next((tag.data.masses for tag in geometry.taggs if tag.name == "#Mass#"), [])
     if len(mass) != len(geometry.verts) or not math.isclose(sum(mass), 1000, abs_tol=0.1):
         raise ValueError(f"{path}: missing or incorrect Geometry LOD mass")
+    if "roadway" in model:
+        source = model["roadway"]
+        roadway = actual[lod_types.ROADWAY, 0]
+        if (len(roadway.faces) != len(source["faces"])
+                or {face[3].replace("/", "\\").lower() for face in roadway.faces} != {source["surface"].lower()}):
+            raise ValueError(f"{path}: grounded Roadway mesh or native material did not survive export")
     near = actual[near_key]
     validate_visual(path, near, textures)
     if far_resolution is not None:
@@ -171,7 +194,23 @@ def configure_viewport():
                 viewport.region_3d.view_rotation = Euler((math.radians(47), 0, math.radians(16))).to_quaternion()
 
 
-def build(extract, out, addon, converter=None, far_lod=False, roof_atlases=None):
+def write_city_includes(buildings, out):
+    with (out / "template-names.csv").open("w", newline="", encoding="ascii") as file, \
+            (out / "cfgVehicles-city.hpp").open("w", encoding="ascii") as classes:
+        writer = csv.writer(file)
+        writer.writerow(("template", "work_drive_model"))
+        classes.write("// Include inside CfgVehicles after declaring HouseNoDestruct.\n")
+        for model in buildings:
+            name, path = model["name"], model["nativeModelPath"]
+            class_name = model.get("className", "Land_" + name)
+            if (not re.fullmatch(r"berlin_[a-z0-9_]{1,41}", name) or class_name != "Land_" + name
+                    or not re.fullmatch(r"riffy\\berlinfull\\models\\city\\lod2_\d{3}_\d{4}\\" + name + r"\.p3d", path)):
+                raise ValueError(f"Invalid native city class or canonical model path: {name}")
+            writer.writerow((name, "P:\\" + path))
+            classes.write(f'class {class_name}: HouseNoDestruct\n{{\n    model = "\\{path}";\n}};\n')
+
+
+def build(extract, out, addon, converter=None, far_lod=False, roof_atlases=None, save_scene=True):
     if roof_atlases is not None and converter is None:
         raise ValueError("Roof atlases require a texture converter")
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -219,9 +258,12 @@ def build(extract, out, addon, converter=None, far_lod=False, roof_atlases=None)
             textures = apply_roof_atlas(visual, model, out, converter, roof_atlases)
         far = create_far_visual(visual, far_collection) if far_lod else None
         collider = create_collision(model, collision_collection, LOD)
+        roadway = create_roadway(model, collision_collection, LOD) if "roadway" in model else None
         bpy.ops.object.select_all(action="DESELECT")
         visual.select_set(True)
         collider.select_set(True)
+        if roadway is not None:
+            roadway.select_set(True)
         if far is not None:
             far.select_set(True)
         bpy.context.view_layer.objects.active = visual
@@ -236,20 +278,25 @@ def build(extract, out, addon, converter=None, far_lod=False, roof_atlases=None)
         visual.location = collider.location = (x - ox, y - oy, z - oz)
         visual["sourceCityGmlId"] = collider["sourceCityGmlId"] = model["cityGmlId"]
         collider.hide_set(True)
+        if roadway is not None:
+            roadway.location = visual.location
+            roadway["sourceCityGmlId"] = model["cityGmlId"]
+            roadway.hide_set(True)
         if far is not None:
             far.location = visual.location
             far["sourceCityGmlId"] = model["cityGmlId"]
             far.hide_set(True)
-        record = {k: v for k, v in model.items() if k not in ("visualSurfaces", "collisionComponents")}
+        record = {k: v for k, v in model.items() if k not in ("visualSurfaces", "collisionComponents", "roadway")}
         record.update(file="models/" + filename, lods=lods, collisionComponents=len(model["collisionComponents"]))
         if textures is not None:
             record["textures"] = [texture.rsplit("\\", 1)[-1] for texture in textures]
         summary["buildings"].append(record)
 
-    bpy.ops.object.select_all(action="DESELECT")
-    configure_viewport()
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(out / "Berlin-DayZ-Gebaeude.blend"), compress=True)
+    if save_scene:
+        bpy.ops.object.select_all(action="DESELECT")
+        configure_viewport()
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(filepath=str(out / "Berlin-DayZ-Gebaeude.blend"), compress=True)
     (out / "manifest.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     with (out / "positionen.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
@@ -261,6 +308,8 @@ def build(extract, out, addon, converter=None, far_lod=False, roof_atlases=None)
         for model in summary["buildings"]:
             x, y, z = model["dayzXYZ"]
             file.write(f'"{model["name"]}";{200000 + x:.3f};{z:.3f};0;0;0;1;{y:.3f}\n')
+    if summary["buildings"] and all("nativeModelPath" in model for model in summary["buildings"]):
+        write_city_includes(summary["buildings"], out)
     print(f"Verified the editable P3D files of {len(summary['buildings'])} Berlin buildings.")
 
 
@@ -272,6 +321,7 @@ def main():
     parser.add_argument("--dayzmake", type=Path, help="Enable textured models and convert diffuse maps to PAA with this dayzmake executable")
     parser.add_argument("--far-lod", action="store_true", help="Add a simpler Resolution LOD to qualifying visual meshes")
     parser.add_argument("--roof-atlases", type=Path, help="Use projected orthophoto atlases for landmark roofs")
+    parser.add_argument("--skip-blend", action="store_true", help="Write native models and placements without saving a .blend scene")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if args.roof_atlases and not args.dayzmake:
         parser.error("--roof-atlases requires --dayzmake")
@@ -284,7 +334,8 @@ def main():
         stage = Path(temp) / "buildings"
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         build(extract, stage, args.exporter.resolve(), args.dayzmake and args.dayzmake.resolve(),
-              far_lod=args.far_lod, roof_atlases=args.roof_atlases and args.roof_atlases.resolve())
+              far_lod=args.far_lod, roof_atlases=args.roof_atlases and args.roof_atlases.resolve(),
+              save_scene=not args.skip_blend)
         stage.rename(target)
 
 
