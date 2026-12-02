@@ -14,6 +14,8 @@ Der native Terrain-Quellstand `berlinfull` deckt die Berliner Stadtgrenze mit al
 
 Der Prototyp verwendet amtliche Geländehöhen, OSM-Flächen und aus Gebäudegrundrissen ausgewählte DayZ-Standardmodelle. Straßen und Gewässer sind in den Oberflächenbildern sichtbar. Native Straßen, Brücken, Wasserflächen mit Schwimmphysik, Berliner Wahrzeichen als eigene Modelle und das Navmesh für KI benötigen einen weiteren Terrain-Builder-Durchgang. Die .blend-Datei zeigt Gelände und einfache Gebäudevolumen zum Prüfen der Lage und dient als editierbare Vorschau.
 
+Für den Aufbau von eigenen Gebäudemodellen gibt es georeferenzierte Blender- und glTF-Exporte aus Berlins amtlichen CityGML-Daten. [Berlin LoD2](LOD2_BERLIN.md)
+
 ## Quelldaten und Export
 
 Benötigt werden Python 3.11+, GDAL mit Python-Bindings und dem OSM-Treiber, NumPy, Pillow und die Schrift DejaVu Sans. Der GLB-Export und die Blender-Datei verwenden Blender 4.3.2.
