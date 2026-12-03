@@ -14,7 +14,8 @@ import shapely
 
 BATCH_VERSION = 1
 PIPELINE_FILES = (
-    "city_batch.py", "citygml.py", "city_interiors.py", "extract_city.py", "extract_models.py", "native_ground.py", "../lod2.py",
+    "alkis_index.py", "city_batch.py", "citygml.py", "city_interiors.py", "extract_city.py",
+    "extract_models.py", "native_ground.py", "../lod2.py",
 )
 
 
@@ -35,9 +36,9 @@ def write_json(path, content):
             temporary.unlink(missing_ok=True)
 
 
-def plan_for(args, requested, options, frame):
+def plan_for(args, requested, options, frame, alkis_index=None):
     current = Path(__file__).resolve().parent
-    return {
+    plan = {
         "format": "berlin-city-building-batch", "version": BATCH_VERSION,
         "mode": "source_audit" if args.audit_only else "geometry",
         "requestedBounds": list(requested), "terrainBounds": list(frame),
@@ -50,6 +51,9 @@ def plan_for(args, requested, options, frame):
         "codeSha256": {name: sha256(current / name) for name in PIPELINE_FILES},
         "tiles": [{"id": name, "url": url, "bounds": list(bounds)} for name, url, bounds in sorted(options)],
     }
+    if alkis_index is not None:
+        plan["alkisIndex"] = alkis_index
+    return plan
 
 
 def initialize(out, plan, resume):

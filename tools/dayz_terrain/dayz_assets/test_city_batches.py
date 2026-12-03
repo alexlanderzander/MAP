@@ -7,9 +7,11 @@ from types import SimpleNamespace
 import unittest
 from zipfile import ZipFile
 
+from alkis_index import RECEIPT, build_index
 from city_batch import locked_output
 from citygml import CRS
 from extract_city import export
+from test_alkis_index import BOUNDS, HOUSE, NEIGHBOR, feature, sources
 
 
 FIRST = "LoD2_389_5818"
@@ -88,6 +90,40 @@ class TileBatchTests(unittest.TestCase):
         self.assertFalse(complete["sourceComplete"])
         with self.assertRaisesRegex(ValueError, "existing batch plan differs"):
             self.run_batch(resume=True, audit_only=False)
+
+    def test_pins_alkis_receipt_and_only_uses_exact_fallback_for_missing_ground(self):
+        tile = "LoD2_368_5796"
+        valid = structure("valid-ground", 5796100).replace("389500", "368100").replace("389510", "368110")
+        self.write_zip(tile, valid, structure("missing-ground", 5796100, valid=False),
+                       structure("ambiguous-ground", 5796100, valid=False))
+        manifest = sources(self.base / "alkis-source", [[
+            feature("retained-valid-a", "valid-ground", HOUSE),
+            feature("retained-valid-b", "valid-ground", NEIGHBOR),
+            feature("fallback-record", "missing-ground", HOUSE),
+            feature("ambiguous-record-a", "ambiguous-ground", HOUSE),
+            feature("ambiguous-record-b", "ambiguous-ground", NEIGHBOR),
+        ]])
+        index_dir = self.base / "alkis-index"
+        build_index(manifest, index_dir)
+        options = {"tile": [tile], "bounds": BOUNDS, "alkis_index": index_dir}
+        status, result = self.run_batch(**options)
+        self.assertEqual(status, 0)
+        self.assertEqual(result["counts"]["uniqueSourceFootprints"], 2)
+        self.assertEqual(result["counts"]["alkisUuidFootprints"], 1)
+        self.assertEqual(result["counts"]["sourceIssues"], 1)
+        coverage = json.loads((self.out / tile / "coverage.json").read_text())
+        self.assertEqual(coverage["issues"], [{"id": "ambiguous-ground", "reason": "conflicting_surveyed_alkis_uuid"}])
+        plan = json.loads((self.out / "batch-plan.json").read_text())
+        self.assertEqual(result["alkisIndex"], plan["alkisIndex"])
+        self.assertEqual(self.run_batch(resume=True, **options), (status, result))
+        with (index_dir / RECEIPT).open("a", encoding="utf-8") as receipt:
+            receipt.write("\n")
+        with self.assertRaisesRegex(ValueError, "existing batch plan differs"):
+            self.run_batch(resume=True, **options)
+        with self.assertRaisesRegex(ValueError, "cover the requested"):
+            self.run_batch(out=self.base / "outside", tile=[tile], alkis_index=index_dir,
+                           bounds=(368000, 5796000, 369010, 5797000))
+        self.assertFalse((self.base / "outside").exists())
 
     def test_pinned_atom_catalog_resumes_completed_tiles(self):
         self.write_zip(SECOND, structure("DEBE0002", 5819500))

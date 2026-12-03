@@ -22,3 +22,12 @@ with FootprintIndex("alkis-index") as index:
 UUIDs werden exakt einschließlich Groß- und Kleinschreibung gesucht. Inhaltsgleiche Mehrfacheinträge ergeben denselben Grundriss. Widersprüchliche Geometrien derselben UUID werden als Konflikt gemeldet. `records(uuid)` liefert alle Einträge und ihre Herkunft. Innenhöfe und getrennte Teilflächen bleiben in der Originalgeometrie erhalten.
 
 Die räumliche Abfrage nutzt den SQLite-Rasterbaum zur Vorauswahl. Anschließend prüft sie die tatsächliche Überschneidung mit dem angefragten Ausschnitt. Standardmäßig verlangt sie vollständige ALKIS-Abdeckung des Ausschnitts samt Rand. `require_complete=False` schneidet die Abfrage auf den belegten Datenbereich zu. Der Export soll den Index einmal pro Lauf öffnen und die Abfragen kachelweise ausführen.
+
+Der CityGML-Export öffnet die geprüfte Datenbank mit `--alkis-index`. Fehlende oder ungültige LoD2-Grundrisse werden über ihre amtliche UUID ergänzt. Für die Zugangsprüfung kommen amtliche Nachbargrundrisse aus einem 16-m-Rand um jede Kachel hinzu. Im Batchplan bleiben die Prüfsummen von Indexbeleg, Datenbank und amtlichem Quellenmanifest gespeichert.
+
+```bash
+python3 extract_city.py \
+  --feed RawData/LoD2/source.atom --cache RawData/LoD2 \
+  --alkis-index GeneratedBerlin/AlkisIndex --terrain-wrp korrigiert.wrp \
+  --out GeneratedBerlin/CityBuildings --resume --max-tiles 20
+```

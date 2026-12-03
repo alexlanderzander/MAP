@@ -18,6 +18,7 @@ import shapely
 from shapely import affinity
 from shapely.geometry import Polygon, box, mapping, shape
 
+from alkis_index import FootprintIndex, RECEIPT as ALKIS_RECEIPT
 from city_batch import IdentityIndex, freeze_tile, initialize, locked_output, plan_for, restore_tile, sha256, write_json
 from city_interiors import generate, triangulated
 from citygml import BLDG, GML, buildings, ground_polygons, rings
@@ -30,6 +31,7 @@ TILE_PATTERN = re.compile(r"LoD2_(\d{3})_(\d{4})")
 IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,41}")
 PROJECTION = "EPSG:25833"
 VERTICAL_DATUM = "DHHN2016"
+ALKIS_NEIGHBOR_HALO_M = 16.0
 
 
 def tile_record(name):
@@ -72,9 +74,30 @@ def source_footprint(building, fallback):
             return shapely.union_all(polygons), "citygml_ground_surface"
     except (ValueError, shapely.GEOSException):
         invalid = True
-    if fallback is not None:
-        return fallback, "alkis_uuid_polygon"
+    try:
+        outline = fallback.get(building.get(GML + "id", ""))
+    except ValueError:
+        return None, "conflicting_surveyed_alkis_uuid"
+    if outline is not None:
+        return outline, "alkis_uuid_polygon"
     return None, "invalid_surveyed_ground_polygon" if invalid else "missing_surveyed_ground_polygon"
+
+
+def alkis_plan_input(index, requested):
+    west, south, east, north = index.bounds
+    w, s, e, n = requested
+    if not (west <= w < e <= east and south <= s < n <= north):
+        raise ValueError("The ALKIS footprint index must cover the requested EPSG:25833 window")
+    receipt = (index.directory / ALKIS_RECEIPT).read_bytes()
+    if json.loads(receipt) != index.receipt:
+        raise ValueError("The ALKIS index receipt changed while opening the building batch")
+    return {
+        "receiptSha256": hashlib.sha256(receipt).hexdigest(),
+        "databaseSha256": index.receipt["sha256"],
+        "sourceManifestSha256": index.receipt["input"]["sourceManifestSha256"],
+        "bounds": list(index.bounds),
+        "neighborHaloMetres": ALKIS_NEIGHBOR_HALO_M,
+    }
 
 
 def ground_elevations(building, basis):
@@ -148,12 +171,18 @@ def prepare_tile(tile, bounds, url, archive_path, output, frame, selected, fallb
                 continue
             if identifier in footprints:
                 raise ValueError(f"{tile}: duplicate CityGML ID {identifier} in one archive")
-            footprints[identifier] = source_footprint(building, fallback.get(identifier))
+            footprints[identifier] = source_footprint(building, fallback)
     neighbors = [(identifier, polygon) for identifier, (polygon, _) in footprints.items()
                  if polygon is not None and not polygon.is_empty]
+    counters = Counter()
+    if not audit and isinstance(fallback, FootprintIndex):
+        local_identifiers = {identifier for identifier, _ in neighbors}
+        for entry in fallback.query(bounds, halo=ALKIS_NEIGHBOR_HALO_M, require_complete=False):
+            if entry.uuid not in local_identifiers:
+                neighbors.append((entry.uuid, entry.geometry))
+                counters["alkisNeighborFootprints"] += 1
     index = shapely.STRtree([polygon for _, polygon in neighbors])
     tile_zone = box(*bounds)
-    counters = Counter()
     models = []
     issues = []
     tile_ids, new_names, new_identities = set(), set(), []
@@ -167,7 +196,7 @@ def prepare_tile(tile, bounds, url, archive_path, output, frame, selected, fallb
             raise ValueError(f"{tile}: duplicate CityGML ID {identifier} in one archive")
         tile_ids.add(identifier)
         if audit:
-            polygon, basis = source_footprint(building, fallback.get(identifier))
+            polygon, basis = source_footprint(building, fallback)
         else:
             polygon, basis = footprints[identifier]
         if polygon is None or polygon.is_empty:
@@ -212,6 +241,8 @@ def prepare_tile(tile, bounds, url, archive_path, output, frame, selected, fallb
                 continue
             models.append(model)
         counters["uniqueSourceFootprints"] += 1
+        if basis == "alkis_uuid_polygon":
+            counters["alkisUuidFootprints"] += 1
         new_identities.append((identifier, fingerprint, native_name))
         new_names.add(native_name)
     models.sort(key=lambda model: model["name"])
@@ -302,16 +333,21 @@ def export(args):
         raise ValueError("--max-tiles must be positive")
     if args.audit_only and (args.terrain_wrp or args.roads):
         raise ValueError("A source-only audit uses official footprints and does not accept terrain or roads")
-    plan = plan_for(args, requested, options, frame)
-    initialize(args.out, plan, args.resume)
-    with locked_output(args.out):
-        return write_batch(args, options, plan, frame, requested)
+    index_path = getattr(args, "alkis_index", None)
+    if args.alkis is not None and index_path is not None:
+        raise ValueError("Choose only one of --alkis or --alkis-index")
+    with FootprintIndex(index_path) if index_path else nullcontext(None) as index:
+        source = alkis_plan_input(index, requested) if index is not None else None
+        plan = plan_for(args, requested, options, frame, source)
+        initialize(args.out, plan, args.resume)
+        with locked_output(args.out):
+            fallback = index if index is not None else alkis_outlines(args.alkis)
+            return write_batch(args, options, plan, frame, requested, fallback)
 
 
-def write_batch(args, options, plan, frame, requested):
+def write_batch(args, options, plan, frame, requested, fallback):
     if args.download:
         args.cache.mkdir(parents=True, exist_ok=True)
-    fallback = alkis_outlines(args.alkis)
     roads = road_lookup(args.roads)
     selected = box(*requested)
     with NativeGround(args.terrain_wrp, frame) if args.terrain_wrp else nullcontext(None) as terrain:
@@ -327,6 +363,7 @@ def write_batch(args, options, plan, frame, requested):
                "tiles": records, "errors": errors, "counts": dict(counts),
                "sourceComplete": next_tile is None and not errors and counts["sourceIssues"] == 0,
                "terrainWrpSha256": plan["terrainWrpSha256"],
+               **({"alkisIndex": plan["alkisIndex"]} if "alkisIndex" in plan else {}),
                "status": "tile_processing_pending" if next_tile else "source_checked_native_validation_pending"})
     return 1 if errors else 0
 
@@ -342,7 +379,9 @@ def main():
     parser.add_argument("--audit-only", action="store_true", help="Check official footprint coverage without constructing meshes")
     parser.add_argument("--resume", action="store_true", help="Verify and reuse completed tiles in the same output directory")
     parser.add_argument("--max-tiles", type=int, help="Process at most this many new tiles during this run")
-    parser.add_argument("--alkis", type=Path, help="Complete projected official building GeoJSON for exact UUID fallback")
+    alkis = parser.add_mutually_exclusive_group()
+    alkis.add_argument("--alkis", type=Path, help="Complete projected official building GeoJSON for exact UUID fallback")
+    alkis.add_argument("--alkis-index", type=Path, help="Verified ALKIS footprint index with exact UUIDs and tile halo queries")
     parser.add_argument("--roads", type=Path, help="Projected public road centerlines to prefer nearer entrances")
     parser.add_argument("--terrain-wrp", type=Path, help="Exact editable BerlinFull WRP whose 12 m terrain supports the indoor floor")
     raise SystemExit(export(parser.parse_args()))
