@@ -36,6 +36,25 @@ Der vollständige Index enthält 804.206 Geometrien und belegt rund 476 MiB. Der
 
 Am Wannsee verläuft die geprüfte amtliche Kilometergrenze bei E 375.000 und die DayZ-Blockgrenze bei E 375.680. An beiden Grenzen ergab die getrennte Verarbeitung dieselbe Straßenfläche wie das gemeinsame Fenster, bis auf Rechenrundung. Die vollständigen Blöcke `13 7` und `13 8` ergaben 194 vom Rust-Exporter zurückgelesene MLODs mit 28.178 Dreiecken. Fahrbahn, Radweg und Gehweg schließen über rund 51 m bündig aneinander. Der größte Fehler beim Schreiben der Weltkoordinaten lag bei 0,49 mm. Ein weiterer Vergleich an der Potsdamer Brücke bestätigte exakt dieselben trockenen Flächen und dieselben Wasser- und Brückenaussparungen wie der lokale Import. [Nahtmessungen und MLOD-Belege](proofs/berlin-street-index-readback.json)
 
+### Fortsetzbarer Blockbau
+
+```bash
+python tools/dayz_terrain/native_roads/prepare_street_batch.py \
+  --index "$STREET_INDEX" --plan "$BLOCK_PLAN" \
+  --water "$OFFICIAL_WATER_GEOJSON" --bridge "$BRIDGE_GEOMETRY" \
+  --terrain-wrp "$EDITABLE_WRP" --window 13 7 14 9 --limit 2 --out "$ROAD_BATCH"
+```
+
+`--window` wählt den Bereich einschließlich seiner Ränder. `--limit` begrenzt die Anzahl neuer Blöcke pro Aufruf. Derselbe Befehl setzt einen Bestand fort. Jeder fertige Block enthält `mesh.json` und `checkpoint.json`. Vor der Wiederverwendung werden die Prüfsummen von Index, Plan, WRP, Masken, Baucode und Mesh geprüft. Pro Aufruf bleiben ein Index und ein Geländeabbild geöffnet. Die Geometrie liegt jeweils für einen Block im Arbeitsspeicher. Schreibvorgänge in dasselbe Ausgabeverzeichnis laufen nacheinander unter einer Sperre.
+
+Die Nahtbelege unter `seams/` messen die gemeinsame Breite jeder Straßenklasse und den Höhenunterschied der beiden Meshes. Flächen, die laut Vermessung an der Naht enden, werden separat erfasst. Die Belege führen auch die Kanten der beim Meshbau zu kleinen Dreiecke mit. Bis zu 1 mm einer gemeinsamen Kante darf fehlen, wenn ein solches Dreieck den Abschnitt lückenlos erklärt. Sonstige Lücken, zusätzliche oder doppelte Kanten und Höhensprünge erzeugen einen Fehler mit Beleg. Für die fertigen Blöcke übernimmt `export_road_mlod` jeweils deren `mesh.json`.
+
+Der Wannsee-Lauf erzeugte zuerst zwei Blöcke, übernahm diese beim nächsten Aufruf unverändert und ergänzte vier weitere. Beim dritten Aufruf wurden alle sechs Blöcke und sieben Nahtbelege wiederverwendet. Der Rust-Exporter las 640 eindeutige MLODs mit 119.829 Dreiecken zurück. Die sieben Grenzen teilen insgesamt rund 565,86 m Straßen-, Rad- und Gehwegkanten ohne messbaren Höhenversatz. Bei einer Gehwegkante am Nordrand von Block `13 7` erklären die protokollierten kleinen Dreiecke die einzige Abweichung von 0,117 mm. Die ursprünglichen Meshes der Blöcke `13 7` und `13 8` sind bytegleich erhalten. [Wiederaufnahme und Nahtbelege](proofs/berlin-wannsee-street-batch.json)
+
+Eine zusammenhängende amtliche Fahrbahnfläche reicht über fünf der sechs Blöcke. Der Abgleich mit den Detailnetz-Achsen erfasst dort unter anderem Bismarckstraße, Kronprinzessinnenweg und Teile der A115. In der Stichprobe überschneiden 824,85 m² der vermessenen Straßenflächen die amtliche Gewässermaske. Die unabhängige Prüfung der fertigen Mesh-Dreiecke im Kachelkoordinatensystem ergab unter 0,000001 m² Überdeckung. Die Wasser- und Brückenquellen behalten ihre bisherigen Prüfsummen. [Fahrbahnverbindungen und Gewässerprüfung](proofs/berlin-wannsee-street-batch.json)
+
+Zwei Kacheln zeigten Fehlmeldungen der Flächenprüfung bei großen absoluten UTM-Koordinaten. Die Prüfung kontrolliert jetzt ausgelassene Fläche durch Flächenbilanz und prüft überstehende Dreiecke in kachellokalen Koordinaten. Die ausgegebenen Positionen, Geländehöhen und Mindestdreiecksfläche bleiben gleich. Die MLODs dieses Laufs sind für die separate native Kompilierung vorbereitet. [Geometrieprüfungen](proofs/berlin-wannsee-street-batch.json)
+
 ## Anschlüsse der Potsdamer Brücke
 
 ```bash

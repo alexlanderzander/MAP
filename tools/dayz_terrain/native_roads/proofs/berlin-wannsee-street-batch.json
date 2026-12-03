@@ -1,0 +1,737 @@
+{
+  "batch": {
+    "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+    "format": "berlin-street-batch-1",
+    "geos": "3.14.1",
+    "implementationSha256": {
+      "city_interiors.py": "9227b4b9e9370164fef6672488bb37e7b0976c2ea9df61663c268644b73677f7",
+      "native_ground.py": "5536c50c6e7dbee772b534b19b0371fb7f461d8cdaf58806e25294ba70244636",
+      "prepare_detailnetz.py": "4ae76ab908a8b0dab1a3cd73c5b770741d774c8b2ac0b48c15252e200f53fda7",
+      "prepare_street_batch.py": "1087f748e068b90a057ec3c51b1e644681fc3fa40af4a798d2a4ced9b232d1d2",
+      "prepare_street_surfaces.py": "7b2db8ee560f584a6a5f795c3a3f6ed45915e60be373e89002c7d6add351e473",
+      "street_index.py": "16ba562ebc671143b3ecce1f3cf6ada82f41f6cff159ee80629b7a173a23a3ec",
+      "street_seams.py": "1ab8139ccb0ecb3df16ddc0b0ae0cd7135f9f093c3efa3562df813715bd899ce"
+    },
+    "indexFileSha256": "601f6b0cbaf0d78b27dea44d1dbbb2e151a7feed97c321cddcc5c0399e10c3ad",
+    "inputs": {
+      "bridgeSourceSha256": [
+        "5de745e87d9b3404b039fd0d6d5f44354f1f81df2c459bf24355751356c26f21"
+      ],
+      "streetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+      "surveyLayerReceiptSha256": {
+        "road_carriageways": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+        "road_cycleways": "896517e962b3a2d7b52e95b6484281d34a3100c4c8b0388b33be4496029a6501",
+        "road_sidewalks": "a2cf88f7895565ee0d05eac14925abadcf5f25c082e4bae4d3faefbac2295988"
+      },
+      "terrainSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+      "waterSourceSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4"
+    },
+    "planSha256": "b1e4a0b061cdc1a740d154cad9bb482df3ce3dda062c33c186fec14fbc5c98e6",
+    "python": [
+      3,
+      14
+    ],
+    "shapely": "2.2.0"
+  },
+  "pairedSeams": [
+    {
+      "axis": "east",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "checkpointSha256": [
+        "db29a89ed6f304f346fc66e6c720c5501eb771f752c616013b1a821c5f616059",
+        "8fe438f6451629fcfc931ecf7e7a38a25a3b75d263b1df879225de7a747815ca"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 23.534728430211544,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 23.534728430211544,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 3.34963424410671,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 3.34963424410671,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 24.11271305847913,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 24.11271305847913,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "axis": "north",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "checkpointSha256": [
+        "db29a89ed6f304f346fc66e6c720c5501eb771f752c616013b1a821c5f616059",
+        "18c0ae1e4407cf193b37f16e4eb4f83182172ae009cc605f9f8d9c8846fe8b55"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 36.58593072765507,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 36.58593072765507,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 30.205560556787532,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 30.205443555139937,
+          "missingSharedM": 0.00011700164759531617,
+          "passed": true,
+          "recordedTinyFragmentM": 0.00011700164759531617,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "axis": "east",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          9
+        ]
+      ],
+      "checkpointSha256": [
+        "8fe438f6451629fcfc931ecf7e7a38a25a3b75d263b1df879225de7a747815ca",
+        "958be08f5152032ba99f345cca798ea76aa9e66dd5c02db2584b08f98de02d18"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 25.8787740804255,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 25.8787740804255,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 2.906906144693494,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 2.906906144693494,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 18.89727780316025,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 18.89727780316025,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "axis": "north",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ]
+      ],
+      "checkpointSha256": [
+        "8fe438f6451629fcfc931ecf7e7a38a25a3b75d263b1df879225de7a747815ca",
+        "7748cc3464dede82498a3062627ee23de5945eece7e4016edd0c8ff61ae1f69d"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 45.328270359837916,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 45.328270359837916,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 4.0821589173865505,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 4.0821589173865505,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 37.61513676593313,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 37.61513676593313,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "axis": "north",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ]
+      ],
+      "checkpointSha256": [
+        "958be08f5152032ba99f345cca798ea76aa9e66dd5c02db2584b08f98de02d18",
+        "8c515a70110979a56fb9c26e23aa5ec87ed3f0d6a3180b5bf7c2b9a9932fe883"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 145.03009371220833,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 145.03009371220833,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 9.601742374477908,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 9.601742374477908,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 20.654118977254257,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 20.654118977254257,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "axis": "east",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          8
+        ]
+      ],
+      "checkpointSha256": [
+        "18c0ae1e4407cf193b37f16e4eb4f83182172ae009cc605f9f8d9c8846fe8b55",
+        "7748cc3464dede82498a3062627ee23de5945eece7e4016edd0c8ff61ae1f69d"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "axis": "east",
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "blocks": [
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          9
+        ]
+      ],
+      "checkpointSha256": [
+        "7748cc3464dede82498a3062627ee23de5945eece7e4016edd0c8ff61ae1f69d",
+        "8c515a70110979a56fb9c26e23aa5ec87ed3f0d6a3180b5bf7c2b9a9932fe883"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 76.34039581473917,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 76.34039581473917,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 11.51662587095052,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 11.51662587095052,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 50.218579268082976,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 50.218579268082976,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      },
+      "passed": true
+    }
+  ],
+  "blocks": [
+    {
+      "block": [
+        13,
+        7
+      ],
+      "modelCount": 105,
+      "triangles": 16636,
+      "meshSha256": "86ac2f014554720a633d3adee6d919bb832d615b733caed92e18c927390f8dc2",
+      "checkpointSha256": "db29a89ed6f304f346fc66e6c720c5501eb771f752c616013b1a821c5f616059",
+      "previousStandaloneMeshExact": true,
+      "maskAreaM2": 132648.40692027973,
+      "officialRoadSourceWaterOverlapM2": 823.6367702390514,
+      "meshWaterOverlapM2": 1.7405477621265495e-10
+    },
+    {
+      "block": [
+        13,
+        8
+      ],
+      "modelCount": 89,
+      "triangles": 11542,
+      "meshSha256": "adab6a565db054d4c72b4b95565e7865dce37f40f9d33a61c2cd65943015b11b",
+      "checkpointSha256": "8fe438f6451629fcfc931ecf7e7a38a25a3b75d263b1df879225de7a747815ca",
+      "previousStandaloneMeshExact": true,
+      "maskAreaM2": 9088.904116484311,
+      "officialRoadSourceWaterOverlapM2": 0.0,
+      "meshWaterOverlapM2": 0.0
+    },
+    {
+      "block": [
+        13,
+        9
+      ],
+      "modelCount": 99,
+      "triangles": 14293,
+      "meshSha256": "216b8ab638b01cdfdf54e41dbaa616b23f042fd474eb9ebe46e21e9a860b046a",
+      "checkpointSha256": "958be08f5152032ba99f345cca798ea76aa9e66dd5c02db2584b08f98de02d18",
+      "previousStandaloneMeshExact": null,
+      "maskAreaM2": 0.0,
+      "officialRoadSourceWaterOverlapM2": 0.0,
+      "meshWaterOverlapM2": 0
+    },
+    {
+      "block": [
+        14,
+        7
+      ],
+      "modelCount": 84,
+      "triangles": 20512,
+      "meshSha256": "1e06f8425c201cfeef4b730247a4793acf949f9087b5a6a2833834fa86e23e3f",
+      "checkpointSha256": "18c0ae1e4407cf193b37f16e4eb4f83182172ae009cc605f9f8d9c8846fe8b55",
+      "previousStandaloneMeshExact": null,
+      "maskAreaM2": 459442.2823511622,
+      "officialRoadSourceWaterOverlapM2": 0.0,
+      "meshWaterOverlapM2": 0.0
+    },
+    {
+      "block": [
+        14,
+        8
+      ],
+      "modelCount": 89,
+      "triangles": 21665,
+      "meshSha256": "03868cae5a61615d8da2fe6ad28351445cfa22fc69ebc3a7599bd5006e662131",
+      "checkpointSha256": "7748cc3464dede82498a3062627ee23de5945eece7e4016edd0c8ff61ae1f69d",
+      "previousStandaloneMeshExact": null,
+      "maskAreaM2": 478656.7824475274,
+      "officialRoadSourceWaterOverlapM2": 1.2085320758640266,
+      "meshWaterOverlapM2": 1.8719152606189688e-09
+    },
+    {
+      "block": [
+        14,
+        9
+      ],
+      "modelCount": 174,
+      "triangles": 35181,
+      "meshSha256": "7beb08f0054ca06cdb588a213eee341a205ff3c2a39239e37f013d95ff1a43c0",
+      "checkpointSha256": "8c515a70110979a56fb9c26e23aa5ec87ed3f0d6a3180b5bf7c2b9a9932fe883",
+      "previousStandaloneMeshExact": null,
+      "maskAreaM2": 49911.91084136405,
+      "officialRoadSourceWaterOverlapM2": 0.0,
+      "meshWaterOverlapM2": 0.0
+    }
+  ],
+  "waterSourceSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+  "bridgeSourceSha256": "5de745e87d9b3404b039fd0d6d5f44354f1f81df2c459bf24355751356c26f21",
+  "uniqueModelCount": 640,
+  "triangles": 119829,
+  "format": "berlin-wannsee-street-batch-proof-1",
+  "route": {
+    "roadDetailnetzReceiptSha256": "806c60779ca7dfab155b1f880d1a921a5a19bf5d097d371f195a98f39c99cedc",
+    "connectedBlocks": [
+      [
+        13,
+        7
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "connectedComponentAreaM2": 197474.71521744732,
+    "connectedComponentBoundsUtm": [
+      374781.6712,
+      5808626.2602,
+      377600.0,
+      5810400.0
+    ],
+    "mainAxisLengthByStreetM": {
+      "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)": 1909.680695671342,
+      "Bismarckstraße": 1369.9040682106668,
+      "Kronprinzessinnenweg": 1134.0039351822995,
+      "Am Sandwerder": 916.3389654388494,
+      "Dreilindenstraße": 860.1174368033329,
+      "115 AK Zehlendorf Begl-Fb Nord Potsdamer Ch": 709.6713403795466,
+      "115 AK Zehlendorf Begl-Fb Süd Potsdamer Ch": 708.1439991801385,
+      "Alemannenstraße": 679.2363733512019,
+      "Cimbernstraße": 636.9539956642257,
+      "115 AK Zehlendorf Begleitfahrbahn >N": 608.2062856091374
+    },
+    "leadingAxisRecords": [
+      {
+        "id": "c_strassenabschnitte.80801",
+        "name": "Bismarckstraße",
+        "officialAxisLengthWithinConnectedCarriagewayM": 1068.042486376339
+      },
+      {
+        "id": "c_strassenabschnitte.299399",
+        "name": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+        "officialAxisLengthWithinConnectedCarriagewayM": 896.4303212642031
+      },
+      {
+        "id": "c_strassenabschnitte.299480",
+        "name": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+        "officialAxisLengthWithinConnectedCarriagewayM": 792.8628386335563
+      },
+      {
+        "id": "c_strassenabschnitte.46593",
+        "name": "115 AK Zehlendorf Einf v Potsdamer W über Parkp",
+        "officialAxisLengthWithinConnectedCarriagewayM": 534.5794692448083
+      },
+      {
+        "id": "c_strassenabschnitte.299527",
+        "name": "115 AK Zehlendorf Ausf n Potsdamer Chaussee Ost",
+        "officialAxisLengthWithinConnectedCarriagewayM": 526.3560446735868
+      },
+      {
+        "id": "c_strassenabschnitte.299395",
+        "name": "115 AK Zehlendorf Ausf N Potsdamer Chaussee W",
+        "officialAxisLengthWithinConnectedCarriagewayM": 502.3964138330393
+      },
+      {
+        "id": "c_strassenabschnitte.299543",
+        "name": "115 AK Zehlendorf Einf v Potsdamer Chaussee W",
+        "officialAxisLengthWithinConnectedCarriagewayM": 496.54038495375426
+      },
+      {
+        "id": "c_strassenabschnitte.77597",
+        "name": "Alemannenstraße",
+        "officialAxisLengthWithinConnectedCarriagewayM": 480.98752984824364
+      },
+      {
+        "id": "c_strassenabschnitte.77575",
+        "name": "Libellenstraße",
+        "officialAxisLengthWithinConnectedCarriagewayM": 479.14632429467736
+      },
+      {
+        "id": "c_strassenabschnitte.80753",
+        "name": "Am Sandwerder",
+        "officialAxisLengthWithinConnectedCarriagewayM": 429.5966165661443
+      },
+      {
+        "id": "c_strassenabschnitte.77577",
+        "name": "An der Rehwiese",
+        "officialAxisLengthWithinConnectedCarriagewayM": 379.62067214445005
+      },
+      {
+        "id": "c_strassenabschnitte.77696",
+        "name": "Dreilindenstraße",
+        "officialAxisLengthWithinConnectedCarriagewayM": 367.7253795215392
+      }
+    ]
+  },
+  "runs": [
+    {
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "completedThisRun": 2,
+      "failedSeams": [],
+      "format": "berlin-street-batch-run-1",
+      "measuredSeams": 1,
+      "pendingSelectedBlocks": 4,
+      "requestedBlocks": 6,
+      "reusedBlocks": 0,
+      "unchangedSeamReceipts": 0
+    },
+    {
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "completedThisRun": 4,
+      "failedSeams": [],
+      "format": "berlin-street-batch-run-1",
+      "measuredSeams": 7,
+      "pendingSelectedBlocks": 0,
+      "requestedBlocks": 6,
+      "reusedBlocks": 2,
+      "unchangedSeamReceipts": 1
+    },
+    {
+      "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+      "completedThisRun": 0,
+      "failedSeams": [],
+      "format": "berlin-street-batch-run-1",
+      "measuredSeams": 7,
+      "pendingSelectedBlocks": 0,
+      "requestedBlocks": 6,
+      "reusedBlocks": 6,
+      "unchangedSeamReceipts": 7
+    }
+  ],
+  "rustExport": [
+    {
+      "block": "r0013-c0007",
+      "manifestSha256": "9e7554ae620040629928c16f0e3827c774a2f4caed3cc723fc578f37b7606e57",
+      "models": 105,
+      "triangles": 16636,
+      "maxWorldCoordinateErrorM": 0.0004891334101557732
+    },
+    {
+      "block": "r0013-c0008",
+      "manifestSha256": "767824c3dbb6fa7af49cb58b71f722e061f86ec9fa9cb4da248c3a456cfe7ed1",
+      "models": 89,
+      "triangles": 11542,
+      "maxWorldCoordinateErrorM": 0.0004899762570858002
+    },
+    {
+      "block": "r0013-c0009",
+      "manifestSha256": "33bd0b775d93b11e08131dc71dd91a5c2284b702c988103eefab8eb06d925b11",
+      "models": 99,
+      "triangles": 14293,
+      "maxWorldCoordinateErrorM": 0.0004900238127447665
+    },
+    {
+      "block": "r0014-c0007",
+      "manifestSha256": "53361612ac90a4f7a0bfd5727dee84cddafb2eeed609318696cb99387c110044",
+      "models": 84,
+      "triangles": 20512,
+      "maxWorldCoordinateErrorM": 0.0004900814965367317
+    },
+    {
+      "block": "r0014-c0008",
+      "manifestSha256": "b0418621e424326bfe906c7f42cc84146e617e8afadac7147fd31801d09a0fd2",
+      "models": 89,
+      "triangles": 21665,
+      "maxWorldCoordinateErrorM": 0.0004899762570858002
+    },
+    {
+      "block": "r0014-c0009",
+      "manifestSha256": "b455b7d59833749efdf1d3d8f6f4e6e87240b708b2fbaa26b4e6198ef937f5df",
+      "models": 174,
+      "triangles": 35181,
+      "maxWorldCoordinateErrorM": 0.000489257276058197
+    }
+  ],
+  "nativeBinarized": false,
+  "runtimeDriveTested": false,
+  "measuredCornerCases": [
+    {
+      "kind": "cycleway",
+      "tileRowCol": [
+        137,
+        91
+      ],
+      "absoluteUtmSymmetricDifferenceM2": 7.086843149964138e-05,
+      "areaConservationOmittedM2": 8.482210745417191e-05,
+      "maxTerrainOffsetErrorM": 1.1635307994861677e-10
+    },
+    {
+      "kind": "sidewalk",
+      "tileRowCol": [
+        141,
+        83
+      ],
+      "absoluteUtmSpillM2": 0.044843189684315624,
+      "tileLocalSpillM2": 2.799913109848527e-09,
+      "maxTerrainOffsetErrorM": 4.557153959749982e-10
+    }
+  ]
+}

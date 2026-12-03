@@ -11,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import shapely
+from shapely.affinity import translate
 from shapely.geometry import Polygon, box, shape
 
 HERE = Path(__file__).resolve().parent
@@ -43,11 +44,10 @@ def clip_polygons(geometries, scope):
     return shapely.union_all(selected)
 
 
-def load_exclusions(water_path, bridge_paths, scope):
+def read_exclusion_sources(water_path, bridge_paths):
     water = json_file(water_path)
     if water["crs"]["properties"]["name"] != CRS_URN:
         raise ValueError("The water exclusion layer must use EPSG:25833")
-    wet = clip_polygons((shape(row["geometry"]) for row in water["features"]), scope)
     bridge_parts = []
     for path in bridge_paths:
         source = json_file(path)
@@ -55,7 +55,12 @@ def load_exclusions(water_path, bridge_paths, scope):
         roadway = source["roadway"]
         vertices = [(east + e, north + n) for e, n, _ in roadway["vertices"]]
         bridge_parts.extend(Polygon([vertices[index] for index in face]) for face in roadway["faces"])
-    return wet, clip_polygons(bridge_parts, scope)
+    return [shape(row["geometry"]) for row in water["features"]], bridge_parts
+
+
+def load_exclusions(water_path, bridge_paths, scope):
+    wet, bridge = read_exclusion_sources(water_path, bridge_paths)
+    return clip_polygons(wet, scope), clip_polygons(bridge, scope)
 
 
 def scanned_features(source, source_name, sources_dir, scope):
@@ -92,7 +97,7 @@ def surface_layers(sources, features_for, scope, wet, bridge):
         }
 
 
-def tile_mesh(footprint, ground, kind, row, column, left, bottom):
+def tile_mesh(footprint, ground, kind, row, column, left, bottom, omitted_faces=None):
     anchor_e, anchor_n = left + TILE / 2, bottom + TILE / 2
     anchor_h = ground.height(anchor_e, anchor_n)
     anchor = [anchor_e, anchor_n, anchor_h]
@@ -104,6 +109,8 @@ def tile_mesh(footprint, ground, kind, row, column, left, bottom):
             triangle = Polygon(coordinates)
             if triangle.area < MIN_FACE_AREA:
                 skipped += triangle.area
+                if omitted_faces is not None:
+                    omitted_faces.append(triangle)
                 continue
             elevations = [ground.height(e, n) + OFFSET for e, n in coordinates]
             e, n = triangle.centroid.coords[0]
@@ -113,11 +120,16 @@ def tile_mesh(footprint, ground, kind, row, column, left, bottom):
         return None, footprint.area
     cover = shapely.union_all([triangle for triangle, _ in triangles])
     total = sum(triangle.area for triangle, _ in triangles)
-    area_difference = cover.symmetric_difference(footprint).area
-    if (abs(area_difference - skipped) > 0.00001
-            or abs(total - cover.area) > 0.00001
-            or max(height_errors) > 0.00001):
-        raise ValueError(f"{kind} {row}/{column}: surface changed or crossed a native terrain triangle")
+    # Measure omission directly. Evaluate the geometric spill in tile-local metres
+    # so a shared surveyed edge is not misclassified at large UTM coordinates.
+    conserved = abs(footprint.area - cover.area - skipped)
+    spill = translate(cover, -left, -bottom).difference(translate(footprint, -left, -bottom)).area
+    overlap = abs(total - cover.area)
+    height_error = max(height_errors)
+    if max(conserved, spill, overlap) > 0.00001 or height_error > 0.00001:
+        raise ValueError(f"{kind} {row}/{column}: surface area or terrain mismatch "
+                         f"(conservation {conserved:.8g} m², spill {spill:.8g} m², "
+                         f"overlap {overlap:.8g} m², height {height_error:.8g} m)")
     vertex_keys = sorted({point for _, points in triangles for point in points})
     indices = {point: index for index, point in enumerate(vertex_keys)}
     return {
@@ -130,11 +142,11 @@ def tile_mesh(footprint, ground, kind, row, column, left, bottom):
         "faces": [[indices[point] for point in points] for _, points in triangles],
         "sourceAreaM2": footprint.area,
         "meshedAreaM2": cover.area,
-        "maxTerrainOffsetErrorM": max(height_errors),
+        "maxTerrainOffsetErrorM": height_error,
     }, skipped
 
 
-def tessellate(geometry, ground, kind):
+def tessellate(geometry, ground, kind, omitted_faces=None):
     if geometry.is_empty:
         return [], 0.
     west, south, east, north = geometry.bounds
@@ -147,7 +159,7 @@ def tessellate(geometry, ground, kind):
             piece = geometry.intersection(box(left, bottom, left + TILE, bottom + TILE))
             if piece.area <= 0.:
                 continue
-            result, skipped = tile_mesh(piece, ground, kind, row, column, left, bottom)
+            result, skipped = tile_mesh(piece, ground, kind, row, column, left, bottom, omitted_faces)
             omitted += skipped
             if result is not None:
                 tiles.append(result)
@@ -170,9 +182,7 @@ def prepare_window(args, index=None):
     else:
         coverage = index.metadata["boundsUtm"]
         sources = index.metadata["sources"]
-        provenance = {"streetIndexReceiptSha256": index.receipt_sha256,
-                      "surveyLayerReceiptSha256": {name: proof["receiptSha256"]
-                                                   for name, proof in sources.items()}}
+        provenance = index_provenance(index)
     bounds = args.bounds or coverage
     if args.native_block:
         if index is None or tuple(coverage) != FRAME:
@@ -193,45 +203,65 @@ def prepare_window(args, index=None):
             return index.features(source, bounds)
         return scanned_features(sources[source], source, args.survey.resolve().parent, scope)
 
+    provenance.update(terrainSha256=digest(args.terrain_wrp), waterSourceSha256=digest(args.water),
+                      bridgeSourceSha256=[digest(path) for path in args.bridge])
+    with NativeGround(args.terrain_wrp, FRAME) as ground:
+        result, _ = mesh_window(bounds, scope, sources, features_for, wet, bridge, ground, provenance,
+                                allow_empty=bool(args.native_block))
+    if args.out.exists():
+        raise FileExistsError(args.out)
+    with TemporaryDirectory(prefix=".survey-streets-", dir=args.out.parent) as temp:
+        staged = Path(temp) / args.out.name
+        write_mesh(staged, result)
+        staged.rename(args.out)
+    print(f"{len(result['tiles'])} tiles, {sum(len(row['faces']) for row in result['tiles'])} native surface triangles")
+
+
+def index_provenance(index):
+    return {"streetIndexReceiptSha256": index.receipt_sha256,
+            "surveyLayerReceiptSha256": {name: proof["receiptSha256"]
+                                         for name, proof in index.metadata["sources"].items()}}
+
+
+def write_mesh(path, result):
+    with path.open("x", encoding="utf-8") as file:
+        json.dump(result, file, ensure_ascii=False, allow_nan=False, separators=(",", ":"), sort_keys=True)
+        file.write("\n")
+
+
+def mesh_window(bounds, scope, sources, features_for, wet, bridge, ground, provenance, *, allow_empty=False,
+                capture_boundaries=False):
     result = {
         "format": "berlin-terrain-street-meshes-1",
         "world": "berlinfull",
         "horizontalCrs": "EPSG:25833",
         "verticalCrs": "DHHN2016",
-        "boundsUtm": [west, south, east, north],
+        "boundsUtm": list(bounds),
         "surfaceOffsetM": OFFSET,
         "sourceSurvey": "Berlin Straßenbefahrung 2014/2015",
-        "terrainSha256": digest(args.terrain_wrp),
         **provenance,
-        "waterSourceSha256": digest(args.water),
-        "bridgeSourceSha256": [digest(path) for path in args.bridge],
         "sourceStatus": "native_validation_pending",
         "layers": {},
         "tiles": [],
     }
-    with NativeGround(args.terrain_wrp, FRAME) as ground:
-        for kind, geometry, details in surface_layers(sources, features_for, scope, wet, bridge):
-            meshes, omitted = tessellate(geometry, ground, kind)
-            coverage = sum(tile["meshedAreaM2"] for tile in meshes)
-            if abs(geometry.area - coverage - omitted) > 0.001:
-                raise ValueError(f"{kind}: coverage across road tiles is inconsistent")
-            details.update(meshedAreaM2=coverage, excludedTinyFragmentsM2=omitted,
-                           nativeTileCount=len(meshes))
-            result["layers"][kind] = details
-            result["tiles"].extend(meshes)
+    boundary_sources = {}
+    for kind, geometry, details in surface_layers(sources, features_for, scope, wet, bridge):
+        omitted_faces = [] if capture_boundaries else None
+        meshes, omitted = tessellate(geometry, ground, kind, omitted_faces)
+        coverage = sum(tile["meshedAreaM2"] for tile in meshes)
+        if abs(geometry.area - coverage - omitted) > 0.001:
+            raise ValueError(f"{kind}: coverage across road tiles is inconsistent")
+        details.update(meshedAreaM2=coverage, excludedTinyFragmentsM2=omitted,
+                       nativeTileCount=len(meshes))
+        result["layers"][kind] = details
+        result["tiles"].extend(meshes)
+        if capture_boundaries:
+            boundary_sources[kind] = geometry, omitted_faces
     if not result["tiles"]:
-        if not args.native_block:
+        if not allow_empty:
             raise ValueError("No dry terrain-following surface lies in this window")
         result["sourceStatus"] = "no_dry_surveyed_surface"
-    if args.out.exists():
-        raise FileExistsError(args.out)
-    with TemporaryDirectory(prefix=".survey-streets-", dir=args.out.parent) as temp:
-        staged = Path(temp) / args.out.name
-        with staged.open("x", encoding="utf-8") as file:
-            json.dump(result, file, ensure_ascii=False, allow_nan=False, separators=(",", ":"), sort_keys=True)
-            file.write("\n")
-        staged.rename(args.out)
-    print(f"{len(result['tiles'])} tiles, {sum(len(row['faces']) for row in result['tiles'])} native surface triangles")
+    return result, boundary_sources
 
 
 def main():
