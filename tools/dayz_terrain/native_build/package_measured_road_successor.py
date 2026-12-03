@@ -84,11 +84,15 @@ def validate_package_inputs(stage, parent):
 
 
 def assemble(args):
+    assemble_verified(args, validate_package_inputs(args.stage, args.parent))
+
+
+def assemble_verified(args, verified, additional_receipt=None):
     stage, parent, target = args.stage, args.parent, args.output
     require_new(target)
     require(not any(target.is_relative_to(path) for path in (stage, parent)),
             "Write the signed road package outside its immutable inputs")
-    proof, parent_proof, inherited, files = validate_package_inputs(stage, parent)
+    proof, parent_proof, inherited, files = verified
     editable, wrp = stage / WORLD, stage / "output" / "berlinfull.wrp"
     recovery = None
     if args.confirm_native_finish is None:
@@ -134,11 +138,13 @@ def assemble(args):
         require(actual == inherited and report["wrp_sha256"] == native_sha
                 and report["native_model_count"] == proof["customModelPaths"],
                 "The road successor must preserve every signed non-terrain archive")
+        evidence = additional_receipt(output, native_sha) if additional_receipt else {
+            "nativeRoadProofSha256": sha(stage / NATIVE), "nativeRoadReplaySha256": sha(stage / REPLAY),
+        }
         write_json(output / "package-proof.json", {
             **report, "diagnosticOnly": True, "releaseApproval": False,
             "compilerStageProofSha256": sha(stage / "stage-proof.json"),
             "parentPackageProofSha256": sha(parent / "package-proof.json"),
-            "nativeRoadProofSha256": sha(stage / NATIVE), "nativeRoadReplaySha256": sha(stage / REPLAY),
             "compiledRoadModelHashes": {model: sha(asset) for model, asset in files.items()},
             "physicalCheckOutput": physical, "heldCityGmlIds": proof["heldCityGmlIds"],
             "nativeWaterGameplayAcceptancePending": True, "hausHuthDoorGameplayAcceptancePending": True,
@@ -146,6 +152,7 @@ def assemble(args):
             **{name: parent_proof[name] for name in (
                 "changedSatelliteMembers", "satelliteOverlayProofSha256", "nativeRenderingAcceptancePending",
             ) if name in parent_proof},
+            **evidence,
             **({"native_compiler_recovery": recovery} if recovery else {}),
         })
         require_new(target)

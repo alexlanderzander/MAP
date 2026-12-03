@@ -2,6 +2,12 @@
 
 Der Helfer bereitet den Terrain-Builder-Import vor und erstellt nach dem WRP-Export mit den offiziellen DayZ Tools den signierten Mod `@BerlinFull`. Er benötigt Python 3.8 oder neuer. Für den WRP-Export und die Binarisierung brauchst du DayZ und DayZ Tools in Steam auf Windows. Richte im DayZ Tools Launcher das Arbeitslaufwerk `P:` ein und extrahiere die Spieldaten darauf. [DayZ Terrain Sample](https://community.bistudio.com/wiki/DayZ:Terrain_sample) · [DayZ Modding Basics](https://community.bistudio.com/wiki/DayZ:Modding_Basics)
 
+## Compiler-Ausgabe unter Proton
+
+`binarize-linux.sh` schreibt auch die Diagnosen aus dem eigenen Binarize-Fenster in `binarize-direct.log`. `binarize-world-class-errors.txt` fasst fehlende Gebäudeklassen und unbekannte Simulationstypen mit Anzahl je Meldung zusammen. Ein Weltlauf mit diesen Meldungen behält die WRP zur Diagnose und erstellt keine Prüfliste zur Paketierung. Der Rückgabewert von Proton und der Windows-Rückgabewert stehen getrennt im vollständigen Log.
+
+`prepare_stock_world_classes.py` liest die im WRP verwendeten Stock-Gebäude, holt ihre exakten Klassen aus den installierten DayZ-PBOs und ergänzt die zugehörigen Basisklassen. Der Heerstraßen-Stager legt diese Konfiguration und die Originalmaterialien für Durchschlag im lokalen, versiegelten Compilerprojekt ab. Der Launcher lädt `project/riffy-world-classes/config.cpp` anhand der Prüfsummenliste. Die Stock-Dateien verbleiben im lokalen Compilerprojekt. [DayZ-Gebäudeklassen](https://community.bohemia.net/wiki/DayZ:Doors_on_buildings)
+
 ## Compiler-Eingaben nach dem Modellexport vorbereiten
 
 Der Stager liest den vollständigen Geometrieplan und den dazugehörigen MLOD-Bericht. Er prüft für jede Kachel die Modellzahl, Dateiformate und Prüfsummen. Eine fehlende oder fehlerhafte Kachel hält die Vorbereitung an. Bei einer vollständig exportierten Stadtfläche schreibt er standardmäßig Gruppen von bis zu acht Kacheln für den vorhandenen Compiler- und Signierablauf. `--reflink` nutzt Copy-on-Write auf demselben Dateisystem.

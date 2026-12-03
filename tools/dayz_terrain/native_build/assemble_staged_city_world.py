@@ -20,8 +20,8 @@ def copy_tree(source, destination):
 
 
 def verify_compiler(build, wrp, *, confirm_native_exit=False):
-    log = checked_file(build / "binarize-direct.log").read_text(encoding="utf-8").splitlines()
-    statuses = [line for line in log if line.startswith(("Proton exit:", "Windows compiler exit:"))]
+    with checked_file(build / "binarize-direct.log").open(encoding="utf-8", errors="replace") as log:
+        statuses = [line.rstrip("\n") for line in log if line.startswith(("Proton exit:", "Windows compiler exit:"))]
     proton = 247 if confirm_native_exit else 0
     if (statuses != [f"Proton exit: {proton}", "Windows compiler exit: 0"]
             or checked_file(build / "binarize-direct.exit").read_bytes() != f"{proton}\n".encode()):

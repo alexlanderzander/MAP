@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "classErrors": [
+        "       1 dz\\\\structures\\\\residential\\\\houses\\\\house_1w03.p3d: house, config class missing",
+        "       1 dz\\\\structures\\\\residential\\\\houses\\\\house_1w03.p3d: house, config class 'Land_house_1w03' missing",
+        "       1 dz\\\\structures\\\\residential\\\\houseblocks\\\\houseblock_3f1.p3d: house, config class missing",
+        "       1 dz\\\\structures\\\\residential\\\\houseblocks\\\\houseblock_3f1.p3d: house, config class 'Land_houseblock_3f1' missing",
+        "       1 dz\\\\structures\\\\residential\\\\houseblocks\\\\houseblock_2f1.p3d: house, config class missing",
+        "       1 dz\\\\structures\\\\residential\\\\houseblocks\\\\houseblock_2f1.p3d: house, config class 'Land_houseblock_2f1' missing",
+        "       1 dz\\\\structures\\\\industrial\\\\houses\\\\workshop3.p3d: house, config class missing",
+        "       1 dz\\\\structures\\\\industrial\\\\houses\\\\workshop3.p3d: house, config class 'Land_workshop3' missing"
+      ],
+      "compilerLogSha256": "dec913b8f7bf5125fba8fc8ea3ff154e387ca589d29b07e7552d10dd0f547cd2",
+      "missingSurfaceMessages": 9,
+      "noSimulationNotes": 0,
+      "outputWrpSha256": "80e46998129756e003e58077fb964a54fe5c7acdd1169d3be7edb8e3ac5fdbb6",
+      "protonExit": 0,
+      "stockHouseClassesInWrp": 0,
+      "windowsExit": 0,
+      "withStockClassAndSurfaceContext": false,
+      "wrapperStatus": 1
+    },
+    {
+      "classErrors": [],
+      "compilerLogSha256": "c0db7cfbc690798353dd3dcad4197788825ed87a1910cd30ad130511de62dd42",
+      "missingSurfaceMessages": 0,
+      "noSimulationNotes": 4,
+      "outputWrpSha256": "eb3a55dd5c622dcbd8370b98f71e3c74ab0b501015c92e8298370c0eb4717446",
+      "protonExit": 0,
+      "stockHouseClassesInWrp": 4,
+      "windowsExit": 0,
+      "withStockClassAndSurfaceContext": true,
+      "wrapperStatus": 0
+    }
+  ],
+  "checkedDate": "2026-12-04",
+  "classAndModelSources": {
+    "binarizedSourceConfigSha256": {
+      "dz.pbo": "4e24dd837031b749ff0e7311e50674249fd24fedea39d70427418a24abd2bbfc",
+      "structures_industrial.pbo": "5ee9f73a74e225d4bc5b0b59110ae6d5a2b4f1b7fd27c52d6c90fe45946146e5",
+      "structures_residential.pbo": "760341f158d41d7fd3dcf0647c99e5b9dd0c8c4baec681fe6c4838a91e6c3b3f"
+    },
+    "configSha256": "98720423851ad503d26ea9aea6dfb79d69d3840253a94c3fa57cd8017edc1685",
+    "editableWrpSha256": "f512ce3c61c3cb6370f94088cf7148a011377b3fb8e993252dab4f60b149fc95",
+    "format": "berlin-stock-world-compiler-classes-1",
+    "models": {
+      "dz/structures/industrial/houses/workshop3.p3d": {
+        "archive": "structures_industrial.pbo",
+        "class": "Land_Workshop3",
+        "placements": 1
+      },
+      "dz/structures/residential/houseblocks/houseblock_2f1.p3d": {
+        "archive": "structures_residential.pbo",
+        "class": "Land_HouseBlock_2F1",
+        "placements": 1
+      },
+      "dz/structures/residential/houseblocks/houseblock_3f1.p3d": {
+        "archive": "structures_residential.pbo",
+        "class": "Land_HouseBlock_3F1",
+        "placements": 1
+      },
+      "dz/structures/residential/houses/house_1w03.p3d": {
+        "archive": "structures_residential.pbo",
+        "class": "Land_House_1W03",
+        "placements": 1
+      }
+    }
+  },
+  "format": "berlin-stock-compiler-logging-native-ab-1",
+  "scope": "Isolated DayZ Tools Binarize compiler comparison; four unchanged stock house placements; no DayZ runtime acceptance",
+  "sourceWrpSha256": "f512ce3c61c3cb6370f94088cf7148a011377b3fb8e993252dab4f60b149fc95",
+  "verifiedPhysicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 4 object IDs/transforms and 4 indexed model paths match the source WRP"
+}

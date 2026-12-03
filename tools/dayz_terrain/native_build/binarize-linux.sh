@@ -110,6 +110,16 @@ else
 fi
 [[ ${#source_folders[@]} -gt 0 ]] || { printf 'The city batch is empty.\n' >&2; exit 2; }
 sha256sum --strict --quiet --check "$build/inputs.sha256"
+world_classes_option=
+if [[ $asset == berlinfull.wrp && -d "$project/riffy-world-classes" ]]; then
+    world_classes="$project/riffy-world-classes/config.cpp"
+    if [[ ! -s "$world_classes" ]] || ! expected="$(sha256sum -- "$world_classes")" ||
+        ! grep -Fxq -- "$expected" "$build/inputs.sha256"; then
+        printf 'The world compiler class config must be in the pinned input manifest.\n' >&2
+        exit 2
+    fi
+    world_classes_option='-addon=riffy-world-classes '
+fi
 declare -A pinned_inputs=()
 if $group; then
     while IFS= read -r row; do
@@ -165,7 +175,7 @@ native_status=$(mktemp "$build/binarize-native.XXXXXX")
             printf '%s\r\n' "echo Binarizing $tile"
         fi
         printf '%s\r\n' \
-            "Z:\\Binarize\\binarize.exe -norecurse -always -maxProcesses=0 ${exe_inputs[i]} $target $asset" \
+            "Z:\\Binarize\\binarize.exe -silent -norecurse -always -maxProcesses=0 ${world_classes_option}${exe_inputs[i]} $target $asset" \
             'set "RIFFY_BUILD_EXIT=%errorlevel%"' \
             'if not "%RIFFY_BUILD_EXIT%"=="0" goto record_status'
     done
@@ -177,7 +187,7 @@ status=0
 env SteamAppId=830640 SteamGameId=830640 STEAM_COMPAT_APP_ID=830640 \
     STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam" STEAM_COMPAT_INSTALL_PATH="$dayz_tools" \
     STEAM_COMPAT_LIBRARY_PATHS="$steam/steamapps" STEAM_COMPAT_DATA_PATH="$build/compat" \
-    PROTON_USE_WINED3D=1 PROTON_USE_XALIA=0 WINEDEBUG="${RIFFY_WINEDEBUG:--all}" \
+    PROTON_USE_WINED3D=1 PROTON_USE_XALIA=0 WINEDEBUG="${RIFFY_WINEDEBUG:--all},+debugstr" \
     "${launcher[@]}" runinprefix cmd.exe /d /s /c 'Z:\binarize-direct.cmd' \
     > "$build/binarize-direct.log" 2>&1 || status=$?
 printf '%s\n' "$status" > "$build/binarize-direct.exit"
@@ -190,6 +200,18 @@ printf '%s\n' "$status" > "$build/binarize-direct.exit"
         printf 'Windows command did not record a compiler exit.\n'
     fi
 } >> "$build/binarize-direct.log"
+world_class_errors="$build/binarize-world-class-errors.txt"
+# Binarize writes the same diagnostics to its GUI console and OutputDebugString.
+# Proton's debug channel preserves the latter even when child stdout is empty.
+LC_ALL=C awk '
+    /:debugstr:OutputDebugString/ && /config class .*missing|Unrecognized CfgVehicles simulation/ {
+        sub(/^.*:debugstr:OutputDebugString[AW] L?"/, "")
+        sub(/^[0-9:.[:space:]]+ENTITY[[:space:]]+\(W\): /, "")
+        sub(/\\n"[[:space:]]*$/, "")
+        count[$0]++
+    }
+    END { for (record in count) printf "%8d %s\n", count[record], record }
+' "$build/binarize-direct.log" | LC_ALL=C sort -rn > "$world_class_errors"
 if [[ ${RIFFY_PROTON_HOST:-0} == 1 ]]; then
     wineserver="$(dirname -- "$proton")/files/bin/wineserver"
     if [[ -x "$wineserver" ]]; then
@@ -204,6 +226,16 @@ for output in "${outputs[@]}"; do
         exit 1
     fi
 done
+if [[ $asset == berlinfull.wrp ]]; then
+    if ! grep -Eq ':debugstr:OutputDebugString[AW] L?"Binarize started\\n"' "$build/binarize-direct.log"; then
+        printf 'The world compiler diagnostics were not captured in %s/binarize-direct.log.\n' "$build" >&2
+        exit 1
+    fi
+    if [[ -s "$world_class_errors" ]]; then
+        printf 'Binarize could not resolve a building class or its simulation type. See %s. WRP retained for diagnosis.\n' "$world_class_errors" >&2
+        exit 1
+    fi
+fi
 printf '%s\0' "${outputs[@]}" | xargs -0 sha256sum -- | tee "$build/output.sha256"
 if (( status != 0 )); then
     printf 'Binarize returned %s. Verify the complete %s before using it.\n' "$status" "$output_magic" >&2
