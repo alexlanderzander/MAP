@@ -1,0 +1,72 @@
+{
+  "format": "berlin-city-mlod-successor-preflight-1",
+  "status": "ready_unstarted",
+  "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+  "sourceTerrainWrpSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+  "rustWriterSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "rustBatchSha256": "c66210b7a14155955292c1be901f03fc244415868ff91a8d17ad416a82966820",
+  "priorRange": {
+    "reportSha256": "9e52195778f1ff1e4dceb183e38a5d05c57f83cd2162676319da63a74b4a2a3b",
+    "fromTile": "LoD2_390_5808",
+    "cursorNextTile": "LoD2_390_5824",
+    "verifiedTiles": 15,
+    "verifiedModels": 13467,
+    "failedTiles": [
+      "LoD2_390_5816"
+    ]
+  },
+  "repairedTile": {
+    "reportSha256": "941e2bc78d843987d57836139bd13572cecc5ac9fc4f98686c21fbfab812863d",
+    "fullReadbackSha256": "b92515888ef191468b5fe4fcc29cc6816d99191d462f9894a16a3e614cb679c2",
+    "tile": "LoD2_390_5816",
+    "verifiedModels": 1243
+  },
+  "successor": {
+    "fromTile": "LoD2_390_5824",
+    "maxTiles": 8,
+    "futureCursorAfterRange": "LoD2_390_5832",
+    "expectedModels": 6597,
+    "checkpoints": [
+      {
+        "tile": "LoD2_390_5824",
+        "models": 1173,
+        "sourceCheckpointSha256": "8b77a5c75eb02e2f07bdf1e64ca11a497efe8f466444228f1ebf20a6bd29ace5"
+      },
+      {
+        "tile": "LoD2_390_5825",
+        "models": 797,
+        "sourceCheckpointSha256": "4cff00ea99a7e3388d84fa11449cdfed96e82910310248475ce59b89e053537c"
+      },
+      {
+        "tile": "LoD2_390_5826",
+        "models": 691,
+        "sourceCheckpointSha256": "28401a10e9347e70d58dab9b2012ba5b3bedc5788147717ec1898dbd8c2e4187"
+      },
+      {
+        "tile": "LoD2_390_5827",
+        "models": 1346,
+        "sourceCheckpointSha256": "3bd21916649f4cb8947f95bfb16f10bee4f335f50a9321fd05db6cbc8c16e628"
+      },
+      {
+        "tile": "LoD2_390_5828",
+        "models": 1424,
+        "sourceCheckpointSha256": "0d5591263bd1ad30c32b460ac4254a863943a26f88364a32315da044173b4efc"
+      },
+      {
+        "tile": "LoD2_390_5829",
+        "models": 868,
+        "sourceCheckpointSha256": "d43fe2bf9fa5d0ad8996b337f041bfb8193071330627d70fbf55bbe5b79fe5e8"
+      },
+      {
+        "tile": "LoD2_390_5830",
+        "models": 121,
+        "sourceCheckpointSha256": "14bc0a62258d8a5b811e48e280fc3d5ed8b2864d68042136d79ae65538b21707"
+      },
+      {
+        "tile": "LoD2_390_5831",
+        "models": 177,
+        "sourceCheckpointSha256": "f7ca58a1c62483a0d2d5089f241f0b4cb5156b42f4820e4beb828889b345a5fa"
+      }
+    ]
+  }
+}

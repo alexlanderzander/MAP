@@ -1,0 +1,32 @@
+{
+  "format": "berlin-city-mlod-full-tile-readback-1",
+  "tile": "LoD2_390_5816",
+  "sourceCheckpointSha256": "142ab3d5d80194eb2811a88564c710407be33fecdaeb19184f4ccdd49745d6b8",
+  "sourceArchiveSha256": "4a45a64ebdb63d8ae0b7863b96dbea2c72fd00e58e6309eaa75cb95759bebf26",
+  "sourceFilesSha256": {
+    "coverage.json": "950f89969ab3876f246914eff17a10fcf9818e383cd6ece2d36574ad9e13fa6f",
+    "identities.jsonl": "34f20e4d7a3ad807311889d9af80e913a5a8d1dcf105c1b23944829647df69ca",
+    "geometry.json": "7e7b656f3c492644124fa91463a5f03a1b3e8d7d3307ba7b841dbfe93ad231dc",
+    "placements.json": "7eef61bf1477bd640058e13f3f7a358be5c0d38d9f097c0b203a1c2b30fa1f76"
+  },
+  "exportReceiptsSha256": {
+    "cfgVehicles-city.hpp": "8b5b036a6405dc204117a9aa76bac0f769bbea2733feadca95c34df992a0dc9b",
+    "manifest.json": "47425ede987a89c70073e06b4d92a367cccc0ac9b75cde4e764c0661d37df94a",
+    "template-names.csv": "af47b090dd96d03a8b22ea75976fab0c53412d182de0bbb0e4a8e05762d586b8",
+    "terrain-builder-pilot.txt": "5fec628d66107d14072448200d01f3ce6f868bbf8d91d87dc80ee6a2a177990d",
+    "mlod-tile-state.json": "dd7e4c50882ef988028a2b3e38ca69e2d6d518934dd8ef50c2d504436b8cc9f5"
+  },
+  "readerSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "verifiedModels": 1243,
+  "verifiedMlodBytes": 269126162,
+  "lodsPresentPerModel": {
+    "Fire Geometry": 1243,
+    "Geometry": 1243,
+    "Resolution 1": 1243,
+    "Resolution 3": 942,
+    "Roadway": 976,
+    "View Geometry": 1243
+  },
+  "modelNamesAndPayloadSha256InSourceOrder": "0f46be036ead882de870dac0385ce7b881365a5ec0d59c1f15dc971a4aa8eedc",
+  "nativeValidationPending": true
+}
