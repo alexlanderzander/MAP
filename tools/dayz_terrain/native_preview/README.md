@@ -31,3 +31,27 @@ Mit `--street-mesh "$CORRECTED_STREET_MESHES"` lädt die Vorschau die Fahrbahnen
 Die Brückenansicht verwendet 92 vermessene Straßenmodelle. Die Blender-Szene enthält die 321 Gebäude der signierten Potsdamer Kachel, die im gewählten Kartenausschnitt liegen. Mit `--city-model-index "$CITY_MODEL_INDEX"` prüft der Import jede `geometry.json` gegen die Prüfsummen im nativen Paketindex. Die Prüfsummen der passenden Geometriedateien bleiben in der Szene gespeichert. Ein Test mit der früheren Geometrieprobe mit 37 Gebäuden wurde abgewiesen. Die blaue Fläche markiert den Verlauf des Kanals auf dem Geländeraster. [Brückenansicht](../../../Documentation~/Previews/Potsdamer-Vermessene-Strassen.webp) · [Blender-Szene](../../../Documentation~/Previews/Potsdamer-Vermessene-Strassen.blend)
 
 `--view karlsbad` setzt die Kamera auf Straßenhöhe entlang der amtlichen Achse Am Karlsbad. In der aktualisierten Blender-Szene sind beide zentralen Durchfahrten der signierten Potsdamer Kachel zu sehen. Für den Abgleich im Spiel sind der Blickpunkt im Südwesten und der Blick entlang der Straße reproduzierbar. [Durchfahrtsvorschau](../../../Documentation~/Previews/Am-Karlsbad-Durchfahrt.webp) · [Messdaten der Durchfahrten](../native_roads/AM-KARLSBAD-PASSAGES.md)
+
+## Editierbare Gesamtansicht für Havel-25
+
+`Berlin-Gesamtkarte-Havel25.blend` öffnet mit der vollständigen Karte von 49,152 × 49,152 km im Maßstab 1:1. Die Übersicht enthält ein 96-m-Mesh aus der aktuellen nativen 12-m-WRP, die amtlichen Grenzen der zwölf Bezirke und das für die Lagedarstellung eingefärbte Landbedeckungsraster. Die Sonnenbeleuchtung und die einfachen Haus- und Baumformen sind eigenständig gestaltet. [Blender-Gesamtkarte](../../../Documentation~/Previews/Berlin-Gesamtkarte-Havel25.blend) · [Prüfbeleg](../../../Documentation~/Previews/Berlin-Gesamtkarte-Havel25.json)
+
+Die Blender-Instanzen beruhen auf allen 300.368 WRP-Platzierungen. 10.434 warme Gebäudesilhouetten verwenden für ihre Positionen und Hüllenmaße die 25 signierten Gebäudepakete. Die hellen Bestandsgebäude und grünen Bäume zeigen schematische Modelle an ihren nativen Standorten. In den Punktattributen `WRP_ID` und `DayZXYZ` stehen der ursprüngliche Identifikator sowie der native Mittelpunkt in der Reihenfolge Osten, Höhe, Norden. Die optionalen Ebenen für Straßenkörper und das Wasser-Prüfobjekt zeigen Standortmarker. Der Farbton des Wassers kommt aus dem Landbedeckungsraster. Zusätzlich zur Gesamtansicht gibt es Kameras für den Potsdamer Platz und Wannsee. In Blender beschreibt der Textblock `Projektinfo · Berlin-Gesamtkarte` den Umfang und die Quellen.
+
+Die Erzeugung verwendet die bereits geprüfte Havel-25-WRP und deren akzeptierte 25 PBOs. Der erste Schritt bereitet die kompakten Eingaben vor, der zweite speichert und öffnet die Datei in Blender erneut. Der Beleg neben der `.blend` bindet beide Durchläufe. Ein Viewer braucht nur die `.blend` selbst.
+
+```bash
+p="$PWD/work/berlin-native"
+code="$p/MAP/tools/dayz_terrain/native_preview"
+out="$p/staging/berlin-whole-blender-replay"
+nice -n 16 ionice -c3 "$p/survival-input/.geo-venv/bin/python" -B "$code/prepare_whole_havel.py" \
+  --world "$p/test-prep/berlin-384-two-city-preflight.mF3xtN/havel-25-editable-world" \
+  --package "$p/staging/berlin-havel-25-offline-acceptance.7CxhS3/accepted/package" \
+  --terrain "$p/source-package/TerrainBuilder" \
+  --districts "$p/survival-input/coverage-boundaries/berlin-districts-epsg25833.geojson" \
+  --output "$out/input"
+nice -n 16 ionice -c3 "$p/blender-tools/blender-4.5.17-linux-x64/blender" \
+  --background --factory-startup --threads 2 --python-exit-code 1 \
+  --python "$code/build_whole_havel.py" -- \
+  --input "$out/input" --blend "$out/Berlin-Gesamtkarte-Havel25.blend"
+```
