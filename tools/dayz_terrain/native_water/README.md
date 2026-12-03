@@ -52,7 +52,7 @@ stage_wannsee_surfaces "$VERIFIED_PREVIEW" "$HAVEL26_WRP" \
 export_surface_mlod "$SURFACE_SOURCE" "$EDITABLE_MODELS"
 ```
 
-Der Havel-26-Quelltest ergab 24 Platzierungen für DayZ-Wasserobjekte und 13 editierbare Ufermodelle mit 147 Dreiecken. Die zusätzlich abgedeckten 42.331 m² liegen innerhalb der amtlichen Wasserflächen und der Tiefenklassen mit positiver Untergrenze. Der geprüfte Pilot blieb ohne Flächenüberlappung erhalten. Vor einem Spieltest müssen die Modelle binarisiert und die Kandidaten in eine neue WRP übernommen werden. Schwimmen und die Uferübergänge werden im Spiel geprüft.
+Der Havel-26-Quelltest ergab 24 Platzierungen für DayZ-Wasserobjekte und 13 editierbare Ufermodelle mit 147 Dreiecken. Die zusätzlich abgedeckten 42.331 m² liegen innerhalb der amtlichen Wasserflächen und der Tiefenklassen mit positiver Untergrenze. Der geprüfte Pilot blieb ohne Flächenüberlappung erhalten.
 
 `audit_wannsee_candidate.py` vergleicht dieselbe Erweiterung mit den exakten 12-m-Geländedreiecken der gepinnten Havel-26-WRP. Geprüft werden beide Modellgruppen und jede einzelne Platzierung. Im Havel-26-Beleg haben von 42.331 m² geplanter Fläche rund 42.152 m² eine positive Wassersäule. Rund 38.606 m² erreichen mindestens 1,50 m Abstand zum Terrain. Diese Höhenprüfung liefert die Grundlage für die anschließenden Schwimm- und Ufertests in DayZ.
 
@@ -60,3 +60,21 @@ Der Havel-26-Quelltest ergab 24 Platzierungen für DayZ-Wasserobjekte und 13 edi
 python3 tools/dayz_terrain/native_water/audit_wannsee_candidate.py \
   "$HAVEL26_WRP" "$SURFACE_SOURCE/surface-manifest.json" "$NEW_DEPTH_PROOF"
 ```
+
+## Native Wannsee-Kartenkopie vorbereiten
+
+Der Modell-Stager kopiert die drei im MLOD genannten Originalressourcen aus der lokalen DayZ-Arbeitskopie. Dazu gehören die Normalmap aus `dz.pbo`, die Roadway-Textur aus `surfaces.pbo` und das Material aus `water.pbo`. Die Ressourcen werden als Compiler-Eingaben gehasht. Die kompilierten Wassermodelle referenzieren weiterhin die Originalpfade.
+
+```bash
+native=tools/dayz_terrain/native_build
+water=tools/dayz_terrain/native_water
+python3 "$native/stage_water_group.py" "$SURFACE_SOURCE/surface-manifest.json" \
+  "$EDITABLE_MODELS" "$STOCK_WORKDRIVE" "$COMPILER_SEED" "$WATER_BUILD" --reflink
+bash "$native/binarize-linux.sh" --water-group "$WATER_BUILD" wannsee_adjacent
+verify_water_odol "$WATER_BUILD" > "$NATIVE_WATER_PROOF"
+python3 "$water/compose_wannsee_candidate.py" "$HAVEL26_WRP" \
+  "$SURFACE_SOURCE/surface-manifest.json" "$NEW_DEPTH_PROOF" "$NATIVE_WATER_PROOF" \
+  "$WATER_BUILD/output" "$STOCK_POND" "$CITY_IMPORTER" "$NEW_WORLD"
+```
+
+Der native Prüflauf bestätigte alle 13 Ufermodelle mit zusammen 147 gerichteten Roadway-Dreiecken sowie die Klasse `pond`, vier Memory-Punkte pro Modell und die Originalmaterialien. Die neue editierbare WRP enthält 37 zusätzliche Wasserobjekte. Terrain, Materialien und alle 300.829 vorhandenen Objekte der Ausgangs-WRP sind bytegleich erhalten. Die Binarisierung der neuen Welt und der Spieltest prüfen anschließend Wasserwirkung, Schwimmen und Uferübergänge.
