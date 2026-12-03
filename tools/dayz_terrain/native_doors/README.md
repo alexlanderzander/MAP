@@ -58,3 +58,37 @@ verify_door_odol "$BASE_ODOL/$name.p3d" "$DOOR_ODOL/$name.p3d" "$PLAN" \
 Beide Haus-Huth-Varianten wurden mit dem isolierten Compiler nativ als ODOL geschrieben. Die Rückleseprüfung akzeptierte die fünf bewegten LODs, Achse, Aktionspunkt, Tonpunkt, den 90-Grad-Schwenk und alle zwölf ursprünglichen Roadway-Flächen. Der Beleg `odol-verification.json` bindet beide nativen Dateien an die geprüfte Fenstergeometrie und den Tür-Quellbeleg. Im Spiel werden Bedienung, Kollision am geöffneten Blatt und KI-Wegfindung noch geprüft.
 
 `native_build/stage_haus_huth_door_tile.py` erzeugt die passende signierte Testkachel aus dem Havel-26-Diagnosepaket. Der geprüfte Austausch änderte das Haus-Huth-ODOL und dessen Konfiguration. Die übrigen 538 PBO-Einträge blieben bytegleich. Die neue Signatur und der Kachelindex gehören gemeinsam in den isolierten Testaufbau. Der Exportordner enthält keine privaten Schlüssel.
+
+## Mehrere bewegliche Flügel prüfen
+
+Der Modus `--opening-leaves` verwendet dieselben Modell-, Manifest- und Quellbelege für mehrere separat benannte Flügel. Die Deklaration bindet jede Animationsklasse an eine Auswahl in `model.cfg`, eine Aktion in `CfgVehicles` und einen Eintrag im Öffnungsplan. Verwende `"$"` als `planKey`, wenn der Einzelflügelplan direkt an der Wurzel des JSON steht. Die beiden kompakten Gebäudeflügel verwenden die Schlüssel `entry` und `shutter`.
+
+```json
+{
+  "format": "berlin-native-opening-leaves-1",
+  "skeleton": "BerlinCompactDoorSkeleton",
+  "leaves": [
+    {
+      "planKey": "entry",
+      "animation": "Door1",
+      "selection": "door1",
+      "texture": "#(argb,8,8,3)color(0.25,0.16,0.09,1,co)"
+    },
+    {
+      "planKey": "shutter",
+      "animation": "Door2",
+      "selection": "door2",
+      "texture": "#(argb,8,8,3)color(0.25,0.31,0.33,1,co)"
+    }
+  ]
+}
+```
+
+```bash
+verify_door_odol "$BASE_ODOL" "$ANIMATED_ODOL" "$PLAN_JSON" \
+  --opening-leaves "$SOURCE_PROOF" "$BASE_MLOD_MANIFEST" "$DECLARATIONS_JSON"
+```
+
+In jedem nativen LOD müssen Animationsklasse, Knochenbindung und vertikale Achse aus dem Plan zusammenpassen. Der Prüfer vergleicht die bewegten und statischen Kollisionskomponenten anhand ihrer Namen und exakten Flächen. So fallen eine fehlende zweite Auswahl und zwei Auswahlen, die denselben Kollisionskörper verwenden, unterschiedlich auf. Jeder Flügel besteht aus dem bereits geprüften Grundtyp mit acht Eckpunkten und sechs sichtbaren Flächen. Verwende je Flügel ein eindeutiges sichtbares Material, damit die visuelle Zuordnung auch beim nativen Format mit abschnittsbasierter Auswahl geprüft werden kann. Die Memory-Punkte für Achse, Aktion und Ton sind den einzelnen Flügeln zugeordnet. Der statische Roadway bleibt gegenüber dem exakt gebundenen Ausgangsmodell erhalten.
+
+Die Prüfergebnisse belegen das native Modell. Bedienung, Kollision während des Schwenks und Wegfindung werden im Spieltest geprüft.

@@ -13,6 +13,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
+mod verify_opening_leaves;
+
 const WALL: f32 = 1e13;
 const MEMORY: f32 = 1e15;
 const ROADWAY: f32 = 3e15;
@@ -81,7 +83,11 @@ fn matching(a: &[Coord], b: &[Coord]) -> bool {
 }
 
 fn visible_leaf(lod: &Lod, slab: &[Coord]) -> Result<usize> {
-    let direct = selection(lod, "door1")?;
+    visible_leaf_with(lod, slab, "door1", COLOR)
+}
+
+fn visible_leaf_with(lod: &Lod, slab: &[Coord], leaf: &str, material: &str) -> Result<usize> {
+    let direct = selection(lod, leaf)?;
     // Both the stock house and this animation use a sectional visual selection.
     // In that format there is no direct vertex array behind the selection name.
     if !direct.is_empty() {
@@ -93,7 +99,7 @@ fn visible_leaf(lod: &Lod, slab: &[Coord]) -> Result<usize> {
     let color = lod
         .textures
         .iter()
-        .position(|name| name.eq_ignore_ascii_case(COLOR))
+        .position(|name| name.eq_ignore_ascii_case(material))
         .context("The original door faces lost their visible material")?;
     let faces = lod
         .faces
@@ -122,48 +128,15 @@ fn animation_geometry(
     source: &str,
     lod_count: usize,
 ) -> Result<([f32; 2], Vec<[f32; 6]>)> {
-    // ODOL v56 kind-0 records place two angles after the range and source address.
-    // The metadata parser has already verified the animation table and names.
-    let mut prefix = vec![0; 4];
-    prefix.extend_from_slice(name.as_bytes());
-    prefix.push(0);
-    prefix.extend_from_slice(source.as_bytes());
-    prefix.push(0);
-    let mut matches = bytes
-        .windows(prefix.len())
-        .enumerate()
-        .filter_map(|(offset, window)| (window == prefix).then_some(offset));
-    let start = matches.next().context("Rotation record is missing")? + prefix.len() + 20;
-    ensure!(matches.next().is_none(), "Rotation record is ambiguous");
-    let mut input = bytes.get(start..).context("Short rotation record")?;
-    let angles = [
-        f32::from_bits(word(&mut input)?),
-        f32::from_bits(word(&mut input)?),
-    ];
-    ensure!(
-        word(&mut input)? as usize == lod_count,
-        "Wrong number of native rotation LOD blocks"
-    );
-    for _ in 0..lod_count {
-        let links = [word(&mut input)?, word(&mut input)?, word(&mut input)?];
-        ensure!(
-            links == [1, 1, 0],
-            "The rotation is not linked to the single native door bone"
-        );
-    }
-    let mut axes = Vec::new();
-    for _ in 0..lod_count {
-        ensure!(
-            word(&mut input)? == 0,
-            "A compiled LOD does not use the door bone"
-        );
-        let mut axis = [0.; 6];
-        for value in &mut axis {
-            *value = f32::from_bits(word(&mut input)?);
-        }
-        axes.push(axis);
-    }
-    Ok((angles, axes))
+    let rotation = verify_opening_leaves::rotation_table(bytes, &[(name, source)], lod_count, 1)?
+        .pop()
+        .context("Missing verified door rotation")?;
+    Ok((rotation.angles, rotation.axes))
+}
+
+fn animation_axes_match(axes: &[[f32; 6]], hinge: Coord) -> bool {
+    axes.iter()
+        .all(|&[x, y, z, ax, ay, az]| same([x, y, z], hinge) && same([ax, ay, az], [0., 1., 0.]))
 }
 
 fn word(input: &mut &[u8]) -> Result<u32> {
@@ -399,7 +372,7 @@ fn verify_physics_model(source: &P3D, compiled: &[Lod]) -> Result<()> {
         found.sort_unstable();
         ensure!(
             expected == found,
-            "Haus Huth native {name} differs from its pinned source model"
+            "Native {name} differs from its pinned source model"
         );
     }
     Ok(())
@@ -407,12 +380,20 @@ fn verify_physics_model(source: &P3D, compiled: &[Lod]) -> Result<()> {
 
 fn main() -> Result<()> {
     let paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    if let [base, model, plan, flag, proof, manifest, declared] = paths.as_slice() {
+        if flag == Path::new("--opening-leaves") {
+            let result =
+                verify_opening_leaves::verify(base, model, plan, proof, manifest, declared)?;
+            println!("{}", serde_json::to_string_pretty(&result)?);
+            return Ok(());
+        }
+    }
     let (base, model, plan, huth_sources) = match paths.as_slice() {
         [base, model, plan] => (base, model, plan, None),
         [base, model, plan, flag, proof, manifest] if flag == Path::new("--haus-huth") => {
             (base, model, plan, Some((proof, manifest)))
         }
-        _ => anyhow::bail!("Usage: verify_door_odol ORIGINAL_ODOL NATIVE_DOOR_ODOL DOOR_PLAN_JSON [--haus-huth DOOR_SOURCE_PROOF_JSON ORIGINAL_MLOD_MANIFEST]"),
+        _ => anyhow::bail!("Usage: verify_door_odol ORIGINAL_ODOL NATIVE_ODOL PLAN_JSON [--haus-huth SOURCE_PROOF ORIGINAL_MLOD_MANIFEST | --opening-leaves SOURCE_PROOF ORIGINAL_MLOD_MANIFEST LEAF_DECLARATIONS_JSON]"),
     };
     let plan_raw = fs::read(plan)?;
     let huth = huth_sources
@@ -505,9 +486,7 @@ fn main() -> Result<()> {
     );
     let hinge = point(&plan["hinge"][0])?;
     ensure!(
-        lod_axes.iter().all(
-            |&[x, y, z, ax, ay, az]| same([x, y, z], hinge) && same([ax, ay, az], [0., 1., 0.])
-        ),
+        animation_axes_match(&lod_axes, hinge),
         "The native rotation blocks do not share the verified vertical hinge"
     );
     let y =
