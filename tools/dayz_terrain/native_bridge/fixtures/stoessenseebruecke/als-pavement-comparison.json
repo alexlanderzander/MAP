@@ -1,0 +1,71 @@
+{
+  "alsRasterSha256": "983570d34078323b9d71438fd7f4333d38eb885a3d9c3367cf24589120b2128a",
+  "alsTileProofSha256": "6126b900a8ad7fb474d2df0127e6c39c360180ca14911faf5054aba245411609",
+  "collisionApproval": false,
+  "controls": 1325,
+  "controlsOutsideTile": 0,
+  "format": "berlin-als-pavement-control-comparison-1",
+  "measurement": {
+    "ground_min_m": {
+      "fittedDeck": {
+        "medianSignedDifferenceM": -17.3852,
+        "p95AbsoluteDifferenceM": 19.4614,
+        "populatedControls": 105,
+        "within0p20M": 4,
+        "within0p50M": 4
+      },
+      "groundReference": {
+        "medianSignedDifferenceM": -0.2,
+        "p95AbsoluteDifferenceM": 0.51,
+        "populatedControls": 105,
+        "within0p20M": 48,
+        "within0p50M": 99
+      },
+      "pavement": {
+        "medianSignedDifferenceM": -17.4,
+        "p95AbsoluteDifferenceM": 19.52,
+        "populatedControls": 105,
+        "within0p20M": 4,
+        "within0p50M": 4
+      }
+    },
+    "surface_max_m": {
+      "fittedDeck": {
+        "medianSignedDifferenceM": 0.0881,
+        "p95AbsoluteDifferenceM": 1.3717,
+        "populatedControls": 1325,
+        "within0p20M": 1195,
+        "within0p50M": 1202
+      },
+      "groundReference": {
+        "medianSignedDifferenceM": 17.49,
+        "p95AbsoluteDifferenceM": 20.02,
+        "populatedControls": 1325,
+        "within0p20M": 0,
+        "within0p50M": 0
+      },
+      "pavement": {
+        "medianSignedDifferenceM": 0.08,
+        "p95AbsoluteDifferenceM": 1.34,
+        "populatedControls": 1325,
+        "within0p20M": 1189,
+        "within0p50M": 1202
+      }
+    }
+  },
+  "originalLasClassCounts": {
+    "1": 33,
+    "2": 11615350,
+    "5": 18932135,
+    "7": 576471
+  },
+  "originalLasSha256": "f79f3c3c083f60c5c590cc864cccebb2adb1b60fa51c528af8bba8ae6d5b7749",
+  "pavementControlsSha256": "840765116b9cf559f6a3cb5f82521cc0b12c18d35f3a8e7e0df86fe63ae859d9",
+  "reference": {
+    "horizontal_crs": "EPSG:25833",
+    "horizontal_in_las_metadata": false,
+    "vertical_crs": "EPSG:7837",
+    "vertical_in_las_metadata": false
+  },
+  "scope": "surveyed elevations at identical 1 m cell centres"
+}

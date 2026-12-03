@@ -52,6 +52,15 @@ python3 tools/dayz_terrain/native_bridge/verify_marshall_pavement.py \
 
 Eine Messzelle von 0,75&nbsp;m wird nur verwendet, wenn die Medianhöhen von mindestens zwei Befliegungsstreifen innerhalb von 10&nbsp;cm übereinstimmen. Die Prüfung hält für jede Fahrbahnseite abwechselnd ganze Ein-Meter-Stationen zurück und vergleicht deren Messwerte mit dem berechneten Profil. Sie misst damit die Profilgüte an wiederholt beobachteten Punkten. Die Ausgaben enthalten die Messzellen, die Prüfwerte beider Fahrbahnseiten und ein nach oben offenes Diagnosemodell der gemessenen Oberfläche. Für eine DayZ-Überquerung fehlen die vollständigen Geländeanschlüsse und die geschlossene Kollisionsgeometrie.
 
+`compare_als_pavement.py` vergleicht die Boden- und Oberflächenhöhen aus `riffy-berlin-city als-member` mit bDOM, DGM1 und der gefitteten Fahrbahn an denselben Ein-Meter-Zellzentren. Die tabulatorgetrennte Kontrolltabelle enthält `east`, `north`, `bdom`, `dgm1` und `fitted`. Der Bericht nennt die tatsächlich belegten Zellen und die Höhenabweichungen je Laserscan-Band. Für die Kollisionsprüfung bleibt eine räumlich zugeordnete Messung der Tragwerksunterkante erforderlich.
+
+```bash
+python3 tools/dayz_terrain/native_bridge/compare_als_pavement.py \
+  "$ALS_TILE_RASTER" "$PAVEMENT_CONTROLS" "$PAVEMENT_ALS_COMPARISON"
+```
+
+Für die Stößenseebrücke deckt die amtliche ALS-Kachel `3dm_33_378_5819_1_be.las` alle 1.325 Fahrbahnkontrollen ab. Die daraus ermittelte obere Oberfläche liegt bei 1.189 Kontrollen höchstens 20 cm vom bDOM entfernt. Auf der Ostzufahrt liegen die beiden klassifizierten Bodenzellen bei 50,36 bzw. 50,38 m NHN. Das DGM1 zeigt dort jeweils 50,40 m NHN. Die obere ALS-Oberfläche besteht in dieser Kachel ausschließlich aus Rückläufen der Vegetationsklasse 5. [Abgleich der Fahrbahn](fixtures/stoessenseebruecke/als-pavement-comparison.json) · [Höhenkontrollen der Ostzufahrt](fixtures/stoessenseebruecke/east-approach-controls.json)
+
 ## Die beiden Herkulesbrücken zuordnen
 
 `verify_herkules_spans.py` ordnet die beiden amtlichen LoD2-Brückenhüllen den getrennten Einträgen für Platten- und Bogenbrücke in der WSA-Tabelle zu. Das Skript benötigt Shapely 2. Es richtet die Achse des Landwehrkanals anhand von vier benannten Querungen aus und prüft je Brückenhülle, welcher WSA-Eintrag innerhalb von 10&nbsp;m liegt. Der Prüfbericht enthält die Achsenquerungen in EPSG:25833, die Originaldaten der WSA-Tabelle, den Abgleich mit der vorhandenen OSM-Route und die Prüfsummen der Eingaben.

@@ -1,0 +1,31 @@
+{
+  "controls": [
+    {
+      "utm": [
+        378967.5,
+        5819140.5
+      ],
+      "nativeM": 50.61741622289023,
+      "dgm1M": 50.4,
+      "bdomM": 51.33,
+      "als": {
+        "ground_min_m": 50.36,
+        "surface_max_m": 64.14
+      }
+    },
+    {
+      "utm": [
+        378968.5,
+        5819139.5
+      ],
+      "nativeM": 50.61708291371664,
+      "dgm1M": 50.4,
+      "bdomM": 51.77,
+      "als": {
+        "ground_min_m": 50.38,
+        "surface_max_m": 64.88
+      }
+    }
+  ],
+  "collisionApproval": false
+}
