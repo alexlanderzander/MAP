@@ -1,0 +1,244 @@
+{
+  "format": "berlin-new-entry-room-sweep-progress-1",
+  "planSha256": "a7acc7c9fd275707f152fba3379884fc31179015042902447c18e0b88944a1e1",
+  "source": {
+    "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+    "priorDistrictProofSha256": "9d2f1f424fc1f6d79d1d8398ccd7fb0b4bb1ca4f8e2c2589a53caee092e4f64c",
+    "districtBoundarySha256": "5a3eaeb94addd4e5275ab3fc2a272d9de950b4bda5198d94e927b6be4b10ea35",
+    "terrainSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0"
+  },
+  "checkpointRange": [
+    420,
+    438
+  ],
+  "candidateTiles": 17,
+  "tilesEvaluated": 17,
+  "outcomes": {
+    "surveyed_roof_headroom": 39,
+    "surveyed_roof_evidence_incomplete": 119,
+    "expanded_full_ground_floor": 250,
+    "collision_component_budget": 72,
+    "exact_native_roadway_grade": 21,
+    "collision_ring_quantization": 1
+  },
+  "officialInfrastructureExcluded": 15,
+  "fullFloorsVerifiedSourceOnly": 250,
+  "finished": true,
+  "tiles": [
+    {
+      "tile": "LoD2_390_5813",
+      "resultSha256": "1936a8f4b222415b9b03e1dac4d4750aba0689f90103b0528af70efd6a086e3d",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 71,
+      "verifiedModels": 30
+    },
+    {
+      "tile": "LoD2_390_5812",
+      "resultSha256": "c1bb9bf16f68bef4d549b7f971ab7bd0b0dee66a95365409ff213f54f087cb52",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 51,
+      "verifiedModels": 19
+    },
+    {
+      "tile": "LoD2_389_5826",
+      "resultSha256": "6facf4ddb953fe5fd5a158b4eb5136f457f672b543fd37b0726c440e70ab145b",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE00YYcK0000KH",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE03YY70007j52",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE12YYJ0001dtu",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE12YYJ0001dza",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE12YYJ0001e6w",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "candidateCount": 45,
+      "verifiedModels": 29
+    },
+    {
+      "tile": "LoD2_390_5814",
+      "resultSha256": "d04204f6ebda512206947dc4f13eb5d96d15303636cae7f94f5217cfccb0dbfb",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE07YY90002cpe",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE07YY90002d8g",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "candidateCount": 46,
+      "verifiedModels": 21
+    },
+    {
+      "tile": "LoD2_389_5825",
+      "resultSha256": "07a777dd0b4acd0e91c0ed8d0658fa19c694d9039588fcecaed01eb48c67c469",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 35,
+      "verifiedModels": 15
+    },
+    {
+      "tile": "LoD2_390_5809",
+      "resultSha256": "e98c3a0e58810a7f5a720eb3954ab4729596bb98334f8ab569c3f958f93acba4",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 34,
+      "verifiedModels": 15
+    },
+    {
+      "tile": "LoD2_389_5829",
+      "resultSha256": "7ebd2251e5d389e8189885137a03e72a6a2d5a998d012ea1343e6dfe1eb4b7d3",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 33,
+      "verifiedModels": 19
+    },
+    {
+      "tile": "LoD2_390_5808",
+      "resultSha256": "f31fd58d0f7e235369e78e1ae3e8c39d401faa8eddced30d67d3a989504a1f48",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE00YY1M80001E",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE07YY90004siV",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE07YY90004syJ",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "candidateCount": 27,
+      "verifiedModels": 16
+    },
+    {
+      "tile": "LoD2_390_5807",
+      "resultSha256": "12424b5c6227beeeadb924890b268fc3deff9040960fc8a68591cd46c9c4c986",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE07YY90004t8E",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "candidateCount": 26,
+      "verifiedModels": 16
+    },
+    {
+      "tile": "LoD2_389_5827",
+      "resultSha256": "63cc677be2d4fd6c8724dc688b8216ba4c1f57dde9b5587321cb4eb32b44d535",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 24,
+      "verifiedModels": 13
+    },
+    {
+      "tile": "LoD2_389_5828",
+      "resultSha256": "de0735805d8f5b8a8f22679e5fab2fa71a552dc3595e80b9d8c6bf88320890c1",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 22,
+      "verifiedModels": 9
+    },
+    {
+      "tile": "LoD2_390_5810",
+      "resultSha256": "635918a5a09b70e4ff1ca02e0e32dc301cea9f206524a8a9287a2dea1e10ffb0",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 23,
+      "verifiedModels": 12
+    },
+    {
+      "tile": "LoD2_390_5815",
+      "resultSha256": "dca97789d9e86e28af33b5a4b47c5b6739cef7695ace37c33ebb9ca3d462453b",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE07YY90002dRl",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE07YY90002dwR",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "candidateCount": 19,
+      "verifiedModels": 7
+    },
+    {
+      "tile": "LoD2_390_5811",
+      "resultSha256": "73df58478fa4f13a1a9b2c75a9e6dfcf32091ee4cdf732d19fa3e894364a52ca",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 19,
+      "verifiedModels": 9
+    },
+    {
+      "tile": "LoD2_390_5806",
+      "resultSha256": "48acb26faa088af0ad175793ef3bc722a3afb7fb2529aa3acc3d860c5e4dc2d1",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE07YY90004sqX",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE07YY90004ssA",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "candidateCount": 16,
+      "verifiedModels": 12
+    },
+    {
+      "tile": "LoD2_390_5805",
+      "resultSha256": "96dc2a7c89c043831f54866f3f42daa93b7c94a4356e9efb0123eb455ca8dd84",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 10,
+      "verifiedModels": 8
+    },
+    {
+      "tile": "LoD2_390_5804",
+      "resultSha256": "28e2caaf166c2eaad08fe216f603924fdebb558693be80d619aa0e93c89e5678",
+      "officialInfrastructureExcluded": [],
+      "candidateCount": 1,
+      "verifiedModels": 0
+    }
+  ]
+}

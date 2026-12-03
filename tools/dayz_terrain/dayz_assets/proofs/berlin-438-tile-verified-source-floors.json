@@ -1,0 +1,188 @@
+{
+  "format": "berlin-438-tile-verified-source-floor-coverage-1",
+  "scope": {
+    "requestedBounds": [
+      368000,
+      5796000,
+      417152,
+      5845152
+    ],
+    "catalogSha256": "5bb46b6c391f2a0cb725d16e2bbf3ac71484bcdfc1a9b50659cebb4e170f4138",
+    "expectedTiles": 925,
+    "completedTiles": 438,
+    "wholeCityCatalogProcessed": false
+  },
+  "districtReportSha256": "972f60286b71a6d6225a741e9bc671de465e66144de273b431e9c976a095a2e4",
+  "priorCoverageSha256": "6671839e507bce92c2ffd99adfbd0c1653420d934aa5f1c61bc3ed4e3713216b",
+  "cohorts": [
+    {
+      "candidateTiles": 171,
+      "checkpointRange": [
+        172,
+        358
+      ],
+      "editableExportProofSha256": "3e0c50ab27151acc3fa9416b26b03d9afd4713891bdf2b0bbff69d2e4a550de1",
+      "sourceAuditSha256": "0080334d3455285c2a5cfa32a79ae95553e0f39db4fb1fa7d52ca29de5feed90",
+      "verifiedEditableModels": 2245
+    },
+    {
+      "candidateTiles": 32,
+      "checkpointRange": [
+        359,
+        390
+      ],
+      "editableExportProofSha256": "3ccb9a35e17b040ed0c2fdb8bfe15d124c2b9d43a434a71cb3718477a275d5d4",
+      "sourceAuditSha256": "df036237b8cb40cb66d36aefbe61aee1b61bf3e583f9218b142046d56786b395",
+      "verifiedEditableModels": 586
+    },
+    {
+      "checkpointRange": [
+        391,
+        419
+      ],
+      "candidateTiles": 29,
+      "sourceAuditSha256": "f46c7c09715a0c2b163876c52f6c2f5d113af7e61051c8b55b93460c06b1323d",
+      "editableExportProofSha256": "5a035f69862efc4d489e33f80c801df28ef72fc3413fd39ba21eb44a7189d324",
+      "verifiedEditableModels": 715
+    },
+    {
+      "checkpointRange": [
+        420,
+        438
+      ],
+      "candidateTiles": 17,
+      "sourceAuditSha256": "4823a8ec51c5efafb9026a1cba35bfa86cb9d2f1b355b82d25d0e0bbcd21528b",
+      "editableExportProofSha256": "b408efb1adef570480765b9778a82596fbf8fb15fbe73bb704f3c20064e33e3b",
+      "verifiedEditableModels": 250
+    }
+  ],
+  "districts": [
+    {
+      "id": "01",
+      "name": "Mitte",
+      "eligibleFootprints": 11625,
+      "baselineWholeFloorCandidates": 9191,
+      "verifiedReplacementSources": 504,
+      "wholeFloorCandidatesAfterSourceReplacements": 9695,
+      "sourceWholeFloorCandidateFraction": 0.833978,
+      "shortOf90PercentOnThisSourceScope": 768
+    },
+    {
+      "id": "02",
+      "name": "Friedrichshain-Kreuzberg",
+      "eligibleFootprints": 489,
+      "baselineWholeFloorCandidates": 375,
+      "verifiedReplacementSources": 24,
+      "wholeFloorCandidatesAfterSourceReplacements": 399,
+      "sourceWholeFloorCandidateFraction": 0.815951,
+      "shortOf90PercentOnThisSourceScope": 42
+    },
+    {
+      "id": "03",
+      "name": "Pankow",
+      "eligibleFootprints": 2203,
+      "baselineWholeFloorCandidates": 1997,
+      "verifiedReplacementSources": 45,
+      "wholeFloorCandidatesAfterSourceReplacements": 2042,
+      "sourceWholeFloorCandidateFraction": 0.926918,
+      "shortOf90PercentOnThisSourceScope": 0
+    },
+    {
+      "id": "04",
+      "name": "Charlottenburg-Wilmersdorf",
+      "eligibleFootprints": 22437,
+      "baselineWholeFloorCandidates": 17440,
+      "verifiedReplacementSources": 829,
+      "wholeFloorCandidatesAfterSourceReplacements": 18269,
+      "sourceWholeFloorCandidateFraction": 0.814235,
+      "shortOf90PercentOnThisSourceScope": 1925
+    },
+    {
+      "id": "05",
+      "name": "Spandau",
+      "eligibleFootprints": 46173,
+      "baselineWholeFloorCandidates": 40732,
+      "verifiedReplacementSources": 150,
+      "wholeFloorCandidatesAfterSourceReplacements": 40882,
+      "sourceWholeFloorCandidateFraction": 0.885409,
+      "shortOf90PercentOnThisSourceScope": 674
+    },
+    {
+      "id": "06",
+      "name": "Steglitz-Zehlendorf",
+      "eligibleFootprints": 51147,
+      "baselineWholeFloorCandidates": 45572,
+      "verifiedReplacementSources": 534,
+      "wholeFloorCandidatesAfterSourceReplacements": 46106,
+      "sourceWholeFloorCandidateFraction": 0.901441,
+      "shortOf90PercentOnThisSourceScope": 0
+    },
+    {
+      "id": "07",
+      "name": "Tempelhof-Sch\u00f6neberg",
+      "eligibleFootprints": 25289,
+      "baselineWholeFloorCandidates": 21852,
+      "verifiedReplacementSources": 852,
+      "wholeFloorCandidatesAfterSourceReplacements": 22704,
+      "sourceWholeFloorCandidateFraction": 0.897782,
+      "shortOf90PercentOnThisSourceScope": 57
+    },
+    {
+      "id": "08",
+      "name": "Neuk\u00f6lln",
+      "eligibleFootprints": 0,
+      "baselineWholeFloorCandidates": 0,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "shortOf90PercentOnThisSourceScope": 0
+    },
+    {
+      "id": "09",
+      "name": "Treptow-K\u00f6penick",
+      "eligibleFootprints": 0,
+      "baselineWholeFloorCandidates": 0,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "shortOf90PercentOnThisSourceScope": 0
+    },
+    {
+      "id": "10",
+      "name": "Marzahn-Hellersdorf",
+      "eligibleFootprints": 0,
+      "baselineWholeFloorCandidates": 0,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "shortOf90PercentOnThisSourceScope": 0
+    },
+    {
+      "id": "11",
+      "name": "Lichtenberg",
+      "eligibleFootprints": 0,
+      "baselineWholeFloorCandidates": 0,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "shortOf90PercentOnThisSourceScope": 0
+    },
+    {
+      "id": "12",
+      "name": "Reinickendorf",
+      "eligibleFootprints": 47545,
+      "baselineWholeFloorCandidates": 41917,
+      "verifiedReplacementSources": 858,
+      "wholeFloorCandidatesAfterSourceReplacements": 42775,
+      "sourceWholeFloorCandidateFraction": 0.899674,
+      "shortOf90PercentOnThisSourceScope": 16
+    }
+  ],
+  "eligibleFootprints": 206908,
+  "verifiedReplacementSources": 3796,
+  "wholeFloorCandidatesAfterSourceReplacements": 182872,
+  "sourceWholeFloorCandidateFraction": 0.883832,
+  "shortOf90PercentOnThisSourceScope": 3346,
+  "existingWholeFloorCandidates": 179076,
+  "runtimeCoverageVerified": false
+}
