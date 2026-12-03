@@ -136,8 +136,8 @@ def normalized_path(value):
     return value
 
 
-def bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_info, fixture):
-    kind = "synthetic_fixture" if fixture else "engine_rpt"
+def bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_info, fixture, console):
+    kind = "synthetic_fixture" if fixture else "engine_rpt_and_console" if console is not None else "engine_rpt"
     require(receipt["format"] == RECEIPT_FORMAT and receipt["evidenceKind"] == kind,
             "A launch receipt must state the requested evidence kind")
     require(receipt["routePlanSha256"] == digest(plan_blob)
@@ -147,6 +147,9 @@ def bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_info, fixtur
             and receipt["navmeshInfoSha256"] == digest(mesh_info)
             and receipt["rptSha256"] == digest(rpt),
             "Launch receipt, planned batch, mission, mesh inspection or RPT digest differs")
+    require((console is None and "engineConsoleSha256" not in receipt)
+            or (console is not None and receipt.get("engineConsoleSha256") == digest(console)),
+            "Console transcript differs from the launch receipt")
     require(receipt["world"] == WORLD and receipt["worldSizeM"] == WORLD_SIZE
             and receipt["baseTerrainPboSha256"] == plan["terrainPboSha256"]
             and receipt["loadedWrpSha256"] == plan["compiledWrpSha256"]
@@ -264,7 +267,15 @@ def one_false(*args):
     return any(value.casefold() in {"0", "false"} for value in args)
 
 
-def check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable_tiles):
+def probe_entries(lines):
+    for line in lines:
+        if TAG in line:
+            script = SCRIPT_LINE.fullmatch(line)
+            require(script is not None, "Malformed probe line")
+            yield script["entry"]
+
+
+def check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable_tiles, console):
     log = rpt.decode("utf-8-sig", errors="replace")
     require(not NAV_FAILURE.search(log), "RPT shows native navmesh startup failure")
     lines = log.splitlines()
@@ -281,11 +292,11 @@ def check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable_tiles):
             all(actual in (addon, addon.rsplit("/", 1)[-1]) for actual, addon in zip(loaded_mods, addons)),
             "RPT launch does not use exactly the intended signed addons in order")
     addon_dirs = set(archives.values())
-    expected = [(case, route) for case in cases for route in ROUTES]
-    outcome, loaded = [], set()
-    started = False
-    done = False
+    loaded = set()
+    probe_started = False
     for line in lines:
+        if TAG in line:
+            probe_started = True
         pbo = ENGINE_LOAD.fullmatch(line)
         if pbo:
             path = normalized_path(pbo[1])
@@ -293,17 +304,33 @@ def check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable_tiles):
             archive = name if name.endswith(".pbo") else name + ".pbo"
             if (parent in addon_dirs or archive in archives or archive == SURVIVORS_ARCHIVE
                     or (len(addons) > 1 and re.search(r"(?:^|/)@[^/]+/addons(?:/|$)", parent))):
-                require(not started and parent == archives.get(archive) and archive not in loaded,
+                require(not probe_started and parent == archives.get(archive) and archive not in loaded,
                         "Unexpected, duplicated or wrong-root signed PBO load in the RPT")
                 loaded.add(archive)
-        if TAG not in line:
-            continue
-        script = SCRIPT_LINE.fullmatch(line)
-        require(script is not None and not done, "Malformed probe line or records after PROBE_DONE")
-        entry = script["entry"]
+    require(loaded == archives.keys(), "Incomplete signed archive evidence in the RPT")
+
+    if console is None:
+        entries = list(probe_entries(lines))
+    else:
+        transcript = console.decode("utf-8-sig", errors="replace")
+        require(not NAV_FAILURE.search(transcript), "Console shows native navmesh startup failure")
+        entries = list(probe_entries(transcript.splitlines()))
+        complete_rpt = log.endswith(("\n", "\r"))
+        prefix = list(probe_entries(lines if complete_rpt else lines[:-1]))
+        require(prefix and prefix == entries[:len(prefix)], "RPT probe records disagree with the engine console")
+        if not complete_rpt and TAG in lines[-1]:
+            tail = lines[-1].split(TAG, 1)[1].lstrip()
+            require(len(prefix) < len(entries) and entries[len(prefix)].startswith(tail),
+                    "The buffered RPT tail disagrees with the engine console")
+
+    expected = [(case, route) for case in cases for route in ROUTES]
+    outcome = []
+    started = done = False
+    for entry in entries:
+        require(not done, "Probe records after PROBE_DONE")
         header = HEADER.fullmatch(entry)
         if header:
-            require(not started and loaded == archives.keys()
+            require(not started
                     and header.groups() == (group["group"], str(len(cases)), plan["terrainPboSha256"], plan["compiledWrpSha256"]),
                     "Probe header has wrong batch, case count, terrain, WRP or incomplete addon load")
             started = True
@@ -324,13 +351,13 @@ def check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable_tiles):
     return outcome
 
 
-def review(plan_blob, batch, mission, receipt_blob, rpt, mesh_blob, fixture=False):
+def review(plan_blob, batch, mission, receipt_blob, rpt, mesh_blob, fixture=False, console=None):
     plan = decode_json(plan_blob)
     receipt = decode_json(receipt_blob)
     group, cases = load_plan(plan, batch)
-    addons, archives = bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_blob, fixture)
+    addons, archives = bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_blob, fixture, console)
     mesh, usable = check_mesh(plan, group, cases, decode_json(mesh_blob))
-    results = check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable)
+    results = check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable, console)
     failures = [r for r in results if r["result"] not in {"PASS", "SAME_SOURCE_FLOOR"}]
     return {
         "format": REPORT_FORMAT,
@@ -344,6 +371,7 @@ def review(plan_blob, batch, mission, receipt_blob, rpt, mesh_blob, fixture=Fals
         "launchReceiptSha256": digest(receipt_blob),
         "missionInitSha256": receipt["missionInitSha256"],
         "rptSha256": receipt["rptSha256"],
+        **({"engineConsoleSha256": receipt["engineConsoleSha256"]} if console is not None else {}),
         "loadedTerrainPboSha256": receipt["loadedTerrainPboSha256"],
         "loadedWrpSha256": receipt["loadedWrpSha256"],
         "loadedNavmeshSha256": receipt["loadedNavmeshSha256"],
@@ -370,12 +398,14 @@ def main(argv=None):
     for field in ("plan", "mission", "launch-receipt", "rpt", "mesh-info", "output"):
         parser.add_argument("--" + field, type=Path, required=True)
     parser.add_argument("--batch", required=True)
+    parser.add_argument("--engine-console", type=Path, help="Use a sealed engine console to finish a buffered RPT")
     parser.add_argument("--synthetic-fixture", action="store_true", help="Exercise result parsing without accepting engine evidence")
     opts = parser.parse_args(argv)
     try:
         result = review(file_bytes(opts.plan), opts.batch, file_bytes(opts.mission),
                         file_bytes(opts.launch_receipt), file_bytes(opts.rpt),
-                        file_bytes(opts.mesh_info), opts.synthetic_fixture)
+                        file_bytes(opts.mesh_info), opts.synthetic_fixture,
+                        file_bytes(opts.engine_console) if opts.engine_console else None)
         with opts.output.open("x", encoding="utf-8") as file:
             json.dump(result, file, indent=2, allow_nan=False, sort_keys=True)
             file.write("\n")

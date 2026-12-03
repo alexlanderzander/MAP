@@ -113,6 +113,23 @@ class SignedPathRPTTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'changed original route group order'):
             fixture.review()
 
+    def test_sealed_console_completes_only_matching_rpt_prefix(self):
+        fixture = Fixture()
+        plan, batch, mission, receipt, full_rpt, mesh = fixture.inputs()
+        console = b'\n'.join(full_rpt.splitlines()[3:]) + b'\n'
+        cut = full_rpt.index(b'result=PASS', full_rpt.index(b'route=egress'))
+        buffered_rpt = full_rpt[:cut] + b'result=PA'
+        bound = json.loads(receipt) | {'rptSha256': digest(buffered_rpt), 'engineConsoleSha256': digest(console)}
+        report = review(plan, batch, mission, encode(bound), buffered_rpt, mesh, fixture=True, console=console)
+        self.assertEqual(report['truePathPasses'], 5)
+        self.assertFalse(report['engineNavigationBatchAccepted'])
+        with self.assertRaisesRegex(ValueError, 'Console transcript differs'):
+            review(plan, batch, mission, encode(bound), buffered_rpt, mesh, fixture=True, console=console + b' ')
+        with self.assertRaisesRegex(ValueError, 'buffered RPT tail disagrees'):
+            changed = buffered_rpt[:-2] + b'NO'
+            review(plan, batch, mission, encode(bound | {'rptSha256': digest(changed)}), changed, mesh,
+                   fixture=True, console=console)
+
     def test_synthetic_passes_count_paths_separately_and_never_approve_engine(self):
         fixture = Fixture()
         report = fixture.review()

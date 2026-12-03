@@ -31,4 +31,6 @@ Exit 0 means the supplied batch is complete and every expected path passed or wa
 
 Use the prepared `navrouteall` batch to run the original route groups in a single engine start. Its plan binds the combined script and preserves each original capture rectangle. The verifier checks every probe in the recorded group order.
 
+When DayZ leaves the last block of its RPT buffered, use the raw console log from the same sealed process. The receipt uses `engine_rpt_and_console` and includes `engineConsoleSha256`. Pass the log with `--engine-console`. The verifier authenticates the startup from the RPT, requires its probe records and any partial final record to agree with the console, and verifies the complete console sequence. Keep both original files.
+
 For offline tests, set `evidenceKind` to `synthetic_fixture` and pass `--synthetic-fixture`. This mode checks parsing and evidence rules while leaving engine acceptance false, including when every fixture route is marked as passing. Run `python3 -B test_verify_signed_path_rpt.py -v` to exercise the negative cases.
