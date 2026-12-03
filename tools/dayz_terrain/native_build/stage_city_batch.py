@@ -27,16 +27,24 @@ def stage(mlod_root, seed, output, tile_names):
         files = {path.relative_to(work): digest(path) for path in (work / "Binarize").rglob("*") if path.is_file()}
         if Path("Binarize/binarize.exe") not in files:
             raise BuildError(f"Missing Binarize compiler in {seed}")
-        batch, model_names = [], set()
+        batch, empty_tiles, model_names = [], [], set()
 
         for tile in tiles:
             origin = mlod_root / tile
             manifest = origin / "manifest.json"
-            ledger = read_json(origin / "mlod-tile-state.json")
+            state = origin / "mlod-tile-state.json"
+            ledger = read_json(state)
             if (ledger["format"] != "berlin-city-mlod-tile-1" or ledger["tile"] != tile
-                    or ledger["files"].get(manifest.name) != digest(manifest)):
+                    or ledger["nativeValidationPending"] is not True):
                 raise BuildError(f"No matching verified editable model receipt for {tile}")
             key = tile.lower()
+            if ledger["models"] == 0:
+                if ledger["files"] or {child.name for child in origin.iterdir()} != {state.name}:
+                    raise BuildError(f"A verified empty tile contains unexpected files: {tile}")
+                empty_tiles.append({"tile": key, "mlodTileStateSha256": digest(state)})
+                continue
+            if ledger["files"].get(manifest.name) != digest(manifest):
+                raise BuildError(f"City model manifest changed after editable export: {tile}")
             prefix = f"{CITY}/{key}"
             models, _ = export_models(key, prefix, [manifest])
             if len(models) != ledger["models"] or model_names.intersection(models):
@@ -56,13 +64,15 @@ def stage(mlod_root, seed, output, tile_names):
                 files[destination] = model["sha256"]
             batch.append({"tile": key, "exports": [str(manifest)]})
 
-        write_json(work / "batch.json", {"build": ".", "tiles": batch})
+        if not batch:
+            raise BuildError("No nonempty city tiles in the compiler batch")
+        write_json(work / "batch.json", {"build": ".", "tiles": batch, "emptyTiles": empty_tiles})
         with (work / "inputs.sha256").open("x", encoding="utf-8") as receipt:
             for path, sha in sorted(files.items()):
                 receipt.write(f"{sha}  {output / path}\n")
         require_new(output)
         work.rename(output)
-    return len(model_names)
+    return len(model_names), len(batch), len(empty_tiles)
 
 
 def main():
@@ -74,11 +84,11 @@ def main():
     args = parser.parse_args()
     try:
         output = args.output.parent.resolve(strict=True) / args.output.name
-        count = stage(args.mlod_root.resolve(strict=True), args.compiler_seed.resolve(strict=True),
-                      output, args.tiles)
+        count, compiled, empty = stage(args.mlod_root.resolve(strict=True), args.compiler_seed.resolve(strict=True),
+                                       output, args.tiles)
     except (BuildError, ValueError, KeyError, TypeError, OSError) as error:
         parser.exit(1, f"stage-city-batch: {error}\n")
-    print(f"Staged {count} editable models in {len(args.tiles)} city tiles at {args.output}")
+    print(f"Staged {count} editable models in {compiled} city tiles ({empty} verified empty) at {args.output}")
 
 
 if __name__ == "__main__":
