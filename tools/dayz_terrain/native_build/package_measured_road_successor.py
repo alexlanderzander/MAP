@@ -2,47 +2,29 @@
 """Verify a native Berlin road successor and sign its asset-only terrain delta."""
 
 import argparse
-import csv
 from pathlib import Path
-import sqlite3
 import subprocess
 from tempfile import TemporaryDirectory
 
 from append_verified_roads import ROAD_NAME, ROAD_PREFIX
 from assemble_staged_city_world import compiler_inputs, confirm_world_build, copy_tree, verify_compiler
 from package_catalog import (
-    BuildError, MANIFEST, MODEL_LIST, ROOT, TERRAIN, members_file, model_paths, pack, read_json, require_new, write_json,
+    BuildError, MANIFEST, MODEL_LIST, ROOT, TERRAIN, model_paths, pack, read_json, require_new, write_json,
 )
-from package_wannsee_water_world import copy_catalog_with_world
-from stage_measured_road_successor import CONTRACT, DRAFT, FORMAT, NATIVE, REPLAY, new_road_destination
+from package_wannsee_water_world import copy_catalog_with_world, extend_terrain_model_members
+from stage_measured_road_successor import CONTRACT, DRAFT, FORMAT, NATIVE, REPLAY, new_model_destination
 from stage_reviewed_city_world import require, sha
 from stage_wannsee_water_world import WORLD, verify_asset
 
 
 def catalog_with_roads(parent, catalog, stage, wrp, road_files):
     manifest = copy_catalog_with_world(parent / "catalog", catalog, stage, wrp)
-    table = members_file(catalog, TERRAIN)
-    with table.open(encoding="utf-8", newline="") as stream:
-        old_rows = list(csv.reader(stream, delimiter="\t"))
-    existing = {row[0] for row in old_rows}
-    extra = {}
-    for model, asset in road_files.items():
+    for model in road_files:
         relative = Path(model).relative_to(ROOT)
         require(relative.parent.as_posix() == "models/streets"
-                and ROAD_NAME.fullmatch(relative.stem) and relative.suffix == ".p3d"
-                and relative.as_posix() not in existing,
-                f"Invalid or existing terrain road member: {model}")
-        extra[relative.as_posix()] = (sha(asset), asset.stat().st_size)
-    require(len(existing) == len(old_rows) and len(extra) == len(road_files) > 0,
-            "The terrain catalog requires unique newly added road assets")
-    new_rows = [(name, *evidence) for name, evidence in extra.items()]
-    with table.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerows(sorted([*old_rows, *new_rows], key=lambda row: row[0]))
-    terrain = next(package for package in manifest["packages"] if package["archive"] == TERRAIN)
-    terrain["files_sha256"] = sha(table)
-    (catalog / MANIFEST).unlink()
-    write_json(catalog / MANIFEST, manifest)
+                and ROAD_NAME.fullmatch(relative.stem) and relative.suffix == ".p3d",
+                f"Invalid terrain road member: {model}")
+    extend_terrain_model_members(catalog, manifest, road_files)
     return manifest
 
 
@@ -139,7 +121,7 @@ def assemble(args):
         copy_tree(wrp, terrain / wrp.name)
         verify_asset(terrain / wrp.name, native_sha, b"OPRW")
         for model, asset in files.items():
-            dest = new_road_destination(terrain, Path(model).relative_to(ROOT))
+            dest = new_model_destination(terrain, Path(model).relative_to(ROOT))
             copy_tree(asset, dest)
         catalog = output / "catalog"
         manifest = catalog_with_roads(parent, catalog, stage, wrp, files)

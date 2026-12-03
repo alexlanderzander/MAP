@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 from pathlib import Path
@@ -6,7 +7,11 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from package_catalog import BuildError, CITY, CITY_MODEL_INDEX_FORMAT, create_manifest, file_sha256, pack, verify_release
+from package_catalog import (
+    BuildError, CITY, CITY_MODEL_INDEX_FORMAT, MANIFEST, ROOT, TERRAIN,
+    create_manifest, file_sha256, members_file, pack, verify_release,
+)
+from package_wannsee_water_world import extend_terrain_model_members
 
 
 class PackageCatalogTest(unittest.TestCase):
@@ -41,6 +46,25 @@ class PackageCatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(BuildError, "Required model missing"):
             create_manifest(self.plan, self.inputs, self.catalog, self.models)
         self.assertFalse(self.catalog.exists())
+
+    def test_extend_terrain_member_table_preserves_old_rows(self):
+        create_manifest(self.plan, self.inputs, self.catalog, self.models)
+        manifest_path = self.catalog / MANIFEST
+        manifest = json.loads(manifest_path.read_bytes())
+        table = members_file(self.catalog, TERRAIN)
+        original = table.read_text().splitlines()
+        model = self.root / "pond.p3d"
+        model.write_bytes(b"ODOL fixture only")
+        name = "models/water/survey/pond.p3d"
+        extend_terrain_model_members(self.catalog, manifest, {f"{ROOT}/{name}": model})
+        with table.open() as stream:
+            rows = list(csv.reader(stream, delimiter="\t"))
+        self.assertIn([name, file_sha256(model), str(model.stat().st_size)], rows)
+        self.assertEqual(["\t".join(row) for row in rows if row[0] != name], original)
+        self.assertEqual(next(row["files_sha256"] for row in manifest["packages"] if row["archive"] == TERRAIN),
+                         file_sha256(table))
+        with self.assertRaisesRegex(BuildError, "unique"):
+            extend_terrain_model_members(self.catalog, manifest, {f"{ROOT}/{name}": model})
 
     def test_rejects_case_insensitive_shadow_across_namespaces(self):
         shadow = self.inputs / "terrain/models/Bridge/Survey.P3D"

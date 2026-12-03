@@ -107,6 +107,46 @@ python3 "$water/compose_surveyed_water_batch.py" compose \
 
 Der zweite Schritt übernimmt alle bestätigten Wasserobjekte in eine neue editierbare WRP. Er prüft Gelände, Materialien und jedes ursprüngliche Objekt bytegenau. Der Ausgabeordner enthält die verwendeten nativen Wasserdateien, Platzierungstabelle, WRP und Objektliste für den anschließenden isolierten Welt-Build. Der reine Quellenbeleg ist der Zwischenstand, während die nativen Modelle fehlen.
 
+Die Weltkompilierung verwendet den vollständigen signierten Vorgänger mit Straßen, Gebäuden, Satelliten-Layern und seinen vorhandenen Stock-Abhängigkeiten. Die neuen Gewässermodelle werden im Terrainarchiv ergänzt. Der Paketbau vergleicht das gebackene Gelände einschließlich seiner Höhen, Materialien und aller Objekttransformationen mit der neuen editierbaren WRP. Die übrigen signierten Archive müssen mit dem Ausgangsstand übereinstimmen.
+
+~~~bash
+build=tools/dayz_terrain/native_build
+python3 "$build/build_surveyed_water_successor.py" stage \
+  "$BASE_WATERLESS_COMPILER_INPUT" "$BASE_SIGNED_PACKAGE" \
+  "$NEW_EDITABLE_WORLD" "$WATER_HANDOFF/surveyed-water-handoff.json" "$WORLD_COMPILER_INPUT"
+bash "$build/binarize-linux.sh" "$WORLD_COMPILER_INPUT"
+python3 "$build/build_surveyed_water_successor.py" sign \
+  "$WORLD_COMPILER_INPUT" "$BASE_SIGNED_PACKAGE" "$WATER_SIGNED_PACKAGE" \
+  --importer "$CITY_IMPORTER" --dayzmake "$DAYZMAKE" \
+  --private-key "$LOCAL_SIGNING_KEY" --public-key "$LOCAL_PUBLIC_KEY"
+~~~
+
+Der Missionsabgleich prüft die vorhandenen Loot- und Fahrzeugpositionen gegen die nativen Wasserflächen und die betroffenen Terrainzellen. Der signierten Folgemission werden die geprüften Loot- und Fahrzeugdateien unverändert übernommen. Die Navigationsaufnahme gehört zur neuen signierten Welt.
+
+~~~bash
+python3 "$build/bind_surveyed_water_mission.py" audit \
+  --handoff "$WATER_HANDOFF/surveyed-water-handoff.json" --bed-proof "$BED_PROOF" --edits "$SURVEYED_EDIT_TSV" \
+  --surface "$DAHME_SURFACE" --surface "$SPREE_SURFACE" --surface "$MUEGGELSPREE_SURFACE" \
+  --mission "$BASE_MISSION" --output "$MISSION_AUDIT"
+python3 "$build/bind_surveyed_water_mission.py" bind \
+  --audit "$MISSION_AUDIT" --world "$WORLD_COMPILER_INPUT" \
+  --original "$BASE_SIGNED_PACKAGE" --successor "$WATER_SIGNED_PACKAGE" --mission "$BASE_MISSION" \
+  --dayzmake "$DAYZMAKE" --output "$WATER_MISSION"
+~~~
+
+Für den isolierten Schwimmtest sucht der Wasserplaner einen trockenen Einstieg, einen flachen Abschnitt zum Waten und mindestens sechs aufeinanderfolgende Messpunkte in tiefem Wasser. Die Linie wird in 1-m-Schritten auf dem editierbaren Geländedreieck geprüft. Der Prüfmission-Stager bindet diese Ziele an die physisch geprüfte, signierte Welt und übernimmt Riffys vorhandenen Schwimmprüfer. Hindernisse, der tatsächliche DayZ-Schwimmzustand und der Rückweg ans Ufer werden im Spiel geprüft.
+
+~~~bash
+python3 "$water/plan_surveyed_water_swim.py" --world "$NEW_EDITABLE_WORLD/berlinfull.wrp" \
+  --world-proof "$NEW_EDITABLE_WORLD/surveyed-water-world-proof.json" \
+  --handoff "$WATER_HANDOFF/surveyed-water-handoff.json" \
+  --surface "$DAHME_SURFACE" --surface "$SPREE_SURFACE" --surface "$MUEGGELSPREE_SURFACE" --output "$SWIM_PLAN"
+python3 "$build/stage_surveyed_water_swim_probe.py" --package "$WATER_SIGNED_PACKAGE" \
+  --world-proof "$NEW_EDITABLE_WORLD/surveyed-water-world-proof.json" --plan "$SWIM_PLAN" \
+  --probe "$RIFFY/outputs/berlin/native_deploy/BerlinSwimProbe.c" --dayzmake "$DAYZMAKE" \
+  --output "$ISOLATED_MISSIONS/compoundSwim.berlinfull"
+~~~
+
 
 Alle sieben Höhenkorrekturen des früher modellierten Brücken-Prüfbetts
 sind in Havel-25 bereits vorhanden. Setzt man im Abgleich nur diese sieben

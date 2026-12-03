@@ -21,18 +21,18 @@ NATIVE = Path("receipts/measured-road-odol-proof.json")
 DRAFT = Path("receipts/measured-road-draft-proof.json")
 
 
-def new_road_destination(root, relative):
+def new_model_destination(root, relative):
     directory = root
     for component in relative.parent.parts:
         directory /= component
-        require(not directory.is_symlink(), f"Linked destination for a native road: {directory}")
+        require(not directory.is_symlink(), f"Linked native model destination: {directory}")
         directory.mkdir(exist_ok=True)
     target = directory / relative.name
     require_new(target)
     return target
 
 
-def predecessor(base, parent):
+def predecessor(base, parent, *, additional_formats=()):
     base_file = base / "stage-proof.json"
     package_file = parent / "package-proof.json"
     previous, package = map(read_json, (base_file, package_file))
@@ -40,7 +40,7 @@ def predecessor(base, parent):
     catalog = read_json(catalog_path)
     inherited = {name: checksum for name, checksum in package["archives_sha256"].items() if name != TERRAIN}
     pins = compiler_inputs(base)
-    require(previous["format"] in (RECEIPT, FORMAT)
+    require(previous["format"] in (RECEIPT, FORMAT, *additional_formats)
             and previous["worldCompilerStagingRun"] is True
             and previous["releaseApproval"] is package["releaseApproval"] is False
             and previous["diagnosticOnly"] is package["diagnosticOnly"] is True
@@ -51,9 +51,9 @@ def predecessor(base, parent):
             and previous["editableWrpSha256"] == pins[WORLD] == sha(base / WORLD)
             and previous["customModelPaths"] == package["native_model_count"]
             and previous["expectedNonTerrainArchivesSha256"] == inherited
-            and len(package["archives_sha256"]) == previous["expectedArchiveCountWithNewTerrain"]
+            and len(package["archives_sha256"]) == previous.get("expectedArchiveCountWithNewTerrain", len(inherited) + 1)
             and sorted(catalog["city_model_indexes"]) == sorted(previous["modelIndexSha256s"]),
-            "The road draft needs the signed native counterpart of its exact predecessor compiler stage")
+            "The exact predecessor compiler stage must match its signed native package")
     assets = parent / "compiled/terrain"
     verify_asset(assets / "berlinfull.wrp", package["wrp_sha256"], b"OPRW")
     verify_asset(assets / "config.bin", previous["worldConfigMemberSha256"], b"\x00raP")
@@ -133,7 +133,7 @@ def stage(base, parent, draft, replay_path, road_build, road_proof, target):
         verify_asset(output / WORLD, pins[WORLD], b"1WZD")
         for model, original in files.items():
             relative = Path("project") / model
-            destination = new_road_destination(output, relative)
+            destination = new_model_destination(output, relative)
             copy_tree(original, destination)
             digest = replay["compiledRoadModelHashes"][model]
             verify_asset(destination, digest, b"ODOL")

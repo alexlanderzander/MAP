@@ -107,6 +107,23 @@ def copy_catalog_with_world(base, catalog, stage, wrp, *, config=None):
     return manifest
 
 
+def extend_terrain_model_members(catalog, manifest, models):
+    table = members_file(catalog, TERRAIN)
+    with checked_file(table).open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.reader(stream, delimiter="\t"))
+    existing = {row[0] for row in rows}
+    additions = {Path(name).relative_to(ROOT).as_posix(): asset for name, asset in models.items()}
+    require(len(existing) == len(rows) and len(additions) == len(models) > 0
+            and additions.keys().isdisjoint(existing), "Terrain catalog requires unique, newly added models")
+    rows.extend((name, sha(asset), asset.stat().st_size) for name, asset in additions.items())
+    with table.open("w", encoding="utf-8", newline="") as stream:
+        csv.writer(stream, delimiter="\t", lineterminator="\n").writerows(sorted(rows, key=lambda row: row[0]))
+    terrain = next(package for package in manifest["packages"] if package["archive"] == TERRAIN)
+    terrain["files_sha256"] = sha(table)
+    (catalog / MANIFEST).unlink()
+    write_json(catalog / MANIFEST, manifest)
+
+
 def update_catalog(base, catalog, fixture, stage, wrp, config, *, huth=None):
     manifest = copy_catalog_with_world(base, catalog, stage, wrp, config=config)
     require(all(package["archive"] != ARCHIVE for package in manifest["packages"]),
