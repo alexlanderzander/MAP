@@ -24,6 +24,28 @@ bash "$native/binarize-linux.sh" --city-model "$BASE_BUILD" lod2_389_5818 berlin
 bash "$native/binarize-linux.sh" --city-model "$DOOR_BUILD" lod2_389_5818 berlin_debe01yyk0002lw7.p3d
 ```
 
+## Wannsee-Wassermodelle in eine Testwelt übernehmen
+
+Der Wannsee-Stager übernimmt die geprüfte editierbare WRP und 13 native Wassermodelle in eine Kopie des bisherigen Compiler-Projekts. Die unveränderten Dateien behalten ihre Prüfsummen. Der Launcher prüft die vollständige Eingabeliste vor der Kompilierung. Fehlende Standardmaterialien werden nur im lokalen Arbeitslaufwerk ergänzt.
+
+```bash
+water=tools/dayz_terrain/native_water
+python3 "$native/stage_wannsee_water_world.py" "$BASE_WORLD_COMPILER" "$WATER_CANDIDATE" \
+  "$WATER_MODEL_AUDIT" "$STOCK_WORKDRIVE_DZ" "$CITY_IMPORTER" "$WATER_WORLD_COMPILER"
+bash "$native/binarize-linux.sh" "$WATER_WORLD_COMPILER"
+python3 "$water/audit_wannsee_native_world.py" \
+  --base "$BASE_WORLD_COMPILER/project/riffy/berlinfull/berlinfull.wrp" \
+  --candidate "$WATER_CANDIDATE" --native "$WATER_WORLD_COMPILER/output/berlinfull.wrp" \
+  --surface-manifest "$WATER_SURFACES" --terrain-proof "$WATER_DEPTH_AUDIT" \
+  --native-audit "$WATER_MODEL_AUDIT" --signed-water "$SIGNED_WATER_TILE" \
+  --importer "$CITY_IMPORTER" --out "$NATIVE_WATER_WORLD_AUDIT"
+python3 "$native/package_wannsee_water_world.py" "$WATER_WORLD_COMPILER" "$BASE_PACKAGE" \
+  "$NATIVE_WATER_WORLD_AUDIT" "$SIGNED_WATER_TILE" "$LOCAL_TEST_PACKAGE" \
+  --dayzmake "$DAYZMAKE" --public-key "$PUBLIC_KEY" --private-key "$PRIVATE_KEY"
+```
+
+`pack_wannsee_water_fixture.py` erstellt die separate Wasserkachel mit demselben lokalen Testschlüssel. Die Paketprüfung kontrolliert die neue Welt, ihre Abhängigkeit von der Wasserkachel und die wiederverwendeten signierten Gebäude-PBOs. Schwimmen und Ausstieg am Ufer sind Teil der anschließenden Spielabnahme.
+
 ## Terrain-Builder-Import
 
 Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.
