@@ -1,0 +1,167 @@
+{
+  "carriagewayGeometryHolds": [],
+  "compatibleCompilerBinarySha256": "bb0f8bdb468fc09fbf7f03bbf71f4145ec85d8ec1e93150ee4544095f989c41f",
+  "compilerInputFiles": 10,
+  "compilerInputsSha256": "4c474b137e9182dda148032aa3224517cf77e052b4b3f1f27f1b521b60c921b0",
+  "compilerOutputEmpty": true,
+  "compilerReadyProofSha256": "8defc1892c543f8c3b6ea52b4e08567039f4be74b1a5662adcf19504ef5fd8a6",
+  "compilerRoadSourceManifestSha256": "3d23a9eb461de9dbe2c711852a8ffef67bf8ec68ee44ffd784c700be7ec91830",
+  "compilerSourceBlockManifestSha256": "3dca3e558fe714960bc94760b49726fffd78ed20b991cc5e791c369f4c17cda1",
+  "compilerSourceStagerSha256": "69f0ca446448ab5775fa6c645edb0b0429b613dcb13e5668a2618d10b79e4699",
+  "currentWorldPlacementsUnchanged": true,
+  "editableMlodReadbackProofSha256": "b0f30f71757229e0325ccd348663876a4ae043040530838314e56316f7a8090d",
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "editedSourceMlods": 4,
+  "enginePlaytestPending": true,
+  "format": "berlin-zehlendorf-four-carriageway-replacement-compiler-ready-1",
+  "largestOmittedSliverWidthM": 7.164876576553472e-07,
+  "maximumApproachRoadHeightDeltaM": 0.0,
+  "maximumReadbackRoadPlaneOverlapM2": 3.0029414262150835e-06,
+  "maximumUnobstructedLaneCrossSectionReductionM": 1.0141604924740477e-06,
+  "nativeCompilerRun": false,
+  "oldRoadAssetsUntouched": true,
+  "omittedUnrepresentableClipTriangles": 9,
+  "originalSolidRoadObstructionM2ByModel": {
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": 0.28072507117604073,
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": 0.0076549101359224,
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": 0.648041978963978,
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": 0.8043559110341751
+  },
+  "preservedCurrentRoadAndBuildingRawWorldRecords": 8,
+  "records": {
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": {
+      "buildingId": "DEBE06YYA0000G2M",
+      "editableTrianglesReadBack": 235,
+      "maximumApproachRoadHeightDeltaM": 0.0,
+      "maximumNativeWorldCoordinateErrorM": 0.00048785191029310226,
+      "modelMlodSha256": "336eba0704347d57e9c1d55ad35cb4fe42e803f560208469c427b68d8b5bd252",
+      "nativeLaneWitness": {
+        "addedAxisGapM": 0.0,
+        "afterMinCrossSectionM": 2.505602032127524,
+        "beforeMinCrossSectionM": 2.505602032127524,
+        "crossSections": 65,
+        "distanceRemovedSurfaceToAxisM": 3.1537289879037376,
+        "laneSamplingRoundoffAllowanceM": 0.001,
+        "largestUnbufferedDifference": [
+          35.37227840895785,
+          6.994836608287302,
+          6.994840608271668
+        ],
+        "maxCrossSectionReductionM": 1.0141604924740477e-06,
+        "testedAxisLengthM": 15.999999999549104
+      },
+      "officialAxis": "c_strassenabschnitte.77025",
+      "readbackRemainingNativeRoadPlaneOverlapM2": 1.8551395454695688e-06,
+      "streetName": "Kesperhof",
+      "unchangedAnchorDayzXYZ": [
+        11088.0,
+        43.305999755859375,
+        13776.0
+      ],
+      "unchangedRoadHeightSamplesOnApproach": 8,
+      "unobstructedPavementLostBeyond1mmM2": 1.2618404167689598e-10
+    },
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": {
+      "buildingId": "DEBE06YYA00003Hr",
+      "editableTrianglesReadBack": 256,
+      "maximumApproachRoadHeightDeltaM": 0.0,
+      "maximumNativeWorldCoordinateErrorM": 0.00048749998677521944,
+      "modelMlodSha256": "b4dddc322477f750e15576f442ec36ee1ae1aa147f07cbf9070ea511ae7dd626",
+      "nativeLaneWitness": {
+        "addedAxisGapM": 0.0,
+        "afterMinCrossSectionM": 2.557815919613955,
+        "beforeMinCrossSectionM": 2.557815919613955,
+        "crossSections": 65,
+        "distanceRemovedSurfaceToAxisM": 5.6618677027505,
+        "laneSamplingRoundoffAllowanceM": 0.001,
+        "largestUnbufferedDifference": [
+          25.625375854951436,
+          2.5639495472220877,
+          2.5639495472220877
+        ],
+        "maxCrossSectionReductionM": 0.0,
+        "testedAxisLengthM": 16.000000000451045
+      },
+      "officialAxis": "c_strassenabschnitte.77017",
+      "readbackRemainingNativeRoadPlaneOverlapM2": 1.240721376560925e-08,
+      "streetName": "Flererhof",
+      "unchangedAnchorDayzXYZ": [
+        11184.0,
+        42.74800109863281,
+        13776.0
+      ],
+      "unchangedRoadHeightSamplesOnApproach": 8,
+      "unobstructedPavementLostBeyond1mmM2": 0.0
+    },
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": {
+      "buildingId": "DEBE06YYA00008II",
+      "editableTrianglesReadBack": 156,
+      "maximumApproachRoadHeightDeltaM": 0.0,
+      "maximumNativeWorldCoordinateErrorM": 0.00048713736032368615,
+      "modelMlodSha256": "524f7842a413eb8948e3951b4f3037d396e812e019eb4f44f7b74aa50baf8f00",
+      "nativeLaneWitness": {
+        "addedAxisGapM": 0.0,
+        "afterMinCrossSectionM": 2.444737055262386,
+        "beforeMinCrossSectionM": 2.444737055262386,
+        "crossSections": 65,
+        "distanceRemovedSurfaceToAxisM": 3.0673656055783396,
+        "laneSamplingRoundoffAllowanceM": 0.001,
+        "largestUnbufferedDifference": [
+          34.91802821340304,
+          6.761003823451824,
+          6.76100460424563
+        ],
+        "maxCrossSectionReductionM": 2.619428585148853e-08,
+        "testedAxisLengthM": 15.999999999544313
+      },
+      "officialAxis": "c_strassenabschnitte.77018",
+      "readbackRemainingNativeRoadPlaneOverlapM2": 3.0029414262150835e-06,
+      "streetName": "Parforceheide",
+      "unchangedAnchorDayzXYZ": [
+        11088.0,
+        40.3849983215332,
+        13872.0
+      ],
+      "unchangedRoadHeightSamplesOnApproach": 8,
+      "unobstructedPavementLostBeyond1mmM2": 0.0
+    },
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": {
+      "buildingId": "DEBE06YYA0000IEJ",
+      "editableTrianglesReadBack": 181,
+      "maximumApproachRoadHeightDeltaM": 0.0,
+      "maximumNativeWorldCoordinateErrorM": 0.00048593751853331923,
+      "modelMlodSha256": "6874a3f08c3bacd8b171d502d6108999c54ea3feecd9a3db5b3920071ec02077",
+      "nativeLaneWitness": {
+        "addedAxisGapM": 0.0,
+        "afterMinCrossSectionM": 2.5714734648500777,
+        "beforeMinCrossSectionM": 2.5714734648500777,
+        "crossSections": 65,
+        "distanceRemovedSurfaceToAxisM": 3.204460994836374,
+        "laneSamplingRoundoffAllowanceM": 0.001,
+        "largestUnbufferedDifference": [
+          34.55641242624161,
+          10.573588331607834,
+          10.573588579205545
+        ],
+        "maxCrossSectionReductionM": 1.671264522329352e-07,
+        "testedAxisLengthM": 16.000000000246985
+      },
+      "officialAxis": "c_strassenabschnitte.77015",
+      "readbackRemainingNativeRoadPlaneOverlapM2": 9.999380952668401e-07,
+      "streetName": "Parforceheide",
+      "unchangedAnchorDayzXYZ": [
+        11184.0,
+        39.987998962402344,
+        13968.0
+      ],
+      "unchangedRoadHeightSamplesOnApproach": 8,
+      "unobstructedPavementLostBeyond1mmM2": 0.0
+    }
+  },
+  "replacementPatchSha256": "72769b3db5f7fe6c8ba93f9b430870129db130d85970427a83c86a111a6488b7",
+  "sourceBlock": "r0014-c0011",
+  "sourcePatchedMeshSha256": "46635be0d78b1f8c4e5f4b85c8f5ba6887908daa96805fa5434b6a50536a0782",
+  "sourceRoadSurveyMeshSha256": "eafea4a4e5b146d4e4b2f701f9cf11825434ac0c78fadd3e082374ac5f54318c",
+  "threeDimensionalDiagnosisProofSha256": "08f2d4fc9abf1da8532994e769336482473fe05f4f047a38a94487b056b8e37c",
+  "verifiedDoorApproachHeightSamples": 32
+}
