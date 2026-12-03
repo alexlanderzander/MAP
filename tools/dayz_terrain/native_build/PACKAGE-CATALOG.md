@@ -113,6 +113,23 @@ Die editierbare WRP verbindet 13 signierte Gebäudekacheln mit 2.966 amtlichen G
 
 Binarize hat dieses Weltpaket erstellt. Die Rückleseprüfung der kompilierten WRP bestätigte 291.159 Objekt-IDs samt Transformationen und Modellverweisen sowie 3.293 eigene Modelle. Das lokale Paket umfasst 14 geprüfte PBO-Signaturen. Die neun bisherigen Gebäudepakete wurden bytegleich übernommen. Im Terrainarchiv ändern sich die WRP und der Bestand um genau 194 neue Straßenmodelle. Die Windows-Spielprüfung und der Workshop-Test stehen aus. [Prüfbericht des signierten Weltpakets](proofs/berlin-thirteen-shard-wannsee-world.json)
 
+## Weitere Straßenblöcke übernehmen
+
+`stage_road_group.py` übernimmt ein oder mehrere MLOD-Blockverzeichnisse aus demselben Vermessungslauf. Jede Quelldatei wird mit dem Blockmanifest abgeglichen. Der Compilerordner enthält eine gemeinsame, nach Modellnamen sortierte Liste und bindet beide Kopien der Quellen an die Prüfsummen. `verify_road_odol` vergleicht nach Binarize die gerichteten Flächen der Modelle und des Roadway-LOD. Der nachfolgende Import prüft das vollständige native Ergebnis und hängt ausschließlich neue Straßenmodelle an.
+
+```bash
+native=tools/dayz_terrain/native_build
+python3 "$native/stage_road_group.py" "$SEED" "$ROAD_BUILD" "$MLOD_BLOCK_1" "$MLOD_BLOCK_2"
+bash "$native/binarize-linux.sh" --street-group "$ROAD_BUILD"
+"$ROAD_VERIFIER" "$ROAD_BUILD/src" "$ROAD_BUILD" > "$ROAD_PROOF"
+python3 "$native/append_verified_roads.py" "$BASE_WORLD" "$SURVEY_WRP_SOURCE" \
+  "$ROAD_PROOF" "$ROAD_BUILD/output" "$NEW_WORLD" --importer "$CITY_IMPORTER"
+```
+
+Im Basisordner liegen die editierbare WRP, `world-models.txt` und `verified-world.json`. Die Straßenvermessung und die WRP müssen denselben Terrain- und Materialstand haben. Der Import prüft, dass alle vorherigen Objektbytes erhalten bleiben und jede neue Platzierung exakt der Roadway-Prüfung entspricht. Er schreibt die neuen nativen Straßenmodelle und ihre Inventarliste in den neuen Ordner. Der nächste Weltbuild übernimmt die Modelle in den Compiler- und Terrainordner und verwendet alle vorhandenen, signierten Gebäudepakete weiter.
+
+In Wannsee bestanden 446 zusätzliche Straßenmodelle mit 91.651 Roadway-Dreiecken den nativen Vergleich. Die editierbare WRP verbindet insgesamt 732 vermessene Straßenmodelle mit 1.579 Baumstandorten auf zwölf Quadratkilometern. Sechs eindeutig identifizierte Baumplatzhalter wurden ersetzt. Die vorbereitete Kompilierung bindet 293.178 Objekte und 3.739 eigene Modellpfade an dieselben 13 signierten Gebäudepakete. Die Ansicht zeigt die sechs geprüften Straßenblöcke und die 1.210 Baumstandorte des ersten Ausschnitts. [Vermessungsvorschau](../../../Documentation~/Previews/Wannsee-Strassen-Baumstandorte.webp) · [Prüfbericht der editierbaren Karte](proofs/berlin-wannsee-roads-and-surveyed-trees-source.json)
+
 ## Kompilierte Kollisionsflächen prüfen
 
 `verify_city_odol.rs` verlangt bei statischen Gebäuden Geometry, View Geometry und Fire Geometry jeweils einmal in Quelle und kompiliertem Modell. Bei einem Gebäude ohne begehbaren Innenraum kann Roadway in beiden Dateien fehlen. Sobald die Quelle Roadway enthält, muss der Compiler diese Ebene samt Betonbelag und gerichteten Flächen erhalten. Zusätzlich prüft das Werkzeug Modellklasse, Kollisionsmasse und `autocenter=0` sowie die exakten lokalen Positionen und die Zuordnung der gerichteten Flächen zu den benannten Kollisionskörpern. Erfolgreich geprüfte Modelle erhalten die SHA-256-Werte von MLOD und ODOL für den Abgleich mit dem Paketkatalog.
