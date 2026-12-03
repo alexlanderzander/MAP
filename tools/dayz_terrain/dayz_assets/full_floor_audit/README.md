@@ -101,3 +101,16 @@ With the finished sweep from the replay above, run a new isolated probe director
 ```bash
 "$python" "$script/exact_collision_probe.py" "$batch" "$terrain" "$run/sweep" "$run/collision-probe"
 ```
+
+### Kollisionsprüfung für die Kacheln 391–419
+
+Unter den 225 zurückgestellten Modellen beginnen 56 bei 161 bis 180 Kollisionskörpern. Der neue Test prüfte alle 21 dieser Fälle aus den drei Kacheln mit den meisten Treffern. Er verwendet die geprüfte Zusammenführung konvexer Flächen je Höhenband, die unabhängige Prüfung der amtlichen Dachflächen und die unveränderte Obergrenze von 160 Kollisionskörpern.
+
+13 weitere Erdgeschosse bestanden die Geometrieprüfung und den Export mit Rückleseprüfung der editierbaren P3Ds. Sie haben 106 bis 150 Kollisionskörper. Alle neuen Deckenkollisionen liegen innerhalb der belegten Dachflächen. Fünf Modelle bleiben wegen fehlender lichter Höhe zurückgestellt, drei wegen Bodenneigung. Der Test betrifft 21 gezielt ausgewählte Modelle. Sein Ergebnis gilt für diese Modelle. Die übrigen 35 Fälle im selben Komponentenbereich eignen sich für den nächsten getrennten Lauf. Die 13 Modelle ergänzen die zuvor bestätigten 715. [Prüfbeleg mit Gebäude-IDs](roof_evidence/collision-391-419-near-cap-proof.json)
+
+```bash
+PYTHONPATH=tools/dayz_terrain/dayz_assets:tools/dayz_terrain/dayz_assets/full_floor_audit \
+python3 tools/dayz_terrain/dayz_assets/full_floor_audit/roof_evidence/probe_successor_collision_budget.py \
+  /data/CityBuildings /data/LoD2 /data/berlinfull.wrp /data/berlin-391-419-sweep \
+  /data/bin/berlin-city-mlod /data/new-collision-pilot
+```
