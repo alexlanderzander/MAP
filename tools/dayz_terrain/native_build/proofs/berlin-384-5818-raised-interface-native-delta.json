@@ -1,0 +1,78 @@
+{
+  "compilerResourcePinCount": 4,
+  "format": "berlin-384-5818-closed-interfaces-cumulative-native-delta-1",
+  "freshNativeOutputsEmpty": true,
+  "fullInputsSha256": "2caa6e740aadb91ef8237ea70dcf6818be9e209348a1dd6c41d1664dfd312dd3",
+  "models": 713,
+  "nativeCompilerRun": false,
+  "pendingRecompilation": [
+    {
+      "modelFile": "berlin_debe04yy50002bcd.p3d",
+      "officialId": "DEBE04YY50002bcD",
+      "priorMlodSha256": "de6ece9c29a9f3d6c689639f8c39c7eae96497bd375711fd6f388d25b2b42831",
+      "replacementMlodSha256": "1f9a412c4160fe61d273bc3ddfaf3796bf49741402759375ab2dd6b65c69dfd6"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002bjn.p3d",
+      "officialId": "DEBE04YY50002bjn",
+      "priorMlodSha256": "6b78e950ad2d4483219b7fbf7e046cd6f47555b92fd077e55c225f77cb364dbe",
+      "replacementMlodSha256": "446a438fcb3c0314de3dc95dbe6c8f01a8eaa34c4d903f87a3ee7d5f29c79270"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002bw1.p3d",
+      "officialId": "DEBE04YY50002bw1",
+      "priorMlodSha256": "1d6da294670d517f07eabdcf94c0ae814405ccf510ae5f6ef715dc0806af8484",
+      "replacementMlodSha256": "38840905f38fb891375fecfd5c829b68232de834060f8f184e9610c99da63d96"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002c6d.p3d",
+      "officialId": "DEBE04YY50002c6D",
+      "priorMlodSha256": "f4ec591771943c87382c5b8db4a9b3f8ba04292614761f87b960d3679a22202f",
+      "replacementMlodSha256": "2a9661f23c9d06f588b3b8ef88736cfe63967ac4cbe6329a19bfd67dae64e768"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002cez_79935714e08b54d8.p3d",
+      "officialId": "DEBE04YY50002cEz",
+      "priorMlodSha256": "fe38e3ad3229cdf767cd0813fd757675706afca51f80de126d12d6876f2af53f",
+      "replacementMlodSha256": "62a209afb8b9fe774dde76d536e896913bc966a0cc5422653da5465588513a27"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002cie_c2ee6735951b35b7.p3d",
+      "officialId": "DEBE04YY50002cIE",
+      "priorMlodSha256": "59f920ef628a6ec4c940d93b609b71783197b73bfc22d6aa828f7cc97c6c05ca",
+      "replacementMlodSha256": "dd02dac7879ee1efc9c551b4a2d7d3fb86c7f24e59cc0a68f998f1e0e92519b1"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002ciz.p3d",
+      "officialId": "DEBE04YY50002cIz",
+      "priorMlodSha256": "c7a99665f4a8e2dd17b02a3d419844aaad88fe55b7980decc072e263e6a04b13",
+      "replacementMlodSha256": "5f4ef1a56703f96b60561d9832734ac2b699d20d37d77fd839c13314b9e2fcb6"
+    },
+    {
+      "modelFile": "berlin_debe04yy50002cke_423e00e41de758dc.p3d",
+      "officialId": "DEBE04YY50002ckE",
+      "priorMlodSha256": "5acb5eacf6b8578f56d6ccb820116db1b4f19116e3e58ebf0b01571f35676a22",
+      "replacementMlodSha256": "77cc9009ea3c2c8f769386eab49c5e40d18ec8205ce266974645bfa9ef604780"
+    },
+    {
+      "modelFile": "berlin_debe04yy50003dmt_4a1d75b32399aacb.p3d",
+      "officialId": "DEBE04YY50003DMT",
+      "priorMlodSha256": "89d2dc5376dcf97007f8e7f93499f0dc9102d3910dbdd4483e749275340a998a",
+      "replacementMlodSha256": "138ae6fa52a72a41b06bdf944833719fd588bd8eba9684168a63887db9e9c3c8"
+    },
+    {
+      "modelFile": "berlin_debe04yy50003en7.p3d",
+      "officialId": "DEBE04YY50003En7",
+      "priorMlodSha256": "eee754971bc2417c811cdba41a7150df410c521683681ad14402a8d55e9cbc96",
+      "replacementMlodSha256": "6c9e3c4914686f27256327c76665cffef6831953ce79b2fda00717907ba1cf9a"
+    }
+  ],
+  "placementHeldPendingRoadUnderpassAndStockReview": true,
+  "previousInputsSha256": "0d401ca3fe22c3d08deedfdb12247a304ab99a6a15f04cac05a6f73d255a7a1c",
+  "previousOutputsSha256": "7f28916a7600efe1305732c052269e36971be1f670ce9f89575fc050c7302e31",
+  "repairInputsSha256": "dc5f5e35d3c4cdf967a6e45593f83d30c5519fad302a05beede7ef3ed420b48e",
+  "repairStageReceiptSha256": "9f6d1b17ba20df623678cefc2052f3d4b6a302283b1945ed654b3d7e6add01f8",
+  "reusedByteExactSourceModels": 703,
+  "sourceStageProofSha256": "3887ab0930a6d7fbd18b7bf075e2a0caac6b753883843f9a89236ec74da5ed3f",
+  "tile": "lod2_384_5818"
+}

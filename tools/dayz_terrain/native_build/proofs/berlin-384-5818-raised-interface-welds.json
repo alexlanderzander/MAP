@@ -1,0 +1,1286 @@
+{
+  "format": "berlin-5818-measured-raised-interface-closed-volume-1",
+  "measuredSupportPillarsAdded": false,
+  "modeledNormalThicknessM": 0.06,
+  "models": 713,
+  "modelsCheckedAgainstCandidateWallFootprint": 713,
+  "nativeValidationPending": true,
+  "prebuiltWriterSha256": "9f0dfbb9f7da517e58ac5e1e45a0849d1dba7631c30fb8db1bd6df482c467904",
+  "priorVerifiedPlacementPlan": {
+    "importPlanSha256": "e9793404a1a15c78839e419fd7792aa71e70de747f2f5076264c6818ab674242",
+    "modelsTsvSha256": "ee0335f692f4f1d0f44689e900af35cab58fb9a988a2b1012995c51c17c22138",
+    "parentWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "provisionalLootBuildingsAfter": 603,
+    "provisionalLootBuildingsBefore": 604,
+    "removedProvisionalLootCandidate": "berlin_debe04yy50002cie_c2ee6735951b35b7_floor_0001",
+    "removedSourceLootSlots": 3,
+    "unchangedPlacements": 713,
+    "unchangedProxyRetirements": 252
+  },
+  "repairedModels": {
+    "DEBE04YY50002bcD": {
+      "boundedClearanceChecks": [
+        {
+          "clearanceAboveOwnModeledHeadroomM": 1.0000000667572024,
+          "encodedCollisionAltitudeMnhn": [
+            37.0000000667572,
+            43.24800045013428
+          ],
+          "otherModelChecks": [
+            {
+              "clearanceAboveModeledHeadroomM": 0.1820000667572046,
+              "doorProbeConservativeBounds": {
+                "blockedCentrelineM": 0.0,
+                "crossings": [
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": -0.35
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.0
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.35
+                  }
+                ],
+                "doorUtm": [
+                  384480.4868,
+                  5818318.388499999
+                ],
+                "doorWidthM": 1.35,
+                "maximumBlockedWidthM": 0.0,
+                "probeBodyHeightAboveThresholdM": 1.05
+              },
+              "officialId": "DEBE04YY50000PXE",
+              "projectedContactM2": 0.7348901119477702
+            }
+          ],
+          "polygonId": "UUID_e59b57db-66f7-4da0-a3d7-df29d7285063"
+        },
+        {
+          "clearanceAboveOwnModeledHeadroomM": 1.0000000667572024,
+          "encodedCollisionAltitudeMnhn": [
+            37.0000000667572,
+            43.24800045013428
+          ],
+          "otherModelChecks": [
+            {
+              "clearanceAboveModeledHeadroomM": 0.1820000667572046,
+              "doorProbeConservativeBounds": {
+                "blockedCentrelineM": 0.0,
+                "crossings": [
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": -0.35
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.0
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.35
+                  }
+                ],
+                "doorUtm": [
+                  384480.4868,
+                  5818318.388499999
+                ],
+                "doorWidthM": 1.35,
+                "maximumBlockedWidthM": 0.0,
+                "probeBodyHeightAboveThresholdM": 1.05
+              },
+              "officialId": "DEBE04YY50000PXE",
+              "projectedContactM2": 0.4371199678677158
+            }
+          ],
+          "polygonId": "UUID_bb3fef64-bcfb-4956-a408-0a051c96b224"
+        },
+        {
+          "clearanceAboveOwnModeledHeadroomM": 2.775999851226807,
+          "encodedCollisionAltitudeMnhn": [
+            38.77599985122681,
+            45.490000076293946
+          ],
+          "otherModelChecks": [
+            {
+              "clearanceAboveModeledHeadroomM": 1.957999851226809,
+              "doorProbeConservativeBounds": {
+                "blockedCentrelineM": 0.0,
+                "crossings": [
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": -0.35
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.0
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.35
+                  }
+                ],
+                "doorUtm": [
+                  384480.4868,
+                  5818318.388499999
+                ],
+                "doorWidthM": 1.35,
+                "maximumBlockedWidthM": 0.0,
+                "probeBodyHeightAboveThresholdM": 1.05
+              },
+              "officialId": "DEBE04YY50000PXE",
+              "projectedContactM2": 0.33230829969826914
+            }
+          ],
+          "polygonId": "UUID_a6f06859-2e22-4e03-96cf-4bc968ac4319"
+        },
+        {
+          "clearanceAboveOwnModeledHeadroomM": 9.490000076293946,
+          "encodedCollisionAltitudeMnhn": [
+            45.490000076293946,
+            50.20300323486328
+          ],
+          "otherModelChecks": [
+            {
+              "clearanceAboveModeledHeadroomM": 8.672000076293948,
+              "doorProbeConservativeBounds": {
+                "blockedCentrelineM": 0.0,
+                "crossings": [
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": -0.35
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.0
+                  },
+                  {
+                    "blockedWidthM": 0.0,
+                    "stationRelativeToThresholdM": 0.35
+                  }
+                ],
+                "doorUtm": [
+                  384480.4868,
+                  5818318.388499999
+                ],
+                "doorWidthM": 1.35,
+                "maximumBlockedWidthM": 0.0,
+                "probeBodyHeightAboveThresholdM": 1.05
+              },
+              "officialId": "DEBE04YY50000PXE",
+              "projectedContactM2": 0.2127195335241796
+            }
+          ],
+          "polygonId": "UUID_be581477-e808-41f9-9c11-f806a4f5d913"
+        }
+      ],
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002bcd.p3d",
+      "newRaisedInterfacePrisms": 7,
+      "prebuiltWriterReport": "Verified unbinarized MLOD with 24 closed collision solids.",
+      "preservedRoofPrisms": 17,
+      "preservedVisualLodSha256": [
+        "788f53847ac0fc095d30930073df0e8ead558e33d6e2430d480284863111d198"
+      ],
+      "priorMlodSha256": "4ee60b57fdab00cd8ed0542d665423627cdfa52180ff74e3178d7fe2ecb96488",
+      "raisedInterfaces": [
+        {
+          "encodedThicknessRangeM": [
+            0.059999991064254514,
+            0.06000075887533356
+          ],
+          "measuredNormal": [
+            -0.9543898673159366,
+            -0.2985631945914782,
+            0.0
+          ],
+          "measuredRoofEdges": [
+            {
+              "localEdge": [
+                [
+                  -18.0195,
+                  -5.811,
+                  3.18
+                ],
+                [
+                  -14.3625,
+                  -17.501,
+                  3.18
+                ]
+              ],
+              "roofPolygonId": "UUID_de5c3bde-559a-4685-9895-863a5c69fda1",
+              "separationAtBothNativeEndsM": 0.0
+            },
+            {
+              "localEdge": [
+                [
+                  -18.0195,
+                  -5.811,
+                  9.428
+                ],
+                [
+                  -14.3625,
+                  -17.501,
+                  5.088
+                ]
+              ],
+              "roofPolygonId": "UUID_25181f56-2add-45d1-937a-81c3c74a025d",
+              "separationAtBothNativeEndsM": 0.0
+            }
+          ],
+          "modeledThicknessM": 0.06,
+          "polygonId": "UUID_e59b57db-66f7-4da0-a3d7-df29d7285063",
+          "sharedInwardWallEdgesLocal": [
+            [
+              [
+                -17.962236404418945,
+                -5.793086528778076,
+                3.180000066757202
+              ],
+              [
+                -17.962236404418945,
+                -5.793086528778076,
+                9.428000450134277
+              ]
+            ]
+          ],
+          "sharedWallEdgesLocal": [
+            [
+              [
+                -18.0195,
+                -5.811,
+                3.18
+              ],
+              [
+                -18.0195,
+                -5.811,
+                9.428
+              ]
+            ]
+          ],
+          "worldSolids": [
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384489.0419992676,
+                  5818334.15600013,
+                  37.0000000667572
+                ],
+                [
+                  384492.6989998093,
+                  5818322.4660005495,
+                  37.0000000667572
+                ],
+                [
+                  384492.6989998093,
+                  5818322.4660005495,
+                  38.90799982070923
+                ],
+                [
+                  384489.0992635956,
+                  5818334.173913471,
+                  37.0000000667572
+                ],
+                [
+                  384492.7562631836,
+                  5818322.483914368,
+                  37.0000000667572
+                ],
+                [
+                  384492.7562631836,
+                  5818322.483914368,
+                  38.90799982070923
+                ]
+              ]
+            },
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384489.0419992676,
+                  5818334.15600013,
+                  37.0000000667572
+                ],
+                [
+                  384492.6989998093,
+                  5818322.4660005495,
+                  38.90799982070923
+                ],
+                [
+                  384489.0419992676,
+                  5818334.15600013,
+                  43.24800045013428
+                ],
+                [
+                  384489.0992635956,
+                  5818334.173913471,
+                  37.0000000667572
+                ],
+                [
+                  384492.7562631836,
+                  5818322.483914368,
+                  38.90799982070923
+                ],
+                [
+                  384489.0992635956,
+                  5818334.173913471,
+                  43.24800045013428
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "encodedThicknessRangeM": [
+            0.06000065210987104,
+            0.06000075887914598
+          ],
+          "measuredNormal": [
+            -0.9543944543297223,
+            -0.2985485313055008,
+            -0.0
+          ],
+          "measuredRoofEdges": [
+            {
+              "localEdge": [
+                [
+                  -20.1945,
+                  1.142,
+                  3.18
+                ],
+                [
+                  -18.0195,
+                  -5.811,
+                  3.18
+                ]
+              ],
+              "roofPolygonId": "UUID_de5c3bde-559a-4685-9895-863a5c69fda1",
+              "separationAtBothNativeEndsM": 0.0
+            },
+            {
+              "localEdge": [
+                [
+                  -20.1945,
+                  1.142,
+                  6.795
+                ],
+                [
+                  -18.0195,
+                  -5.811,
+                  9.428
+                ]
+              ],
+              "roofPolygonId": "UUID_07b0bdaa-b5f7-4d40-991a-4b0427cdbeb8",
+              "separationAtBothNativeEndsM": 0.0
+            }
+          ],
+          "modeledThicknessM": 0.06,
+          "polygonId": "UUID_bb3fef64-bcfb-4956-a408-0a051c96b224",
+          "sharedInwardWallEdgesLocal": [
+            [
+              [
+                -17.962236404418945,
+                -5.793086528778076,
+                3.180000066757202
+              ],
+              [
+                -17.962236404418945,
+                -5.793086528778076,
+                9.428000450134277
+              ]
+            ]
+          ],
+          "sharedWallEdgesLocal": [
+            [
+              [
+                -18.0195,
+                -5.811,
+                3.18
+              ],
+              [
+                -18.0195,
+                -5.811,
+                9.428
+              ]
+            ]
+          ],
+          "worldSolids": [
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384486.8670000305,
+                  5818341.10899996,
+                  40.615000076293946
+                ],
+                [
+                  384486.8670000305,
+                  5818341.10899996,
+                  37.0000000667572
+                ],
+                [
+                  384489.0419992676,
+                  5818334.15600013,
+                  37.0000000667572
+                ],
+                [
+                  384486.92426435853,
+                  5818341.126912944,
+                  40.615000076293946
+                ],
+                [
+                  384486.92426435853,
+                  5818341.126912944,
+                  37.0000000667572
+                ],
+                [
+                  384489.0992635956,
+                  5818334.173913471,
+                  37.0000000667572
+                ]
+              ]
+            },
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384486.8670000305,
+                  5818341.10899996,
+                  40.615000076293946
+                ],
+                [
+                  384489.0419992676,
+                  5818334.15600013,
+                  37.0000000667572
+                ],
+                [
+                  384489.0419992676,
+                  5818334.15600013,
+                  43.24800045013428
+                ],
+                [
+                  384486.92426435853,
+                  5818341.126912944,
+                  40.615000076293946
+                ],
+                [
+                  384489.0992635956,
+                  5818334.173913471,
+                  37.0000000667572
+                ],
+                [
+                  384489.0992635956,
+                  5818334.173913471,
+                  43.24800045013428
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "encodedThicknessRangeM": [
+            0.059999913239128885,
+            0.059999913239128885
+          ],
+          "measuredNormal": [
+            0.3166610206341057,
+            -0.9485387699039858,
+            0.0
+          ],
+          "measuredRoofEdges": [
+            {
+              "localEdge": [
+                [
+                  -21.7125,
+                  5.996,
+                  4.956
+                ],
+                [
+                  -16.4585,
+                  7.75,
+                  4.957
+                ]
+              ],
+              "roofPolygonId": "UUID_07b0bdaa-b5f7-4d40-991a-4b0427cdbeb8",
+              "separationAtBothNativeEndsM": 0.0
+            },
+            {
+              "localEdge": [
+                [
+                  -21.7125,
+                  5.996,
+                  11.67
+                ],
+                [
+                  -16.4585,
+                  7.75,
+                  11.67
+                ]
+              ],
+              "roofPolygonId": "UUID_48783176-7454-4db2-a22c-67b51f462f5f",
+              "separationAtBothNativeEndsM": 0.0
+            }
+          ],
+          "modeledThicknessM": 0.06,
+          "polygonId": "UUID_a6f06859-2e22-4e03-96cf-4bc968ac4319",
+          "sharedInwardWallEdgesLocal": [],
+          "sharedWallEdgesLocal": [],
+          "worldSolids": [
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384485.3490003815,
+                  5818345.962999813,
+                  38.77599985122681
+                ],
+                [
+                  384490.60300009156,
+                  5818347.717,
+                  38.77699977874756
+                ],
+                [
+                  384490.60300009156,
+                  5818347.717,
+                  45.490000076293946
+                ],
+                [
+                  384485.33000128175,
+                  5818346.019912235,
+                  38.77599985122681
+                ],
+                [
+                  384490.58400099183,
+                  5818347.773912422,
+                  38.77699977874756
+                ],
+                [
+                  384490.58400099183,
+                  5818347.773912422,
+                  45.490000076293946
+                ]
+              ]
+            },
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384485.3490003815,
+                  5818345.962999813,
+                  38.77599985122681
+                ],
+                [
+                  384490.60300009156,
+                  5818347.717,
+                  45.490000076293946
+                ],
+                [
+                  384485.3490003815,
+                  5818345.962999813,
+                  45.490000076293946
+                ],
+                [
+                  384485.33000128175,
+                  5818346.019912235,
+                  38.77599985122681
+                ],
+                [
+                  384490.58400099183,
+                  5818347.773912422,
+                  45.490000076293946
+                ],
+                [
+                  384485.33000128175,
+                  5818346.019912235,
+                  45.490000076293946
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "encodedThicknessRangeM": [
+            0.060000232950617904,
+            0.060000232950617904
+          ],
+          "measuredNormal": [
+            0.9489647618900986,
+            0.3153821112429521,
+            -6.781450317942912e-05
+          ],
+          "measuredRoofEdges": [
+            {
+              "localEdge": [
+                [
+                  -17.5775,
+                  11.117,
+                  11.67
+                ],
+                [
+                  -17.0165,
+                  9.43,
+                  16.383
+                ]
+              ],
+              "roofPolygonId": "UUID_e6a9128a-90e7-4e64-b043-ab2d36175599",
+              "separationAtBothNativeEndsM": 0.0
+            },
+            {
+              "localEdge": [
+                [
+                  -17.0165,
+                  9.43,
+                  16.383
+                ],
+                [
+                  -16.4585,
+                  7.75,
+                  11.67
+                ]
+              ],
+              "roofPolygonId": "UUID_48783176-7454-4db2-a22c-67b51f462f5f",
+              "separationAtBothNativeEndsM": 0.0
+            }
+          ],
+          "modeledThicknessM": 0.06,
+          "polygonId": "UUID_be581477-e808-41f9-9c11-f806a4f5d913",
+          "sharedInwardWallEdgesLocal": [],
+          "sharedWallEdgesLocal": [],
+          "worldSolids": [
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384490.044999527,
+                  5818349.397000305,
+                  50.202999420166016
+                ],
+                [
+                  384490.60300009156,
+                  5818347.717,
+                  45.490000076293946
+                ],
+                [
+                  384489.48400061036,
+                  5818351.083999626,
+                  45.490000076293946
+                ],
+                [
+                  384489.9880613556,
+                  5818349.3780775,
+                  50.20300323486328
+                ],
+                [
+                  384490.5460619202,
+                  5818347.698077194,
+                  45.49000389099121
+                ],
+                [
+                  384489.427062439,
+                  5818351.065076821,
+                  45.49000389099121
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "repairedMlodSha256": "1f9a412c4160fe61d273bc3ddfaf3796bf49741402759375ab2dd6b65c69dfd6",
+      "verifiedCollisionLods": [
+        "Fire Geometry",
+        "Geometry",
+        "View Geometry"
+      ]
+    },
+    "DEBE04YY50002cIE": {
+      "boundedClearanceChecks": [
+        {
+          "clearanceAboveOwnModeledHeadroomM": 2.9509795379638675,
+          "encodedCollisionAltitudeMnhn": [
+            45.27397953796387,
+            46.144999855041505
+          ],
+          "otherModelChecks": [],
+          "polygonId": "UUID_6196533e-f681-417f-aa39-ac523da5913b"
+        },
+        {
+          "clearanceAboveOwnModeledHeadroomM": 2.95999080657959,
+          "encodedCollisionAltitudeMnhn": [
+            45.28299080657959,
+            46.144999855041505
+          ],
+          "otherModelChecks": [],
+          "polygonId": "UUID_b38b7402-7642-4d7d-9693-ed708bcf4951"
+        }
+      ],
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002cie_c2ee6735951b35b7.p3d",
+      "newRaisedInterfacePrisms": 2,
+      "prebuiltWriterReport": "Verified unbinarized MLOD with 6 closed collision solids.",
+      "preservedRoofPrisms": 4,
+      "preservedVisualLodSha256": [
+        "d1114d5cf3d07f5c4b13c5c222739750967196750e4c3628990135ac0b0258ba"
+      ],
+      "priorMlodSha256": "8bd677c254d49ffb1ea60524dc9dd6f86c0802459c9b82ab3864541fd33718a9",
+      "raisedInterfaces": [
+        {
+          "encodedThicknessRangeM": [
+            0.06000051941686332,
+            0.06000051957868948
+          ],
+          "measuredNormal": [
+            0.9469267269795109,
+            0.32144930946748435,
+            0.0003393740536925413
+          ],
+          "measuredRoofEdges": [
+            {
+              "localEdge": [
+                [
+                  38.457,
+                  17.9165,
+                  5.131
+                ],
+                [
+                  39.987,
+                  13.4085,
+                  6.002
+                ]
+              ],
+              "roofPolygonId": "UUID_6d6612b8-8dd4-430a-bed7-3e0fa6566416",
+              "separationAtBothNativeEndsM": 0.0
+            },
+            {
+              "localEdge": [
+                [
+                  39.987,
+                  13.4085,
+                  6.002
+                ],
+                [
+                  41.484,
+                  8.9995,
+                  5.179
+                ]
+              ],
+              "roofPolygonId": "UUID_740d5f53-748f-449c-8b12-d6f2e0dc1f8a",
+              "separationAtBothNativeEndsM": 0.0
+            }
+          ],
+          "modeledThicknessM": 0.06,
+          "polygonId": "UUID_6196533e-f681-417f-aa39-ac523da5913b",
+          "sharedInwardWallEdgesLocal": [],
+          "sharedWallEdgesLocal": [],
+          "worldSolids": [
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384816.15800115967,
+                  5818479.712000275,
+                  45.32199990081787
+                ],
+                [
+                  384813.1310007324,
+                  5818488.629000092,
+                  45.27400004196167
+                ],
+                [
+                  384814.6609995117,
+                  5818484.120999718,
+                  46.144999855041505
+                ],
+                [
+                  384816.1011850586,
+                  5818479.692713166,
+                  45.32197987365723
+                ],
+                [
+                  384813.07418463135,
+                  5818488.609712983,
+                  45.27397953796387
+                ],
+                [
+                  384814.60418341064,
+                  5818484.101712609,
+                  46.14497982788086
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "encodedThicknessRangeM": [
+            0.059998219253701204,
+            0.06000182631406697
+          ],
+          "measuredNormal": [
+            -0.9455692325218105,
+            -0.3254209624796791,
+            0.0001539055353202877
+          ],
+          "measuredRoofEdges": [
+            {
+              "localEdge": [
+                [
+                  -41.484,
+                  -9.1065,
+                  5.14
+                ],
+                [
+                  -39.951,
+                  -13.5605,
+                  6.002
+                ]
+              ],
+              "roofPolygonId": "UUID_6d6612b8-8dd4-430a-bed7-3e0fa6566416",
+              "separationAtBothNativeEndsM": 0.0
+            },
+            {
+              "localEdge": [
+                [
+                  -39.951,
+                  -13.5605,
+                  6.002
+                ],
+                [
+                  -38.452,
+                  -17.9165,
+                  5.187
+                ]
+              ],
+              "roofPolygonId": "UUID_740d5f53-748f-449c-8b12-d6f2e0dc1f8a",
+              "separationAtBothNativeEndsM": 0.0
+            }
+          ],
+          "modeledThicknessM": 0.06,
+          "polygonId": "UUID_b38b7402-7642-4d7d-9693-ed708bcf4951",
+          "sharedInwardWallEdgesLocal": [],
+          "sharedWallEdgesLocal": [],
+          "worldSolids": [
+            {
+              "faces": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  3
+                ],
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  5,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "vertices": [
+                [
+                  384733.18999884033,
+                  5818461.606000328,
+                  45.282999866485596
+                ],
+                [
+                  384736.2220003357,
+                  5818452.795999909,
+                  45.329999797821046
+                ],
+                [
+                  384734.7229997864,
+                  5818457.151999855,
+                  46.144999855041505
+                ],
+                [
+                  384733.24673483276,
+                  5818461.625524903,
+                  45.28299080657959
+                ],
+                [
+                  384736.2787325134,
+                  5818452.815525437,
+                  45.32999073791504
+                ],
+                [
+                  384734.7797357788,
+                  5818457.171525383,
+                  46.1449907951355
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "repairedMlodSha256": "dd02dac7879ee1efc9c551b4a2d7d3fb86c7f24e59cc0a68f998f1e0e92519b1",
+      "verifiedCollisionLods": [
+        "Fire Geometry",
+        "Geometry",
+        "View Geometry"
+      ]
+    }
+  },
+  "sealedManifestSha256": "71faa83787db0f42ed770226d6e09a659d2d51af6c887bd7bb21238664807044",
+  "sealedMlodTileStateSha256": "0025ec6f742aee7c45c3e9e6dc9d760bbad3e10c6f7177157fc893a2ddacd4e5",
+  "sourceBcdProofSha256": "8f0643181da480ce05777aef3899a26c15d071fad6a954415bd342a7a7effbc5",
+  "sourceCieProofSha256": "30255d8e2a59264034a88381fe05a913d506eccb936a3cd3724c7ab13074f362",
+  "sourceGeometryAfterRaisedInterfacesSha256": "d140679cb1ecba84336a89638fb0299464d2aad2235b0c43e02d5107973b3192",
+  "tile": "LoD2_384_5818",
+  "unchangedMlods": 711,
+  "unchangedPlacementFileSha256": "54dee6080a52909472b5c69f6dc7fc06ac1c876295f60430b12262a915c54603"
+}
