@@ -22,7 +22,24 @@ rustc --edition 2021 -C opt-level=1 -L dependency="$native_deps" \
 
 Im Potsdamer Prüfgebiet wurden 92 Modelle mit 10.345 Dreiecken geschrieben und vollständig erneut gelesen. Davon sind 37 für Fahrbahnen, 17 für Radwege und 38 für Gehwege. Die größte Abweichung durch die Umwandlung in native Weltkoordinaten beträgt 0,98 mm pro Achse. Die maximale Flächendifferenz einer Kachel nach der Rundung beträgt 0,000089 m². Die SHA-256 des Modellmanifests lautet `c82a7811f8bd904a8c4a60382dd6912906fe7cf31a6d4738beaa835fb21664df`.
 
-Zum Spieltest gehören noch die native Kompilierung, die Einordnung der Straßenmodelle in den zur WRP passenden Paketkatalog und der Abgleich der befahrbaren Flächen im Spiel. Prüfe dabei die Kachelstöße, den Übergang auf die Potsdamer Brücke und Straßen am Wasser.
+### Kompilierte Straßenmodelle kontrollieren
+
+`verify_road_odol.rs` liest den erfolgreichen Windows- und Proton-Status und gleicht die Modelle erneut mit den SHA-256-Listen aus dem Compilerverzeichnis ab. Es prüft die Klasse `road`, den unveränderten Modellmittelpunkt, leeres Geometry und den Betonbelag im Roadway. Die sichtbaren Flächen und das Roadway stimmen einschließlich der gerichteten Eckreihenfolge und des Texturpfads mit dem MLOD überein. Verglichen werden die exakten lokalen Koordinaten. Unterschiedliche Vertex-Indizes, zyklische Eckreihenfolgen und die bekannte Umkehr der Eckreihenfolge durch Binarize werden berücksichtigt.
+
+Der Prüfer benötigt zusätzlich zu den Toolchain-Abhängigkeiten des Exporters `forest_core` und `dz_core` aus dem nativen Berliner Modell- und WRP-Toolchain-Build. `forest_deps` ist dessen Dependency-Verzeichnis.
+
+```bash
+rustc --edition 2021 -C opt-level=1 -L dependency="$native_deps" -L dependency="$forest_deps" \
+  --extern dayzmake_core="$dayzmake_core_rlib" --extern anyhow="$anyhow_rlib" \
+  --extern forest_core="$forest_core_rlib" --extern dz_core="$dz_core_rlib" \
+  --extern serde_json="$serde_json_rlib" --extern sha2="$sha2_rlib" \
+  tools/dayz_terrain/native_roads/verify_road_odol.rs -o /tmp/verify_road_odol
+/tmp/verify_road_odol /data/Berlin/street-mlod /data/Berlin/street-binarize > /data/Berlin/street-proof.json
+```
+
+Im Potsdamer Prüfgebiet meldeten der Windows-Compiler und Proton jeweils Status 0. Die 92 nativen Modelle haben alle einen festen Modellmittelpunkt und ein leeres Geometry-LOD. Insgesamt stimmen 10.345 sichtbare und 10.345 begehbare Flächen exakt mit den MLODs überein. Der Prüfbericht hat die SHA-256 `114e35855a8d8938bea466f5629258cdeb7199fa32405cabb64e181d2df54106`.
+
+Zum Spieltest gehören die Einordnung der Straßenmodelle in den zur WRP passenden Paketkatalog und der Abgleich der befahrbaren Flächen im Spiel. Prüfe dabei die Kachelstöße, den Übergang auf die Potsdamer Brücke und Straßen am Wasser.
 
 ## Klassische Straßenachsen
 
