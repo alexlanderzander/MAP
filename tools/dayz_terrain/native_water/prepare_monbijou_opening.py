@@ -149,6 +149,62 @@ def audit_edges(facets, mask, footprint, mapped_banks, window_edge, native):
     }
 
 
+def reconstruct_opening(native, models, chosen, mask, footprint, full_water, crop, boundaries=None):
+    """Match the authored triangles to the exact original terrain outside the water."""
+    facets = subdivide(native, models, mask)
+    by_role = defaultdict(list)
+    base = min(y for _, _, _, heights in facets for y in heights) - 0.25
+    by_cell = defaultdict(list)
+    for cell, role, xy, heights in facets:
+        poly = Polygon(xy)
+        by_role[role].append(poly)
+        positions = [(e - ORIGIN[0], n - ORIGIN[1], y) for (e, n), y in zip(xy, heights)]
+        volume = prism_volume(positions, base)
+        by_cell[cell].append({"role": role, "topVertices": positions, "colliderVolumeM3": volume})
+    restored = shapely.union_all(by_role["restored_original"])
+    carved = shapely.union_all(by_role["authored_interpolated_bed"])
+    if (restored.symmetric_difference(mask.difference(footprint)).area > TOLERANCE
+            or carved.symmetric_difference(footprint).area > TOLERANCE
+            or restored.intersection(carved).area > TOLERANCE
+            or abs(sum(f.area for pieces in by_role.values() for f in pieces) - mask.area) > TOLERANCE):
+        raise ValueError("Opening faces overlap, leave gaps or shift the water outline")
+
+    if boundaries is None:
+        banks = footprint.boundary.intersection(full_water.boundary).difference(crop.boundary)
+        cut_window = footprint.boundary.intersection(crop.boundary)
+    else:
+        banks, cut_window = boundaries
+    seams = audit_edges(facets, mask, footprint, banks, cut_window, native)
+    lengths = defaultdict(float)
+    for step in seams["explicitHeightSteps"]:
+        lengths[step["role"]] += step["lengthM"]
+    expected_lengths = {
+        "mapped_bank": banks.length,
+        "mapped_window_end": cut_window.length,
+        "neighboring_water_end": footprint.boundary.length - banks.length - cut_window.length,
+    }
+    if any(abs(lengths[role] - target) > TOLERANCE for role, target in expected_lengths.items()):
+        raise ValueError("The reconstructed bank or wet seam differs from the original classification")
+    return {
+        "bedAreaM2": carved.area,
+        "restoredOriginalTerrainM2": restored.area,
+        "restoredMappedDryTerrainM2": restored.intersection(crop.difference(full_water)).area,
+        "restoredBeyondWindowM2": restored.difference(crop).area,
+        "overlapAreaM2": restored.intersection(carved).area,
+        "holeMaskAreaM2": mask.area,
+        "topTriangleCounts": {role: len(parts) for role, parts in by_role.items()},
+        "supportingPrisms": {
+            "baseElevationMNHN": base,
+            "vertexOrder": "Indices 0–2 are the listed top vertices. Indices 3–5 have the same x/z and the common base elevation.",
+            "outwardFaces": PRISM_FACES,
+            "count": len(facets),
+            "maxPer12mCell": max(len(part) for part in by_cell.values()),
+        },
+        "reconstructionSeams": {**seams, "stepsLengthByRoleM": lengths},
+        "cells": [{"gridColumnSouthRow": indices, "triangles": by_cell[tuple(indices)]} for indices in chosen],
+    }
+
+
 def build(terrain, bed, manifest, grid_proof):
     if digest(bed) != BED_SHA or digest(grid_proof) != GRID_PROOF_SHA:
         raise ValueError("Expected the pinned bed and prior 22-cell preflight")
@@ -171,39 +227,7 @@ def build(terrain, bed, manifest, grid_proof):
     native = [(tuple(cells[i][:2]), face, face.height(old_heights))
               for i, _ in active for face in original[2*i:2*i+2]]
     mask = shapely.union_all([tile for _, tile in active])
-    models = model_grid(source)
-    facets = subdivide(native, models, mask)
-    by_role = defaultdict(list)
-    base = min(y for _, _, _, heights in facets for y in heights) - 0.25
-    by_cell = defaultdict(list)
-    for cell, role, xy, heights in facets:
-        poly = Polygon(xy)
-        by_role[role].append(poly)
-        positions = [(e - ORIGIN[0], n - ORIGIN[1], y) for (e, n), y in zip(xy, heights)]
-        volume = prism_volume(positions, base)
-        by_cell[cell].append({"role": role, "topVertices": positions, "colliderVolumeM3": volume})
-    restored = shapely.union_all(by_role["restored_original"])
-    carved = shapely.union_all(by_role["authored_interpolated_bed"])
-    if (restored.symmetric_difference(mask.difference(footprint)).area > TOLERANCE
-            or carved.symmetric_difference(footprint).area > TOLERANCE
-            or restored.intersection(carved).area > TOLERANCE
-            or abs(sum(f.area for pieces in by_role.values() for f in pieces) - mask.area) > TOLERANCE):
-        raise ValueError("Opening faces overlap, leave gaps or shift the water outline")
-
     crop = box(*[value + datum for value, datum in zip(surface["dayzBounds"], ORIGIN * 2)])
-    banks = footprint.boundary.intersection(full_water.boundary).difference(crop.boundary)
-    cut_window = footprint.boundary.intersection(crop.boundary)
-    seams = audit_edges(facets, mask, footprint, banks, cut_window, native)
-    lengths = defaultdict(float)
-    for step in seams["explicitHeightSteps"]:
-        lengths[step["role"]] += step["lengthM"]
-    expected_lengths = {
-        "mapped_bank": banks.length,
-        "mapped_window_end": cut_window.length,
-        "neighboring_water_end": footprint.boundary.difference(banks.union(cut_window)).length,
-    }
-    if any(abs(lengths[role] - target) > TOLERANCE for role, target in expected_lengths.items()):
-        raise ValueError("The reconstructed bank or wet seam differs from the original classification")
     return {
         "format": "riffy-berlin-monbijou-cell-opening-source-1",
         "scope": "Source geometry and candidate hole indices only. Both wet ends held "
@@ -213,22 +237,7 @@ def build(terrain, bed, manifest, grid_proof):
         "pinnedRasterAuditSha256": GRID_PROOF_SHA,
         "terrainSample": sample,
         "waterStageMNHN": source["stageMNHN"],
-        "bedAreaM2": carved.area,
-        "restoredOriginalTerrainM2": restored.area,
-        "restoredMappedDryTerrainM2": restored.intersection(crop.difference(full_water)).area,
-        "restoredBeyondWindowM2": restored.difference(crop).area,
-        "overlapAreaM2": restored.intersection(carved).area,
-        "holeMaskAreaM2": mask.area,
-        "topTriangleCounts": {role: len(parts) for role, parts in by_role.items()},
-        "supportingPrisms": {
-            "baseElevationMNHN": base,
-            "vertexOrder": "Indices 0–2 are the listed top vertices. Indices 3–5 have the same x/z and the common base elevation.",
-            "outwardFaces": PRISM_FACES,
-            "count": len(facets),
-            "maxPer12mCell": max(len(part) for part in by_cell.values()),
-        },
-        "reconstructionSeams": {**seams, "stepsLengthByRoleM": lengths},
-        "cells": [{"gridColumnSouthRow": indices, "triangles": by_cell[tuple(indices)]} for indices in chosen],
+        **reconstruct_opening(native, model_grid(source), chosen, mask, footprint, full_water, crop),
     }
 
 

@@ -1,0 +1,104 @@
+{
+  "format": "riffy-berlin-monbijou-connected-opening-proof-1",
+  "scope": "One continuous modeled source region on the official shoreline and pinned original terrain. Outer wet terminals remain held for continuation.",
+  "sourcePath": "DataSources/monbijou-connected-terrain-opening-fixture.json",
+  "sourceSha256": "c5d7cc5c06a2a3d83a5dd77d0cb0a2d8ecea4eac864a61f1cfde626102e62c11",
+  "inputs": {
+    "baseBedSha256": "dd1cbbeaf15ccace3b5c7e49818423537588d9f7b40dea6dd0cf2b58984f93e5",
+    "baseOpeningSha256": "1c9dc164a77dec87d489f2d1ad2e035d07701eb91991461e948366e67809aca4",
+    "eastBedSha256": "7cb2e6467c9b42ccb8ed5a6832fa61e23b11a0add0eb7c809392ed290b262a53",
+    "westBedSha256": "1e90079930e36943e1d087c9d18435c9f227ac81dc256fb7161ef216103aacb5",
+    "westConstraintsSha256": "686284335c1435c047ef32ce9dcd2f0220f85df1133ad9177856d8d37cd0a82f",
+    "shorelineManifestSha256": "87361bc91e2dfd1421d6ca1dd981d20ce8a814cc04888227fd20ce6dd017cb4a"
+  },
+  "terrainSample": {
+    "previouslyVerifiedFullWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+    "sampleSha256": "d4b4a174673455562bccfd65b032177130a532ad0f6b8806e61adc7597e7d54d",
+    "inclusiveBoundsColumnsRows": [
+      1922,
+      2024,
+      1929,
+      2031
+    ],
+    "heightSamples": 64,
+    "bytesRead": 280
+  },
+  "cells": {
+    "count": 28,
+    "maskAreaM2": 4032.0,
+    "bedAreaM2": 2905.5921647682326,
+    "reproducedOriginalTerrainM2": 1126.4078352317674,
+    "mappedDryReproducedM2": 1126.4078352332947,
+    "outsideMappedCoverageReproducedM2": 0.0
+  },
+  "outerBoundary": {
+    "outerMaskBoundaryM": 288.0,
+    "outerOriginalTerrainContinuousM": 208.9696601619944,
+    "maxErrorOnContinuousSeamsM": 5.752909260081651e-11,
+    "stepsLengthByRoleM": {
+      "mapped_window_end": 39.37109375,
+      "mapped_bank": 148.13736583820528,
+      "neighboring_water_end": 39.6592460880056
+    }
+  },
+  "internalFormerSeams": [
+    {
+      "dayzX": 23085.0,
+      "lengthM": 40.4609375,
+      "pairedEdges": 9,
+      "maxHeightMismatchM": 0.0
+    },
+    {
+      "dayzX": 23136.0,
+      "lengthM": 39.6640625,
+      "pairedEdges": 7,
+      "maxHeightMismatchM": 0.0
+    }
+  ],
+  "remainingWetTerminals": [
+    {
+      "dayzX": 23076.0,
+      "lengthM": 39.37109375,
+      "minTerrainAboveBedM": 0.15064032675325834,
+      "maxTerrainAboveBedM": 1.9597825517234782,
+      "status": "held_for_continuous_bed"
+    },
+    {
+      "dayzX": 23148.0,
+      "lengthM": 39.6592460880056,
+      "minTerrainAboveBedM": 0.12822454382105164,
+      "maxTerrainAboveBedM": 1.777739702032985,
+      "status": "held_for_continuous_bed"
+    }
+  ],
+  "topTriangleCounts": {
+    "authored_interpolated_bed": 321,
+    "restored_original": 53
+  },
+  "colliderCount": 374,
+  "maximumCollisionComponentsPerCell": 31,
+  "float32PlacementSimulation": {
+    "minimumLocalTriangleAreaM2": 0.0014776191674172878,
+    "minimumPlacedTriangleAreaM2": 0.001468658447265625,
+    "maximumPointShiftM": 0.0013660560977713353,
+    "splitSharedPointCount": 0
+  },
+  "independentReadback": {
+    "exactCellCount": 28,
+    "maxCellCoverageMismatchM2": 0.0,
+    "sameOutlineAndHoleMask": true,
+    "uncoveredWholeOpeningM2": 0.0,
+    "verifiedOriginalWetFixtureAreaM2": 11318.18782043457,
+    "authoredWithinOriginalWetFixtureM2": 2545.218988182627,
+    "originalWetFixtureStillWithoutAuthoredBedM2": 8772.968832251987,
+    "deepBedConnectivityMethod": "Model only, clipped on 1.5m depth then noded at 1 micrometre.",
+    "modeledAtLeast150CmAreaM2": 1235.8127429502588,
+    "deepComponentCount": 1,
+    "largestDeepComponentM2": 1235.8127429502588,
+    "largestDeepComponentWestEndCoverageM": 16.728180000001885,
+    "largestDeepComponentEastEndCoverageM": 16.907681000000593
+  },
+  "unitTestsPassed": 16,
+  "oldOpeningReproducedByteIdentically": true,
+  "combinedRepeatByteIdentical": true
+}
