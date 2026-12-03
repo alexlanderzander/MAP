@@ -123,6 +123,23 @@ Die neun vorliegenden 2026-Archive enthalten 283 Blätter mit übereinstimmenden
 
 Im 8K-Importtest wurden der Potsdamer Bereich, Strandbad Wannsee und Neukölln-Rixdorf in einem Durchlauf übernommen. Die Rückleseprüfung bestätigte 67.102.496 bytegleiche Pixel außerhalb der drei Ausschnitte und 6.368 erneut berechnete Pixel darin. Das native Staging akzeptierte Textur, Maske und Manifest. Für die 16K-Probe wird das entsprechende originale Textur- und Maskenpaar benötigt. Die Prüfung in Terrain Builder und DayZ steht aus.
 
+### Native Satellitenkacheln für ein bestehendes WRP vorbereiten
+
+`prepare_native_satellite_layers.py` übernimmt einen geprüften Atlas-Stapel in eine isolierte Überlagerung vorhandener 1024²-Terrain-Builder-Kacheln. Gib den ursprünglichen Atlas mit Materialmaske und Manifest, den daraus erzeugten neuen Atlas, den Layer-Ordner mit den ursprünglichen `S_…_lco.png`, `S_…_lco.paa`, Masken und RVMATs sowie die dazugehörige WRP an. Unter Linux werden NumPy, `vips`, `liblzo2` und `dayzmake` mit `img2paa` und `paa2img` benötigt.
+
+```bash
+VIPS_CONCURRENCY=1 RAYON_NUM_THREADS=1 \
+  python3 tools/dayz_terrain/photoreal/prepare_native_satellite_layers.py \
+  --base "$TERRAIN_WORKDRIVE" --manifest "$TERRAIN_WORKDRIVE/manifest.json" \
+  --atlas GeneratedBerlin/Textures-TrueDOP-Batch \
+  --layers "$ADDON_LAYER_DIR" --wrp "$WORLD_WRP" \
+  --dayzmake "$DAYZMAKE" --out GeneratedBerlin/NativeSatelliteOverlay
+```
+
+Die Kachelpositionen stammen aus den `worldPos`-Transformationen der RVMAT-Dateien. Der Helfer gleicht die Original-PNGs zeilenweise mit dem Atlas ab und prüft die Materialpfade der WRP. Die geänderten Pixel werden bis zu den betroffenen BC1-Blöcken jeder Auflösungsstufe verfolgt. Beim Rücklesen müssen die übrigen Blöcke bytegleich sein. `native-overlay-proof.json` enthält die ursprünglichen und neuen PAA-Prüfsummen, die verwendeten Materialpfade, die Maskenprüfsummen und die Prüfwerte je Auflösungsstufe.
+
+Der Ordner `native-overlay/riffy/berlinfull/data/layers` enthält die neuen Stage0-PAA-Dateien für einen getrennten Kartenbuild. Eindeutige RVMAT- und Maskenpfade sowie der bestehende Kartenrahmen sind Teil des Belegs. Der Linux-Test deckt die 8K-Ausgabe mit Potsdamer Bereich, Wannsee und Rixdorf ab. Weitere geprüfte Ausschnitte können derselben Pipeline folgen. Für 16K werden passende 1024²-Originalkacheln samt Projektdaten benötigt.
+
 ## Datenquellen
 
 - Luftbild für die Gesamtkarte über den LGB-WMS, © GeoBasis-DE/LGB, dl-de/by-2-0 und © Geoportal Berlin, dl-de/by-2-0 (Daten geändert). [LGB-Dienst](https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductPreview&PRODUCTID=7a503f0f-db46-4772-80e3-b27733fd7acd) · [Datenlizenz Deutschland – Namensnennung](https://www.govdata.de/dl-de/by-2-0)
