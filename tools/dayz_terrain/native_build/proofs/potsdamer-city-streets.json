@@ -1,0 +1,26 @@
+{
+  "baseEditableWrpSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+  "buildingObjects": 539,
+  "compilerInputsSha256": "704ef3f27e3424683a2734a503cd3ef93157175f8855e2fe592acc5f20cbb202",
+  "compilerOutputSha256": "0d59067dfdc1b1d19c4a2b9bd3c6963e0c4de4e9d0d9e1e5b52aa8c547ce719c",
+  "composedEditableWrpSha256": "6c5b8411f2fc6ac1e4fe8e0742c3fe306e8cda90d5a5cad62c492812d0b4c4b6",
+  "format": "berlin-potsdamer-city-streets-native-package-1",
+  "indexedModelPaths": 679,
+  "matchedObjectTransforms": 288903,
+  "package": {
+    "archives_sha256": {
+      "berlin_city_lod2_389_5818.pbo": "3f7da60bc02529f517ae6dbf7828f35f68733599f839d3ce15955e9bcf9a0c76",
+      "berlinfull.pbo": "21426fbb499bdaa745136afd35875fada1ab72200dc8833f3b206ac40f9d0eaa"
+    },
+    "catalog_sha256": "5f11e02a9eaf3331632bdb3ca63f221b6db7b64e55186e60d52d20027cc7ca10",
+    "native_model_count": 672,
+    "wrp_sha256": "39d5de6ccbd59f243ec84a49eaaba327dee24613388a97099ff7e1224cd684e5"
+  },
+  "protonExit": 0,
+  "roadModelObjects": 92,
+  "roadTriangleCount": 13293,
+  "roadsIndexSha256": "55f6a430f575ed6983fef3dc05e86a09b761c828d3dde8c60f30207d91429a08",
+  "scope": "locally signed native package; Windows gameplay pending",
+  "standaloneCustomModels": 672,
+  "windowsCompilerExit": 0
+}

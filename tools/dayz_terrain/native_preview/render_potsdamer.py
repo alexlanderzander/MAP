@@ -84,11 +84,23 @@ def populate(scene, data):
     terrain = data["terrain"]
     mesh_object(collection, "Native WRP terrain · 12 m", terrain["vertices"], terrain["faces"],
                 [material((0.23, 0.24, 0.17), "Base terrain")])
-    triangle_mesh(collection, "Official Detailnetz · indicative widths", data["roads"],
-                  [material((0.07, 0.078, 0.084), "Road reference")])
+    east, north = data["origin"]
+    if "nativeStreets" in data:
+        palette = {
+            "carriageway": material((0.10, 0.105, 0.11), "Fahrbahn"),
+            "cycleway": material((0.33, 0.16, 0.13), "Radweg"),
+            "sidewalk": material((0.44, 0.41, 0.37), "Gehweg"),
+        }
+        scene["native_streets_sha256"] = data["nativeStreetsSha256"]
+        for tile in data["nativeStreets"]:
+            x, y, z = tile["originUtm"]
+            mesh_object(collection, tile["name"], tile["vertices"], tile["faces"],
+                        [palette[tile["kind"]]], location=(x - east, y - north, z))
+    else:
+        triangle_mesh(collection, "Official Detailnetz · indicative widths", data["roads"],
+                      [material((0.07, 0.078, 0.084), "Road reference")])
     triangle_mesh(collection, "Official Landwehrkanal shoreline · map overlay", data["waterOutline"],
                   [material((0.018, 0.19, 0.25), "Hydrology reference")])
-    east, north = data["origin"]
     palette = {}
     for building in data["buildings"]:
         surfaces = building["visualSurfaces"]

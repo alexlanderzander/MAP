@@ -25,3 +25,7 @@ blender --background --factory-startup --threads 3 --python-exit-code 1 \
 ```
 
 Der Renderer speichert die Szene mit beiden Kameras und zwei PNGs. Optional wählt `--view bridge` oder `--view district` nur eines der Bilder. Die Gebäudedreiecke verwenden die Indizes des Modell-Exports. Gelände und Kartenmarkierungen verwenden dieselben Dreiecke wie die WRP. Die Szene ist eine Vorschau für die Sichtkontrolle. [Datenlizenz Deutschland – Zero 2.0](https://www.govdata.de/dl-de/zero-2-0)
+
+Mit `--street-mesh "$CORRECTED_STREET_MESHES"` lädt die Vorschau die Fahrbahnen, Radwege und Gehwege aus dem nativen Straßenexport. Diese Option übernimmt auch das korrigierte Höhenprofil am südlichen Brückenanschluss. Die Quelldateien für Gelände, Brücke und Wasser müssen mit den im Export erfassten SHA-256-Werten übereinstimmen. Blender speichert die Prüfsumme des Straßenexports in der Szene. Außerhalb der Straßenvermessung endet die dargestellte Straßenauflage an der Ausschnittgrenze. [Vermessung und Höhenkorrektur](../native_roads/SURVEYED-STREETS.md)
+
+Die Brückenansicht enthält 92 vermessene Straßenmodelle und 37 Gebäude aus der kompilierten Potsdamer Kachel, die im gewählten Ausschnitt liegen. Die blaue Fläche markiert den Verlauf des Kanals auf dem Geländeraster. [Neue Brückenansicht](../../../Documentation~/Previews/Potsdamer-Vermessene-Strassen.webp) · [Blender-Szene](../../../Documentation~/Previews/Potsdamer-Vermessene-Strassen.blend)
