@@ -10,10 +10,6 @@ from mmap import ACCESS_READ, mmap
 from pathlib import Path
 import struct
 
-from shapely import STRtree
-from shapely.geometry import Point, Polygon, shape
-
-
 OLD_STOCK = {
     "house_1w03.p3d", "houseblock_2f1.p3d", "houseblock_3f1.p3d", "workshop3.p3d",
     "t_betulapendula_2f.p3d", "t_pinussylvestris_2f.p3d",
@@ -86,6 +82,8 @@ def odol_bounds(path):
 
 
 def stock_overlap(model, pose, stock_root, stock_cache, footprints, extent):
+    from shapely.geometry import Polygon
+
     if model not in stock_cache:
         stock_cache[model] = odol_bounds(stock_root / model)
     low, high, _ = stock_cache[model]
@@ -128,6 +126,9 @@ def next_record(records):
 
 
 def compare(original, result, removals, expected, index, models, stock_root):
+    from shapely import STRtree
+    from shapely.geometry import Point, shape
+
     src_prefix, dst_prefix = prefix_end(original), prefix_end(result)
     left = sha256(memoryview(original)[:src_prefix]).hexdigest()
     right = sha256(memoryview(result)[:dst_prefix]).hexdigest()

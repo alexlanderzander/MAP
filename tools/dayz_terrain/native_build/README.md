@@ -64,6 +64,14 @@ python3 "$native/package_reviewed_city_world.py" "$REVIEWED_COMPILER" "$LOCAL_TE
 
 Auch hier akzeptiert der Paketbau einen zweiten unabhängigen Compiler-Stand mit `--confirm-native-finish "$SECOND_BUILD"`, wenn beide Windows-Läufe erfolgreich waren und Proton jeweils den Status 247 meldet.
 
+Die Missionsvorbereitung prüft die Lootgruppen gegen beide editierbaren WRP-Dateien. Sie entfernt genau die Gruppen bestätigter ersetzter Standardobjekte. Mit `--retain-object` geprüfte Türen oder Fahrzeugunterlagen behalten ihre exakten Weltobjekt-Datensätze. Die Startdatei erhält die Prüfsumme des neuen Terrain-PBOs, sobald dessen nativer Build und Signierung abgeschlossen sind.
+
+```bash
+python3 "$native/reconcile_reviewed_city_mission.py" \
+  "$WATER_WORLD_COMPILER/project/riffy/berlinfull/berlinfull.wrp" "$REVIEWED_COMPILER" \
+  "$SIGNED_PARENT_MISSION" "$REVIEWED_MISSION" --retain-object 33843159 --retain-object 33843493
+```
+
 ## Terrain-Builder-Import
 
 Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.
