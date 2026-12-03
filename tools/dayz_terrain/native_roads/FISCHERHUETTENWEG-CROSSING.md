@@ -71,3 +71,36 @@ python "$BUILD/verify_fischerhuettenweg_world.py" \
   --world "$FISCHER_WORLD" --base "$HUETTENWEG_WORLD" --avus "$AVUS" \
   --survey "$FISCHER_SURVEY" --out "$FISCHER_WORLD_READBACK"
 ```
+
+## Compiler-Eingaben und Charlottenburg
+
+`stage_fischerhuettenweg_native.py` erstellt zwei getrennte Projekte für vier Brücken- und Anschlussmodelle sowie sieben ersetzte Straßenmodelle. Es prüft die MLOD-Dateien gegen die ursprünglichen Exportbelege und die vorhandenen Straßenanker gegen das vorherige Hüttenweg-WRP. Die Ausgabeverzeichnisse sind bis zur Binarisierung leer. Die anschließende Routine `stage_avus_native.py verify` liest die Geometrie, Roadway-LOD und Modellverankerung aus den entstandenen ODOL-Dateien. Ihr Ergebnis ist ein eigener Overlay-Beleg für die elf Modelle.
+
+`carry_fischerhuettenweg.py` übernimmt die elf Quellen und 36 Höhenänderungen in eine neue Kopie der geprüften Charlottenburg-Welt. Die dort vorhandenen vier Objekt-IDs aus der älteren Fischerhüttenweg-Kopie sind bereits durch Gebäude belegt. Die vier neuen Modelle erhalten deshalb die freien IDs `33855541` bis `33855544`. Die sieben signierten Stadtgruppen, 21 ersetzten Gehwege und vier bereits geprüften Fahrbahnmodelle bleiben mit den vorhandenen Prüfsummen und Ankern gebunden. Der neue Geländebeleg prüft die jeweils betroffenen lokalen Ausschnitte gegen die richtigen Quellwelten. [Compiler-Eingaben und Charlottenburg-Prüfbeleg](../native_build/proofs/berlin-fischerhuettenweg-charlottenburg-carry.json)
+
+Die zusammengeführte Kopie enthält 299.439 Objektplatzierungen. 299.434 vorhandene Datensätze bleiben bytegleich. Bei der Kiefer `33739551` ändert sich ausschließlich die Höhe. Die gesamte 36-Punkte-Korrektur ist übernommen und alle 37 Hüttenweg-Werte bleiben erhalten. Die Binarisierung der elf Modelle, der getrennte Weltbau und ein DayZ-Spieltest stehen aus.
+
+`$CHARLOTTENBURG` bezeichnet den geprüften Weltordner mit 299.435 Einträgen. Der aus dieser Welt vorbereitete Compiler-Seed enthält die nachgewiesenen nativen Straßenmodelle. `$FISCHER_WORLD` ist die oben gebaute AVUS-Kopie.
+
+```bash
+python "$BUILD/stage_fischerhuettenweg_native.py" \
+  --world "$FISCHER_WORLD" --previous-world "$HUETTENWEG_WORLD" \
+  --crossing-sources "$FISCHER_SOURCE" --tie-mlod "$TIES_MLOD" \
+  --seed "$CHARLOTTENBURG_SEED" --output "$FISCHER_COMPILER_INPUTS"
+
+python "$BUILD/compose_huettenweg_corridor.py" stage-ground \
+  --base "$CHARLOTTENBURG" --reference "$HUETTENWEG_WORLD/berlinfull.wrp" \
+  --terrain-patch "$PATCH" --output "$CHARLOTTENBURG_PATCHED_GROUND"
+
+python "$BUILD/carry_fischerhuettenweg.py" \
+  --descendant "$CHARLOTTENBURG" --source "$FISCHER_WORLD" \
+  --huettenweg-reference "$HUETTENWEG_WORLD/berlinfull.wrp" \
+  --patched-ground "$CHARLOTTENBURG_PATCHED_GROUND" --terrain-patch "$PATCH" \
+  --huettenweg-patch "$ROAD/proofs/berlin-avus-huettenweg-height-patch.json" \
+  --crossing-proof "$SOURCE_PROOF" --seed "$CHARLOTTENBURG_SEED" \
+  --seed-proof "$CHARLOTTENBURG_SEED_PROOF" --output "$CHARLOTTENBURG_FISCHER_WORLD"
+
+python "$BUILD/verify_fischerhuettenweg_world.py" \
+  --world "$CHARLOTTENBURG_FISCHER_WORLD" --base "$HUETTENWEG_WORLD" --avus "$AVUS" \
+  --survey "$FISCHER_SURVEY" --out "$CHARLOTTENBURG_FISCHER_READBACK"
+```

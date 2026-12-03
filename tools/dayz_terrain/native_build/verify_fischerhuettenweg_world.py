@@ -238,10 +238,20 @@ def ground_support(world, layers):
 
 def verify(args):
     receipt = read_json(args.world / "verified-world.json")
-    prior = read_json(args.base / "verified-world.json")
+    ordinary_receipt = args.base / "verified-world.json"
+    prior = read_json(ordinary_receipt)
     world = args.world / "berlinfull.wrp"
-    require(receipt["format"] == "berlin-avus-fischerhuettenweg-editable-world-1" and receipt["editableWrpSha256"] == file_sha256(world)
-            and receipt["previousWorldProofSha256"] == file_sha256(args.base / "verified-world.json"), "Unexpected WRP or predecessor")
+    require(receipt["editableWrpSha256"] == file_sha256(world), "Changed Fischerhüttenweg WRP")
+    if receipt["format"] == "berlin-charlottenburg-fischerhuettenweg-editable-world-1":
+        scope_path = args.world / "terrain-equivalence-proof.json"
+        scope = read_json(scope_path)
+        require(receipt["scopedTerrainEquivalenceSha256"] == file_sha256(scope_path)
+                and scope["newEditableWrpSha256"] == receipt["editableWrpSha256"]
+                and receipt["ordinaryRoadPlacementProofSha256"] == file_sha256(ordinary_receipt),
+                "The Charlottenburg crossing is not bound to the verified ordinary road placements")
+    else:
+        require(receipt["format"] == "berlin-avus-fischerhuettenweg-editable-world-1"
+                and receipt["previousWorldProofSha256"] == file_sha256(ordinary_receipt), "Unexpected WRP predecessor")
     layers, ordinary = native_surfaces(args, receipt, prior)
     seams, traces, tie_traces = connections(args, layers, ordinary)
     forest = layers["berlin_fischerhuettenweg_forest_path"]["roadway"]

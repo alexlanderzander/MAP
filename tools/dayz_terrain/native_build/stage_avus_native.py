@@ -89,7 +89,7 @@ def source_blocks(world, proof, avus, avus_proof, stage):
     return blocks, paths
 
 
-def stage_bridges(world, proof, seed, authored, output):
+def stage_bridges(world, proof, seed, authored, output, *, exports=None):
     output.mkdir()
     for name in ("Binarize", "compat"):
         copy_tree(seed / name, output / name)
@@ -97,8 +97,9 @@ def stage_bridges(world, proof, seed, authored, output):
     project.mkdir(parents=True)
     (output / "output").mkdir()
     paths = {}
-    for group in ("upper-mlod", "lower-mlod"):
-        manifest_path = authored / group / "manifest.json"
+    folders = exports if exports is not None else {group: authored / group for group in ("upper-mlod", "lower-mlod")}
+    for group, folder in folders.items():
+        manifest_path = folder / "manifest.json"
         manifest = read_json(manifest_path)
         path, name = model_reference(manifest["runtimeAssetPath"]), manifest["name"]
         filename = f"{name}.p3d"
