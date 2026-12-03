@@ -64,3 +64,25 @@ Lege die von `city-validated/compiled/city/` erzeugten Kachelordner unter `compi
 Der Kachelbau gleicht MLOD-Exporte, Eingabe-Hashliste, erfolgreichen Compilerstatus und ODOL-v56-Ausgaben ab. Der Modellindex bindet den Compiler-Hash, die Hashlisten, die Modellpfade und die Konfiguration an jedes Paket. Die Quelle einer statischen Kachel enthält ausschließlich die erklärten P3Ds. Für Türen mit eigenem `model.cfg` und `CfgVehicles` braucht die Paketstufe einen separaten Konfigurationspfad, der diese Eingaben vollständig übernimmt und mitprüft.
 
 Für `lod2_389_5818` am Potsdamer Platz wurden zwei vorhandene native ODOL-v56-Modelle und ihre binäre Konfiguration als einzelnes PBO mit einem lokalen Testschlüssel signiert. Präfix, Signatur und alle drei Dateiinhalte wurden gegen den Index geprüft. Der PBO-SHA-256 lautet `c3ba7b69b7c1511d80ff8ef520066dc420c53f740ed3cdc95bd697cc835640ec`. Der Versuch deckt Verpackung und Prüfkette ab. Die vollständige Kachel benötigt den nativen Compilerlauf für ihre übrigen Modelle und die zugehörige WRP. Danach folgen die DayZ-Prüfung mit CE und Navigation und der Windows-Spieltest.
+
+## Kompilierte Kollisionsflächen prüfen
+
+`verify_city_odol.rs` vergleicht bei statischen Gebäuden die vier LODs Geometry, View Geometry, Fire Geometry und Roadway nach der Binarisierung. Es prüft die exakten lokalen Positionen und gerichteten Flächen, die Zuordnung zu den benannten Kollisionskörpern sowie den Betonbelag in Roadway. Zusätzlich prüft es Modellklasse, Kollisionsmasse und `autocenter=0` in den drei Kollisions-LODs. Jeder Eintrag im Ergebnis enthält die SHA-256-Werte von MLOD und ODOL, mit denen er sich dem Paketkatalog zuordnen lässt.
+
+Die beiden nativen Potsdamer Häuser belegen eine einheitliche Umkehr der Eckreihenfolge von MLOD zu ODOL. Der Vergleich berücksichtigt diese Umkehr, zyklische Eckreihenfolgen und geänderte Indizes. Er vergleicht alle übrigen Koordinaten bitgenau und behandelt `+0` und `-0` gleich. Ein Millimeterraster hätte sechs unterschiedliche Kollisionspunkte im kleineren Modell zusammengelegt. Jeder Kollisions-LOD umfasst beim ersten Haus 35 Kollisionskörper und insgesamt 280 Flächen, beim zweiten 101 Körper und insgesamt 900 Flächen. Die Roadway-LODs enthalten 25 beziehungsweise 54 Flächen. Objekte und Geländehöhen in der WRP sowie die Kollisionsreaktion im Spiel werden separat geprüft.
+
+Kompiliere mit den bereits lokal gebauten Rust-Bibliotheken `dayzmake_core` 0.4.0, `forest_core` mit ODOL-LOD-Decoder, `anyhow`, `serde_json` und `sha2`. `native_deps` und `forest_deps` bezeichnen die Dependency-Verzeichnisse der beiden Builds, die Variablen mit Suffix `_rlib` die jeweiligen Bibliotheksdateien.
+
+```bash
+rustc --edition 2021 -C opt-level=1 \
+  -L dependency="$native_deps" -L dependency="$forest_deps" \
+  --extern dayzmake_core="$dayzmake_core_rlib" --extern forest_core="$forest_core_rlib" \
+  --extern anyhow="$anyhow_rlib" --extern serde_json="$serde_json_rlib" --extern sha2="$sha2_rlib" \
+  tools/dayz_terrain/native_build/verify_city_odol.rs -o /tmp/verify_city_odol
+/tmp/verify_city_odol /data/Berlin/mlod/lod2_389_5818/manifest.json \
+  /data/Berlin/native/lod2_389_5818/output > /data/Berlin/lod2_389_5818-physics.jsonl
+```
+
+Werte die JSONL-Datei nach erfolgreichem Werkzeugabschluss aus. Bei einem Fehler nennt das Werkzeug Modell und LOD sowie die fehlerhafte Kollisionskomponente oder die Abweichung im Roadway. Der Vergleich validiert lokale Modelldaten.
+
+Im Gegenversuch verschob ein geänderter MLOD-Kontrollpunkt im kleineren Potsdamer Haus die Geometrie um 0,1 mm. Auch mit aktualisierter Quellprüfsumme lehnte das Werkzeug den Vergleich ab und zeigte `Geometry`, `component01` und die abweichenden Punkte oder Flächen an.
