@@ -49,7 +49,7 @@ while true; do
 done
 printf '%s\n' 'Dependent compilers terminal. No active same-user Binarize or DayZ.'
 sha256sum --strict --quiet --check "$cohort/execution.sha256"
-RIFFY_PROTON_HOST=${RIFFY_PROTON_HOST:-0} bash "$tools/binarize-linux.sh" --city-batch "$build"
+RIFFY_PROTON_HOST=${RIFFY_PROTON_HOST:-1} bash "$tools/binarize-linux.sh" --city-batch "$build"
 python3 -B "$tools/sign_staged_city_shards.py" "$build/batch.json" "$result" \
   --dayzmake "$dayzmake" --verifier "$verifier" --private-key "$private_key" --public-key "$public_key" --max-tiles 1
 python3 -B - "$cohort" <<'PYTHON'

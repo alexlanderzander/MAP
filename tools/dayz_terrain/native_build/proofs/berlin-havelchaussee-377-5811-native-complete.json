@@ -1,0 +1,11 @@
+{
+  "archivesSha256": {
+    "berlin_city_lod2_377_5811.pbo": "35574893aa9eafe2ef93a5719ad7c1015ab0c5956d78cadde1fb80a9e299ec11"
+  },
+  "compilerInputsSha256": "79d90a8b796f4779ca49dec4a6fb093865f0f6a33eca716bc694a1ac84870d83",
+  "format": "berlin-havelchaussee-377-5811-native-complete-1",
+  "nativeModels": 102,
+  "packageMembers": 103,
+  "signedShardProofSha256": "74ac4310a0e2ed791a8bd3d4faa33cb5098bfae1e797d848de5f292e2f5977a4",
+  "sourceWrpPlanPreflightSha256": "9a7d3167657459c48a63393ee56385dd66c667e1fc7ac86bbd5f302f006b4581"
+}
