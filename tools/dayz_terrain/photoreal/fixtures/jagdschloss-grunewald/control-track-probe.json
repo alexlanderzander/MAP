@@ -1,0 +1,150 @@
+{
+  "colmapModelFilesSha256": {
+    "cameras.bin": "7187426af2f4d2af022566033783d01a8919b958ee4c530b7e17041676abe226",
+    "frames.bin": "42217cfb7b59c016353e5b837b25b82fb9c0d32a9b7aa5ef3ecf1fa10e8ecd0a",
+    "images.bin": "c1f7271228823a7183eeece144a7495b7d32847bbb51899a5801e74a941c132e",
+    "points3D.bin": "cc1c6fc27578689e840c3115473cc60f6afd42ed1e8d41ef9f47dd75625fc921",
+    "rigs.bin": "73e4d5f0da0a84a5711b46ae716a149f1532832f95bb09b4b01e73cf2c5afbe9"
+  },
+  "format": "berlin-grunewald-multi-view-control-probe-1",
+  "imageSize": [
+    1280,
+    720
+  ],
+  "measurements": {
+    "R03": {
+      "feature": "southern corner of the long roof",
+      "heldOutErrorsPixels": [
+        13.373
+      ],
+      "heldOutImagePixels": [
+        [
+          19,
+          476,
+          370
+        ]
+      ],
+      "localPointXYZ": [
+        0.3025798806,
+        1.5997001849,
+        1.8466245338
+      ],
+      "surveyCoordinatesENH": [
+        381890.334,
+        5814429.23,
+        51.127
+      ],
+      "triangulationErrorsPixels": [
+        8.917,
+        3.526,
+        4.46
+      ],
+      "triangulationPixels": [
+        [
+          4,
+          447,
+          509
+        ],
+        [
+          7,
+          407,
+          496
+        ],
+        [
+          13,
+          399,
+          429
+        ]
+      ]
+    },
+    "R05": {
+      "feature": "roof ridge of southwest wing",
+      "heldOutErrorsPixels": [
+        2.522
+      ],
+      "heldOutImagePixels": [
+        [
+          19,
+          624,
+          305
+        ]
+      ],
+      "localPointXYZ": [
+        0.9244481175,
+        1.4273178828,
+        1.5097883059
+      ],
+      "surveyCoordinatesENH": [
+        381885.22,
+        5814439.911,
+        53.548
+      ],
+      "triangulationErrorsPixels": [
+        0.266,
+        0.235,
+        0.396
+      ],
+      "triangulationPixels": [
+        [
+          4,
+          308,
+          405
+        ],
+        [
+          7,
+          336,
+          360
+        ],
+        [
+          13,
+          471,
+          305
+        ]
+      ]
+    },
+    "R06": {
+      "feature": "roof ridge of northeast wing",
+      "heldOutErrorsPixels": [
+        3.94
+      ],
+      "heldOutImagePixels": [
+        [
+          13,
+          720,
+          316
+        ]
+      ],
+      "localPointXYZ": [
+        0.8392783732,
+        1.9904269442,
+        0.4554838186
+      ],
+      "surveyCoordinatesENH": [
+        381899.393,
+        5814450.492,
+        53.795
+      ],
+      "triangulationErrorsPixels": [
+        0.651,
+        0.635
+      ],
+      "triangulationPixels": [
+        [
+          4,
+          434,
+          288
+        ],
+        [
+          7,
+          539,
+          280
+        ]
+      ]
+    }
+  },
+  "method": "Manual pixel marks on registered frames, linear multi-view triangulation with COLMAP intrinsics/poses, then projection into a held-out frame per feature.",
+  "metricTransformFit": false,
+  "sourceProbeSha256": "c3498e688c66a07c22b9e87181a7f100b475cd0b95dcaa954e94fd447592ef36",
+  "surveyR05R06SeparationM": 17.689,
+  "surveyReferenceSha256": "8b7b0baa15f2f49e435f14a6a0e0cf4afa67155589a4650850f7fe59bbd30bd9"
+}

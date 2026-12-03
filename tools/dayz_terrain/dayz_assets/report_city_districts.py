@@ -3,9 +3,11 @@
 
 import argparse
 from collections import Counter
+from hashlib import sha256 as sha_bytes
 import json
 import math
 from pathlib import Path
+import re
 
 from shapely import STRtree, prepare
 from shapely.geometry import shape
@@ -22,6 +24,7 @@ UNSUITABLE = {
     "footprint_too_small_for_clear_entrance_and_room",
     "surveyed_facade_too_low_for_a_doorway",
 }
+TILE_NAME = re.compile(r"LoD2_[0-9]{3}_[0-9]{4}")
 
 
 def read_json(path):
@@ -46,16 +49,21 @@ def district_polygons(path):
     return sorted(districts.items())
 
 
-def checked_placements(batch, tile):
+def checked_placements(batch, tile, state_sha=None):
     folder = batch / tile["tile"]
     path = folder / "placements.json"
-    if (folder.is_symlink() or path.is_symlink()
+    state_path = folder / "tile-state.json"
+    if (folder.is_symlink() or path.is_symlink() or state_path.is_symlink()
             or tile["placements"] != f"{tile['tile']}/placements.json"):
         raise ValueError(f"{path}: expected the planned local placements file")
-    state = read_json(folder / "tile-state.json")
-    if state["tile"] != tile or state["sha256"]["placements.json"] != sha256(path):
+    state_bytes = state_path.read_bytes()
+    state = json.loads(state_bytes)
+    if state_sha is not None and sha_bytes(state_bytes).hexdigest() != state_sha:
+        raise ValueError(f"{state_path}: a sealed checkpoint changed during the report")
+    contents = path.read_bytes()
+    if state["tile"] != tile or state["sha256"]["placements.json"] != sha_bytes(contents).hexdigest():
         raise ValueError(f"{path}: candidate placements do not match the verified tile state")
-    placements = read_json(path)
+    placements = json.loads(contents)
     if (placements["world"] != "berlinfull" or placements["tile"] != tile["tile"]
             or placements["crs"] != CRS or len(placements["buildings"]) != tile["counts"]["exportedBuildings"]):
         raise ValueError(f"{path}: inconsistent building export metadata")
@@ -86,12 +94,46 @@ def record_candidate(summary, building, footprint, origin):
     summary["candidateLootPoints"] += len(interior["lootSlots"])
 
 
-def district_report(batch, boundaries):
+def sealed_manifest(batch, plan):
+    states, tiles, counts = {}, [], Counter()
+    for planned in plan["tiles"]:
+        name = planned["id"]
+        if not TILE_NAME.fullmatch(name) or name in states:
+            raise ValueError(f"{batch}: invalid or repeated tile {name}")
+        path = batch / name / "tile-state.json"
+        if path.is_symlink() or path.parent.is_symlink():
+            raise ValueError(f"{path}: expected a local checkpoint")
+        try:
+            raw = path.read_bytes()
+        except FileNotFoundError:
+            break
+        tile = json.loads(raw)["tile"]
+        if (tile["tile"], tile["sourceUrl"], tile["bounds"]) != (name, planned["url"], planned["bounds"]):
+            raise ValueError(f"{path}: checkpoint does not match the planned tile")
+        states[name] = sha_bytes(raw).hexdigest()
+        tiles.append(tile)
+        counts.update(tile["counts"])
+    if not tiles:
+        raise ValueError(f"{batch}: the first geometry checkpoint is still pending")
+    manifest = {
+        "world": "berlinfull", "mode": "geometry", "crs": CRS,
+        "requestedBounds": plan["requestedBounds"], "dayzOriginUtm": plan["terrainBounds"][:2],
+        "terrainWrpSha256": plan["terrainWrpSha256"], "completedTiles": len(tiles),
+        "expectedTiles": len(plan["tiles"]), "tiles": tiles, "counts": counts, "errors": [],
+    }
+    return manifest, states
+
+
+def district_report(batch, boundaries, *, sealed_prefix=False):
     manifest_path = batch / "manifest.json"
-    manifest = read_json(manifest_path)
-    plan = read_json(batch / "batch-plan.json")
+    plan_bytes = (batch / "batch-plan.json").read_bytes()
+    plan = json.loads(plan_bytes)
+    if (plan["format"] != "berlin-city-building-batch" or plan["version"] != 1
+            or plan["mode"] != "geometry"):
+        raise ValueError(f"{batch}: expected a Berlin geometry batch plan")
+    manifest, states = sealed_manifest(batch, plan) if sealed_prefix else (read_json(manifest_path), {})
     if (manifest["world"] != "berlinfull" or manifest["mode"] != "geometry" or manifest["crs"] != CRS
-            or plan["mode"] != "geometry" or manifest["requestedBounds"] != plan["requestedBounds"]
+            or manifest["requestedBounds"] != plan["requestedBounds"]
             or manifest["completedTiles"] != len(manifest["tiles"]) or manifest["expectedTiles"] != len(plan["tiles"])):
         raise ValueError(f"{batch}: expected a matching Berlin geometry manifest and batch plan")
     origin = manifest["dayzOriginUtm"]
@@ -111,7 +153,7 @@ def district_report(batch, boundaries):
     for tile, planned in zip(manifest["tiles"], plan["tiles"]):
         if (tile["tile"], tile["sourceUrl"], tile["bounds"]) != (planned["id"], planned["url"], planned["bounds"]):
             raise ValueError(f"{tile['tile']}: unexpected tile for geometry batch")
-        for building in checked_placements(batch, tile):
+        for building in checked_placements(batch, tile, states.get(tile["tile"])):
             footprint = shape(building["footprintUtm"])
             if footprint.is_empty or not footprint.is_valid or footprint.geom_type not in ("Polygon", "MultiPolygon"):
                 raise ValueError(f"{building['id']}: invalid candidate footprint")
@@ -130,17 +172,30 @@ def district_report(batch, boundaries):
             cross_district += int(len(overlaps) > 1)
             _, index = max(overlaps, key=lambda match: (match[0], -match[1]))
             record_candidate(results[index], building, footprint, origin)
+    eligible = full = entry = 0
     for row in results:
         proposed = sum(row["interiors"].values())
         denominator = row["footprints"] - row["dimensionExclusions"]
+        ground_floor = row["interiors"].get("ground_floor", 0)
+        row["eligibleFootprints"] = denominator
         row["interiorCandidateFraction"] = round(proposed / denominator, 6) if denominator else None
+        row["wholeGroundFloorCandidateFraction"] = round(ground_floor / denominator, 6) if denominator else None
+        row["wholeGroundFloorsShortOf90Percent"] = max(0, (9 * denominator + 9) // 10 - ground_floor)
         row["largestSourceAnchorOffsetM"] = round(row["largestSourceAnchorOffsetM"], 6) if row["footprints"] else None
+        eligible += denominator
+        full += ground_floor
+        entry += row["interiors"].get("entry_room", 0)
     if sum(row["footprints"] for row in results) + outside_district != manifest["counts"]["exportedBuildings"]:
         raise ValueError(f"{batch}: counted placements do not agree with the manifest total")
+    checkpoints_hash = None
+    if states:
+        checkpoints_hash = sha_bytes(json.dumps(states, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return {
         "format": "berlin-building-district-candidates-1",
         "districtBoundariesSha256": sha256(boundaries),
-        "geometryManifestSha256": sha256(manifest_path),
+        "geometryManifestSha256": None if sealed_prefix else sha256(manifest_path),
+        "geometryPlanSha256": sha_bytes(plan_bytes).hexdigest(),
+        "geometryCheckpointSetSha256": checkpoints_hash,
         "terrainWrpSha256": plan["terrainWrpSha256"],
         "scope": {"requestedBounds": manifest["requestedBounds"], "catalogSha256": plan["feedSha256"],
                   "expectedTiles": manifest["expectedTiles"], "completedTiles": manifest["completedTiles"],
@@ -150,6 +205,10 @@ def district_report(batch, boundaries):
         "sourceIssuesWithoutDistrictAssignment": manifest["counts"]["sourceIssues"],
         "footprintsOutsideBerlin": outside_district,
         "footprintsCrossingDistrictBoundaries": cross_district,
+        "interiorTotals": {"eligibleFootprints": eligible, "wholeGroundFloorCandidates": full,
+                           "localizedEntryRoomCandidates": entry,
+                           "wholeGroundFloorCandidateFraction": round(full / eligible, 6) if eligible else None,
+                           "wholeGroundFloorsShortOf90Percent": max(0, (9 * eligible + 9) // 10 - full)},
         "districts": results,
         "nativeValidationPending": ["interior_access", "loot", "remaining_placeholders", "native_model_overlaps",
                                     "final_placement_offsets", "Windows_visuals"],
@@ -161,10 +220,11 @@ def main():
     parser.add_argument("--batch", required=True, type=Path)
     parser.add_argument("--districts", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--sealed-prefix", action="store_true", help="read completed tile receipts while the batch is running")
     args = parser.parse_args()
     if args.out.exists() or args.out.is_symlink():
         parser.error("--out must be a new file")
-    write_json(args.out, district_report(args.batch, args.districts))
+    write_json(args.out, district_report(args.batch, args.districts, sealed_prefix=args.sealed_prefix))
 
 
 if __name__ == "__main__":

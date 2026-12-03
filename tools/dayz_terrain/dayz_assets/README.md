@@ -119,6 +119,8 @@ python3 tools/dayz_terrain/dayz_assets/report_city_districts.py \
   --out GeneratedBerlin/CityDistrictCandidates.json
 ```
 
+Mit `--sealed-prefix` lässt sich derselbe Bericht während des Imports erstellen. Der Lauf liest die lückenlose Folge abgeschlossener Kacheln ab dem Start des Plans und prüft die Prüfsumme jeder Platzierungsdatei. Dach- und Geländedaten können dabei in späteren Kacheln weiter verarbeitet werden. Der Bericht führt vollständige Erdgeschosse und lokale Eingangsräume getrennt auf. Der 90-Prozent-Wert bezieht sich auf ganze Erdgeschosse und alle Grundrisse, die Höhe und Mindestabmessungen erfüllen. Fehlende Zugänge und andere ungelöste Innenräume zählen weiterhin zu diesen Grundrissen.
+
 In der Potsdamer Probe ordnet der Bericht alle 37 Gebäude dem Bezirk Mitte zu. Die 20 Innenraumkandidaten und 311 geplanten Lootpositionen stimmen mit dem Kachelmanifest überein. Der Bericht führt verbleibende Platzhalter, native Modellüberschneidungen, betretbare Innenräume und Windows-Sichtprüfung als eigene Abnahmepunkte.
 
 ## Ein Obergeschoss für ausgewählte Gebäude erzeugen
