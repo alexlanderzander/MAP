@@ -1,0 +1,383 @@
+{
+  "format": "berlin-measured-wall-placement-diagnosis-1",
+  "scope": "Held Berlin editable WRP and actual 12 m terrain; projected street polygons and static body probes",
+  "heldWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+  "heldWorldProofSha256": "161b3ed3abc561976dea8f2302ce8712d49addd69e4c0c26233855b9a22598ef",
+  "heldWorldObjectCount": 299514,
+  "sourceInfrastructureProofSha256": "8b59f1ea97731fd8f037a693159d52015f97ed78f04b16c80575f36d456045d4",
+  "sourceDgmComparisonProofSha256": "2d4d5a93ee61ea9f284a165168668d8e29ac599d09c57b4f826b3836a208169f",
+  "sourceWallGeometrySha256": "b8aa47b80bd8c3c9f25a3681744825a3be71ba1a9af14b603ae7be24dcce562e",
+  "sourceWallMlodManifestSha256": "c29dd606e55c7b0a89cf73889d43c8a539b53407b66f3f4ac1f5cac158f1dce7",
+  "sourceHeldBuildingPlacementSha256": "61cc98c22a0ee645ed204955f5c647b3a24497631c85b42b4f2d2173a5e46139",
+  "sourceHeldTileCheckpointSha256": "67a93b258d8becfb071937db757df558824f9ad975f8d8cc7e71744f177af347",
+  "stockGeometryBoundsSha256": {
+    "dz/structures/residential/houseblocks/houseblock_2f1.p3d": "5675eaab9a7ecf018973cb6c0236d146b501b489cb3f519e856092f667156ad2",
+    "dz/structures/residential/houseblocks/houseblock_3f1.p3d": "ac085868104bd2ad461f2226f7954b673eb8256d511a49ff2d62448090a859a7"
+  },
+  "streetSpatialIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "nativeTerrainGridM": 12.0,
+  "standingBodyProbeM": 1.05,
+  "foundationMaximumGapM": 0.05,
+  "nearbyStockAnchorWindowM": 110.0,
+  "measuredTransportLayerElevationAvailable": false,
+  "walls": {
+    "DEBEATKB100008S5": {
+      "classification": "held",
+      "reasons": [
+        "official_carriageway_projects_into_wall_at_held_world_standing_body_height"
+      ],
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008s5.p3d",
+      "sourceMlodSha256": "2f89152d00b7294338b63f663542971aa4c1e8059eb1f6907df529f9a45a5cee",
+      "wallBaseMNHN": 33.914,
+      "wallTopF32MNHN": 35.914,
+      "officialFutureBuildingOverlapM2": 0.0,
+      "wholeFootprintTerrain": {
+        "areaM2": 18.118214290250393,
+        "terrainTriangles": 8,
+        "nativeTerrainMinMNHN": 34.05435877239561,
+        "nativeTerrainMaxMNHN": 35.05203723505706,
+        "minWallExposureM": 0.8619627649429447,
+        "maxWallExposureM": 1.859641227604392,
+        "maxFoundationGapM": 0.0,
+        "bodyIntersectionAreaM2": 15.698421905422805,
+        "exposedAreaM2": 18.118214290250396
+      },
+      "officialCarriagewayTerrain": {
+        "areaM2": 8.916663328676332,
+        "terrainTriangles": 7,
+        "nativeTerrainMinMNHN": 34.05435877239859,
+        "nativeTerrainMaxMNHN": 34.58969100718117,
+        "minWallExposureM": 1.3243089928188283,
+        "maxWallExposureM": 1.859641227601415,
+        "maxFoundationGapM": 0.0,
+        "bodyIntersectionAreaM2": 8.91666332867633,
+        "exposedAreaM2": 8.91666332867633
+      },
+      "officialSidewalkTerrain": {
+        "areaM2": 7.323111874431298,
+        "terrainTriangles": 4,
+        "nativeTerrainMinMNHN": 34.51868645184317,
+        "nativeTerrainMaxMNHN": 35.05203723505706,
+        "minWallExposureM": 0.8619627649429447,
+        "maxWallExposureM": 1.3953135481568282,
+        "maxFoundationGapM": 0.0,
+        "bodyIntersectionAreaM2": 4.941724229279277,
+        "exposedAreaM2": 7.323111874431291
+      },
+      "officialRoadFeatures": {
+        "carriageway": [
+          {
+            "sourceId": "cm_fahrbahn.17137",
+            "wallOverlapM2": 4.471490810711771
+          },
+          {
+            "sourceId": "cm_fahrbahn.19933",
+            "wallOverlapM2": 4.445172517964561
+          }
+        ],
+        "cycleway": [],
+        "sidewalk": [
+          {
+            "sourceId": "cl_gehweg.159169",
+            "wallOverlapM2": 3.8730218460993457
+          },
+          {
+            "sourceId": "cl_gehweg.557533",
+            "wallOverlapM2": 3.450090028331952
+          }
+        ]
+      },
+      "exactTransverseBodyControls": [
+        {
+          "wallLengthFraction": 0.25,
+          "routeEndpointsUtm": [
+            [
+              384848.93347613106,
+              5818567.667004536
+            ],
+            [
+              384852.8038149872,
+              5818556.308286424
+            ]
+          ],
+          "routeLengthM": 12.000000000485029,
+          "exactBreakpoints": 5,
+          "terrainMinMNHN": 34.20596334079067,
+          "terrainMaxMNHN": 35.1756531562748,
+          "wallCrossingWidthM": 0.5001863186438386,
+          "standingBodyIntersectionWidthM": 0.5001863186438388,
+          "standingBodyIntersectionInCarriagewayWidthM": 0.5001863186438388
+        },
+        {
+          "wallLengthFraction": 0.5,
+          "routeEndpointsUtm": [
+            [
+              384840.35879853764,
+              5818564.7452921085
+            ],
+            [
+              384844.22913739376,
+              5818553.386573996
+            ]
+          ],
+          "routeLengthM": 12.000000000485029,
+          "exactBreakpoints": 5,
+          "terrainMinMNHN": 34.06454738796965,
+          "terrainMaxMNHN": 35.13546147861967,
+          "wallCrossingWidthM": 0.5006017586692211,
+          "standingBodyIntersectionWidthM": 0.5006017586692217,
+          "standingBodyIntersectionInCarriagewayWidthM": 0.0
+        },
+        {
+          "wallLengthFraction": 0.75,
+          "routeEndpointsUtm": [
+            [
+              384831.7841209442,
+              5818561.823579681
+            ],
+            [
+              384835.65445980034,
+              5818550.464861569
+            ]
+          ],
+          "routeLengthM": 12.000000000485029,
+          "exactBreakpoints": 5,
+          "terrainMinMNHN": 34.06416820796407,
+          "terrainMaxMNHN": 35.088476412460686,
+          "wallCrossingWidthM": 0.5004661681023759,
+          "standingBodyIntersectionWidthM": 0.5004661681023753,
+          "standingBodyIntersectionInCarriagewayWidthM": 0.5004661681023753
+        }
+      ],
+      "nearbyStockBounds": [
+        {
+          "wrpId": 33585806,
+          "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+          "anchorXYZ": [
+            16795.02734375,
+            42.99632263183594,
+            22561.611328125
+          ],
+          "rawRecordSha256": "b6fa8e8cb4025595fe0cc483af2a2da8e023edcb3a586579dbb14fab8af8b23a",
+          "minimumHorizontalModelBoundClearanceM": 18.806874193255233,
+          "footprintOverlapM2": 0.0,
+          "verticalEnvelopeOverlapM": 2.0,
+          "physicalBoundsOverlap": false
+        },
+        {
+          "wrpId": 33585512,
+          "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+          "anchorXYZ": [
+            16762.841796875,
+            43.27332305908203,
+            22624.31640625
+          ],
+          "rawRecordSha256": "4ccfaf1224d3949b55db227b9bbbc892453616d6e5f91537e57d797aefc70e86",
+          "minimumHorizontalModelBoundClearanceM": 82.25400279911511,
+          "footprintOverlapM2": 0.0,
+          "verticalEnvelopeOverlapM": 2.0,
+          "physicalBoundsOverlap": false
+        }
+      ],
+      "nearbyUnverifiedPlacedModels": []
+    },
+    "DEBEATKB100008SM": {
+      "classification": "held",
+      "reasons": [
+        "official_carriageway_projects_into_wall_at_held_world_standing_body_height"
+      ],
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008sm.p3d",
+      "sourceMlodSha256": "8a485e93d2e1372443ce53e520e6a0cc7b63fe804284c149ae47a929f3556d93",
+      "wallBaseMNHN": 33.916,
+      "wallTopF32MNHN": 36.71599995231628,
+      "officialFutureBuildingOverlapM2": 0.0,
+      "wholeFootprintTerrain": {
+        "areaM2": 18.52235257851389,
+        "terrainTriangles": 9,
+        "nativeTerrainMinMNHN": 34.56280533925366,
+        "nativeTerrainMaxMNHN": 36.4386938987368,
+        "minWallExposureM": 0.2773060535794798,
+        "maxWallExposureM": 2.153194613062624,
+        "maxFoundationGapM": 0.0,
+        "bodyIntersectionAreaM2": 14.945479439519428,
+        "exposedAreaM2": 18.522352578513882
+      },
+      "officialCarriagewayTerrain": {
+        "areaM2": 8.990928131917217,
+        "terrainTriangles": 7,
+        "nativeTerrainMinMNHN": 34.56280533925366,
+        "nativeTerrainMaxMNHN": 35.54447556092895,
+        "minWallExposureM": 1.1715243913873294,
+        "maxWallExposureM": 2.153194613062624,
+        "maxFoundationGapM": 0.0,
+        "bodyIntersectionAreaM2": 8.990928131917222,
+        "exposedAreaM2": 8.990928131917222
+      },
+      "officialSidewalkTerrain": {
+        "areaM2": 7.453418765427128,
+        "terrainTriangles": 5,
+        "nativeTerrainMinMNHN": 34.64828492750978,
+        "nativeTerrainMaxMNHN": 36.426355881232446,
+        "minWallExposureM": 0.28964407108383483,
+        "maxWallExposureM": 2.0677150248065033,
+        "maxFoundationGapM": 0.0,
+        "bodyIntersectionAreaM2": 4.341435335723263,
+        "exposedAreaM2": 7.453418765427132
+      },
+      "officialRoadFeatures": {
+        "carriageway": [
+          {
+            "sourceId": "cm_fahrbahn.17137",
+            "wallOverlapM2": 4.501934945767511
+          },
+          {
+            "sourceId": "cm_fahrbahn.19933",
+            "wallOverlapM2": 4.488993186149706
+          }
+        ],
+        "cycleway": [],
+        "sidewalk": [
+          {
+            "sourceId": "cl_gehweg.148654",
+            "wallOverlapM2": 0.835954457568458
+          },
+          {
+            "sourceId": "cl_gehweg.153087",
+            "wallOverlapM2": 0.25958059300609504
+          },
+          {
+            "sourceId": "cl_gehweg.159169",
+            "wallOverlapM2": 4.020487722685186
+          },
+          {
+            "sourceId": "cl_gehweg.557533",
+            "wallOverlapM2": 2.3373959894996887
+          }
+        ]
+      },
+      "exactTransverseBodyControls": [
+        {
+          "wallLengthFraction": 0.25,
+          "routeEndpointsUtm": [
+            [
+              384876.2951926008,
+              5818500.261399957
+            ],
+            [
+              384880.19272923225,
+              5818488.911985514
+            ]
+          ],
+          "routeLengthM": 12.00000000024813,
+          "exactBreakpoints": 6,
+          "terrainMinMNHN": 34.4384571800448,
+          "terrainMaxMNHN": 36.411760500697646,
+          "wallCrossingWidthM": 0.4994775351309298,
+          "standingBodyIntersectionWidthM": 0.4994775351309302,
+          "standingBodyIntersectionInCarriagewayWidthM": 0.4994775351309302
+        },
+        {
+          "wallLengthFraction": 0.5,
+          "routeEndpointsUtm": [
+            [
+              384867.5301973538,
+              5818497.251386514
+            ],
+            [
+              384871.42773398524,
+              5818485.90197207
+            ]
+          ],
+          "routeLengthM": 12.00000000024813,
+          "exactBreakpoints": 6,
+          "terrainMinMNHN": 34.085179210511726,
+          "terrainMaxMNHN": 36.17313372500411,
+          "wallCrossingWidthM": 0.5002305509631503,
+          "standingBodyIntersectionWidthM": 0.5002305509631493,
+          "standingBodyIntersectionInCarriagewayWidthM": 0.0
+        },
+        {
+          "wallLengthFraction": 0.75,
+          "routeEndpointsUtm": [
+            [
+              384858.7652021068,
+              5818494.2413730705
+            ],
+            [
+              384862.66273873823,
+              5818482.891958627
+            ]
+          ],
+          "routeLengthM": 12.00000000024813,
+          "exactBreakpoints": 7,
+          "terrainMinMNHN": 34.324093264279796,
+          "terrainMaxMNHN": 36.09407074241572,
+          "wallCrossingWidthM": 0.49956800033712284,
+          "standingBodyIntersectionWidthM": 0.49956800033712356,
+          "standingBodyIntersectionInCarriagewayWidthM": 0.49956800033712356
+        }
+      ],
+      "nearbyStockBounds": [
+        {
+          "wrpId": 33585805,
+          "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+          "anchorXYZ": [
+            16842.2265625,
+            42.9913215637207,
+            22447.3046875
+          ],
+          "rawRecordSha256": "cf3e81779530e1d0751e1a9cdb3eeb19989f11d4b51983dd43e80ad7574609b0",
+          "minimumHorizontalModelBoundClearanceM": 26.795631717321996,
+          "footprintOverlapM2": 0.0,
+          "verticalEnvelopeOverlapM": 2.799999952316284,
+          "physicalBoundsOverlap": false
+        },
+        {
+          "wrpId": 33586417,
+          "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+          "anchorXYZ": [
+            16930.638671875,
+            43.02632141113281,
+            22489.302734375
+          ],
+          "rawRecordSha256": "d278fcf3976ccd0a93678ca961ab035a5e57d30cf6f9c7da62232bf8a38b4000",
+          "minimumHorizontalModelBoundClearanceM": 31.83755238457128,
+          "footprintOverlapM2": 0.0,
+          "verticalEnvelopeOverlapM": 2.799999952316284,
+          "physicalBoundsOverlap": false
+        },
+        {
+          "wrpId": 33585806,
+          "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+          "anchorXYZ": [
+            16795.02734375,
+            42.99632263183594,
+            22561.611328125
+          ],
+          "rawRecordSha256": "b6fa8e8cb4025595fe0cc483af2a2da8e023edcb3a586579dbb14fab8af8b23a",
+          "minimumHorizontalModelBoundClearanceM": 85.68978686571734,
+          "footprintOverlapM2": 0.0,
+          "verticalEnvelopeOverlapM": 2.799999952316284,
+          "physicalBoundsOverlap": false
+        },
+        {
+          "wrpId": 33586416,
+          "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+          "anchorXYZ": [
+            16949.01171875,
+            41.14942169189453,
+            22419.931640625
+          ],
+          "rawRecordSha256": "1f5ff16aa241c3a3a700004980ee6e2fcd41796ad58225d2321f6056fef41ecd",
+          "minimumHorizontalModelBoundClearanceM": 86.583851963064,
+          "footprintOverlapM2": 0.0,
+          "verticalEnvelopeOverlapM": 2.799999952316284,
+          "physicalBoundsOverlap": false
+        }
+      ],
+      "nearbyUnverifiedPlacedModels": []
+    }
+  },
+  "gameTestRun": false,
+  "worldChanged": false
+}
