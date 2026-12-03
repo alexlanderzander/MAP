@@ -55,6 +55,12 @@ Eine zusammenhängende amtliche Fahrbahnfläche reicht über fünf der sechs Bl�
 
 Zwei Kacheln zeigten Fehlmeldungen der Flächenprüfung bei großen absoluten UTM-Koordinaten. Die Prüfung kontrolliert jetzt ausgelassene Fläche durch Flächenbilanz und prüft überstehende Dreiecke in kachellokalen Koordinaten. Die ausgegebenen Positionen, Geländehöhen und Mindestdreiecksfläche bleiben gleich. Die MLODs dieses Laufs sind für die separate native Kompilierung vorbereitet. [Geometrieprüfungen](proofs/berlin-wannsee-street-batch.json)
 
+### Erweiterung Richtung Zehlendorf
+
+Die Blöcke `14 10` bis `14 13` verlängern den Ausschnitt bis E 381.440 und ergänzen 707 geprüfte MLODs. Die vier Übergänge ab dem bestehenden Block `14 9` teilen rund 79,25 m, 52,74 m, 112,00 m und 40,47 m Fahrbahnkante. An allen Übergängen beträgt der gemessene Höhenversatz 0 m. Die unabhängige Gewässerprüfung fand in den vier neuen Blöcken 0 m² Überdeckung. [Blockgrenzen und MLOD-Belege](proofs/berlin-zehlendorf-east-road.json)
+
+Innerhalb von Block `14 11` bleiben der westliche und östliche Teil der vermessenen Fahrbahn geometrisch getrennt. Ihre engste Annäherung nahe der Potsdamer Chaussee liegt bei 0,071 mm. Über einen zusammenhängenden Abschnitt von 5,70 m liegen die gegenüberliegenden Kanten höchstens 0,10 mm auseinander. Die exakten Quellpolygone bleiben erhalten. Die Durchfahrt wird in DayZ geprüft. [Vermessene Verbindung](proofs/berlin-zehlendorf-east-road.json)
+
 ## Anschlüsse der Potsdamer Brücke
 
 ```bash
