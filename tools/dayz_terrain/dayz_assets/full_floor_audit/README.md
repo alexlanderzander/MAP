@@ -74,6 +74,22 @@ Der Bericht erfasst zwölf Bezirke und weist fehlende Bezirksabdeckung separat a
 
 Die Fortsetzung bis Kachel 390 prüfte 32 weitere Kacheln. Sie lieferte 586 zusätzliche und als editierbare P3D zurückgelesene Modelle. Die beiden Arbeitsfenster enthalten zusammen 2.831 verschiedene Ersatzgrundrisse. Bezogen auf die nun 177.895 geeigneten Grundrisse ergeben sich auf Quellenebene 156.873 Erdgeschosskandidaten. Das sind 88,18 Prozent im geprüften Ausschnitt. [Bezirksbericht für 390 Kacheln](../proofs/berlin-390-tile-districts.json) · [Bilanz pro Bezirk](../proofs/berlin-390-tile-verified-source-floors.json) · [Export der 586 Modelle](cohorts/berlin-359-390-editable-floor-proof.json)
 
+## Erdgeschosse aus den Kacheln 391–419
+
+Die Quellprüfung der 29 zusätzlichen Kacheln umfasste 1.455 vorhandene Eingangsbereiche. 43 weitere Objekte wurden anhand amtlicher Funktionscodes als Infrastruktur ausgeschlossen. Die Prüfung bestätigte 715 vollständige Erdgeschosse. Alle 715 editierbaren P3Ds wurden anhand von Gebäude-ID, Modellpfad und Prüfsumme geprüft. Bei den übrigen Eingangsbereichen fehlen für 389 hinreichend belegte Dachflächen. 225 überschreiten das Limit für Kollisionskörper. 66 haben zu wenig gemessene lichte Höhe, 55 überschreiten die Bodenneigungsgrenze und 5 scheitern an der Rundung der Kollisionsflächen auf native Koordinaten. [Quellenprüfung](cohorts/berlin-391-419-entry-room-audit.json) · [P3D-Prüfung](cohorts/berlin-391-419-editable-floor-proof.json)
+
+Bei 419 von 925 Quellkacheln sind 193.566 Grundrisse als geeignet erfasst. Zum vorhandenen Bestand von 167.074 Erdgeschosskandidaten kommen 3.546 separat geprüfte Ersatzmodelle hinzu. Damit sind in diesem Ausschnitt 170.620 Erdgeschosskandidaten auf Quellenebene abgedeckt (88,15 Prozent). Bis zur 90-Prozent-Marke fehlen hier 3.590 weitere. Einbau, native Kompilierung, Erreichbarkeit und Loot im Spiel bleiben separat zu prüfen. [Bezirksbericht](../proofs/berlin-419-tile-districts.json) · [Abgleich der geprüften Modelle](../proofs/berlin-419-tile-verified-source-floors.json)
+
+Die Fortsetzung nimmt den Bezirksbericht für Kachel 390 als `--after-report` und fixiert mit `--through-sealed-tiles 419` den letzten Checkpoint. Nach dem Export prüft `record_verified_source_progress.py` den alten Anteil, beide Prüfreihen und die tatsächlichen P3D-Dateien, bevor es den neuen Anteil schreibt.
+
+```bash
+PYTHONPATH=tools/dayz_terrain/dayz_assets \
+python3 tools/dayz_terrain/dayz_assets/full_floor_audit/record_verified_source_progress.py \
+  tools/dayz_terrain/dayz_assets/proofs/berlin-390-tile-verified-source-floors.json \
+  /data/berlin-419-tile-districts.json /data/berlin-391-419-sweep \
+  /data/verified-editable-floor-models /data/berlin-419-tile-verified-source-floors.json
+```
+
 ## Collision-component probe
 
 `collision-probe-proof.json` records a 15-case diagnostic from the 229 buildings that exceeded the 160-component limit. The sample selects three stable ID ranks from each original component band. The probe preserves the exact union on native `f32` coordinates, the height bands, the lintel and the existing cap. It merges adjacent outlines only when their original union is convex and still uses source vertices. The measured exterior and the floor/roof acceptance checks are unchanged.
