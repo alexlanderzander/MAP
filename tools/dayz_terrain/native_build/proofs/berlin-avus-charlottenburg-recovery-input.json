@@ -1,0 +1,39 @@
+{
+  "activeFrozenInputsSha256": "6a8f3c5dc39076e5214ecccfabfa9fa576a35748dbb4a42fb9ef5e76810d0e6f",
+  "cityModelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+    "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+  ],
+  "editableObjectCount": 299435,
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "format": "berlin-reflink-native-recovery-input-1",
+  "freshCompilerSeedInputsSha256": "131ec600be7f3335c8d42d46b90011aaa23e4cdfb29207fc44c59cb2c037b2e0",
+  "freshCompilerSeedProofSha256": "2104e3587ecaf387ee34ef9e6a2d404be3dfe7618599c1f64215f305e3b15cd2",
+  "freshOutputDirectoryEmpty": true,
+  "independentInputFileCount": 12279,
+  "nativeCompilerRun": false,
+  "newPrefixUsesVerifiedSeedRegistryHashes": {
+    "compat/pfx/system.reg": "3a4078b17476ce165a91a6632773ab77680d5a9faf8f3ee5c43ede710dc1e56c",
+    "compat/pfx/user.reg": "71f1d07aa1d509ef33ecac241b4688d6bab3d9a98b0ac62207bb0722baadd820",
+    "compat/pfx/userdef.reg": "5fbc5b11b2cea7f5fd4ef17add54db55c7c94f852db2a83f8729f40ea2402bb1"
+  },
+  "oldCompilerStateNotRead": true,
+  "pinnedInputGroups": {
+    "Binarize": 4,
+    "compat": 3,
+    "dependency-artifacts": 66,
+    "project": 12205,
+    "world-models.txt": 1
+  },
+  "preservedTerrainAndMaterialPrefixSha256": "4577cc0a8f21776791f3bfee940b55c814667a8ab4cee6f2f08777f957cbe904",
+  "recoveryInputsSha256": "d7da27eafb543ecb2262a57ec657e4ddf0129b9720d9d09c6093e583b1b88d0c",
+  "relativeNormalizedInputsSha256": "886a16f4ed3e59987336869d74c25696eeedefacd62da80808c34250763b1579",
+  "separateInputFileInodes": 11194,
+  "sharedReadOnlyResourcePins": 1085,
+  "verifiedWorldProofSha256": "08fef0341dade1ff756c6fd4ecb4f09dc06ca83a89f60d411dec4ce605bc70f7"
+}
