@@ -1,0 +1,261 @@
+{
+  "format": "riffy-wannsee-signed-water-deployment-audit-v1",
+  "expectedDeployment": "one-stock-pilot",
+  "publicSignatureVerified": true,
+  "signatureSha256": "8e5fd1c14156900d985116182914b55267008ae3011ae7683aec75e16789a6ba",
+  "publicKeySha256": "8cb6143b87840e0b9d1a5cf76d3be7af1329d6007c54793b67cdbd478a766903",
+  "signedArchiveSha256": "59cf22d6fe077ee9e9eec204ddf95046454007aa6bb4bc74acb82e0c60630f04",
+  "signedMembers": {
+    "berlinfull.wrp": {
+      "sha256": "a0bc6403a2c36bfb9ba5f0fd227ba511b8e80682fb2e3c56eda721d05aab2981",
+      "bytes": 109078829
+    },
+    "config.bin": {
+      "sha256": "383277e78f29e040efcef70f8c2a2f34d9b16b18dfbdaef2bded69977cfd9b4b",
+      "bytes": 4369
+    }
+  },
+  "editableWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "verifiedComparisonToolSha256": "a92e70fc800872ed2d8ac156a00475325775f6b91047c9b3f34bf01029b8dbb3",
+  "verifiedNativeGrid": {
+    "elevations": 16777216,
+    "materialCells": 1048576,
+    "orderedMaterials": 731,
+    "indexedModelPaths": 13011
+  },
+  "staticModelInventory": {
+    "objectCount": 300829,
+    "nativeWaterNamespaceCounts": {
+      "dz/water/ponds/lake_50x50.p3d": 1
+    },
+    "stockLakeObjectCount": 1,
+    "wannseeExactStockPlacements": [
+      {
+        "objectId": 33842928,
+        "storedDayzXyz": [
+          7775.9189453125,
+          29.40999984741211,
+          14196.0009765625
+        ],
+        "requestedDayzXyz": [
+          7776.0,
+          29.41,
+          14196.0
+        ],
+        "restoredDayzOriginXyz": [
+          7776.000016212463,
+          29.410000517066692,
+          14195.999960899353
+        ],
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "path": "dz/water/ponds/lake_50x50.p3d"
+      }
+    ]
+  },
+  "requiredAddons": [
+    "DZ_Data",
+    "DZ_Water"
+  ],
+  "explicitDzWaterDependency": true,
+  "stockPondOdolSha256": "83fdabb338ab006016581ce2f05f4facfc12721de73e10e420cace2eb44dc4f4",
+  "stockPondOdolCenterXyz": [
+    -0.0810708999633789,
+    -6.696545824524947e-07,
+    0.0010156631469726562
+  ],
+  "surveyedBed": {
+    "depthFeature": "morphologie_gewaesser_pol.40618",
+    "depthSourceSha256": "e681790e511c8b95a9fa18ac4bfa913188a71a257d5e042109e4a4d5e16872a5",
+    "minimumDepthM": 6.5,
+    "stockFootprintM2": 2704.0,
+    "samples": [
+      {
+        "gameXZ": [
+          7752.0,
+          14172.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7764.0,
+          14172.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7776.0,
+          14172.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7788.0,
+          14172.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7800.0,
+          14172.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7752.0,
+          14184.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7764.0,
+          14184.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7776.0,
+          14184.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7788.0,
+          14184.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7800.0,
+          14184.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7752.0,
+          14196.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7764.0,
+          14196.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7776.0,
+          14196.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7788.0,
+          14196.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7800.0,
+          14196.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7752.0,
+          14208.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7764.0,
+          14208.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7776.0,
+          14208.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7788.0,
+          14208.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7800.0,
+          14208.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7752.0,
+          14220.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7764.0,
+          14220.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7776.0,
+          14220.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7788.0,
+          14220.0
+        ],
+        "bedMNHN": 22.90999984741211
+      },
+      {
+        "gameXZ": [
+          7800.0,
+          14220.0
+        ],
+        "bedMNHN": 22.90999984741211
+      }
+    ],
+    "referenceWaterLevelMNHN": 29.41
+  },
+  "scope": "Signed static WRP and native terrain only. No mission-time overlays, client visibility or swimming verified."
+}

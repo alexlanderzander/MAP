@@ -1,0 +1,22 @@
+{
+  "bakedWrpSha256": "a0bc6403a2c36bfb9ba5f0fd227ba511b8e80682fb2e3c56eda721d05aab2981",
+  "combinedCandidateProofSha256": "378ffd41e3b6a9199b5899e5377e214910f835ab4872660d5b1e89ded480d477",
+  "diagnosticOnly": true,
+  "editableWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "format": "berlin-havel26-signed-offline-survival-source-1",
+  "mergedBatchManifestSha256": "3cfafbb556f0ffc37a28925d3636b9c2205427188095eb57a9878ef157c2e12e",
+  "mergedPlacementBatchSha256": "6441529c6ec2aa946484deb759305e1d73dd6c7661ccbc1b9d952d45b6932498",
+  "nativeGameRun": false,
+  "northBuildings": 172,
+  "northFloorPoints": 4057,
+  "northSignedModelIndexSha256": "fe236e3093e66f87c5f2af3c9822169a2d1701b8f2525fa4fc834659eb2b0a89",
+  "northSourceSha256": "fc2ebf05bd9970ca523a3e44edd176d5f4680431751347351633c6519cdef20d",
+  "packageProofSha256": "5c8d3bbacc082aa21dfecd7a155e3c448567231e7d3bddbe14aa8c3b37d977d0",
+  "releaseApproval": false,
+  "scope": "Isolated geometry/loot diagnostic source fixture",
+  "southBuildings": 9,
+  "southFloorPoints": 1375,
+  "southSignedModelIndexSha256": "d827c4321ccd4d2184e7bdace8666b2089c1899f8c1b7378b855c9b0244bb85e",
+  "southSourceSha256": "ac369d68a7f8fb0e927fc2dd200cccf5cdf6b28d51f17aadf9dd7b1c40161962",
+  "terrainPboSha256": "59cf22d6fe077ee9e9eec204ddf95046454007aa6bb4bc74acb82e0c60630f04"
+}
