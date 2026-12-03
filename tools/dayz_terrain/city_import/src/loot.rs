@@ -1,5 +1,6 @@
 use crate::{fetch::sha, write_json, WORLD_SIZE};
 use anyhow::{ensure, Context, Result};
+use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 use std::fs::{self, File, OpenOptions};
@@ -43,6 +44,71 @@ struct Catalog {
     version: u8,
     terrain_sha256: String,
     anchors: Vec<Anchor>,
+}
+
+fn cell(anchor: &Anchor) -> (u32, u32) {
+    // The relay and DayZ use single-precision positions, including at a cell edge.
+    (
+        (anchor.x as f32 / 100.0).floor() as u32,
+        (anchor.z as f32 / 100.0).floor() as u32,
+    )
+}
+
+fn write_cell_catalog(output: &Path, catalog: &Catalog) -> Result<()> {
+    let staging = output.with_extension("sqlite3.part");
+    let staging_file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&staging)
+        .with_context(|| format!("Creating {}", staging.display()))?;
+    drop(staging_file);
+    let result = (|| -> Result<()> {
+        let mut db = Connection::open(&staging)?;
+        let transaction = db.transaction()?;
+        transaction.execute_batch(
+            "CREATE TABLE catalog (id INTEGER PRIMARY KEY CHECK(id = 1), version INTEGER NOT NULL,
+                terrain_sha256 TEXT NOT NULL, anchor_count INTEGER NOT NULL) STRICT;
+             CREATE TABLE anchors (rank INTEGER PRIMARY KEY, point_id TEXT NOT NULL UNIQUE,
+                cell_x INTEGER NOT NULL, cell_z INTEGER NOT NULL,
+                x REAL NOT NULL, y REAL NOT NULL, z REAL NOT NULL, item TEXT NOT NULL) STRICT;",
+        )?;
+        transaction.execute(
+            "INSERT INTO catalog VALUES (1, 2, ?1, ?2)",
+            params![catalog.terrain_sha256, catalog.anchors.len()],
+        )?;
+        {
+            let mut statement = transaction
+                .prepare("INSERT INTO anchors VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)")?;
+            for (rank, anchor) in catalog.anchors.iter().enumerate() {
+                let (cell_x, cell_z) = cell(anchor);
+                statement.execute(params![
+                    rank,
+                    anchor.id,
+                    cell_x,
+                    cell_z,
+                    anchor.x,
+                    anchor.y,
+                    anchor.z,
+                    anchor.item
+                ])?;
+            }
+        }
+        transaction
+            .execute_batch("CREATE INDEX anchors_by_cell ON anchors (cell_x, cell_z, rank);")?;
+        transaction.commit()?;
+        db.close().map_err(|(_, error)| error)?;
+        ensure!(
+            fs::metadata(&staging)?.len() <= MAX_MANIFEST_BYTES,
+            "Loot catalog exceeds the relay size limit"
+        );
+        fs::hard_link(&staging, output)
+            .with_context(|| format!("Creating {}", output.display()))?;
+        Ok(())
+    })();
+    let cleanup = fs::remove_file(&staging);
+    result?;
+    cleanup?;
+    Ok(())
 }
 
 #[derive(Deserialize, Serialize)]
@@ -309,6 +375,8 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
                 && STOCK_LOOT.contains(&anchor.item.as_str())
                 && (0.0..WORLD_SIZE).contains(&anchor.x)
                 && (0.0..WORLD_SIZE).contains(&anchor.z)
+                && (0.0..WORLD_SIZE).contains(&(anchor.x as f32 as f64))
+                && (0.0..WORLD_SIZE).contains(&(anchor.z as f32 as f64))
                 && (-100.0..=1000.0).contains(&anchor.y),
             "Invalid native loot point {}",
             anchor.id
@@ -317,7 +385,7 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
             bypassed += 1;
             continue;
         }
-        let cell = ((anchor.x / 100.0) as u32, (anchor.z / 100.0) as u32);
+        let cell = cell(&anchor);
         let count = cells
             .entry(cell)
             .and_modify(|count| *count += 1)
@@ -345,10 +413,17 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
         terrain_sha256,
         anchors: by_point.into_values().collect(),
     };
-    write_json(output, &catalog)?;
-    if fs::metadata(output)?.len() > MAX_MANIFEST_BYTES {
-        fs::remove_file(output)?;
-        anyhow::bail!("Loot catalog exceeds the relay size limit");
+    if output
+        .extension()
+        .is_some_and(|extension| extension == "sqlite3")
+    {
+        write_cell_catalog(output, &catalog)?;
+    } else {
+        write_json(output, &catalog)?;
+        if fs::metadata(output)?.len() > MAX_MANIFEST_BYTES {
+            fs::remove_file(output)?;
+            anyhow::bail!("Loot catalog exceeds the relay size limit");
+        }
     }
     println!(
         "{} supplemental loot points in {} cells; {bypassed} points left to Central Economy",
