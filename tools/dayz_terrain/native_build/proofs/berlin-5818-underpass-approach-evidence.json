@@ -1,0 +1,783 @@
+{
+  "format": "riffy-berlin-charlottenburg-underpass-approach-evidence-v1",
+  "scope": "Native sealed terrain only; no extents extended, no roadway grade inferred from overhead surfaces.",
+  "horizontalCrs": "EPSG:25833",
+  "verticalCrs": "DHHN2016, metres above NHN",
+  "sourcePins": {
+    "editableWorld": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "surveyedSlab": "d6a3b5d64e4f005d1ca2d754cb9cc7a96aa863e327e1f73b57f281c8a3835836",
+    "carriageways": "77e6524a7e473f383dfa6aa153c985c157ce14551ff264a4e8fed0498f56da04",
+    "approachSegments": "369422c4fb5a57153ec7a6649c4f30498c4d28b9a5be08b2931b029f864affcf",
+    "underpass": "3f7159c7baea6cac810bbf83ad31a0bec72f02f36115764af800c1e714745e8a",
+    "laneClearance": "7bed19e042861cdd7c4d2773989c96663c84c10f2a441eb675a1132b7875df80",
+    "heldWallGeometry": "b8aa47b80bd8c3c9f25a3681744825a3be71ba1a9af14b603ae7be24dcce562e"
+  },
+  "officialWfsRequests": {
+    "detailnetz-approach-segments.json": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ac_strassenabschnitte&srsName=EPSG%3A25833&outputFormat=application%2Fjson&count=55&bbox=384730%2C5818400%2C385000%2C5818650%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833",
+    "detailnetz-approach-structures.json": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ab_bauwerke&srsName=EPSG%3A25833&outputFormat=application%2Fjson&count=55&bbox=384730%2C5818400%2C385000%2C5818650%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833"
+  },
+  "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+  "sourceRaster": {
+    "DGM1": {
+      "member": "dgm1_33_384_5818_2_be.xyz",
+      "zipMemberCrc32": "57156839",
+      "sourceZipSha256": "485d80dfd465bd21e5919bece46bd79e1530179abee96f5871be267d2c218d6b",
+      "sourceArchiveBytes": 17323649,
+      "readRows": 644,
+      "boundedCellCount": 31755,
+      "northDirection": "ascending"
+    },
+    "bDOM1": {
+      "member": "dom1_33_384_5818_2_be_2026.xyz",
+      "zipMemberCrc32": "643c1721",
+      "sourceZipSha256": "c8fa75eb544fe6329672a5f0249cfefff5e2ba7759ce412e465bda9079e1b4b5",
+      "sourceArchiveBytes": 20270314,
+      "readRows": 1577,
+      "boundedCellCount": 31755,
+      "northDirection": "descending"
+    }
+  },
+  "officialTunnel": {
+    "id": "b_bauwerke.18505",
+    "properties": {
+      "dnbr__sdatenid": 18505,
+      "bauwerksart": "TU",
+      "bauwerksname": "Tunnel Kaiser-Fr.-/Lewishamstr.",
+      "okstra_id": "5CB53CA3E2F541E58B764FF5FEC6FA32",
+      "bauwerksnummer": "05615-0010",
+      "sib_bauwerksnummer": "-"
+    },
+    "lengthM": 72.83171498734599,
+    "projectedLengthInsideSurveyedSlabM": 70.6314246816224,
+    "geometryCoordinatesEpsg25833": [
+      [
+        384843.76262168,
+        5818560.78094301
+      ],
+      [
+        384869.86718227,
+        5818492.78821822
+      ]
+    ],
+    "absoluteZProvided": false
+  },
+  "officialLaneClearance": {
+    "schema": "https://gdi.berlin.de/data/strassenbefahrung/docs/Datenformatbeschreibung_Stra%C3%9Fenbefahrung_2014.pdf#page=19",
+    "sourceRequest": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Aal_durchfahrtshoehe&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=384730%2C5818400%2C385000%2C5818650%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=30",
+    "officialAbsoluteRoadZProvided": false,
+    "reasonCode1": "Bridge",
+    "reasonCode4": "Signal arm",
+    "assumption": "34.195 m NHN is a conditional point constraint only where a bridge clearance observation projects under the same measured soffit. The WFS clearance feature does not carry an object key for the measured LoD2 plate and does not give a surface survey.",
+    "matches": [
+      {
+        "id": "al_durchfahrtshoehe.2381",
+        "properties": {
+          "bezeichnun": "Durchfahrtshoehe",
+          "gis_id": "Pk_2015-05-24_263",
+          "elem_nr": "39530028_39530027.01",
+          "hoehe": 4.6,
+          "lrp": "1",
+          "fstr_nr": "70"
+        },
+        "utm": [
+          384878.6415,
+          5818493.8096
+        ],
+        "nativeTerrainMNHN": 35.31393951992835,
+        "insideMeasuredLoD2SlabProjection": false,
+        "attachedSurveyedCarriageways": [
+          "cm_fahrbahn.19933"
+        ],
+        "distanceToMeasuredSlabM": 0.7171151954517947,
+        "conditionalTerrainCeilingMNHN": null,
+        "nativeTerrainAboveConditionalCeilingM": null
+      },
+      {
+        "id": "al_durchfahrtshoehe.2382",
+        "properties": {
+          "bezeichnun": "Durchfahrtshoehe",
+          "gis_id": "Pk_2015-05-24_264",
+          "elem_nr": "39530028_39530027.01",
+          "hoehe": 4.6,
+          "lrp": "1",
+          "fstr_nr": "50"
+        },
+        "utm": [
+          384876.0049,
+          5818492.874
+        ],
+        "nativeTerrainMNHN": 35.07920528116313,
+        "insideMeasuredLoD2SlabProjection": false,
+        "attachedSurveyedCarriageways": [
+          "cm_fahrbahn.19933"
+        ],
+        "distanceToMeasuredSlabM": 0.7694502253596825,
+        "conditionalTerrainCeilingMNHN": null,
+        "nativeTerrainAboveConditionalCeilingM": null
+      },
+      {
+        "id": "al_durchfahrtshoehe.4839",
+        "properties": {
+          "bezeichnun": "Durchfahrtshoehe",
+          "gis_id": "Pk_2015-07-20_2825",
+          "elem_nr": "39530028_39530027.01",
+          "hoehe": 4.6,
+          "lrp": "1",
+          "fstr_nr": "60"
+        },
+        "utm": [
+          384833.054,
+          5818557.5981
+        ],
+        "nativeTerrainMNHN": 34.325801551367405,
+        "insideMeasuredLoD2SlabProjection": false,
+        "attachedSurveyedCarriageways": [
+          "cm_fahrbahn.17137"
+        ],
+        "distanceToMeasuredSlabM": 2.549557041276004,
+        "conditionalTerrainCeilingMNHN": null,
+        "nativeTerrainAboveConditionalCeilingM": null
+      },
+      {
+        "id": "al_durchfahrtshoehe.4840",
+        "properties": {
+          "bezeichnun": "Durchfahrtshoehe",
+          "gis_id": "Pk_2015-05-24_2826",
+          "elem_nr": "39530028_39530027.01",
+          "hoehe": 4.6,
+          "lrp": "1",
+          "fstr_nr": "30"
+        },
+        "utm": [
+          384872.6879,
+          5818491.6833
+        ],
+        "nativeTerrainMNHN": 34.770727325316805,
+        "insideMeasuredLoD2SlabProjection": false,
+        "attachedSurveyedCarriageways": [
+          "cm_fahrbahn.19933"
+        ],
+        "distanceToMeasuredSlabM": 0.8482469761324103,
+        "conditionalTerrainCeilingMNHN": null,
+        "nativeTerrainAboveConditionalCeilingM": null
+      },
+      {
+        "id": "al_durchfahrtshoehe.6022",
+        "properties": {
+          "bezeichnun": "Durchfahrtshoehe",
+          "gis_id": "Pk_2015-05-24_4025",
+          "elem_nr": "39530028_39530027.01",
+          "hoehe": 4.6,
+          "lrp": "4",
+          "fstr_nr": "20"
+        },
+        "utm": [
+          384839.1777,
+          5818559.5543
+        ],
+        "nativeTerrainMNHN": 34.142373336735105,
+        "insideMeasuredLoD2SlabProjection": false,
+        "attachedSurveyedCarriageways": [
+          "cm_fahrbahn.17137"
+        ],
+        "distanceToMeasuredSlabM": 2.477660783918827,
+        "conditionalTerrainCeilingMNHN": null,
+        "nativeTerrainAboveConditionalCeilingM": null
+      },
+      {
+        "id": "al_durchfahrtshoehe.6023",
+        "properties": {
+          "bezeichnun": "Durchfahrtshoehe",
+          "gis_id": "Pk_2015-05-24_4026",
+          "elem_nr": "39530028_39530027.01",
+          "hoehe": 4.6,
+          "lrp": "1",
+          "fstr_nr": "40"
+        },
+        "utm": [
+          384835.9457,
+          5818558.4486
+        ],
+        "nativeTerrainMNHN": 34.240737113818135,
+        "insideMeasuredLoD2SlabProjection": false,
+        "attachedSurveyedCarriageways": [
+          "cm_fahrbahn.17137"
+        ],
+        "distanceToMeasuredSlabM": 2.4460877547953803,
+        "conditionalTerrainCeilingMNHN": null,
+        "nativeTerrainAboveConditionalCeilingM": null
+      }
+    ]
+  },
+  "officialRouteChain": [
+    {
+      "id": "c_strassenabschnitte.9547",
+      "properties": {
+        "dnez__sdatenid": 9547,
+        "element_nr": "39530026_39530028.01",
+        "strassenschluessel": "02823",
+        "strassenname": "Lewishamstraße",
+        "str_bez": null,
+        "strassenklasse1": "II",
+        "strassenklasse": "G",
+        "strassenklasse2": "STRA",
+        "verkehrsrichtung": "B",
+        "bezirk": "Charlottenburg-Wilmersdorf",
+        "stadtteil": "Charlottenburg",
+        "verkehrsebene": 0,
+        "beginnt_bei_vp": "39530026",
+        "endet_bei_vp": "39530028",
+        "laenge": 66.4,
+        "gueltig_von": "2010-01-01",
+        "okstra_id": "1C606D45BB854FA3BADB4F530FA26B53"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            384819.88124898,
+            5818618.73674148
+          ],
+          [
+            384843.06084536,
+            5818556.51590595
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c_strassenabschnitte.7713",
+      "properties": {
+        "dnez__sdatenid": 7713,
+        "element_nr": "39530028_39530027.01",
+        "strassenschluessel": "02288",
+        "strassenname": "Kaiser-Friedrich-Straße",
+        "str_bez": null,
+        "strassenklasse1": "II",
+        "strassenklasse": "G",
+        "strassenklasse2": "STRA",
+        "verkehrsrichtung": "B",
+        "bezirk": "Charlottenburg-Wilmersdorf",
+        "stadtteil": "Charlottenburg",
+        "verkehrsebene": 0,
+        "beginnt_bei_vp": "39530028",
+        "endet_bei_vp": "39530027",
+        "laenge": 71.68,
+        "gueltig_von": "2010-01-01",
+        "okstra_id": "C667758786A64E91B562329FBF8EA6AC"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            384843.06084536,
+            5818556.51590595
+          ],
+          [
+            384869.7091937,
+            5818489.97287388
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c_strassenabschnitte.9548",
+      "properties": {
+        "dnez__sdatenid": 9548,
+        "element_nr": "39530027_39530003.01",
+        "strassenschluessel": "02823",
+        "strassenname": "Lewishamstraße",
+        "str_bez": null,
+        "strassenklasse1": "II",
+        "strassenklasse": "G",
+        "strassenklasse2": "STRA",
+        "verkehrsrichtung": "B",
+        "bezirk": "Charlottenburg-Wilmersdorf",
+        "stadtteil": "Charlottenburg",
+        "verkehrsebene": 0,
+        "beginnt_bei_vp": "39530027",
+        "endet_bei_vp": "39530003",
+        "laenge": 46.37,
+        "gueltig_von": "2010-01-01",
+        "okstra_id": "11C88C56A957429B8C4F08C807C72CE3"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            384869.7091937,
+            5818489.97287388
+          ],
+          [
+            384888.73906148,
+            5818447.68361649
+          ]
+        ]
+      }
+    }
+  ],
+  "officialHeritageRecord": "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09096451",
+  "terrainApproachAtCenterline": {
+    "north": {
+      "chainStationM": 64.76811810402394,
+      "capEdgeAtCenterlineEpsg25833": [
+        384842.4917710686,
+        5818558.043468265
+      ],
+      "nativeTerrainAtCapEdgeMNHN": 34.38165778237734,
+      "upperCapAboveExistingTerrainM": 5.413342217622663,
+      "outwardTerrainOnlyProfile": [
+        {
+          "metresOutwardFromUpperFootprint": 0,
+          "utm": [
+            384842.4917710685,
+            5818558.043468265
+          ],
+          "nativeTerrainMNHN": 34.38165778237734,
+          "belowUpperCapM": 5.413342217622663
+        },
+        {
+          "metresOutwardFromUpperFootprint": 1,
+          "utm": [
+            384842.14267149987,
+            5818558.980553902
+          ],
+          "nativeTerrainMNHN": 34.229972332112744,
+          "belowUpperCapM": 5.565027667887257
+        },
+        {
+          "metresOutwardFromUpperFootprint": 3,
+          "utm": [
+            384841.4444723627,
+            5818560.8547251765
+          ],
+          "nativeTerrainMNHN": 34.065494326950414,
+          "belowUpperCapM": 5.729505673049587
+        },
+        {
+          "metresOutwardFromUpperFootprint": 5,
+          "utm": [
+            384840.7462732255,
+            5818562.72889645
+          ],
+          "nativeTerrainMNHN": 34.066676377567724,
+          "belowUpperCapM": 5.728323622432278
+        },
+        {
+          "metresOutwardFromUpperFootprint": 10,
+          "utm": [
+            384839.00077538256,
+            5818567.414324636
+          ],
+          "nativeTerrainMNHN": 34.069631504110966,
+          "belowUpperCapM": 5.725368495889036
+        },
+        {
+          "metresOutwardFromUpperFootprint": 15,
+          "utm": [
+            384837.2552775396,
+            5818572.099752821
+          ],
+          "nativeTerrainMNHN": 34.08009798038082,
+          "belowUpperCapM": 5.714902019619181
+        },
+        {
+          "metresOutwardFromUpperFootprint": 25,
+          "utm": [
+            384833.76428185374,
+            5818581.470609192
+          ],
+          "nativeTerrainMNHN": 34.08007085137519,
+          "belowUpperCapM": 5.714929148624812
+        },
+        {
+          "metresOutwardFromUpperFootprint": 40,
+          "utm": [
+            384828.52778832486,
+            5818595.526893748
+          ],
+          "nativeTerrainMNHN": 34.21529771854227,
+          "belowUpperCapM": 5.579702281457735
+        }
+      ]
+    },
+    "south": {
+      "chainStationM": 136.54862892517116,
+      "capEdgeAtCenterlineEpsg25833": [
+        384869.1403121906,
+        5818491.393415973
+      ],
+      "nativeTerrainAtCapEdgeMNHN": 34.93553466207387,
+      "upperCapAboveExistingTerrainM": 4.859465337926132,
+      "outwardTerrainOnlyProfile": [
+        {
+          "metresOutwardFromUpperFootprint": 0,
+          "utm": [
+            384869.1403121906,
+            5818491.393415973
+          ],
+          "nativeTerrainMNHN": 34.93553466207387,
+          "belowUpperCapM": 4.859465337926132
+        },
+        {
+          "metresOutwardFromUpperFootprint": 1,
+          "utm": [
+            384869.5120772889,
+            5818490.465089138
+          ],
+          "nativeTerrainMNHN": 34.7287781217541,
+          "belowUpperCapM": 5.066221878245905
+        },
+        {
+          "metresOutwardFromUpperFootprint": 3,
+          "utm": [
+            384870.3123326104,
+            5818488.632544198
+          ],
+          "nativeTerrainMNHN": 34.273097319724705,
+          "belowUpperCapM": 5.521902680275296
+        },
+        {
+          "metresOutwardFromUpperFootprint": 5,
+          "utm": [
+            384871.1330512756,
+            5818486.808696377
+          ],
+          "nativeTerrainMNHN": 34.09568002747917,
+          "belowUpperCapM": 5.699319972520833
+        },
+        {
+          "metresOutwardFromUpperFootprint": 10,
+          "utm": [
+            384873.1848479386,
+            5818482.249076826
+          ],
+          "nativeTerrainMNHN": 34.06584781298253,
+          "belowUpperCapM": 5.729152187017469
+        },
+        {
+          "metresOutwardFromUpperFootprint": 15,
+          "utm": [
+            384875.23664460157,
+            5818477.689457274
+          ],
+          "nativeTerrainMNHN": 34.06960987257925,
+          "belowUpperCapM": 5.725390127420752
+        },
+        {
+          "metresOutwardFromUpperFootprint": 25,
+          "utm": [
+            384879.3402379275,
+            5818468.570218172
+          ],
+          "nativeTerrainMNHN": 34.068473408654434,
+          "belowUpperCapM": 5.726526591345568
+        },
+        {
+          "metresOutwardFromUpperFootprint": 40,
+          "utm": [
+            384885.49562791636,
+            5818454.891359517
+          ],
+          "nativeTerrainMNHN": 34.16294564820033,
+          "belowUpperCapM": 5.632054351799674
+        }
+      ]
+    }
+  },
+  "blockedCenterlineLength": {
+    "totalBeneathCapM": 71.78051082114719,
+    "terrainAboveUndersideM": 31.093282448353463,
+    "terrainAboveUpperCapM": 17.434808375709295,
+    "terrainLeavesLessThan4_60mToSlabUndersideM": 71.78051082114719
+  },
+  "carriagewaysAndUpperSlab": {
+    "cm_fahrbahn.17137": {
+      "projectedCarriagewayAreaM2": 644.5066693540722,
+      "terrainProtrudesAboveSlabUndersideM2": 260.7738603767067,
+      "terrainProtrudesAboveSlabTopM2": 164.13211689554748,
+      "crossings": [
+        {
+          "crossing": "north",
+          "seamLengthM": 8.941805100144206,
+          "roadChainStationM": [
+            64.36877102161229,
+            64.69261125065805
+          ],
+          "nativeTerrainMNHN": [
+            34.49220189950705,
+            34.64556771787911
+          ],
+          "topAboveNativeTerrainM": [
+            5.149432282120891,
+            5.30279810049295
+          ],
+          "undersideAboveNativeTerrainM": [
+            4.149432282120891,
+            4.30279810049295
+          ],
+          "seamCoordinatesEpsg25833": [
+            [
+              384832.02619094815,
+              5818554.570805475
+            ],
+            [
+              384833.835,
+              5818555.171
+            ],
+            [
+              384840.5129835306,
+              5818557.3868719
+            ]
+          ]
+        },
+        {
+          "crossing": "south",
+          "seamLengthM": 9.02069137309868,
+          "roadChainStationM": [
+            135.9398895444553,
+            136.46964412385063
+          ],
+          "nativeTerrainMNHN": [
+            34.621167888722105,
+            34.91121213294827
+          ],
+          "topAboveNativeTerrainM": [
+            4.88378786705173,
+            5.173832111277896
+          ],
+          "undersideAboveNativeTerrainM": [
+            3.88378786705173,
+            4.173832111277896
+          ],
+          "seamCoordinatesEpsg25833": [
+            [
+              384867.8645429299,
+              5818490.967594302
+            ],
+            [
+              384865.427,
+              5818490.154
+            ],
+            [
+              384859.30790171446,
+              5818488.111589408
+            ]
+          ]
+        }
+      ],
+      "terrainProjectionMinMaxMNHN": [
+        34.49220189950705,
+        40.50678906855132
+      ],
+      "minUndersideAboveNativeTerrainM": -1.7117890685513188
+    },
+    "cm_fahrbahn.19933": {
+      "projectedCarriagewayAreaM2": 643.1414656468846,
+      "terrainProtrudesAboveSlabUndersideM2": 286.3370089062669,
+      "terrainProtrudesAboveSlabTopM2": 154.43463073458452,
+      "crossings": [
+        {
+          "crossing": "north",
+          "seamLengthM": 8.90495515471877,
+          "roadChainStationM": [
+            64.82555040807755,
+            65.14874894901642
+          ],
+          "nativeTerrainMNHN": [
+            34.073955600162016,
+            34.570853480881865
+          ],
+          "topAboveNativeTerrainM": [
+            5.224146519118136,
+            5.721044399837986
+          ],
+          "undersideAboveNativeTerrainM": [
+            4.224146519118136,
+            4.721044399837986
+          ],
+          "seamCoordinatesEpsg25833": [
+            [
+              384843.99688378733,
+              5818558.5428910265
+            ],
+            [
+              384847.469,
+              5818559.695
+            ],
+            [
+              384852.4489198824,
+              5818561.346694126
+            ]
+          ]
+        },
+        {
+          "crossing": "south",
+          "seamLengthM": 8.970791395269165,
+          "roadChainStationM": [
+            136.65887541096947,
+            137.18477412666576
+          ],
+          "nativeTerrainMNHN": [
+            34.878579947213424,
+            35.49230117416531
+          ],
+          "topAboveNativeTerrainM": [
+            4.302698825834689,
+            4.916420052786577
+          ],
+          "undersideAboveNativeTerrainM": [
+            3.302698825834689,
+            3.9164200527865773
+          ],
+          "seamCoordinatesEpsg25833": [
+            [
+              384879.4300375271,
+              5818494.8288607225
+            ],
+            [
+              384878.969,
+              5818494.675
+            ],
+            [
+              384872.198,
+              5818492.414
+            ],
+            [
+              384870.92102284706,
+              5818491.987775164
+            ]
+          ]
+        }
+      ],
+      "terrainProjectionMinMaxMNHN": [
+        34.073955600162016,
+        40.354569122290805
+      ],
+      "minUndersideAboveNativeTerrainM": -1.559569122290803
+    }
+  },
+  "remainingWallChecks": {
+    "DEBEATKB100008S5": {
+      "uncoveredProjectionM2": 8.916662460036633,
+      "nativeTerrainMinMaxMNHN": [
+        34.054358772427385,
+        34.58969099203679
+      ],
+      "wallTopAboveNativeTerrainM": [
+        1.3243090079632083,
+        1.8596412275726166
+      ]
+    },
+    "DEBEATKB100008SM": {
+      "uncoveredProjectionM2": 2.902724605142228,
+      "nativeTerrainMinMaxMNHN": [
+        34.562805329999705,
+        35.49230117416493
+      ],
+      "wallTopAboveNativeTerrainM": [
+        1.223698825835072,
+        2.153194670000296
+      ]
+    }
+  },
+  "pairedRasterCellStats": {
+    "insideUpperSlabProjection": {
+      "cellCount": 1288,
+      "dgmMNHN": {
+        "min": 33.89,
+        "median": 38.18,
+        "max": 41.06
+      },
+      "bdomMNHN": {
+        "min": 39.08,
+        "median": 40.43,
+        "max": 43.95
+      },
+      "nativeMNHN": {
+        "min": 34.13525136311864,
+        "median": 38.23083448410029,
+        "max": 40.48654063542682
+      },
+      "visibleSurfaceMinusBareGroundM": {
+        "min": -0.0899999999999963,
+        "median": 2.1949999999999967,
+        "max": 7.82
+      }
+    },
+    "north15mOutsideUpperSlabProjection": {
+      "cellCount": 265,
+      "dgmMNHN": {
+        "min": 33.82,
+        "median": 33.95,
+        "max": 34.25
+      },
+      "bdomMNHN": {
+        "min": 33.96,
+        "median": 37.23,
+        "max": 44.28
+      },
+      "nativeMNHN": {
+        "min": 34.043542067209884,
+        "median": 34.077917575836175,
+        "max": 34.55137586593628
+      },
+      "visibleSurfaceMinusBareGroundM": {
+        "min": 0.00999999999999801,
+        "median": 3.259999999999998,
+        "max": 10.370000000000005
+      }
+    },
+    "sideOutsideUpperSlabProjection": {
+      "cellCount": 6,
+      "dgmMNHN": {
+        "min": 33.87,
+        "median": 33.95,
+        "max": 34.0
+      },
+      "bdomMNHN": {
+        "min": 37.65,
+        "median": 38.46,
+        "max": 40.97
+      },
+      "nativeMNHN": {
+        "min": 34.13716793060318,
+        "median": 34.61729129155496,
+        "max": 34.85808197657243
+      },
+      "visibleSurfaceMinusBareGroundM": {
+        "min": 3.780000000000001,
+        "median": 4.5000000000000036,
+        "max": 7.009999999999998
+      }
+    },
+    "south15mOutsideUpperSlabProjection": {
+      "cellCount": 267,
+      "dgmMNHN": {
+        "min": 33.84,
+        "median": 33.94,
+        "max": 34.14
+      },
+      "bdomMNHN": {
+        "min": 33.89,
+        "median": 34.04,
+        "max": 38.12
+      },
+      "nativeMNHN": {
+        "min": 34.024124940236405,
+        "median": 34.21112457911177,
+        "max": 35.436916033427075
+      },
+      "visibleSurfaceMinusBareGroundM": {
+        "min": -0.03999999999999915,
+        "median": 0.07000000000000028,
+        "max": 4.149999999999999
+      }
+    }
+  },
+  "conclusions": {
+    "upperSlab": "Upper measured structure only. The official road is the tunnel under this location, not the top deck.",
+    "route": "Both carriageway projections have vertical steps from the current terrain to the upper cap. No top-road approach should be modelled, even if terrain touches a cap elsewhere.",
+    "roadElevation": "No surveyed as-built absolute elevation for the lower pavement was supplied by the official vector records. Native ground, DGM and bDOM indicate the separation, but do not validate the tunnel floor, the road clearance or exact wall positions."
+  }
+}
