@@ -1,0 +1,24 @@
+{
+  "format": "berlin-havel26-nine-floor-native-primary-1",
+  "scope": "Independent primary offline compiler run for the 26-tile diagnostic world",
+  "compilerInputLedgerSha256": "74ab8ca5ed9317f667c95041e8aa932569aba68347eee9fa68cbffcb8af6a35e",
+  "compilerStageReceiptSha256": "09c1e86fab285454f30bb6b5584902b80d5041ba8d72aa223f6c58d0f42ca6af",
+  "editableWorldSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "nativeWorldSha256": "a0bc6403a2c36bfb9ba5f0fd227ba511b8e80682fb2e3c56eda721d05aab2981",
+  "nativeWorldBytes": 109078829,
+  "windowsCompilerExit": 0,
+  "protonExit": 247,
+  "oomRecorded": false,
+  "physicalReadbackExit": 0,
+  "physicalReadbackLogSha256": "e4e7b893b700fa6bd917a5bc0e66ef1d239aadd54f22c5ff157a7c626001c2e3",
+  "matched": {
+    "elevations": 16777216,
+    "materialCells": 1048576,
+    "orderedTerrainMaterials": 731,
+    "objectIdsAndTransforms": 300829,
+    "indexedModelPaths": 13011
+  },
+  "independentReserveRequired": true,
+  "nativeGameRun": false,
+  "releaseApproval": false
+}
