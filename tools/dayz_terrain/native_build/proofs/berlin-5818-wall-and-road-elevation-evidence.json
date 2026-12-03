@@ -1,0 +1,716 @@
+{
+  "format": "riffy-berlin-5818-wall-and-road-elevation-evidence-v1",
+  "horizontalCrs": "EPSG:25833",
+  "verticalCrs": "DHHN2016 height, metres above NHN (EPSG:7837)",
+  "officialWfsInputs": {
+    "road-carriageways": {
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Acm_fahrbahn&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=384810%2C5818470%2C384915%2C5818580%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=70",
+      "sha256": "77e6524a7e473f383dfa6aa153c985c157ce14551ff264a4e8fed0498f56da04"
+    },
+    "official-built-areas": {
+      "url": "https://gdi.berlin.de/services/wfs/alkis?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis%3Abauwerkeflaechen&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=384810%2C5818470%2C384915%2C5818580%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=70",
+      "sha256": "da63acdacaacbee273fe0e639856846d4e5b3555d623f45ec52933034b5b4b3e"
+    },
+    "detailnetz": {
+      "url": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ac_strassenabschnitte&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=384810%2C5818470%2C384915%2C5818580%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=70",
+      "sha256": "fabf77fa29993e037184f5a3270609a486bd95520b867ff10227437cc90e6bbc"
+    }
+  },
+  "localReadbackSha256": {
+    "read_wall_road_elevation.py": "1ecda2ed8215db0ab22fc64d5f8b49d9a4545d32147330e3fca354eb878d1971",
+    "read_bridge_stack_relation.py": "cf4130bcc9a44ae4df56800a484b121e3e9a71da258ae162fff97d56fd0b0e24",
+    "paired-elevation-evidence.json": "460109e0466114bf105373da1944c61ed946f08531260a743a2e4594c5bc3c22",
+    "official-built-areas-wall-local.json": "3652f86ede8bdc53ab1db5ca77b9b2e7ebc990e7e36a6a55da5e5544f21468f7",
+    "bridge-stack-relation.json": "2ab7301c7e27161425bd63349d169512cd5973137a0a5b3a9f3474f68ced7746"
+  },
+  "pairedElevationModelReadback": {
+    "format": "berlin-5818-wall-road-elevation-evidence-1",
+    "scope": "Paired official 1m raster cells, not a measured road deck",
+    "boundsUtm": [
+      384813.1856036422,
+      5818473.268119131,
+      384899.10420613445,
+      5818576.820478285
+    ],
+    "sourceWallGeometrySha256": "b8aa47b80bd8c3c9f25a3681744825a3be71ba1a9af14b603ae7be24dcce562e",
+    "roadStreetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+    "elevationModelArchiveMember": {
+      "DGM1": {
+        "member": "dgm1_33_384_5818_2_be.xyz",
+        "zipMemberCrc32": "57156839",
+        "sourceZipSha256": "485d80dfd465bd21e5919bece46bd79e1530179abee96f5871be267d2c218d6b",
+        "sourceArchiveBytes": 17323649,
+        "readRows": 578,
+        "boundedCellCount": 8944,
+        "northDirection": "ascending"
+      },
+      "bDOM1": {
+        "member": "dom1_33_384_5818_2_be_2026.xyz",
+        "zipMemberCrc32": "643c1721",
+        "sourceZipSha256": "c8fa75eb544fe6329672a5f0249cfefff5e2ba7759ce412e465bda9079e1b4b5",
+        "sourceArchiveBytes": 20270314,
+        "readRows": 1528,
+        "boundedCellCount": 8944,
+        "northDirection": "descending"
+      }
+    },
+    "walls": {
+      "DEBEATKB100008S5": {
+        "wallBaseMNHN": 33.914,
+        "wallTopMNHN": 35.914,
+        "carriageways": {
+          "cm_fahrbahn.17137": {
+            "wallFootprintOverlapM2": 4.4714906375177765,
+            "cellsCentredInWallAndRoad": {
+              "cellCount": 5,
+              "Dgm1MNHN": {
+                "min": 33.85,
+                "median": 33.92,
+                "max": 34.02
+              },
+              "bDom1MNHN": {
+                "min": 38.68,
+                "median": 40.18,
+                "max": 41.02
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": 4.659999999999997,
+                "median": 6.329999999999998,
+                "max": 7.060000000000002
+              },
+              "dgmCellsBelowWallBase": 1,
+              "dgmCellsBelowWallTop": 5,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 5,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 5
+            },
+            "roadBandCells1to4mAway": {
+              "cellCount": 55,
+              "Dgm1MNHN": {
+                "min": 33.88,
+                "median": 34.24,
+                "max": 35.34
+              },
+              "bDom1MNHN": {
+                "min": 33.96,
+                "median": 40.23,
+                "max": 40.77
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": 0.00999999999999801,
+                "median": 4.949999999999996,
+                "max": 6.5
+              },
+              "dgmCellsBelowWallBase": 0,
+              "dgmCellsBelowWallTop": 55,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 29,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 34
+            },
+            "exactRoadAndWallCells": [
+              {
+                "east": 384832.5,
+                "north": 5818555.5,
+                "DGM1": 33.85,
+                "bDOM1": 40.18
+              },
+              {
+                "east": 384834.5,
+                "north": 5818556.5,
+                "DGM1": 33.88,
+                "bDOM1": 39.41
+              },
+              {
+                "east": 384835.5,
+                "north": 5818556.5,
+                "DGM1": 33.92,
+                "bDOM1": 40.67
+              },
+              {
+                "east": 384837.5,
+                "north": 5818557.5,
+                "DGM1": 33.96,
+                "bDOM1": 41.02
+              },
+              {
+                "east": 384839.5,
+                "north": 5818558.5,
+                "DGM1": 34.02,
+                "bDOM1": 38.68
+              }
+            ]
+          },
+          "cm_fahrbahn.19933": {
+            "wallFootprintOverlapM2": 4.445171822518856,
+            "cellsCentredInWallAndRoad": {
+              "cellCount": 5,
+              "Dgm1MNHN": {
+                "min": 33.88,
+                "median": 33.93,
+                "max": 33.95
+              },
+              "bDom1MNHN": {
+                "min": 41.1,
+                "median": 41.85,
+                "max": 42.11
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": 7.149999999999999,
+                "median": 7.939999999999998,
+                "max": 8.229999999999997
+              },
+              "dgmCellsBelowWallBase": 0,
+              "dgmCellsBelowWallTop": 5,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 5,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 5
+            },
+            "roadBandCells1to4mAway": {
+              "cellCount": 54,
+              "Dgm1MNHN": {
+                "min": 33.85,
+                "median": 34.019999999999996,
+                "max": 34.79
+              },
+              "bDom1MNHN": {
+                "min": 34.22,
+                "median": 40.415,
+                "max": 44.13
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": 0.269999999999996,
+                "median": 6.149999999999999,
+                "max": 10.270000000000003
+              },
+              "dgmCellsBelowWallBase": 2,
+              "dgmCellsBelowWallTop": 54,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 48,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 50
+            },
+            "exactRoadAndWallCells": [
+              {
+                "east": 384845.5,
+                "north": 5818560.5,
+                "DGM1": 33.95,
+                "bDOM1": 41.1
+              },
+              {
+                "east": 384846.5,
+                "north": 5818560.5,
+                "DGM1": 33.93,
+                "bDOM1": 41.35
+              },
+              {
+                "east": 384848.5,
+                "north": 5818561.5,
+                "DGM1": 33.93,
+                "bDOM1": 41.87
+              },
+              {
+                "east": 384849.5,
+                "north": 5818561.5,
+                "DGM1": 33.91,
+                "bDOM1": 41.85
+              },
+              {
+                "east": 384851.5,
+                "north": 5818562.5,
+                "DGM1": 33.88,
+                "bDOM1": 42.11
+              }
+            ]
+          }
+        }
+      },
+      "DEBEATKB100008SM": {
+        "wallBaseMNHN": 33.916,
+        "wallTopMNHN": 36.716,
+        "carriageways": {
+          "cm_fahrbahn.17137": {
+            "wallFootprintOverlapM2": 4.501934888769197,
+            "cellsCentredInWallAndRoad": {
+              "cellCount": 5,
+              "Dgm1MNHN": {
+                "min": 33.9,
+                "median": 33.93,
+                "max": 33.98
+              },
+              "bDom1MNHN": {
+                "min": 37.89,
+                "median": 38.92,
+                "max": 39.17
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": 3.990000000000002,
+                "median": 4.980000000000004,
+                "max": 5.270000000000003
+              },
+              "dgmCellsBelowWallBase": 0,
+              "dgmCellsBelowWallTop": 5,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 5,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 5
+            },
+            "roadBandCells1to4mAway": {
+              "cellCount": 53,
+              "Dgm1MNHN": {
+                "min": 33.84,
+                "median": 34.0,
+                "max": 35.12
+              },
+              "bDom1MNHN": {
+                "min": 33.89,
+                "median": 36.03,
+                "max": 40.58
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": -0.03999999999999915,
+                "median": 2.1600000000000037,
+                "max": 6.369999999999997
+              },
+              "dgmCellsBelowWallBase": 3,
+              "dgmCellsBelowWallTop": 53,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 25,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 32
+            },
+            "exactRoadAndWallCells": [
+              {
+                "east": 384860.5,
+                "north": 5818488.5,
+                "DGM1": 33.94,
+                "bDOM1": 38.92
+              },
+              {
+                "east": 384862.5,
+                "north": 5818489.5,
+                "DGM1": 33.9,
+                "bDOM1": 39.17
+              },
+              {
+                "east": 384863.5,
+                "north": 5818489.5,
+                "DGM1": 33.9,
+                "bDOM1": 37.89
+              },
+              {
+                "east": 384865.5,
+                "north": 5818490.5,
+                "DGM1": 33.93,
+                "bDOM1": 39.12
+              },
+              {
+                "east": 384866.5,
+                "north": 5818490.5,
+                "DGM1": 33.98,
+                "bDOM1": 38.0
+              }
+            ]
+          },
+          "cm_fahrbahn.19933": {
+            "wallFootprintOverlapM2": 4.488992353024793,
+            "cellsCentredInWallAndRoad": {
+              "cellCount": 6,
+              "Dgm1MNHN": {
+                "min": 33.87,
+                "median": 33.915,
+                "max": 33.98
+              },
+              "bDom1MNHN": {
+                "min": 37.73,
+                "median": 38.599999999999994,
+                "max": 39.15
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": 3.8200000000000003,
+                "median": 4.654999999999998,
+                "max": 5.259999999999998
+              },
+              "dgmCellsBelowWallBase": 0,
+              "dgmCellsBelowWallTop": 6,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 6,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 6
+            },
+            "roadBandCells1to4mAway": {
+              "cellCount": 53,
+              "Dgm1MNHN": {
+                "min": 33.87,
+                "median": 34.09,
+                "max": 34.93
+              },
+              "bDom1MNHN": {
+                "min": 33.89,
+                "median": 35.68,
+                "max": 40.5
+              },
+              "visibleSurfaceMinusBareGroundM": {
+                "min": -0.00999999999999801,
+                "median": 1.6899999999999977,
+                "max": 6.350000000000001
+              },
+              "dgmCellsBelowWallBase": 0,
+              "dgmCellsBelowWallTop": 53,
+              "bdomCellsBelowWallBase": 0,
+              "bdomCellsAboveWallTop": 26,
+              "cellsWithVisibleSurfaceAtLeast1mAboveDGM": 33
+            },
+            "exactRoadAndWallCells": [
+              {
+                "east": 384871.5,
+                "north": 5818492.5,
+                "DGM1": 33.98,
+                "bDOM1": 39.14
+              },
+              {
+                "east": 384872.5,
+                "north": 5818492.5,
+                "DGM1": 33.97,
+                "bDOM1": 38.12
+              },
+              {
+                "east": 384874.5,
+                "north": 5818493.5,
+                "DGM1": 33.92,
+                "bDOM1": 39.08
+              },
+              {
+                "east": 384875.5,
+                "north": 5818493.5,
+                "DGM1": 33.91,
+                "bDOM1": 37.73
+              },
+              {
+                "east": 384877.5,
+                "north": 5818494.5,
+                "DGM1": 33.89,
+                "bDOM1": 39.15
+              },
+              {
+                "east": 384878.5,
+                "north": 5818494.5,
+                "DGM1": 33.87,
+                "bDOM1": 37.96
+              }
+            ]
+          }
+        }
+      }
+    },
+    "heldTileMeasuredBridgeSurfaceCandidates": {
+      "DEBE3DHe7Ykd5S6p": {
+        "footprintAreaM2": 376.86500100122777,
+        "nonverticalMeasuredFaces": 28,
+        "minHeightMNHN": 39.295,
+        "maxHeightMNHN": 40.445,
+        "walls": {
+          "DEBEATKB100008S5": {
+            "bridgeFootprintDistanceToWallM": 524.5395754145935,
+            "surfaceOverlapAtWallRoadIntersection": []
+          },
+          "DEBEATKB100008SM": {
+            "bridgeFootprintDistanceToWallM": 530.0056798686927,
+            "surfaceOverlapAtWallRoadIntersection": []
+          }
+        }
+      },
+      "DEBE3DFMnuy16ZvC": {
+        "footprintAreaM2": 501.86309650140305,
+        "nonverticalMeasuredFaces": 28,
+        "minHeightMNHN": 39.32,
+        "maxHeightMNHN": 40.395,
+        "walls": {
+          "DEBEATKB100008S5": {
+            "bridgeFootprintDistanceToWallM": 525.3960274657694,
+            "surfaceOverlapAtWallRoadIntersection": []
+          },
+          "DEBEATKB100008SM": {
+            "bridgeFootprintDistanceToWallM": 528.8054716700714,
+            "surfaceOverlapAtWallRoadIntersection": []
+          }
+        }
+      },
+      "DEBEATKB100008L4": {
+        "footprintAreaM2": 2242.6721200051247,
+        "nonverticalMeasuredFaces": 56,
+        "minHeightMNHN": 39.145,
+        "maxHeightMNHN": 40.245,
+        "walls": {
+          "DEBEATKB100008S5": {
+            "bridgeFootprintDistanceToWallM": 193.03996556152362,
+            "surfaceOverlapAtWallRoadIntersection": []
+          },
+          "DEBEATKB100008SM": {
+            "bridgeFootprintDistanceToWallM": 198.09893250349293,
+            "surfaceOverlapAtWallRoadIntersection": []
+          }
+        }
+      },
+      "DEBEATKB100008MB": {
+        "footprintAreaM2": 4104.167844515171,
+        "nonverticalMeasuredFaces": 2,
+        "minHeightMNHN": 38.795,
+        "maxHeightMNHN": 39.795,
+        "walls": {
+          "DEBEATKB100008S5": {
+            "bridgeFootprintDistanceToWallM": 0.29499652702556284,
+            "surfaceOverlapAtWallRoadIntersection": []
+          },
+          "DEBEATKB100008SM": {
+            "bridgeFootprintDistanceToWallM": 0.0,
+            "surfaceOverlapAtWallRoadIntersection": [
+              {
+                "layer": "WallSurface",
+                "polygonId": "ID_db7afddc-765b-474f-b49f-61553a403a7d",
+                "wallRoadOverlapM2": 6.088202636671394,
+                "faceVertexHeightRangeMNHN": [
+                  39.795,
+                  39.795
+                ]
+              },
+              {
+                "layer": "WallSurface",
+                "polygonId": "ID_25868b2e-2374-48bb-b6ad-2a9274f0d86d",
+                "wallRoadOverlapM2": 6.088202636671394,
+                "faceVertexHeightRangeMNHN": [
+                  38.795,
+                  38.795
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "DEBEATKB100008LM": {
+        "footprintAreaM2": 252.1498154954018,
+        "nonverticalMeasuredFaces": 24,
+        "minHeightMNHN": 39.42,
+        "maxHeightMNHN": 40.695,
+        "walls": {
+          "DEBEATKB100008S5": {
+            "bridgeFootprintDistanceToWallM": 523.2880767760945,
+            "surfaceOverlapAtWallRoadIntersection": []
+          },
+          "DEBEATKB100008SM": {
+            "bridgeFootprintDistanceToWallM": 532.0629786567628,
+            "surfaceOverlapAtWallRoadIntersection": []
+          }
+        }
+      },
+      "DEBE3DZJNvZnUKVQ": {
+        "footprintAreaM2": 981.6519394998141,
+        "nonverticalMeasuredFaces": 38,
+        "minHeightMNHN": 39.67,
+        "maxHeightMNHN": 41.07,
+        "walls": {
+          "DEBEATKB100008S5": {
+            "bridgeFootprintDistanceToWallM": 525.6486901685729,
+            "surfaceOverlapAtWallRoadIntersection": []
+          },
+          "DEBEATKB100008SM": {
+            "bridgeFootprintDistanceToWallM": 526.3699773222199,
+            "surfaceOverlapAtWallRoadIntersection": []
+          }
+        }
+      }
+    }
+  },
+  "separateAlkisFootprintEvidence": [
+    {
+      "id": "bauwerkeflaechen.DEBE04YY50000E3y",
+      "kind": "AX_Bahnverkehrsanlage",
+      "name": "Bahnhof Charlottenburg",
+      "subtype": "Bahnhof",
+      "roadOverlapInWallM2": {
+        "DEBEATKB100008S5": 0.0,
+        "DEBEATKB100008SM": 0.0
+      },
+      "wallDistanceM": {
+        "DEBEATKB100008S5": 36.80968043784211,
+        "DEBEATKB100008SM": 6.850161505607944
+      },
+      "geometryDimension": 2
+    },
+    {
+      "id": "bauwerkeflaechen.DEBE04YY50000NVT",
+      "kind": "AX_Bahnverkehrsanlage",
+      "name": "S-Bf. Charlottenburg",
+      "subtype": "Haltestelle",
+      "roadOverlapInWallM2": {
+        "DEBEATKB100008S5": 0.0,
+        "DEBEATKB100008SM": 0.0
+      },
+      "wallDistanceM": {
+        "DEBEATKB100008S5": 0.0,
+        "DEBEATKB100008SM": 34.721843687306844
+      },
+      "geometryDimension": 2
+    },
+    {
+      "id": "bauwerkeflaechen.DEBE04YY50002dLW",
+      "kind": "AX_BauwerkImVerkehrsbereich",
+      "name": "",
+      "subtype": "Tunnel, Unterführung",
+      "roadOverlapInWallM2": {
+        "DEBEATKB100008S5": 0.0,
+        "DEBEATKB100008SM": 0.0
+      },
+      "wallDistanceM": {
+        "DEBEATKB100008S5": 17.794471500954415,
+        "DEBEATKB100008SM": 22.556268869601297
+      },
+      "geometryDimension": 2
+    },
+    {
+      "id": "bauwerkeflaechen.DEBE04YY50002dQE",
+      "kind": "AX_BauwerkImVerkehrsbereich",
+      "name": "",
+      "subtype": "Brücke",
+      "roadOverlapInWallM2": {
+        "DEBEATKB100008S5": 0.0,
+        "DEBEATKB100008SM": 4.036231485914249
+      },
+      "wallDistanceM": {
+        "DEBEATKB100008S5": 0.6849312779295369,
+        "DEBEATKB100008SM": 0.0
+      },
+      "geometryDimension": 2
+    }
+  ],
+  "exactBridgeAndCarriagewayRelation": {
+    "localLoD2ObjectPresence": {
+      "DEBE04YY50000E3y": false,
+      "DEBE04YY50000NVT": false,
+      "DEBE04YY50002dLW": false,
+      "DEBE04YY50002dQE": false,
+      "DEBEATKB100008MB": true,
+      "DEBEATKB100008S5": true,
+      "DEBEATKB100008SM": true
+    },
+    "measuredClosedLoD2Bridge": {
+      "functions": [
+        "53001_1800"
+      ],
+      "names": [],
+      "closedMeasuredSolidReadback": true,
+      "exactCapMNHN": [
+        38.795,
+        39.795
+      ],
+      "measuredWallFacesIncludingCaps": 36,
+      "exactMeasuredSlabAreaM2": 4104.167844515169,
+      "topPolygonIds": [
+        "ID_db7afddc-765b-474f-b49f-61553a403a7d"
+      ],
+      "bottomPolygonIds": [
+        "ID_25868b2e-2374-48bb-b6ad-2a9274f0d86d"
+      ]
+    },
+    "cityGmlCrs": "urn:adv:crs:ETRS89_UTM33*DE_DHHN2016_NH",
+    "linkedDetailnetzRoute": {
+      "id": "c_strassenabschnitte.7713",
+      "properties": {
+        "dnez__sdatenid": 7713,
+        "element_nr": "39530028_39530027.01",
+        "strassenschluessel": "02288",
+        "strassenname": "Kaiser-Friedrich-Straße",
+        "str_bez": null,
+        "strassenklasse1": "II",
+        "strassenklasse": "G",
+        "strassenklasse2": "STRA",
+        "verkehrsrichtung": "B",
+        "bezirk": "Charlottenburg-Wilmersdorf",
+        "stadtteil": "Charlottenburg",
+        "verkehrsebene": 0,
+        "beginnt_bei_vp": "39530028",
+        "endet_bei_vp": "39530027",
+        "laenge": 71.68,
+        "gueltig_von": "2010-01-01",
+        "okstra_id": "C667758786A64E91B562329FBF8EA6AC"
+      },
+      "routeCenterlineLengthM": 71.68060816149799,
+      "underMeasuredSlabProjectionLengthM": 70.15039052673971,
+      "underOfficialAlkisBridgeProjectionLengthM": 70.04058897741245
+    },
+    "linkedRoadFeatures": {
+      "cm_fahrbahn.17137": {
+        "properties": {
+          "bezeichnun": "Fahrbahn",
+          "gis_id": "Fl_2015-05-24_21802",
+          "elem_nr": "39530028_39530027.01",
+          "flaeche": 2061.8548,
+          "material": "02",
+          "shape_length": 476.274368464566,
+          "shape_area": 2061.85786281852
+        },
+        "3dCoordinatesProvided": false,
+        "surveyFootprintInsideSlabM2": 644.5066693540722
+      },
+      "cm_fahrbahn.19933": {
+        "properties": {
+          "bezeichnun": "Fahrbahn",
+          "gis_id": "Fl_2015-05-24_27357",
+          "elem_nr": "39530028_39530027.01",
+          "flaeche": 1670.2389,
+          "material": "02",
+          "shape_length": 388.493394245199,
+          "shape_area": 1670.23782434648
+        },
+        "3dCoordinatesProvided": false,
+        "surveyFootprintInsideSlabM2": 643.1414656468846
+      }
+    },
+    "independentAlkisBridgeFootprint": {
+      "id": "bauwerkeflaechen.DEBE04YY50002dQE",
+      "properties": {
+        "uuid": "DEBE04YY50002dQE",
+        "bwf": "1800",
+        "bezbwf": "Brücke",
+        "nam": "",
+        "art": null,
+        "bezart": null,
+        "spo": null,
+        "bezspo": null,
+        "atp": null,
+        "bezatp": null,
+        "bkt": null,
+        "bezbkt": null,
+        "bfk": null,
+        "bezbfk": null,
+        "des": "9998",
+        "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+        "bezeich": "AX_BauwerkImVerkehrsbereich"
+      },
+      "3dCoordinatesProvided": false,
+      "overlapWithMeasuredSlabM2": 2584.943286400832
+    },
+    "wallRouting": {
+      "DEBEATKB100008S5": {
+        "projectedRoadOverlapM2": 8.916662460036633,
+        "measuredSlabCoversRoadOverlapM2": 0.0,
+        "roadOverlapNotCoveredByMeasuredSlabM2": 8.916662460036633,
+        "routeCenterlineLengthOverWallM": 0.0,
+        "alkisBridgeProjectionCoversRoadOverlapM2": 0.0,
+        "separationToSlabM": 0.29499652702556284,
+        "clearanceFromWallTopToMeasuredSlabUnderfaceM": null
+      },
+      "DEBEATKB100008SM": {
+        "projectedRoadOverlapM2": 8.990927241793992,
+        "measuredSlabCoversRoadOverlapM2": 6.08820263667139,
+        "roadOverlapNotCoveredByMeasuredSlabM2": 2.9027246051422284,
+        "routeCenterlineLengthOverWallM": 0.5007809318170278,
+        "alkisBridgeProjectionCoversRoadOverlapM2": 4.036231485914247,
+        "separationToSlabM": 0.0,
+        "clearanceFromWallTopToMeasuredSlabUnderfaceM": 2.0790000000000006
+      }
+    }
+  },
+  "status": {
+    "DEBEATKB100008S5": "Hold. The measured bridge slab does not cover any projected wall/carriageway overlap.",
+    "DEBEATKB100008SM": "Hold. The 2.079 m gap under the measured slab is verified for 6.088 m² of overlap; 2.903 m² remains outside the measured slab.",
+    "coveredDeck": "Closed measured CityGML bridge slab; the two carriageway footprints independently provide only XY. A model can use the exact upper cap only where it intersects those footprints.",
+    "observableSurface": "Paired 1 m bDOM and DGM establish visible surface above both walls at the sampled positions. The bDOM does not isolate a finished carriageway height.",
+    "engine": "No native deck or wall placement, vehicle clearance or in-game route was tested."
+  }
+}
