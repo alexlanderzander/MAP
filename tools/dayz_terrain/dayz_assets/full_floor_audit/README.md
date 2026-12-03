@@ -8,6 +8,23 @@ The audit reuses each accepted doorway and collision lintel. It covers the full 
 
 The pilot fits 17 of 40 sample buildings from 28 frozen tiles. The completed sweep verifies 731 replacements across the 115 affected tiles. That raises the offline whole-floor count to 53,984 of 60,240 (89.615%, 232 below the 90% target). `whole-floor-proof.json` pins the source checkpoint set, per-tile audit receipts, accepted IDs and accepted replacement geometry by SHA-256. The audit verifies the source geometry. Native MLOD export, signed ODOL and client traversal are still open.
 
+## P3D-Export für die ersten 171 Kacheln
+
+Der Export bindet 981 ältere Geometriefreigaben aus 99 Kacheln an dieselben 171 Quellprüfsummen. Dabei sind 731 vorhandene Eingänge, drei exakt zusammengeführte Kollisionsmodelle und 247 Aufbereitungen anhand vermessener Dachflächen. Vor dem Export prüft das Skript die amtlichen Funktionscodes im originalen CityGML-Archiv erneut. Die erste Kachel `LoD2_371_5812` lieferte sechs editierbare P3Ds. Zwei als Infrastruktur erfasste Gebäude mit Code `51009_1610` wurden ausgeschlossen. Eine veränderte Kopie einer P3D scheiterte beim erneuten Einlesen. Der Nachweis erfasst die erste Kachel. [Exportbeleg](cohorts/berlin-frozen-171-first-editable-tile.json)
+
+```bash
+root="$PWD/work/berlin-native"
+assets="$root/MAP/tools/dayz_terrain/dayz_assets"
+audit="$assets/full_floor_audit"
+PYTHONPATH="$assets" PYTHONDONTWRITEBYTECODE=1 "$root/survival-input/.geo-venv/bin/python" \
+  "$audit/export_frozen_171_floors.py" "$root/test-prep/wholeroom-expansion-audit.ghjQMN" \
+  "$root/staging/whole-city-geometry-alkis-v2" "$root/staging/whole-city-source-inventory/LoD2" \
+  "$root/test-prep/berlin-zero-visual-faces.mO7axZ/cargo-target/release/berlin-city-mlod" \
+  /data/frozen-171-editable --max-new-tiles 6
+```
+
+`--plan-only` erzeugt die Liste der freigegebenen Modellquellen. Weitere Aufrufe mit denselben Eingaben lesen die Prüfbelege wieder ein und exportieren die nächsten Kacheln. Die Gesamtabdeckung erhält ihre Gutschrift nach dem Abgleich der exportierten IDs mit den Folgekohorten. Die native Welt, Traversierung und der Loot bleiben separat zu prüfen.
+
 ## Replay
 
 Run from the shared workspace. The proof uses the checked-in Python modules alongside the existing geospatial environment and the same frozen source plan. The Python virtual environment already includes Shapely.

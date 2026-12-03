@@ -1,0 +1,40 @@
+{
+  "format": "berlin-frozen-171-floor-export-1",
+  "planSha256": "a3dae0c44eaca9f13b34a86d6e9f8a2624385564ad3abd5e76360be7a39132f7",
+  "tilesPlanned": 99,
+  "tilesProcessed": 1,
+  "complete": false,
+  "sourceApprovedBuildings": 981,
+  "verifiedEditableFloors": 6,
+  "officialInfrastructureExcluded": 2,
+  "runtimeCoverageVerified": false,
+  "tiles": [
+    {
+      "tile": "LoD2_371_5812",
+      "receiptSha256": "1d12e0b8395390c5cb779da445f3ec95c145c6ab806f4f40b2e193aa58de7173",
+      "verifiedEditableIds": [
+        "DEBE05YYR00004yh",
+        "DEBE05YYR00007ff",
+        "DEBE05YYR00009hM",
+        "DEBE05YYR0000A9j",
+        "DEBE05YYR0000KzA",
+        "DEBE05YYR0000NRp"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYR0002QDr",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE05YYR0002SE4",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    }
+  ]
+}

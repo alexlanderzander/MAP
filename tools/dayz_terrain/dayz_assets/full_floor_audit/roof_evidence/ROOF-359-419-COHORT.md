@@ -4,6 +4,8 @@ Der Plan enthält 854 Gebäude-IDs aus 59 der geprüften Kacheln. Sie stammen au
 
 Die Selektion wurde zweimal mit derselben Planprüfsumme erzeugt. Eine veränderte ID der Dachstichprobe wurde vor Erstellung des Plans zurückgewiesen. Die Selektion liest Eingangsberichte, Kachelbelege, Rezeptprüfsummen und den Rust-Writer. Der vollständige Lauf liest anschließend je Kachel die exakten CityGML- und Geometriedaten, prüft die vermessenen Dachflächen mit den bisherigen Grenzen und exportiert ausschließlich Modelle, die der Rust-Reader ohne Reparatur akzeptiert. Eine versiegelte Kachel enthält sowohl den Quellbeleg als auch den Exportbeleg. Der Schlusslauf liest alle angerechneten P3D-Dateien erneut. Der vollständige Geometrielauf steht aus. [Verbindlicher Plan](roof-359-419-full-plan.json)
 
+Im ersten Lauf wurden 239 dieser ursprünglichen Dachfälle über sechs Kacheln geprüft. 197 vollständige Erdgeschosse bestanden den Rust-Export und die Rückleseprüfung der editierbaren Modelle. 41 hatten zu wenig lichte Höhe, ein weiterer Fall scheiterte an der Nachbildung vermessener Dachfugen. Fünf der 197 IDs waren zuvor ausschließlich auf Quellenebene geprüft. [Erster abgeschlossener Arbeitsabschnitt](roof-359-419-initial-progress.json)
+
 ## Reproduktion
 
 Aus dem Projektverzeichnis ausführen. `--plan-only` erzeugt und prüft nur die Auswahl. Ohne den Schalter werden pro Aufruf bis zu sechs weitere Kacheln verarbeitet. Das Ausgabeverzeichnis muss zu einem bereits vorhandenen Plan passen.
