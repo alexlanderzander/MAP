@@ -1,0 +1,27 @@
+{
+  "boundCityModelPaths": 713,
+  "boundsUtm": [
+    383875.0,
+    5817875.0,
+    385125.0,
+    5819125.0
+  ],
+  "compiledSourceSealSha256": "3887ab0930a6d7fbd18b7bf075e2a0caac6b753883843f9a89236ec74da5ed3f",
+  "currentWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "exactUnchangedObjectRecordsInGuard": 408,
+  "format": "berlin-havel-25-placement-plan-revalidation-1",
+  "guardRecordsSha256ByObjectId": "77530e7e6d0d8615b6d7ee6d764a47c4d62be6cf9cff2f917d9a999bded7c3b5",
+  "havel25WorldReceiptSha256": "1db0c963705594f12f87880f288639e2df3a94757d394ffd620daae765c132ef",
+  "modelsTsvSha256": "ee0335f692f4f1d0f44689e900af35cab58fb9a988a2b1012995c51c17c22138",
+  "placementRun": false,
+  "previousVerifiedWorldReceiptSha256": "161b3ed3abc561976dea8f2302ce8712d49addd69e4c0c26233855b9a22598ef",
+  "priorPlanSha256": "e9793404a1a15c78839e419fd7792aa71e70de747f2f5076264c6818ab674242",
+  "reboundPlanSha256": "e67d8d0f1d8bf3f1e87be6a9745efa55d9a14c1294e147cb583224ffc715dcfb",
+  "remainingReadiness": "street clearance and underpass hold, native world and in-game validation",
+  "retirementRecordsSha256ByObjectId": "1ed86716222d16ff1432d3d3d178c305ef3546cfd70972f12fa2238176068ec1",
+  "scope": "Read-only plan rebinding within a 125 m stock-anchor guard; not applied to the world",
+  "signedModelIndexSha256": "fe236e3093e66f87c5f2af3c9822169a2d1701b8f2525fa4fc834659eb2b0a89",
+  "sourceWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+  "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+  "verifiedUnchangedRetirementRecords": 252
+}
