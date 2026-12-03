@@ -1,0 +1,90 @@
+{
+  "actualPackageStateAtPreflight": "Waiting for native proof",
+  "authenticatedPreviousPackageAcceptanceSha256": "49871f49e45706b49113bea2c33ac87a9b1603fe52c3579c5ce2afc7fa07b971",
+  "conditionalIndependentReserveUnit": "riffy-havel-25-independent-native-reserve.service",
+  "configurationSha256": "0b65cd9a160f80cf7e346461546b6dbd709d08e58be851635ebf5687c5749589",
+  "configurationStage": "staging/berlin-havel-25-offline-acceptance.7CxhS3/inputs.json",
+  "expectedSignedArchives": 26,
+  "format": "berlin-havel-25-offline-package-loot-preflight-1",
+  "gameServerRun": false,
+  "lootSourceTotals": {
+    "batches": [
+      {
+        "buildings": 1024,
+        "floorPoints": 9824,
+        "placements": "placements-0001.json",
+        "sha256": "ea83f978a8c10a92b31e1d0fb63f00da16e8707006f9a12a517599fcc456076a"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9154,
+        "placements": "placements-0002.json",
+        "sha256": "22bd2c5f582f8142fd9033714eea5bebfb64aa0be481827a526450bcac83260e"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9725,
+        "placements": "placements-0003.json",
+        "sha256": "070fdc4230c60cbf5ee7e679fb71ce2130f91ecd27dceb1d507d7cf648c34db3"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9315,
+        "placements": "placements-0004.json",
+        "sha256": "58b38ef9d9a2d748fd292c8cd8c6d0fda6413525e249fc6af02f4a56ddd97c93"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9685,
+        "placements": "placements-0005.json",
+        "sha256": "baf035b33de05dfb5357e6f1080efdb32eab784e63f5d3fee59a01d8c25e5dfb"
+      },
+      {
+        "buildings": 996,
+        "floorPoints": 12271,
+        "placements": "placements-0006.json",
+        "sha256": "1114da1bbfd4393bcce10cef7e9feef0f48b133402d08a3a27d93feb145c6b99"
+      },
+      {
+        "buildings": 89,
+        "floorPoints": 988,
+        "placements": "placements-0007.json",
+        "sha256": "0bd26706f7107492f9fa249936c14c965337bff828002dfd2654e6058f1ba9c6"
+      }
+    ],
+    "buildings": 6205,
+    "floorPoints": 60962
+  },
+  "nativeCompilerLaunchedByPackageTool": false,
+  "newSignedTileModelCount": {
+    "lod2_384_5810": 1107
+  },
+  "primaryNativeUnit": "riffy-havel-25-additive-native-world.service",
+  "published": false,
+  "queuedLocalJob": "riffy-havel-25-offline-package-loot.service",
+  "scriptSha256": "898c4d88109e55918c01c9723943999675572bbff7a880158329f299a81aae68",
+  "signedCityTiles": 25,
+  "signedIndexGroups": 10,
+  "signedModelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+    "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456",
+    "c76dd725465f7a7dbdfb11d5f803de5364061b074b95bc15b9c40d4708ff880c",
+    "b6289bba869cbd54f63271d08afdc7e98bb042caa26fd3e491e4df8240cebb6f",
+    "ceab83465e9dccb651a1cb39698f190ed060134dfa4b645de79ec98a40a2efbc"
+  ],
+  "sourceEditableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "sourceLootProofSha256": "5962084daf49d00144451713c10021072a439a32a557884ecbdefefe7bbc3365",
+  "sourceReadyProofSha256": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa",
+  "tests": {
+    "actualHavel24InputsPassUnchanged": true,
+    "actualHavel25InputsPass": true,
+    "delayedReserveIsOnlyAuthenticatedAfterCompilerTerminal": true,
+    "normalPrimaryExitSkipsReserve": true,
+    "wrongHavel25LootCountRejected": true
+  }
+}

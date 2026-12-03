@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package a physically verified Havel-24 world, then stage isolated offline loot diagnostics."""
+"""Package a physically verified Havel world, then stage isolated offline loot diagnostics."""
 
 import argparse
 from pathlib import Path
@@ -20,6 +20,8 @@ PHYSICAL = re.compile(
     r"(\d+) native elevations, (\d+) material cells, (\d+) ordered terrain materials, "
     r"(\d+) object IDs/transforms and (\d+) indexed model paths match the source WRP"
 )
+ORIGINAL_READY = "berlin-havel-24-signed-city-whole-world-compiler-ready-1"
+ADDITIVE_READY = "berlin-havel-additive-signed-city-whole-world-compiler-ready-1"
 
 
 def require(condition, note):
@@ -44,9 +46,14 @@ def scope(config):
     asset_base, placements = (Path(config[key]) for key in ("assetBase", "placements"))
     source = world_dir / "verified-world.json"
     world, stage = read_json(source), read_json(ready)
-    require(stage["format"] == "berlin-havel-24-signed-city-whole-world-compiler-ready-1"
+    requested_tiles = config.get("expectedTiles", 24)
+    requested_groups = config.get("expectedIndexGroups", 9)
+    expected_format = ORIGINAL_READY if (requested_tiles, requested_groups) == (24, 9) else ADDITIVE_READY
+    require(stage["format"] == expected_format
             and Path(stage["stageDirectory"]) == build and stage["emptyOutputVerified"] and not stage["nativeCompilerRun"]
-            and stage["signedTiles"] == 24 and len(stage["worldModelIndexSha256s"]) == 9
+            and stage["signedTiles"] == requested_tiles
+            and len(stage["worldModelIndexSha256s"]) == len(world["signedTileIndexes"]) == requested_groups
+            and [group["index"]["sha256"] for group in world["signedTileIndexes"]] == stage["worldModelIndexSha256s"]
             and stage["compilerInputsSha256"] == digest(build / "inputs.sha256")
             and stage["stagedWorldProofSha256"] == digest(source) == digest(build / WORLD_PROOF)
             and stage["editableWrpSha256"] == world["editableWrpSha256"]
@@ -54,9 +61,21 @@ def scope(config):
             and world["previousAssetBaseProofSha256"] == digest(asset_base / "proof.json")
             and stage["compilerSeedProofSha256"] == digest(asset_base / "compiler-seed-proof.json")
             and stage["compilerSeedInputsSha256"] == digest(asset_base / "compiler-seed/inputs.sha256"),
-            "The sealed package inputs do not describe the exact 24-tile Havel world and native asset base")
+            "The sealed package inputs do not describe the exact approved Havel world and native asset base")
+    if stage["format"] == ADDITIVE_READY:
+        predecessor_acceptance = Path(config["previousPackageAcceptance"])
+        predecessor_proof = predecessor_acceptance.with_name("package") / "package-proof.json"
+        previous = read_json(predecessor_acceptance)
+        provenance = stage["authenticatedPreviousPackage"]
+        require(stage["expectedAddedTileModelCounts"] == config["expectedAddedTileModelCounts"]
+                and stage["authenticatedPreviousEditableWrpSha256"] == world["sourceWrpSha256"]
+                and stage["authenticatedPreviousInputsSha256"] == stage["previousCompilerInputsSha256"]
+                and previous["readyProofSha256"] == stage["authenticatedPreviousReadyProofSha256"]
+                and provenance["packageAcceptanceProofSha256"] == digest(predecessor_acceptance)
+                and provenance["packageProofSha256"] == previous["packageProofSha256"] == digest(predecessor_proof),
+                "The additional signed tiles do not derive from the approved previous offline package")
     world_indexes = build / "dependency-artifacts/by-index"
-    expected_archives = {"berlinfull.pbo"}
+    expected_archives = {"berlinfull.pbo": None}
     public = Path(config["publicKey"])
     importer_help = subprocess.run([config["importer"]], capture_output=True, text=True, check=False)
     help_text = importer_help.stdout + importer_help.stderr
@@ -71,11 +90,18 @@ def scope(config):
             and all((deploy / name).is_file()
                     for name in ("prepare-loot-survey-set.py", "stage-survey-structures.sh", "stage-baked-pond.sh")),
             "The isolated existing DayZ and Riffy diagnostic inputs are incomplete")
+    signed_model_count = 0
     for group in world["signedTileIndexes"]:
         here = world_indexes / group["index"]["sha256"]
-        require(digest(here / public.name) == digest(public), "Package signer differs from the signed city key")
-        for tile in group["tiles"]:
-            expected_archives.add(f"berlin_city_{tile}.pbo")
+        require(digest(here / public.name) == digest(public)
+                and digest(here / "city-model-index.json") == group["index"]["sha256"]
+                and digest(here / "proof.json") == group["signedShardProof"]["sha256"],
+                "Staged signing key or exact signed city-index receipt changed")
+        for tile, record in group["tiles"].items():
+            archive = f"berlin_city_{tile}.pbo"
+            require(archive not in expected_archives, f"Repeated authenticated city archive: {archive}")
+            expected_archives[archive] = record["archiveSha256"]
+            signed_model_count += record["models"]
     require(len(expected_archives) == stage["signedTiles"] + 1, "The sealed city archive inventory changed")
 
     extension = placements / "source-extension-proof.json"
@@ -86,6 +112,7 @@ def scope(config):
             and loot["signedModelIndexSha256s"] == stage["worldModelIndexSha256s"]
             and loot["batchManifestSha256"] == digest(batches)
             and loot["batches"] == manifest["batches"]
+            and loot["exactSignedCityModelCount"] == signed_model_count
             and (loot["buildingCount"], loot["floorPointCount"]) == (manifest["buildings"], manifest["floorPoints"]),
             "Loot source batches and counts disagree with the exact editable Havel source")
     expected, all_buildings, all_slots = {}, set(), set()
@@ -105,15 +132,21 @@ def scope(config):
         expected[name] = (buildings, slots)
     require(expected and (len(all_buildings), len(all_slots)) == (manifest["buildings"], manifest["floorPoints"]),
             "Loot source totals do not match the reviewed manifest")
+    if "expectedLoot" in config:
+        counts = {"batches": len(expected), "buildings": len(all_buildings), "floorPoints": len(all_slots)}
+        require(counts == config["expectedLoot"], "Loot sources differ from the requested signed diagnostic scope")
     return stage, expected_archives, expected
 
 
 def unit_busy(unit):
     if not unit:
         return False
-    result = subprocess.run(["systemctl", "--user", "is-active", "--quiet", unit], check=False)
-    require(result.returncode in {0, 3, 4}, f"Cannot determine native unit state: {unit}")
-    return result.returncode == 0
+    result = subprocess.run(["systemctl", "--user", "show", "-p", "ActiveState", "--value", unit],
+                            capture_output=True, text=True, check=True)
+    state = result.stdout.strip()
+    busy = {"active", "activating", "deactivating", "reloading"}
+    require(state in busy | {"inactive", "failed"}, f"Cannot determine native unit state: {unit}")
+    return state in busy
 
 
 def native_status(build):
@@ -141,7 +174,7 @@ def reserve_gate(config, primary, ready):
             and proof["cityModelIndexSha256s"] == ready["worldModelIndexSha256s"]
             and proof["independentInputFileCount"] == ready["pinnedInputCount"]
             and primary != reserve and compiler_inputs(primary) == compiler_inputs(reserve),
-            "The optional reserve does not authenticate the exact same independent Havel-24 compiler inputs")
+            "The optional reserve does not authenticate the exact same independent Havel compiler inputs")
     return reserve
 
 
@@ -153,7 +186,7 @@ def physical(config, build, ready, status):
     ).strip()
     verified = PHYSICAL.fullmatch(matches)
     require(verified is not None and int(verified.group(4)) == ready["editableObjectCount"],
-            "Missing physical OPRW equality with the exact Havel-24 source")
+            "Missing physical OPRW equality with the exact approved Havel source")
     return {"build": str(build), "protonExit": status, "windowsCompilerExit": 0,
             "bakedWrpSha256": native_sha, "physicalReadback": matches}
 
@@ -182,9 +215,10 @@ def wait_for_native(config, ready, wait):
                           "Waiting for the first native Windows status and sealed WRP output.")
     if main_status == 0:
         return primary, main_status, None, None
-    reserve = reserve_gate(config, primary, ready)
+    reserve = Path(config["reserveBuild"])
     other_status = observe(reserve, config.get("reserveUnit"),
                            "Waiting for an independently compiled reserve after Proton exit 247.")
+    reserve = reserve_gate(config, primary, ready)
     require(not (primary / NATIVE).samefile(reserve / NATIVE), "The two completed native WRPs share one file")
     return primary, main_status, reserve, other_status
 
@@ -227,7 +261,7 @@ def stage_loot(config, package, output, ready, expected):
         evidence[path.stem] = {"buildings": len(buildings), "points": len(points), "planSha256": digest(path),
                                "stagedSignedContentSha256": digest(runtime / "signed-content.sha256")}
     write_json(stages / "offline-stage-proof.json", {
-        "format": "berlin-havel-24-loot-diagnostics-offline-stage-1",
+        "format": f"berlin-havel-{ready['signedTiles']}-loot-diagnostics-offline-stage-1",
         "editableWrpSha256": ready["editableWrpSha256"],
         "bakedWrpSha256": archive_receipt["wrp_sha256"], "terrainPboSha256": archives["berlinfull.pbo"],
         "packageProofSha256": digest(package / "package-proof.json"),
@@ -267,10 +301,14 @@ def run(config, wait):
         package_cmd.extend(("--confirm-native-finish", reserve))
     subprocess.run(package_cmd, check=True)
     accepted = read_json(package / "package-proof.json")
-    require(set(accepted["archives_sha256"]) == archives and accepted["wrp_sha256"] == chosen["bakedWrpSha256"],
+    actual_archives = accepted["archives_sha256"]
+    require(actual_archives.keys() == archives.keys()
+            and all(actual_archives[name] == sha for name, sha in archives.items() if sha is not None)
+            and accepted["wrp_sha256"] == chosen["bakedWrpSha256"],
             "The resulting signed install does not match the physically verified Havel WRP and city archive set")
     write_json(output / "package-acceptance-proof.json", {
-        "format": "berlin-havel-24-offline-package-acceptance-1", "readyProofSha256": digest(Path(config["ready"])),
+        "format": f"berlin-havel-{ready['signedTiles']}-offline-package-acceptance-1",
+        "readyProofSha256": digest(Path(config["ready"])),
         "primaryNative": first, "independentReserveNative": second,
         "packageProofSha256": digest(package / "package-proof.json"),
         "signedArchiveCount": len(archives), "nativeCompilerLaunchedByThisTool": False,
@@ -294,7 +332,7 @@ def main():
         else:
             run(config, args.wait)
     except (BuildError, ValueError, OSError, TypeError, KeyError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"Havel-24 offline acceptance: {error}\n")
+        parser.exit(1, f"Havel offline acceptance: {error}\n")
 
 
 if __name__ == "__main__":
