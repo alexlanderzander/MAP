@@ -10,18 +10,18 @@ CRS = "EPSG:25833"
 CRS_URN = "urn:ogc:def:crs:EPSG::25833"
 GML = "{http://www.opengis.net/gml}"
 GEO_TIFF_UUID = bytes.fromhex("b14bf8bd083d4b43a5ae8cd7d5a6ce03")
-SHEET = re.compile(r"dop20rgbi_33_(\d{3})_(\d{4})_2_be_2025\.jp2")
+SHEET = re.compile(r"dop20rgbi_33_(\d{3})_(\d{4})_2_be_(202[56])\.jp2")
 SHEET_METRES = 2000
 SHEET_PIXELS = 10000
 CELL = 0.2
 HEADER_LIMIT = 65536
 
 
-def expected_bounds(name):
+def expected_bounds(name, year):
     match = SHEET.fullmatch(name)
-    if match is None:
-        raise ValueError(f"{name}: unexpected 2025 TrueDOP20RGBI sheet name")
-    west, south = (int(value) * 1000 for value in match.groups())
+    if match is None or (year is not None and match[3] != str(year)):
+        raise ValueError(f"{name}: unexpected TrueDOP20RGBI sheet name or edition")
+    west, south = int(match[1]) * 1000, int(match[2]) * 1000
     return [west, south, west + SHEET_METRES, south + SHEET_METRES]
 
 
@@ -121,8 +121,8 @@ def gml_xml(xml, expected):
     expect_tuple(point, "gml:pos", (west + CELL / 2, north - CELL / 2), float)
 
 
-def inspect_header(name, head):
-    expected = expected_bounds(name)
+def inspect_header(name, head, year=None):
+    expected = expected_bounds(name, year)
     if not head.startswith(b"\x00\x00\x00\x0cjP  \x0d\x0a\x87\x0a"):
         raise ValueError(f"{name}: invalid JPEG2000 signature")
     try:

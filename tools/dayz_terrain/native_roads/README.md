@@ -197,3 +197,26 @@ python3 tools/dayz_terrain/dayz_assets/extract_city.py \
 Ein gemeinsamer Batch prüft Gebäude-IDs und Modellnamen über die Kachelgrenzen hinweg. Der Straßenexport schreibt jeweils eine WFS-Seite in sein lokales Zwischeninventar und ist für einen kleineren Kachelausschnitt wiederholbar. Seine Kartenprojektion ist EPSG:25833.
 
 Der Lauf für die drei vollständigen Kacheln prüfte alle 43.508 amtlichen Straßenobjekte und übernahm 302 unveränderte Achsen. Aus 2.643 CityGML-Quellobjekten entstanden 2.615 Geometrie- und Platzierungskandidaten. Davon erhielten 422 der 509 nach den geometrischen Ausschlüssen verbliebenen Gebäude einen Innenraumvorschlag mit insgesamt 6.114 möglichen Lootpunkten. In Mitte sind 334 von 419 geeigneten Kandidaten und in Friedrichshain-Kreuzberg 88 von 90 erfasst. Der Batchstand meldet 28 offene Quellfälle. Die Eignung im Spiel bleibt bis zur nativen Prüfung offen.
+
+### Vermessene Bordsteinlinien und Tramflächen
+
+Der Zusatzindex verarbeitet die amtlichen Layer `road_curbs` (`bd_bordstein`) und `road_tram_tracks` (`bz_gleiskoerper_strab`). Der Straßenexport verwendet weiterhin seine bisherige Eingabe. Die Bordsteinlinie erhält einen 12 cm breiten Darstellungsstreifen. Die Tramfläche übernimmt den vermessenen Gleiskörperumriss. Der Abstand von 7,5 cm über dem Gelände dient der Darstellung oberhalb der vorhandenen Straßenflächen.
+
+```bash
+python3 tools/dayz_terrain/native_roads/street_index.py build --details-only \
+  --survey /data/Berlin/street-detail-source-receipt.json \
+  /data/Berlin/street-details.sqlite
+python3 tools/dayz_terrain/native_roads/prepare_street_details.py \
+  --index /data/Berlin/street-details.sqlite \
+  --water /data/Berlin/water.geojson \
+  --terrain-wrp /data/Berlin/berlinfull.wrp \
+  --bounds 392559 5820939 392671 5821051 \
+  --out /data/Berlin/street-detail-meshes.json
+/tmp/export_road_mlod /data/Berlin/street-detail-meshes.json /data/Berlin/street-detail-mlod
+```
+
+Der Zusatzindex braucht einen 6-cm-Saum um frei gewählte Ausschnitte. Für den Gesamtindex können zusammenhängende Ausschnitte mit `--native-block ROW COLUMN` am bestehenden 96-m-Modellraster ausgerichtet werden. Füge bei Brücken die geprüften Brückenquellen mit `--bridge` hinzu. Wasserflächen und die angegebenen Brückendecks werden aus dem Mesh ausgeschnitten.
+
+Das eigene Manifest `berlin-street-detail-native-mlod-1` führt die Modelle unter `riffy/berlinfull/models/street_details/`. Die Prüfung verlangt genau die sichtbare Auflösung und eine leere Geometry-LOD zur Fixierung des Modellursprungs. Fahrbahnen, Radwege und Gehwege liefern weiterhin ihre eigenen Roadway-Modelle. Die native Paketierung und der Spieltest der Straßenverzierungen stehen aus.
+
+Im oben gezeigten 112 × 112 m großen Ausschnitt schneiden 46 vermessene Bordsteinlinien und vier Gleiskörperflächen das Fenster. Auf der Havel-26-Quell-WRP entstanden sechs editierbare Modelle mit 2.006 Dreiecken. Der größte Höhenfehler gegenüber dem festgelegten Geländeabstand lag unter 0,001 mm. Beim unabhängigen Vergleich blieben die 92 bisherigen Modelle am Potsdamer Platz einschließlich Platzierungen und Manifest bytegleich.

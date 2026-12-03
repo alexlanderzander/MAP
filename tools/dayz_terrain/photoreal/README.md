@@ -45,7 +45,7 @@ blender --background --python-exit-code 1 \
 
 ## Amtliche TrueDOP-Ausschnitte prüfen
 
-`truedop_tiles.py` liest die Inventur des Rust-Imports und ergänzt die Prüfsummen der fertig geladenen regionalen ZIP-Archive. Für jedes gelistete JP2 prüft es die Blattschnittkoordinaten, die 20-cm-Pixel und EPSG:25833 getrennt anhand des eingebetteten GMLJP2 und GeoJP2. Fehlende oder für den Prüflauf ausgelassene Archive stehen ausdrücklich im Index. Der Anbieter gibt für die Luftbilder eine Lagegenauigkeit von ±0,4 m an. [Geoportal Berlin · TrueDOP20RGBI Sommer 2025](https://gdi.berlin.de/geonetwork/geonetwork/api/records/488857c4-d13f-410e-bf3b-569ca73af5d2)
+`truedop_tiles.py` liest die Inventur des Rust-Imports für Sommer 2025 (`TrueDOP`) oder 2026 (`TrueDOP2026`) und ergänzt die Prüfsummen der fertig geladenen regionalen ZIP-Archive. Für jedes gelistete JP2 prüft es die Blattschnittkoordinaten, die 20-cm-Pixel und EPSG:25833 getrennt anhand des eingebetteten GMLJP2 und GeoJP2. Fehlende oder für den Prüflauf ausgelassene Archive stehen im Index. Der Anbieter gibt für die Luftbilder eine Lagegenauigkeit von ±0,4 m an. [Geoportal Berlin · TrueDOP20RGBI 2026](https://gdi.berlin.de/data/truedop_2026/atom/0.atom)
 
 ```bash
 python3 tools/dayz_terrain/photoreal/truedop_tiles.py index \

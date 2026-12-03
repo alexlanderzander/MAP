@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
-use std::fs::{self, File};
-use std::io::{BufReader, Read};
+use std::fs::{self, File, OpenOptions};
+use std::io::{BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -20,6 +20,7 @@ struct Atom {
     endpoint: &'static str,
     tile_width: Option<f64>,
     license: &'static str,
+    regions: &'static [&'static str],
 }
 
 const ARCHIVES: &[Atom] = &[
@@ -28,24 +29,49 @@ const ARCHIVES: &[Atom] = &[
         endpoint: "a_lod2",
         tile_width: Some(1000.0),
         license: LICENSE,
+        regions: &[],
     },
     Atom {
         name: "DGM1",
         endpoint: "dgm1",
         tile_width: Some(2000.0),
         license: LICENSE,
+        regions: &[],
     },
     Atom {
         name: "bDOM",
         endpoint: "bdom",
         tile_width: Some(2000.0),
         license: LICENSE,
+        regions: &[],
     },
     Atom {
         name: "TrueDOP",
         endpoint: "truedop_2025_sommer",
         tile_width: None,
         license: LICENSE,
+        regions: &[],
+    },
+];
+
+const REGIONAL_ARCHIVES: &[Atom] = &[
+    Atom {
+        name: "TrueDOP2026",
+        endpoint: "truedop_2026",
+        tile_width: None,
+        license: LICENSE,
+        regions: &[
+            "Mitte", "Nord", "Nordost", "Nordwest", "Ost", "Süd", "Südost", "Südwest", "West",
+        ],
+    },
+    Atom {
+        name: "ALS",
+        endpoint: "a_als",
+        tile_width: None,
+        license: LICENSE,
+        regions: &[
+            "Mitte", "Nord", "Nordost", "Nordwest", "Ost", "Sued", "Suedost", "Suedwest", "West",
+        ],
     },
 ];
 
@@ -64,9 +90,51 @@ const FEATURES: &[(&str, &str, &str)] = &[
     ("park_trees", "baumbestand", "anlagenbaeume"),
 ];
 
+const ADDITIONAL_FEATURES: &[(&str, &str, &str)] = &[
+    ("road_curbs", "strassenbefahrung", "bd_bordstein"),
+    (
+        "road_tram_tracks",
+        "strassenbefahrung",
+        "bz_gleiskoerper_strab",
+    ),
+    (
+        "road_clearances",
+        "strassenbefahrung",
+        "al_durchfahrtshoehe",
+    ),
+    (
+        "urban_structure_2024",
+        "ua_stadtstruktur",
+        "b_stadtstruktur_differenziert_2024",
+    ),
+    (
+        "building_age",
+        "ua_gebaeudealter",
+        "ua_gebaeudealter_baualter",
+    ),
+    ("building_heights", "ua_gebaeudehoehen", "gebaeudehoehen"),
+    (
+        "water_depth_lines",
+        "morphologie_gewaesser",
+        "morphologie_gewaesser_li",
+    ),
+    (
+        "water_depth_areas",
+        "morphologie_gewaesser",
+        "morphologie_gewaesser_pol",
+    ),
+    ("water_bank_structure", "ua_gewaesserstrukturguete", "seen"),
+];
+
 pub fn is_source(name: &str) -> bool {
-    ARCHIVES.iter().any(|source| source.name == name)
-        || FEATURES.iter().any(|source| source.0 == name)
+    ARCHIVES
+        .iter()
+        .chain(REGIONAL_ARCHIVES)
+        .any(|source| source.name == name)
+        || FEATURES
+            .iter()
+            .chain(ADDITIONAL_FEATURES)
+            .any(|source| source.0 == name)
 }
 
 #[derive(Deserialize, Serialize)]
@@ -125,6 +193,25 @@ fn encode_url(url: &str) -> String {
     encoded
 }
 
+fn curl() -> Command {
+    let mut command = Command::new("curl");
+    command.args([
+        "--fail",
+        "--silent",
+        "--show-error",
+        "--location",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--connect-timeout",
+        "15",
+        "--user-agent",
+        "Riffy Berlin geodata importer",
+    ]);
+    command
+}
+
 fn download(path: &Path, url: &str, validate: impl Fn(&Path) -> Result<()>) -> Result<()> {
     if path.exists() {
         validate(path).with_context(|| format!("Invalid cached {}", path.display()))?;
@@ -133,25 +220,13 @@ fn download(path: &Path, url: &str, validate: impl Fn(&Path) -> Result<()>) -> R
     fs::create_dir_all(path.parent().context("Download has no parent")?)?;
     let tmp = path.with_extension(format!("part.{}", std::process::id()));
     let result = (|| {
-        let status = Command::new("curl")
+        let status = curl()
             .args([
-                "--fail",
-                "--silent",
-                "--show-error",
-                "--location",
-                "--proto",
-                "=https",
-                "--proto-redir",
-                "=https",
-                "--connect-timeout",
-                "15",
                 "--max-time",
                 "1800",
                 "--retry",
                 "2",
                 "--retry-all-errors",
-                "--user-agent",
-                "Riffy Berlin geodata importer",
                 "--output",
             ])
             .arg(&tmp)
@@ -211,6 +286,168 @@ fn validate_zip(path: &Path) -> Result<()> {
     Ok(())
 }
 
+fn validate_regional_zip(path: &Path) -> Result<()> {
+    validate_zip(path)?;
+    let mut file = File::open(path)?;
+    // The end-of-central-directory record (also present in ZIP64) is at most
+    // 22 bytes plus a 65535-byte archive comment from the end of the file.
+    let count = file.metadata()?.len().min(22 + u64::from(u16::MAX)) as usize;
+    let mut tail = vec![0; count];
+    file.seek(SeekFrom::End(-(count as i64)))?;
+    file.read_exact(&mut tail)?;
+    ensure!(
+        tail.windows(22).enumerate().any(|(i, entry)| {
+            &entry[..4] == b"PK\x05\x06"
+                && i + 22 + usize::from(u16::from_le_bytes([entry[20], entry[21]])) == count
+        }),
+        "ZIP is missing its end-of-central-directory record"
+    );
+    Ok(())
+}
+
+#[derive(Deserialize, PartialEq, Serialize)]
+struct RemoteArchive {
+    url: String,
+    length: u64,
+    etag: String,
+}
+
+fn archive_headers(url: &str, response: &str) -> Result<RemoteArchive> {
+    let final_response = response
+        .rsplit("\r\n\r\n")
+        .find(|response| response.starts_with("HTTP/"))
+        .context("No final HTTP headers")?;
+    let mut headers = final_response.lines();
+    ensure!(
+        headers
+            .next()
+            .and_then(|line| line.split_whitespace().nth(1))
+            == Some("200"),
+        "HEAD did not return HTTP 200"
+    );
+    let fields: BTreeMap<_, _> = headers
+        .filter_map(|line| line.split_once(':'))
+        .map(|(key, value)| (key.to_ascii_lowercase(), value.trim()))
+        .collect();
+    let length = fields
+        .get("content-length")
+        .and_then(|value| value.parse::<u64>().ok())
+        .filter(|length| *length > 0)
+        .context("Missing archive Content-Length")?;
+    let etag = fields
+        .get("etag")
+        .filter(|value| value.len() > 2 && value.starts_with('"') && value.ends_with('"'))
+        .context("Missing strong archive ETag")?;
+    ensure!(
+        fields.get("accept-ranges") == Some(&"bytes"),
+        "Archive does not support byte ranges"
+    );
+    Ok(RemoteArchive {
+        url: url.into(),
+        length,
+        etag: (*etag).into(),
+    })
+}
+
+fn archive_resume_offset(part: &Path, length: u64) -> Result<u64> {
+    let mut file = match File::open(part) {
+        Ok(file) => file,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(0),
+        Err(error) => return Err(error.into()),
+    };
+    let offset = file.metadata()?.len();
+    let mut prefix = [0; 4];
+    let count = offset.min(4) as usize;
+    file.read_exact(&mut prefix[..count])?;
+    drop(file);
+    if offset <= length
+        && prefix[..count] == b"PK\x03\x04"[..count]
+        && (offset < length || validate_regional_zip(part).is_ok())
+    {
+        return Ok(offset);
+    }
+    // A provider can return an HTTP 200 error page. Never append ZIP bytes to
+    // that response, or keep retrying a complete part with an invalid trailer.
+    eprintln!("Discarding invalid partial archive {}", part.display());
+    fs::remove_file(part)?;
+    Ok(0)
+}
+
+fn download_regional(path: &Path, url: &str) -> Result<()> {
+    if path.exists() {
+        return validate_regional_zip(path)
+            .with_context(|| format!("Invalid cached {}", path.display()));
+    }
+    fs::create_dir_all(path.parent().context("Download has no parent")?)?;
+    let lock = OpenOptions::new()
+        .create(true)
+        .truncate(false)
+        .write(true)
+        .open(path.with_extension("zip.lock"))?;
+    lock.try_lock()
+        .with_context(|| format!("Another process is downloading {}", path.display()))?;
+    if path.exists() {
+        return validate_regional_zip(path)
+            .with_context(|| format!("Invalid cached {}", path.display()));
+    }
+    let part = path.with_extension("zip.part");
+    let state = path.with_extension("zip.resume.json");
+    let encoded = encode_url(url);
+    let head = curl()
+        .args(["--head", "--max-time", "45"])
+        .arg(&encoded)
+        .output()?;
+    ensure!(
+        head.status.success(),
+        "HEAD failed for {url}: {}",
+        String::from_utf8_lossy(&head.stderr)
+    );
+    let remote = archive_headers(url, std::str::from_utf8(&head.stdout)?)?;
+    let old = read_json::<RemoteArchive>(&state).ok();
+    if old.as_ref() != Some(&remote) {
+        if part.exists() {
+            fs::remove_file(&part)?;
+        }
+        let tmp = state.with_extension(format!("tmp.{}", std::process::id()));
+        write_json(&tmp, &remote)?;
+        fs::rename(&tmp, &state)?;
+    }
+    let offset = archive_resume_offset(&part, remote.length)?;
+    if offset < remote.length {
+        let mut command = curl();
+        // If-Match protects both full and resumed transfers from a source change
+        // since HEAD. Do not retry internally against an already-grown partial.
+        let status = command
+            .args([
+                "--continue-at",
+                "-",
+                "--speed-limit",
+                "16384",
+                "--speed-time",
+                "90",
+                "--header",
+            ])
+            .arg(format!("If-Match: {}", remote.etag))
+            .arg("--output")
+            .arg(&part)
+            .arg(&encoded)
+            .status()?;
+        ensure!(
+            status.success(),
+            "Download interrupted, partial retained at {}",
+            part.display()
+        );
+    }
+    ensure!(
+        fs::metadata(&part)?.len() == remote.length,
+        "Archive length differs from HEAD: {url}"
+    );
+    validate_regional_zip(&part).with_context(|| format!("Checking {url}"))?;
+    fs::rename(&part, path)?;
+    fs::remove_file(&state)?;
+    Ok(())
+}
+
 fn atom(root: &Path, bounds: Bounds, def: &Atom, fetch: bool) -> Result<Source> {
     let base = format!("{ROOT}data/{}/atom/", def.endpoint);
     let url = format!("{base}0.atom");
@@ -254,16 +491,38 @@ fn atom(root: &Path, bounds: Bounds, def: &Atom, fetch: bool) -> Result<Source> 
         "No {} files intersect the requested extent",
         def.name
     );
+    let regional = !def.regions.is_empty();
+    if regional {
+        let expected: BTreeSet<_> = def
+            .regions
+            .iter()
+            .map(|name| format!("{name}.zip"))
+            .collect();
+        let found: BTreeSet<_> = names.keys().copied().collect();
+        ensure!(
+            found
+                .iter()
+                .copied()
+                .eq(expected.iter().map(String::as_str)),
+            "Regional archive roster changed for {}",
+            def.name
+        );
+    }
     let download_one = |(name, href): (&str, &str)| -> Result<Artifact> {
         let relative = format!("{}/{name}", def.name);
         if fetch {
-            download(&file_in(root, &relative)?, href, validate_zip)?;
+            let path = file_in(root, &relative)?;
+            if regional {
+                download_regional(&path, href)?;
+            } else {
+                download(&path, href, validate_zip)?;
+            }
         }
         record(root, relative, href.into(), None)
     };
     let mut files = Vec::with_capacity(names.len());
     let entries: Vec<_> = names.into_iter().collect();
-    if fetch {
+    if fetch && !regional {
         for (index, group) in entries.chunks(32).enumerate() {
             let stride = group.len().div_ceil(4);
             let batch = std::thread::scope(|scope| {
@@ -293,10 +552,12 @@ fn atom(root: &Path, bounds: Bounds, def: &Atom, fetch: bool) -> Result<Source> 
             );
         }
     } else {
-        files = entries
-            .into_iter()
-            .map(download_one)
-            .collect::<Result<_>>()?;
+        for entry in entries {
+            if fetch {
+                eprintln!("{}: fetching {}", def.name, entry.0);
+            }
+            files.push(download_one(entry)?);
+        }
     }
     Ok(Source {
         license: def.license.into(),
@@ -310,10 +571,15 @@ fn atom(root: &Path, bounds: Bounds, def: &Atom, fetch: bool) -> Result<Source> 
 
 pub fn feature_page(path: &Path) -> Result<Value> {
     let page: Value = read_json(path)?;
+    let features = page["features"]
+        .as_array()
+        .context("Expected WFS features array")?;
+    // GeoServer omits the CRS when there are exactly zero matched features.
+    let empty_page =
+        features.is_empty() && page["numberMatched"].as_u64() == Some(0) && page["crs"].is_null();
     ensure!(
         page["type"] == "FeatureCollection"
-            && page["crs"]["properties"]["name"] == WFS_CRS
-            && page["features"].is_array(),
+            && (page["crs"]["properties"]["name"] == WFS_CRS || empty_page),
         "Unexpected WFS data or output CRS: {}",
         path.display()
     );
@@ -397,12 +663,20 @@ pub fn collect(root: &Path, bounds: Bounds, selection: &BTreeSet<&str>, fetch: b
     ));
     let tmp = manifest.with_extension(format!("part.{}", std::process::id()));
     let mut sources = BTreeMap::new();
-    for def in ARCHIVES.iter().filter(|source| chosen(source.name)) {
+    for def in ARCHIVES.iter().filter(|source| chosen(source.name)).chain(
+        REGIONAL_ARCHIVES
+            .iter()
+            .filter(|source| selection.contains(source.name)),
+    ) {
         let data = atom(root, bounds, def, fetch)?;
         eprintln!("{}: {} source archives", def.name, data.artifacts.len());
         sources.insert(def.name.to_string(), data);
     }
-    for &(id, service, layer) in FEATURES.iter().filter(|source| chosen(source.0)) {
+    for &(id, service, layer) in FEATURES.iter().filter(|source| chosen(source.0)).chain(
+        ADDITIONAL_FEATURES
+            .iter()
+            .filter(|source| selection.contains(source.0)),
+    ) {
         let data = wfs(root, bounds, id, service, layer, fetch)?;
         if let Some(count) = data.expected_features {
             eprintln!("{id}: {count} features");
@@ -497,4 +771,48 @@ pub fn verify(path: &Path) -> Result<()> {
         path.display()
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn final_archive_response_binds_resume_to_a_strong_validator() {
+        let headers = concat!(
+            "HTTP/1.1 302 Found\r\ncontent-length: 9\r\netag: \"old\"\r\n\r\n",
+            "HTTP/2 200\r\nContent-Length: 59620421462\r\nETag: \"current\"\r\nAccept-Ranges: bytes\r\n\r\n",
+        );
+        let archive = archive_headers("https://example.test/large.zip", headers).unwrap();
+        assert_eq!(archive.length, 59_620_421_462);
+        assert_eq!(archive.etag, "\"current\"");
+        assert!(archive_headers(
+            "https://example.test",
+            &headers.replace("\"current\"", "W/\"current\"")
+        )
+        .is_err());
+        assert!(archive_headers(
+            "https://example.test",
+            &headers.replace("Accept-Ranges: bytes", "Accept-Ranges: none")
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn archive_resume_discards_http_error_bodies_and_keeps_zip_prefixes() -> Result<()> {
+        let root = std::env::temp_dir().join(format!("riffy-fetch-resume-{}", std::process::id()));
+        fs::create_dir(&root)?;
+        let part = root.join("archive.zip.part");
+        let expected = 600;
+        fs::write(&part, b"PK\x03\x04still downloading")?;
+        assert_eq!(archive_resume_offset(&part, expected)?, 21);
+        fs::write(&part, b"<html>Request Rejected</html>")?;
+        assert_eq!(archive_resume_offset(&part, expected)?, 0);
+        assert!(!part.exists());
+        fs::write(&part, b"PK\x03\x04")?;
+        assert_eq!(archive_resume_offset(&part, 4)?, 0);
+        assert!(!part.exists());
+        fs::remove_dir(&root)?;
+        Ok(())
+    }
 }

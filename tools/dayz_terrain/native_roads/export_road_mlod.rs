@@ -16,10 +16,12 @@ const WORLD_ORIGIN: [f64; 2] = [368_000., 5_796_000.];
 const WORLD_METRES: f64 = 49_152.;
 const TILE_METRES: f64 = 96.;
 const ROAD_OFFSET_M: f64 = 0.045;
+const DETAIL_OFFSET_M: f64 = 0.075;
 const GEOMETRY: f32 = 1e13;
 const ROADWAY: f32 = 3e15;
 const ROADWAY_TEXTURE: &str = r"dz\surfaces\data\roadway\concrete_ext.paa";
 const MODEL_PREFIX: &str = "riffy/berlinfull/models/streets";
+const DETAIL_MODEL_PREFIX: &str = "riffy/berlinfull/models/street_details";
 
 #[derive(Clone, Copy, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -27,6 +29,8 @@ enum Kind {
     Carriageway,
     Cycleway,
     Sidewalk,
+    Curb,
+    Tram,
 }
 
 impl Kind {
@@ -35,6 +39,8 @@ impl Kind {
             Self::Carriageway => "carriageway",
             Self::Cycleway => "cycleway",
             Self::Sidewalk => "sidewalk",
+            Self::Curb => "curb",
+            Self::Tram => "tram",
         }
     }
 
@@ -43,7 +49,13 @@ impl Kind {
             Self::Carriageway => "#(argb,8,8,3)color(0.18,0.19,0.19,1,co)",
             Self::Cycleway => "#(argb,8,8,3)color(0.33,0.20,0.17,1,co)",
             Self::Sidewalk => "#(argb,8,8,3)color(0.48,0.47,0.44,1,co)",
+            Self::Curb => "#(argb,8,8,3)color(0.62,0.61,0.58,1,co)",
+            Self::Tram => "#(argb,8,8,3)color(0.30,0.26,0.23,1,co)",
         }
+    }
+
+    fn is_detail(self) -> bool {
+        matches!(self, Self::Curb | Self::Tram)
     }
 }
 
@@ -57,6 +69,7 @@ struct Survey {
     terrain_sha256: String,
     surface_offset_m: f64,
     bridge_landing: Option<serde_json::Value>,
+    physics: Option<String>,
     tiles: Vec<Tile>,
 }
 
@@ -309,41 +322,53 @@ impl Surface {
 
     fn mlod(&self, tile: &Tile) -> P3D {
         let mut render = self.surface_lod(tile, 0., tile.kind.texture());
-        render.taggs.extend([
-            property("class", "road"),
-            property("map", "road"),
-            property("lodnoshadow", "1"),
-        ]);
         let mut geometry = LOD::new(GEOMETRY);
-        geometry.taggs.extend([
-            property("class", "road"),
-            property("map", "road"),
-            property("autocenter", "0"),
-            property("damage", "no"),
-        ]);
-        let roadway = self.surface_lod(tile, ROADWAY, ROADWAY_TEXTURE);
+        if !tile.kind.is_detail() {
+            render
+                .taggs
+                .extend([property("class", "road"), property("map", "road")]);
+            geometry
+                .taggs
+                .extend([property("class", "road"), property("map", "road")]);
+        }
+        render.taggs.push(property("lodnoshadow", "1"));
+        geometry
+            .taggs
+            .extend([property("autocenter", "0"), property("damage", "no")]);
         let mut model = P3D::new(0x101);
-        model.lods.extend([render, geometry, roadway]);
+        model.lods.extend([render, geometry]);
+        if !tile.kind.is_detail() {
+            model
+                .lods
+                .push(self.surface_lod(tile, ROADWAY, ROADWAY_TEXTURE));
+        }
         model
     }
 
     fn verify(&self, tile: &Tile, model: &P3D) -> Result<()> {
+        let detail = tile.kind.is_detail();
+        let expected_lods: &[f32] = if detail {
+            &[0., GEOMETRY]
+        } else {
+            &[0., GEOMETRY, ROADWAY]
+        };
         ensure!(
             model.version == 0x101
                 && model
                     .lods
                     .iter()
                     .map(|lod| lod.resolution)
-                    .eq([0., GEOMETRY, ROADWAY]),
-            "Road model lost its render, Geometry or Roadway LOD"
+                    .eq(expected_lods.iter().copied()),
+            "Street model has unexpected LOD membership"
         );
         for index in [0, 1] {
             let props = model.lods[index].properties();
             ensure!(
                 ["class", "map"].iter().all(|key| props
                     .iter()
-                    .any(|(name, value)| name == key && value == "road")),
-                "MLOD lost the stock road properties"
+                    .any(|(name, value)| name == key && value == "road")
+                    != detail),
+                "MLOD road properties do not match its rendering or Roadway role"
             );
         }
         let geometry = &model.lods[1];
@@ -357,7 +382,9 @@ impl Surface {
                     .any(|(key, value)| key == "autocenter" && value == "0"),
             "Road Geometry added rigid collision or lost the surveyed model origin"
         );
-        for (index, texture) in [(0, tile.kind.texture()), (2, ROADWAY_TEXTURE)] {
+        for (index, texture) in std::iter::once((0, tile.kind.texture()))
+            .chain((!detail).then_some((2, ROADWAY_TEXTURE)))
+        {
             let lod = &model.lods[index];
             ensure!(
                 lod.points
@@ -399,12 +426,26 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
     let source_sha = sha(&bytes);
     let mut survey: Survey = serde_json::from_slice(&bytes)?;
     drop(bytes);
+    let detail = survey.format == "berlin-terrain-street-details-1";
+    let expected_offset = if detail {
+        DETAIL_OFFSET_M
+    } else {
+        ROAD_OFFSET_M
+    };
+    let prefix = if detail {
+        DETAIL_MODEL_PREFIX
+    } else {
+        MODEL_PREFIX
+    };
     ensure!(
-        survey.format == "berlin-terrain-street-meshes-1"
+        (detail || survey.format == "berlin-terrain-street-meshes-1")
             && survey.world == "berlinfull"
             && survey.horizontal_crs == "EPSG:25833"
             && survey.vertical_crs == "DHHN2016"
-            && survey.surface_offset_m == ROAD_OFFSET_M
+            && survey.surface_offset_m == expected_offset
+            && (!detail
+                || (survey.physics.as_deref() == Some("visual_only")
+                    && survey.bridge_landing.is_none()))
             && valid_sha(&survey.terrain_sha256)
             && !survey.tiles.is_empty(),
         "Invalid surveyed road source metadata"
@@ -418,12 +459,16 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
     let mut evidence = Vec::with_capacity(survey.tiles.len());
     for tile in survey.tiles {
         ensure!(
+            tile.kind.is_detail() == detail,
+            "Street mesh role differs from its manifest"
+        );
+        ensure!(
             tile.elevation_source.is_some() == corrected.contains(&tile.name),
             "Road elevations do not match the measured approach record: {}",
             tile.name
         );
         let surface = Surface::prepare(&tile).with_context(|| tile.name.clone())?;
-        let model = format!("{MODEL_PREFIX}/{}.p3d", tile.name);
+        let model = format!("{prefix}/{}.p3d", tile.name);
         let filename = format!("models/{}.p3d", tile.name);
         let path = out.join(&filename);
         surface.mlod(&tile).write(&mut File::create_new(&path)?)?;
@@ -450,12 +495,19 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
     }
     placements.flush()?;
     let mut manifest = json!({
-        "format": "berlin-street-native-mlod-1", "status": "mlod_source_readback_only",
+        "format": if detail { "berlin-street-detail-native-mlod-1" } else { "berlin-street-native-mlod-1" },
+        "status": "mlod_source_readback_only",
         "world": survey.world, "sourceManifestSha256": source_sha,
         "terrainSha256": survey.terrain_sha256, "surfaceOffsetM": survey.surface_offset_m,
-        "modelPrefix": MODEL_PREFIX, "roadwayTexture": ROADWAY_TEXTURE,
-        "lods": ["Resolution 0", "Geometry", "Roadway"], "tiles": evidence,
+        "modelPrefix": prefix, "tiles": evidence,
     });
+    if detail {
+        manifest["physics"] = json!("visual_only");
+        manifest["lods"] = json!(["Resolution 0", "Geometry (empty)"]);
+    } else {
+        manifest["roadwayTexture"] = json!(ROADWAY_TEXTURE);
+        manifest["lods"] = json!(["Resolution 0", "Geometry", "Roadway"]);
+    }
     if let Some(landing) = survey.bridge_landing {
         manifest["bridgeLanding"] = landing;
     }
@@ -523,6 +575,25 @@ mod tests {
         surface.verify(&tile, &parsed)?;
         parsed.lods[2].faces[0].texture.clear();
         assert!(surface.verify(&tile, &parsed).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn visual_details_preserve_the_origin_without_roadway() -> Result<()> {
+        for kind in [Kind::Curb, Kind::Tram] {
+            let mut tile = sloped();
+            tile.kind = kind;
+            tile.name = format!("berlin_road_{}_0002_0001", kind.name());
+            let surface = Surface::prepare(&tile)?;
+            let mut bytes = Vec::new();
+            surface.mlod(&tile).write(&mut bytes)?;
+            let mut model = P3D::read(&mut bytes.as_slice())?;
+            surface.verify(&tile, &model)?;
+            assert_eq!(model.lods.len(), 2);
+            assert!(model.lods[1].points.is_empty());
+            model.lods.push(LOD::new(ROADWAY));
+            assert!(surface.verify(&tile, &model).is_err());
+        }
         Ok(())
     }
 

@@ -271,7 +271,7 @@ def surface_layers(sources, features_for, scope, wet, bridge, *, carriageway_hol
         }
 
 
-def tile_mesh(footprint, ground, kind, row, column, left, bottom, omitted_faces=None):
+def tile_mesh(footprint, ground, kind, row, column, left, bottom, omitted_faces=None, *, offset=OFFSET):
     anchor_e, anchor_n = left + TILE / 2, bottom + TILE / 2
     anchor_h = ground.height(anchor_e, anchor_n)
     anchor = [anchor_e, anchor_n, anchor_h]
@@ -286,9 +286,9 @@ def tile_mesh(footprint, ground, kind, row, column, left, bottom, omitted_faces=
                 if omitted_faces is not None:
                     omitted_faces.append(triangle)
                 continue
-            elevations = [ground.height(e, n) + OFFSET for e, n in coordinates]
+            elevations = [ground.height(e, n) + offset for e, n in coordinates]
             e, n = triangle.centroid.coords[0]
-            height_errors.append(abs(sum(elevations) / 3 - ground.height(e, n) - OFFSET))
+            height_errors.append(abs(sum(elevations) / 3 - ground.height(e, n) - offset))
             triangles.append((triangle, coordinates))
     if not triangles:
         return None, footprint.area
@@ -311,7 +311,7 @@ def tile_mesh(footprint, ground, kind, row, column, left, bottom, omitted_faces=
         "kind": kind,
         "originUtm": anchor,
         "dayzXYZ": [anchor_e - FRAME[0], anchor_h, anchor_n - FRAME[1]],
-        "vertices": [[e - anchor_e, n - anchor_n, ground.height(e, n) + OFFSET - anchor_h]
+        "vertices": [[e - anchor_e, n - anchor_n, ground.height(e, n) + offset - anchor_h]
                      for e, n in vertex_keys],
         "faces": [[indices[point] for point in points] for _, points in triangles],
         "sourceAreaM2": footprint.area,
@@ -320,7 +320,7 @@ def tile_mesh(footprint, ground, kind, row, column, left, bottom, omitted_faces=
     }, skipped
 
 
-def tessellate(geometry, ground, kind, omitted_faces=None):
+def tessellate(geometry, ground, kind, omitted_faces=None, *, offset=OFFSET):
     if geometry.is_empty:
         return [], 0.
     west, south, east, north = geometry.bounds
@@ -333,7 +333,7 @@ def tessellate(geometry, ground, kind, omitted_faces=None):
             piece = geometry.intersection(box(left, bottom, left + TILE, bottom + TILE))
             if piece.area <= 0.:
                 continue
-            result, skipped = tile_mesh(piece, ground, kind, row, column, left, bottom, omitted_faces)
+            result, skipped = tile_mesh(piece, ground, kind, row, column, left, bottom, omitted_faces, offset=offset)
             omitted += skipped
             if result is not None:
                 tiles.append(result)

@@ -41,3 +41,15 @@ Kopiere den Inhalt von `BerlinWaterProbe.c` einmalig oberhalb von `void main()` 
 ```
 
 Wasserfläche und Achse © OpenStreetMap contributors, ODbL 1.0. Höhendaten © GeoBasis-DE/LGB, dl-de/by-2-0, und © Geoportal Berlin, dl-de/zero-2-0. Kartenabgleich auf Grundlage von WSV/ELWIS. Die Prüfpositionen sind für DayZ abgeleitet. [Geofabrik · Berliner Extrakt](https://download.geofabrik.de/europe/germany/berlin.html) · [Höhenquellen für Berlin](../../../Documentation~/DAYZ_BERLIN.md) · [GeoNutzV](https://www.gesetze-im-internet.de/geonutzv/__3.html)
+
+## Quellen für die Wannsee-Erweiterung
+
+`stage_wannsee_surfaces.rs` übernimmt die geprüften Quellen aus `plan_wannsee_static_extension.py` für die editierbare Havel-26-Welt. Der Helfer bindet das Ergebnis an die Prüfsumme der Ziel-WRP und an die Übereinstimmung von Gelände und Materialien mit dem bisherigen Havel-25-Wassertest. Er schreibt `candidate-placements.tsv` und `surface-manifest.json` in einen neuen Ordner. Der Exporter `export_surface_mlod.rs` liest denselben Ordner für die Uferflächen und prüft die editierbaren P3D-Dateien beim Rücklesen.
+
+```bash
+stage_wannsee_surfaces "$VERIFIED_PREVIEW" "$HAVEL26_WRP" \
+  "$SIGNED_PILOT_AUDIT" "$SURFACE_SOURCE"
+export_surface_mlod "$SURFACE_SOURCE" "$EDITABLE_MODELS"
+```
+
+Der Havel-26-Quelltest ergab 24 Platzierungen für DayZ-Wasserobjekte und 13 editierbare Ufermodelle mit 147 Dreiecken. Die zusätzlich abgedeckten 42.331 m² liegen innerhalb der amtlichen Wasserflächen und der Tiefenklassen mit positiver Untergrenze. Der geprüfte Pilot blieb ohne Flächenüberlappung erhalten. Vor einem Spieltest müssen die Modelle binarisiert und die Kandidaten in eine neue WRP übernommen werden. Schwimmen und die Uferübergänge werden im Spiel geprüft.

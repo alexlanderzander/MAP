@@ -11,7 +11,33 @@ cargo build --locked --release
 ./target/release/riffy-berlin-city verify /data/berlin-cache/sources-<hash>.json
 ```
 
-Ohne Auswahl werden alle Quellen im vorhandenen 49.152-m-Kartenrahmen berücksichtigt. Die Inventur lädt nur die Metadaten der ATOM-Kataloge. `fetch` sichert auch die ZIP-Archive und paginiert die WFS-Daten. `--only` begrenzt den Abruf auf eine oder mehrere benannte Quellen. `--bounds` verwendet vier Werte in EPSG:25833 und begrenzt den Abruf anhand der räumlichen Metadaten; die TrueDOP-Bezirksarchive liegen als vollständiger Satz vor. Das Manifest enthält Quellen-URL, Lizenz, Abrufzeit, Größe und SHA-256. Die WFS-Prüfung zählt eindeutige Objekt-IDs und erkennt einen Datenwechsel während des Abrufs.
+Ohne Auswahl berücksichtigt der Abruf die bisherigen Standardquellen im vorhandenen 49.152-m-Kartenrahmen. Die Inventur lädt nur die Metadaten der ATOM-Kataloge. `fetch` sichert auch die ZIP-Archive und paginiert die WFS-Daten. `--only` wählt eine oder mehrere benannte Quellen aus. `--bounds` erwartet vier Werte in EPSG:25833 und begrenzt den Abruf anhand der räumlichen Metadaten. Die TrueDOP-Bezirksarchive werden als vollständiger Satz inventarisiert. Das Manifest enthält Quellen-URL, Lizenz, Abrufzeit, Größe und SHA-256. Die WFS-Prüfung zählt eindeutige Objekt-IDs und erkennt einen Datenwechsel während des Abrufs.
+
+### Stadtweiter Vermessungsbestand
+
+`fetch-city.sh` lädt die zusätzlichen WFS-Ebenen, TrueDOP 2026 und ALS nacheinander. Bestehende Standardaufrufe und der alte `TrueDOP`-Bestand bleiben verwendbar. Die neun TrueDOP-Archive belegen rund 20 GB, die neun vollständigen ALS-Archive rund 447 GB. Bei einem Abbruch führt derselbe Aufruf die Regionaldownloads mit denselben Quellversionen fort. Halte Archivcache und Scratch-Ausgabe getrennt. Prüfe den freien Platz für noch fehlende Archive und den nativen Build vor dem Start. [Berliner Laserscan-AToM](https://gdi.berlin.de/data/a_als/atom/0.atom) · [TrueDOP 2026](https://gdi.berlin.de/data/truedop_2026/atom/0.atom)
+
+```bash
+bash tools/dayz_terrain/city_import/fetch-city.sh "$IMPORTER" "$CACHE"
+"$IMPORTER" als-batch "$ALS_MANIFEST" "$SSD/als-evidence" "$NEW_ALS_REPORT" \
+  --bounds 388000 5816000 394000 5821000
+"$IMPORTER" district-coverage "$EXISTING_VECTOR_MANIFEST" "$ALKIS_INDEX" \
+  "$OFFICIAL_HYDROLOGY" "$DEPTH_BANDS_GPKG" "$NEW_DISTRICT_REPORT"
+"$IMPORTER" style-buildings "$NEW_VECTOR_MANIFEST" "$CITY_GEOMETRY_ROOT" \
+  "$SSD/facade-style" "$NEW_STYLE_REPORT"
+```
+
+`als-batch` liest ein LAS-Mitglied gleichzeitig aus dem jeweiligen ZIP64-Archiv. Es schreibt 1-m-Raster und Prüfbelege auf die SSD und verwendet verifizierte Raster bei Wiederholung. Die Oberfläche enthält gemischte Punktklassen oberhalb des Bodens. Baumkronen brauchen zusätzlich einen Vegetationsnachweis. Ein LAS-Raster liefert Höhenbelege, die in den jeweiligen Gelände-, Brücken- und Gebäudeschritten verwendet werden können.
+
+`district-coverage` zählt die zugrunde liegenden Gebäude-, Straßen- und Bauwerkseinträge. Die Tiefenklassen werden mit den amtlichen Wasserflächen geschnitten und über zwei versetzte Raster ausgewertet. Das ist eine flächenbezogene Schätzung. Fahrbare Strecken und Schwimmtiefen gehören in den DayZ-Test.
+
+`style-buildings` erzeugt gekennzeichnete Fassadenfarben aus dem amtlichen Stadtstrukturtyp und ergänzenden Baualtersdaten. Es bearbeitet generische Außenwandflächen der bestehenden Geometrie und erhält die restlichen Modelldaten. Der Bericht nennt den inhaltsadressierten Pfad jeder `geometry.json`. Verwende diese Datei als Eingang für den vorhandenen Rust-MLOD-Exporter. Ein unveränderter Lauf verwendet denselben Pfad. Der Modell-Bake und der Test in DayZ sind weitere Schritte. [MLOD-Exporter](../dayz_assets/native_export/README.md)
+
+Die Berliner ALS-Kachel `389_5818` am Potsdamer Platz wurde vom Originalarchiv bis zum 1-m-Raster geprüft. Aus 18.934.326 Punkten entstanden 678.951 Zellen mit gemessener Bodenhöhe, 749.817 Zellen mit erfasster Oberfläche und 453.956 Zellen mit positiver Höhe über gemessenem Boden. Für die Kombination mit Geländehöhen oder Gebäudehöhen gelten die im Rasterbeleg genannten Beobachtungsgrenzen.
+
+Im 30-km²-Prüffenster von EPSG:25833 `[388000, 5816000, 394000, 5821000]` lieferten die amtlichen WFS-Dienste 28.286 Bordsteinobjekte, 185 Tram-Gleiskörper, 1.326 Durchfahrtshöhen, 1.337 Stadtstrukturblöcke, 608 Baualtersobjekte, 52.923 Gebäudehöhen, 187 Tiefenlinien und 20 Tiefenflächen. Das sind Objektzahlen des Abrufs. Für jedes native Kartenpaket werden die tatsächlich übernommenen Modelle und Platzierungen separat ausgewiesen.
+
+Die Fassadenprobe auf `LoD2_389_5818` wählte für 398 von 540 Gebäuden eine Palette. Am Modell `berlin_debe00yy11v0000o` änderte sich der P3D-Inhalt, während Klassendefinition, Template und Platzierung im Vorher-Nachher-Export bytegleich blieben. Die Palette ist eine Rekonstruktion aus Blockmerkmalen. Für originale Fassadentexturen braucht der Kartenbau Gebäudefotos mit passender Freigabe.
 
 ## Native Platzierungen vorbereiten
 

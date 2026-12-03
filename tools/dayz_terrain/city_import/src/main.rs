@@ -6,15 +6,19 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
+mod als;
 mod canopy;
 mod ce_loot;
 mod checkpoint;
+mod district_coverage;
 mod fetch;
 mod loot;
 mod models;
 mod road_plan;
+mod survey_batch;
 mod tree_plan;
 mod trees;
+mod urban;
 mod world;
 
 const CRS: &str = "EPSG:25833";
@@ -100,6 +104,24 @@ fn main() -> Result<()> {
             fetch::collect(Path::new(cache), bounds, &sources, cmd == "fetch")
         }
         [cmd, manifest] if cmd == "verify" => fetch::verify(Path::new(manifest)),
+        [cmd, source, output] if cmd == "als-tile" => als::run(Path::new(source), Path::new(output)),
+        [cmd, source, member, output] if cmd == "als-member" => {
+            als::run_zip(Path::new(source), member, Path::new(output))
+        }
+        [cmd, manifest, cache, report, options @ ..] if cmd == "als-batch" => {
+            let (bounds, sources) = parse_fetch(options)?;
+            ensure!(sources.is_empty(), "als-batch only accepts --bounds");
+            survey_batch::export(Path::new(manifest), Path::new(cache), Path::new(report), bounds)
+        }
+        [cmd, manifest, footprints, hydrology, depths, output] if cmd == "district-coverage" => {
+            district_coverage::export(
+                Path::new(manifest), Path::new(footprints), Path::new(hydrology),
+                Path::new(depths), Path::new(output),
+            )
+        }
+        [cmd, sources, geometry, cache, report] if cmd == "style-buildings" => {
+            urban::export(Path::new(sources), Path::new(geometry), Path::new(cache), Path::new(report))
+        }
         [cmd, manifest, dgm, output] if cmd == "trees" => {
             trees::export(Path::new(manifest), Path::new(dgm), Path::new(output))
         }
@@ -158,6 +180,11 @@ fn main() -> Result<()> {
             "riffy-berlin-city inventory CACHE [--only SOURCE] [--bounds W S E N]\n",
             "riffy-berlin-city fetch CACHE [--only SOURCE] [--bounds W S E N]\n",
             "riffy-berlin-city verify MANIFEST.json\n",
+            "riffy-berlin-city als-tile SOURCE.las NEW_DIRECTORY\n",
+            "riffy-berlin-city als-member SOURCE.zip MEMBER.las NEW_DIRECTORY\n",
+            "riffy-berlin-city als-batch MANIFEST.json TILE_CACHE NEW_REPORT.json [--bounds W S E N]\n",
+            "riffy-berlin-city district-coverage SOURCE_MANIFEST.json FOOTPRINT_INDEX HYDROLOGY_DIR DEPTH_BANDS.gpkg NEW_REPORT.json\n",
+            "riffy-berlin-city style-buildings SOURCE_MANIFEST.json GEOMETRY_ROOT STYLE_CACHE NEW_REPORT.json\n",
             "riffy-berlin-city trees MANIFEST.json SOURCE.wrp NEW_TREES.tsv\n",
             "riffy-berlin-city canopy MANIFEST.json EKM_NKM SOURCE.wrp NEW_DIRECTORY\n",
             "riffy-berlin-city canopy-bulk RASTERS.json VECTORS.json OSM_COVERAGE_DIRECTORY SOURCE.wrp NEW_DIRECTORY [--buildings BUILDINGS.json] [--max-vector-blocks N] [--max-tiles N]\n",

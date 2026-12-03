@@ -19,7 +19,10 @@ from truedop_metadata import CELL, CRS, CRS_URN, HEADER_LIMIT, inspect_header
 
 
 ROOT = Path(__file__).resolve().parents[3]
-FEED_URL = "https://gdi.berlin.de/data/truedop_2025_sommer/atom/0.atom"
+PRODUCTS = {
+    "TrueDOP2026": (2026, "TrueDOP20RGBI 2026", "https://gdi.berlin.de/data/truedop_2026/atom/0.atom"),
+    "TrueDOP": (2025, "TrueDOP20RGBI Sommer 2025", "https://gdi.berlin.de/data/truedop_2025_sommer/atom/0.atom"),
+}
 LICENSE = "https://www.govdata.de/dl-de/zero-2-0"
 ATOM = "{http://www.w3.org/2005/Atom}"
 SQ_METRE_PIXELS = 5
@@ -60,10 +63,14 @@ def checked_path(root, record):
 def source_inventory(source):
     manifest = load_json(source)
     frame = load_json(ROOT / "DataSources" / "berlin_dayz_area.json")["bbox"]
-    info = manifest["sources"]["TrueDOP"]
+    key = next((name for name in PRODUCTS if name in manifest["sources"]), None)
+    if key is None:
+        raise ValueError(f"{source}: no Berlin TrueDOP source")
+    _, _, url = PRODUCTS[key]
+    info = manifest["sources"][key]
     if (manifest["version"] != 1 or manifest["crs"] != CRS or manifest["bounds"] != frame
-            or info["url"] != FEED_URL or info["license"] != LICENSE):
-        raise ValueError(f"{source}: expected the Rust source inventory for Berlin TrueDOP 2025")
+            or info["url"] != url or info["license"] != LICENSE):
+        raise ValueError(f"{source}: expected the official Rust source inventory for {key}")
     root = source.parent.resolve()
     feed, feed_sha = checked_path(root, info["catalog"])
     tree = ET.parse(feed).getroot()
@@ -72,10 +79,10 @@ def source_inventory(source):
     if (not expected or expected != {record["url"] for record in info["artifacts"]}
             or len(expected) != len(info["artifacts"])):
         raise ValueError("The source inventory must list all official regional archive links")
-    return root, frame, info, feed_sha
+    return root, frame, info, feed_sha, PRODUCTS[key]
 
 
-def archive_members(path):
+def archive_members(path, year=None):
     records = []
     seen = set()
     with ZipFile(path) as archive:
@@ -84,7 +91,7 @@ def archive_members(path):
                 raise ValueError(f"{path}: invalid or duplicate sheet {info.filename}")
             seen.add(info.filename)
             with archive.open(info) as file:
-                proof = inspect_header(info.filename, file.read(HEADER_LIMIT))
+                proof = inspect_header(info.filename, file.read(HEADER_LIMIT), year)
             records.append({**proof, "name": info.filename, "size": info.file_size,
                             "compressedSize": info.compress_size, "crc32": f"{info.CRC:08x}"})
     if not records:
@@ -97,14 +104,14 @@ def archive_stamp(path):
     return [stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
 
 
-def archive_record(root, record, receipts):
+def archive_record(root, record, receipts, year=None):
     path = (root / record["path"]).resolve()
     if not path.is_relative_to(root):
         raise ValueError(f"{path}: source path leaves the archive cache")
     stamp = archive_stamp(path)
     if record.get("size") is not None and stamp[2] != record["size"]:
         raise ValueError(f"{path}: source size changed")
-    identity = {"archive": record["path"], "url": record["url"], "stat": stamp,
+    identity = {"archive": record["path"], "url": record["url"], "stat": stamp, "year": year,
                 "algorithm": [digest(Path(__file__)), digest(Path(inspect_header.__code__.co_filename))]}
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     receipt = receipts / f"{key}.json" if receipts else None
@@ -117,7 +124,7 @@ def archive_record(root, record, receipts):
     if result is None:
         _, sha = checked_path(root, record)
         result = {"path": record["path"], "url": record["url"], "sha256": sha,
-                  "size": stamp[2], "members": archive_members(path)}
+                  "size": stamp[2], "members": archive_members(path, year)}
     if archive_stamp(path) != stamp or (record.get("sha256") and result["sha256"] != record["sha256"]):
         raise ValueError(f"{path}: source archive changed")
     if receipt and not receipt.exists():
@@ -133,7 +140,7 @@ def archive_record(root, record, receipts):
 
 
 def export_index(source, selected, out, receipts=None):
-    root, frame, inventory, feed_sha = source_inventory(source)
+    root, frame, inventory, feed_sha, (year, product, feed_url) = source_inventory(source)
     archives, missing, omitted = [], [], []
     names = {Path(record["path"]).name for record in inventory["artifacts"]}
     if not set(selected) <= names:
@@ -147,7 +154,7 @@ def export_index(source, selected, out, receipts=None):
         if not (root / record["path"]).is_file():
             missing.append(name)
             continue
-        archive = archive_record(root, record, receipts)
+        archive = archive_record(root, record, receipts, year)
         for item in archive["members"]:
             tile = tuple(item["boundsUtm"])
             if tile in covered:
@@ -155,7 +162,7 @@ def export_index(source, selected, out, receipts=None):
             covered.add(tile)
         archives.append(archive)
     write_json(out, {"format": TILE_FORMAT, "crs": CRS, "world": "berlinfull", "frameUtm": frame,
-                     "license": LICENSE, "product": "TrueDOP20RGBI Sommer 2025", "feedUrl": FEED_URL,
+                     "license": LICENSE, "product": product, "feedUrl": feed_url,
                      "sourceInventorySha256": digest(source), "feedSha256": feed_sha,
                      "archives": archives, "missingArchives": sorted(missing),
                      "notIndexedArchives": sorted(omitted), "verifiedSheetHeaders": len(covered)})
@@ -270,7 +277,7 @@ def worldfile(path, bounds, spacing):
 def export_crop(source, index_path, districts, bounds, out, decoder):
     import numpy as np
 
-    root, frame, _, feed_sha = source_inventory(source)
+    root, frame, _, feed_sha, _ = source_inventory(source)
     index = load_json(index_path)
     if (index["format"] != TILE_FORMAT or index["frameUtm"] != frame or index["crs"] != CRS
             or index["sourceInventorySha256"] != digest(source) or index["feedSha256"] != feed_sha):

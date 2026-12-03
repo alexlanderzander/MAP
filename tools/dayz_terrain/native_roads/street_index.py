@@ -19,10 +19,15 @@ FRAME = (368_000, 5_796_000, 417_152, 5_845_152)
 TILE = 96
 BLOCK = 10 * TILE
 FORMAT = "berlin-street-index-1"
+DETAIL_FORMAT = "berlin-street-detail-index-1"
 LAYERS = (
     ("carriageway", "road_carriageways"),
     ("cycleway", "road_cycleways"),
     ("sidewalk", "road_sidewalks"),
+)
+DETAIL_LAYERS = (
+    ("curb", "road_curbs"),
+    ("tram", "road_tram_tracks"),
 )
 
 
@@ -34,7 +39,7 @@ def block_bounds(row, column):
     return left, bottom, min(left + BLOCK, east), min(bottom + BLOCK, north)
 
 
-def source_receipts(manifests):
+def source_receipts(manifests, layers=LAYERS):
     sources = {}
     scope = None
     for path in manifests:
@@ -48,13 +53,14 @@ def source_receipts(manifests):
             raise ValueError("Every street survey receipt must cover the same window")
         scope = bounds
         digest = sha256(path)
-        for _, name in LAYERS:
+        for _, name in layers:
             if name in data["sources"]:
                 if name in sources:
                     raise ValueError(f"Multiple street survey receipts supply {name}")
                 sources[name] = (path.resolve().parent, data["sources"][name], digest)
-    if len(sources) != len(LAYERS):
-        raise ValueError("The index needs exactly one carriageway, cycleway and sidewalk receipt")
+    if len(sources) != len(layers):
+        names = ", ".join(name for _, name in layers)
+        raise ValueError(f"The index needs exactly one receipt for each layer: {names}")
     return scope, sources
 
 
@@ -68,13 +74,14 @@ def verify_coverage(db, count):
         raise ValueError("Street feature database failed its spatial or coverage check")
 
 
-def build(manifests, output):
-    scope, sources = source_receipts(manifests)
+def build(manifests, output, *, details_only=False):
+    layers = DETAIL_LAYERS if details_only else LAYERS
+    scope, sources = source_receipts(manifests, layers)
     if output.exists():
         raise FileExistsError(output)
     with TemporaryDirectory(prefix=".street-index-", dir=output.parent) as temp:
         staged = Path(temp, "index.sqlite")
-        metadata = {"format": FORMAT, "boundsUtm": scope, "sources": {}}
+        metadata = {"format": DETAIL_FORMAT if details_only else FORMAT, "boundsUtm": scope, "sources": {}}
         with closing(sqlite3.connect(staged)) as db:
             # This database is private until the transaction and integrity check finish.
             db.executescript("""
@@ -89,21 +96,26 @@ def build(manifests, output):
                 );
                 CREATE VIRTUAL TABLE coverage USING rtree(rowid, west, east, south, north);
             """)
-            for layer, (_, name) in enumerate(LAYERS):
+            for layer, (kind, name) in enumerate(layers):
                 source_root, source, receipt = sources[name]
                 count = 0
                 envelope = [float("inf"), float("inf"), -float("inf"), -float("inf")]
                 for feature in pages(source_root, source):
                     key = feature["id"]
                     if not isinstance(key, str) or not key or feature["geometry"] is None:
-                        raise ValueError(f"{name}: invalid source ID or missing polygon")
+                        raise ValueError(f"{name}: invalid source ID or missing geometry")
                     geometry = shape(feature["geometry"])
+                    if geometry.is_empty:
+                        raise ValueError(f"{name}/{key}: empty survey geometry")
                     bounds = geometry.bounds
                     west, south, east, north = bounds
-                    if (geometry.geom_type not in ("Polygon", "MultiPolygon") or geometry.is_empty
-                            or not all(isfinite(pt) for pt in bounds)
-                            or not west < east or not south < north):
-                        raise ValueError(f"{name}/{key}: invalid polygon envelope")
+                    if kind == "curb":
+                        valid = geometry.geom_type in ("LineString", "MultiLineString") and geometry.length > 0
+                    else:
+                        valid = (geometry.geom_type in ("Polygon", "MultiPolygon")
+                                 and west < east and south < north)
+                    if not valid or not all(isfinite(pt) for pt in bounds):
+                        raise ValueError(f"{name}/{key}: invalid survey geometry or envelope")
                     try:
                         row = db.execute("INSERT INTO feature(layer,source_id,wkb) VALUES(?,?,?)",
                                          (layer, key, shapely.to_wkb(geometry, output_dimension=2)))
@@ -129,8 +141,10 @@ def build(manifests, output):
 
 
 class StreetIndex:
-    def __init__(self, path):
+    def __init__(self, path, *, details_only=False):
         self.path = path
+        self.layers = DETAIL_LAYERS if details_only else LAYERS
+        self.format = DETAIL_FORMAT if details_only else FORMAT
 
     def __enter__(self):
         self.db = sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)
@@ -138,7 +152,8 @@ class StreetIndex:
             self.db.execute("PRAGMA cache_size=-8192")
             (encoded,) = self.db.execute("SELECT json FROM metadata").fetchone()
             self.metadata = json.loads(encoded)
-            if self.metadata["format"] != FORMAT or set(self.metadata["sources"]) != {name for _, name in LAYERS}:
+            if (self.metadata["format"] != self.format
+                    or set(self.metadata["sources"]) != {name for _, name in self.layers}):
                 raise ValueError(f"{self.path}: unsupported street index")
         except (KeyError, OSError, TypeError, ValueError, sqlite3.Error):
             self.db.close()
@@ -149,7 +164,7 @@ class StreetIndex:
         self.db.close()
 
     def features(self, source, bounds):
-        layer = next(i for i, (_, name) in enumerate(LAYERS) if name == source)
+        layer = next(i for i, (_, name) in enumerate(self.layers) if name == source)
         west, south, east, north = bounds
         # SQLite RTree envelope coordinates are outward-rounded float32. Decode only
         # spatial candidates, then recheck the original double-precision geometry bounds.
@@ -165,6 +180,8 @@ class StreetIndex:
                 yield key, geometry
 
     def build_plan(self):
+        if self.format != FORMAT:
+            raise ValueError("A native road physics plan requires the carriageway, cycleway and sidewalk index")
         if tuple(self.metadata["boundsUtm"]) != FRAME:
             raise ValueError("A full native street plan requires receipts covering all of BerlinFull")
         rows = ceil((FRAME[3] - FRAME[1]) / BLOCK)
@@ -196,13 +213,14 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     make = commands.add_parser("build", help="verify the receipts and write a new index")
     make.add_argument("--survey", action="append", type=Path, required=True)
+    make.add_argument("--details-only", action="store_true", help="Index surveyed curb lines and tram bodies")
     make.add_argument("out", type=Path)
     plan = commands.add_parser("plan", help="list potentially nonempty native mesh blocks")
     plan.add_argument("index", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "build":
-            result = build(args.survey, args.out)
+            result = build(args.survey, args.out, details_only=args.details_only)
         else:
             with StreetIndex(args.index) as index:
                 result = index.build_plan()
