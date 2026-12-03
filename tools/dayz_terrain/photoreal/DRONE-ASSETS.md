@@ -6,6 +6,7 @@
 
 - **Berlin 3D-Mesh 2025**. Das Land hat aus einem Mehrwinkel-Bildflug vom 13. Juni 2025 ein flächendeckendes Stadtmesh erstellt. Die Kacheln enthalten Geometrie und Texturen im OBJ-Format mit horizontaler Referenz EPSG:25833. Das Portal liefert die ZIP-Dateien über die Gebietsauswahl nach Zustimmung zu den Anbieterbedingungen. Am 3. Dezember 2026 zeigten Portal und Lizenzlink eine Wartungsseite. Der Datenkatalog verweist für die Lizenz auf den Anbieter. Die Weitergabe bearbeiteter Workshop-Assets ist daher derzeit ungeklärt. [Datensatz](https://daten.berlin.de/datensaetze/3d-meshmodell-berlin) · [Geoportal-Metadaten](https://gdi.berlin.de/geonetwork/srv/api/records/a4144a41-90b6-3898-aeea-e2efe90f354e) · [Downloadportal](https://download-berlin3d.virtualcitymap.de/)
 - **Jagdschloss Grunewald**. Der Rundflug vom 21. Juni 2019 zeigt Dächer und Fassaden aus wechselnden Blickwinkeln. Die Probe nutzt die 720p-Fassung von Wikimedia Commons. Namensnennung und Lizenz für abgeleitete Medien bleiben am einzelnen Asset. [Superbass und Raimond Spekking · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jagdschloss_Grunewald_Full_HD.webm) · [Lizenz](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Originalfotos zum Rundflug**. Dieselbe Befliegung hat einen Satz separater, hoch aufgelöster Schrägaufnahmen. Einzelfotos können Dachkanten schärfer zeigen als die komprimierte Videofassung und ergänzen Blickwinkel. Die in den Commons-Dateiseiten angegebenen Kamerapositionen sind Näherungswerte. [Dateien und einzelne Lizenzen](https://commons.wikimedia.org/wiki/Category:Aerial_photographs_of_Jagdschloss_Grunewald)
 - **Weitere Aufnahmen**. Ein eigener oder freigegebener Originalclip mit nachvollziehbarer Nachnutzung eignet sich als Eingabe. YouTube eignet sich zur Suche nach zusammenhängenden Rundflügen. Die Originaldatei beziehen wir über den Urheber oder eine autorisierte Downloadquelle. Zu jedem verwendeten Asset gehören Quelle, Namensnennung und Lizenz für die bearbeitete Fassung. [YouTube-Lizenzen](https://support.google.com/youtube/answer/2797468) · [YouTube-Nutzungsbedingungen](https://www.youtube.com/t/terms)
 
 ## Clip offline prüfen
@@ -18,7 +19,16 @@ python tools/dayz_terrain/photoreal/probe_drone_clip.py \
   --start 8 --duration 148 --interval 4
 ```
 
+Für einen Satz überlappender Originalfotos begrenzt die Probe die längste Kante auf 1.920 Pixel, vergleicht alle Bildpaare und protokolliert die registrierten Dateinamen und die Prüfsummen der Originale. Die Größengrenze hält die Verarbeitung auf dem 8-GB-Host klein. Für einen späteren Textur-Export stehen weiterhin die Originale zur Verfügung.
+
+```bash
+python tools/dayz_terrain/photoreal/probe_drone_clip.py \
+  /data/jagdschloss-originalfotos /data/jagdschloss-fotoprobe --still-photos
+```
+
 In Blender erhält ein geeignetes Gebäude eine vereinfachte Sichtgeometrie oder zusätzliche Texturen aus der ausgerichteten Aufnahme. Für die Lageprüfung aufbewahrte Kontrollpunkte müssen außerhalb der Ausrichtung liegen. Die vermessene Gebäudehülle sowie die getrennten DayZ-Modelldaten für Türen, Kollision, Gehflächen, Navigation und Loot bleiben maßgeblich. Verdeckte Unterseiten und Innenräume benötigen eigene Vorlagen. Der Kartenbau kann mit den amtlichen Quellen weiterlaufen, während einzelne sichtbare Gebäude mit Bildmaterial ergänzt werden.
+
+Vor einer Übernahme in den Workshop wird pro Quelle geprüft, ob Änderungen, Weitergabe und die vom Workshop verlangten Rechte abgedeckt sind. Für jedes übernommene Asset bleiben die Quellenangabe, Lizenz und Änderungen nachvollziehbar. [Steam Subscriber Agreement, Abschnitt 6](https://store.steampowered.com/agreement/?l=english#6)
 
 ## Ergebnis am Jagdschloss Grunewald
 
@@ -27,3 +37,7 @@ Ein zusammenhängender Abschnitt von 148 Sekunden lieferte 37 Bilder. COLMAP reg
 Zwei markante Firstenden ließen sich in mehreren Bildern lokalisieren. In jeweils einem bei der Triangulation ausgelassenen Bild lagen die berechneten Positionen 2,52 beziehungsweise 3,94 Pixel neben den manuellen Markierungen. Eine südliche Dachkante lag 13,37 Pixel daneben. Die amtliche Distanz von 17,689 m zwischen den beiden Firstenden R05 und R06 ergibt einen vorläufigen Maßstab. Damit ergeben sich für die zwei Strecken von diesen Punkten zur dritten, ausgelassenen Ecke R03 10,746 m und 22,754 m. Die amtlichen Strecken betragen 12,087 m und 23,265 m. Die Differenzen von 1,342 m und 0,511 m können aus der Bildzuordnung oder dem vereinfachten LoD2 stammen. Die Distanzprobe bestimmt weder Lage noch Rotation. Für die Ausrichtung und unabhängige Kontrolle brauchen wir weitere eindeutig identifizierbare Punkte. Die Punktwolke bleibt bis dahin eine visuelle Referenz außerhalb des DayZ-Builds. [Manuelle Bildpunkte und Messwerte](fixtures/jagdschloss-grunewald/control-track-probe.json)
 
 Bildquelle **Superbass und Raimond Spekking / Wikimedia Commons** unter **CC BY-SA 4.0**. Die Darstellung ist aus der Aufnahme rekonstruiert und bearbeitet. [Quellvideo](https://commons.wikimedia.org/wiki/File:Jagdschloss_Grunewald_Full_HD.webm) · [Lizenz](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Originalfotos aus derselben Befliegung
+
+Die separate Probe mit zehn JPEG-Originalen ergab zwei unverbundene Teilmodelle. Vier Bilder registrierten sich gemeinsam mit 331 Punkten, drei weitere mit 201 Punkten. Die übrigen drei ließen sich in dieser Probe keiner Rekonstruktion zuordnen. Das größere Modell hat eine mittlere Reprojektionsabweichung von 0,744 Pixel. Wegen der unterschiedlichen Bildauflösung und Abdeckung ist der Pixelwert allein kein Vergleich der metrischen Genauigkeit mit der Videoprobe. Der Lauf benötigte in der Spitze 741,5 MiB. Die Originalfotos sind für einzelne Oberflächen interessant. Für ein gemeinsames Modell braucht es mehr überlappende Aufnahmen oder die Verknüpfung mit dem zusammenhängenden Videorundflug. [Einzelquellen, Prüfsummen und Messwerte](fixtures/jagdschloss-grunewald/still-photos-probe.json)

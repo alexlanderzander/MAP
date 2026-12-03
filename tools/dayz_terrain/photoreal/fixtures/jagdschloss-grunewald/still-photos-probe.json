@@ -1,0 +1,122 @@
+{
+  "format": "berlin-grunewald-stills-probe-1",
+  "capturedDate": "2019-06-21",
+  "sourceCreators": [
+    "Superbass",
+    "Raimond Spekking"
+  ],
+  "attributionOnSourcePages": "© Superbass / CC BY-SA 4.0 (via Wikimedia Commons)",
+  "sourceLicense": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sources": [
+    {
+      "localName": "0321.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0321.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/9/94/2019-06-21-Jagdschloss_Grunewald-0321.jpg",
+      "bytes": 17646631
+    },
+    {
+      "localName": "0323.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0323.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/4/4f/2019-06-21-Jagdschloss_Grunewald-0323.jpg",
+      "bytes": 16524497
+    },
+    {
+      "localName": "0324.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0324.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/f/fb/2019-06-21-Jagdschloss_Grunewald-0324.jpg",
+      "bytes": 15727097
+    },
+    {
+      "localName": "0331.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0331.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/9/91/2019-06-21-Jagdschloss_Grunewald-0331.jpg",
+      "bytes": 17524085
+    },
+    {
+      "localName": "0335.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0335.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/d/d5/2019-06-21-Jagdschloss_Grunewald-0335.jpg",
+      "bytes": 15731290
+    },
+    {
+      "localName": "0339.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0339.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/c/c5/2019-06-21-Jagdschloss_Grunewald-0339.jpg",
+      "bytes": 16842684
+    },
+    {
+      "localName": "0342.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0342.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/e/ea/2019-06-21-Jagdschloss_Grunewald-0342.jpg",
+      "bytes": 14907904
+    },
+    {
+      "localName": "0345.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0345.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/8/82/2019-06-21-Jagdschloss_Grunewald-0345.jpg",
+      "bytes": 16542389
+    },
+    {
+      "localName": "0350.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0350.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/4/40/2019-06-21-Jagdschloss_Grunewald-0350.jpg",
+      "bytes": 15978854
+    },
+    {
+      "localName": "0351.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0351.jpg",
+      "originalDownload": "https://upload.wikimedia.org/wikipedia/commons/c/ca/2019-06-21-Jagdschloss_Grunewald-0351.jpg",
+      "bytes": 16043424
+    }
+  ],
+  "probeProgramSha256": "db9cea0245c93775344109c4d8b4847db1f68de0b5797a56c27761c7767df382",
+  "largestPointCloudSha256": "e2ebac0396980bb5a143dc7ebf44cc8a3ac31c67320e352a98e3fac38f780d1b",
+  "runMemoryPeakMiB": 741.5,
+  "registeredPhotoCount": 7,
+  "probe": {
+    "photoSha256": {
+      "0321.jpg": "605a8124f581bcc6350b3988fd3b8b8d7e4640762c54823306ed6721bd3b1acd",
+      "0323.jpg": "1100106e926b59366a9072c4c1755fd8695cc4123ed6d6f03f15bd18d7e07660",
+      "0324.jpg": "448f11825d8f7cd08793165213ec7fa2b879e10e56a334f5eda7f735a19f1848",
+      "0331.jpg": "c5d5aeae8c22183ced6e5637fd251119e0caa3804236644f7c50a3c97a359b1c",
+      "0335.jpg": "dca07a627a01e3e0a25609d2ae3913ca3b57aabf6e28c6160adc581ccb2d550b",
+      "0339.jpg": "d2b75bcb55866acc2fc98409df08f0949ecda008fd581d753eaef6807d222be8",
+      "0342.jpg": "eab5e2af515fd10f1fc553a48ead14076c6db6935ff5536d8cd9c053d99a041d",
+      "0345.jpg": "17b1e376f191e601824aef5558409cb60e894be185a68c5dfb2486deb1846065",
+      "0350.jpg": "7267c0ab7f120570343d33bdd9c64885822f0e0fd3dda8fcdfb00b87bffb6127",
+      "0351.jpg": "90016cba7281dbe1b3fe3e174e19b81be9fd6b0772d7c87c5a268dd7acc9e2e3"
+    },
+    "maximumImageEdgePixels": 1920,
+    "inputImages": 10,
+    "colmapVersion": "4.2.1",
+    "isGeoreferenced": false,
+    "reconstructions": [
+      {
+        "id": 0,
+        "registeredImages": 4,
+        "points3D": 331,
+        "meanReprojectionErrorPixels": 0.7439537034164312,
+        "meanTrackLength": 2.900302114803625,
+        "registeredPhotoNames": [
+          "0321.jpg",
+          "0323.jpg",
+          "0324.jpg",
+          "0342.jpg"
+        ]
+      },
+      {
+        "id": 1,
+        "registeredImages": 3,
+        "points3D": 201,
+        "meanReprojectionErrorPixels": 0.8985681708536312,
+        "meanTrackLength": 2.5522388059701493,
+        "registeredPhotoNames": [
+          "0345.jpg",
+          "0350.jpg",
+          "0351.jpg"
+        ]
+      }
+    ]
+  }
+}
