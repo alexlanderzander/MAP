@@ -1,0 +1,4169 @@
+{
+  "deterministicRepeatSameIndependentPlacementReadback": true,
+  "deterministicRepeatSameNativeInputWrp": true,
+  "editableWorld": {
+    "addedPlacements": {
+      "riffy/berlinfull/models/bridge/berlin_avus_fischerhuettenweg_bridge.p3d": {
+        "dayzXYZ": [
+          10840.115396832349,
+          55.0,
+          16994.490722913295
+        ],
+        "mlodSha256": "2681b1aec736fcdeab32cd05555bcd7e09874eab74d2352ed5eb1b82232466ae",
+        "storedDayzXYZ": [
+          10840.115234375,
+          55.0,
+          16994.490234375
+        ],
+        "wrpId": 33855541
+      },
+      "riffy/berlinfull/models/bridge/berlin_avus_havelchaussee_bridge.p3d": {
+        "dayzXYZ": [
+          9706.661840044195,
+          46.0,
+          15599.661236205138
+        ],
+        "mlodSha256": "e8afdf6ef96d34f91fdd18daae8ab39682b707f646afbfafbb85a77a710be733",
+        "rawRecordSha256": "d4f3600cab886651c4f2921fed9c7b45f7c4b4bdceb896948d301b9699783b08",
+        "storedDayzXYZ": [
+          9706.662109375,
+          46.0,
+          15599.6611328125
+        ],
+        "wrpId": 33855545
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_forest_path.p3d": {
+        "dayzXYZ": [
+          10840.115396832349,
+          50.0,
+          16994.490722913295
+        ],
+        "mlodSha256": "13509b50bbda01deb26b772c7f6a17b9725b2d56a701cce465129c2e923c38ea",
+        "storedDayzXYZ": [
+          10840.115234375,
+          50.0,
+          16994.490234375
+        ],
+        "wrpId": 33855542
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_grade_ties.p3d": {
+        "dayzXYZ": [
+          10840.115396832349,
+          52.0,
+          16994.490722913295
+        ],
+        "mlodSha256": "a9b0e55af23be43aafdc0689dbb730f8cdb28d954ca38f5f55419c8f96474bca",
+        "storedDayzXYZ": [
+          10840.115234375,
+          52.0,
+          16994.490234375
+        ],
+        "wrpId": 33855544
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_rail_span.p3d": {
+        "dayzXYZ": [
+          10877.944408196374,
+          55.0,
+          16963.523100188002
+        ],
+        "mlodSha256": "a5955d551c11bff6b5f3490e082e4eeaaa746c36cc581c9b1267b7dbdb73f523",
+        "storedDayzXYZ": [
+          10877.9443359375,
+          55.0,
+          16963.5234375
+        ],
+        "wrpId": 33855543
+      },
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_grade_ties.p3d": {
+        "dayzXYZ": [
+          9706.661840044195,
+          43.0,
+          15599.661236205138
+        ],
+        "mlodSha256": "fc20f3e5c83323a21a707331da1d457261ae7bfdee8a5df5769e26d1e675a051",
+        "rawRecordSha256": "b87336ab1568dfae0ecbe686a62ac5ad83b26595dec012edaee5ef8ea1f3547b",
+        "storedDayzXYZ": [
+          9706.662109375,
+          43.0,
+          15599.6611328125
+        ],
+        "wrpId": 33855548
+      },
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_rail_span.p3d": {
+        "dayzXYZ": [
+          9744.076447621977,
+          46.0,
+          15568.783089768142
+        ],
+        "mlodSha256": "e5a592dfb9eb1fb1426e2a68ee74e4aa8e8044a91387fb2c8cfcb61f3ec02512",
+        "rawRecordSha256": "3b0f61daa0091e99ded1961eb8d89e2771e5a9b55b86725207e0b4173ef73da6",
+        "storedDayzXYZ": [
+          9744.076171875,
+          46.0,
+          15568.783203125
+        ],
+        "wrpId": 33855547
+      },
+      "riffy/berlinfull/models/bridge/berlin_kronprinzessinnenweg_underpass.p3d": {
+        "dayzXYZ": [
+          9706.661840044195,
+          42.0,
+          15599.661236205138
+        ],
+        "mlodSha256": "2d5a9c173bf866122c626ce90f713ea8625a860a3d5b0c320e9c87b3e44cab8e",
+        "rawRecordSha256": "2e53d3e420c01a02cb5b374f6165f90c3e9798b7cedaaa685971d293bcebf47a",
+        "storedDayzXYZ": [
+          9706.662109375,
+          42.0,
+          15599.6611328125
+        ],
+        "wrpId": 33855546
+      }
+    },
+    "earlierFischerSourceProofSha256": "3bae90ac60fff70e1b1fe8ee662fbf6062cce810bf6d484da1b3fee415bbd1c6",
+    "editableObjectCount": 299514,
+    "editableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "editedObjectRecords": [
+      {
+        "newDayzY": 62.854148864746094,
+        "oldDayzY": 63.24588394165039,
+        "path": "dz/plants/tree/t_pinussylvestris_2f.p3d",
+        "terrainDeltaM": -0.39173444112159217,
+        "wrpId": 33739551
+      }
+    ],
+    "enginePlaytestPending": true,
+    "format": "berlin-havel-two-signed-city-editable-world-1",
+    "havelchausseeAddedPlacements": {
+      "riffy/berlinfull/models/bridge/berlin_avus_havelchaussee_bridge.p3d": {
+        "dayzXYZ": [
+          9706.661840044195,
+          46.0,
+          15599.661236205138
+        ],
+        "mlodSha256": "e8afdf6ef96d34f91fdd18daae8ab39682b707f646afbfafbb85a77a710be733",
+        "rawRecordSha256": "d4f3600cab886651c4f2921fed9c7b45f7c4b4bdceb896948d301b9699783b08",
+        "storedDayzXYZ": [
+          9706.662109375,
+          46.0,
+          15599.6611328125
+        ],
+        "wrpId": 33855545
+      },
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_grade_ties.p3d": {
+        "dayzXYZ": [
+          9706.661840044195,
+          43.0,
+          15599.661236205138
+        ],
+        "mlodSha256": "fc20f3e5c83323a21a707331da1d457261ae7bfdee8a5df5769e26d1e675a051",
+        "rawRecordSha256": "b87336ab1568dfae0ecbe686a62ac5ad83b26595dec012edaee5ef8ea1f3547b",
+        "storedDayzXYZ": [
+          9706.662109375,
+          43.0,
+          15599.6611328125
+        ],
+        "wrpId": 33855548
+      },
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_rail_span.p3d": {
+        "dayzXYZ": [
+          9744.076447621977,
+          46.0,
+          15568.783089768142
+        ],
+        "mlodSha256": "e5a592dfb9eb1fb1426e2a68ee74e4aa8e8044a91387fb2c8cfcb61f3ec02512",
+        "rawRecordSha256": "3b0f61daa0091e99ded1961eb8d89e2771e5a9b55b86725207e0b4173ef73da6",
+        "storedDayzXYZ": [
+          9744.076171875,
+          46.0,
+          15568.783203125
+        ],
+        "wrpId": 33855547
+      },
+      "riffy/berlinfull/models/bridge/berlin_kronprinzessinnenweg_underpass.p3d": {
+        "dayzXYZ": [
+          9706.661840044195,
+          42.0,
+          15599.661236205138
+        ],
+        "mlodSha256": "2d5a9c173bf866122c626ce90f713ea8625a860a3d5b0c320e9c87b3e44cab8e",
+        "rawRecordSha256": "2e53d3e420c01a02cb5b374f6165f90c3e9798b7cedaaa685971d293bcebf47a",
+        "storedDayzXYZ": [
+          9706.662109375,
+          42.0,
+          15599.6611328125
+        ],
+        "wrpId": 33855546
+      }
+    },
+    "havelchausseeCrossingReadbackSha256": "9770bb4791e8b6f8b2913e5d1ebcc284914797c6c9f6957ace84ec36c1873f5a",
+    "havelchausseeHeightPatchSha256": "5608dec7106578b013137438e35f1074c56a1e34c2e0c9ae7376552b7bc8f392",
+    "havelchausseeModifiedExistingRawObjectCount": 0,
+    "havelchausseeNewHeightValues": 28,
+    "havelchausseePreservedPriorHeightValues": 73,
+    "havelchausseeRetiredOrdinaryRoadObjects": [
+      {
+        "originalWrpRecordSha256": "f3a4256db07a4bd24ab95cf8204a42373504bfebf63874348c718a3e74b982da",
+        "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0101.p3d",
+        "previousMlodSha256": "444e45c552e36e6ac043858b36fb053b99cfa3e4fd9959e7c13b0694a16bf861",
+        "previousOdolSha256": "f3b2704bf752ba1be2bcf2041a77f5fad9c87281515fc5d5d0302c4e2ecaa50a",
+        "storedDayzXYZ": [
+          9744.0,
+          41.35300064086914,
+          15504.0
+        ],
+        "wrpId": 33849428
+      },
+      {
+        "originalWrpRecordSha256": "dee9b2fdf2eae99ba3d937bf1c5ad93ca2d8241b7a8ff85d6a622d27f50dc993",
+        "path": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0101.p3d",
+        "previousMlodSha256": "c4600f8600489a0dda90567565073223be82f9634ce7018141cc31caef8ddbda",
+        "previousOdolSha256": "35a736d18167d89c5d0fbfb9a47b6f0b922cd7f3379e308176f7da3362f2469e",
+        "storedDayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "wrpId": 33849479
+      }
+    ],
+    "havelchausseeRoadBlock": "r0016-c0010",
+    "havelchausseeRoadMlodManifestSha256": "a008df75f4c2834d24014ac727219849ed87f6d8250ffb84bb7c0344c2c1911a",
+    "havelchausseeRoadReplacementPlacements": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": {
+        "mlodSha256": "9d39eab97c9fd1da73fe6f0d85550bd4250e35aa8646ef644881e50971c08b8f",
+        "originalWrpRecordSha256": "49b804a880a7b2d8c626f6b1eb1adb0e3ddfc935c911ca7962e6dc65de1182b7",
+        "previousMlodSha256": "bec993057c1e7befc30bb5273b0b8612ec0297c1dab7e29458570ebb16a96527",
+        "previousOdolSha256": "7f4ae070c0555efe673cc209d6939d4950344e772b316873238b22c768e76055",
+        "storedDayzXYZ": [
+          9648.0,
+          45.138999938964844,
+          15504.0
+        ],
+        "wrpId": 33849427
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": {
+        "mlodSha256": "d28b24c47a8bc5ee8257a199454563b71fcf3f127ddca32ba7f21f946eeada45",
+        "originalWrpRecordSha256": "c5bae9de0e2d27949614de876fb3dd6df041c05bfb670e1b0dc97497a7dbe410",
+        "previousMlodSha256": "4fb8e69490cd85fb0d243f528718c119d36850df7889389a589471d358eb9832",
+        "previousOdolSha256": "76cf5c46d64b5fd7327d977405d1d54d6a6d5c095c67a625cbaaedeb60ac3b6d",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849431
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": {
+        "mlodSha256": "6b3649189b5e00264b3296ea70ed2563b1b31ca7a32cefcbbd7f57b80f0fb240",
+        "originalWrpRecordSha256": "00fbf813f31feb60df8c39fca346aa0fc1ea8c4e31c0b017e574b846d0516c3b",
+        "previousMlodSha256": "540bb1e40a41dc6f1cddd87ab3c0556f8f0ce2c9528359f9f4ad63408632e89c",
+        "previousOdolSha256": "3d1c7992826e3a675d3e8fa2d0d2a717fad8e93bc3dcb1012e84b839df8c1226",
+        "storedDayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "wrpId": 33849432
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": {
+        "mlodSha256": "202b661ec789a40c6132f737e87af3719dfec52fbe70e7640901ddc639131a0d",
+        "originalWrpRecordSha256": "e7af5f9bdac93dc7e755ae3e605e610c15d57974d557cf2786f016fb67cc296a",
+        "previousMlodSha256": "92dd7ff4ddc165c6f2d222f28ca4a113d6977bf9d0e157cc9df5291281c49f4d",
+        "previousOdolSha256": "259f21fa1845ce01ce052fcab47acb765c502399bf1d947728f5b6e93c66fa3f",
+        "storedDayzXYZ": [
+          9744.0,
+          44.599998474121094,
+          15696.0
+        ],
+        "wrpId": 33849434
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": {
+        "mlodSha256": "2dbe160bfbba8c1e84bbe70c1aed9be110437c6ff5e36e4b6e4186b2632946db",
+        "originalWrpRecordSha256": "2a7c92886a447f49a35d757382706831cbfc6eda3c4b2fca06bc945cf9fdb5c8",
+        "previousMlodSha256": "7ec6fee8bda6db1ecfefb5c632027e398362bc74c3d96b877b472cf68dbedc7f",
+        "previousOdolSha256": "7bc485254010794e984a083aaabb8f754a10361a7a63ca5032877369e8eee92b",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849458
+      }
+    },
+    "havelchausseeRoadSourceProofSha256": "194413e29ef8584f9b3012911109820f60bc24f9f1b218ea12616cf1998a9f8f",
+    "havelchausseeTieReadbackSha256": "be2d50026dc1adeb08652ddeccd719bd9294baa1cf5e20a88067bb15480dac90",
+    "inheritedHavelTerrainEquivalenceProofSha256": "6c62113a14060181e30696817b95f5f62237c811745eb95534ddf47102455efa",
+    "mergedCityPlacementReadbackSha256": "514639dc311df8169d3cc316e0aa248b78a892ed708dccd031719f76e186cda5",
+    "mergedCityPlanSha256": "a2817cc12010300309761ba25c93b2a7fabcd0c9fde9f50ec3aecbf79ad16dee",
+    "modelIndexSha256s": [
+      "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+      "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+      "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+      "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+      "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+      "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+      "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456",
+      "c76dd725465f7a7dbdfb11d5f803de5364061b074b95bc15b9c40d4708ff880c",
+      "b6289bba869cbd54f63271d08afdc7e98bb042caa26fd3e491e4df8240cebb6f"
+    ],
+    "nativeWorldCompilePending": true,
+    "newCityCohorts": [
+      {
+        "nativeModels": 102,
+        "placementTableSha256": "0ce6dc8bd16ec41b9cfb507d5641d8e03bfd95887c1479979760bd09a78b1880",
+        "planSha256": "a20f0ac223fe2515ac9457b5ba405365edc30c2b5c7454b4884d5883d49e8884",
+        "removedStockRecords": 30,
+        "signedPlanBindingSha256": "a9b2e3f72cc6bd85da4a4cbb3ea97a7ed5254de95607139cb1bbebd3e4e63bad",
+        "surveyPreflightSha256": "9a7d3167657459c48a63393ee56385dd66c667e1fc7ac86bbd5f302f006b4581",
+        "tile": "lod2_377_5811"
+      },
+      {
+        "nativeModels": 4,
+        "placementTableSha256": "f126f9a80defc8d9e7ed7f229bb2ce062470cf121f3dc255f9b759a6f6de323b",
+        "planSha256": "8449af758a8040c3797103ff0c58b7ac27550118bdeb9d62c9fceb41dcaa8a2f",
+        "removedStockRecords": 3,
+        "surveyPreflightSha256": "eae8dbebd380e314663c1715d4616a5f11b455010eecb70ba22045ea2a377687",
+        "tile": "lod2_383_5824"
+      }
+    ],
+    "ordinaryRoadPlacementProofSha256": "e86161bb1bc999252e06fc3d539b40f282d16641d05f2029647436f3032d07c6",
+    "placedCityMaximumAxisErrorM": 0.0005468749986903276,
+    "preservedHavelTerrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+    "preservedObjectCountExact": 299408,
+    "preservedPriorNativeRoadBindings": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": {
+        "kind": "carriageway-hold",
+        "nativeOdolSha256": "1cd922b9735c22b48affe27bc590145ab09f2a4cb5c0849b7018217bd758487f",
+        "originalWrpRecordSha256": "56a68eb51b528443aa39756621fd3f2aa695e255814f4d823e13da2e7ddaca46",
+        "storedDayzXYZ": [
+          11088.0,
+          43.305999755859375,
+          13776.0
+        ],
+        "wrpId": 33848296
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": {
+        "kind": "carriageway-hold",
+        "nativeOdolSha256": "6caa0d2d4d3a985afb0a1510a1d560a20c573e0984726a4803cea7cc321d58d0",
+        "originalWrpRecordSha256": "58d4b7ee9420ed2ba0b92b0f025424e94874d78f1682631e2b0bf64519ea128d",
+        "storedDayzXYZ": [
+          11184.0,
+          42.74800109863281,
+          13776.0
+        ],
+        "wrpId": 33848297
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": {
+        "kind": "carriageway-hold",
+        "nativeOdolSha256": "5a1fd4d9c261854bd9aa9e61acf8183aefaab9f8aecacd6fa6b5288b5ef8fcd6",
+        "originalWrpRecordSha256": "68c610271ee755ccd0d80f1f086ec9e2ea466081026f80a39647cc5d2a98f1cc",
+        "storedDayzXYZ": [
+          11088.0,
+          40.3849983215332,
+          13872.0
+        ],
+        "wrpId": 33848324
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": {
+        "kind": "carriageway-hold",
+        "nativeOdolSha256": "01d3073802abb4eedca80729bf7f12d82633ba9cfe0d0d7cfc5ee14c0cfa423a",
+        "originalWrpRecordSha256": "853924ce0186e764d3c17e603289df7cb5443d402cf332728c908ed1b4eb8cca",
+        "storedDayzXYZ": [
+          11184.0,
+          39.987998962402344,
+          13968.0
+        ],
+        "wrpId": 33848357
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0137_0097.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "31bb71301b0d43ccfe0541937e39dcb470bb49d681f0549f58266f2c34f10b78",
+        "originalWrpRecordSha256": "c2cdcb55438d79b11ed6a320f0e71de0cfa7196b6ae39eb059fcf1c900efd705",
+        "storedDayzXYZ": [
+          9360.0,
+          37.58000183105469,
+          13200.0
+        ],
+        "wrpId": 33848029
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0071.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "e98944219d9920d9de7013aa878a3f1add17918179230e445c5a41ded1dbdd08",
+        "originalWrpRecordSha256": "21af710ceb3b93ace4a9339af0466c94bce35bea03ccc63d574ba3e03258b198",
+        "storedDayzXYZ": [
+          6864.0,
+          44.047000885009766,
+          13296.0
+        ],
+        "wrpId": 33846152
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0081.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "25d3f4982481616a5cb69760c0e5c4f9bd14d3a4f8d895f42b88717fdada2878",
+        "originalWrpRecordSha256": "b85721281e34ac09736c2763ffb2fb51728602ecacfc38e159852badbe43d0a2",
+        "storedDayzXYZ": [
+          7824.0,
+          32.97200012207031,
+          13296.0
+        ],
+        "wrpId": 33846158
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0082.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "9657b3d9963f8d3466fed733e5abc3ae657ab3ac7fbc76dc15d8c9990e20a89b",
+        "originalWrpRecordSha256": "10b263f56efa0428dc170e77c128e4ae620fb83cd08d567372c926171159aee7",
+        "storedDayzXYZ": [
+          7920.0,
+          35.50299835205078,
+          13296.0
+        ],
+        "wrpId": 33846159
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0083.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "a04b9cd04562a7acf587d697f6aae09fe6cc25019b0bf35ce85d01513737ad64",
+        "originalWrpRecordSha256": "950343919c78ad5da3b7efbf5b5ba3ecb1c21974b522850315906f95567e02b6",
+        "storedDayzXYZ": [
+          8016.0,
+          40.75199890136719,
+          13296.0
+        ],
+        "wrpId": 33846160
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0076.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "5f5ec71a9f243270f8686e969abc692bfc343a1c77d74978f5096228d5aff4ea",
+        "originalWrpRecordSha256": "67e442424e2014a6c035246c523ec016b05d58b9516eded16156d871606762fe",
+        "storedDayzXYZ": [
+          7344.0,
+          41.78900146484375,
+          13392.0
+        ],
+        "wrpId": 33846171
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0081.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "87293a998533a8444cb679c42c6d443253bc44f521820f22883da33e0c0ab4ff",
+        "originalWrpRecordSha256": "3098108a8f544cde55f58a67a0cbbd93456113bcb73dcccb48c4dbccce211b7d",
+        "storedDayzXYZ": [
+          7824.0,
+          32.08700180053711,
+          13392.0
+        ],
+        "wrpId": 33846176
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0082.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "3b0cc432debea05920fa34775f185e7a2d997ee6f98d47e06ce61870d017fb11",
+        "originalWrpRecordSha256": "6f39dc53605cb4b03333a799cc1bc940322208709ba9436e298a1ca4f0a56556",
+        "storedDayzXYZ": [
+          7920.0,
+          35.11600112915039,
+          13392.0
+        ],
+        "wrpId": 33846177
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0084.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "a57a6b6c90005f3af041300fe3b45f9976301393fa48621b9015017efb0d5778",
+        "originalWrpRecordSha256": "5a289fe90df3e74514d2b1bd5dddef8870a50640a496c0f9f511a184334ba3d8",
+        "storedDayzXYZ": [
+          8112.0,
+          41.38600158691406,
+          13488.0
+        ],
+        "wrpId": 33848056
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0085.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "681071cd3b0e2a7bcc7fbcbc95e679b5c209c99c3dda90a6be8ec749f1eb201a",
+        "originalWrpRecordSha256": "9397cff33aa5bb3ab7ba0f783968bb15dec2c9b653b91fe37f8f89b987de352a",
+        "storedDayzXYZ": [
+          8208.0,
+          40.95399856567383,
+          13488.0
+        ],
+        "wrpId": 33848057
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0089.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "ef2aadb86cd7df0f34351ad118c0de46dee15618d1b81c7b8e69833eefc8a2e0",
+        "originalWrpRecordSha256": "f34c9208dc6c341f8e3f31e5db825cded11e8ee0a7f48cc48084883a4787b66e",
+        "storedDayzXYZ": [
+          8592.0,
+          41.41999816894531,
+          13488.0
+        ],
+        "wrpId": 33848061
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0096.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "05a2e1f121c0b310684df6ecad4339fe8d789d6ae7774318f27fba644fa7ab84",
+        "originalWrpRecordSha256": "b8ca3588301348ef8e02ad356c61040a2b0c1b111cd22a84d5954764ceb41124",
+        "storedDayzXYZ": [
+          9264.0,
+          36.560001373291016,
+          13488.0
+        ],
+        "wrpId": 33848067
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0133.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "3b9407d0f248f5214f21d32290dff18e06bb02bf22bc6327c628d019d85f7b92",
+        "originalWrpRecordSha256": "25fb55c6be082aa9c23468f36dadfdfed45922ae5e6a6960bafac05b5d5290e4",
+        "storedDayzXYZ": [
+          12816.0,
+          41.7599983215332,
+          13488.0
+        ],
+        "wrpId": 33848626
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0141_0089.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "411ace847d9fc21c6bf551b609f5e6b33b9c438085afde58e178f6b483505ee0",
+        "originalWrpRecordSha256": "f28ecbfeebfd3f122ffb8917025b80d584a1c7cc4693e831228d14e4c02e6f73",
+        "storedDayzXYZ": [
+          8592.0,
+          42.67300033569336,
+          13584.0
+        ],
+        "wrpId": 33848082
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0141_0129.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "4b4b009906718140c8d4c3d86f164ac723ec7f79ce8a1cd3fc41d3c63f858640",
+        "originalWrpRecordSha256": "d6b5f0fe488b51555aa3f063da84604997badf09408ed5a2f272275c74d463df",
+        "storedDayzXYZ": [
+          12432.0,
+          40.130001068115234,
+          13584.0
+        ],
+        "wrpId": 33848650
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0141_0130.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "9ca5d083239b3faa68b8988c8ab3e2d554fbccf86ac19091abca6613a97941ca",
+        "originalWrpRecordSha256": "0221dde772f80e3bf829483d396bc7a3493de72c1b0cb78dcd0a8f87e3676d04",
+        "storedDayzXYZ": [
+          12528.0,
+          40.132999420166016,
+          13584.0
+        ],
+        "wrpId": 33848651
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0143_0070.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "e1f6f06c4b1db0b51c04e01afedd2e9df4727673b8a4b315f489ba0b486892dc",
+        "originalWrpRecordSha256": "374536a3ca7647fb0be9082c8d2b88e7863b6fbc9082809495cf4ee8c1664dff",
+        "storedDayzXYZ": [
+          6768.0,
+          49.12799835205078,
+          13776.0
+        ],
+        "wrpId": 33848107
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0143_0071.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "a82006f813a404c22d7dc54166adcb3ca895df7e179a9331c23d119a1226c174",
+        "originalWrpRecordSha256": "0efc2133736ae6eb17ed5fc57dbf3e66f58bc5f4c8d7dc70c822198f2b59b380",
+        "storedDayzXYZ": [
+          6864.0,
+          45.26499938964844,
+          13776.0
+        ],
+        "wrpId": 33848108
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0144_0100.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "738ac61ad639504ea406453695cb4c4e7da55880e277ab95244c138100402978",
+        "originalWrpRecordSha256": "a5a678de0ca72c95c4433592cf652c253623e0b70a5e07fd553b0bb0a5d7f3e1",
+        "storedDayzXYZ": [
+          9648.0,
+          30.829999923706055,
+          13872.0
+        ],
+        "wrpId": 33848720
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0145_0071.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "ef30f61b523d0e92631d9e2854bbd8f256ec45e21401821e7f4a3768af9e0b7f",
+        "originalWrpRecordSha256": "7827e1fd1781f09e80f68d569fb783131b6064992da217d47d0d16619af5b949",
+        "storedDayzXYZ": [
+          6864.0,
+          36.077999114990234,
+          13968.0
+        ],
+        "wrpId": 33848138
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0145_0097.p3d": {
+        "kind": "sidewalk-replacement",
+        "nativeOdolSha256": "0ec0200b24968d1912485066854eceadaafd9114860cd19bdef4bf52eb48c0d1",
+        "originalWrpRecordSha256": "4410ea2227e9a59dc5a2dd3b7c3de037f8b0e2ecc57a6602d73a180d7f169c98",
+        "storedDayzXYZ": [
+          9360.0,
+          40.20800018310547,
+          13968.0
+        ],
+        "wrpId": 33848149
+      }
+    },
+    "previousAssetBaseProofSha256": "8405a09a9b58ca5be15a2072465e75468706a00a5736fa14da8f89b6fc383ff0",
+    "previousAssetSeedInputsSha256": "771146ce49951d9f4d0ba724fe6a7a943f58cb108e9da6a7ccf2e06d9375a19a",
+    "previousHavelNativeModelPins": {
+      "riffy/berlinfull/models/bridge/berlin_avus_havelchaussee_bridge.p3d": "92605a2c81d4ea9bfa6d10f8fe491b97d52d9ac62fd02fee8ee4944ac6c58e4b",
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_grade_ties.p3d": "1b1d0bc6f3ed63e41e7d481b94c4f29baea4a6ec45737e424bd6b4e266f798df",
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_rail_span.p3d": "7329e3330268519e1f46825c1c50c44f638d5294ca1617e32986a9563dd6f266",
+      "riffy/berlinfull/models/bridge/berlin_kronprinzessinnenweg_underpass.p3d": "ba69fb2aa0873b877d9e6bffdb2ed47fc92ea14732a69f89d66f77324a784c10",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": "4fe465837d1d7ff6658e094011dfb783b42a993b6184b33b95289177150ef916",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": "df9343c5de9dcffb2c8f54628b2fb210f7d4071ae89b9a317683a406b4972772",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": "b21ae5dafdde24fd23b85c1da7d3205b619f08dc85ce8b8c4817bab766d71ead",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": "42ef4136f49cfb152a2e3cb34a372129ce63973b9d75b49712fae06c981b42d9",
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": "e3ce4049d0b3fcac61938625e353502b40a2f4ba4ebfc2fb37ce8e763bb2c4f7"
+    },
+    "previousScopedTerrainEquivalenceSha256": "d8e70c2b251bc80d25d2b8dfb2eb860b8dec9903f61a9ae16c8bd3da07d8c1ba",
+    "previousTerrainAndMaterialPrefixSha256": "4586c381ba8c2edd08873c40ab83508edc7bc64adfa48b67ce9e85746f07e6e7",
+    "previousTerrainPatchSha256": "07db061c9c387a6389b86c5b5f3a26444688fa7e254350fa7a0a87e2298326a7",
+    "previousWorldProofSha256": "817f49a84e52b0a96d1ff1f983187bcad32bbe75fc2e8b67f481e313f92730d8",
+    "rebasedFischerIds": [
+      {
+        "descendantWrpId": 33855541,
+        "earlierFischerWrpId": 33849597,
+        "model": "riffy/berlinfull/models/bridge/berlin_avus_fischerhuettenweg_bridge.p3d"
+      },
+      {
+        "descendantWrpId": 33855542,
+        "earlierFischerWrpId": 33849598,
+        "model": "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_forest_path.p3d"
+      },
+      {
+        "descendantWrpId": 33855543,
+        "earlierFischerWrpId": 33849599,
+        "model": "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_rail_span.p3d"
+      },
+      {
+        "descendantWrpId": 33855544,
+        "earlierFischerWrpId": 33849600,
+        "model": "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_grade_ties.p3d"
+      }
+    ],
+    "removedOrdinaryRoadObjects": [
+      {
+        "originalWrpRecordSha256": "f3a4256db07a4bd24ab95cf8204a42373504bfebf63874348c718a3e74b982da",
+        "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0101.p3d",
+        "previousMlodSha256": "444e45c552e36e6ac043858b36fb053b99cfa3e4fd9959e7c13b0694a16bf861",
+        "previousOdolSha256": "f3b2704bf752ba1be2bcf2041a77f5fad9c87281515fc5d5d0302c4e2ecaa50a",
+        "storedDayzXYZ": [
+          9744.0,
+          41.35300064086914,
+          15504.0
+        ],
+        "wrpId": 33849428
+      },
+      {
+        "originalWrpRecordSha256": "dee9b2fdf2eae99ba3d937bf1c5ad93ca2d8241b7a8ff85d6a622d27f50dc993",
+        "path": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0101.p3d",
+        "previousMlodSha256": "c4600f8600489a0dda90567565073223be82f9634ce7018141cc31caef8ddbda",
+        "previousOdolSha256": "35a736d18167d89c5d0fbfb9a47b6f0b922cd7f3379e308176f7da3362f2469e",
+        "storedDayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "wrpId": 33849479
+      }
+    ],
+    "roadAssetHashes": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": "9d39eab97c9fd1da73fe6f0d85550bd4250e35aa8646ef644881e50971c08b8f",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": "d28b24c47a8bc5ee8257a199454563b71fcf3f127ddca32ba7f21f946eeada45",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": "6b3649189b5e00264b3296ea70ed2563b1b31ca7a32cefcbbd7f57b80f0fb240",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": "202b661ec789a40c6132f737e87af3719dfec52fbe70e7640901ddc639131a0d",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": "e3859cac070df27b7f8fbe061f1993d88a4f1a7a37981e75fc2005e39acb2b8f",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": "832508d7f52af65ed2719aaceab3dd6dceb7b6f62bcbaa5a766a103580ed5acb",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": "1048ef6dcbdcae726932d7d00c68532fb14926e0a6afff2bc10e785af75aebf3",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": "bfb0576084653083629a95c459ed149d62003fc946ddc6f808fd8fff2988110b",
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": "2dbe160bfbba8c1e84bbe70c1aed9be110437c6ff5e36e4b6e4186b2632946db",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": "c79deb7f1482bd4b5939c922b23ba25abd3a0162706842272913bdb0b81c10cb",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": "c4adaa0947228c7ee43ebe6e72db1bd82ea83e93fee9f6e15856e4be28a75a05",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": "de71dd1eebd7db270812a8f29ec90bac6f079a56c52efec9c3e05d580d2de482"
+    },
+    "roadReplacementPlacements": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": {
+        "mlodSha256": "9d39eab97c9fd1da73fe6f0d85550bd4250e35aa8646ef644881e50971c08b8f",
+        "originalWrpRecordSha256": "49b804a880a7b2d8c626f6b1eb1adb0e3ddfc935c911ca7962e6dc65de1182b7",
+        "previousMlodSha256": "bec993057c1e7befc30bb5273b0b8612ec0297c1dab7e29458570ebb16a96527",
+        "previousOdolSha256": "7f4ae070c0555efe673cc209d6939d4950344e772b316873238b22c768e76055",
+        "storedDayzXYZ": [
+          9648.0,
+          45.138999938964844,
+          15504.0
+        ],
+        "wrpId": 33849427
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": {
+        "mlodSha256": "d28b24c47a8bc5ee8257a199454563b71fcf3f127ddca32ba7f21f946eeada45",
+        "originalWrpRecordSha256": "c5bae9de0e2d27949614de876fb3dd6df041c05bfb670e1b0dc97497a7dbe410",
+        "previousMlodSha256": "4fb8e69490cd85fb0d243f528718c119d36850df7889389a589471d358eb9832",
+        "previousOdolSha256": "76cf5c46d64b5fd7327d977405d1d54d6a6d5c095c67a625cbaaedeb60ac3b6d",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849431
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": {
+        "mlodSha256": "6b3649189b5e00264b3296ea70ed2563b1b31ca7a32cefcbbd7f57b80f0fb240",
+        "originalWrpRecordSha256": "00fbf813f31feb60df8c39fca346aa0fc1ea8c4e31c0b017e574b846d0516c3b",
+        "previousMlodSha256": "540bb1e40a41dc6f1cddd87ab3c0556f8f0ce2c9528359f9f4ad63408632e89c",
+        "previousOdolSha256": "3d1c7992826e3a675d3e8fa2d0d2a717fad8e93bc3dcb1012e84b839df8c1226",
+        "storedDayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "wrpId": 33849432
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": {
+        "mlodSha256": "202b661ec789a40c6132f737e87af3719dfec52fbe70e7640901ddc639131a0d",
+        "originalWrpRecordSha256": "e7af5f9bdac93dc7e755ae3e605e610c15d57974d557cf2786f016fb67cc296a",
+        "previousMlodSha256": "92dd7ff4ddc165c6f2d222f28ca4a113d6977bf9d0e157cc9df5291281c49f4d",
+        "previousOdolSha256": "259f21fa1845ce01ce052fcab47acb765c502399bf1d947728f5b6e93c66fa3f",
+        "storedDayzXYZ": [
+          9744.0,
+          44.599998474121094,
+          15696.0
+        ],
+        "wrpId": 33849434
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": {
+        "originalWrpRecordSha256": "90e52049d073b79c68990764c4a4189f462741ce908b8325ae8a6f3b1beed12e",
+        "storedDayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "wrpId": 33849511
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": {
+        "originalWrpRecordSha256": "831c2cd40ad157304d6493afb02ec869248a40bcb947aa21edfa762ab820a238",
+        "storedDayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "wrpId": 33849512
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": {
+        "originalWrpRecordSha256": "db80056b21956fef2fcf10da8ff77bb1162790dc19d818f2d9186f9eb32deea0",
+        "storedDayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "wrpId": 33849514
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": {
+        "originalWrpRecordSha256": "b6f24546cf2690b421d580df16b2ce9300a54d76f62d98fe892e2f873c072e90",
+        "storedDayzXYZ": [
+          10896.0,
+          54.34299850463867,
+          17040.0
+        ],
+        "wrpId": 33849515
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": {
+        "mlodSha256": "2dbe160bfbba8c1e84bbe70c1aed9be110437c6ff5e36e4b6e4186b2632946db",
+        "originalWrpRecordSha256": "2a7c92886a447f49a35d757382706831cbfc6eda3c4b2fca06bc945cf9fdb5c8",
+        "previousMlodSha256": "7ec6fee8bda6db1ecfefb5c632027e398362bc74c3d96b877b472cf68dbedc7f",
+        "previousOdolSha256": "7bc485254010794e984a083aaabb8f754a10361a7a63ca5032877369e8eee92b",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849458
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": {
+        "originalWrpRecordSha256": "8d9baac4c1345dc4aef1f2db5f2bbc0fc0f125fdd5a000b9dcabae24e658f1b4",
+        "storedDayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "wrpId": 33849522
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": {
+        "originalWrpRecordSha256": "a9a92b6afd4c3fd8d1e546beebb982b70141c2b2b7f125ea981cd1917f06ac78",
+        "storedDayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "wrpId": 33849523
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": {
+        "originalWrpRecordSha256": "f35e10fd0f2c470cf826bec8bf467dd10da91d4a54604c486df769076ae212c2",
+        "storedDayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "wrpId": 33849524
+      }
+    },
+    "scopeTerrainProofVersion": "berlin-havel-two-signed-city-unchanged-terrain-1",
+    "scopedTerrainEquivalenceSha256": "8417ec26fdfd6d13066f29f0eab099004d0a7948349f66d04bb1d86ba937977c",
+    "signedTileIndexes": [
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/potsdamer-karlsbad-revised-signed-shard/shard/city-model-index.json",
+          "sha256": "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/potsdamer-karlsbad-revised-signed-shard/proof.json",
+          "sha256": "9c922298b61ea29d96904a4f735652c0ddad6de0e37f5cf799eefe804b7bf881"
+        },
+        "tiles": {
+          "lod2_389_5818": {
+            "archiveSha256": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31",
+            "models": 539
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/berlin-first-eight-signed-shards/shard/city-model-index.json",
+          "sha256": "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/berlin-first-eight-signed-shards/proof.json",
+          "sha256": "3f86d9b99566b6a1ab6a503ea704c680bdcedefa2b47f4d950154699a5b0fdac"
+        },
+        "tiles": {
+          "lod2_371_5809": {
+            "archiveSha256": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+            "models": 21
+          },
+          "lod2_371_5812": {
+            "archiveSha256": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+            "models": 298
+          },
+          "lod2_371_5813": {
+            "archiveSha256": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+            "models": 142
+          },
+          "lod2_371_5814": {
+            "archiveSha256": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+            "models": 61
+          },
+          "lod2_372_5805": {
+            "archiveSha256": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+            "models": 128
+          },
+          "lod2_372_5806": {
+            "archiveSha256": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+            "models": 106
+          },
+          "lod2_372_5807": {
+            "archiveSha256": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+            "models": 2
+          },
+          "lod2_372_5808": {
+            "archiveSha256": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+            "models": 96
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/berlin-west-next-four-signed-shards/shard/city-model-index.json",
+          "sha256": "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/berlin-west-next-four-signed-shards/proof.json",
+          "sha256": "5570d40129c930ae0d1c891e75a27d29f17097cb564e8e46beb426d976f80362"
+        },
+        "tiles": {
+          "lod2_372_5809": {
+            "archiveSha256": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+            "models": 19
+          },
+          "lod2_372_5810": {
+            "archiveSha256": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+            "models": 30
+          },
+          "lod2_372_5811": {
+            "archiveSha256": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+            "models": 75
+          },
+          "lod2_372_5812": {
+            "archiveSha256": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+            "models": 1449
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-split-recovery.sTZrN9/native-signed-shard/shard/city-model-index.json",
+          "sha256": "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-split-recovery.sTZrN9/native-signed-shard/proof.json",
+          "sha256": "477921c8f9b3a9667028f98f66464abf1f78e8ae865223e7ddc9258ae76280df"
+        },
+        "tiles": {
+          "lod2_380_5819": {
+            "archiveSha256": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+            "models": 311
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-wannsee-west-promoted-queue.jJ8GYM/native-signed-shards/shard/city-model-index.json",
+          "sha256": "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-wannsee-west-promoted-queue.jJ8GYM/native-signed-shards/proof.json",
+          "sha256": "529f12c99d80b039ab1b86075a10f87ebb27adf3f4300f6359e1c5044ef2f7bc"
+        },
+        "tiles": {
+          "lod2_374_5809": {
+            "archiveSha256": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+            "models": 1217
+          },
+          "lod2_375_5809": {
+            "archiveSha256": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+            "models": 343
+          },
+          "lod2_376_5809": {
+            "archiveSha256": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+            "models": 795
+          },
+          "lod2_377_5809": {
+            "archiveSha256": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+            "models": 870
+          },
+          "lod2_378_5809": {
+            "archiveSha256": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+            "models": 569
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-wannsee-east-two-native.VhHRum/native-signed-shards/shard/city-model-index.json",
+          "sha256": "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-wannsee-east-two-native.VhHRum/native-signed-shards/proof.json",
+          "sha256": "3e157917f182d206968671e68d7358cf9636062d970bd4adca2b3ade58e88476"
+        },
+        "tiles": {
+          "lod2_379_5809": {
+            "archiveSha256": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+            "models": 814
+          },
+          "lod2_380_5809": {
+            "archiveSha256": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4",
+            "models": 1058
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-charlottenburg-compiler-ready-379-5819/native-signed-shards/shard/city-model-index.json",
+          "sha256": "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-charlottenburg-compiler-ready-379-5819/native-signed-shards/proof.json",
+          "sha256": "bd93e55319edbe0ce3196ddf6251793c695d4549c693e4e65b0f0bb0c5080269"
+        },
+        "tiles": {
+          "lod2_379_5819": {
+            "archiveSha256": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+            "models": 278
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-havelchaussee-377-5811-native-host.no8RGE/native-signed-shards/shard/city-model-index.json",
+          "sha256": "c76dd725465f7a7dbdfb11d5f803de5364061b074b95bc15b9c40d4708ff880c"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-havelchaussee-377-5811-native-host.no8RGE/native-signed-shards/proof.json",
+          "sha256": "74ac4310a0e2ed791a8bd3d4faa33cb5098bfae1e797d848de5f292e2f5977a4"
+        },
+        "tiles": {
+          "lod2_377_5811": {
+            "archiveSha256": "35574893aa9eafe2ef93a5719ad7c1015ab0c5956d78cadde1fb80a9e299ec11",
+            "models": 102
+          }
+        }
+      },
+      {
+        "index": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-collision-compact.YBhhhQ/native-signed-shards/shard/city-model-index.json",
+          "sha256": "b6289bba869cbd54f63271d08afdc7e98bb042caa26fd3e491e4df8240cebb6f"
+        },
+        "signedShardProof": {
+          "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-collision-compact.YBhhhQ/native-signed-shards/proof.json",
+          "sha256": "c554ede4564f78514ee63be57d2fff7a27d0c6b82040fdb9eb4250b74d960640"
+        },
+        "tiles": {
+          "lod2_383_5824": {
+            "archiveSha256": "a87e185dd880dfd044397234e8904d373764b8fe43da829b67db3086b222f694",
+            "models": 4
+          }
+        }
+      }
+    ],
+    "sourceWrpSha256": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+    "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+    "terrainPatchSha256": "5608dec7106578b013137438e35f1074c56a1e34c2e0c9ae7376552b7bc8f392",
+    "world": "berlinfull",
+    "worldModelsSha256": "a01fb41c2131fd76a23f927f0f1a84e389885b8a512c095e1bf5a98d82d5694b"
+  },
+  "editableWorldProofSha256": "161b3ed3abc561976dea8f2302ce8712d49addd69e4c0c26233855b9a22598ef",
+  "format": "berlin-havel-two-signed-city-editable-world-proof-1",
+  "gameRun": false,
+  "independentObjectReadback": {
+    "appendedModelPlacements": [
+      {
+        "axisErrorM": [
+          0.00021874999947613105,
+          1.6784667948854803e-06,
+          0.0004140625005675247
+        ],
+        "cityGmlId": "DEBE06AL2tH00006",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06al2th00006.p3d",
+        "requestedDayzXYZ": [
+          9831.824,
+          41.635,
+          15029.4135
+        ],
+        "restoredOriginDayzXYZ": [
+          9831.82421875,
+          41.6349983215332,
+          15029.4130859375
+        ],
+        "wrpId": 33855549
+      },
+      {
+        "axisErrorM": [
+          9.375000081490725e-05,
+          6.408691390902277e-07,
+          0.0004609374991559889
+        ],
+        "cityGmlId": "DEBE06YYA00002ax",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00002ax.p3d",
+        "requestedDayzXYZ": [
+          9891.1835,
+          42.978,
+          15081.9595
+        ],
+        "restoredOriginDayzXYZ": [
+          9891.18359375,
+          42.97800064086914,
+          15081.9599609375
+        ],
+        "wrpId": 33855550
+      },
+      {
+        "axisErrorM": [
+          0.0003749999996216502,
+          1.159667966987854e-06,
+          0.00042187500002910383
+        ],
+        "cityGmlId": "DEBE06YYA0000384",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000384.p3d",
+        "requestedDayzXYZ": [
+          9948.8285,
+          43.141,
+          15015.732
+        ],
+        "restoredOriginDayzXYZ": [
+          9948.828125,
+          43.14099884033203,
+          15015.732421875
+        ],
+        "wrpId": 33855551
+      },
+      {
+        "axisErrorM": [
+          0.0003125000002910383,
+          1.7700195300562882e-06,
+          0.00030468750082945917
+        ],
+        "cityGmlId": "DEBE06YYA000042j",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000042j.p3d",
+        "requestedDayzXYZ": [
+          9294.6175,
+          45.281,
+          15501.6745
+        ],
+        "restoredOriginDayzXYZ": [
+          9294.6171875,
+          45.28099822998047,
+          15501.6748046875
+        ],
+        "wrpId": 33855552
+      },
+      {
+        "axisErrorM": [
+          0.00046875000043655746,
+          7.934570334100499e-07,
+          0.0001250000004802132
+        ],
+        "cityGmlId": "DEBE06YYA0000445",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000445.p3d",
+        "requestedDayzXYZ": [
+          9971.6675,
+          43.568,
+          15337.3595
+        ],
+        "restoredOriginDayzXYZ": [
+          9971.66796875,
+          43.56800079345703,
+          15337.359375
+        ],
+        "wrpId": 33855553
+      },
+      {
+        "axisErrorM": [
+          0.00029687499954889063,
+          1.1901855501150749e-06,
+          5.468749986903276e-05
+        ],
+        "cityGmlId": "DEBE06YYA000045I",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000045i.p3d",
+        "requestedDayzXYZ": [
+          10004.096,
+          42.477,
+          15143.5185
+        ],
+        "restoredOriginDayzXYZ": [
+          10004.095703125,
+          42.47700119018555,
+          15143.5185546875
+        ],
+        "wrpId": 33855554
+      },
+      {
+        "axisErrorM": [
+          0.0002734374993451638,
+          9.765624966462383e-07,
+          0.00020312500055297278
+        ],
+        "cityGmlId": "DEBE06YYA00004fQ",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00004fq.p3d",
+        "requestedDayzXYZ": [
+          9433.72,
+          45.026,
+          15125.158
+        ],
+        "restoredOriginDayzXYZ": [
+          9433.7197265625,
+          45.0260009765625,
+          15125.158203125
+        ],
+        "wrpId": 33855555
+      },
+      {
+        "axisErrorM": [
+          0.0003281249992141966,
+          5.493164039194198e-07,
+          0.00028125000062573235
+        ],
+        "cityGmlId": "DEBE06YYA00004Io",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00004io.p3d",
+        "requestedDayzXYZ": [
+          9959.9235,
+          42.374,
+          15017.113
+        ],
+        "restoredOriginDayzXYZ": [
+          9959.923828125,
+          42.374000549316406,
+          15017.11328125
+        ],
+        "wrpId": 33855556
+      },
+      {
+        "axisErrorM": [
+          0.0003281249992141966,
+          8.544921854536369e-07,
+          0.00010156250027648639
+        ],
+        "cityGmlId": "DEBE06YYA00004MT",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00004mt.p3d",
+        "requestedDayzXYZ": [
+          9466.611,
+          43.946,
+          15102.579
+        ],
+        "restoredOriginDayzXYZ": [
+          9466.611328125,
+          43.94599914550781,
+          15102.5791015625
+        ],
+        "wrpId": 33855557
+      },
+      {
+        "axisErrorM": [
+          0.00010156250027648639,
+          1.7089843780127012e-06,
+          0.0001874999998108251
+        ],
+        "cityGmlId": "DEBE06YYA00004Om",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00004om.p3d",
+        "requestedDayzXYZ": [
+          9190.204,
+          44.767,
+          15022.992
+        ],
+        "restoredOriginDayzXYZ": [
+          9190.2041015625,
+          44.766998291015625,
+          15022.9921875
+        ],
+        "wrpId": 33855558
+      },
+      {
+        "axisErrorM": [
+          3.124999966530595e-05,
+          6.103515914901436e-08,
+          0.00015625000014551915
+        ],
+        "cityGmlId": "DEBE06YYA00004Pc",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00004pc.p3d",
+        "requestedDayzXYZ": [
+          9414.9805,
+          43.764,
+          15085.215
+        ],
+        "restoredOriginDayzXYZ": [
+          9414.98046875,
+          43.763999938964844,
+          15085.21484375
+        ],
+        "wrpId": 33855559
+      },
+      {
+        "axisErrorM": [
+          0.00044531250023283064,
+          1.159667966987854e-06,
+          0.0001250000004802132
+        ],
+        "cityGmlId": "DEBE06YYA00005dx",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00005dx.p3d",
+        "requestedDayzXYZ": [
+          9845.106,
+          39.484,
+          15176.203
+        ],
+        "restoredOriginDayzXYZ": [
+          9845.1064453125,
+          39.48400115966797,
+          15176.203125
+        ],
+        "wrpId": 33855560
+      },
+      {
+        "axisErrorM": [
+          0.00010156250027648639,
+          1.0070800797734591e-06,
+          0.0003749999996216502
+        ],
+        "cityGmlId": "DEBE06YYA00005kl",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00005kl.p3d",
+        "requestedDayzXYZ": [
+          9947.2665,
+          43.481,
+          15264.266
+        ],
+        "restoredOriginDayzXYZ": [
+          9947.2666015625,
+          43.48099899291992,
+          15264.265625
+        ],
+        "wrpId": 33855561
+      },
+      {
+        "axisErrorM": [
+          0.00010937499973806553,
+          6.103515914901436e-08,
+          0.00020312500055297278
+        ],
+        "cityGmlId": "DEBE06YYA00005w5",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00005w5.p3d",
+        "requestedDayzXYZ": [
+          9457.4745,
+          44.861,
+          15147.658
+        ],
+        "restoredOriginDayzXYZ": [
+          9457.474609375,
+          44.861000061035156,
+          15147.658203125
+        ],
+        "wrpId": 33855562
+      },
+      {
+        "axisErrorM": [
+          0.0002734374993451638,
+          1.5258789076710855e-06,
+          0.0004609374991559889
+        ],
+        "cityGmlId": "DEBE06YYA00005zU",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00005zu.p3d",
+        "requestedDayzXYZ": [
+          9499.4075,
+          40.35,
+          15066.978
+        ],
+        "restoredOriginDayzXYZ": [
+          9499.4072265625,
+          40.349998474121094,
+          15066.9775390625
+        ],
+        "wrpId": 33855563
+      },
+      {
+        "axisErrorM": [
+          0.00034374999995634425,
+          1.6784667948854803e-06,
+          0.0002734374993451638
+        ],
+        "cityGmlId": "DEBE06YYA000068B",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000068b.p3d",
+        "requestedDayzXYZ": [
+          9432.652,
+          43.635,
+          15088.3425
+        ],
+        "restoredOriginDayzXYZ": [
+          9432.65234375,
+          43.6349983215332,
+          15088.3427734375
+        ],
+        "wrpId": 33855564
+      },
+      {
+        "axisErrorM": [
+          8.593749953433871e-05,
+          1.2207031119260137e-07,
+          7.031250061118044e-05
+        ],
+        "cityGmlId": "DEBE06YYA00006eO",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00006eo.p3d",
+        "requestedDayzXYZ": [
+          9825.663,
+          41.903,
+          15203.253
+        ],
+        "restoredOriginDayzXYZ": [
+          9825.6630859375,
+          41.90299987792969,
+          15203.2529296875
+        ],
+        "wrpId": 33855565
+      },
+      {
+        "axisErrorM": [
+          0.00014062499940337148,
+          1.2207031261368684e-06,
+          0.0002734374993451638
+        ],
+        "cityGmlId": "DEBE06YYA00006Sn",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00006sn.p3d",
+        "requestedDayzXYZ": [
+          9348.869,
+          45.595,
+          15454.53
+        ],
+        "restoredOriginDayzXYZ": [
+          9348.869140625,
+          45.595001220703125,
+          15454.5302734375
+        ],
+        "wrpId": 33855566
+      },
+      {
+        "axisErrorM": [
+          4.6875000407453626e-05,
+          6.408691390902277e-07,
+          0.0002656249998835847
+        ],
+        "cityGmlId": "DEBE06YYA00006tn",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00006tn.p3d",
+        "requestedDayzXYZ": [
+          9890.4395,
+          42.603,
+          15066.2595
+        ],
+        "restoredOriginDayzXYZ": [
+          9890.439453125,
+          42.60300064086914,
+          15066.259765625
+        ],
+        "wrpId": 33855567
+      },
+      {
+        "axisErrorM": [
+          3.9062499126885086e-05,
+          3.051757815342171e-07,
+          0.00010937499973806553
+        ],
+        "cityGmlId": "DEBE06YYA00007gA",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00007ga.p3d",
+        "requestedDayzXYZ": [
+          9938.335,
+          43.57,
+          15310.412
+        ],
+        "restoredOriginDayzXYZ": [
+          9938.3349609375,
+          43.56999969482422,
+          15310.412109375
+        ],
+        "wrpId": 33855568
+      },
+      {
+        "axisErrorM": [
+          0.0001640624996070983,
+          8.544921854536369e-07,
+          3.9062499126885086e-05
+        ],
+        "cityGmlId": "DEBE06YYA00007jX",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00007jx.p3d",
+        "requestedDayzXYZ": [
+          9892.382,
+          43.946,
+          15231.2275
+        ],
+        "restoredOriginDayzXYZ": [
+          9892.3818359375,
+          43.94599914550781,
+          15231.2275390625
+        ],
+        "wrpId": 33855569
+      },
+      {
+        "axisErrorM": [
+          0.00038281250090221874,
+          3.051757815342171e-07,
+          0.0004609374991559889
+        ],
+        "cityGmlId": "DEBE06YYA0000866",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000866.p3d",
+        "requestedDayzXYZ": [
+          9972.0045,
+          44.195,
+          15087.7095
+        ],
+        "restoredOriginDayzXYZ": [
+          9972.0048828125,
+          44.19499969482422,
+          15087.7099609375
+        ],
+        "wrpId": 33855570
+      },
+      {
+        "axisErrorM": [
+          0.0001640624996070983,
+          1.556396483692879e-06,
+          0.00014843750068394002
+        ],
+        "cityGmlId": "DEBE06YYA00008Gb",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00008gb.p3d",
+        "requestedDayzXYZ": [
+          9405.3195,
+          43.732,
+          15054.702
+        ],
+        "restoredOriginDayzXYZ": [
+          9405.3193359375,
+          43.731998443603516,
+          15054.7021484375
+        ],
+        "wrpId": 33855571
+      },
+      {
+        "axisErrorM": [
+          0.0002734374993451638,
+          3.051757815342171e-07,
+          0.000398437499825377
+        ],
+        "cityGmlId": "DEBE06YYA00008j7",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00008j7.p3d",
+        "requestedDayzXYZ": [
+          9911.3425,
+          43.68,
+          15292.0795
+        ],
+        "restoredOriginDayzXYZ": [
+          9911.3427734375,
+          43.68000030517578,
+          15292.0791015625
+        ],
+        "wrpId": 33855572
+      },
+      {
+        "axisErrorM": [
+          0.00040624999928695615,
+          9.155273446026513e-07,
+          0.0003125000002910383
+        ],
+        "cityGmlId": "DEBE06YYA00008Le",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00008le.p3d",
+        "requestedDayzXYZ": [
+          9949.434,
+          42.835,
+          15051.6175
+        ],
+        "restoredOriginDayzXYZ": [
+          9949.43359375,
+          42.834999084472656,
+          15051.6171875
+        ],
+        "wrpId": 33855573
+      },
+      {
+        "axisErrorM": [
+          8.593749953433871e-05,
+          7.324218742610356e-07,
+          8.593749953433871e-05
+        ],
+        "cityGmlId": "DEBE06YYA000096G",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000096g.p3d",
+        "requestedDayzXYZ": [
+          9437.837,
+          43.832,
+          15093.212
+        ],
+        "restoredOriginDayzXYZ": [
+          9437.8369140625,
+          43.832000732421875,
+          15093.2119140625
+        ],
+        "wrpId": 33855574
+      },
+      {
+        "axisErrorM": [
+          0.00011718749919964466,
+          8.850097685808578e-07,
+          0.0003749999996216502
+        ],
+        "cityGmlId": "DEBE06YYA00009Fe",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00009fe.p3d",
+        "requestedDayzXYZ": [
+          9449.12,
+          41.953,
+          15053.734
+        ],
+        "restoredOriginDayzXYZ": [
+          9449.1201171875,
+          41.952999114990234,
+          15053.734375
+        ],
+        "wrpId": 33855575
+      },
+      {
+        "axisErrorM": [
+          0.00017187500088766683,
+          1.1901855501150749e-06,
+          0.00010937499973806553
+        ],
+        "cityGmlId": "DEBE06YYA00009hg",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00009hg.p3d",
+        "requestedDayzXYZ": [
+          10002.2635,
+          42.477,
+          15150.8495
+        ],
+        "restoredOriginDayzXYZ": [
+          10002.263671875,
+          42.47700119018555,
+          15150.849609375
+        ],
+        "wrpId": 33855576
+      },
+      {
+        "axisErrorM": [
+          0.0003359375004947651,
+          3.9672851670502496e-07,
+          6.24999993306119e-05
+        ],
+        "cityGmlId": "DEBE06YYA00009io",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00009io.p3d",
+        "requestedDayzXYZ": [
+          9886.4935,
+          42.216,
+          15019.461
+        ],
+        "restoredOriginDayzXYZ": [
+          9886.4931640625,
+          42.215999603271484,
+          15019.4609375
+        ],
+        "wrpId": 33855577
+      },
+      {
+        "axisErrorM": [
+          0.0002734374993451638,
+          6.103515630684342e-07,
+          0.0001250000004802132
+        ],
+        "cityGmlId": "DEBE06YYA00009md",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00009md.p3d",
+        "requestedDayzXYZ": [
+          9924.4075,
+          41.485,
+          15047.3595
+        ],
+        "restoredOriginDayzXYZ": [
+          9924.4072265625,
+          41.48500061035156,
+          15047.359375
+        ],
+        "wrpId": 33855578
+      },
+      {
+        "axisErrorM": [
+          0.0002656249998835847,
+          7.934570334100499e-07,
+          0.00023437500021827873
+        ],
+        "cityGmlId": "DEBE06YYA00009Wf",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00009wf.p3d",
+        "requestedDayzXYZ": [
+          9796.4905,
+          40.068,
+          15139.9275
+        ],
+        "restoredOriginDayzXYZ": [
+          9796.490234375,
+          40.06800079345703,
+          15139.927734375
+        ],
+        "wrpId": 33855579
+      },
+      {
+        "axisErrorM": [
+          0.00040624999928695615,
+          1.098632814944267e-06,
+          0.00010156250027648639
+        ],
+        "cityGmlId": "DEBE06YYA0000A99",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000a99.p3d",
+        "requestedDayzXYZ": [
+          10004.1285,
+          43.248,
+          15065.329
+        ],
+        "restoredOriginDayzXYZ": [
+          10004.12890625,
+          43.24800109863281,
+          15065.3291015625
+        ],
+        "wrpId": 33855580
+      },
+      {
+        "axisErrorM": [
+          0.0004609374991559889,
+          1.8005371060780817e-06,
+          0.00017187500088766683
+        ],
+        "cityGmlId": "DEBE06YYA0000AKy",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000aky.p3d",
+        "requestedDayzXYZ": [
+          9475.353,
+          42.913,
+          15098.8885
+        ],
+        "restoredOriginDayzXYZ": [
+          9475.3525390625,
+          42.91299819946289,
+          15098.888671875
+        ],
+        "wrpId": 33855581
+      },
+      {
+        "axisErrorM": [
+          0.00017968750034924597,
+          1.098632814944267e-06,
+          0.0003906250003637979
+        ],
+        "cityGmlId": "DEBE06YYA0000Aw2",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000aw2.p3d",
+        "requestedDayzXYZ": [
+          9920.034,
+          42.627,
+          15188.5375
+        ],
+        "restoredOriginDayzXYZ": [
+          9920.0341796875,
+          42.62699890136719,
+          15188.537109375
+        ],
+        "wrpId": 33855582
+      },
+      {
+        "axisErrorM": [
+          0.00017187500088766683,
+          1.7700195300562882e-06,
+          7.812499461579137e-06
+        ],
+        "cityGmlId": "DEBE06YYA0000BUq",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000buq.p3d",
+        "requestedDayzXYZ": [
+          9884.7635,
+          42.906,
+          15273.917
+        ],
+        "restoredOriginDayzXYZ": [
+          9884.763671875,
+          42.90599822998047,
+          15273.9169921875
+        ],
+        "wrpId": 33855583
+      },
+      {
+        "axisErrorM": [
+          0.0001640624996070983,
+          1.8310546892053026e-06,
+          0.00017187500088766683
+        ],
+        "cityGmlId": "DEBE06YYA0000Dce",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000dce.p3d",
+        "requestedDayzXYZ": [
+          9857.1805,
+          42.67,
+          15248.951
+        ],
+        "restoredOriginDayzXYZ": [
+          9857.1806640625,
+          42.66999816894531,
+          15248.951171875
+        ],
+        "wrpId": 33855584
+      },
+      {
+        "axisErrorM": [
+          8.593749953433871e-05,
+          6.103515630684342e-07,
+          0.0004765624998981366
+        ],
+        "cityGmlId": "DEBE06YYA0000DEN",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000den.p3d",
+        "requestedDayzXYZ": [
+          9886.2745,
+          42.235,
+          15009.3755
+        ],
+        "restoredOriginDayzXYZ": [
+          9886.2744140625,
+          42.23500061035156,
+          15009.3759765625
+        ],
+        "wrpId": 33855585
+      },
+      {
+        "axisErrorM": [
+          0.00038281250090221874,
+          1.0681152318170462e-06,
+          0.0003125000002910383
+        ],
+        "cityGmlId": "DEBE06YYA0000Dg2",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000dg2.p3d",
+        "requestedDayzXYZ": [
+          9793.942,
+          41.87,
+          15019.4925
+        ],
+        "restoredOriginDayzXYZ": [
+          9793.9423828125,
+          41.869998931884766,
+          15019.4921875
+        ],
+        "wrpId": 33855586
+      },
+      {
+        "axisErrorM": [
+          2.3437500203726813e-05,
+          5.187988278976263e-07,
+          0.000249999999141437
+        ],
+        "cityGmlId": "DEBE06YYA0000DgF",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000dgf.p3d",
+        "requestedDayzXYZ": [
+          9321.3135,
+          45.381,
+          15455.4065
+        ],
+        "restoredOriginDayzXYZ": [
+          9321.3134765625,
+          45.38100051879883,
+          15455.40625
+        ],
+        "wrpId": 33855587
+      },
+      {
+        "axisErrorM": [
+          0.00019531249927240424,
+          8.239746094318434e-07,
+          0.00046875000043655746
+        ],
+        "cityGmlId": "DEBE06YYA0000Dmc",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000dmc.p3d",
+        "requestedDayzXYZ": [
+          9963.5125,
+          43.061,
+          15333.895
+        ],
+        "restoredOriginDayzXYZ": [
+          9963.5126953125,
+          43.06100082397461,
+          15333.89453125
+        ],
+        "wrpId": 33855588
+      },
+      {
+        "axisErrorM": [
+          0.00019531249927240424,
+          1.403808596478484e-06,
+          0.0004531249996944098
+        ],
+        "cityGmlId": "DEBE06YYA0000DpO",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000dpo.p3d",
+        "requestedDayzXYZ": [
+          9972.7,
+          42.947,
+          15139.9985
+        ],
+        "restoredOriginDayzXYZ": [
+          9972.7001953125,
+          42.946998596191406,
+          15139.998046875
+        ],
+        "wrpId": 33855589
+      },
+      {
+        "axisErrorM": [
+          4.6875000407453626e-05,
+          1.7700195300562882e-06,
+          0.00020312500055297278
+        ],
+        "cityGmlId": "DEBE06YYA0000DW3",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000dw3.p3d",
+        "requestedDayzXYZ": [
+          9849.8145,
+          42.344,
+          15200.4045
+        ],
+        "restoredOriginDayzXYZ": [
+          9849.814453125,
+          42.34400177001953,
+          15200.404296875
+        ],
+        "wrpId": 33855590
+      },
+      {
+        "axisErrorM": [
+          0.00021093750001455192,
+          1.403808596478484e-06,
+          0.0001250000004802132
+        ],
+        "cityGmlId": "DEBE06YYA0000E0V",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000e0v.p3d",
+        "requestedDayzXYZ": [
+          9530.259,
+          39.197,
+          15029.2345
+        ],
+        "restoredOriginDayzXYZ": [
+          9530.2587890625,
+          39.196998596191406,
+          15029.234375
+        ],
+        "wrpId": 33855591
+      },
+      {
+        "axisErrorM": [
+          0.0004609374991559889,
+          1.7395019540344947e-06,
+          0.00019531249927240424
+        ],
+        "cityGmlId": "DEBE06YYA0000EE5",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ee5.p3d",
+        "requestedDayzXYZ": [
+          9961.6655,
+          42.399,
+          15227.3
+        ],
+        "restoredOriginDayzXYZ": [
+          9961.6650390625,
+          42.39899826049805,
+          15227.2998046875
+        ],
+        "wrpId": 33855592
+      },
+      {
+        "axisErrorM": [
+          9.375000081490725e-05,
+          1.6479492188636868e-06,
+          0.00032031249975261744
+        ],
+        "cityGmlId": "DEBE06YYA0000Etu",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000etu_e49d21652dba346f.p3d",
+        "requestedDayzXYZ": [
+          9367.9335,
+          43.378,
+          15022.528
+        ],
+        "restoredOriginDayzXYZ": [
+          9367.93359375,
+          43.37799835205078,
+          15022.5283203125
+        ],
+        "wrpId": 33855593
+      },
+      {
+        "axisErrorM": [
+          0.00025781250042200554,
+          1.098632814944267e-06,
+          7.812499461579137e-06
+        ],
+        "cityGmlId": "DEBE06YYA0000Flz",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000flz.p3d",
+        "requestedDayzXYZ": [
+          9512.864,
+          40.877,
+          15047.4795
+        ],
+        "restoredOriginDayzXYZ": [
+          9512.8642578125,
+          40.87699890136719,
+          15047.4794921875
+        ],
+        "wrpId": 33855594
+      },
+      {
+        "axisErrorM": [
+          0.0001250000004802132,
+          2.4414062238520273e-07,
+          0.00044531250023283064
+        ],
+        "cityGmlId": "DEBE06YYA0000Fw2",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000fw2.p3d",
+        "requestedDayzXYZ": [
+          9833.172,
+          41.694,
+          15136.8315
+        ],
+        "restoredOriginDayzXYZ": [
+          9833.171875,
+          41.694000244140625,
+          15136.8310546875
+        ],
+        "wrpId": 33855595
+      },
+      {
+        "axisErrorM": [
+          7.031250061118044e-05,
+          1.2207031119260137e-07,
+          0.0004531249996944098
+        ],
+        "cityGmlId": "DEBE06YYA0000HBQ",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000hbq.p3d",
+        "requestedDayzXYZ": [
+          9835.122,
+          40.222,
+          15152.936
+        ],
+        "restoredOriginDayzXYZ": [
+          9835.1220703125,
+          40.22200012207031,
+          15152.935546875
+        ],
+        "wrpId": 33855596
+      },
+      {
+        "axisErrorM": [
+          0.00034374999995634425,
+          1.8310547034161573e-07,
+          0.00042968749949068297
+        ],
+        "cityGmlId": "DEBE06YYA0000Hjf",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000hjf.p3d",
+        "requestedDayzXYZ": [
+          9430.527,
+          44.708,
+          15118.31
+        ],
+        "restoredOriginDayzXYZ": [
+          9430.52734375,
+          44.70800018310547,
+          15118.3095703125
+        ],
+        "wrpId": 33855597
+      },
+      {
+        "axisErrorM": [
+          0.00023437500021827873,
+          9.155273446026513e-07,
+          5.468749986903276e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000IgN",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ign.p3d",
+        "requestedDayzXYZ": [
+          9452.1775,
+          43.085,
+          15063.081
+        ],
+        "restoredOriginDayzXYZ": [
+          9452.177734375,
+          43.084999084472656,
+          15063.0810546875
+        ],
+        "wrpId": 33855598
+      },
+      {
+        "axisErrorM": [
+          0.0004375000007712515,
+          1.861572265227096e-06,
+          0.00042187500002910383
+        ],
+        "cityGmlId": "DEBE06YYA0000IGQ",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000igq.p3d",
+        "requestedDayzXYZ": [
+          9886.7105,
+          42.302,
+          15026.9195
+        ],
+        "restoredOriginDayzXYZ": [
+          9886.7109375,
+          42.301998138427734,
+          15026.919921875
+        ],
+        "wrpId": 33855599
+      },
+      {
+        "axisErrorM": [
+          0.0001874999998108251,
+          3.6621094068323146e-07,
+          0.00038281250090221874
+        ],
+        "cityGmlId": "DEBE06YYA0000IXD",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ixd.p3d",
+        "requestedDayzXYZ": [
+          9834.742,
+          43.041,
+          15224.2455
+        ],
+        "restoredOriginDayzXYZ": [
+          9834.7421875,
+          43.04100036621094,
+          15224.2451171875
+        ],
+        "wrpId": 33855600
+      },
+      {
+        "axisErrorM": [
+          0.0002734374993451638,
+          5.798339870466407e-07,
+          0.00019531249927240424
+        ],
+        "cityGmlId": "DEBE06YYA0000J9Y",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000j9y.p3d",
+        "requestedDayzXYZ": [
+          9942.72,
+          42.133,
+          15113.3875
+        ],
+        "restoredOriginDayzXYZ": [
+          9942.7197265625,
+          42.132999420166016,
+          15113.3876953125
+        ],
+        "wrpId": 33855601
+      },
+      {
+        "axisErrorM": [
+          0.00024218749967985786,
+          7.934570334100499e-07,
+          0.0002265625007566996
+        ],
+        "cityGmlId": "DEBE06YYA0000JBW",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000jbw.p3d",
+        "requestedDayzXYZ": [
+          9830.3855,
+          41.568,
+          15012.4695
+        ],
+        "restoredOriginDayzXYZ": [
+          9830.3857421875,
+          41.56800079345703,
+          15012.4697265625
+        ],
+        "wrpId": 33855602
+      },
+      {
+        "axisErrorM": [
+          7.812499461579137e-06,
+          1.495361331649292e-06,
+          9.375000081490725e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000Kn2",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000kn2.p3d",
+        "requestedDayzXYZ": [
+          9967.792,
+          42.718,
+          15118.1835
+        ],
+        "restoredOriginDayzXYZ": [
+          9967.7919921875,
+          42.71799850463867,
+          15118.18359375
+        ],
+        "wrpId": 33855603
+      },
+      {
+        "axisErrorM": [
+          0.0003749999996216502,
+          6.103515630684342e-07,
+          7.812500007275958e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000KPX",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000kpx.p3d",
+        "requestedDayzXYZ": [
+          10000.0465,
+          43.64,
+          15344.8575
+        ],
+        "restoredOriginDayzXYZ": [
+          10000.046875,
+          43.63999938964844,
+          15344.857421875
+        ],
+        "wrpId": 33855604
+      },
+      {
+        "axisErrorM": [
+          0.00013281249994179234,
+          1.861572265227096e-06,
+          3.9062499126885086e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000LNv",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000lnv.p3d",
+        "requestedDayzXYZ": [
+          9889.4015,
+          41.927,
+          15046.9775
+        ],
+        "restoredOriginDayzXYZ": [
+          9889.4013671875,
+          41.926998138427734,
+          15046.9775390625
+        ],
+        "wrpId": 33855605
+      },
+      {
+        "axisErrorM": [
+          0.00021093750001455192,
+          2.4414062238520273e-07,
+          0.00014843750068394002
+        ],
+        "cityGmlId": "DEBE06YYA0000LOg",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000log.p3d",
+        "requestedDayzXYZ": [
+          9931.9465,
+          42.819,
+          15096.5145
+        ],
+        "restoredOriginDayzXYZ": [
+          9931.9462890625,
+          42.819000244140625,
+          15096.5146484375
+        ],
+        "wrpId": 33855606
+      },
+      {
+        "axisErrorM": [
+          0.00011718749919964466,
+          1.5258788721439487e-07,
+          0.0004375000007712515
+        ],
+        "cityGmlId": "DEBE06YYA0000LQg",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000lqg.p3d",
+        "requestedDayzXYZ": [
+          10006.9325,
+          43.16,
+          15106.727
+        ],
+        "restoredOriginDayzXYZ": [
+          10006.9326171875,
+          43.15999984741211,
+          15106.7265625
+        ],
+        "wrpId": 33855607
+      },
+      {
+        "axisErrorM": [
+          0.00046875000043655746,
+          7.01904298239242e-07,
+          2.3437500203726813e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000NbG",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000nbg.p3d",
+        "requestedDayzXYZ": [
+          9834.5425,
+          41.714,
+          15139.999
+        ],
+        "restoredOriginDayzXYZ": [
+          9834.54296875,
+          41.7140007019043,
+          15139.9990234375
+        ],
+        "wrpId": 33855608
+      },
+      {
+        "axisErrorM": [
+          0.00029687499954889063,
+          6.713867222174486e-07,
+          0.00017968750034924597
+        ],
+        "cityGmlId": "DEBE06YYA0000NGQ",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ngq.p3d",
+        "requestedDayzXYZ": [
+          9469.654,
+          40.721,
+          15020.216
+        ],
+        "restoredOriginDayzXYZ": [
+          9469.654296875,
+          40.72100067138672,
+          15020.2158203125
+        ],
+        "wrpId": 33855609
+      },
+      {
+        "axisErrorM": [
+          0.00019531249927240424,
+          1.556396483692879e-06,
+          3.124999966530595e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000Nov",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000nov.p3d",
+        "requestedDayzXYZ": [
+          9930.45,
+          42.982,
+          15071.832
+        ],
+        "restoredOriginDayzXYZ": [
+          9930.4501953125,
+          42.981998443603516,
+          15071.83203125
+        ],
+        "wrpId": 33855610
+      },
+      {
+        "axisErrorM": [
+          0.00019531249927240424,
+          2.4414062238520273e-07,
+          0.00024218749967985786
+        ],
+        "cityGmlId": "DEBE06YYA0000NPJ",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000npj.p3d",
+        "requestedDayzXYZ": [
+          9186.175,
+          45.181,
+          15036.573
+        ],
+        "restoredOriginDayzXYZ": [
+          9186.1748046875,
+          45.180999755859375,
+          15036.5732421875
+        ],
+        "wrpId": 33855611
+      },
+      {
+        "axisErrorM": [
+          3.124999966530595e-05,
+          1.5258789076710855e-06,
+          0.00038281250090221874
+        ],
+        "cityGmlId": "DEBE06YYA0000Ogi",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ogi.p3d",
+        "requestedDayzXYZ": [
+          9460.7305,
+          41.9,
+          15039.2455
+        ],
+        "restoredOriginDayzXYZ": [
+          9460.73046875,
+          41.900001525878906,
+          15039.2451171875
+        ],
+        "wrpId": 33855612
+      },
+      {
+        "axisErrorM": [
+          0.00030468750082945917,
+          7.934570334100499e-07,
+          0.00030468750082945917
+        ],
+        "cityGmlId": "DEBE06YYA0000PaC",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000pac.p3d",
+        "requestedDayzXYZ": [
+          9798.5495,
+          40.068,
+          15152.237
+        ],
+        "restoredOriginDayzXYZ": [
+          9798.5498046875,
+          40.06800079345703,
+          15152.2373046875
+        ],
+        "wrpId": 33855613
+      },
+      {
+        "axisErrorM": [
+          0.0003125000002910383,
+          1.7395019540344947e-06,
+          6.24999993306119e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000PgC",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000pgc_cbffac9b2014fa7d.p3d",
+        "requestedDayzXYZ": [
+          9532.055,
+          38.101,
+          15012.789
+        ],
+        "restoredOriginDayzXYZ": [
+          9532.0546875,
+          38.10100173950195,
+          15012.7890625
+        ],
+        "wrpId": 33855614
+      },
+      {
+        "axisErrorM": [
+          0.0001874999998108251,
+          1.5258788721439487e-07,
+          0.00036718750016007107
+        ],
+        "cityGmlId": "DEBE06YYA0000Ptq",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ptq.p3d",
+        "requestedDayzXYZ": [
+          9891.9295,
+          42.285,
+          15075.276
+        ],
+        "restoredOriginDayzXYZ": [
+          9891.9296875,
+          42.28499984741211,
+          15075.2763671875
+        ],
+        "wrpId": 33855615
+      },
+      {
+        "axisErrorM": [
+          0.00013281249994179234,
+          1.2207031119260137e-07,
+          0.00046875000043655746
+        ],
+        "cityGmlId": "DEBE06YYA0000QGq",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000qgq.p3d",
+        "requestedDayzXYZ": [
+          9509.6515,
+          41.528,
+          15057.145
+        ],
+        "restoredOriginDayzXYZ": [
+          9509.6513671875,
+          41.52799987792969,
+          15057.14453125
+        ],
+        "wrpId": 33855616
+      },
+      {
+        "axisErrorM": [
+          0.000398437499825377,
+          1.4648437485220711e-06,
+          0.0004609374991559889
+        ],
+        "cityGmlId": "DEBE06YYA0000QUv",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000quv.p3d",
+        "requestedDayzXYZ": [
+          9440.142,
+          45.164,
+          15138.228
+        ],
+        "restoredOriginDayzXYZ": [
+          9440.1416015625,
+          45.16400146484375,
+          15138.2275390625
+        ],
+        "wrpId": 33855617
+      },
+      {
+        "axisErrorM": [
+          0.00032031249975261744,
+          1.1291503909660605e-06,
+          0.00013281249994179234
+        ],
+        "cityGmlId": "DEBE06YYA0000RAs",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ras.p3d",
+        "requestedDayzXYZ": [
+          10005.403,
+          43.384,
+          15256.786
+        ],
+        "restoredOriginDayzXYZ": [
+          10005.4033203125,
+          43.38399887084961,
+          15256.7861328125
+        ],
+        "wrpId": 33855618
+      },
+      {
+        "axisErrorM": [
+          0.00010156250027648639,
+          1.8920898412488896e-06,
+          0.00017968750034924597
+        ],
+        "cityGmlId": "DEBE06YYA0000Rkv",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000rkv.p3d",
+        "requestedDayzXYZ": [
+          9837.829,
+          43.066,
+          15232.591
+        ],
+        "restoredOriginDayzXYZ": [
+          9837.8291015625,
+          43.066001892089844,
+          15232.5908203125
+        ],
+        "wrpId": 33855619
+      },
+      {
+        "axisErrorM": [
+          0.00044531250023283064,
+          1.7089843780127012e-06,
+          0.0001640624996070983
+        ],
+        "cityGmlId": "DEBE06YYA0000RPV",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000rpv.p3d",
+        "requestedDayzXYZ": [
+          9942.106,
+          43.142,
+          15023.4445
+        ],
+        "restoredOriginDayzXYZ": [
+          9942.1064453125,
+          43.141998291015625,
+          15023.4443359375
+        ],
+        "wrpId": 33855620
+      },
+      {
+        "axisErrorM": [
+          0.00013281249994179234,
+          1.5258788721439487e-07,
+          0.00011718749919964466
+        ],
+        "cityGmlId": "DEBE06YYA0000Sau",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000sau.p3d",
+        "requestedDayzXYZ": [
+          10005.036,
+          43.465,
+          15127.8175
+        ],
+        "restoredOriginDayzXYZ": [
+          10005.0361328125,
+          43.46500015258789,
+          15127.8173828125
+        ],
+        "wrpId": 33855621
+      },
+      {
+        "axisErrorM": [
+          0.0004375000007712515,
+          1.2207031261368684e-06,
+          0.00038281250090221874
+        ],
+        "cityGmlId": "DEBE06YYA0000SqG",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000sqg.p3d",
+        "requestedDayzXYZ": [
+          9459.1645,
+          45.095,
+          15124.1295
+        ],
+        "restoredOriginDayzXYZ": [
+          9459.1640625,
+          45.095001220703125,
+          15124.1298828125
+        ],
+        "wrpId": 33855622
+      },
+      {
+        "axisErrorM": [
+          0.0001250000004802132,
+          1.403808596478484e-06,
+          0.00015625000014551915
+        ],
+        "cityGmlId": "DEBE06YYA0000SYN",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000syn.p3d",
+        "requestedDayzXYZ": [
+          9827.422,
+          41.428,
+          15005.34
+        ],
+        "restoredOriginDayzXYZ": [
+          9827.421875,
+          41.428001403808594,
+          15005.33984375
+        ],
+        "wrpId": 33855623
+      },
+      {
+        "axisErrorM": [
+          3.124999966530595e-05,
+          3.05175760217935e-08,
+          0.00040624999928695615
+        ],
+        "cityGmlId": "DEBE06YYA0000TfP",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000tfp.p3d",
+        "requestedDayzXYZ": [
+          9970.418,
+          42.993,
+          15134.6215
+        ],
+        "restoredOriginDayzXYZ": [
+          9970.41796875,
+          42.99300003051758,
+          15134.62109375
+        ],
+        "wrpId": 33855624
+      },
+      {
+        "axisErrorM": [
+          9.375000081490725e-05,
+          2.746582055124236e-07,
+          0.00028125000062573235
+        ],
+        "cityGmlId": "DEBE06YYA0000TLf",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000tlf.p3d",
+        "requestedDayzXYZ": [
+          9850.371,
+          42.187,
+          15058.363
+        ],
+        "restoredOriginDayzXYZ": [
+          9850.37109375,
+          42.1870002746582,
+          15058.36328125
+        ],
+        "wrpId": 33855625
+      },
+      {
+        "axisErrorM": [
+          0.00044531250023283064,
+          1.861572265227096e-06,
+          0.00035937500069849193
+        ],
+        "cityGmlId": "DEBE06YYA0000TOZ",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000toz.p3d",
+        "requestedDayzXYZ": [
+          9886.4185,
+          42.198,
+          15016.432
+        ],
+        "restoredOriginDayzXYZ": [
+          9886.4189453125,
+          42.198001861572266,
+          15016.431640625
+        ],
+        "wrpId": 33855626
+      },
+      {
+        "axisErrorM": [
+          0.00020312500055297278,
+          3.9672851670502496e-07,
+          5.468749986903276e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000TUC",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000tuc.p3d",
+        "requestedDayzXYZ": [
+          9923.1545,
+          42.159,
+          15015.081
+        ],
+        "restoredOriginDayzXYZ": [
+          9923.154296875,
+          42.159000396728516,
+          15015.0810546875
+        ],
+        "wrpId": 33855627
+      },
+      {
+        "axisErrorM": [
+          0.0003749999996216502,
+          9.155273446026513e-07,
+          0.00028125000062573235
+        ],
+        "cityGmlId": "DEBE06YYA0000TXH",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000txh.p3d",
+        "requestedDayzXYZ": [
+          9771.984,
+          38.21,
+          15106.137
+        ],
+        "restoredOriginDayzXYZ": [
+          9771.984375,
+          38.209999084472656,
+          15106.13671875
+        ],
+        "wrpId": 33855628
+      },
+      {
+        "axisErrorM": [
+          5.468749986903276e-05,
+          1.403808596478484e-06,
+          7.812500007275958e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000UbA",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000uba.p3d",
+        "requestedDayzXYZ": [
+          9923.6065,
+          42.928,
+          15077.4825
+        ],
+        "restoredOriginDayzXYZ": [
+          9923.6064453125,
+          42.928001403808594,
+          15077.482421875
+        ],
+        "wrpId": 33855629
+      },
+      {
+        "axisErrorM": [
+          0.00011718749919964466,
+          1.1291503909660605e-06,
+          7.031250061118044e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000Utc",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000utc.p3d",
+        "requestedDayzXYZ": [
+          9918.745,
+          43.759,
+          15256.003
+        ],
+        "restoredOriginDayzXYZ": [
+          9918.7451171875,
+          43.75899887084961,
+          15256.0029296875
+        ],
+        "wrpId": 33855630
+      },
+      {
+        "axisErrorM": [
+          0.0002265625007566996,
+          1.861572265227096e-06,
+          0.00029687499954889063
+        ],
+        "cityGmlId": "DEBE06YYA0000Vyq",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000vyq.p3d",
+        "requestedDayzXYZ": [
+          9889.532,
+          41.927,
+          15057.846
+        ],
+        "restoredOriginDayzXYZ": [
+          9889.5322265625,
+          41.926998138427734,
+          15057.845703125
+        ],
+        "wrpId": 33855631
+      },
+      {
+        "axisErrorM": [
+          4.6875000407453626e-05,
+          1.403808596478484e-06,
+          0.00024218749967985786
+        ],
+        "cityGmlId": "DEBE06YYA0000Wnb",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000wnb.p3d",
+        "requestedDayzXYZ": [
+          9777.252,
+          38.697,
+          15114.427
+        ],
+        "restoredOriginDayzXYZ": [
+          9777.251953125,
+          38.696998596191406,
+          15114.4267578125
+        ],
+        "wrpId": 33855632
+      },
+      {
+        "axisErrorM": [
+          0.000249999999141437,
+          1.5869140597146725e-06,
+          0.00017968750034924597
+        ],
+        "cityGmlId": "DEBE06YYA0000WWO",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000wwo.p3d",
+        "requestedDayzXYZ": [
+          9983.7185,
+          43.489,
+          15338.716
+        ],
+        "restoredOriginDayzXYZ": [
+          9983.71875,
+          43.48899841308594,
+          15338.7158203125
+        ],
+        "wrpId": 33855633
+      },
+      {
+        "axisErrorM": [
+          0.00013281249994179234,
+          2.746582055124236e-07,
+          0.00024218749967985786
+        ],
+        "cityGmlId": "DEBE06YYA0000XEH",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000xeh.p3d",
+        "requestedDayzXYZ": [
+          10010.786,
+          42.562,
+          15316.323
+        ],
+        "restoredOriginDayzXYZ": [
+          10010.7861328125,
+          42.5620002746582,
+          15316.3232421875
+        ],
+        "wrpId": 33855634
+      },
+      {
+        "axisErrorM": [
+          0.00024218749967985786,
+          6.713867222174486e-07,
+          0.0002265625007566996
+        ],
+        "cityGmlId": "DEBE06YYA0000XVb",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000xvb.p3d",
+        "requestedDayzXYZ": [
+          9976.7395,
+          43.279,
+          15284.4055
+        ],
+        "restoredOriginDayzXYZ": [
+          9976.7392578125,
+          43.27899932861328,
+          15284.4052734375
+        ],
+        "wrpId": 33855635
+      },
+      {
+        "axisErrorM": [
+          8.593749953433871e-05,
+          1.8920898412488896e-06,
+          0.00030468750082945917
+        ],
+        "cityGmlId": "DEBE06YYA0000XWT",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000xwt.p3d",
+        "requestedDayzXYZ": [
+          9925.9755,
+          41.816,
+          15216.4505
+        ],
+        "restoredOriginDayzXYZ": [
+          9925.9755859375,
+          41.816001892089844,
+          15216.4501953125
+        ],
+        "wrpId": 33855636
+      },
+      {
+        "axisErrorM": [
+          5.468749986903276e-05,
+          3.6621094068323146e-07,
+          7.031250061118044e-05
+        ],
+        "cityGmlId": "DEBE06YYA0000Y87",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000y87.p3d",
+        "requestedDayzXYZ": [
+          9508.794,
+          41.334,
+          15062.372
+        ],
+        "restoredOriginDayzXYZ": [
+          9508.7939453125,
+          41.33399963378906,
+          15062.3720703125
+        ],
+        "wrpId": 33855637
+      },
+      {
+        "axisErrorM": [
+          0.000398437499825377,
+          7.934570334100499e-07,
+          0.00032031249975261744
+        ],
+        "cityGmlId": "DEBE06YYA0000YeH",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000yeh.p3d",
+        "requestedDayzXYZ": [
+          9483.7045,
+          43.193,
+          15088.5345
+        ],
+        "restoredOriginDayzXYZ": [
+          9483.7041015625,
+          43.19300079345703,
+          15088.5341796875
+        ],
+        "wrpId": 33855638
+      },
+      {
+        "axisErrorM": [
+          7.812499461579137e-06,
+          1.2512207021586619e-06,
+          0.00025781250042200554
+        ],
+        "cityGmlId": "DEBE06YYA0000YGs",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000ygs_84735a1636da21e6.p3d",
+        "requestedDayzXYZ": [
+          9882.7705,
+          42.412,
+          15186.3015
+        ],
+        "restoredOriginDayzXYZ": [
+          9882.7705078125,
+          42.4119987487793,
+          15186.3017578125
+        ],
+        "wrpId": 33855639
+      },
+      {
+        "axisErrorM": [
+          4.6875000407453626e-05,
+          1.1291503909660605e-06,
+          0.00046875000043655746
+        ],
+        "cityGmlId": "DEBE06YYA0000Yn7",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000yn7.p3d",
+        "requestedDayzXYZ": [
+          9959.998,
+          42.384,
+          15050.5825
+        ],
+        "restoredOriginDayzXYZ": [
+          9959.998046875,
+          42.38399887084961,
+          15050.58203125
+        ],
+        "wrpId": 33855640
+      },
+      {
+        "axisErrorM": [
+          0.0004531249996944098,
+          5.798339870466407e-07,
+          0.00023437500021827873
+        ],
+        "cityGmlId": "DEBE06YYA0000YOi",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000yoi.p3d",
+        "requestedDayzXYZ": [
+          9321.1235,
+          45.508,
+          15472.115
+        ],
+        "restoredOriginDayzXYZ": [
+          9321.123046875,
+          45.507999420166016,
+          15472.115234375
+        ],
+        "wrpId": 33855641
+      },
+      {
+        "axisErrorM": [
+          0.0003749999996216502,
+          8.239746094318434e-07,
+          0.0001874999998108251
+        ],
+        "cityGmlId": "DEBE06YYA0000Z2F",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0000z2f.p3d",
+        "requestedDayzXYZ": [
+          9907.0465,
+          42.561,
+          15189.742
+        ],
+        "restoredOriginDayzXYZ": [
+          9907.046875,
+          42.56100082397461,
+          15189.7421875
+        ],
+        "wrpId": 33855642
+      },
+      {
+        "axisErrorM": [
+          0.000249999999141437,
+          7.01904298239242e-07,
+          0.00014843750068394002
+        ],
+        "cityGmlId": "DEBE06YYA00035ww",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00035ww.p3d",
+        "requestedDayzXYZ": [
+          9473.7815,
+          44.464,
+          15102.8605
+        ],
+        "restoredOriginDayzXYZ": [
+          9473.78125,
+          44.4640007019043,
+          15102.8603515625
+        ],
+        "wrpId": 33855643
+      },
+      {
+        "axisErrorM": [
+          0.0003281249992141966,
+          1.8005371060780817e-06,
+          0.0003281249992141966
+        ],
+        "cityGmlId": "DEBE06YYA000364S",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000364s.p3d",
+        "requestedDayzXYZ": [
+          9816.0485,
+          41.913,
+          15207.486
+        ],
+        "restoredOriginDayzXYZ": [
+          9816.048828125,
+          41.91299819946289,
+          15207.486328125
+        ],
+        "wrpId": 33855644
+      },
+      {
+        "axisErrorM": [
+          0.0001640624996070983,
+          1.8310546892053026e-06,
+          0.0001640624996070983
+        ],
+        "cityGmlId": "DEBE06YYA0003677",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya0003677.p3d",
+        "requestedDayzXYZ": [
+          9508.0695,
+          41.545,
+          15058.9445
+        ],
+        "restoredOriginDayzXYZ": [
+          9508.0693359375,
+          41.54499816894531,
+          15058.9443359375
+        ],
+        "wrpId": 33855645
+      },
+      {
+        "axisErrorM": [
+          0.00042187500002910383,
+          9.460449206244448e-07,
+          0.0003125000002910383
+        ],
+        "cityGmlId": "DEBE06YYA00036eB",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00036eb.p3d",
+        "requestedDayzXYZ": [
+          9457.768,
+          44.783,
+          15115.6175
+        ],
+        "restoredOriginDayzXYZ": [
+          9457.767578125,
+          44.78300094604492,
+          15115.6171875
+        ],
+        "wrpId": 33855646
+      },
+      {
+        "axisErrorM": [
+          0.0004765624998981366,
+          1.0681152318170462e-06,
+          0.00019531249927240424
+        ],
+        "cityGmlId": "DEBE06YYA00036Ss",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00036ss.p3d",
+        "requestedDayzXYZ": [
+          9939.8755,
+          43.88,
+          15069.075
+        ],
+        "restoredOriginDayzXYZ": [
+          9939.8759765625,
+          43.880001068115234,
+          15069.0751953125
+        ],
+        "wrpId": 33855647
+      },
+      {
+        "axisErrorM": [
+          0.00010156250027648639,
+          1.8920898412488896e-06,
+          0.0
+        ],
+        "cityGmlId": "DEBE06YYA00036ZT",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya00036zt.p3d",
+        "requestedDayzXYZ": [
+          9481.046,
+          41.816,
+          15093.5625
+        ],
+        "restoredOriginDayzXYZ": [
+          9481.0458984375,
+          41.816001892089844,
+          15093.5625
+        ],
+        "wrpId": 33855648
+      },
+      {
+        "axisErrorM": [
+          0.00044531250023283064,
+          2.4414062238520273e-07,
+          0.00021874999947613105
+        ],
+        "cityGmlId": "DEBE06YYA000372t",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000372t.p3d",
+        "requestedDayzXYZ": [
+          9463.1685,
+          44.944,
+          15144.926
+        ],
+        "restoredOriginDayzXYZ": [
+          9463.1689453125,
+          44.944000244140625,
+          15144.92578125
+        ],
+        "wrpId": 33855649
+      },
+      {
+        "axisErrorM": [
+          0.00017968750034924597,
+          5.187988278976263e-07,
+          0.00028125000062573235
+        ],
+        "cityGmlId": "DEBE06YYA000375e",
+        "name": "riffy/berlinfull/models/city/lod2_377_5811/berlin_debe06yya000375e.p3d",
+        "requestedDayzXYZ": [
+          9872.8465,
+          42.131,
+          15167.3245
+        ],
+        "restoredOriginDayzXYZ": [
+          9872.8466796875,
+          42.13100051879883,
+          15167.32421875
+        ],
+        "wrpId": 33855650
+      },
+      {
+        "axisErrorM": [
+          0.00035937500069849193,
+          8.544921854536369e-07,
+          0.00015625000014551915
+        ],
+        "cityGmlId": "DEBE12YYJ0001tUN",
+        "name": "riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0001tun.p3d",
+        "requestedDayzXYZ": [
+          15057.943,
+          32.554,
+          28013.215
+        ],
+        "restoredOriginDayzXYZ": [
+          15057.943359375,
+          32.55400085449219,
+          28013.21484375
+        ],
+        "wrpId": 33855651
+      },
+      {
+        "axisErrorM": [
+          0.00038281250090221874,
+          4.425048842904289e-07,
+          0.0004531250015133992
+        ],
+        "cityGmlId": "DEBE12YYJ0001w72",
+        "name": "riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0001w72.p3d",
+        "requestedDayzXYZ": [
+          16166.692,
+          31.961,
+          28076.436
+        ],
+        "restoredOriginDayzXYZ": [
+          16166.6923828125,
+          31.961000442504883,
+          28076.435546875
+        ],
+        "wrpId": 33855652
+      },
+      {
+        "axisErrorM": [
+          5.468749986903276e-05,
+          7.324218742610356e-07,
+          4.6875000407453626e-05
+        ],
+        "cityGmlId": "DEBE12YYJ0002CiU",
+        "name": "riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0002ciu_ae35a738b8ca9e90.p3d",
+        "requestedDayzXYZ": [
+          15054.2685,
+          32.207,
+          28955.6895
+        ],
+        "restoredOriginDayzXYZ": [
+          15054.2685546875,
+          32.207000732421875,
+          28955.689453125
+        ],
+        "wrpId": 33855653
+      },
+      {
+        "axisErrorM": [
+          0.0001874999998108251,
+          5.493164039194198e-07,
+          0.0005468749986903276
+        ],
+        "cityGmlId": "DEBE12YYJ0003UWu",
+        "name": "riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0003uwu_f06ca779ea352139.p3d",
+        "requestedDayzXYZ": [
+          15526.4295,
+          34.624,
+          28037.3725
+        ],
+        "restoredOriginDayzXYZ": [
+          15526.4296875,
+          34.624000549316406,
+          28037.373046875
+        ],
+        "wrpId": 33855654
+      }
+    ],
+    "editableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "format": "berlin-havel-two-signed-city-placement-readback-1",
+    "preservedEarlierHeightValues": 73,
+    "preservedHavelHeightValues": 28,
+    "preservedHavelNativeRecords": {
+      "riffy/berlinfull/models/bridge/berlin_avus_havelchaussee_bridge.p3d": {
+        "rawRecordSha256": "d4f3600cab886651c4f2921fed9c7b45f7c4b4bdceb896948d301b9699783b08",
+        "wrpId": 33855545
+      },
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_grade_ties.p3d": {
+        "rawRecordSha256": "b87336ab1568dfae0ecbe686a62ac5ad83b26595dec012edaee5ef8ea1f3547b",
+        "wrpId": 33855548
+      },
+      "riffy/berlinfull/models/bridge/berlin_havelchaussee_rail_span.p3d": {
+        "rawRecordSha256": "3b0f61daa0091e99ded1961eb8d89e2771e5a9b55b86725207e0b4173ef73da6",
+        "wrpId": 33855547
+      },
+      "riffy/berlinfull/models/bridge/berlin_kronprinzessinnenweg_underpass.p3d": {
+        "rawRecordSha256": "2e53d3e420c01a02cb5b374f6165f90c3e9798b7cedaaa685971d293bcebf47a",
+        "wrpId": 33855546
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": {
+        "rawRecordSha256": "49b804a880a7b2d8c626f6b1eb1adb0e3ddfc935c911ca7962e6dc65de1182b7",
+        "wrpId": 33849427
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": {
+        "rawRecordSha256": "c5bae9de0e2d27949614de876fb3dd6df041c05bfb670e1b0dc97497a7dbe410",
+        "wrpId": 33849431
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": {
+        "rawRecordSha256": "00fbf813f31feb60df8c39fca346aa0fc1ea8c4e31c0b017e574b846d0516c3b",
+        "wrpId": 33849432
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": {
+        "rawRecordSha256": "e7af5f9bdac93dc7e755ae3e605e610c15d57974d557cf2786f016fb67cc296a",
+        "wrpId": 33849434
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": {
+        "rawRecordSha256": "2a7c92886a447f49a35d757382706831cbfc6eda3c4b2fca06bc945cf9fdb5c8",
+        "wrpId": 33849458
+      }
+    },
+    "preservedObjectCountExact": 299408,
+    "retiredStockRecords": [
+      {
+        "id": 33581766,
+        "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+        "overlapM2": 278.60673464980306,
+        "recordSha256": "3ad7e387febc90060f5d195c848761c6ce0b27d4fa46ef28145c31c7da532050"
+      },
+      {
+        "id": 33582823,
+        "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+        "overlapM2": 148.80358226587023,
+        "recordSha256": "523424f6e103ae0dab9d588be8c3cf723694536401a411c65b6887b43b808474"
+      },
+      {
+        "id": 33583095,
+        "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+        "overlapM2": 290.2505239845816,
+        "recordSha256": "29b02f9af4e54f7f19939174320466fe3ca70c80bfe1e35aab8272a48bc6e854"
+      },
+      {
+        "id": 33728859,
+        "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+        "recordSha256": "434eb86068f32db391eee228c434b8d9b5a554e50a8ca4c012ada8e9802dd150"
+      },
+      {
+        "id": 33563578,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "45c103c0d8e854df82182c0b1ddd3a5eec3e6e93713c6a9ca2bc0fef93000f71"
+      },
+      {
+        "id": 33563655,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "5901b99937f7ce7c672163ab13e2ad305ab71cd8192cb35867b383f8cca43e11"
+      },
+      {
+        "id": 33563411,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "d77d768b40261d33e386b029a11371c21f5720c77f876e5970af85983e8d70cf"
+      },
+      {
+        "id": 33563654,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "714e4817fd430f4d19dee622e8dbad080eb1bbb4dc1aa6acd4fb5ef78e9f6324"
+      },
+      {
+        "id": 33564868,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "84d3f37017119d47acb45e37acf096d0416e610e1dca108a78e4beb6e54ba42a"
+      },
+      {
+        "id": 33564464,
+        "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+        "recordSha256": "7b87368dbd986db7f6af214572da8a5f9e09492f0d14bb351892e4833dc3d6dd"
+      },
+      {
+        "id": 33564610,
+        "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+        "recordSha256": "24aa7d8ac9ea0f9dd2e8f0687e92ad83f3b3f14704e6f1598d2d44c8596f3327"
+      },
+      {
+        "id": 33564739,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "a208b843021b6d8a3c1c18bff9e4ec8ec65f208fc2ec85877b2cccf349b5c8fa"
+      },
+      {
+        "id": 33564866,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "462b8cf4d0968c8bbd29eef762882b2d53fb3ef36109b4bbe92bd58d2efb538e"
+      },
+      {
+        "id": 33564867,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "bc9a8bb27f4fdc70ea87b6185dd0bacaf1817718b3105b127ae4503cceee7ad2"
+      },
+      {
+        "id": 33564737,
+        "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+        "recordSha256": "73738d461bf41f64e3a8c27844cd1a9cfa8570b8985dab2d661dedfa58aa5c78"
+      },
+      {
+        "id": 33564738,
+        "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+        "recordSha256": "a7cb8b7e5053bb2c0875a983f6917a62bc99021751ae4e03f5372e408cf972ca"
+      },
+      {
+        "id": 33563805,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "4255ebba7d2d1cb6acb1a39b502d133c42ccf38b2f6fdce6c14945c44477ce23"
+      },
+      {
+        "id": 33563733,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "8a2a6d7db5e272e58dcdaa0ff3a9174f23c54aa8851a94677be4b1a1f93cb237"
+      },
+      {
+        "id": 33563734,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "3a55724eaf89f758f3342810710f05c3d59ad13f19edd038f422ed24fcac51db"
+      },
+      {
+        "id": 33563803,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "8df44da0dc8c6949caf01a6da9ec05e9cf9a2536a10777f739990275eaf8c4b8"
+      },
+      {
+        "id": 33563804,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "b62b8ca42f9fbadaef10aa66c9e34efcf8e8c10caaf0a529a4feba18f701183b"
+      },
+      {
+        "id": 33563892,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "d3c7b1e91bd6c1a7ca02215884b934141eeb590ca9011a829c036349b114f8a3"
+      },
+      {
+        "id": 33564609,
+        "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+        "recordSha256": "7f36b1e77d52460778218e1582e1e22e7762bb8f805f2bbb779d2b2cd7df3ca6"
+      },
+      {
+        "id": 33564334,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "ef7d67fad8642403ce3fe16a9bd9e8619bf4169dbde8ee3c520b72865d9091ef"
+      },
+      {
+        "id": 33564463,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "c1f0481c4ab304f92734e69b0e1e683cea7939906a6c9f2c067f864fdfac387c"
+      },
+      {
+        "id": 33564865,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "d89f0e4a65d96edfd801eef8f3bc07996c0d795fcf14bbe9cc842a4723cf5274"
+      },
+      {
+        "id": 33564608,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "76f9819b017ebbe27184d092d605a16b388d00f3e05ccd5afb5c0a2b4a8faae7"
+      },
+      {
+        "id": 33564462,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "e9b912e7ef5ea0ab2fcc90db03ecfb68cb23a152447410b42501909f854bf61e"
+      },
+      {
+        "id": 33564735,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "a9272f21fac3ae37c8b520643930ba3ac849df997c74b6649d00617526735476"
+      },
+      {
+        "id": 33564736,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "b790aa4aeaa09b4a9c5bb4a1da0551d31a01998b2ae668b7d1c1256175407c51"
+      },
+      {
+        "id": 33564864,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "9e01839178c2026a00bb5b038a4fd3cd9af91b58cb20a4078cac6d32151f01f8"
+      },
+      {
+        "id": 33565007,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "cee82dee08eafc4351caeb0c1c6cd678e2bb8ea55f085aad2cc319dfe03f083e"
+      },
+      {
+        "id": 33565008,
+        "model": "dz/structures/residential/houses/house_1w03.p3d",
+        "recordSha256": "a6d1fcb82d17a506b1de5014c37dcb327d9b79fda8017db05d39fcaa80cb871f"
+      }
+    ]
+  },
+  "nativeCompilerRun": false,
+  "newTerrainBinding": {
+    "editableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "format": "berlin-havel-two-signed-city-unchanged-terrain-1",
+    "inheritedHavelTerrainProofSha256": "6c62113a14060181e30696817b95f5f62237c811745eb95534ddf47102455efa",
+    "nativeTerrainHeightEdits": [
+      {
+        "byteOffset": 21220528,
+        "column": 806,
+        "newMnhn": 45.47236633300781,
+        "oldMnhn": 45.71799850463867,
+        "rowFromSouth": 1295,
+        "utm": [
+          377672.0,
+          5811540.0
+        ]
+      },
+      {
+        "byteOffset": 21253296,
+        "column": 806,
+        "newMnhn": 46.458614349365234,
+        "oldMnhn": 46.459999084472656,
+        "rowFromSouth": 1297,
+        "utm": [
+          377672.0,
+          5811564.0
+        ]
+      },
+      {
+        "byteOffset": 21269680,
+        "column": 806,
+        "newMnhn": 46.38516616821289,
+        "oldMnhn": 46.43299865722656,
+        "rowFromSouth": 1298,
+        "utm": [
+          377672.0,
+          5811576.0
+        ]
+      },
+      {
+        "byteOffset": 21253300,
+        "column": 807,
+        "newMnhn": 46.255435943603516,
+        "oldMnhn": 46.27299880981445,
+        "rowFromSouth": 1297,
+        "utm": [
+          377684.0,
+          5811564.0
+        ]
+      },
+      {
+        "byteOffset": 21269684,
+        "column": 807,
+        "newMnhn": 46.46384048461914,
+        "oldMnhn": 46.5,
+        "rowFromSouth": 1298,
+        "utm": [
+          377684.0,
+          5811576.0
+        ]
+      },
+      {
+        "byteOffset": 21286068,
+        "column": 807,
+        "newMnhn": 46.38127899169922,
+        "oldMnhn": 46.494998931884766,
+        "rowFromSouth": 1299,
+        "utm": [
+          377684.0,
+          5811588.0
+        ]
+      },
+      {
+        "byteOffset": 21318836,
+        "column": 807,
+        "newMnhn": 43.52613067626953,
+        "oldMnhn": 43.617000579833984,
+        "rowFromSouth": 1301,
+        "utm": [
+          377684.0,
+          5811612.0
+        ]
+      },
+      {
+        "byteOffset": 21335220,
+        "column": 807,
+        "newMnhn": 42.88246536254883,
+        "oldMnhn": 44.32400131225586,
+        "rowFromSouth": 1302,
+        "utm": [
+          377684.0,
+          5811624.0
+        ]
+      },
+      {
+        "byteOffset": 21302456,
+        "column": 808,
+        "newMnhn": 42.40497970581055,
+        "oldMnhn": 46.266998291015625,
+        "rowFromSouth": 1300,
+        "utm": [
+          377696.0,
+          5811600.0
+        ]
+      },
+      {
+        "byteOffset": 21318840,
+        "column": 808,
+        "newMnhn": 41.520050048828125,
+        "oldMnhn": 45.994998931884766,
+        "rowFromSouth": 1301,
+        "utm": [
+          377696.0,
+          5811612.0
+        ]
+      },
+      {
+        "byteOffset": 21286076,
+        "column": 809,
+        "newMnhn": 43.174808502197266,
+        "oldMnhn": 43.7239990234375,
+        "rowFromSouth": 1299,
+        "utm": [
+          377708.0,
+          5811588.0
+        ]
+      },
+      {
+        "byteOffset": 21302460,
+        "column": 809,
+        "newMnhn": 41.520050048828125,
+        "oldMnhn": 46.332000732421875,
+        "rowFromSouth": 1300,
+        "utm": [
+          377708.0,
+          5811600.0
+        ]
+      },
+      {
+        "byteOffset": 21318844,
+        "column": 809,
+        "newMnhn": 46.452178955078125,
+        "oldMnhn": 46.52199935913086,
+        "rowFromSouth": 1301,
+        "utm": [
+          377708.0,
+          5811612.0
+        ]
+      },
+      {
+        "byteOffset": 21335228,
+        "column": 809,
+        "newMnhn": 46.37822723388672,
+        "oldMnhn": 46.43299865722656,
+        "rowFromSouth": 1302,
+        "utm": [
+          377708.0,
+          5811624.0
+        ]
+      },
+      {
+        "byteOffset": 21286080,
+        "column": 810,
+        "newMnhn": 41.53749084472656,
+        "oldMnhn": 43.762001037597656,
+        "rowFromSouth": 1299,
+        "utm": [
+          377720.0,
+          5811588.0
+        ]
+      },
+      {
+        "byteOffset": 21302464,
+        "column": 810,
+        "newMnhn": 44.30070877075195,
+        "oldMnhn": 46.053001403808594,
+        "rowFromSouth": 1300,
+        "utm": [
+          377720.0,
+          5811600.0
+        ]
+      },
+      {
+        "byteOffset": 21335232,
+        "column": 810,
+        "newMnhn": 46.42485427856445,
+        "oldMnhn": 46.42499923706055,
+        "rowFromSouth": 1302,
+        "utm": [
+          377720.0,
+          5811624.0
+        ]
+      },
+      {
+        "byteOffset": 21351616,
+        "column": 810,
+        "newMnhn": 46.16853713989258,
+        "oldMnhn": 46.37900161743164,
+        "rowFromSouth": 1303,
+        "utm": [
+          377720.0,
+          5811636.0
+        ]
+      },
+      {
+        "byteOffset": 21368000,
+        "column": 810,
+        "newMnhn": 45.77436828613281,
+        "oldMnhn": 45.775001525878906,
+        "rowFromSouth": 1304,
+        "utm": [
+          377720.0,
+          5811648.0
+        ]
+      },
+      {
+        "byteOffset": 21253316,
+        "column": 811,
+        "newMnhn": 44.66143035888672,
+        "oldMnhn": 45.25600051879883,
+        "rowFromSouth": 1297,
+        "utm": [
+          377732.0,
+          5811564.0
+        ]
+      },
+      {
+        "byteOffset": 21269700,
+        "column": 811,
+        "newMnhn": 41.520050048828125,
+        "oldMnhn": 43.87099838256836,
+        "rowFromSouth": 1298,
+        "utm": [
+          377732.0,
+          5811576.0
+        ]
+      },
+      {
+        "byteOffset": 21286084,
+        "column": 811,
+        "newMnhn": 43.04801940917969,
+        "oldMnhn": 43.638999938964844,
+        "rowFromSouth": 1299,
+        "utm": [
+          377732.0,
+          5811588.0
+        ]
+      },
+      {
+        "byteOffset": 21351620,
+        "column": 811,
+        "newMnhn": 46.34871292114258,
+        "oldMnhn": 46.367000579833984,
+        "rowFromSouth": 1303,
+        "utm": [
+          377732.0,
+          5811636.0
+        ]
+      },
+      {
+        "byteOffset": 21253320,
+        "column": 812,
+        "newMnhn": 41.528648376464844,
+        "oldMnhn": 43.74100112915039,
+        "rowFromSouth": 1297,
+        "utm": [
+          377744.0,
+          5811564.0
+        ]
+      },
+      {
+        "byteOffset": 21269704,
+        "column": 812,
+        "newMnhn": 42.37491989135742,
+        "oldMnhn": 46.07699966430664,
+        "rowFromSouth": 1298,
+        "utm": [
+          377744.0,
+          5811576.0
+        ]
+      },
+      {
+        "byteOffset": 21351624,
+        "column": 812,
+        "newMnhn": 45.84300231933594,
+        "oldMnhn": 46.11800003051758,
+        "rowFromSouth": 1303,
+        "utm": [
+          377744.0,
+          5811636.0
+        ]
+      },
+      {
+        "byteOffset": 21236940,
+        "column": 813,
+        "newMnhn": 42.03606033325195,
+        "oldMnhn": 42.73899841308594,
+        "rowFromSouth": 1296,
+        "utm": [
+          377756.0,
+          5811552.0
+        ]
+      },
+      {
+        "byteOffset": 21253324,
+        "column": 813,
+        "newMnhn": 41.954750061035156,
+        "oldMnhn": 45.18899917602539,
+        "rowFromSouth": 1297,
+        "utm": [
+          377756.0,
+          5811564.0
+        ]
+      }
+    ],
+    "newCohortTerrainPreflightSha256": {
+      "lod2_377_5811": "9a7d3167657459c48a63393ee56385dd66c667e1fc7ac86bbd5f302f006b4581",
+      "lod2_383_5824": "eae8dbebd380e314663c1715d4616a5f11b455010eecb70ba22045ea2a377687"
+    },
+    "preservedEarlierTerrainValues": 73,
+    "preservedInheritedNativeRoadTerrainWindows": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": {
+        "equalHeightWindowSha256": "b2e23b15ed402271de0cfc68dfd97bda03b0f8aa70343a4709cf388c8a885dea",
+        "gridCoordinates": [
+          919,
+          1143,
+          929,
+          1153
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": {
+        "equalHeightWindowSha256": "91004c1b9feecca7d6ddf98a6bbb778edc6999f4aa9680842bd2453a57e67250",
+        "gridCoordinates": [
+          927,
+          1143,
+          937,
+          1153
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": {
+        "equalHeightWindowSha256": "88160808035b2278f2a0921eb7c519e09f3f0152b35cf51f563e334557128d39",
+        "gridCoordinates": [
+          919,
+          1151,
+          929,
+          1161
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": {
+        "equalHeightWindowSha256": "279f9f394a15346979ea473abf3be74da4835b784e371695a9ce9090cd6f91a8",
+        "gridCoordinates": [
+          927,
+          1159,
+          937,
+          1169
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0137_0097.p3d": {
+        "equalHeightWindowSha256": "c229643be345a34cc77dc595d3ed81d6fc9e02d6f32b4e19b8148a245d1a4ace",
+        "gridCoordinates": [
+          775,
+          1095,
+          785,
+          1105
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0071.p3d": {
+        "equalHeightWindowSha256": "41e4b32ab39fe7817677ef03fd814008cc8e6d430f099b096b2fc9f44f91b424",
+        "gridCoordinates": [
+          567,
+          1103,
+          577,
+          1113
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0081.p3d": {
+        "equalHeightWindowSha256": "217f88592b9aea59c58a1e44fac2d3c458c751fed3c6eb7199f7fbd06720befe",
+        "gridCoordinates": [
+          647,
+          1103,
+          657,
+          1113
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0082.p3d": {
+        "equalHeightWindowSha256": "823f9b7f0af8e7bac99273c3942375dcee90c77e6e828444a1b4858ef7d012c4",
+        "gridCoordinates": [
+          655,
+          1103,
+          665,
+          1113
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0138_0083.p3d": {
+        "equalHeightWindowSha256": "c0eef89aafe1738e07d39213d8ed17510ccff8827812b17755173023b85671b4",
+        "gridCoordinates": [
+          663,
+          1103,
+          673,
+          1113
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0076.p3d": {
+        "equalHeightWindowSha256": "94ab4d0889d84bc937774aed6de388da1d6da12b7e7dbc6a7684dcc5ba625cb4",
+        "gridCoordinates": [
+          607,
+          1111,
+          617,
+          1121
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0081.p3d": {
+        "equalHeightWindowSha256": "d01157872e29b868638d6091bdc6eb53ec0acac7d32192ac96db6c580684ce85",
+        "gridCoordinates": [
+          647,
+          1111,
+          657,
+          1121
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0082.p3d": {
+        "equalHeightWindowSha256": "b8ae3364bcd4f7c85dfa3e77372e971e802c68645ef5410617beb1225e5eb1ee",
+        "gridCoordinates": [
+          655,
+          1111,
+          665,
+          1121
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0084.p3d": {
+        "equalHeightWindowSha256": "e9917814d1f64f040ea0f12aa96aff2959b57d4d822bc49de9288f03df0f3515",
+        "gridCoordinates": [
+          671,
+          1119,
+          681,
+          1129
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0085.p3d": {
+        "equalHeightWindowSha256": "398f43e15733da78e095e127d0b9a06b77bf5f527b25c533d1662e0fb24c46e7",
+        "gridCoordinates": [
+          679,
+          1119,
+          689,
+          1129
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0089.p3d": {
+        "equalHeightWindowSha256": "6692d32a65e2e5f22a2a8d47da3cd4777504dd8495b859805f203cb148f70376",
+        "gridCoordinates": [
+          711,
+          1119,
+          721,
+          1129
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0096.p3d": {
+        "equalHeightWindowSha256": "c0984358b44f2d7ba9be73f6191417085ad4148e48f8a487e177f1de2594f780",
+        "gridCoordinates": [
+          767,
+          1119,
+          777,
+          1129
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0140_0133.p3d": {
+        "equalHeightWindowSha256": "2396ecfda47adaaed04bca28b60ed4e26334763629ebf2c43c69013f7a0e9694",
+        "gridCoordinates": [
+          1063,
+          1119,
+          1073,
+          1129
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0141_0089.p3d": {
+        "equalHeightWindowSha256": "0931e7e66d2bab1ad938000184b6bc29c0526c7d2bc3abfcad150ada73b68788",
+        "gridCoordinates": [
+          711,
+          1127,
+          721,
+          1137
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0141_0129.p3d": {
+        "equalHeightWindowSha256": "007d7b7d5e1077e4df69fb28f9cddd30a2e97cfc14509f79f7ced2d378f51fe9",
+        "gridCoordinates": [
+          1031,
+          1127,
+          1041,
+          1137
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0141_0130.p3d": {
+        "equalHeightWindowSha256": "c9c6534bef1f163d16a8586afbe5e679d5f9e75e8f1e0f9bc08aab2c1e52d266",
+        "gridCoordinates": [
+          1039,
+          1127,
+          1049,
+          1137
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0143_0070.p3d": {
+        "equalHeightWindowSha256": "11f0359abefbdaa4c76d0e9dbd0fcc7d39a6f11d216fc9b0fb11bf03dc0e2325",
+        "gridCoordinates": [
+          559,
+          1143,
+          569,
+          1153
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0143_0071.p3d": {
+        "equalHeightWindowSha256": "c4f5be438915c66f281683641c43ef44ca9ffa5bdd708c131e9d47e73df347c3",
+        "gridCoordinates": [
+          567,
+          1143,
+          577,
+          1153
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0144_0100.p3d": {
+        "equalHeightWindowSha256": "c87e6b6fc49d71232a4640fa5092a778210c87a1c26df53fccb19cecafcc2844",
+        "gridCoordinates": [
+          799,
+          1151,
+          809,
+          1161
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0145_0071.p3d": {
+        "equalHeightWindowSha256": "d85bdf9f2ad44cbb3ceaf257d0ff1c358f8ed801c2038ae839ae4ecce03c8b94",
+        "gridCoordinates": [
+          567,
+          1159,
+          577,
+          1169
+        ],
+        "heightValuesChecked": 121
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0145_0097.p3d": {
+        "equalHeightWindowSha256": "1bd8520e7686943e4c998b35a90efa2d2352ee17594cfe339e7e8c30fe52583a",
+        "gridCoordinates": [
+          775,
+          1159,
+          785,
+          1169
+        ],
+        "heightValuesChecked": 121
+      }
+    },
+    "preservedSignedCityTerrainWindows": {
+      "lod2_371_5809": {
+        "equalHeightWindowSha256": "8ca18df8e42cc8d859fb5d0bb0294396996fd5f843943d078f1c4fbfdba30cb9",
+        "gridCoordinates": [
+          249,
+          1082,
+          335,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_371_5812": {
+        "equalHeightWindowSha256": "54133875f8650aa7d2fe0d3de982aefe6671fda4c38c221ff2febc8f8d81841b",
+        "gridCoordinates": [
+          249,
+          1332,
+          335,
+          1418
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_371_5813": {
+        "equalHeightWindowSha256": "d23f93b8f1feb849af31ed64f19ad2c46895645b269c46c841fb79a9dbc34ce5",
+        "gridCoordinates": [
+          249,
+          1415,
+          335,
+          1501
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_371_5814": {
+        "equalHeightWindowSha256": "62dfe24c557db4efec174d991d463e952bc6d04eb7f59f0a90245a38ff6de63f",
+        "gridCoordinates": [
+          249,
+          1499,
+          335,
+          1585
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5805": {
+        "equalHeightWindowSha256": "820db957a9cbceb1e827e650b7de8344a02d0ab4e608a873b17a24c1e85c4d25",
+        "gridCoordinates": [
+          332,
+          749,
+          418,
+          835
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5806": {
+        "equalHeightWindowSha256": "0be0c8698e4ef2819841c79cd8edf69c7cb78e41dbf6464a1b167e376cfc7905",
+        "gridCoordinates": [
+          332,
+          832,
+          418,
+          918
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5807": {
+        "equalHeightWindowSha256": "292b01f6b35849ef61f5cf19888a1f590168ca7b9e7dcc4a66d2406b444426b5",
+        "gridCoordinates": [
+          332,
+          915,
+          418,
+          1001
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5808": {
+        "equalHeightWindowSha256": "139b99b0751293eb61d1ac32a3891fc1cb5b515ec15f343f29b50e383ab53b24",
+        "gridCoordinates": [
+          332,
+          999,
+          418,
+          1085
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5809": {
+        "equalHeightWindowSha256": "68e50c16173572326a6c4aed53393a0dad1880703cce572a713a2239350e048e",
+        "gridCoordinates": [
+          332,
+          1082,
+          418,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5810": {
+        "equalHeightWindowSha256": "8cdeb89106b4fb8b6435869f9b5c38c8767e075f8b952e1fe588035af5327345",
+        "gridCoordinates": [
+          332,
+          1165,
+          418,
+          1251
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5811": {
+        "equalHeightWindowSha256": "a0c055149bfcf7140af903142df403cf4281dd0249ad67a4f789e5eb0060b862",
+        "gridCoordinates": [
+          332,
+          1249,
+          418,
+          1335
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_372_5812": {
+        "equalHeightWindowSha256": "829a14e50b323dabdfc32bc232b74de2877c6d1f5153fee0b1521e0ef5e2de83",
+        "gridCoordinates": [
+          332,
+          1332,
+          418,
+          1418
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_374_5809": {
+        "equalHeightWindowSha256": "b04fc914ef0072d26858dc023da16680244173e1497179e5ed4dee03279d2dd1",
+        "gridCoordinates": [
+          499,
+          1082,
+          585,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_375_5809": {
+        "equalHeightWindowSha256": "c16bb96c71d8a86c14f843270439ab6ff6b88f43bb1cee34b1a06fcd30692be7",
+        "gridCoordinates": [
+          582,
+          1082,
+          668,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_376_5809": {
+        "equalHeightWindowSha256": "f02109d5c6daacb003b9c11bf266ee299628d629454c53aede17b716a5229eb1",
+        "gridCoordinates": [
+          665,
+          1082,
+          751,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_377_5809": {
+        "equalHeightWindowSha256": "3560b7a913f6aa991eac18012c4facc1081a5cc98372bab82a084944fe0fd3e2",
+        "gridCoordinates": [
+          749,
+          1082,
+          835,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_378_5809": {
+        "equalHeightWindowSha256": "8e98ac6da05c069ef054edf8088f82e6873422df6bddb34cbd0513585d01c594",
+        "gridCoordinates": [
+          832,
+          1082,
+          918,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_379_5809": {
+        "equalHeightWindowSha256": "5290f72b8a3fc2bb22d06254649970299deb3c23873b3ccf281d1468c8a89965",
+        "gridCoordinates": [
+          915,
+          1082,
+          1001,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_379_5819": {
+        "equalHeightWindowSha256": "50dd77c92290a4e1f2174bbc265eb69e5e84d3767e1950c24e83fd73decbf374",
+        "gridCoordinates": [
+          915,
+          1915,
+          1001,
+          2001
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_380_5809": {
+        "equalHeightWindowSha256": "4bfe54a9a83c988af68c4d93bac2550354b34d7ed1dc27d628a767e67ea2ea81",
+        "gridCoordinates": [
+          999,
+          1082,
+          1085,
+          1168
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_380_5819": {
+        "equalHeightWindowSha256": "8a0afc3f29900c542937cb7eaa7fe0bc07aaae1fee637aaae58219b56cf1e221",
+        "gridCoordinates": [
+          999,
+          1915,
+          1085,
+          2001
+        ],
+        "heightValuesChecked": 7569
+      },
+      "lod2_389_5818": {
+        "equalHeightWindowSha256": "d6bc24e966dc13b848a21628ad0ab72e846f40dda0cc1488d860d57426726365",
+        "gridCoordinates": [
+          1749,
+          1832,
+          1835,
+          1918
+        ],
+        "heightValuesChecked": 7569
+      }
+    },
+    "sourceWrpSha256": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+    "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+    "terrainAndMaterialsByteIdenticalToHavelSource": true
+  },
+  "verifierSourceSha256": "0f324266c571c2fe75325b0e89ce91526e9d4f7226db4d6b972eecc02eb85c84",
+  "worldStage": "test-prep/berlin-havel-two-signed-city.ewBkBR/world-with-terrain-binding"
+}
