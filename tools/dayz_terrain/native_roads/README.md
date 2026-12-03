@@ -131,3 +131,24 @@ python3 tools/dayz_terrain/native_roads/verify_detailnetz_fit.py \
 Die Achsmessung verwendet beide Richtungen zwischen amtlicher und modellierter Linie und gibt eine durch die Abtastweite begrenzte Obergrenze an. Ungelöste Kreuzungen, zu enge Kurven, Decks und die native Begeh- oder Befahrprüfung bleiben im jeweiligen Abschnitt offen.
 
 Mit installierten Straßenstücken ergab der Offline-Fit 16 native Modelle für 288,086 m der Köthener Straße und acht für 162,877 m der Bernburger Straße. Der Abstand an den modellinternen 3D-Fugen war kleiner als 0,001 mm. An den Streckenenden blieben 1,728 m beziehungsweise 0,378 m offen. Die bidirektionale Abschätzung der maximalen Achsabweichung liegt bei 1,81 m beziehungsweise 0,43 m. Diese beiden Abschnitte brauchen angepasste Übergänge und erneut vermessene native Roadway-Punkte.
+
+## Vermessene Straßenreferenzen für Hauseingänge
+
+`export_detailnetz_entrances.py` prüft die Quell-Prüfsumme, Anzahl und Projektion aller Detailnetz-Seiten. Für einen Gebäudebatch übernimmt es zusammenhängende amtliche Linien der Normalebene im Kachelbereich und dessen Randzone. Die Koordinaten bleiben in der Originalgenauigkeit. Das exportierte GeoJSON hält die Quell-Prüfsummen und Gründe für die Auswahl fest. Die Achsen helfen bei der Wahl einer günstigen Fassade. Ob man den Eingang im Spiel erreicht, wird am fertigen Modell und Gelände geprüft.
+
+```bash
+python3 tools/dayz_terrain/native_roads/export_detailnetz_entrances.py \
+  --source "$STRASSENQUELLEN" \
+  --tile LoD2_388_5819 --tile LoD2_389_5818 --tile LoD2_389_5819 \
+  --margin-m 100 --out GeneratedBerlin/DetailnetzPotsdamerPlatzEingaenge.geojson
+
+python3 tools/dayz_terrain/dayz_assets/extract_city.py \
+  --cache RawData/LoD2 \
+  --tile LoD2_388_5819 --tile LoD2_389_5818 --tile LoD2_389_5819 \
+  --roads GeneratedBerlin/DetailnetzPotsdamerPlatzEingaenge.geojson \
+  --terrain-wrp "$BERLIN_QUELL_WRP" --out GeneratedBerlin/PotsdamerPlatzGebaeude
+```
+
+Ein gemeinsamer Batch prüft Gebäude-IDs und Modellnamen über die Kachelgrenzen hinweg. Der Straßenexport schreibt jeweils eine WFS-Seite in sein lokales Zwischeninventar und ist für einen kleineren Kachelausschnitt wiederholbar. Seine Kartenprojektion ist EPSG:25833.
+
+Der Lauf für die drei vollständigen Kacheln prüfte alle 43.508 amtlichen Straßenobjekte und übernahm 302 unveränderte Achsen. Aus 2.643 CityGML-Quellobjekten entstanden 2.615 Geometrie- und Platzierungskandidaten. Davon erhielten 422 der 509 nach den geometrischen Ausschlüssen verbliebenen Gebäude einen Innenraumvorschlag mit insgesamt 6.114 möglichen Lootpunkten. In Mitte sind 334 von 419 geeigneten Kandidaten und in Friedrichshain-Kreuzberg 88 von 90 erfasst. Der Batchstand meldet 28 offene Quellfälle. Die Eignung im Spiel bleibt bis zur nativen Prüfung offen.
