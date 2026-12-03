@@ -1,0 +1,53 @@
+{
+  "changedModel": {
+    "checkedCollisionLods": [
+      "Geometry",
+      "View Geometry",
+      "Fire Geometry"
+    ],
+    "closedCollisionPrisms": 4,
+    "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002cie_c2ee6735951b35b7.p3d",
+    "modeledRoadwayAbsent": true,
+    "officialId": "DEBE04YY50002cIE",
+    "priorSha256": "59f920ef628a6ec4c940d93b609b71783197b73bfc22d6aa828f7cc97c6c05ca",
+    "readbackLowestCollisionZ": 5.071000099182129,
+    "repairedSha256": "8bd677c254d49ffb1ea60524dc9dd6f86c0802459c9b82ab3864541fd33718a9",
+    "roofVertexCoordinatesExactInFloat32": true,
+    "verifiedVisualTriangles": 6
+  },
+  "format": "berlin-5818-last-recorded-material-conflict-gabled-canopy-1",
+  "gableDedicatedCollisionUnverified": true,
+  "models": 713,
+  "nativeValidationPending": true,
+  "physicalReview": {
+    "aboveHeadroomM": 3.1381234144307015,
+    "currentDisposition": "measured_roof_overlap_above_modeled_walkable_floor_headroom",
+    "materialSourceObstructionsInReplay": 0,
+    "maximumPriorAndCurrentModeledHeadroomMnhn": 42.598,
+    "pairsReviewed": 383,
+    "previousCollisionPlanM2": 20.90506649766238,
+    "previousCollisionStartMnhn": 39.643,
+    "previousMaximumStackM": 6.284999999999997,
+    "repairedContactPlanM2": 9.130005155858697,
+    "repairedContactStartMnhn": 45.7361234144307,
+    "repairedMaximumStackM": 0.060000000042329305,
+    "unrelatedReportedPairsPreserved": 44
+  },
+  "placement": {
+    "importPlanSha256": "e9793404a1a15c78839e419fd7792aa71e70de747f2f5076264c6818ab674242",
+    "modelsTsvSha256": "ee0335f692f4f1d0f44689e900af35cab58fb9a988a2b1012995c51c17c22138",
+    "parentWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "provisionalLootBuildingsAfter": 603,
+    "provisionalLootBuildingsBefore": 604,
+    "removedProvisionalLootCandidate": "berlin_debe04yy50002cie_c2ee6735951b35b7_floor_0001",
+    "removedSourceLootSlots": 3,
+    "unchangedPlacements": 713,
+    "unchangedProxyRetirements": 252
+  },
+  "sealedMlodManifestSha256": "8d884db8c61f4028059d1401d90e3afa909830afb9e8a8e044521b0da10a9b40",
+  "sealedMlodTileStateSha256": "901523b3d0ad9db2fb4bc566893e165ee8ec8aae5c4e926d032caad37df00b3e",
+  "sourceClearanceReviewSha256": "b546831efcedb2193e22bb2e16c2899a840a0a71945d1b880e7841a1024ce41f",
+  "sourceGeometryProofSha256": "30255d8e2a59264034a88381fe05a913d506eccb936a3cd3724c7ab13074f362",
+  "tile": "LoD2_384_5818",
+  "unchangedMlods": 712
+}
