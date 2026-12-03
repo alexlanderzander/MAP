@@ -17,6 +17,7 @@ from stage_wannsee_water_world import REGISTRIES, WORLD, verify_asset
 
 CONTRACT = "combined-staging-contract.json"
 RECEIPT = "berlin-reviewed-city-world-compiler-input-1"
+SCREENED_RECEIPT = "berlin-screened-city-world-compiler-input-1"
 
 
 def require(condition, message):

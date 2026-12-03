@@ -13,7 +13,7 @@ from package_catalog import (
 )
 from package_wannsee_water_world import copy_catalog_with_world, extend_terrain_model_members
 from stage_measured_road_successor import new_model_destination, predecessor
-from stage_reviewed_city_world import copy_compiler_base, require, sha
+from stage_reviewed_city_world import SCREENED_RECEIPT, copy_compiler_base, require, sha
 from stage_wannsee_water_world import REGISTRIES, WORLD, verify_asset
 
 FORMAT = "berlin-surveyed-water-world-compiler-input-1"
@@ -62,7 +62,7 @@ def stage(base, parent, candidate, handoff, target):
     require_new(target)
     require(not any(target.is_relative_to(path) for path in (base, parent, candidate)),
             "Place the water compiler stage outside its inputs")
-    previous, package, inherited, pins = predecessor(base, parent, additional_formats=(FORMAT,))
+    previous, package, inherited, pins = predecessor(base, parent, additional_formats=(FORMAT, SCREENED_RECEIPT))
     proposed = water_additions(base, previous, pins, candidate, handoff)
     models = proposed["modelAssetsSha256"]
     with TemporaryDirectory(prefix="surveyed-water-stage-", dir=target.parent) as temp:

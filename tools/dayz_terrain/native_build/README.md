@@ -263,6 +263,19 @@ Ein Paketordner kann einen gemeinsamen `shard/city-model-index.json` für mehrer
 
 Für `LoD2_389_5818` bestätigte der Prüflauf 539 neue amtliche Platzierungen, 225 geografisch überlappende Standardmodelle und einen ersetzten früheren Stadtmodell-Eintrag. 288.272 übrige Objekte und die 69.252.618 Bytes der Gelände- und Materialdaten stimmen mit der Quellkarte überein. Die größte Abweichung durch 32-Bit-Rundung betrug 0,969 mm horizontal und 0,0019 mm vertikal. Die geprüften Standardmodell-Umrisse ergeben keine weitere Überlappung. Innerhalb der neuen Grundrisse liegt auch kein Anker eines erhaltenen weiteren Objekts. Der folgende native Build und die Spielprüfung sind gesonderte Schritte.
 
+Eine geprüfte Gebäudegruppe aus mehreren Kacheln lässt sich mit `build_screened_city_successor.py` auf einen signierten Straßen-, Wasser- oder Gebäudestand übernehmen. Der Helfer verlangt die geprüfte WRP-Ergänzung und genau die zugehörigen signierten Archive. Bestehende Standorte und Modellarchive bleiben erhalten. Vor dem Packen vergleicht der native WRP-Rückleser das Raster, die Materialien und alle Objekttransformationen mit der editierbaren Karte.
+
+```bash
+python3 "$native/build_screened_city_successor.py" stage "$BASE_COMPILER" "$PARENT_PACKAGE" \
+  "$SCREENED_WORLD" "$SIGNED_SHARDS" "$NEW_COMPILER" --dayzmake "$DAYZMAKE" --public-key "$PUBLIC_KEY"
+bash "$native/binarize-linux.sh" "$NEW_COMPILER"
+python3 "$native/build_screened_city_successor.py" sign "$NEW_COMPILER" "$PARENT_PACKAGE" \
+  "$SIGNED_SHARDS" "$SUCCESSOR_PACKAGE" --importer "$CITY_IMPORTER" --dayzmake "$DAYZMAKE" \
+  --public-key "$PUBLIC_KEY" --private-key "$PRIVATE_KEY"
+```
+
+`prepare_screened_city_loot.py` bindet die vorgeschlagenen Bodenpunkte an dieselben Gebäude-IDs, Modellpfade und WRP-Anker. Die erzeugten kleinen Prüfsätze gehen über `prepare-loot-survey-set.py` und `loot-probe-plan` in die native Bodenprüfung. Die Signierung und die Quellpunkte allein bestätigen die Platzierung von Loot im Spiel noch nicht.
+
 ### Straßen, Reviere und Navigation gemeinsam prüfen
 
 `prepare_reviewed_encounter_sites.py` braucht die editierbare WRP, ihren signierten Nachfolger und die dazugehörige Loot- und Fahrzeugmission. Der Helfer prüft Infiziertenzonen an amtlichen Straßenachsen nahe platzierter Loot-Gruppen. Die nächstgelegene amtliche Bebauung bestimmt den passenden Stock-Eventtyp. Reh- und Wildschweinreviere verwenden getrennte Ruhe- und Futterzonen innerhalb kartierter Waldflächen. Alle Zonen müssen vollständig im jeweiligen Bezirk liegen, Abstand zur amtlichen Gewässerfläche halten und den Gefällecheck im nativen 12-m-Raster bestehen.
