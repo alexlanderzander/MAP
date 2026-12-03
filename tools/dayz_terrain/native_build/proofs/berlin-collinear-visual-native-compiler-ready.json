@@ -1,0 +1,19 @@
+{
+  "batchSha256": "01951bf11985e300e853b569d9bc6298725931763c942a46b720f8105437e4b9",
+  "compilerInputsSha256": "0d401ca3fe22c3d08deedfdb12247a304ab99a6a15f04cac05a6f73d255a7a1c",
+  "editableModels": 1820,
+  "format": "berlin-collinear-visual-native-input-1",
+  "pinnedInputs": 1824,
+  "scope": "Isolated compiler input verified; native assets and game remain separate checks.",
+  "sourceRecoveryProofSha256": "cc9e4adb861c046b392139690540b18a10c55a9a1ddd343701862d75eda96e10",
+  "tiles": {
+    "LoD2_384_5810": {
+      "editableExportStateSha256": "d5674f2ba3f9f166aa8ed08bbf4ee5ffb01eb62f719884dad5996d00e8c389f9",
+      "models": 1107
+    },
+    "LoD2_384_5818": {
+      "editableExportStateSha256": "b5bea50157ea61a7f0cd1a8b64e3d920a36db9d14578b1edf93e7a663cdd231e",
+      "models": 713
+    }
+  }
+}

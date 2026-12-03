@@ -1,0 +1,42 @@
+{
+  "added": {
+    "project/riffy/berlinfull/models/bridge/berlin_avus_havelchaussee_bridge.p3d": "92605a2c81d4ea9bfa6d10f8fe491b97d52d9ac62fd02fee8ee4944ac6c58e4b",
+    "project/riffy/berlinfull/models/bridge/berlin_havelchaussee_grade_ties.p3d": "1b1d0bc6f3ed63e41e7d481b94c4f29baea4a6ec45737e424bd6b4e266f798df",
+    "project/riffy/berlinfull/models/bridge/berlin_havelchaussee_rail_span.p3d": "7329e3330268519e1f46825c1c50c44f638d5294ca1617e32986a9563dd6f266",
+    "project/riffy/berlinfull/models/bridge/berlin_kronprinzessinnenweg_underpass.p3d": "ba69fb2aa0873b877d9e6bffdb2ed47fc92ea14732a69f89d66f77324a784c10"
+  },
+  "changed": {
+    "dependency-artifacts/verified-world.json": "817f49a84e52b0a96d1ff1f983187bcad32bbe75fc2e8b67f481e313f92730d8",
+    "project/riffy/berlinfull/berlinfull.wrp": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": "4fe465837d1d7ff6658e094011dfb783b42a993b6184b33b95289177150ef916",
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": "df9343c5de9dcffb2c8f54628b2fb210f7d4071ae89b9a317683a406b4972772",
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": "b21ae5dafdde24fd23b85c1da7d3205b619f08dc85ce8b8c4817bab766d71ead",
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": "42ef4136f49cfb152a2e3cb34a372129ce63973b9d75b49712fae06c981b42d9",
+    "project/riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": "e3ce4049d0b3fcac61938625e353502b40a2f4ba4ebfc2fb37ce8e763bb2c4f7",
+    "world-models.txt": "008045dd85ada060da9a449fcb7b12b31e4fce0f07eae6300d1c9fad11e035f7"
+  },
+  "compiledCityTiles": 22,
+  "compilerInputsSha256": "32e7bc945977efd4ac240a89b79612f515ed4b4bc98ab1d783941d13a5e5b915",
+  "editableObjectCount": 299441,
+  "editableWrpSha256": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+  "emptyOutputVerified": true,
+  "format": "berlin-havelchaussee-whole-world-compiler-ready-1",
+  "nativeCompilerRun": false,
+  "pinnedInputCount": 12285,
+  "previousCompilerInputsSha256": "92722a791f8a403f28901bf1dc6142025875c9ac61d6895e763ff15e8b8b7cd4",
+  "removed": {
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0101.p3d": "f3b2704bf752ba1be2bcf2041a77f5fad9c87281515fc5d5d0302c4e2ecaa50a",
+    "project/riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0101.p3d": "35a736d18167d89c5d0fbfb9a47b6f0b922cd7f3379e308176f7da3362f2469e"
+  },
+  "unchangedPredecessorInputs": 12273,
+  "verifiedNativeAssetBaseSha256": "8405a09a9b58ca5be15a2072465e75468706a00a5736fa14da8f89b6fc383ff0",
+  "worldModelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+    "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+  ]
+}
