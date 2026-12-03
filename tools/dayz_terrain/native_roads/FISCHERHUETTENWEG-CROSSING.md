@@ -139,3 +139,5 @@ RIFFY_PROTON_HOST=1 bash "$BUILD/binarize-linux.sh" "$FISCHER_WHOLE_STAGE"
 "$CITY_IMPORTER" check-bake "$FISCHER_WHOLE_STAGE/project/riffy/berlinfull/berlinfull.wrp" \
   "$FISCHER_WHOLE_STAGE/output/berlinfull.wrp" --physical
 ```
+
+Auf dem LAN-Rechner führt `run_fischer_whole_world_native.sh` den einzelnen Compilerlauf und den physischen Rücklesetest in derselben Unit aus. Rufe das Skript über seinen Dateipfad auf und übergib Projekt, fertigen Eingabebeleg, Rust-Weltleser und einen neuen Logpfad als vier Argumente. Bei Windows-Status 0 und Proton-Status 247 dokumentiert das Skript die physische Prüfung. Für die spätere Paketprüfung benötigt dieser Status eine getrennte native Bestätigung. [Ablauf für einen getrennten Bestätigungslauf](../native_build/AVUS-COMPILER-RECOVERY.md)

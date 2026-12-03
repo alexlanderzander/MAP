@@ -79,14 +79,33 @@ def check_clone(active, seed, clone, final, pins):
     return copied, aliases
 
 
-def finish(active, seed, trial):
+def input_expectation(active, source_manifest_sha, seed_proof, stage_proof):
+    if stage_proof is None:
+        return {
+            'pinnedInputCount': 12279,
+            'editableObjectCount': 299435,
+            'terrainProofField': 'preservedTerrainAndMaterialPrefixSha256',
+        }
+    ready = json.loads(stage_proof.read_bytes())
+    require(ready['format'] == 'berlin-fischerhuettenweg-whole-world-compiler-ready-1'
+            and ready['compilerInputsSha256'] == source_manifest_sha
+            and ready['compilerSeedProofSha256'] == digest(seed_proof)
+            and ready['stagedWorldProofSha256'] == digest(active / WORLD_PROOF)
+            and ready['emptyOutputVerified'] and not ready['nativeCompilerRun'],
+            'The recovery input does not match the verified Fischer whole-world snapshot')
+    return {**ready, 'terrainProofField': 'terrainAndMaterialPrefixSha256',
+            'readyReceiptSha256': digest(stage_proof)}
+
+
+def finish(active, seed, trial, stage_proof=None):
     clone = trial / 'clone-pending'
     final = trial / 'compile-input'
     previous = active / 'inputs.sha256'
     seed_proof = seed.parent / 'compiler-seed-proof.json'
     source_manifest_sha = digest(previous)
+    expected = input_expectation(active, source_manifest_sha, seed_proof, stage_proof)
     pins = read_pins(previous, active)
-    require(len(pins) == 12279 and {path.parts[0] for path in pins} == PINNED_GROUPS
+    require(len(pins) == expected['pinnedInputCount'] and {path.parts[0] for path in pins} == PINNED_GROUPS
             and {path for path in pins if path.parts[0] == 'compat'} == REGISTRIES,
             'Source changed the exact frozen pin inventory')
     seed_manifest_sha = digest(seed / 'inputs.sha256')
@@ -104,8 +123,15 @@ def finish(active, seed, trial):
     require(digest(previous) == source_manifest_sha and read_pins(clone / 'inputs.sha256', final) == pins,
             'Frozen source or normalized pins changed')
     world_proof = json.loads((clone / WORLD_PROOF).read_bytes())
-    require(world_proof['editableWrpSha256'] == pins[WRP] and world_proof['editableObjectCount'] == 299435
+    require(world_proof['editableWrpSha256'] == pins[WRP] and world_proof['editableObjectCount'] == expected['editableObjectCount']
             and len(world_proof['modelIndexSha256s']) == 7, 'Wrong editable world or signed city groups')
+    prefix_sha = world_proof[expected['terrainProofField']]
+    if stage_proof is not None:
+        require(expected['editableWrpSha256'] == pins[WRP]
+                and expected['stagedWorldProofSha256'] == pins[WORLD_PROOF]
+                and world_proof['modelIndexSha256s'] == expected['worldModelIndexSha256s']
+                and prefix_sha == expected['editableTerrainAndMaterialPrefixSha256'],
+                'Fischer recovery WRP, terrain or city index differs from the ready snapshot')
     (clone / 'status.txt').write_text('Reflink-verified recovery input. No compiler has run.\n', encoding='utf-8')
     clone.rename(final)
     require(all((final / relative).resolve(strict=True) == target for relative, target in aliases.items())
@@ -127,12 +153,14 @@ def finish(active, seed, trial):
         'editableObjectCount': world_proof['editableObjectCount'],
         'cityModelIndexSha256s': world_proof['modelIndexSha256s'],
         'verifiedWorldProofSha256': pins[WORLD_PROOF],
-        'preservedTerrainAndMaterialPrefixSha256': world_proof['preservedTerrainAndMaterialPrefixSha256'],
+        'preservedTerrainAndMaterialPrefixSha256': prefix_sha,
         'newPrefixUsesVerifiedSeedRegistryHashes': {path.as_posix(): pins[path] for path in sorted(REGISTRIES)},
         'freshOutputDirectoryEmpty': True,
         'nativeCompilerRun': False,
         'oldCompilerStateNotRead': True,
     }
+    if stage_proof is not None:
+        details['sourceWholeWorldReadyReceiptSha256'] = expected['readyReceiptSha256']
     with (trial / 'recovery-ready-proof.json').open('x', encoding='utf-8') as proof:
         json.dump(details, proof, sort_keys=True, indent=2)
         proof.write('\n')
@@ -143,9 +171,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('active', 'compiler_seed', 'trial'):
         parser.add_argument(key, type=lambda value: Path(value).resolve(strict=True))
+    parser.add_argument('--stage-proof', type=lambda value: Path(value).resolve(strict=True),
+                        help='Bind the recovered Fischer clone to the exact whole-world ready receipt')
     args = parser.parse_args()
     try:
-        finish(args.active, args.compiler_seed, args.trial)
+        finish(args.active, args.compiler_seed, args.trial, args.stage_proof)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'World compiler recovery: {error}\n')
 
