@@ -1,0 +1,35 @@
+{
+  "bridgeModels": [
+    "berlin_potsdamer_survey",
+    "berlin_wannsee_survey"
+  ],
+  "bridgeRoadwayFaces": 806,
+  "bridgeVerificationSha256": "6dfb2781e7e34ac9b24fa109be48f7e79e166ff868100adaf82f0771c565a7c8",
+  "customModelReferences": 4758,
+  "editableObjects": 294111,
+  "editableWrpSha256": "955edf23eb4d33c24b4bbc2bcf4a88eb27a199602e9dd962a48e2605a094382c",
+  "format": "berlin-wannsee-bridge-recovered-city-source-1",
+  "priorZehlendorfAttempt": {
+    "physicalReadbackObjectCount": 293885,
+    "protonExit": 247,
+    "readbackSha256": "94449587d5aa6c9db91339fa2de018079313653fecdd69285ba95a5fadaca428",
+    "signed": false,
+    "windowsCompilerExit": 0
+  },
+  "recoveredCityNativePboSha256": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+  "recoveredCityOfficialBuildings": 308,
+  "recoveredCityPhysicalModels": 311,
+  "recoveredTile": "LoD2_380_5819",
+  "replacedStreetModels": 6,
+  "retiredStockProxies": 86,
+  "roadMaskPatchSha256": "5f3063058840714c113f0da507e14de6f8947b32efa9ffc300d2806a5aab3234",
+  "scope": "verified native asset geometry and editable whole world; fresh world compilation and runtime acceptance pending",
+  "surveyedRoadModels": 1439,
+  "surveyedTreePlacements": 1579,
+  "worldModelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134"
+  ]
+}
