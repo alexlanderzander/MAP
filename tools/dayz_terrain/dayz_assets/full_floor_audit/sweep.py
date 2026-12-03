@@ -5,11 +5,14 @@ from collections import Counter, defaultdict
 import fcntl
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 
 import shapely
 from shapely import affinity
 from shapely.geometry import Point, Polygon, shape
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import city_interiors
 import native_ground
