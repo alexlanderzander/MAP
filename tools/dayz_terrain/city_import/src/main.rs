@@ -122,6 +122,9 @@ fn main() -> Result<()> {
         [cmd, placements, ce, pbo, output] if cmd == "loot" => {
             loot::export(Path::new(placements), Path::new(ce), Path::new(pbo), Path::new(output))
         }
+        [cmd, placements, log, pbo, output] if cmd == "loot-from-probe" => {
+            loot::from_native_probe(Path::new(placements), Path::new(log), Path::new(pbo), Path::new(output))
+        }
         [cmd, source, plan, models, output] if cmd == "compose" => {
             world::compose(Path::new(source), Path::new(plan), Path::new(models), Path::new(output))
         }
@@ -142,6 +145,7 @@ fn main() -> Result<()> {
             "riffy-berlin-city model-plan GEOMETRY_ROOT SOURCE.wrp STOCK_MODEL_ROOT NEW_DIRECTORY\n",
             "riffy-berlin-city road-plan FIT.json STOCK_MODEL_ROOT NEW_ROAD_PLACEMENTS.tsv\n",
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_BUILDING_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
+            "riffy-berlin-city loot-from-probe PLACEMENTS.json DAYZ_SCRIPT.log SIGNED_TERRAIN.pbo NEW_LOOT_POINTS.tsv\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
             "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp\n",
             "riffy-berlin-city world-models SOURCE.wrp NEW_MODEL_PATHS.txt",

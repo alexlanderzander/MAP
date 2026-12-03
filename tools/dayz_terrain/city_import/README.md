@@ -53,7 +53,10 @@ Für den gleichen WRP können mehrere Listen im Feld `placements` des Plans komb
 Der Hilfslauf für Gebäude speichert mögliche Lootpunkte als `loot-candidates.tsv`. Prüfe Boden, Türen und Item-Positionen in der nativen Engine. Die geprüfte Liste geht in `loot` ein. Die zweite Eingabe enthält die amtlichen IDs der Gebäude, die bereits von der nativen Central Economy versorgt werden. Der Katalog wird an den SHA-256 des tatsächlich signierten Gelände-PBO gebunden.
 
 ```bash
+./target/release/riffy-berlin-city loot-from-probe placements.json script_native.log berlinfull.pbo gepruefte-punkte.tsv
 ./target/release/riffy-berlin-city loot gepruefte-punkte.tsv ce-gebaeude-ids.txt berlinfull.pbo berlin-city-loot.json
 ```
+
+Der erste Befehl überprüft für das Potsdamer Prüfprofil die Gelände-Prüfsumme, Hausklasse, stabile Loot-ID und eine gemessene Bodenauflage fünf Zentimeter unter dem Item. Er schreibt Testgegenstände der Klasse `BandageDressing`. Im Prüfpaket bestanden alle 17 Innenbodenpositionen. Mit denselben Punkten verarbeitete der Rust-Relay acht simulierte Beobachter, maximal vier Aktionen pro Durchgang und eine Wiederholung nach Neustart.
 
 Die Aktivierung und der isolierte Mehrspielertest stehen in der Loot-Dokumentation des Riffy-Repos. Rohdaten, private Signaturschlüssel, Spielstände und generierte Binärdateien liegen außerhalb des Quellverlaufs.

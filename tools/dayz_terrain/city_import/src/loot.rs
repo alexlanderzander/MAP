@@ -1,8 +1,9 @@
 use crate::{fetch::sha, write_json, WORLD_SIZE};
-use anyhow::{ensure, Result};
+use anyhow::{ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
-use std::fs;
+use std::fs::{self, File, OpenOptions};
+use std::io::{BufRead, BufReader};
 use std::path::Path;
 
 const MAX_ANCHORS: usize = 600_000;
@@ -42,6 +43,175 @@ struct Catalog {
     version: u8,
     terrain_sha256: String,
     anchors: Vec<Anchor>,
+}
+
+#[derive(Deserialize)]
+struct ProposedLoot {
+    world: String,
+    buildings: Vec<ProposedBuilding>,
+}
+
+#[derive(Deserialize)]
+struct ProposedBuilding {
+    id: String,
+    name: String,
+    interior: ProposedInterior,
+}
+
+#[derive(Deserialize)]
+struct ProposedInterior {
+    #[serde(rename = "lootSlots", default)]
+    slots: Vec<ProposedSlot>,
+}
+
+#[derive(Deserialize)]
+struct ProposedSlot {
+    id: String,
+    #[serde(rename = "dayzXYZ")]
+    position: [f64; 3],
+}
+
+pub fn from_native_probe(
+    placement: &Path,
+    log: &Path,
+    terrain: &Path,
+    output: &Path,
+) -> Result<()> {
+    ensure!(
+        terrain.extension().is_some_and(|ext| ext == "pbo"),
+        "Pass the checked terrain PBO"
+    );
+    let terrain_sha = sha(terrain)?;
+    let proposal: ProposedLoot = crate::read_json(placement)?;
+    ensure!(
+        proposal.world == "berlinfull",
+        "Expected BerlinFull loot candidates"
+    );
+    let proposed_ids: HashSet<_> = proposal
+        .buildings
+        .iter()
+        .flat_map(|building| building.interior.slots.iter().map(|slot| slot.id.as_str()))
+        .collect();
+    let mut matched_terrain = false;
+    let mut saw_pass = false;
+    let mut classes = HashSet::new();
+    let mut evidence = BTreeMap::new();
+    for line in BufReader::new(File::open(log)?).lines() {
+        let line = line?;
+        if let Some(fields) = line.split_once("[Berlin Survival] Starting world=berlinfull ") {
+            ensure!(!matched_terrain, "Use a log from one native session");
+            let expected = fields
+                .1
+                .split_whitespace()
+                .find_map(|field| field.strip_prefix("terrain_sha256="));
+            ensure!(
+                expected == Some(terrain_sha.as_str()),
+                "Native probe uses a different signed terrain"
+            );
+            matched_terrain = true;
+        }
+        if let Some(result) = line.split_once("[Berlin Survey Structures] ") {
+            ensure!(
+                matched_terrain,
+                "The log is missing the signed terrain checksum"
+            );
+            let result = result.1;
+            ensure!(
+                !result.starts_with("FAIL"),
+                "The native geometry probe failed"
+            );
+            if result == "PASS" {
+                saw_pass = true;
+            } else if let Some(building) = result.strip_prefix("building=") {
+                classes.insert(
+                    building
+                        .split_whitespace()
+                        .next()
+                        .context("Missing native building class")?
+                        .to_owned(),
+                );
+            } else if let Some(point) = result.strip_prefix("point=") {
+                let mut fields = point.split_ascii_whitespace();
+                let id = fields.next().context("Missing native point ID")?;
+                if !proposed_ids.contains(id) {
+                    continue;
+                }
+                let row: BTreeMap<_, _> = fields.filter_map(|part| part.split_once('=')).collect();
+                if row.get("pass") == Some(&"1") {
+                    let position = |field: &str| -> Result<f64> {
+                        Ok(row
+                            .get(field)
+                            .with_context(|| format!("Missing native {field} at {id}"))?
+                            .parse()?)
+                    };
+                    ensure!(
+                        evidence
+                            .insert(
+                                id.to_owned(),
+                                [position("x")?, position("roadway")?, position("z")?]
+                            )
+                            .is_none(),
+                        "Repeated native probe point {id}"
+                    );
+                }
+            }
+        }
+    }
+    ensure!(
+        matched_terrain && saw_pass,
+        "The native geometry probe did not pass"
+    );
+    let mut points = BTreeMap::new();
+    for building in proposal.buildings {
+        if building.interior.slots.is_empty() {
+            continue;
+        }
+        ensure!(
+            valid_key(&building.id) && classes.contains(&format!("Land_{}", building.name)),
+            "The native probe did not load {}",
+            building.name
+        );
+        for slot in building.interior.slots {
+            let [x, y, z] = slot.position;
+            let found = evidence
+                .get(&slot.id)
+                .with_context(|| format!("No verified roadway point for {}", slot.id))?;
+            // The mission probes the floor 5 cm below the intended item position.
+            ensure!(
+                valid_key(&slot.id)
+                    && (0.0..WORLD_SIZE).contains(&x)
+                    && (0.0..WORLD_SIZE).contains(&z)
+                    && (-100.0..=1000.0).contains(&y)
+                    && (found[0] - x).abs() <= 0.06
+                    && (found[2] - z).abs() <= 0.06
+                    && (found[1] + 0.05 - y).abs() <= 0.02,
+                "Native roadway position differs from intended loot at {}",
+                slot.id
+            );
+            ensure!(
+                points
+                    .insert(slot.id, (building.id.clone(), x, y, z))
+                    .is_none(),
+                "Repeated proposed loot point"
+            );
+        }
+    }
+    ensure!(!points.is_empty(), "No validated native loot anchors");
+    let file = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(output)?;
+    let mut table = csv::WriterBuilder::new().delimiter(b'\t').from_writer(file);
+    table.write_record(["id", "building_id", "x", "y", "z", "item"])?;
+    for (id, (building, x, y, z)) in &points {
+        table.serialize((id, building, x, y, z, "BandageDressing"))?;
+    }
+    table.flush()?;
+    println!(
+        "{} native floor loot anchors passed for {terrain_sha}",
+        points.len()
+    );
+    Ok(())
 }
 
 fn valid_key(key: &str) -> bool {
