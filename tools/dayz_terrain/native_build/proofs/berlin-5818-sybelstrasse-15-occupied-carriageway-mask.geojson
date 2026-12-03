@@ -1,0 +1,55 @@
+{
+  "crs": {
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::25833"
+    },
+    "type": "name"
+  },
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              384965.217,
+              5818236.2771
+            ],
+            [
+              384965.21801208897,
+              5818236.277096171
+            ],
+            [
+              384965.235,
+              5818235.007
+            ],
+            [
+              384958.653,
+              5818235.084
+            ],
+            [
+              384958.6663359364,
+              5818235.384552493
+            ],
+            [
+              384961.2143,
+              5818236.291
+            ],
+            [
+              384965.217,
+              5818236.2771
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "cm_fahrbahn.7639",
+      "properties": {
+        "buildingId": "DEBE04YY50000LOt",
+        "roadFeatureId": "cm_fahrbahn.7639",
+        "sourceDisposition": "confirmed_building_footprint_subtraction"
+      },
+      "type": "Feature"
+    }
+  ],
+  "type": "FeatureCollection"
+}

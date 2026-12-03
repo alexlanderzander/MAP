@@ -1,0 +1,294 @@
+{
+  "bodyHeightCollisionCoverageM2": 1.8506342407953067,
+  "bodyProbeAboveProposedRoadM": 1.05,
+  "buildingAddress": "Sybelstra\u00dfe 15",
+  "buildingId": "DEBE04YY50000LOt",
+  "buildingLoD2AlkisGroundDifferenceM2": 0.0006149994641511114,
+  "buildingType": "Wohnhaus",
+  "carriagewayFeature": "cm_fahrbahn.7639",
+  "carriagewayOriginalProperties": {
+    "bezeichnun": "Fahrbahn",
+    "elem_nr": "39530001_39530045.01",
+    "flaeche": 1039.0919,
+    "gis_id": "Fl_2015-07-23_2817",
+    "material": "02",
+    "shape_area": 1039.09338609814,
+    "shape_length": 215.294021409712
+  },
+  "changedLocalFeatureMesh": [
+    {
+      "candidateTriangles": 14,
+      "changed": false,
+      "coverageInsideMaskM2": 0.0,
+      "coverageOutsideMaskDifferenceM2": 0.0,
+      "maxNativeTerrainOffsetErrorM": 1.4734949371764117e-11,
+      "modelName": "berlin_road_carriageway_0231_0175",
+      "originUtm": [
+        384848.0,
+        5818224.0,
+        34.630001068115234
+      ],
+      "originalTriangles": 14
+    },
+    {
+      "candidateTriangles": 101,
+      "changed": true,
+      "coverageInsideMaskM2": 0.0,
+      "coverageOutsideMaskDifferenceM2": 3.4470516580158087e-09,
+      "maxNativeTerrainOffsetErrorM": 6.42881997636735e-11,
+      "modelName": "berlin_road_carriageway_0231_0176",
+      "originUtm": [
+        384944.0,
+        5818224.0,
+        34.5260009765625
+      ],
+      "originalTriangles": 99
+    }
+  ],
+  "cityGmlAttributes": {
+    "creationDate": "2026-03-01",
+    "function": "31001_1010"
+  },
+  "cityGmlGroundPolygonIds": [
+    "UUID_41423760-23cf-4924-84ba-362c69e331da",
+    "UUID_b88a24f7-d9f4-4df7-8576-3048ce9274b8",
+    "UUID_a991f194-6b87-4da7-ac5b-94b82d6c85ec",
+    "UUID_81f2625e-583f-4a81-98df-ba878a7185ae",
+    "UUID_4f954481-19a7-4f36-982b-2ce159d692f1",
+    "UUID_7d21b1dc-1f9f-4614-9d9a-6ac174f47564"
+  ],
+  "clippedCarriagewayCandidateSha256": "94e5ad87f9ded1287f47600e6225ec56d2672684f5cc9d7c8eca96f454fc96ff",
+  "coincidentOfficialRasterCellCentres": [
+    {
+      "bdomAboveGroundM": 16.11,
+      "bdomMnhn": 50.69,
+      "dgm1Mnhn": 34.58,
+      "loD2LowExtensionRoofMnhn": 37.59,
+      "loD2RoofPolygonId": "UUID_9d8bf9a1-1e8d-42b7-8775-4c01f0849a69",
+      "utm": [
+        384959.5,
+        5818235.5
+      ]
+    },
+    {
+      "bdomAboveGroundM": 17.46,
+      "bdomMnhn": 52.03,
+      "dgm1Mnhn": 34.57,
+      "loD2LowExtensionRoofMnhn": 37.59,
+      "loD2RoofPolygonId": "UUID_9d8bf9a1-1e8d-42b7-8775-4c01f0849a69",
+      "utm": [
+        384960.5,
+        5818235.5
+      ]
+    },
+    {
+      "bdomAboveGroundM": 17.410000000000004,
+      "bdomMnhn": 51.99,
+      "dgm1Mnhn": 34.58,
+      "loD2LowExtensionRoofMnhn": 37.59,
+      "loD2RoofPolygonId": "UUID_9d8bf9a1-1e8d-42b7-8775-4c01f0849a69",
+      "utm": [
+        384961.5,
+        5818235.5
+      ]
+    },
+    {
+      "bdomAboveGroundM": 17.21,
+      "bdomMnhn": 51.81,
+      "dgm1Mnhn": 34.6,
+      "loD2LowExtensionRoofMnhn": 37.59,
+      "loD2RoofPolygonId": "UUID_9d8bf9a1-1e8d-42b7-8775-4c01f0849a69",
+      "utm": [
+        384962.5,
+        5818235.5
+      ]
+    },
+    {
+      "bdomAboveGroundM": 16.699999999999996,
+      "bdomMnhn": 51.37,
+      "dgm1Mnhn": 34.67,
+      "loD2LowExtensionRoofMnhn": 37.59,
+      "loD2RoofPolygonId": "UUID_9d8bf9a1-1e8d-42b7-8775-4c01f0849a69",
+      "utm": [
+        384963.5,
+        5818235.5
+      ]
+    },
+    {
+      "bdomAboveGroundM": 14.770000000000003,
+      "bdomMnhn": 49.5,
+      "dgm1Mnhn": 34.73,
+      "loD2LowExtensionRoofMnhn": 37.59,
+      "loD2RoofPolygonId": "UUID_9d8bf9a1-1e8d-42b7-8775-4c01f0849a69",
+      "utm": [
+        384964.5,
+        5818235.5
+      ]
+    }
+  ],
+  "componentsAndHolesAfter": [
+    1,
+    0
+  ],
+  "componentsAndHolesBefore": [
+    1,
+    0
+  ],
+  "distanceMaskToModeledHouseDoorM": 6.421173501675426,
+  "distanceMaskToOfficialCarriagewayAxisM": 12.472993383825635,
+  "distanceMaskToSeparatePedestrianTunnelAxisM": 9.078875942970704,
+  "exactConfirmedTrimM2": 6.990133589676271,
+  "featureOnlyMeshProofSha256": "54baff0abb3edc2f40692c26d9aa2dbd1718afcde1dd87a3d6e6db374a9fe944",
+  "format": "berlin-sybelstrasse-15-ground-level-carriageway-conflict-1",
+  "groundMeetingWalls": [
+    {
+      "elevationIntervalMnhn": [
+        34.59,
+        37.59
+      ],
+      "lengthInsideQuarterMetreInsetM": 1.020172971102294,
+      "lengthInsideSourceRoadM": 1.270209774796342,
+      "polygonId": "UUID_bd358a0e-4a57-46c2-bc20-7b74605a5746",
+      "sourceLineUtm": [
+        [
+          384965.218,
+          5818236.278
+        ],
+        [
+          384965.235,
+          5818235.007
+        ]
+      ]
+    },
+    {
+      "elevationIntervalMnhn": [
+        34.59,
+        37.59
+      ],
+      "lengthInsideQuarterMetreInsetM": 6.5824503795978835,
+      "lengthInsideSourceRoadM": 6.5824503795978835,
+      "polygonId": "UUID_9f7c03fb-69d8-4312-85e3-3fa81f8856cf",
+      "sourceLineUtm": [
+        [
+          384965.235,
+          5818235.007
+        ],
+        [
+          384958.653,
+          5818235.084
+        ]
+      ]
+    },
+    {
+      "elevationIntervalMnhn": [
+        34.59,
+        37.59
+      ],
+      "lengthInsideQuarterMetreInsetM": 0.030978251095010803,
+      "lengthInsideSourceRoadM": 0.300848214595372,
+      "polygonId": "UUID_b6d1d2d4-d839-4ea3-8d95-e45c3a6fefad",
+      "sourceLineUtm": [
+        [
+          384958.653,
+          5818235.084
+        ],
+        [
+          384958.707,
+          5818236.301
+        ]
+      ]
+    }
+  ],
+  "groundSurfaceAltitudeMnhn": 34.59,
+  "modeledHouseDoorUtm": [
+    384970.8668,
+    5818239.3304,
+    34.8397
+  ],
+  "nativeFutureRoadOffsetM": 0.045,
+  "nativeValidationPending": true,
+  "officialAxisAndTunnelConnectionCoverageUnchanged": true,
+  "pedestrianTunnelFeature": "c_strassenabschnitte.49273",
+  "pedestrianTunnelOriginalProperties": {
+    "beginnt_bei_vp": "39530045",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "dnez__sdatenid": 49273,
+    "element_nr": "39530045_40530052.01",
+    "endet_bei_vp": "40530052",
+    "gueltig_von": "2012-08-01",
+    "laenge": 63.34,
+    "okstra_id": "DB0192D8137041D89BBB3504492D8706",
+    "stadtteil": "Charlottenburg",
+    "str_bez": null,
+    "strassenklasse": "F",
+    "strassenklasse1": "V",
+    "strassenklasse2": "TUN",
+    "strassenname": "FGT Sybelstra\u00dfe/Waitzstra\u00dfe",
+    "strassenschluessel": "05616",
+    "verkehrsebene": 0,
+    "verkehrsrichtung": "B"
+  },
+  "proposedNativeRoadAltitudeMnhn": [
+    34.801886944132946,
+    34.840723674668475
+  ],
+  "repairedBuildingGeometrySha256": "d140679cb1ecba84336a89638fb0299464d2aad2235b0c43e02d5107973b3192",
+  "roadAndBuildingOverlapM2": 6.990133589676271,
+  "roadAxisFeature": "c_strassenabschnitte.15132",
+  "roadAxisOriginalProperties": {
+    "beginnt_bei_vp": "39530001",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "dnez__sdatenid": 15132,
+    "element_nr": "39530001_39530045.01",
+    "endet_bei_vp": "39530045",
+    "gueltig_von": "2010-01-01",
+    "laenge": 91.1,
+    "okstra_id": "0DDEF273FB5B455EB8835E5AD032B9AC",
+    "stadtteil": "Charlottenburg",
+    "str_bez": null,
+    "strassenklasse": "G",
+    "strassenklasse1": "V",
+    "strassenklasse2": "STRA",
+    "strassenname": "Sybelstra\u00dfe",
+    "strassenschluessel": "04392",
+    "verkehrsebene": 0,
+    "verkehrsrichtung": "B"
+  },
+  "roadExclusionMaskSha256": "efcf39b29e2cf5db117edf2d94a233e20afa51e43f8f2288a85df9b5f834e0ae",
+  "roadQuarterMetreInsetOverlapM2": 5.310767058657568,
+  "sourceFilesSha256": {
+    "alkis": "bf498b7396281c25756338b08133cc44184b31b1b377e20dd8f49145429c92f6",
+    "axis": "468757dfd1eb673cb1683a1ed4da77090891f140f16d0fb7fa40a7ea9e620970",
+    "bdom": "c8fa75eb544fe6329672a5f0249cfefff5e2ba7759ce412e465bda9079e1b4b5",
+    "citygml": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+    "dgm": "485d80dfd465bd21e5919bece46bd79e1530179abee96f5871be267d2c218d6b",
+    "preflight": "ce2406db8a3fb3fd8ed7ecd71c0a411519858d91c2f5483aede0066319d669e8",
+    "road": "b9a8aa779878a63f7982ed1cbcd82482084633da33a1a91567f3e315cdee2a31",
+    "tunnel": "498d9326565d14c32ae5e69286a9df152253afd91e944e01cea537fa13a366d5",
+    "wrp": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc"
+  },
+  "sourceMaskOnlyPendingCitywideRoadComposition": true,
+  "underpassGeometrySeparateAndUnchanged": true,
+  "wholeCellIndependentRoadIndexCoverage": {
+    "allCarriagewayFeatures": [
+      "cm_fahrbahn.13350",
+      "cm_fahrbahn.42177",
+      "cm_fahrbahn.52012",
+      "cm_fahrbahn.52963",
+      "cm_fahrbahn.7639"
+    ],
+    "featureIdsIntersectingMask": [
+      "cm_fahrbahn.7639"
+    ],
+    "nativeCellBoundsUtm": [
+      384896.0,
+      5818176.0,
+      384992.0,
+      5818272.0
+    ],
+    "roadSourceReceiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+    "wholeCellOutsideMaskDifferenceM2": 0.0,
+    "wholeCellRemainingInMaskM2": 0.0
+  },
+  "worldModified": false
+}
