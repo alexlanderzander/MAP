@@ -1,0 +1,49 @@
+{
+  "format": "berlin-grunewald-single-roof-planar-geometry-check-1",
+  "surface": "UUID_607f5151-c659-4513-96df-16da6907522f",
+  "building": "DEBE06YYA00008Hb",
+  "sourcePhotoLicense": "CC BY-SA 4.0",
+  "sourcePhotoAttribution": "\u00a9 Superbass / CC BY-SA 4.0 (via Wikimedia Commons)",
+  "photoSourcePages": {
+    "0339.jpg": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0339.jpg",
+    "0321.jpg": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0321.jpg",
+    "0335.jpg": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0335.jpg"
+  },
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "marksSha256": "a5ae906562565fd8d3707b791eeb563f053a431061ed55521cd2cf1993f6a37c",
+  "surveySha256": "8b7b0baa15f2f49e435f14a6a0e0cf4afa67155589a4650850f7fe59bbd30bd9",
+  "hybridModelSha256": {
+    "cameras.bin": "d3ba1f28ffe45798f19e0e5e0d38c827f2301caa25b924a11991506533155c93",
+    "frames.bin": "fe55c3302f7d690a9017a673cc38b8e3c97031482b1b24ea41451238710f3661",
+    "images.bin": "18cd04d64cfafef484bf5356972e425a697db5c95c765fd0afee70493e9c7034",
+    "points3D.bin": "0dc2fe554e903126a8263b37df31080434c368e15b89ae58ad0bd571045a7d94",
+    "rigs.bin": "3f4d57bd686e26b64f2aceb0f944457bd8fa94a55270d66a23fe5f74bbee36c7"
+  },
+  "fitViews": [
+    "0339.jpg",
+    "0321.jpg"
+  ],
+  "withheldRoofTestView": "0335.jpg",
+  "preexistingCameraPosesUsed": true,
+  "approximateDistanceScaleMPerLocalUnitForInlierSelection": 14.761844692320873,
+  "checks": {
+    "minimumTrainingInliers": 8,
+    "minimumRayAngleDegrees": 8,
+    "maximumTriangulationReprojectionErrorPx": 2.5,
+    "robustPlaneInlierThresholdM": 0.18,
+    "maximumOfficialQuadCornerResidualM": 0.3,
+    "maximumHoldoutMedianPixelResidual": 5,
+    "maximumHoldoutPixelResidual": 9,
+    "minimumSineIncidenceForProjection": 0.3
+  },
+  "workshopReady": false,
+  "colourTextureExported": false,
+  "selectedSharedTrackCount": 1,
+  "trainingTrackCount": 1,
+  "rejectedTrainingTracks": {},
+  "qualifiedForSingleSurfaceProof": false,
+  "blockers": [
+    "Insufficient two-view points on the unoccluded roof to fit a tested plane"
+  ],
+  "scope": "Diagnostic photo correspondence on one candidate roof; no change to surveyed world, collision or textures"
+}

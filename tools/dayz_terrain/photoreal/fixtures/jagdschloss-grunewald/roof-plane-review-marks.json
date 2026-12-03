@@ -1,0 +1,35 @@
+{
+  "pixelFrame": "1920px-prepared local photos; approximate manual marks from labelled 2x crops",
+  "fitViews": ["0339.jpg", "0321.jpg"],
+  "holdoutView": "0335.jpg",
+  "cornerOrder": ["R01", "R02", "R07", "R03"],
+  "fitCorners": {
+    "0339.jpg": [[824,379],[1167,376],[1207,441],[777,442]],
+    "0321.jpg": [[637,462],[1031,557],[1062,669],[551,518]]
+  },
+  "maskedOcclusions": {
+    "0339.jpg": [[1016,370],[1044,370],[1071,444],[984,444]],
+    "0321.jpg": [[810,495],[832,495],[892,615],[751,615]]
+  },
+  "featureMarks": {
+    "0321.jpg": {
+      "westRidgeEnd": [637,462], "westSlopeBreakEnd": [551,518],
+      "westSkylight1": [670,487], "westSkylight2": [726,503], "westSkylight3": [788,518]
+    },
+    "0335.jpg": {
+      "westRidgeEnd": [716,625], "westSlopeBreakEnd": [680,701],
+      "westSkylight1": [763,633], "westSkylight2": [826,627], "westSkylight3": [890,619]
+    }
+  },
+  "declaredCheckLimits": {
+    "minimumTrainingInliers": 8,
+    "minimumRayAngleDegrees": 8,
+    "maximumTriangulationReprojectionErrorPx": 2.5,
+    "robustPlaneInlierThresholdM": 0.18,
+    "maximumOfficialQuadCornerResidualM": 0.30,
+    "maximumHoldoutMedianPixelResidual": 5,
+    "maximumHoldoutPixelResidual": 9,
+    "minimumSineIncidenceForProjection": 0.30
+  },
+  "notes": "Photo 0335 held out from every roof-plane calculation. All cameras are pre-registered from the existing hybrid reconstruction. The far ends are partly hidden in photo 0335. Five clearly visible features on its near end are pre-marked for the independent check. The dark shadow and tower cannot be used as texture coordinates."
+}

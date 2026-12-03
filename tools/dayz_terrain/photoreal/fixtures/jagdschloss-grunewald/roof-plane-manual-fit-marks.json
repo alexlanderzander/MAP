@@ -1,0 +1,8 @@
+{
+  "purpose": "Three skylight centers matched by shape and order from the left wing of the courtyard roof. All marks use native prepared 1920px photo coordinates.",
+  "cameraPoseFitViews": ["0339.jpg", "0321.jpg"],
+  "notUsedDuringPlaneFit": "0335.jpg",
+  "marks": {"0339.jpg":{"westSkylight1":[858,392],"westSkylight2":[909,392],"westSkylight3":[964,392]},"0321.jpg":{"westSkylight1":[670,487],"westSkylight2":[726,503],"westSkylight3":[788,518]}},
+  "maximumManualFitPixelResidual":4,
+  "minimumManualPlaneInliers":5
+}

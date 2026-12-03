@@ -1,0 +1,263 @@
+{
+  "format": "berlin-grunewald-single-roof-manual-check-1",
+  "surface": "UUID_607f5151-c659-4513-96df-16da6907522f",
+  "sourcePhotoAttribution": "\u00a9 Superbass / CC BY-SA 4.0 (via Wikimedia Commons)",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sourcePhotoPages": {
+    "0339.jpg": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0339.jpg",
+    "0321.jpg": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0321.jpg",
+    "0335.jpg": "https://commons.wikimedia.org/wiki/File:2019-06-21-Jagdschloss_Grunewald-0335.jpg"
+  },
+  "automaticProofSha256": "629f67eb99c2e023ab56cadd46df1b52117bd4b894e61f0de9d69b1430a41381",
+  "manualTrainingMarksSha256": "7e9633cf1afdf73f4973e46704bd47b325cb26f3b688ea65752b28e6ecde5937",
+  "heldOutMarkSha256": "a5ae906562565fd8d3707b791eeb563f053a431061ed55521cd2cf1993f6a37c",
+  "fitViews": [
+    "0339.jpg",
+    "0321.jpg"
+  ],
+  "withheldRoofTestView": "0335.jpg",
+  "preexistingCameraPosesUsed": true,
+  "manualTrainingMaximumReprojectionPx": 4,
+  "manualPlaneInliersRequired": 5,
+  "manualTrainingMarks": [
+    {
+      "mark": "R01",
+      "pixels": [
+        [
+          824,
+          379
+        ],
+        [
+          637,
+          462
+        ]
+      ],
+      "rayAngleDegrees": 32.61333438672165,
+      "reprojectionResidualPx": 2.623907219242021,
+      "acceptedForPlane": true
+    },
+    {
+      "mark": "R02",
+      "pixels": [
+        [
+          1167,
+          376
+        ],
+        [
+          1031,
+          557
+        ]
+      ],
+      "rayAngleDegrees": 29.94178923627198,
+      "reprojectionResidualPx": 0.3422099647602952,
+      "acceptedForPlane": true
+    },
+    {
+      "mark": "R07",
+      "pixels": [
+        [
+          1207,
+          441
+        ],
+        [
+          1062,
+          669
+        ]
+      ],
+      "rayAngleDegrees": 29.09137767821313,
+      "reprojectionResidualPx": 0.8322700929584606,
+      "acceptedForPlane": true
+    },
+    {
+      "mark": "R03",
+      "pixels": [
+        [
+          777,
+          442
+        ],
+        [
+          551,
+          518
+        ]
+      ],
+      "rayAngleDegrees": 33.274993016853685,
+      "reprojectionResidualPx": 0.08269665182310786,
+      "acceptedForPlane": true
+    },
+    {
+      "mark": "westSkylight1",
+      "pixels": [
+        [
+          858,
+          392
+        ],
+        [
+          670,
+          487
+        ]
+      ],
+      "rayAngleDegrees": 32.44738251929013,
+      "reprojectionResidualPx": 1.5924282386963866,
+      "acceptedForPlane": true
+    },
+    {
+      "mark": "westSkylight2",
+      "pixels": [
+        [
+          909,
+          392
+        ],
+        [
+          726,
+          503
+        ]
+      ],
+      "rayAngleDegrees": 32.167059457126776,
+      "reprojectionResidualPx": 1.7824786402134227,
+      "acceptedForPlane": true
+    },
+    {
+      "mark": "westSkylight3",
+      "pixels": [
+        [
+          964,
+          392
+        ],
+        [
+          788,
+          518
+        ]
+      ],
+      "rayAngleDegrees": 31.806390197582285,
+      "reprojectionResidualPx": 0.7247288424327166,
+      "acceptedForPlane": true
+    }
+  ],
+  "manualPlane": {
+    "fitMarks": [
+      "R07",
+      "R03",
+      "westSkylight1",
+      "westSkylight2",
+      "westSkylight3"
+    ],
+    "inliers": 5,
+    "localNormal": [
+      0.5268593558825034,
+      0.777394989303273,
+      0.3436222485888214
+    ],
+    "centre": [
+      0.35763551617162664,
+      1.6829159558138151,
+      1.2076372013213623
+    ]
+  },
+  "officialRoofOutlineFits": [
+    {
+      "photo": "0339.jpg",
+      "mPerLocalUnit": 15.161471830916403,
+      "maxOfficialCornerResidualM": 0.45290519864198325,
+      "officialCornerResidualM": {
+        "R01": 0.42748529754870346,
+        "R02": 0.45290519864198325,
+        "R07": 0.41374831817221236,
+        "R03": 0.37456417588922775
+      }
+    },
+    {
+      "photo": "0321.jpg",
+      "mPerLocalUnit": 15.405214006621947,
+      "maxOfficialCornerResidualM": 0.5090490354382301,
+      "officialCornerResidualM": {
+        "R01": 0.48329277203828125,
+        "R02": 0.3206194076304883,
+        "R07": 0.36358161937553424,
+        "R03": 0.5090490354382301
+      }
+    }
+  ],
+  "heldOutFeatures": [
+    {
+      "feature": "westRidgeEnd",
+      "manualHoldoutPx": [
+        716,
+        625
+      ],
+      "holdoutPredictionPx": [
+        706.4873069193765,
+        630.688451896162
+      ],
+      "errorPx": 11.083763558516186
+    },
+    {
+      "feature": "westSlopeBreakEnd",
+      "manualHoldoutPx": [
+        680,
+        701
+      ],
+      "holdoutPredictionPx": [
+        683.7280560689406,
+        701.0056250863911
+      ],
+      "errorPx": 3.7280603126508143
+    },
+    {
+      "feature": "westSkylight1",
+      "manualHoldoutPx": [
+        763,
+        633
+      ],
+      "holdoutPredictionPx": [
+        764.6363682148914,
+        636.5547578095578
+      ],
+      "errorPx": 3.9133111324451515
+    },
+    {
+      "feature": "westSkylight2",
+      "manualHoldoutPx": [
+        826,
+        627
+      ],
+      "holdoutPredictionPx": [
+        829.5121166601922,
+        629.0590120801489
+      ],
+      "errorPx": 4.071178475699485
+    },
+    {
+      "feature": "westSkylight3",
+      "manualHoldoutPx": [
+        890,
+        619
+      ],
+      "holdoutPredictionPx": [
+        892.7639765071879,
+        619.7992091327436
+      ],
+      "errorPx": 2.8772037415079272
+    }
+  ],
+  "holdoutMedianPixelResidual": 3.9133111324451515,
+  "holdoutMaxPixelResidual": 11.083763558516186,
+  "minSineIncidence": 0.6270234480876813,
+  "qualifiedForSingleSurfaceProof": false,
+  "blockers": [
+    "Independent physical polygon coordinates do not fit the source photo roof outline",
+    "Independent registered still has a visible correspondence mismatch"
+  ],
+  "limits": {
+    "minimumTrainingInliers": 8,
+    "minimumRayAngleDegrees": 8,
+    "maximumTriangulationReprojectionErrorPx": 2.5,
+    "robustPlaneInlierThresholdM": 0.18,
+    "maximumOfficialQuadCornerResidualM": 0.3,
+    "maximumHoldoutMedianPixelResidual": 5,
+    "maximumHoldoutPixelResidual": 9,
+    "minimumSineIncidenceForProjection": 0.3
+  },
+  "workshopReady": false,
+  "colourTextureExported": false,
+  "scope": "Diagnostic measurements only. No official roof, DayZ collision, or appearance assets were modified."
+}
