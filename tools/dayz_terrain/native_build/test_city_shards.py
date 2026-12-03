@@ -136,6 +136,31 @@ class CityShardsTest(unittest.TestCase):
             stage_batch(self.batch, self.stage, self.tool, 2)
         self.assertFalse(self.stage.exists())
 
+    @unittest.skipUnless(os.environ.get("BERLIN_TEST_DAYZMAKE"), "needs the local dayzmake tool")
+    def test_proton_exit_recovery_requires_native_completion_and_exact_outputs(self):
+        build = self.shared_town()
+        log = build / "binarize-direct.log"
+        (build / "binarize-direct.exit").write_bytes(b"247\n")
+        log.write_text("Proton exit: 247\nWindows compiler exit: 0\n")
+        with self.assertRaisesRegex(BuildError, "Native compiler failed"):
+            stage_batch(self.batch, self.stage, self.tool, 2)
+        with self.assertRaisesRegex(BuildError, "completion marker"):
+            stage_batch(self.batch, self.stage, self.tool, 2, recover_proton_exit=True)
+        marker = build / "binarize-native.test"
+        marker.write_bytes(b"0\r\n")
+        asset = build / "output/lod2_389_5818/berlin_first.p3d"
+        original = asset.read_bytes()
+        asset.write_bytes(original + b"damaged")
+        with self.assertRaisesRegex(BuildError, "Changed, linked, or repeated build file"):
+            stage_batch(self.batch, self.stage, self.tool, 2, recover_proton_exit=True)
+        asset.write_bytes(original)
+        self.assertEqual(stage_batch(self.batch, self.stage, self.tool, 2, recover_proton_exit=True), 2)
+        tiles = read_json(self.stage / "city-model-index.json")["tiles"]
+        for tile in tiles:
+            proof = tile["nativeCompletion"]
+            self.assertEqual((proof["protonExit"], proof["windowsCompilerExit"]), (247, 0))
+            self.assertEqual(proof["nativeCompletionMarkerSha256"], digest(marker))
+
     def test_partial_city_repair_uses_the_two_real_receipt_sets(self):
         tile = "lod2_389_5818"
         unchanged = "berlin_untouched.p3d"

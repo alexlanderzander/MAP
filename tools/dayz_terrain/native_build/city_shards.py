@@ -96,24 +96,38 @@ class CompilerReceipt:
     input_sha: str
     output_sha: str
     tool_sha: str
+    native_completion: dict | None = None
 
 
-def read_compiler_receipt(build, shared):
+def read_compiler_receipt(build, shared, *, recover_proton_exit=False):
     inputs_receipt = build / "inputs.sha256"
     outputs_receipt = build / "output.sha256"
-    if checked_file(build / "binarize-direct.exit").read_bytes() != b"0\n":
+    exit_file = checked_file(build / "binarize-direct.exit")
+    exit_status = exit_file.read_bytes()
+    recovered = shared and recover_proton_exit and exit_status == b"247\n"
+    if exit_status != b"0\n" and not recovered:
         raise BuildError(f"Native compiler failed: {build}")
+    completion = None
     if shared:
-        log = checked_file(build / "binarize-direct.log").read_text(encoding="utf-8").splitlines()
+        log_file = checked_file(build / "binarize-direct.log")
+        log = log_file.read_text(encoding="utf-8").splitlines()
         status = [line for line in log if line.startswith(("Proton exit:", "Windows compiler exit:"))]
-        if status != ["Proton exit: 0", "Windows compiler exit: 0"]:
+        proton_status = 247 if recovered else 0
+        if status != [f"Proton exit: {proton_status}", "Windows compiler exit: 0"]:
             raise BuildError(f"Native city batch is missing successful compiler and Proton statuses: {build}")
+        if recovered:
+            markers = list(build.glob("binarize-native.*"))
+            if len(markers) != 1 or checked_file(markers[0]).read_bytes() != b"0\r\n":
+                raise BuildError(f"Missing independent Windows compiler completion marker: {build}")
+            completion = {"protonExit": proton_status, "windowsCompilerExit": 0,
+                          "compilerLogSha256": digest(log_file), "exitFileSha256": digest(exit_file),
+                          "nativeCompletionMarkerSha256": digest(markers[0])}
     inputs = observations(inputs_receipt)
     outputs = observations(outputs_receipt)
     tool = build / "Binarize" / "binarize.exe"
     if tool not in inputs:
         raise BuildError(f"Binarize executable is not pinned: {build}")
-    return CompilerReceipt(inputs, outputs, digest(inputs_receipt), digest(outputs_receipt), inputs[tool])
+    return CompilerReceipt(inputs, outputs, digest(inputs_receipt), digest(outputs_receipt), inputs[tool], completion)
 
 
 def stage_tile(tile, source, native_files, receipt, export_paths, work, dayzmake):
@@ -152,11 +166,14 @@ def stage_tile(tile, source, native_files, receipt, export_paths, work, dayzmake
     config_bin = staged / "config.bin"
     subprocess.run([dayzmake, "rapify", cpp, config_bin], check=True)
     check_magic(config_bin, b"\0raP")
-    return {
+    entry = {
         "tile": tile, "package": package, "models": files, "exports": exports,
         "inputsManifestSha256": receipt.input_sha, "outputsManifestSha256": receipt.output_sha,
         "binarizeSha256": receipt.tool_sha, "configSourceSha256": digest(cpp), "configSha256": digest(config_bin),
     }
+    if receipt.native_completion is not None:
+        entry["nativeCompletion"] = receipt.native_completion
+    return entry
 
 
 def compiler_assets(build, inputs):
@@ -239,7 +256,7 @@ def city_repair_receipt(full, previous, patch, tile, ancestors=frozenset()):
                                          repair.output_sha, repair.tool_sha), lineage
 
 
-def shared_compiler_receipts(build, tiles):
+def shared_compiler_receipts(build, tiles, *, recover_proton_exit=False):
     source = build / "project" / CITY
     compiled = build / "output"
     names = set(tiles)
@@ -247,19 +264,20 @@ def shared_compiler_receipts(build, tiles):
         entries = list(path.iterdir())
         if {entry.name for entry in entries} != names or any(entry.is_symlink() or not entry.is_dir() for entry in entries):
             raise BuildError(f"City batch tile directories differ from its declared tiles: {path}")
-    receipt = read_compiler_receipt(build, shared=True)
+    receipt = read_compiler_receipt(build, shared=True, recover_proton_exit=recover_proton_exit)
     by_tile = {tile: {} for tile in tiles}
     for path, digest_value in receipt.outputs.items():
         if path.parent.parent != compiled or path.parent.name not in by_tile:
             raise BuildError(f"Compiled model outside the declared city batch: {path}")
         by_tile[path.parent.name][path] = digest_value
     return {
-        tile: CompilerReceipt(receipt.inputs, outputs, receipt.input_sha, receipt.output_sha, receipt.tool_sha)
+        tile: CompilerReceipt(receipt.inputs, outputs, receipt.input_sha, receipt.output_sha, receipt.tool_sha,
+                              receipt.native_completion)
         for tile, outputs in by_tile.items()
     }
 
 
-def stage_batch(batch, output, dayzmake, max_tiles):
+def stage_batch(batch, output, dayzmake, max_tiles, *, recover_proton_exit=False):
     plan = read_json(batch)
     shared = resolve(batch.parent, plan["build"]) if "build" in plan else None
     ordered = {}
@@ -274,7 +292,9 @@ def stage_batch(batch, output, dayzmake, max_tiles):
     if not 0 < len(ordered) <= max_tiles:
         raise BuildError(f"Expected 1 to {max_tiles} tiles; found {len(ordered)}")
     require_new(output)
-    receipts = shared_compiler_receipts(shared, ordered) if shared is not None else {}
+    if recover_proton_exit and shared is None:
+        raise BuildError("Proton recovery requires a single shared city batch compiler directory")
+    receipts = shared_compiler_receipts(shared, ordered, recover_proton_exit=recover_proton_exit) if shared is not None else {}
 
     with tempfile.TemporaryDirectory(prefix=".city-shards-", dir=output.parent) as temp:
         work = Path(temp) / "stage"

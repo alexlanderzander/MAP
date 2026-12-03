@@ -13,6 +13,8 @@ python3 tools/dayz_terrain/native_build/stage_city_plan.py \
 
 `compiler-batches.json` ist der Fertigbeleg für die Eingaben. Jede Gruppe mit Modellen enthält eine eigene `batch.json` und eine `inputs.sha256` mit den Pfaden der bereitgestellten Dateien. Die Vorbereitung läuft ohne Proton. Die Kompilierung einer vorbereiteten Gruppe erfolgt anschließend über `binarize-linux.sh --city-batch "$COMPILER_INPUT/batch-01"`. Für eine Nutzung im Spiel folgen ODOL-Prüfung, Weltintegration und Signierung.
 
+Wenn Proton bei einer gemeinsam kompilierten Gebäudegruppe Status 247 meldet, prüfe das Windows-Ergebnis im Protokoll und die Datei `binarize-native.*`. Wenn Binarize darin den Abschluss mit 0 bestätigt und `output.sha256` vollständig vorliegt, kann `sign_staged_city_shards.py --recover-proton-exit` den vorhandenen Lauf weiterverarbeiten. Der Signierer prüft für jedes ODOL seine Prüfsumme, die native Physik gegen das Quellmodell und den Inhalt des gepackten PBO. Der Prüfbericht enthält den Unterschied zwischen Proton- und Windows-Status. Bei fehlendem Abschlussbeleg, abweichenden Modellen oder fehlerhafter Physik scheitert die Signierung.
+
 Für eine animierte Gebäudetür übernimmt `stage_city_door.py` das geprüfte MLOD und die beiden Konfigurationen aus dem Tür-Quellbeleg. Mit `--baseline` verwendet der Stager das im Quellbeleg festgeschriebene ursprüngliche Modell ohne Animation. Beide Projekte erhalten jeweils einen eigenen Compiler-Präfix und einen Beleg für ihre Eingabedateien.
 
 ```bash

@@ -24,7 +24,8 @@ def read_physics(verifier, manifests, compiled, report):
     with report.open(encoding="utf-8") as source:
         for line in source:
             row = json.loads(line)
-            if row["status"] != "verified" or row["model"] in observed:
+            if (row["status"] != "verified" or row["verification"] != "city_odol_exact_physics_v1"
+                    or row["model"] in observed):
                 raise BuildError(f"Invalid or repeated native collision readback: {row['model']}")
             observed[row["model"]] = (row["mlodSha256"], row["odolSha256"])
     return observed
@@ -47,7 +48,7 @@ def build(args):
         verified.mkdir()
         physics.mkdir()
         shard = output / "shard"
-        count = stage_batch(batch, shard, tool, args.max_tiles)
+        count = stage_batch(batch, shard, tool, args.max_tiles, recover_proton_exit=args.recover_proton_exit)
         manifest = shard / "city-model-index.json"
         tiles = read_json(manifest)["tiles"]
         shutil.copyfile(public, output / public.name.lower())
@@ -83,6 +84,9 @@ def build(args):
                  "cityModelIndexSha256": file_sha256(manifest), "physicsReadbackSha256": reports,
                  "verifiedNativeModelCount": count, "exactPboMembersVerified": verified_members,
                  "signatureVerifiedWithFixtureKey": True}
+        recovered = {tile["tile"]: tile["nativeCompletion"] for tile in tiles if "nativeCompletion" in tile}
+        if recovered:
+            proof["nativeCompletionByTile"] = recovered
         write_json(output / "proof.json", proof)
         require_new(target)
         output.rename(target)
@@ -95,6 +99,8 @@ def main():
     for flag in ("dayzmake", "verifier", "private-key", "public-key"):
         parser.add_argument("--" + flag, type=Path, required=True)
     parser.add_argument("--max-tiles", type=int, default=8)
+    parser.add_argument("--recover-proton-exit", action="store_true",
+                        help="Validate a complete shared batch whose Windows compiler succeeded but Proton returned 247")
     args = parser.parse_args()
     try:
         build(args)
