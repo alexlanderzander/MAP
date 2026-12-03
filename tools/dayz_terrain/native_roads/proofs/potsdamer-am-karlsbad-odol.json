@@ -2,6 +2,18 @@
   "compilerInputsSha256": "786ec3cecb91989d852e9cf5577df9e0358d683205e3e16cc01ce2706fa6e31a",
   "compilerOutputsSha256": "c28d502f846d0a34efb297361e4364fd6a60c27a335ba550308e31f821886234",
   "format": "berlin-karlsbad-passage-odol-1",
+  "fullTileMlodComparison": {
+    "changedCityGmlIds": [
+      "DEBE01YYK0002ThR",
+      "DEBE01YYK0003Rvu"
+    ],
+    "correctedManifestSha256": "a92674908e5bc6b5545a195e7c665f248890b327e1c2910892dd49b47e204e5c",
+    "editableFileCount": 539,
+    "format": "berlin-potsdamer-karlsbad-complete-mlod-1",
+    "modelPathsClassesAndAnchorsUnchanged": true,
+    "originalManifestSha256": "49e681d5e62be253b56416727b2454c98dcde6b55a02ba12db23633e7008b676",
+    "unchangedMlodFiles": 537
+  },
   "models": [
     {
       "boundsUnchanged": true,
