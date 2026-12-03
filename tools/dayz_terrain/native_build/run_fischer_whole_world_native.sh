@@ -15,10 +15,16 @@ native=$(dirname -- "$(realpath -- "$0")")
 [[ ! -e "$log" ]]
 exec > "$log" 2>&1
 
-expected=$(jq -er '
+expected=$(jq -er --arg stage "$stage" '
     select(.nativeCompilerRun == false)
     | if (.format == "berlin-fischerhuettenweg-whole-world-compiler-ready-1"
           or .format == "berlin-havel-24-signed-city-whole-world-compiler-ready-1") and .emptyOutputVerified then
+        .compilerInputsSha256
+      elif .format == "berlin-havel-additive-signed-city-whole-world-compiler-ready-1"
+           and .emptyOutputVerified and .stageDirectory == $stage
+           and .authenticatedPreviousReadyProofSha256 and .authenticatedPreviousPackage.packageProofSha256
+           and .authenticatedPreviousInputsSha256 == .previousCompilerInputsSha256
+           and (.expectedAddedTileModelCounts | length) > 0 then
         .compilerInputsSha256
       elif .format == "berlin-reflink-native-recovery-input-1" and .freshOutputDirectoryEmpty
            and .sourceWholeWorldReadyReceiptSha256 then

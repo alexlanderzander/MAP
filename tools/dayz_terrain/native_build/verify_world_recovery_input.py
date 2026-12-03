@@ -17,6 +17,7 @@ WORLD_PROOF = Path('dependency-artifacts/verified-world.json')
 WRP = Path('project/riffy/berlinfull/berlinfull.wrp')
 HASH = re.compile(r'[a-f0-9]{64}')
 HAVEL_24 = 'berlin-havel-24-signed-city-whole-world-compiler-ready-1'
+HAVEL_ADDITIVE = 'berlin-havel-additive-signed-city-whole-world-compiler-ready-1'
 SIGNED_GROUPS = {'berlin-fischerhuettenweg-whole-world-compiler-ready-1': 7, HAVEL_24: 9}
 
 
@@ -90,14 +91,25 @@ def input_expectation(active, source_manifest_sha, seed_proof, stage_proof):
             'signedGroupCount': 7,
         }
     ready = json.loads(stage_proof.read_bytes())
-    require(ready['format'] in SIGNED_GROUPS
+    additive = ready['format'] == HAVEL_ADDITIVE
+    require((ready['format'] in SIGNED_GROUPS or additive)
             and ready['compilerInputsSha256'] == source_manifest_sha
             and ready['compilerSeedProofSha256'] == digest(seed_proof)
             and ready['stagedWorldProofSha256'] == digest(active / WORLD_PROOF)
             and ready['emptyOutputVerified'] is True and ready['nativeCompilerRun'] is False,
             'The recovery input does not match a verified whole-world snapshot')
+    if additive:
+        require(Path(ready['stageDirectory']) == active
+                and HASH.fullmatch(ready['authenticatedPreviousReadyProofSha256'])
+                and HASH.fullmatch(ready['authenticatedPreviousPackage']['packageProofSha256'])
+                and ready['authenticatedPreviousInputsSha256'] == ready['previousCompilerInputsSha256']
+                and bool(ready['expectedAddedTileModelCounts']),
+                'The additive world lacks its authenticated predecessor or exact tile scope')
+        count = len(ready['worldModelIndexSha256s'])
+    else:
+        count = SIGNED_GROUPS[ready['format']]
     return {**ready, 'terrainProofField': 'terrainAndMaterialPrefixSha256',
-            'readyReceiptSha256': digest(stage_proof), 'signedGroupCount': SIGNED_GROUPS[ready['format']]}
+            'readyReceiptSha256': digest(stage_proof), 'signedGroupCount': count}
 
 
 def finish(active, seed, trial, stage_proof=None):
@@ -127,15 +139,17 @@ def finish(active, seed, trial, stage_proof=None):
                 and world_proof['modelIndexSha256s'] == expectation['worldModelIndexSha256s']
                 and prefix_sha == expectation['editableTerrainAndMaterialPrefixSha256'],
                 'Recovery WRP, terrain or city index differs from the ready snapshot')
-    havel = expectation.get('format') == HAVEL_24
+    havel = expectation.get('format') in (HAVEL_24, HAVEL_ADDITIVE)
     if havel:
         groups = world_proof['signedTileIndexes']
         require(seed_manifest_sha == expectation['compilerSeedInputsSha256']
                 and [group['index']['sha256'] for group in groups] == world_proof['modelIndexSha256s'],
                 'Havel compiler seed or signed group order differs from the ready snapshot')
         tiles = [tile for group in groups for tile in group['tiles']]
-        require(len(tiles) == len(set(tiles)) == expectation['signedTiles'] == 24,
-                'Expected exactly 24 distinct signed Havel city tiles')
+        require(len(tiles) == len(set(tiles)) == expectation['signedTiles']
+                and (expectation['format'] != HAVEL_24 or len(tiles) == 24)
+                and set(expectation.get('expectedAddedTileModelCounts', {})) <= set(tiles),
+                'Signed Havel tile scope differs from the verified whole-world snapshot')
         for group in groups:
             index_sha = group['index']['sha256']
             require(HASH.fullmatch(index_sha), 'Invalid Havel city index checksum')
