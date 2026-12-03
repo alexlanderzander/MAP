@@ -81,6 +81,8 @@ def add_camera(scene, name, view):
 
 def populate(scene, data):
     collection = scene.collection
+    if "nativeCityGeometrySha256" in data:
+        scene["native_city_geometry_sha256"] = ",".join(data["nativeCityGeometrySha256"])
     terrain = data["terrain"]
     mesh_object(collection, "Native WRP terrain · 12 m", terrain["vertices"], terrain["faces"],
                 [material((0.23, 0.24, 0.17), "Base terrain")])

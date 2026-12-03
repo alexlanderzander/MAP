@@ -90,6 +90,7 @@ def terrain_overlay(geometry, ground):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry", type=Path, required=True)
+    parser.add_argument("--city-model-index", type=Path)
     parser.add_argument("--bridge", type=Path, required=True)
     parser.add_argument("--wrp", type=Path, required=True)
     street_input = parser.add_mutually_exclusive_group(required=True)
@@ -108,8 +109,16 @@ def main():
                 or sha(args.bridge) not in streets["bridgeSourceSha256"]):
             raise ValueError("The street meshes must match the terrain, bridge and water used for this view")
         area = area.union(box(*streets["boundsUtm"])).envelope
+    geometry = [args.geometry] if args.geometry.is_file() else sorted(args.geometry.glob("*/geometry.json"))
+    verified_geometry = set()
+    if args.city_model_index:
+        index = read(args.city_model_index)
+        compiled_geometry = {row["geometrySha256"] for tile in index["tiles"] for row in tile["exports"]}
+        verified_geometry = {sha(path) for path in geometry}
+        if not verified_geometry or not verified_geometry <= compiled_geometry:
+            raise ValueError("The preview geometry must match the city's native packaging index")
     buildings = []
-    for path in sorted(args.geometry.glob("*/geometry.json")):
+    for path in geometry:
         for building in read(path)["buildings"]:
             if area.intersects(shape(building["footprintUtm"])):
                 buildings.append(building)
@@ -124,6 +133,8 @@ def main():
             "buildings": buildings,
             "bridge": read(args.bridge),
         }
+        if verified_geometry:
+            preview["nativeCityGeometrySha256"] = sorted(verified_geometry)
         if args.street_mesh:
             preview["nativeStreets"] = streets["tiles"]
             preview["nativeStreetsSha256"] = sha(args.street_mesh)
