@@ -126,6 +126,12 @@ fn main() -> Result<()> {
         [cmd, placements, log, pbo, output] if cmd == "loot-from-probe" => {
             loot::from_native_probe(Path::new(placements), Path::new(log), Path::new(pbo), Path::new(output))
         }
+        [cmd, input, output] if cmd == "loot-probe-plan" => {
+            ce_loot::batch::prepare(Path::new(input), Path::new(output))
+        }
+        [cmd, input, output] if cmd == "loot-from-batch-probe" => {
+            ce_loot::batch::export_points(Path::new(input), Path::new(output))
+        }
         [cmd, plan, output] if cmd == "ce-loot-plan" => {
             ce_loot::export(Path::new(plan), Path::new(output))
         }
@@ -153,6 +159,8 @@ fn main() -> Result<()> {
             "riffy-berlin-city road-plan FIT.json STOCK_MODEL_ROOT NEW_ROAD_PLACEMENTS.tsv\n",
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_PLAN_DIRECTORY_OR_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
             "riffy-berlin-city loot-from-probe PLACEMENTS.json DAYZ_SCRIPT.log SIGNED_TERRAIN.pbo NEW_LOOT_POINTS.tsv\n",
+            "riffy-berlin-city loot-probe-plan INPUT.json NEW_BATCH_PLAN.json\n",
+            "riffy-berlin-city loot-from-batch-probe INPUT.json NEW_LOOT_POINTS.tsv\n",
             "riffy-berlin-city ce-loot-plan INPUT.json NEW_DIRECTORY\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
             "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp [--full]\n",

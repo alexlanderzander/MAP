@@ -1,3 +1,5 @@
+pub(crate) mod batch;
+
 use crate::{fetch::sha, loot, read_json, world, write_json, WORLD_SIZE};
 use anyhow::{anyhow, ensure, Context, Result};
 use dayzmake_core::pbo::{TolerantRead, PBO};
@@ -29,7 +31,11 @@ struct Inputs {
     model_pbos: Vec<PinnedFile>,
     #[serde(default)]
     model_indexes: Vec<PinnedFile>,
+    #[serde(default)]
     probes: Vec<Probe>,
+    #[serde(default)]
+    probe_placements: Vec<PathBuf>,
+    native_batch: Option<batch::ProofFiles>,
 }
 
 #[derive(Deserialize)]
@@ -70,7 +76,7 @@ struct Surveyed {
     class: String,
     model_sha256: Option<String>,
     origin: [f64; 3],
-    slots: Vec<[f64; 3]>,
+    slots: Vec<loot::ProposedSlot>,
 }
 
 struct Group {
@@ -318,6 +324,56 @@ fn recorded_model_sha(
     Ok(None)
 }
 
+fn read_placement(path: &Path) -> Result<loot::ProposedLoot> {
+    ensure!(
+        fs::metadata(path)?.len() <= XML_LIMIT,
+        "Too many placement proof records"
+    );
+    let proposal: loot::ProposedLoot = read_json(path)?;
+    ensure!(
+        proposal.world == "berlinfull",
+        "Expected BerlinFull loot candidates"
+    );
+    Ok(proposal)
+}
+
+fn add_survey(
+    building: loot::ProposedBuilding,
+    indexed: Option<&BTreeMap<String, IndexedModel>>,
+    surveys: &mut BTreeMap<String, Surveyed>,
+    building_ids: &mut BTreeSet<String>,
+) -> Result<()> {
+    let path = canonical(&building.model);
+    ensure!(
+        loot::valid_key(&building.id)
+            && loot::valid_key(&building.name)
+            && path.starts_with("riffy/berlinfull/models/city/")
+            && path.rsplit('/').next() == Some(format!("{}.p3d", building.name).as_str())
+            && bounded_position(building.position.map(|f| f as f32))
+            && building.interior.slots.len() <= 128,
+        "Invalid native building placement {}",
+        building.id
+    );
+    ensure!(
+        building_ids.insert(building.id.clone()),
+        "Repeated surveyed building {}",
+        building.id
+    );
+    let model_sha256 = recorded_model_sha(&building, &path, indexed)?;
+    let survey = Surveyed {
+        id: building.id,
+        class: format!("Land_{}", building.name),
+        model_sha256,
+        origin: building.position,
+        slots: building.interior.slots,
+    };
+    ensure!(
+        surveys.insert(path, survey).is_none(),
+        "Repeated surveyed model"
+    );
+    Ok(())
+}
+
 fn surveyed_inputs(
     inputs: &Inputs,
     base: &Path,
@@ -326,56 +382,21 @@ fn surveyed_inputs(
     let mut surveys = BTreeMap::new();
     let mut building_ids = BTreeSet::new();
     let indexed = indexed_models(&inputs.model_indexes, base)?;
+    let indexed = (!inputs.model_indexes.is_empty()).then_some(&indexed);
     for probe in &inputs.probes {
-        let placements = base.join(&probe.placements);
-        ensure!(
-            fs::metadata(&placements)?.len() <= XML_LIMIT,
-            "Too many placement proof records"
-        );
-        let proposal: loot::ProposedLoot = read_json(&placements)?;
+        let proposal = read_placement(&base.join(&probe.placements))?;
         let log = base.join(&probe.script_log);
         ensure!(
             fs::metadata(&log)?.len() <= XML_LIMIT,
             "Native loot log exceeds the bounded input size"
         );
         loot::checked_points(&proposal, &log, terrain_sha)?;
-        for b in proposal
+        for building in proposal
             .buildings
             .into_iter()
             .filter(|b| !b.interior.slots.is_empty())
         {
-            let key = canonical(&b.model);
-            ensure!(
-                loot::valid_key(&b.id)
-                    && loot::valid_key(&b.name)
-                    && key.starts_with("riffy/berlinfull/models/city/")
-                    && key.rsplit('/').next() == Some(format!("{}.p3d", b.name).as_str())
-                    && bounded_position(b.position.map(|f| f as f32))
-                    && b.interior.slots.len() <= 128,
-                "Invalid native building placement {}",
-                b.id
-            );
-            ensure!(
-                building_ids.insert(b.id.clone()),
-                "Repeated surveyed building {}",
-                b.id
-            );
-            let model_sha256 = recorded_model_sha(
-                &b,
-                &key,
-                (!inputs.model_indexes.is_empty()).then_some(&indexed),
-            )?;
-            let survey = Surveyed {
-                id: b.id,
-                class: format!("Land_{}", b.name),
-                model_sha256,
-                origin: b.position,
-                slots: b.interior.slots.into_iter().map(|s| s.position).collect(),
-            };
-            ensure!(
-                surveys.insert(key, survey).is_none(),
-                "Repeated surveyed model"
-            );
+            add_survey(building, indexed, &mut surveys, &mut building_ids)?;
         }
     }
     ensure!(
@@ -383,6 +404,58 @@ fn surveyed_inputs(
         "Too many surveyed building proofs"
     );
     Ok(surveys)
+}
+
+struct NativeWorld {
+    terrain: world::Terrain,
+    terrain_sha: String,
+    baked_sha: String,
+    baked_count: usize,
+}
+
+fn native_world(input: &Inputs, base: &Path) -> Result<NativeWorld> {
+    let pbo = base.join(&input.terrain_pbo);
+    let terrain_sha = sha(&pbo)?;
+    let terrain = world::Terrain::read(&base.join(&input.source_wrp))?;
+    let selection = package_entries(&pbo, |name| name.eq_ignore_ascii_case("berlinfull.wrp"))?;
+    let [wrp] = selection.entries() else {
+        anyhow::bail!("Expected a unique BerlinFull WRP in the packaged terrain");
+    };
+    let bytes = entry_data(wrp)?;
+    let baked_count = world::check_baked_world(&terrain, bytes, true)?;
+    let baked_sha = format!("{:x}", Sha256::digest(bytes));
+    Ok(NativeWorld {
+        terrain,
+        terrain_sha,
+        baked_sha,
+        baked_count,
+    })
+}
+
+const IDENTITY: [f32; 9] = [1., 0., 0., 0., 1., 0., 0., 0., 1.];
+
+fn survey_center(
+    model: &str,
+    survey: &Surveyed,
+    local_center: [f64; 3],
+    raw: &[u8],
+) -> Result<[f32; 3]> {
+    let center = [
+        world::float(raw, 36)?,
+        world::float(raw, 40)?,
+        world::float(raw, 44)?,
+    ];
+    let expected = std::array::from_fn(|i| (survey.origin[i] + local_center[i]) as f32);
+    ensure!(
+        center == expected
+            && bounded_position(center)
+            && IDENTITY
+                .iter()
+                .enumerate()
+                .all(|(i, v)| world::float(raw, i * 4).is_ok_and(|f| f == *v)),
+        "Surveyed position differs from baked unrotated model {model}"
+    );
+    Ok(center)
 }
 
 fn model_centers(
@@ -438,7 +511,8 @@ fn slots(group: &Group, writer: &mut impl Write) -> Result<usize> {
         writeln!(writer, "        <category name=\"{category}\"/>")?;
     }
     writeln!(writer, "        <tag name=\"floor\"/>")?;
-    for [px, py, pz] in &survey.slots {
+    for point in &survey.slots {
+        let [px, py, pz] = point.position;
         // CE's unrotated prototype axes use +Z, +Y, -X relative to the baked object centre.
         writeln!(
             writer,
@@ -503,16 +577,24 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
         "Use a new CE plan output directory"
     );
     let base = plan.parent().context("CE plan input has no parent")?;
-    let pbo = base.join(&input.terrain_pbo);
-    let terrain_sha = sha(&pbo)?;
-    let terrain = world::Terrain::read(&base.join(&input.source_wrp))?;
-    let selection = package_entries(&pbo, |name| name.eq_ignore_ascii_case("berlinfull.wrp"))?;
-    let [wrp] = selection.entries() else {
-        anyhow::bail!("Expected a unique BerlinFull WRP in the packaged terrain");
+    let native = native_world(&input, base)?;
+    ensure!(
+        input.native_batch.is_some() == !input.probe_placements.is_empty()
+            && (input.native_batch.is_none() || input.probes.is_empty()),
+        "Use either legacy native probe files or one complete native batch"
+    );
+    let (mut surveys, batch_receipt) = if let Some(proof) = &input.native_batch {
+        let batch = batch::accepted_surveys(&input, base, &native, proof)?;
+        (
+            batch.surveys,
+            Some(json!({
+                "planSha256": batch.plan_sha256,
+                "resultsSha256": batch.results_sha256,
+            })),
+        )
+    } else {
+        (surveyed_inputs(&input, base, &native.terrain_sha)?, None)
     };
-    let baked_count = world::check_baked_world(&terrain, entry_data(wrp)?, true)?;
-    drop(selection);
-    let mut surveys = surveyed_inputs(&input, base, &terrain_sha)?;
     let survey_candidates = surveys.len();
     let centers = model_centers(&input, base, &surveys)?;
     let mission = base.join(&input.stock_mission);
@@ -536,7 +618,7 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
     let stock_candidates = stock.len();
     let mut groups = Vec::new();
     let mut survey_placed = BTreeSet::new();
-    terrain.placements(|_, model, raw| {
+    native.terrain.placements(|_, model, raw| {
         let model = canonical(model);
         let [x, y, z] = [
             world::float(raw, 36)?,
@@ -545,19 +627,11 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
         ];
         let center = [x, y, z];
         if let Some(s) = surveys.remove(&model) {
-            let expected: [f32; 3] =
-                std::array::from_fn(|i| (s.origin[i] + centers[&model][i]) as f32);
-            let unity = [1., 0., 0., 0., 1., 0., 0., 0., 1.];
+            survey_center(&model, &s, centers[&model], raw)?;
             ensure!(
-                center == expected
-                    && bounded_position(center)
-                    && unity
-                        .iter()
-                        .enumerate()
-                        .all(|(i, v)| world::float(raw, i * 4).is_ok_and(|f| f == *v))
-                    && !stock_classes.contains(&s.class.to_ascii_lowercase()),
-                "Surveyed position differs from baked unrotated model {} or duplicates a prototype",
-                s.id
+                !stock_classes.contains(&s.class.to_ascii_lowercase()),
+                "Surveyed class duplicates a stock prototype: {}",
+                s.class
             );
             survey_placed.insert(model);
             groups.push(Group {
@@ -606,7 +680,7 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
         .map(|name| Ok((name, sha(&scratch.join(name))?)))
         .collect::<Result<BTreeMap<_, _>>>()?;
         let mut receipt = json!({
-            "version": 1, "terrainSha256": terrain_sha, "verifiedNativeObjectCount": baked_count,
+            "version": 1, "terrainSha256": native.terrain_sha, "verifiedNativeObjectCount": native.baked_count,
             "inputSha256": sha(plan)?, "stockCandidates": stock_candidates,
             "stockGeometryMatches": matched_stock, "stockWithoutExactPlacement": stock_candidates - matched_stock,
             "surveyedCandidates": survey_candidates, "eligibleGroups": eligible,
@@ -621,6 +695,9 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
                 .iter()
                 .map(|p| &p.sha256)
                 .collect::<Vec<_>>());
+        }
+        if let Some(batch) = batch_receipt {
+            receipt["nativeBatch"] = batch;
         }
         write_json(&scratch.join("ce-plan.json"), &receipt)?;
         ensure!(
@@ -651,7 +728,10 @@ mod tests {
                 class: class.into(),
                 model_sha256: None,
                 origin: [x.into(), 30., z.into()],
-                slots: vec![[x.into(), 30.1, z.into()]],
+                slots: vec![loot::ProposedSlot {
+                    id: class.into(),
+                    position: [x.into(), 30.1, z.into()],
+                }],
             }),
         }
     }
@@ -744,12 +824,7 @@ mod tests {
                         class: format!("Land_{}", building.name),
                         model_sha256,
                         origin: building.position,
-                        slots: building
-                            .interior
-                            .slots
-                            .into_iter()
-                            .map(|slot| slot.position)
-                            .collect(),
+                        slots: building.interior.slots,
                     },
                 );
             }

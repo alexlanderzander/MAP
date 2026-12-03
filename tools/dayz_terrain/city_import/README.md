@@ -83,4 +83,22 @@ Die Offline-Prüfung mit dem Potsdamer Native-Testpaket bestätigte 288.498 WRP-
 
 Das historische Prüflog hält den Gelände-Hash fest. Der Modell-PBO des archivierten Prüflaufs wird zusätzlich aus der damaligen Testinstallation übernommen und im Plan per Hash festgeschrieben. Ein neues Gelände oder eine überarbeitete Modellgeometrie erfordert neue Native-Probe-Daten. Die Prüfung der neu erzeugten CE-Prototypen im DayZ-Mehrspielerbetrieb steht aus.
 
+### Mehrere Gebäude in einem Diagnose-Lauf
+
+Verwende denselben CE-Eingabeplan mit den geprüften `modelPbos`, `modelIndexes`, der 1WZD-Quell-WRP und dem fertig signierten Terrain. Ersetze `probes` durch `probePlacements` mit einer Liste der amtlichen `placements.json`. Übergib den vollständigen PBO-Satz der Berlin-Mod. Die Planung verlangt eindeutige Gebäude und Loot-IDs, begrenzt einen Lauf auf 1.024 Gebäude und 12.288 Punkte und prüft die kompletten WRP-Transformationen. Sie erzeugt einen unveränderlichen Plan für die isolierte Riffy-Diagnose.
+
+```bash
+./target/release/riffy-berlin-city loot-probe-plan ce-eingaben.json berlin-survey-loot-plan.json
+```
+
+Der zugehörige Stager ist `stage-survey-structures.sh --batch` im Riffy-Repo. Nach einem vollständigen Engine-Lauf ergänzt du im Eingabeplan `"nativeBatch": {"plan": "berlin-survey-loot-plan.json", "results": "berlin-survey-loot-results.json"}`. Der Rust-Importer baut den erwarteten Plan aus den Quelldateien erneut auf. Er verlangt dieselben Prüfsummen, einen genau einmal erfassten Befund für jedes Gebäude und jeden Punkt und eine passende aktuelle Gebäudeklasse, Position und Orientierung. Innerhalb eines vollständigen Laufs werden nur Bodenpunkte mit passender Höhe übernommen. Abgebrochene Läufe oder unerwartete IDs liefern keine Freigabe.
+
+```bash
+./target/release/riffy-berlin-city ce-loot-plan ce-eingaben.json ce-auswahl
+./target/release/riffy-berlin-city loot-from-batch-probe ce-eingaben.json gepruefte-punkte.tsv
+./target/release/riffy-berlin-city loot gepruefte-punkte.tsv ce-auswahl berlinfull.pbo berlin-city-loot.json
+```
+
+Die letzte Zeile ist optional, wenn die CE-Auswahl bereits alle geprüften Gebäude übernimmt. Ob sich Türen öffnen lassen und Items nach dem Spawn aufsammeln lassen, wird separat in DayZ geprüft.
+
 Die Aktivierung und der isolierte Mehrspielertest stehen in der Loot-Dokumentation des Riffy-Repos. Rohdaten, private Signaturschlüssel, Spielstände und generierte Binärdateien liegen außerhalb des Quellverlaufs.

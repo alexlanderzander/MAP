@@ -68,7 +68,7 @@ pub(crate) struct ProposedInterior {
     pub slots: Vec<ProposedSlot>,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 pub(crate) struct ProposedSlot {
     pub id: String,
     #[serde(rename = "dayzXYZ")]
@@ -212,20 +212,26 @@ pub fn from_native_probe(
     let terrain_sha = sha(terrain)?;
     let proposal = crate::read_json(placement)?;
     let points = checked_points(&proposal, log, &terrain_sha)?;
+    write_native_points(&points, output)?;
+    println!(
+        "{} native floor loot anchors passed for {terrain_sha}",
+        points.len()
+    );
+    Ok(())
+}
+
+pub(crate) fn write_native_points(points: &VerifiedPoints, output: &Path) -> Result<()> {
+    ensure!(!points.is_empty(), "No validated native loot anchors");
     let file = OpenOptions::new()
         .create_new(true)
         .write(true)
         .open(output)?;
     let mut table = csv::WriterBuilder::new().delimiter(b'\t').from_writer(file);
     table.write_record(["id", "building_id", "x", "y", "z", "item"])?;
-    for (id, (building, x, y, z)) in &points {
+    for (id, (building, x, y, z)) in points {
         table.serialize((id, building, x, y, z, "BandageDressing"))?;
     }
     table.flush()?;
-    println!(
-        "{} native floor loot anchors passed for {terrain_sha}",
-        points.len()
-    );
     Ok(())
 }
 
@@ -254,7 +260,11 @@ fn read_exclusions(path: &Path, terrain_sha: &str) -> Result<String> {
         receipt.version == 1 && receipt.terrain_sha256 == terrain_sha,
         "Native CE selection belongs to a different terrain"
     );
-    for name in ["mapgrouppos.xml", "mapgroupproto.xml", "ce-building-ids.txt"] {
+    for name in [
+        "mapgrouppos.xml",
+        "mapgroupproto.xml",
+        "ce-building-ids.txt",
+    ] {
         ensure!(
             receipt.files.get(name) == Some(&sha(&path.join(name))?),
             "The native CE selection changed: {name}"
