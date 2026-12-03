@@ -22,3 +22,15 @@ Lade die Originalaufnahme von Andreas Steinhoff über die verlinkte Dateiseite. 
 python3 tools/dayz_terrain/dayz_assets/photo_facades/build_haus_huth_preview.py \
   "$GEOMETRY/LoD2_389_5818/geometry.json" "$ORIGINAL_PHOTO" "$NEW_ASSET_DIRECTORY"
 ```
+
+## Modelliertes Fenster im DayZ-Quellmodell
+
+Die LoD2-Wand bleibt der Maßbezug für die Fontaneplatz-Seite. Die lichte Öffnung des oberen Fensters ist anhand des Fotos auf 0,96 × 2,25 m geschätzt. `prepare_haus_huth_window.py` schneidet die Außenwand an dieser Stelle auf, erzeugt Laibung und einen dreidimensionalen Rahmen und passt den Kollisionskörper in der 46 cm tiefen Nische an. Der Kollisionsbeleg enthält freie Punkte in der Nische und weiterhin solide Punkte unterhalb, oberhalb und hinter dem Ausschnitt. Die restliche Außenhülle und der begehbare Eingangsraum bleiben erhalten. Die Nische reicht bis zur vorhandenen Kollision hinter dem Fenster. Für dieses Obergeschoss enthält das Prüfmodell keinen begehbaren Raum.
+
+```bash
+python3 tools/dayz_terrain/dayz_assets/photo_facades/prepare_haus_huth_window.py \
+  "$GEOMETRY/LoD2_389_5818/geometry.json" "$ASSET_DIRECTORY/proof.json" "$WINDOW_SOURCE"
+berlin-city-mlod export "$WINDOW_SOURCE/geometry.json" "$EDITABLE_MODELS"
+```
+
+Der Fensterschnitt benötigt zusätzlich Shapely mit `constrained_delaunay_triangles`. Verwende dasselbe `geometry.json` für die Fotovorschau und das Fenster. Der Havel-26-Quelltest bestätigte die bearbeitete Geometrie in den sichtbaren, Geometry-, View- und Fire-LODs. Der vorhandene Roadway und die Position, Klasse und Innenraumparameter des Hauses blieben unverändert. Der native ODOL-Bau und der Spieltest stehen aus.

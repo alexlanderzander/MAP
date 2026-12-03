@@ -1,4 +1,4 @@
-//! Add one original native door to the verified, terrain-adapted Potsdamer MLOD.
+//! Add one original native door to a verified, terrain-adapted Berlin MLOD.
 
 use anyhow::{anyhow, ensure, Context, Result};
 use dayzmake_core::p3d::{Face, Point, Tagg, Vertex, LOD, P3D};
@@ -13,8 +13,9 @@ use std::{
 const BASE_SHA: &str = "f8b8cb113e132c622c775e8f9ca6b428f383e19c71e3a790defab2a3f1a7122a";
 const BASE_GEO_SHA: &str = "f82f44822caa39c07d6e576287f19f7302ee1dfc47ec3d4577fc3c74f459d908";
 const NAME: &str = "berlin_debe01yyk0002lsg";
+const HAUS_HUTH_ID: &str = "DEBE01YYK0002LW7";
+const HAUS_HUTH_NAME: &str = "berlin_debe01yyk0002lw7";
 const TILE: &str = "lod2_389_5818";
-const VEHICLE: &str = "Land_berlin_debe01yyk0002lsg";
 const SELECTION: &str = "door1";
 const AXIS: &str = "door1_axis";
 const SOUND: &str = "door1_action";
@@ -74,16 +75,14 @@ struct Door {
 }
 
 impl Door {
-    fn parse(plan: &Value) -> Result<Self> {
-        let native_path = format!(r"riffy\berlinfull\models\city\{TILE}\{NAME}.p3d");
+    fn parse(plan: &Value, id: &str, name: &str) -> Result<Self> {
+        let native_path = format!(r"riffy\berlinfull\models\city\{TILE}\{name}.p3d");
         ensure!(
             plan["version"] == 1
-                && plan["id"] == "DEBE01YYK0002LSg"
-                && plan["name"] == NAME
-                && plan["className"] == VEHICLE
+                && plan["id"] == id
+                && plan["name"] == name
+                && plan["className"] == format!("Land_{name}")
                 && plan["nativeModelPath"] == native_path
-                && plan["baseGeometrySha256"] == BASE_GEO_SHA
-                && plan["baseMlodSha256"] == BASE_SHA
                 && plan["selection"] == SELECTION
                 && plan["localAxisOrder"] == "east_north_up_m"
                 && plan["openRadians"] == std::f64::consts::FRAC_PI_2
@@ -91,7 +90,7 @@ impl Door {
                 && plan["proof"]["sweptWallClearanceM"]
                     .as_f64()
                     .is_some_and(|v| v > 0.),
-            "Plan is not the checked Potsdamer door fixture"
+            "Plan is not a verified Berlin door fixture"
         );
         let [bottom, top] = array(&plan["bounds"])?;
         ensure!(
@@ -254,16 +253,13 @@ impl Door {
         Ok(())
     }
 
-    fn install(&self, model: &mut P3D) -> Result<()> {
+    fn install(&self, model: &mut P3D, allow_far_lod: bool) -> Result<()> {
+        let lods = model.lods.iter().map(LOD::name).collect::<Vec<_>>();
+        let far_lod = allow_far_lod && lods.get(1).is_some_and(|lod| lod == "Resolution 3");
         ensure!(
-            model.lods.iter().map(LOD::name).collect::<Vec<_>>()
-                == [
-                    "Resolution 1",
-                    "Geometry",
-                    "Roadway",
-                    "View Geometry",
-                    "Fire Geometry"
-                ],
+            lods.first().is_some_and(|lod| lod == "Resolution 1")
+                && lods[1 + usize::from(far_lod)..]
+                    == ["Geometry", "Roadway", "View Geometry", "Fire Geometry"],
             "Unrecognized baseline LODs"
         );
         for lod in &mut model.lods {
@@ -287,7 +283,7 @@ impl Door {
             Tagg::new(1, SOUND, vec![0, 0, 1, 0]),
             Tagg::new(1, SELECTION, vec![0, 0, 0, 1]),
         ]);
-        model.lods.insert(2, memory);
+        model.lods.insert(2 + usize::from(far_lod), memory);
         Ok(())
     }
 
@@ -520,46 +516,133 @@ class CfgVehicles {
 };
 "#;
 
-fn export(base: &[u8], plan_raw: &[u8], out: &Path) -> Result<()> {
-    let plan: Value = serde_json::from_slice(plan_raw)?;
+fn huth_record(document: &Value) -> Result<&Value> {
+    let rows = document["buildings"]
+        .as_array()
+        .context("Missing buildings")?;
+    let mut matches = rows.iter().filter(|row| row["cityGmlId"] == HAUS_HUTH_ID);
+    let row = matches.next().context("Haus Huth is absent")?;
+    ensure!(matches.next().is_none(), "Haus Huth is repeated");
+    Ok(row)
+}
+
+fn verify_huth_inputs(
+    plan: &Value,
+    base_sha: &str,
+    geometry: &Path,
+    manifest: &Path,
+) -> Result<()> {
+    let geometry = fs::read(geometry)?;
+    let manifest = fs::read(manifest)?;
+    let geometry_sha = sha(&geometry);
+    let manifest_sha = sha(&manifest);
+    let geometry: Value = serde_json::from_slice(&geometry)?;
+    let manifest: Value = serde_json::from_slice(&manifest)?;
+    let source = huth_record(&geometry)?;
+    let export = huth_record(&manifest)?;
     ensure!(
-        sha(base) == BASE_SHA,
-        "Original MLOD differs from the verified Potsdamer house"
+        plan["baseGeometrySha256"] == geometry_sha
+            && plan["modelManifestSha256"] == manifest_sha
+            && manifest["format"] == "berlin-city-direct-mlod-1"
+            && manifest["sourceGeometrySha256"] == geometry_sha
+            && plan["baseMlodSha256"] == base_sha
+            && export["sha256"] == base_sha,
+        "Haus Huth door plan, original MLOD and geometry manifest do not match"
     );
-    let door = Door::parse(&plan)?;
+    for field in ["name", "className", "nativeModelPath", "dayzXYZ"] {
+        ensure!(
+            !source[field].is_null()
+                && export[field] == source[field]
+                && plan[field] == source[field],
+            "Haus Huth identity or placement differs: {field}"
+        );
+    }
+    Ok(())
+}
+
+fn export(
+    base: &[u8],
+    plan_raw: &[u8],
+    out: &Path,
+    huth_sources: Option<(&Path, &Path)>,
+) -> Result<()> {
+    let plan: Value = serde_json::from_slice(plan_raw)?;
+    let base_sha = sha(base);
+    let (id, name) = if let Some((geometry, manifest)) = huth_sources {
+        verify_huth_inputs(&plan, &base_sha, geometry, manifest)?;
+        (HAUS_HUTH_ID, HAUS_HUTH_NAME)
+    } else {
+        ensure!(
+            base_sha == BASE_SHA
+                && plan["baseMlodSha256"] == BASE_SHA
+                && plan["baseGeometrySha256"] == BASE_GEO_SHA,
+            "Original MLOD differs from the verified Potsdamer house"
+        );
+        ("DEBE01YYK0002LSg", NAME)
+    };
+    let door = Door::parse(&plan, id, name)?;
     let original = read_mlod(base)?;
     let mut model = read_mlod(base)?;
-    door.install(&mut model)?;
+    door.install(&mut model, huth_sources.is_some())?;
     let mut encoded = Vec::new();
     model.write(&mut encoded).map_err(|err| anyhow!("{err}"))?;
     door.verify(&original, &read_mlod(&encoded)?)?;
     let addon = out.join("addon");
     let tile = addon.join(TILE);
     fs::create_dir_all(&tile)?;
-    fs::write(tile.join(format!("{NAME}.p3d")), &encoded)?;
-    fs::write(tile.join("model.cfg"), MODEL_CFG)?;
-    fs::write(addon.join("config.cpp"), CONFIG_CPP)?;
-    let proof = json!({
+    fs::write(tile.join(format!("{name}.p3d")), &encoded)?;
+    let (model_cfg, vehicle_cfg) = if huth_sources.is_some() {
+        (
+            MODEL_CFG
+                .replace(NAME, name)
+                .replace("BerlinPotsdamerDoorSkeleton", "BerlinHausHuthDoorSkeleton"),
+            CONFIG_CPP
+                .replace(NAME, name)
+                .replace("Riffy_Berlin_CityModels", "Riffy_Berlin_HausHuth_Door"),
+        )
+    } else {
+        (MODEL_CFG.to_owned(), CONFIG_CPP.to_owned())
+    };
+    fs::write(tile.join("model.cfg"), &model_cfg)?;
+    fs::write(addon.join("config.cpp"), &vehicle_cfg)?;
+    let animated_lods = original
+        .lods
+        .iter()
+        .filter(|lod| lod.resolution != ROADWAY)
+        .map(LOD::name)
+        .collect::<Vec<_>>();
+    let mut proof = json!({
         "root_prefix": "riffy/berlinfull/models/city",
         "native_asset": plan["nativeModelPath"], "source_mlod_sha256": sha(&encoded),
-        "base_mlod_sha256": BASE_SHA, "door_plan_sha256": sha(plan_raw),
-        "vehicle_config_sha256": sha(CONFIG_CPP.as_bytes()), "model_config_sha256": sha(MODEL_CFG.as_bytes()),
-        "world_anchor": plan["dayzXYZ"], "animated_lods": ["Resolution 1", "Geometry", "View Geometry", "Fire Geometry"],
+        "base_mlod_sha256": base_sha, "door_plan_sha256": sha(plan_raw),
+        "vehicle_config_sha256": sha(vehicle_cfg.as_bytes()), "model_config_sha256": sha(model_cfg.as_bytes()),
+        "world_anchor": plan["dayzXYZ"], "animated_lods": animated_lods,
         "memory": [AXIS, SOUND, SELECTION], "roadway_unchanged": true,
         "original_geometry_unchanged": true, "source_only": true, "swept_dimensions": plan["proof"],
     });
+    if huth_sources.is_some() {
+        proof["base_geometry_sha256"] = plan["baseGeometrySha256"].clone();
+        proof["model_manifest_sha256"] = plan["modelManifestSha256"].clone();
+    }
     fs::write(
         out.join("door-source-proof.json"),
         serde_json::to_string_pretty(&proof)? + "\n",
     )?;
-    println!("Verified closed source door, four animated LODs and unchanged native source floor");
+    println!(
+        "Verified closed source door, {} animated LODs and unchanged native source floor",
+        animated_lods.len()
+    );
     Ok(())
 }
 
 fn main() -> Result<()> {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
-    let [base, plan, out] = args.as_slice() else {
-        anyhow::bail!("Usage: export_door_source BASE_MLOD DOOR_PLAN_JSON NEW_DIRECTORY");
+    let (base, plan, out, huth_sources) = match args.as_slice() {
+        [base, plan, out] => (base, plan, out, None),
+        [base, plan, out, option, geometry, manifest] if option == Path::new("--haus-huth") => {
+            (base, plan, out, Some((geometry.as_path(), manifest.as_path())))
+        }
+        _ => anyhow::bail!("Usage: export_door_source BASE_MLOD DOOR_PLAN_JSON NEW_DIRECTORY [--haus-huth SOURCE_GEOMETRY MODEL_MANIFEST]"),
     };
     ensure!(
         !out.exists() && !out.is_symlink(),
@@ -569,7 +652,7 @@ fn main() -> Result<()> {
     let plan = fs::read(plan)?;
     let temporary = out.with_extension(format!("door-part-{}", std::process::id()));
     fs::create_dir(&temporary)?;
-    let result = export(&base, &plan, &temporary).and_then(|_| {
+    let result = export(&base, &plan, &temporary, huth_sources).and_then(|_| {
         ensure!(
             !out.exists() && !out.is_symlink(),
             "Output appeared during export"

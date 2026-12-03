@@ -31,3 +31,19 @@ Der isolierte Binarize-Lauf in einer eigenen Kopie des funktionierenden Proton-P
 `verify_door_odol.rs` liest aus der nativen Datei die Drehung `Door1` mit der Quelle `door1` und dem Winkel 0 bis 1,57079637 im Bogenmaß. Die nativen Animationsblöcke benutzen die geprüfte Achse in allen sechs LODs. In Geometry, View und Fire liegen die acht Blattpunkte jeweils vollständig in `door1` und `component36`. Die visuelle Auswahl hat wie beim installierten Standardhaus keine direkte Punktliste. Ihre sechs sichtbaren Blattflächen lassen sich über die eigenständige Türfarbe im kompilierten Modell prüfen. Das Modellzentrum blieb bei [0, 0, 0], der native Roadway bei seinen ursprünglichen 25 Flächen.
 
 Der Spieltest steht aus. Prüfe dabei die Drehrichtung, die Interaktion von beiden Seiten, den Durchgang bei geöffneter Tür und den Zustand nach erneutem Start. Die KI-Routen brauchen einen geprüften Navmesh-Stand mit der Türgeometrie.
+
+## Haus Huth als separater Modellkandidat
+
+Für `DEBE01YYK0002LW7` verwendet der Türplaner den vorbereiteten Geländeanschluss, den Eingang und den Innenboden der übergebenen Kachel. Er prüft das Schwenkvolumen des 1,266 m breiten Türblatts gegen sämtliche Wandkörper und die geneigte Roadway.
+
+```bash
+door=tools/dayz_terrain/native_doors
+name=berlin_debe01yyk0002lw7
+berlin-city-mlod export "$GEOMETRY" "$ORIGINAL" "$name"
+python3 "$door/prepare_door.py" "$GEOMETRY" "$PLAN" \
+  --haus-huth-manifest "$ORIGINAL/manifest.json"
+export_door_source "$ORIGINAL/models/$name.p3d" "$PLAN" "$SOURCE" \
+  --haus-huth "$GEOMETRY" "$ORIGINAL/manifest.json"
+```
+
+Der zweite Export prüft die Prüfsummen von Geometrie, MLOD und Manifest gemeinsam mit der Modellidentität und dem Kartenanker. Er ergänzt die Bewegungsauswahl in beiden sichtbaren Auflösungen und in Geometry, View und Fire. Die bisherige Roadway und die ursprünglichen Modellflächen bleiben in der Rückleseprüfung unverändert erhalten. Das Paket enthält die Modell- und Hauskonfiguration für einen isolierten Build derselben Gebäudeklasse. Die native Kompilierung und der Spieltest für Haus Huth stehen aus.

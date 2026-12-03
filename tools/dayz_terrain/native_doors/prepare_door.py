@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit one original inward-opening test door into the verified Potsdamer house."""
+"""Fit an original inward-opening door into a verified Berlin building."""
 
 import argparse
 import hashlib
@@ -12,6 +12,7 @@ from shapely import affinity
 from shapely.geometry import Polygon
 
 SOURCE_ID = "DEBE01YYK0002LSg"
+HAUS_HUTH_ID = "DEBE01YYK0002LW7"
 GEOMETRY_SHA = "f82f44822caa39c07d6e576287f19f7302ee1dfc47ec3d4577fc3c74f459d908"
 MLOD_SHA = "f8b8cb113e132c622c775e8f9ca6b428f383e19c71e3a790defab2a3f1a7122a"
 DOOR_NAME = "door1"
@@ -47,7 +48,7 @@ def highest_floor(roadway, envelope, threshold):
     return max(values), shapely.union_all(covered).area
 
 
-def plan_for(building):
+def plan_for(building, geometry_sha=GEOMETRY_SHA, mlod_sha=MLOD_SHA):
     entry = building["interior"]["entrance"]
     x, z, threshold = entry["localXYZ"]
     nx, nz = entry["inwardXY"]
@@ -102,8 +103,8 @@ def plan_for(building):
         "nativeModelPath": building["nativeModelPath"],
         "dayzXYZ": building["dayzXYZ"],
         "localAxisOrder": "east_north_up_m",
-        "baseGeometrySha256": GEOMETRY_SHA,
-        "baseMlodSha256": MLOD_SHA,
+        "baseGeometrySha256": geometry_sha,
+        "baseMlodSha256": mlod_sha,
         "selection": DOOR_NAME,
         "bounds": [bottom, top],
         "slabCornersHorizontal": corners,
@@ -130,14 +131,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("geometry", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--haus-huth-manifest", type=Path,
+                        help="Rust MLOD export manifest for this exact Haus Huth geometry")
     options = parser.parse_args()
     try:
         data = options.geometry.read_bytes()
-        if hashlib.sha256(data).hexdigest() != GEOMETRY_SHA:
-            raise ValueError("Use the existing terrain-adapted Potsdamer geometry")
+        geometry_sha = hashlib.sha256(data).hexdigest()
         buildings = json.loads(data)["buildings"]
-        row, = [building for building in buildings if building["cityGmlId"] == SOURCE_ID]
-        plan = plan_for(row)
+        if options.haus_huth_manifest is not None:
+            row, = [building for building in buildings if building["cityGmlId"] == HAUS_HUTH_ID]
+            manifest_data = options.haus_huth_manifest.read_bytes()
+            manifest = json.loads(manifest_data)
+            if (manifest["format"] != "berlin-city-direct-mlod-1"
+                    or manifest["sourceGeometrySha256"] != geometry_sha):
+                raise ValueError("Haus Huth MLOD export belongs to a different geometry source")
+            model, = [entry for entry in manifest["buildings"] if entry["cityGmlId"] == HAUS_HUTH_ID]
+            if any(model[field] != row[field] for field in ("name", "className", "nativeModelPath", "dayzXYZ")):
+                raise ValueError("Haus Huth MLOD export has a different identity or placement")
+            plan = plan_for(row, geometry_sha, model["sha256"])
+            plan["modelManifestSha256"] = hashlib.sha256(manifest_data).hexdigest()
+        else:
+            if geometry_sha != GEOMETRY_SHA:
+                raise ValueError("Use the existing terrain-adapted Potsdamer geometry")
+            row, = [building for building in buildings if building["cityGmlId"] == SOURCE_ID]
+            plan = plan_for(row)
         with options.output.open("x", encoding="utf-8") as file:
             json.dump(plan, file, indent=2, allow_nan=False)
             file.write("\n")
