@@ -15,7 +15,7 @@ from stage_avus_native import checked_world
 from verify_city_wrp import objects, prefix_end
 
 
-def seal_compiler_seed(previous, compiler, published, additions, replacements):
+def seal_compiler_seed(previous, compiler, published, additions, replacements, retirements=None):
     previous = previous.resolve(strict=True)
     origin = previous / "inputs.sha256"
     inputs = {}
@@ -31,8 +31,14 @@ def seal_compiler_seed(previous, compiler, published, additions, replacements):
         inputs[path] = checksum
     new = {Path("project") / model_reference(path): value for path, value in additions.items()}
     patches = {Path("project") / model_reference(path): value for path, value in replacements.items()}
-    if not inputs or inputs.keys() & new.keys() or not patches.keys() <= inputs.keys():
-        raise BuildError("Compiler overlay must distinguish new assets from pinned replacements")
+    retired = {Path("project") / model_reference(path): value for path, value in (retirements or {}).items()}
+    if (not inputs or inputs.keys() & new.keys() or not patches.keys() <= inputs.keys()
+            or patches.keys() & retired.keys()
+            or any(inputs.get(path) != value or (compiler / path).exists() or (compiler / path).is_symlink()
+                   for path, value in retired.items())):
+        raise BuildError("Compiler overlay must distinguish asset additions, pinned replacements and removed inputs")
+    for path in retired:
+        del inputs[path]
     inputs.update(new)
     inputs.update(patches)
     pins = sorted(inputs.items())
@@ -72,16 +78,43 @@ def retained_placements(source, candidate, placements):
         raise BuildError("Candidate did not keep every source placement byte for byte")
 
 
-def replace_native_asset(compiler, terrain, path, compiled, old_sha, new_sha):
+def native_asset_paths(compiler, terrain, path):
     relative = Path(model_reference(path))
+    return compiler / "project" / relative, terrain / relative.relative_to(ROOT)
+
+
+def add_native_asset(compiler, terrain, path, compiled, new_sha):
     check_magic(compiled, ODOL)
     if digest(compiled) != new_sha:
-        raise BuildError(f"Changed verified native replacement: {path}")
-    destinations = (compiler / "project" / relative, terrain / relative.relative_to(ROOT))
+        raise BuildError(f"Changed verified native addition: {path}")
+    for target in native_asset_paths(compiler, terrain, path):
+        require_new(target)
+        if target.parent.resolve() != target.parent:
+            raise BuildError(f"Linked native asset destination: {target}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(compiled, target)
+        if digest(target) != new_sha:
+            raise BuildError(f"Native asset changed during staging: {target}")
+
+
+def checked_asset_destinations(compiler, terrain, path, old_sha):
+    destinations = native_asset_paths(compiler, terrain, path)
     for target in destinations:
         if target.resolve() != target or digest(target) != old_sha:
             raise BuildError(f"Stale or linked base asset: {target}")
-    for target in destinations:
+    return destinations
+
+
+def retire_native_asset(compiler, terrain, path, old_sha):
+    for target in checked_asset_destinations(compiler, terrain, path, old_sha):
+        target.unlink()
+
+
+def replace_native_asset(compiler, terrain, path, compiled, old_sha, new_sha):
+    check_magic(compiled, ODOL)
+    if digest(compiled) != new_sha:
+        raise BuildError(f"Changed verified native replacement: {path}")
+    for target in checked_asset_destinations(compiler, terrain, path, old_sha):
         with TemporaryDirectory(prefix="verified-road-replacement-", dir=target.parent) as temp:
             staged = Path(temp, target.name)
             copyfile(compiled, staged)
@@ -154,19 +187,7 @@ def stage(args):
         for key, row in sorted(assets.items()):
             if model_reference(key) != key or placements[key]["mlodSha256"] != row["mlodSha256"]:
                 raise BuildError(f"Authored AVUS model differs: {key}")
-            path = Path(key)
-            source = args.native / "assets" / path
-            check_magic(source, ODOL)
-            if digest(source) != row["odolSha256"]:
-                raise BuildError(f"Verified native AVUS model differs: {key}")
-            for target in (compiler / "project" / path, terrain / path.relative_to(ROOT)):
-                require_new(target)
-                if target.parent.resolve() != target.parent:
-                    raise BuildError(f"Linked native asset destination: {target.parent}")
-                target.parent.mkdir(parents=True, exist_ok=True)
-                copyfile(source, target)
-                if digest(target) != row["odolSha256"]:
-                    raise BuildError(f"Native asset changed during staging: {target}")
+            add_native_asset(compiler, terrain, key, args.native / "assets" / key, row["odolSha256"])
         sidewalks, replacements = stage_sidewalks(args, compiler, terrain) if args.sidewalk else ({}, {})
         compiler_pins = seal_compiler_seed(args.compiler, compiler, result / "compiler-seed",
                                            {path: row["odolSha256"] for path, row in assets.items()}, replacements)

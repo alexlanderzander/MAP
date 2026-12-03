@@ -4,15 +4,14 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
-from shutil import copyfile
 import subprocess
 from tempfile import TemporaryDirectory
 
 from assemble_staged_city_world import compiler_inputs, copy_tree
-from city_shards import ODOL, check_magic, digest
+from city_shards import check_magic, digest
 from package_catalog import ROOT, BuildError, model_paths, read_json, require_new, write_json
-from stage_avus_native import INPUT_FORMAT
-from stage_avus_world_base import replace_native_asset, seal_compiler_seed
+from stage_avus_native import INPUT_FORMAT, verified_overlay
+from stage_avus_world_base import add_native_asset, replace_native_asset, seal_compiler_seed
 from stage_fischerhuettenweg_native import anchored_records
 
 
@@ -124,43 +123,14 @@ def prepare(args):
     print("Verified the rebased WRP, four model additions, seven replacements and 25 carried native road assets.")
 
 
-def verified_native(native, gate, authored):
-    native_file = native / "proof.json"
-    evidence = read_json(native_file)
-    bridges, roads = evidence["bridges"], evidence["roads"]
-    if (evidence["format"] != "berlin-avus-native-asset-overlay-1"
-            or evidence["compilerInputProofSha256"] != gate["fischerCompilerInputProofSha256"]
-            or evidence["editableWrpSha256"] != authored["editableWrpSha256"]
-            or bridges.keys() != gate["addedModels"].keys() or roads.keys() != gate["replacementModels"].keys()):
-        raise BuildError("Native outputs do not match the independently verified Fischer inputs")
-    for name, row in bridges.items():
-        lods = {lod["resolution"]: lod["faces"] for lod in row["physicsLods"]}
-        if (row["status"] != "verified" or row["verification"] != "bridge_odol_exact_physics_v1"
-                or row["model"] != Path(name).stem or row["modelCenter"] != [0, 0, 0]
-                or not all(lods.get(lod, 0) > 0 for lod in ("Geometry", "Roadway", "View Geometry", "Fire Geometry"))):
-            raise BuildError(f"Missing native bridge physics proof: {name}")
-    for name, row in roads.items():
-        expected = gate["replacementModels"][name]
-        if (row["model"] != name or row["modelCenter"] != [0, 0, 0] or row["geometryFaces"] != 0
-                or not (row["resolution0Faces"] == row["roadwayFaces"] > 0)
-                or row["dayzXYZ"] != expected["storedDayzXYZ"]):
-            raise BuildError(f"Missing native road geometry or anchor proof: {name}")
-    authored_models = {**gate["addedModels"], **gate["replacementModels"]}
-    for name, row in {**bridges, **roads}.items():
-        path = native / "assets" / name
-        check_magic(path, ODOL)
-        if digest(path) != row["odolSha256"] or row["mlodSha256"] != authored_models[name]["mlodSha256"]:
-            raise BuildError(f"Compiled ODOL no longer matches the exact authored source: {name}")
-    return bridges, roads
-
-
 def bind(args):
     target = args.output.resolve()
     require_new(target)
     gate, authored, predecessor = verified_sources(args.world, args.predecessor, args.compiler_input)
     if read_json(args.source_proof) != gate:
         raise BuildError("Changed Fischer source or predecessor after staging")
-    bridges, roads = verified_native(args.native, gate, authored)
+    bridges, roads = verified_overlay(args.native, gate["fischerCompilerInputProofSha256"],
+                                       authored["editableWrpSha256"], gate["addedModels"], gate["replacementModels"])
     predecessor_seed = args.predecessor / "compiler-seed"
     with TemporaryDirectory(prefix="fischerhuettenweg-world-base-", dir=target.parent) as temp:
         directory = Path(temp, "base")
@@ -174,15 +144,7 @@ def bind(args):
         added = {name: row["odolSha256"] for name, row in bridges.items()}
         patched = {name: row["odolSha256"] for name, row in roads.items()}
         for name, new_sha in added.items():
-            path = Path(name)
-            for dest in (compiler / "project" / path, terrain / path.relative_to(ROOT)):
-                require_new(dest)
-                if dest.parent.resolve() != dest.parent:
-                    raise BuildError(f"Linked native bridge destination: {dest}")
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                copyfile(args.native / "assets" / path, dest)
-                if digest(dest) != new_sha:
-                    raise BuildError(f"Compiled bridge changed during staging: {name}")
+            add_native_asset(compiler, terrain, name, args.native / "assets" / name, new_sha)
         for name, new_sha in patched.items():
             replace_native_asset(compiler, terrain, name, args.native / "assets" / name,
                                  gate["replacementModels"][name]["previousOdolSha256"], new_sha)

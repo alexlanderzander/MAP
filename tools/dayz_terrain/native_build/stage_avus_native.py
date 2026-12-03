@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
+from struct import pack
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -200,6 +201,33 @@ def verify(args):
         })
         require_new(args.output)
         stage.rename(args.output)
+
+
+def verified_overlay(native, input_sha, world_sha, additions, replacements):
+    proof = read_json(native / "proof.json")
+    bridges, roads = proof["bridges"], proof["roads"]
+    if (proof["format"] != "berlin-avus-native-asset-overlay-1"
+            or proof["compilerInputProofSha256"] != input_sha or proof["editableWrpSha256"] != world_sha
+            or bridges.keys() != additions.keys() or roads.keys() != replacements.keys()):
+        raise BuildError("Verified native assets differ from the sealed compiler stage")
+    for name, row in bridges.items():
+        lods = {lod["resolution"]: lod["faces"] for lod in row["physicsLods"]}
+        if (row["status"] != "verified" or row["verification"] != "bridge_odol_exact_physics_v1"
+                or row["model"] != Path(name).stem or row["modelCenter"] != [0, 0, 0]
+                or not all(lods.get(lod, 0) > 0 for lod in ("Geometry", "Roadway", "View Geometry", "Fire Geometry"))):
+            raise BuildError(f"Missing native bridge physics proof: {name}")
+    for name, row in roads.items():
+        if (row["model"] != name or row["modelCenter"] != [0, 0, 0] or row["geometryFaces"] != 0
+                or not (row["resolution0Faces"] == row["roadwayFaces"] > 0)
+                or pack("<3f", *row["dayzXYZ"]) != pack("<3f", *replacements[name]["storedDayzXYZ"])):
+            raise BuildError(f"Missing native road geometry or anchor proof: {name}")
+    models = {**additions, **replacements}
+    for name, row in {**bridges, **roads}.items():
+        path = native / "assets" / name
+        check_magic(path, ODOL)
+        if digest(path) != row["odolSha256"] or row["mlodSha256"] != models[name]["mlodSha256"]:
+            raise BuildError(f"Compiled ODOL no longer matches the exact authored source: {name}")
+    return bridges, roads
 
 
 def main():

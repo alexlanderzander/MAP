@@ -1,0 +1,31 @@
+{
+  "bridgeAndTieModels": {
+    "riffy/berlinfull/models/bridge/berlin_avus_havelchaussee_bridge.p3d": "e8afdf6ef96d34f91fdd18daae8ab39682b707f646afbfafbb85a77a710be733",
+    "riffy/berlinfull/models/bridge/berlin_havelchaussee_grade_ties.p3d": "fc20f3e5c83323a21a707331da1d457261ae7bfdee8a5df5769e26d1e675a051",
+    "riffy/berlinfull/models/bridge/berlin_havelchaussee_rail_span.p3d": "e5a592dfb9eb1fb1426e2a68ee74e4aa8e8044a91387fb2c8cfcb61f3ec02512",
+    "riffy/berlinfull/models/bridge/berlin_kronprinzessinnenweg_underpass.p3d": "2d5a9c173bf866122c626ce90f713ea8625a860a3d5b0c320e9c87b3e44cab8e"
+  },
+  "compilerInputProofSha256": "94eacffe72dfcff47a433b891fa7b9fae481be05fafc6759a3e79fa527ab65ae",
+  "editableProofSha256": "817f49a84e52b0a96d1ff1f983187bcad32bbe75fc2e8b67f481e313f92730d8",
+  "editableWrpSha256": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+  "format": "berlin-avus-havelchaussee-native-inputs-1",
+  "nativeCompilerInputReceiptsSha256": {
+    "bridges": "8eeed50aefd71c6f2860529a46f70f30d286b12c1e2e8b953b261f4f1062d05e",
+    "roads": "c4d4855e55418139a89809961b3bbf0b10ff3726730b3c2a3bd9a54dbf806e87"
+  },
+  "placedReadbackSha256": "77c90ee6cf4b83c3e17c1bd0f0684c666674be11765e401f2a4a7ed2947bc768",
+  "replacementRoadModels": {
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": "9d39eab97c9fd1da73fe6f0d85550bd4250e35aa8646ef644881e50971c08b8f",
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": "d28b24c47a8bc5ee8257a199454563b71fcf3f127ddca32ba7f21f946eeada45",
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": "6b3649189b5e00264b3296ea70ed2563b1b31ca7a32cefcbbd7f57b80f0fb240",
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": "202b661ec789a40c6132f737e87af3719dfec52fbe70e7640901ddc639131a0d",
+    "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": "2dbe160bfbba8c1e84bbe70c1aed9be110437c6ff5e36e4b6e4186b2632946db"
+  },
+  "retirementObjectIds": [
+    33849428,
+    33849479
+  ],
+  "scope": "Isolated MLOD native compiler inputs. Native ODOL verification and game acceptance are separate.",
+  "stagingValidation": "Both compiler groups rechecked against their complete pinned project input files.",
+  "syntheticBindValidation": "Four additions, five replacements and two retirements in both trees; stale retired ODOL rejected; inherited assets unchanged."
+}

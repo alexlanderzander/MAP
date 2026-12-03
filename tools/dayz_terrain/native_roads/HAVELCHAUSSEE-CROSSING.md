@@ -68,3 +68,21 @@ python "$BUILD/compose_havelchaussee_corridor.py" \
   --fischer-patch "$ROAD/proofs/berlin-avus-fischerhuettenweg-height-patch.json" \
   --importer "$CITY_IMPORTER" --out "$NEW_WORLD"
 ```
+
+## Native Modelle vorbereiten und übernehmen
+
+Die Compiler-Eingaben enthalten genau die vier neu platzierten Bauwerke und fünf Straßenersetzungen. Der Prüfer bindet die Eingaben an den bearbeitbaren WRP, dessen unabhängigen Rücklesebeleg und den verifizierten nativen Fischer-Weltstand. Die Binarisierung der beiden Gruppen läuft nacheinander. Danach müssen die aus den ODOLs gelesenen Fahrflächen und Kollisionsschichten mit den geprüften MLODs übereinstimmen. [Eingabeprüfung](proofs/berlin-avus-havelchaussee-native-inputs.json)
+
+Beim Einbau der nativen Modelle erhalten sowohl die Compilerbasis als auch der Paketquellbaum neun neue beziehungsweise ersetzte ODOLs. Beide vollständig überdeckten Modelle werden mitsamt ihren Prüfsummeneinträgen aus der neuen Kopie entfernt. Die bisherige Fischer-Basis sowie alle übrigen Prüfsummeneinträge bleiben erhalten. `$PYTHON` bezeichnet die Umgebung mit Shapely. Alle Ausgabepfade müssen frisch sein.
+
+```bash
+world_args=(--world "$NEW_WORLD" --previous-world "$FISCHER_DESCENDANT" --predecessor "$FISCHER_NATIVE_BASE")
+"$PYTHON" "$BUILD/stage_havelchaussee_native.py" prepare "${world_args[@]}" \
+  --crossing "$OUT" --tie "$TIES" --roads "$TRIMMED_ROADS" --output "$ASSET_COMPILER_INPUT"
+bash "$BUILD/binarize-linux.sh" --street-group "$ASSET_COMPILER_INPUT/roads"
+bash "$BUILD/binarize-linux.sh" --bridge-group "$ASSET_COMPILER_INPUT/bridges"
+"$PYTHON" "$BUILD/stage_avus_native.py" verify --build "$ASSET_COMPILER_INPUT" \
+  --road-verifier "$ROAD_ODOL_VERIFY" --bridge-verifier "$BRIDGE_ODOL_VERIFY" --output "$VERIFIED_ASSETS"
+"$PYTHON" "$BUILD/stage_havelchaussee_native.py" bind "${world_args[@]}" \
+  --compiler-input "$ASSET_COMPILER_INPUT" --native "$VERIFIED_ASSETS" --output "$NATIVE_BASE"
+```
