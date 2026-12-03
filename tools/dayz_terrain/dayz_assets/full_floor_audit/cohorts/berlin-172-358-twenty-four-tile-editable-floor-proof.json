@@ -1,0 +1,179 @@
+{
+  "format": "berlin-audited-entry-room-mlod-export-1",
+  "progressSha256": "d9bec57f76c8e8b8bef1bb9f996deec447a3897a38103a35d1a68fd4e9f5060d",
+  "sourcePlanSha256": "43d765e2243c12e0a1cd4a9829c55294702afef40a4b59d2a6235386d5d7b0b9",
+  "writerSha256": "69b544d34448d858fe575efaa1af0f13bd0b6c4e006ba14aa05439eaa0e3424c",
+  "entries": [
+    {
+      "tile": "LoD2_385_5818",
+      "verifiedSourceModels": 56,
+      "exported": 56,
+      "sourceGeometrySha256": "1f9639762b72adcef6e29715220ee636ecf35039eea550cb5e3adc5ca07cfe71",
+      "manifestSha256": "4b502fc0977bc02af054f7a9c17de9352303d164a8f8d6e74b3665a6b23ed407"
+    },
+    {
+      "tile": "LoD2_386_5818",
+      "verifiedSourceModels": 37,
+      "exported": 37,
+      "sourceGeometrySha256": "86ac88fbd4323f591064dacd3f1088859950b798ff18ee2752bef5b2dbb3d201",
+      "manifestSha256": "db7b98dfa0607f0f333bef861f7a4889a331645f60c03135530aaf12e17edff4"
+    },
+    {
+      "tile": "LoD2_384_5818",
+      "verifiedSourceModels": 34,
+      "exported": 34,
+      "sourceGeometrySha256": "9dfa77e46f9f269fb9bb5345d8a32032507e440bbb7182e54a1d7902e30e1cc9",
+      "manifestSha256": "6cc3e7b5087386cd5d8c096843e63c6a8fdd5cb6220f08ec7ef5c02698095c67"
+    },
+    {
+      "tile": "LoD2_386_5817",
+      "verifiedSourceModels": 45,
+      "exported": 45,
+      "sourceGeometrySha256": "c688e50dfa884fc5c47603696685b17f6b29a11cb17cb2a2426f73e71e582b3f",
+      "manifestSha256": "f96a7746d7e9a91108fcc5e03f9f540d3c2ad69cb2f8d4cb211f27d3513e023f"
+    },
+    {
+      "tile": "LoD2_385_5817",
+      "verifiedSourceModels": 39,
+      "exported": 39,
+      "sourceGeometrySha256": "b40b49762f67f759f63cbe4bb6c0e5d33dbb748468f3558a51b7a6b676e57cd5",
+      "manifestSha256": "6f4233fa5b846b1f08379dca655f381dee4ff5778399bd79b17de01cccda36f7"
+    },
+    {
+      "tile": "LoD2_384_5819",
+      "verifiedSourceModels": 29,
+      "exported": 29,
+      "sourceGeometrySha256": "0ae16a56ced2996f7442187a285d7b889c477d67d27cc5735d31b025296c3753",
+      "manifestSha256": "09333a085ca64a3629b971ecee3d7a79f3477ba190185bd65c421f6f364bd348"
+    },
+    {
+      "tile": "LoD2_383_5819",
+      "verifiedSourceModels": 33,
+      "exported": 33,
+      "sourceGeometrySha256": "454e63ebc4e9729fb6ec8165460791fae064183647a456f073b86b895286645d",
+      "manifestSha256": "9cfae6bf004a8871885ae6adafd59a0f762bf0274f030ca6d0ee38098b4cfece"
+    },
+    {
+      "tile": "LoD2_386_5820",
+      "verifiedSourceModels": 39,
+      "exported": 39,
+      "sourceGeometrySha256": "ca2f5e2173b34475ca619c2af31b35cdbf450b191e9f46eb0faee01b51eb8a69",
+      "manifestSha256": "f880a6a2819801f82f5ddf54c97689b8d386dab94b48bd4dde3c061e21ccfcc5"
+    },
+    {
+      "tile": "LoD2_386_5816",
+      "verifiedSourceModels": 29,
+      "exported": 29,
+      "sourceGeometrySha256": "09fabe141dddc4f6068fe260a5b82bd40f0893aeaa850133c836f9f895321475",
+      "manifestSha256": "623f5c7eaf4169631c3c99fa32cea50230458cef2fbabc2032a0efbc42a3ff55"
+    },
+    {
+      "tile": "LoD2_386_5814",
+      "verifiedSourceModels": 31,
+      "exported": 31,
+      "sourceGeometrySha256": "b2ef0884071a48359175a8e48f6ffc7777a97f98970d1e2975738a074864c348",
+      "manifestSha256": "f94bce7a91ff29a43cd52cd3f011e4254f1129f13cccbd0b8eecb7ece7a8a1ba"
+    },
+    {
+      "tile": "LoD2_384_5817",
+      "verifiedSourceModels": 34,
+      "exported": 34,
+      "sourceGeometrySha256": "71009b26c6ffffff15b47772c277267767b800e26405c798278566bcf0bcabb3",
+      "manifestSha256": "a1123a91c2c27f8b246ce65a84eda18f7041d8706bbb4a1f518a68867020ac1f"
+    },
+    {
+      "tile": "LoD2_385_5819",
+      "verifiedSourceModels": 27,
+      "exported": 27,
+      "sourceGeometrySha256": "b8dbabd034149960343c3ccbac9177f112c479b4005a4ba10fb4bdc88ecd6c98",
+      "manifestSha256": "4d285531acad52d53ef4e8faa759eb61b0261bb6dc6bec9a6e4690cd2b04b7c8"
+    },
+    {
+      "tile": "LoD2_386_5819",
+      "verifiedSourceModels": 38,
+      "exported": 38,
+      "sourceGeometrySha256": "3752a3fe46222a63270f762fa1ae1b5f9f26e98e0f40e1d0f1c3fc477067038f",
+      "manifestSha256": "615a2506432ce94917adf7f52ba1b7ebff2081da6f0262921c4f1c4fcc72daa9"
+    },
+    {
+      "tile": "LoD2_385_5826",
+      "verifiedSourceModels": 56,
+      "exported": 56,
+      "sourceGeometrySha256": "983c178628408bcbe079cae9cf2b7b6a604af65109e5ee7dc2feb3a07a488777",
+      "manifestSha256": "ee6e7b9b249b795cc3146adbf0253a45b675018585cd190bbd311a3260ad076c"
+    },
+    {
+      "tile": "LoD2_386_5815",
+      "verifiedSourceModels": 25,
+      "exported": 25,
+      "sourceGeometrySha256": "8da9a6f4be7fe6053deb2902bb6368e9bfc524ef8b01b3fb9962e3583ef96bd1",
+      "manifestSha256": "77790967b24730e8bea11bb6ab4863715bb79a1da65a9f3a644e3444b0c6e480"
+    },
+    {
+      "tile": "LoD2_386_5825",
+      "verifiedSourceModels": 49,
+      "exported": 49,
+      "sourceGeometrySha256": "cc764842f4c206e19e19d15071e225b6850c59147fd4c7483d7ee4ebfb4e5f9c",
+      "manifestSha256": "1c96045f2b53328115aa5e023d2dafbfd58f3c39b751c43308bb24446ea3b860"
+    },
+    {
+      "tile": "LoD2_385_5820",
+      "verifiedSourceModels": 34,
+      "exported": 34,
+      "sourceGeometrySha256": "2e5e0dd973dbeb8f232f26514f661f2756b56d01eec282fe38486c85522934c4",
+      "manifestSha256": "74d1102ac39157649601715298a8b8081be9c0de9eb1f1b741f4a5e178b4e055"
+    },
+    {
+      "tile": "LoD2_386_5826",
+      "verifiedSourceModels": 44,
+      "exported": 44,
+      "sourceGeometrySha256": "8eb418e3286c127bb31cceb8069ec2dacc8d6f7b466f96187bdc78dc6f3dc53f",
+      "manifestSha256": "e4c05f2cb12fa8f2c377f40afaef0f73581bf45def1efb593f6bd7ac10ee498e"
+    },
+    {
+      "tile": "LoD2_384_5826",
+      "verifiedSourceModels": 41,
+      "exported": 41,
+      "sourceGeometrySha256": "e246896f889356da78e049b224eb49cbd367a88e239b7d7ed32a1dc1ba7380cc",
+      "manifestSha256": "87f39af0edae6096380caf20c341938ec38f8837f97d79c28c3a6a0dc511e2d0"
+    },
+    {
+      "tile": "LoD2_386_5821",
+      "verifiedSourceModels": 41,
+      "exported": 41,
+      "sourceGeometrySha256": "7bde3590d2c3ae836da89c90d6e11b38e37217675ccf4f82f94b613e6c87cb8c",
+      "manifestSha256": "61815ee314f624511a107dbc7659ee513bd7d17ea12eb773b3a12f2525134fc6"
+    },
+    {
+      "tile": "LoD2_387_5816",
+      "verifiedSourceModels": 24,
+      "exported": 24,
+      "sourceGeometrySha256": "b1c758d6ba89286b60976058a7c25afbe277ad7dff6ca0b2de013f30ef9fe7ab",
+      "manifestSha256": "9bfebe66bef4a65eecf644d7b7c7b6c97283c6d2f3e84c97c029063d66a6e71e"
+    },
+    {
+      "tile": "LoD2_385_5815",
+      "verifiedSourceModels": 21,
+      "exported": 21,
+      "sourceGeometrySha256": "150719ef187c78c73d3425ea068fa913b7181618c372e4a30e68c26c9785fe20",
+      "manifestSha256": "f633a93b5f09494c851fe0fc268100542101e1bd14466c2c28c2968936831e63"
+    },
+    {
+      "tile": "LoD2_385_5827",
+      "verifiedSourceModels": 47,
+      "exported": 47,
+      "sourceGeometrySha256": "b5d72a108950c3103807eaa5effb67e7795e2b06978ab89438922d86a4bd60d8",
+      "manifestSha256": "e4558846e595f2329e220fdaab72a605bdfac7e212ead6b3f61483570d7594ac"
+    },
+    {
+      "tile": "LoD2_387_5815",
+      "verifiedSourceModels": 14,
+      "exported": 14,
+      "sourceGeometrySha256": "60fd021e38ddf2121ded8479a19e007114128131f90959d3a0069081847231ef",
+      "manifestSha256": "6858a4454ff7ea878b0d7a394089f65b83a9313bea4752218e8fb87d49688c96"
+    }
+  ],
+  "verifiedSourceModels": 867,
+  "editableFloorModels": 867,
+  "scope": "Independent source and editable P3D verification. Native gameplay, placement and loot runtime are separate."
+}
