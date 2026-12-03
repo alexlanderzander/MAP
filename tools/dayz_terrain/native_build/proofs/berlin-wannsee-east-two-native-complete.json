@@ -1,0 +1,12 @@
+{
+  "archiveSha256": {
+    "berlin_city_lod2_379_5809.pbo": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+    "berlin_city_lod2_380_5809.pbo": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4"
+  },
+  "cityModelIndexSha256": "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+  "compilerInputsSha256": "272d6d3d7c7429fcb6db937dd799d3a0ee90973f443c0d93caf1f99a148d8e45",
+  "format": "berlin-wannsee-east-two-native-complete-1",
+  "nativeModels": 1872,
+  "nativePackageMembers": 1874,
+  "signedShardProofSha256": "3e157917f182d206968671e68d7358cf9636062d970bd4adca2b3ade58e88476"
+}
