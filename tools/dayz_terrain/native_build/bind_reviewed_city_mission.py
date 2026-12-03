@@ -34,6 +34,25 @@ def bound_packages(original, successor, baseline):
     return textured
 
 
+def verified_terrain_archive(package_path, terrain, dayzmake):
+    package = package_path / "release" / "@BerlinFull"
+    archive = package / "addons" / TERRAIN
+    key, = (package / "keys").glob("*.bikey")
+    signature = checked_file(archive.with_name(f"{archive.name}.{key.stem}.bisign"))
+    archive_sha = sha(archive)
+    require(archive_sha == terrain["archives_sha256"][TERRAIN], "Changed signed terrain archive")
+    command(dayzmake, "verify", key, archive, signature)
+    return archive_sha
+
+
+def mission_init_for_terrain(template, old_sha, new_sha):
+    old_tag = f"terrain_sha256={old_sha}".encode("ascii")
+    new_tag = f"terrain_sha256={new_sha}".encode("ascii")
+    init = template.read_bytes()
+    require(init.count(old_tag) == 1 and new_tag not in init, "Expected the exact old terrain identifier once")
+    return init.replace(old_tag, new_tag)
+
+
 def bind(original, successor, source, reconciled, dayzmake, target):
     require_new(target)
     require(not any(target.is_relative_to(path) for path in (original, successor, source, reconciled)),
@@ -49,20 +68,10 @@ def bind(original, successor, source, reconciled, dayzmake, target):
             and mission["reviewedWorldStageProofSha256"] == terrain["compilerStageProofSha256"],
             "The reconciled loot overlay must match the compiler stage used for this native package")
     require(sha(source / NAV) == baseline["capturePlanSha256"], "The navigation capture plan changed")
-    package = successor / "release" / "@BerlinFull"
-    archive = package / "addons" / TERRAIN
-    key, = (package / "keys").glob("*.bikey")
-    signature = checked_file(archive.with_name(f"{archive.name}.{key.stem}.bisign"))
-    archive_sha = sha(archive)
-    require(archive_sha == terrain["archives_sha256"][TERRAIN], "Changed signed terrain archive")
-    command(dayzmake, "verify", key, archive, signature)
-
+    archive_sha = verified_terrain_archive(successor, terrain, dayzmake)
     template = source / "mission-overlay" / INIT
     require(sha(template) == baseline["verifiedOverlayFilesSha256"][INIT.as_posix()], "Changed mission init template")
-    original_tag = f"terrain_sha256={baseline['terrainArchiveSha256']}".encode("ascii")
-    new_tag = f"terrain_sha256={archive_sha}".encode("ascii")
-    init = template.read_bytes()
-    require(init.count(original_tag) == 1 and new_tag not in init, "Expected the exact old terrain identifier once")
+    init = mission_init_for_terrain(template, baseline["terrainArchiveSha256"], archive_sha)
     source_files = reconciled / "mission-overlay"
     with TemporaryDirectory(prefix="berlin-signed-mission-overlay-", dir=target.parent) as temp:
         result = Path(temp) / "mission"
@@ -80,7 +89,7 @@ def bind(original, successor, source, reconciled, dayzmake, target):
             outputs[path.as_posix()] = sha(destination)
         groups = ET.parse(overlay / MAP_GROUPS).getroot()
         require(groups.tag == "map" and len(groups) == mission["retainedLootGroups"], "Changed retained loot group count")
-        (overlay / INIT).write_bytes(init.replace(original_tag, new_tag))
+        (overlay / INIT).write_bytes(init)
         outputs[INIT.as_posix()] = sha(overlay / INIT)
         copyfile(source / NAV, result / NAV)
         write_json(result / "proof.json", {

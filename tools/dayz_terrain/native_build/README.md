@@ -107,6 +107,17 @@ python3 "$native/verify_measured_road_append.py" --base "$ENTRANCE_COMPILER" \
   --native-proof "$ROAD_PROOF" --importer "$CITY_IMPORTER" --output "$ROAD_REPLAY_PROOF"
 ```
 
+`stage_measured_road_successor.py` übernimmt danach genau die verifizierten Straßen-ODOLs in ein privates Weltprojekt. `package_measured_road_successor.py` prüft die gebackene WRP und ergänzt die Straßen im Terrain-PBO des gewählten Vorgängerpakets. So bleiben dessen TrueDOP-Kacheln und die übrigen signierten Archive erhalten.
+
+```bash
+python3 "$native/stage_measured_road_successor.py" "$ENTRANCE_COMPILER" "$ENTRANCE_SATELLITE_PACKAGE" \
+  "$ROAD_EDITABLE_WORLD" "$ROAD_REPLAY_PROOF" "$ROAD_BUILD" "$ROAD_PROOF" "$ROAD_WORLD_COMPILER"
+bash "$native/binarize-linux.sh" "$ROAD_WORLD_COMPILER"
+python3 "$native/package_measured_road_successor.py" "$ROAD_WORLD_COMPILER" "$ENTRANCE_SATELLITE_PACKAGE" \
+  "$ROAD_TEST_PACKAGE" --importer "$CITY_IMPORTER" --dayzmake "$DAYZMAKE" \
+  --private-key "$PRIVATE_KEY" --public-key "$PUBLIC_KEY"
+```
+
 Die Missionsvorbereitung prüft die Lootgruppen gegen beide editierbaren WRP-Dateien. Sie entfernt genau die Gruppen bestätigter ersetzter Standardobjekte. Mit `--retain-object` geprüfte Türen oder Fahrzeugunterlagen behalten ihre exakten Weltobjekt-Datensätze. Die Startdatei erhält die Prüfsumme des neuen Terrain-PBOs, sobald dessen nativer Build und Signierung abgeschlossen sind.
 
 ```bash
@@ -121,6 +132,23 @@ Für die signierte Satellitenvariante bindet `bind_reviewed_city_mission.py` das
 python3 "$native/bind_reviewed_city_mission.py" --original-package "$REVIEWED_PACKAGE" \
   --satellite-package "$SATELLITE_TEST_PACKAGE" --baseline-mission "$SIGNED_PARENT_MISSION" \
   --reconciled-mission "$REVIEWED_MISSION" --dayzmake "$DAYZMAKE" --output "$SATELLITE_TEST_MISSION"
+```
+
+Für eine reine Gebäudeergänzung kann `carry_append_only_mission.py` dasselbe Overlay auf den Nachfolger übertragen. Es prüft die ursprüngliche WRP und den WRP-Nachfolger bytegenau über alle übernommenen Objekte, bindet das Overlay an das neue signierte Terrain-PBO und erhält Lootgruppen, Fahrzeugereignisse und Navigations-Prüfplan. Loot in den hinzugekommenen Häusern folgt nach der nativen Bodenmessung.
+
+```bash
+python3 "$native/carry_append_only_mission.py" --prior-world "$REVIEWED_COMPILER" \
+  --world "$ENTRANCE_COMPILER" --prior-package "$REVIEWED_PACKAGE" --package "$ENTRANCE_PACKAGE" \
+  --prior-satellite-package "$SATELLITE_TEST_PACKAGE" --satellite-package "$ENTRANCE_SATELLITE_PACKAGE" \
+  --mission "$SATELLITE_TEST_MISSION" --dayzmake "$DAYZMAKE" --output "$ENTRANCE_TEST_MISSION"
+```
+
+Für die signierte Straßenergänzung prüft `bind_road_successor_mission.py` dieselbe Erhaltung der vorhandenen Objektbytes und bindet das Missions-Overlay an die neue Terrain-Prüfsumme. Wurde beim Packen der Reserve-Compilerstand ausgewählt, verwende diesen für `--world`.
+
+```bash
+python3 "$native/bind_road_successor_mission.py" --prior-world "$ENTRANCE_COMPILER" \
+  --world "$ROAD_WORLD_COMPILER" --prior-package "$ENTRANCE_SATELLITE_PACKAGE" --package "$ROAD_TEST_PACKAGE" \
+  --mission "$ENTRANCE_TEST_MISSION" --dayzmake "$DAYZMAKE" --output "$ROAD_TEST_MISSION"
 ```
 
 ## Terrain-Builder-Import
