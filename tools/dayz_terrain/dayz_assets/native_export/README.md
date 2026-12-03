@@ -53,3 +53,5 @@ Der erneute Lauf mit der korrigierten Eckreihenfolge lieferte 854 MLODs aus alle
 Die Fortsetzung desselben Geometrieplans prüfte die acht vorhandenen Kacheln erneut und erzeugte weitere 7.804 MLODs. Der Stand über 20 Kacheln umfasst 8.658 verifizierte MLODs ohne fehlgeschlagene Kachel. Als nächste Kachel ist `LoD2_373_5806` vermerkt. Die SHA-256 des Ergebnisberichts lautet `475c578ae4736ec771f39d170ab2caebb1ba6b44e8268b74a904788f70b47d20`. Die Modelle stehen für die native Binarisierung bereit.
 
 Der nächste Lauf bestätigte die bestehenden Ergebnisse und exportierte weitere 25.188 editierbare Modelle. Der Zwischenstand umfasst 73 der 925 Quellkacheln und 33.846 geprüfte MLODs. Alle 73 Kacheln haben einen gültigen Exportnachweis. [Ergebnisbericht des 73-Kachel-Laufs](proofs/berlin-mlod-first-73.json)
+
+Nach der Fortsetzung über 22 weitere Kacheln liegen 49.291 geprüfte MLODs aus 95 Kacheln vor. Die nächste Kachel ist `LoD2_376_5820`. [Ergebnisbericht des 95-Kachel-Laufs](proofs/berlin-mlod-first-95.json)
