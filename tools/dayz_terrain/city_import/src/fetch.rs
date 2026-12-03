@@ -1,14 +1,16 @@
 use crate::{file_in, read_json, write_json, Bounds, CRS, HEIGHT_DATUM, ORIGIN};
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{anyhow, bail, ensure, Context, Result};
 use roxmltree::Document;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::ffi::OsStr;
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const ROOT: &str = "https://gdi.berlin.de/";
@@ -448,7 +450,65 @@ fn download_regional(path: &Path, url: &str) -> Result<()> {
     Ok(())
 }
 
+fn als_archive_workers(value: Option<&OsStr>) -> Result<usize> {
+    match value {
+        None => Ok(1),
+        Some(value) if value == "1" => Ok(1),
+        Some(value) if value == "2" => Ok(2),
+        Some(_) => bail!("RIFFY_BERLIN_ALS_WORKERS must be 1 or 2"),
+    }
+}
+
+fn fetch_als_archives<T: Sync, R>(
+    entries: &[T],
+    parallelism: usize,
+    fetch: impl Fn(&T) -> Result<()> + Sync,
+    record: impl FnMut(&T) -> Result<R>,
+) -> Result<Vec<R>> {
+    let next = AtomicUsize::new(0);
+    std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..parallelism.min(entries.len()))
+            .map(|_| {
+                scope.spawn(|| {
+                    while let Some(entry) = entries.get(next.fetch_add(1, Ordering::Relaxed)) {
+                        if let Err(error) = fetch(entry) {
+                            // Keep any current transfer's valid part, and do
+                            // not claim more regions after a download fails.
+                            next.store(entries.len(), Ordering::Relaxed);
+                            return Err(error);
+                        }
+                    }
+                    Ok(())
+                })
+            })
+            .collect();
+        let mut result = Ok(());
+        for worker in workers {
+            let finished = worker
+                .join()
+                .map_err(|_| anyhow!("ALS archive worker panicked"))
+                .and_then(|worker_result| worker_result);
+            result = result.and(finished);
+        }
+        result
+    })?;
+    // Hash only after the whole ALS selection succeeds. A later regional
+    // interruption must not force another read of an already cached archive.
+    eprintln!(
+        "ALS: all {} regional archives cached; recording manifest hashes",
+        entries.len()
+    );
+    entries.iter().map(record).collect()
+}
+
 fn atom(root: &Path, bounds: Bounds, def: &Atom, fetch: bool) -> Result<Source> {
+    let als_workers = if fetch && def.name == "ALS" {
+        Some(als_archive_workers(
+            std::env::var_os("RIFFY_BERLIN_ALS_WORKERS").as_deref(),
+        )?)
+    } else {
+        None
+    };
     let base = format!("{ROOT}data/{}/atom/", def.endpoint);
     let url = format!("{base}0.atom");
     let feed = format!("{}/source.atom", def.name);
@@ -508,21 +568,36 @@ fn atom(root: &Path, bounds: Bounds, def: &Atom, fetch: bool) -> Result<Source> 
             def.name
         );
     }
-    let download_one = |(name, href): (&str, &str)| -> Result<Artifact> {
-        let relative = format!("{}/{name}", def.name);
-        if fetch {
-            let path = file_in(root, &relative)?;
-            if regional {
-                download_regional(&path, href)?;
-            } else {
-                download(&path, href, validate_zip)?;
-            }
+    let fetch_one = |(name, href): (&str, &str)| {
+        let path = file_in(root, &format!("{}/{name}", def.name))?;
+        if regional {
+            download_regional(&path, href)
+        } else {
+            download(&path, href, validate_zip)
         }
-        record(root, relative, href.into(), None)
+    };
+    let record_one = |(name, href): (&str, &str)| {
+        record(root, format!("{}/{name}", def.name), href.into(), None)
+    };
+    let download_one = |entry| -> Result<Artifact> {
+        if fetch {
+            fetch_one(entry)?;
+        }
+        record_one(entry)
     };
     let mut files = Vec::with_capacity(names.len());
     let entries: Vec<_> = names.into_iter().collect();
-    if fetch && !regional {
+    if let Some(workers) = als_workers {
+        files = fetch_als_archives(
+            &entries,
+            workers,
+            |&entry| {
+                eprintln!("{}: fetching {}", def.name, entry.0);
+                fetch_one(entry)
+            },
+            |&entry| record_one(entry),
+        )?;
+    } else if fetch && !regional {
         for (index, group) in entries.chunks(32).enumerate() {
             let stride = group.len().div_ceil(4);
             let batch = std::thread::scope(|scope| {
@@ -776,6 +851,76 @@ pub fn verify(path: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::{Condvar, Mutex};
+    use std::time::Duration;
+
+    #[test]
+    fn als_parallelism_is_opt_in_and_capped() -> Result<()> {
+        assert_eq!(als_archive_workers(None)?, 1);
+        assert_eq!(als_archive_workers(Some(OsStr::new("1")))?, 1);
+        assert_eq!(als_archive_workers(Some(OsStr::new("2")))?, 2);
+        assert!(als_archive_workers(Some(OsStr::new("3"))).is_err());
+        assert!(als_archive_workers(Some(OsStr::new(""))).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn als_downloads_overlap_without_hashing_until_all_are_ready() -> Result<()> {
+        let regions = ["Mitte", "Nord", "Ost", "West"];
+        let started = Mutex::new(0_usize);
+        let parallel_transfer = Condvar::new();
+        let active = AtomicUsize::new(0);
+        let peak = AtomicUsize::new(0);
+        let completed = AtomicUsize::new(0);
+        let recorded = fetch_als_archives(
+            &regions,
+            2,
+            |_| {
+                let active_now = active.fetch_add(1, Ordering::SeqCst) + 1;
+                peak.fetch_max(active_now, Ordering::SeqCst);
+                let mut count = started.lock().unwrap();
+                *count += 1;
+                let pair = (*count).div_ceil(2) * 2;
+                parallel_transfer.notify_all();
+                let (_count, wait) = parallel_transfer
+                    .wait_timeout_while(count, Duration::from_secs(5), |count| *count < pair)
+                    .unwrap();
+                ensure!(!wait.timed_out(), "Second download did not start");
+                active.fetch_sub(1, Ordering::SeqCst);
+                completed.fetch_add(1, Ordering::SeqCst);
+                Ok(())
+            },
+            |name| {
+                assert_eq!(completed.load(Ordering::SeqCst), regions.len());
+                Ok(*name)
+            },
+        )?;
+        assert_eq!(peak.load(Ordering::SeqCst), 2);
+        assert_eq!(recorded, regions);
+        Ok(())
+    }
+
+    #[test]
+    fn incomplete_als_selection_does_not_hash_finished_regions() {
+        let attempted = AtomicUsize::new(0);
+        let recorded = AtomicUsize::new(0);
+        let result = fetch_als_archives(
+            &["cached", "interrupted", "later"],
+            1,
+            |name| {
+                attempted.fetch_add(1, Ordering::Relaxed);
+                ensure!(*name != "interrupted", "Partial retained");
+                Ok(())
+            },
+            |name| {
+                recorded.fetch_add(1, Ordering::Relaxed);
+                Ok(*name)
+            },
+        );
+        assert_eq!(result.unwrap_err().to_string(), "Partial retained");
+        assert_eq!(attempted.load(Ordering::Relaxed), 2);
+        assert_eq!(recorded.load(Ordering::Relaxed), 0);
+    }
 
     #[test]
     fn final_archive_response_binds_resume_to_a_strong_validator() {
