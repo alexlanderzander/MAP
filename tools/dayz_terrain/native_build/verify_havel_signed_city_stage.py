@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that the 24-tile Havel compiler inputs differ only by the two signed city additions."""
+"""Verify that the next Havel compiler inputs differ only by their signed city additions."""
 
 import argparse
 from pathlib import Path
@@ -14,9 +14,9 @@ WRP = Path("project/riffy/berlinfull/berlinfull.wrp")
 MODELS = Path("world-models.txt")
 
 
-def new_inputs(world):
+def new_inputs(groups):
     models, configs, dependencies = {}, {}, {}
-    for group in world["signedTileIndexes"][-2:]:
+    for group in groups:
         descriptor = group["index"]
         index = Path(descriptor["path"])
         signature_proof = Path(group["signedShardProof"]["path"])
@@ -24,19 +24,23 @@ def new_inputs(world):
                 and digest(signature_proof) == group["signedShardProof"]["sha256"], "Changed signed tile proofs")
         shard = index.parents[1]
         doc = read_json(index)
-        require(len(doc["tiles"]) == 1, "The new Havel groups must bind exactly one native tile each")
-        tile = doc["tiles"][0]
-        archive = tile["package"]["archive"]
-        pbo = shard / "verified" / archive
-        signature, = sorted(pbo.parent.glob(archive + ".*.bisign"))
-        key = shard / (signature.name[len(archive) + 1:-len(".bisign")] + ".bikey")
-        require(digest(pbo) == group["tiles"][tile["tile"]]["archiveSha256"], "Changed signed city tile archive")
         parent = Path("dependency-artifacts/by-index", descriptor["sha256"])
-        dependencies.update({parent / path.name: digest(path) for path in (index, signature_proof, pbo, signature, key)})
-        configs[Path("project", tile["package"]["prefix"], "config.bin")] = tile["configSha256"]
-        models.update({Path("project", row["path"]): row["odolSha256"] for row in tile["models"]})
-    require(len(models) == 106 and len(configs) == 2 and len(dependencies) == 10,
-            "The two signed groups must add 106 ODOLs, two configs and ten signed dependency files")
+        require({tile["tile"] for tile in doc["tiles"]} == group["tiles"].keys(), "Changed indexed tile membership")
+        dependencies.update({parent / path.name: digest(path) for path in (index, signature_proof)})
+        keys = set()
+        for tile in doc["tiles"]:
+            archive = tile["package"]["archive"]
+            pbo = shard / "verified" / archive
+            signature, = sorted(pbo.parent.glob(archive + ".*.bisign"))
+            key = shard / (signature.name[len(archive) + 1:-len(".bisign")] + ".bikey")
+            keys.add(key)
+            require(digest(pbo) == group["tiles"][tile["tile"]]["archiveSha256"], "Changed signed city tile archive")
+            dependencies.update({parent / path.name: digest(path) for path in (pbo, signature)})
+            configs[Path("project", tile["package"]["prefix"], "config.bin")] = tile["configSha256"]
+            models.update({Path("project", row["path"]): row["odolSha256"] for row in tile["models"]})
+        require(len(keys) == 1, "A new signed group must use one verified public key")
+        key, = keys
+        dependencies[parent / key.name] = digest(key)
     return models, configs, dependencies
 
 
@@ -46,24 +50,27 @@ def verify(args):
     inherited, current = (compiler_inputs(path) for path in (previous, stage))
     world = read_json(source / "verified-world.json")
     old_world = read_json(previous / WORLD_PROOF)
-    require(world["format"] == "berlin-havel-two-signed-city-editable-world-1"
+    prior_groups = old_world["signedTileIndexes"]
+    signed_groups = world["signedTileIndexes"]
+    original_pair = world["format"] == "berlin-havel-two-signed-city-editable-world-1"
+    added_groups = signed_groups[len(prior_groups):]
+    require((original_pair or world["format"] == "berlin-havel-additive-signed-city-world-1")
             and world["sourceWrpSha256"] == old_world["editableWrpSha256"] == inherited[WRP]
-            and world["signedTileIndexes"][:7] == old_world["signedTileIndexes"]
-            and len(world["signedTileIndexes"]) == 9
-            and len(inherited) == 12285 and world["editableObjectCount"] == 299514,
-            "Use the frozen 22-tile predecessor and independently checked 24-tile source")
+            and signed_groups[:len(prior_groups)] == prior_groups and added_groups
+            and world["previousWorldProofSha256"] == inherited[WORLD_PROOF],
+            "Use a frozen Havel predecessor and its independently reviewed additive city descendant")
     seed = args.asset_base / "compiler-seed"
     seed_proof = args.asset_base / "compiler-seed-proof.json"
     require(digest(args.asset_base / "proof.json") == world["previousAssetBaseProofSha256"]
             and digest(seed / "inputs.sha256") == world["previousAssetSeedInputsSha256"]
             == read_json(seed_proof)["compilerSeedInputsSha256"], "Changed immutable Havel native assets")
-    models, configs, dependencies = new_inputs(world)
+    models, configs, dependencies = new_inputs(added_groups)
     expected = {**models, **configs, **dependencies}
     require(current.keys() - inherited.keys() == expected.keys() and inherited.keys() <= current.keys()
             and all(current[path] == sha for path, sha in expected.items()),
             "Staged native city assets, configs or signed dependencies differ from the exact published indexes")
     changed = {path for path in inherited if inherited[path] != current[path]}
-    require(changed == {WORLD_PROOF, WRP, MODELS} and len(current) == 12403,
+    require(changed == {WORLD_PROOF, WRP, MODELS},
             f"Unexpected changes to previous Havel compiler inputs: {sorted(map(str, changed))}")
     for path in (WRP, WORLD_PROOF, MODELS):
         require(digest(stage / path) == current[path], f"Staged file bytes changed: {path}")
@@ -77,7 +84,8 @@ def verify(args):
         handle = stage / relative
         require(handle.is_symlink() and handle.resolve(strict=True) == link, f"Wrong compiler drive alias: {relative}")
     write_json(args.output, {
-        "format": "berlin-havel-24-signed-city-whole-world-compiler-ready-1",
+        "format": ("berlin-havel-24-signed-city-whole-world-compiler-ready-1" if original_pair
+                   else "berlin-havel-additive-signed-city-whole-world-compiler-ready-1"),
         "stageDirectory": str(stage),
         "compilerInputsSha256": digest(stage / "inputs.sha256"),
         "previousCompilerInputsSha256": digest(previous / "inputs.sha256"),
@@ -92,10 +100,10 @@ def verify(args):
         "stagedWorldProofSha256": current[WORLD_PROOF],
         "scopedTerrainEquivalenceSha256": world["scopedTerrainEquivalenceSha256"],
         "editableTerrainAndMaterialPrefixSha256": world["terrainAndMaterialPrefixSha256"],
-        "worldModelIndexSha256s": world["modelIndexSha256s"], "signedTiles": 24,
+        "worldModelIndexSha256s": world["modelIndexSha256s"], "signedTiles": sum(len(group["tiles"]) for group in signed_groups),
         "emptyOutputVerified": True, "nativeCompilerRun": False,
     })
-    print("Verified 12,403 pins, exactly two signed tile additions, and no existing Havel asset change.")
+    print(f"Verified {len(current):,} pins and {len(configs)} signed tile additions. Existing Havel assets remain exact.")
 
 
 def main():

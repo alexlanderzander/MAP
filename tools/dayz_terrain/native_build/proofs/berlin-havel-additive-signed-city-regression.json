@@ -1,0 +1,40 @@
+{
+  "actual26TileWorldComposed": false,
+  "format": "berlin-havel-additive-signed-city-regression-1",
+  "futureTwoTileSignedGroup": {
+    "indexSha256": "e79285d77f8545362fffa6daa585e83d19c561e9f2b763dc781683a777a14ee4",
+    "reviewHold": {
+      "LoD2_384_5810": {
+        "editableCompositionApproved": false,
+        "initialPreflightSha256": "c0a14be6328c68f8865304fc13126d140dd00d425a46dca7ce326488aa240fb6",
+        "materialGeometryReviewSha256": "40d4adb3226cf3b7203a6696a99a922346c31caa828192cad87997ddd570c288"
+      },
+      "LoD2_384_5818": {
+        "editableCompositionApproved": false,
+        "initialPreflightSha256": "ce2406db8a3fb3fd8ed7ecd71c0a411519858d91c2f5483aede0066319d669e8",
+        "materialGeometryReviewSha256": "44ec079e75ab55f40e4525731698de030cedf5f06da2711a87ff7e7ec2615416"
+      }
+    },
+    "scope": "Two complete signed city tiles; incomplete placement reviews are held pending replacement source.",
+    "signingProofSha256": "8fff2c1b711111776bb1b6f4f53e031c4714863e194d90d387b02308d0842f10",
+    "verifiedModelCount": 1820
+  },
+  "genericMultipleSignedGroupsMatch": true,
+  "genericSingleGroupTwoTileFixtureMatches": true,
+  "legacyNativeBindingAndPlacementReceiptByteIdentical": true,
+  "nativeCompilerRun": false,
+  "realPreviouslyApprovedModelsReplayed": 106,
+  "regressionFolder": "test-prep/berlin-city-additive-repeat.kmgDUs",
+  "retainedCompilerReadyProofSha256": "23259d2efa192e6d30183e2202a9f339785f90eefd8081bc23a84f065cae92fd",
+  "retainedEditableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+  "retainedIndependentPlacementReadbackSha256": "514639dc311df8169d3cc316e0aa248b78a892ed708dccd031719f76e186cda5",
+  "retainedLegacyWorldProofSha256": "161b3ed3abc561976dea8f2302ce8712d49addd69e4c0c26233855b9a22598ef",
+  "toolsSha256": {
+    "compose_additive_signed_city.py": "8e403bb0432deda99ae0ade932d148ad487da4da7689fce4d58ed169d762789e",
+    "compose_havel_signed_city.py": "7b593328acbd2e1a3e2182505fcfc6794f9a83535dadea4d9e5ec6d79e334bd3",
+    "verify_havel_signed_city_stage.py": "f8d1a4f609871bd22a0a8332e53fb9744bf1b1a70e7901cac663d465506d2a66"
+  },
+  "twoTileSingleGroupWasIsolatedFixtureOnly": true,
+  "unresolvedDoorwayReviewRejectedBeforeWorldWrite": true,
+  "unsignedFixtureOutputWasNotAProductionCandidate": true
+}

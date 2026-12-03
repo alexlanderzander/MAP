@@ -23,6 +23,22 @@ python "$NATIVE/verify_havel_signed_city_stage.py" \
 
 In der neuen Compiler-Eingabe kommen ausschließlich 106 ODOLs, zwei native Kachelkonfigurationen und die zehn signierten Abhängigkeitsdateien der beiden Kacheln hinzu. Von den vorhandenen Prüfsummen ändern sich nur Weltdatei, Modellliste und Weltbeleg. [Prüfbeleg der 24-Kachel-Compiler-Eingabe](proofs/berlin-havel-two-signed-city-compiler-ready.json)
 
+## Weitere geprüfte Kacheln übernehmen
+
+`compose_additive_signed_city.py` verwendet dieselbe Prüfung der editierbaren WRP. Gib für jede neue signierte Indexgruppe einen Beleg über `--batch` an. Bei einer Gruppe mit mehreren Kacheln müssen alle Kacheln und Modellpfade des tatsächlichen signierten Index im Beleg enthalten sein.
+
+```bash
+python "$NATIVE/compose_additive_signed_city.py" \
+  --world "$VERIFIED_WORLD" --asset-base "$HAVEL_ASSET_BASE" \
+  --importer "$CITY_IMPORTER" --batch "$SIGNED_BATCH_RECEIPT" --output "$DESCENDANT"
+```
+
+Der Gruppenbeleg `berlin-additive-city-signed-batch-1` enthält `parentWrpSha256`, `parentWorldProofSha256`, `signedGroup` und `tiles`. `signedGroup` enthält `root`, `indexSha256` und `signingProofSha256`. Jeder Eintrag unter `tiles` enthält den nativen Kachelnamen als `tile` und den geprüften Kachelbeleg als `review`. Dateiverweise bestehen aus `path` und `sha256`. Relative Pfade beziehen sich auf den jeweiligen Beleg.
+
+Der Kachelbeleg `berlin-additive-city-tile-placement-review-1` bindet `tile`, die beiden Eltern-Prüfsummen und `parentTerrainAndMaterialPrefixSha256` an die aktuelle Welt. Er enthält `nativeIndexSha256`, `signedArchiveSha256`, `modelCount`, `importPlan`, `placementTable` und `retiredStockRecords`. Jeder Eintrag unter `retiredStockRecords` nennt `id`, `model` und `recordSha256` des zu entfernenden Standardobjekts. `placementEvidence` verweist auf die geprüften Befunde unter `terrain`, `doorways` und `existingObjects`. Erst wenn alle Befunde für die gemeinsam geplanten Kacheln geprüft sind, erhält der Beleg `placementApproved: true` und leere Listen für `unresolvedTerrainChecks`, `unresolvedDoorwayChecks` und `unresolvedExistingObjectConflicts`. Eine signierte Modelldatei allein bestätigt ihre Einbaulage noch nicht.
+
+Die Quellen und die Prüfroutine für Compiler-Eingaben funktionieren mit mehreren zusätzlichen Gruppen. Der erneute Import der 106 bereits geprüften Gebäude erzeugte dieselbe WRP und denselben unabhängigen Platzierungsbeleg wie die ursprüngliche Zusammenführung. Ein Testbeleg mit einer offenen Türprüfung wurde vor dem Schreiben einer Welt abgewiesen. [Beleg des wiederholten Imports](proofs/berlin-havel-additive-signed-city-regression.json)
+
 ## Loot-Vorschläge für den neuen Kartenstand
 
 Der bisherige Vorschlag mit 5.328 Gebäuden ist anhand der tatsächlichen WRP-Datensätze erhalten. Für die neu platzierten Gebäude prüft der Lauf die versiegelten Quelldateien, die signierten Modell-Mittelpunkte und die unabhängig gemessenen Platzierungen. Daraus entstehen sechs Prüfsätze mit insgesamt 5.407 Gebäuden und 51.542 Bodenpositionen. Die Positionsprüfung im DayZ-Client steht aus. [Quellen- und Platzierungsprüfung](proofs/berlin-havel-24-loot-source-extension.json)

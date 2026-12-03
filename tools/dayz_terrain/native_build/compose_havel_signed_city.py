@@ -61,6 +61,17 @@ def read_plan(path, models, count, source_sha):
     return plan, places
 
 
+def existing_cohort(plan, preflight, group, models, placements, removals, model_root, binding=None):
+    tile = next(iter(group["tiles"]))
+    table = plan.with_name("models.tsv")
+    receipt = {"tile": tile, "planSha256": digest(plan), "surveyPreflightSha256": digest(preflight),
+               "placementTableSha256": digest(table), "nativeModels": len(models), "removedStockRecords": len(removals)}
+    if binding is not None:
+        receipt["signedPlanBindingSha256"] = digest(binding)
+    return {"group": group, "models": models, "placements": placements, "removals": removals,
+            "modelFiles": {name: model_root / name for name in models}, "tables": [(tile, table)], "receipts": [receipt]}
+
+
 def pilot_cohort(root, source, source_proof_hash):
     preflight_path = root / "havel-preflight.json"
     proof = read_json(preflight_path)
@@ -80,8 +91,7 @@ def pilot_cohort(root, source, source_proof_hash):
             "The four-building shard differs from its surveyed Havel placement preflight")
     removals = {row["id"]: row for row in proof["plannedProxyRemovals"]}
     require(len(removals) == 3 and set(plan["remove_ids"]) == removals.keys(), "Changed four-building proxy retirement scope")
-    return {"plan": plan_path, "preflight": preflight_path, "group": shard, "models": models, "placements": placements,
-            "removals": removals, "modelRoot": root / "havel-compose-model-root"}
+    return existing_cohort(plan_path, preflight_path, shard, models, placements, removals, root / "havel-compose-model-root")
 
 
 def havel_cohort(root, source, source_proof_hash, terrain):
@@ -110,13 +120,13 @@ def havel_cohort(root, source, source_proof_hash, terrain):
     removals = {row["id"]: row for row in proof["proposedStockProxyRetirements"]}
     require(len(removals) == 30 and set(plan["remove_ids"]) == removals.keys()
             and set(signed_plan["plannedRetirementIds"]) == removals.keys(), "Changed Havel proxy retirement scope")
-    return {"plan": plan_path, "preflight": preflight_path, "binding": binding_path, "group": shard, "models": models,
-            "placements": placements, "removals": removals, "modelRoot": root / "signed-model-root"}
+    return existing_cohort(plan_path, preflight_path, shard, models, placements, removals,
+                           root / "signed-model-root", binding_path)
 
 
 def original_signed_tiles(source):
     groups, seen, tiles = source["signedTileIndexes"], {}, set()
-    require(len(groups) == 7 and [group["index"]["sha256"] for group in groups] == source["modelIndexSha256s"],
+    require(groups and [group["index"]["sha256"] for group in groups] == source["modelIndexSha256s"],
             "The Havel predecessor lost a signed city group")
     for group in groups:
         index, proof = (Path(group[name]["path"]) for name in ("index", "signedShardProof"))
@@ -130,7 +140,6 @@ def original_signed_tiles(source):
                 path = model["path"]
                 require(path not in seen, f"Duplicate inherited city model {path}")
                 seen[path] = model
-    require(len(tiles) == 22 and len(seen) == 9221, "The Havel predecessor lost verified city coverage")
     return seen, tiles
 
 
@@ -183,45 +192,63 @@ def inspect_composition(before, after, scope, source, removals, added, models, r
             "preservedHavelHeightValues": len(heights), "preservedEarlierHeightValues": scope["preservedEarlierTerrainValues"]}
 
 
-def compose(args):
-    folder, target = args.world, args.output
+def verified_havel_source(folder, asset_base):
     wrp, world_proof = folder / "berlinfull.wrp", folder / "verified-world.json"
     sha, src = digest(world_proof), read_json(world_proof)
     scope_file = folder / "terrain-equivalence-proof.json"
     scope = read_json(scope_file)
-    asset_proof = args.asset_base / "proof.json"
-    asset_seed = args.asset_base / "compiler-seed"
-    seed_proof = args.asset_base / "compiler-seed-proof.json"
+    asset_proof = asset_base / "proof.json"
+    asset_seed = asset_base / "compiler-seed"
+    seed_proof = asset_base / "compiler-seed-proof.json"
     native, seed = read_json(asset_proof), read_json(seed_proof)
     inventory = folder / "world-models.txt"
-    require(src["format"] == "berlin-charlottenburg-havelchaussee-editable-world-1"
-            and src["editableObjectCount"] == 299441 and digest(wrp) == src["editableWrpSha256"]
-            and digest(scope_file) == src["scopedTerrainEquivalenceSha256"]
-            and digest(inventory) == src["worldModelsSha256"]
-            and native["editableWrpSha256"] == src["editableWrpSha256"] and native["havelchausseeWorldProofSha256"] == sha
+    require(digest(wrp) == src["editableWrpSha256"] and digest(scope_file) == src["scopedTerrainEquivalenceSha256"]
+            and scope["editableWrpSha256"] == src["editableWrpSha256"] and digest(inventory) == src["worldModelsSha256"]
             and native["scope"] == "charlottenburg-with-native-havelchaussee"
             and seed["assetBaseProofSha256"] == digest(asset_proof)
             and seed["compilerSeedInputsSha256"] == digest(asset_seed / "inputs.sha256"),
             "Unexpected Havel predecessor, terrain proof or native asset base")
-    before_model_paths = set(model_paths(inventory))
-    signed_before, tiles = original_signed_tiles(src)
-    cohorts = (havel_cohort(args.cohort, src, sha, scope), pilot_cohort(args.pilot, src, sha))
-    new_models = {key: value for cohort in cohorts for key, value in cohort["models"].items()}
-    remove = {key: value for cohort in cohorts for key, value in cohort["removals"].items()}
-    new_tiles = {name for cohort in cohorts for name in cohort["group"]["tiles"]}
-    all_models = {**signed_before, **new_models}
-    require(len(new_models) == 106 and len(remove) == 33 and new_tiles.isdisjoint(tiles)
-            and new_models.keys().isdisjoint(before_model_paths) and signed_before.keys() <= before_model_paths
-            and all(len({row[field] for row in all_models.values()}) == 9327 for field in ("cityGmlId", "className")),
-            "The two signed cohorts conflict with existing IDs, classes, paths, or stock retirements")
+    if src["format"] == "berlin-charlottenburg-havelchaussee-editable-world-1":
+        require(src["editableObjectCount"] == 299441 and native["editableWrpSha256"] == src["editableWrpSha256"]
+                and native["havelchausseeWorldProofSha256"] == sha, "Changed original Havel native-world binding")
+    else:
+        require(src["format"] in {"berlin-havel-two-signed-city-editable-world-1", "berlin-havel-additive-signed-city-world-1"}
+                and src["previousAssetBaseProofSha256"] == digest(asset_proof)
+                and src["previousAssetSeedInputsSha256"] == seed["compilerSeedInputsSha256"]
+                and scope["terrainAndMaterialsByteIdenticalToHavelSource"],
+                "The signed city descendant lost its Havel native-world or terrain ancestry")
     pins = compiler_inputs(asset_seed)
     crossing_models = {**native["addedHavelchausseeModels"], **native["replacedHavelchausseeRoadModels"]}
     require(len(crossing_models) == 9
             and all(pins[Path("project", name)] == value
                     == digest(asset_seed / "project" / name)
-                    == digest(args.asset_base / "terrain-assets" / Path(name).relative_to(ROOT))
+                    == digest(asset_base / "terrain-assets" / Path(name).relative_to(ROOT))
                     for name, value in crossing_models.items()),
             "The previous nine native Havel assets differ from their compiler pins")
+    return src, scope, sha, crossing_models, digest(asset_proof), seed["compilerSeedInputsSha256"]
+
+
+def merge_cohorts(args, parent, cohorts, *, standard_havel_pair=False):
+    src, scope, sha, crossing_models, asset_proof_sha, seed_pins_sha = parent
+    folder, target = args.world, args.output
+    wrp = folder / "berlinfull.wrp"
+    scope_file = folder / "terrain-equivalence-proof.json"
+    before_model_paths = set(model_paths(folder / "world-models.txt"))
+    signed_before, tiles = original_signed_tiles(src)
+    new_models = {key: value for cohort in cohorts for key, value in cohort["models"].items()}
+    remove = {key: value for cohort in cohorts for key, value in cohort["removals"].items()}
+    require(cohorts and len(new_models) == sum(len(cohort["models"]) for cohort in cohorts)
+            and len(remove) == sum(len(cohort["removals"]) for cohort in cohorts),
+            "The new signed batches contain overlapping paths or removal IDs")
+    new_tiles = {name for cohort in cohorts for name in cohort["group"]["tiles"]}
+    all_models = {**signed_before, **new_models}
+    require(new_tiles.isdisjoint(tiles) and len(new_tiles) == sum(len(cohort["group"]["tiles"]) for cohort in cohorts)
+            and new_models.keys().isdisjoint(before_model_paths) and signed_before.keys() <= before_model_paths
+            and all(len({row[field] for row in all_models.values()}) == len(all_models) for field in ("cityGmlId", "className")),
+            "The signed cohorts conflict with existing IDs, classes, paths, or stock retirements")
+    if standard_havel_pair:
+        require(len(src["signedTileIndexes"]) == 7 and len(tiles) == 22 and len(signed_before) == 9221
+                and len(new_models) == 106 and len(remove) == 33, "The two pilot cohorts lost verified city coverage")
 
     require_new(target)
     with TemporaryDirectory(prefix="berlin-havel-signed-city-", dir=target.parent) as temp:
@@ -231,20 +258,17 @@ def compose(args):
         tables = []
         for cohort in cohorts:
             index_groups.append(cohort["group"])
-            name = next(iter(cohort["group"]["tiles"]))
-            table = stage / f"{name}-models.tsv"
-            copyfile(cohort["plan"].with_name("models.tsv"), table)
-            tables.append(table.name)
+            for row_name, path in cohort["tables"]:
+                table = stage / f"{row_name}-models.tsv"
+                copyfile(path, table)
+                tables.append(table.name)
+            cohort_receipts.extend(cohort["receipts"])
             added.update(cohort["placements"])
             for model, row in cohort["models"].items():
                 installed = model_root / model
                 installed.parent.mkdir(parents=True, exist_ok=True)
-                copyfile(cohort["modelRoot"] / model, installed)
+                copyfile(cohort["modelFiles"][model], installed)
                 require(digest(installed) == row["odolSha256"], f"Copied signed model changed: {model}")
-            cohort_receipts.append({"tile": name, "planSha256": digest(cohort["plan"]), "surveyPreflightSha256": digest(cohort["preflight"]),
-                                    "placementTableSha256": digest(table), "nativeModels": len(cohort["models"]),
-                                    "removedStockRecords": len(cohort["removals"]),
-                                    **({"signedPlanBindingSha256": digest(cohort["binding"])} if "binding" in cohort else {})})
         plan = stage / "merged-import-plan.json"
         write_json(plan, {"version": 1, "source_wrp_sha256": src["editableWrpSha256"],
                           "placements": tables, "remove_ids": sorted(remove)})
@@ -254,7 +278,8 @@ def compose(args):
         subprocess.run([args.importer, "world-models", candidate, refs], check=True)
         require(set(model_paths(refs)) == before_model_paths | new_models.keys(), "Inherited editable model paths changed")
         evidence = inspect_composition(wrp, candidate, scope, src, remove, added, dict(new_models), model_root)
-        require(len(evidence["appendedModelPlacements"]) == 106 and evidence["preservedObjectCountExact"] == 299408,
+        require(len(evidence["appendedModelPlacements"]) == len(new_models)
+                and evidence["preservedObjectCountExact"] == src["editableObjectCount"] - len(remove),
                 "Unexpected merged Havel placement count")
         native_world_sha = digest(candidate)
         placement_proof = stage / "city-placement-readback.json"
@@ -262,7 +287,8 @@ def compose(args):
                                      "editableWrpSha256": native_world_sha, **evidence})
         copyfile(scope_file, stage / "inherited-havel-terrain-equivalence-proof.json")
         terrain_proof = stage / "terrain-equivalence-proof.json"
-        terrain_format = "berlin-havel-two-signed-city-unchanged-terrain-1"
+        terrain_format = ("berlin-havel-two-signed-city-unchanged-terrain-1" if standard_havel_pair
+                          else "berlin-havel-additive-signed-city-unchanged-terrain-1")
         write_json(terrain_proof, {
             "format": terrain_format, "editableWrpSha256": native_world_sha, "sourceWrpSha256": src["editableWrpSha256"],
             "inheritedHavelTerrainProofSha256": digest(scope_file),
@@ -270,18 +296,20 @@ def compose(args):
             "terrainAndMaterialsByteIdenticalToHavelSource": True,
             "nativeTerrainHeightEdits": scope["nativeTerrainHeightEdits"],
             "preservedEarlierTerrainValues": scope["preservedEarlierTerrainValues"],
-            "preservedSignedCityTerrainWindows": scope["signedCityTerrainWindows"],
-            "preservedInheritedNativeRoadTerrainWindows": scope["inheritedNativeRoadTerrainWindows"],
+            "preservedSignedCityTerrainWindows": scope.get("preservedSignedCityTerrainWindows", scope.get("signedCityTerrainWindows")),
+            "preservedInheritedNativeRoadTerrainWindows": scope.get("preservedInheritedNativeRoadTerrainWindows", scope.get("inheritedNativeRoadTerrainWindows")),
             "newCohortTerrainPreflightSha256": {row["tile"]: row["surveyPreflightSha256"] for row in cohort_receipts},
         })
         groups = [*src["signedTileIndexes"], *index_groups]
         maximum_error = max(max(row["axisErrorM"]) for row in evidence["appendedModelPlacements"])
         write_json(stage / "verified-world.json", {
-            **src, "format": "berlin-havel-two-signed-city-editable-world-1", "sourceWrpSha256": src["editableWrpSha256"],
+            **src, "format": ("berlin-havel-two-signed-city-editable-world-1" if standard_havel_pair
+                             else "berlin-havel-additive-signed-city-world-1"), "sourceWrpSha256": src["editableWrpSha256"],
             "editableWrpSha256": native_world_sha,
-            "previousWorldProofSha256": sha, "previousAssetBaseProofSha256": digest(asset_proof),
-            "previousAssetSeedInputsSha256": seed["compilerSeedInputsSha256"],
-            "editableObjectCount": 299514, "preservedObjectCountExact": evidence["preservedObjectCountExact"],
+            "previousWorldProofSha256": sha, "previousAssetBaseProofSha256": asset_proof_sha,
+            "previousAssetSeedInputsSha256": seed_pins_sha,
+            "editableObjectCount": evidence["preservedObjectCountExact"] + len(new_models),
+            "preservedObjectCountExact": evidence["preservedObjectCountExact"],
             "signedTileIndexes": groups, "modelIndexSha256s": [group["index"]["sha256"] for group in groups],
             "worldModelsSha256": digest(refs), "mergedCityPlanSha256": digest(plan),
             "mergedCityPlacementReadbackSha256": digest(placement_proof),
@@ -293,7 +321,16 @@ def compose(args):
         })
         require_new(target)
         stage.rename(target)
-    print("Combined both signed city cohorts with all verified Havel terrain and original placements preserved within scope.")
+    print(f"Combined {len(new_tiles)} signed tiles and retained all verified Havel terrain and unrelated placements.")
+
+
+def compose(args):
+    parent = verified_havel_source(args.world, args.asset_base)
+    src, scope, sha, *_ = parent
+    require(src["format"] == "berlin-charlottenburg-havelchaussee-editable-world-1",
+            "The first two Havel cohorts must be applied to their original source")
+    cohorts = (havel_cohort(args.cohort, src, sha, scope), pilot_cohort(args.pilot, src, sha))
+    merge_cohorts(args, parent, cohorts, standard_havel_pair=True)
 
 
 def main():
