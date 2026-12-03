@@ -1,0 +1,62 @@
+{
+  "format": "berlin-havelchaussee-377-5811-original-footprint-adjacencies-1",
+  "pairs": [
+    {
+      "distanceToNearestSurveyedEntranceM": 1.362021287510636,
+      "first": "DEBE06YYA0000384",
+      "minimumBoundingStripWidthM": 0.0002355353591909547,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA00004Io",
+      "overlapM2": 0.00030240653642654713,
+      "second": "DEBE06YYA00004Io"
+    },
+    {
+      "distanceToNearestSurveyedEntranceM": 9.793900576280407,
+      "first": "DEBE06YYA0000445",
+      "minimumBoundingStripWidthM": 0.0005483751632340787,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA0000WWO",
+      "overlapM2": 0.001544219993279753,
+      "second": "DEBE06YYA0000WWO"
+    },
+    {
+      "distanceToNearestSurveyedEntranceM": 1.0172049791752737,
+      "first": "DEBE06YYA00005zU",
+      "minimumBoundingStripWidthM": 0.0017343332210862442,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA0000Y87",
+      "overlapM2": 0.0021600005134567724,
+      "second": "DEBE06YYA0000Y87"
+    },
+    {
+      "distanceToNearestSurveyedEntranceM": 2.1676275533902776,
+      "first": "DEBE06YYA00006eO",
+      "minimumBoundingStripWidthM": 0.00027116876854521116,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA000364S",
+      "overlapM2": 0.0033901748717883495,
+      "second": "DEBE06YYA000364S"
+    },
+    {
+      "distanceToNearestSurveyedEntranceM": 4.108841079505138,
+      "first": "DEBE06YYA0000Aw2",
+      "minimumBoundingStripWidthM": 0.0009226117696857421,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA0000Aw2",
+      "overlapM2": 0.00041500012111717055,
+      "second": "DEBE06YYA0000Z2F"
+    },
+    {
+      "distanceToNearestSurveyedEntranceM": 7.803835913551145,
+      "first": "DEBE06YYA0000JBW",
+      "minimumBoundingStripWidthM": 0.000889459418476003,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA0000JBW",
+      "overlapM2": 0.0027310204481212613,
+      "second": "DEBE06YYA0000SYN"
+    },
+    {
+      "distanceToNearestSurveyedEntranceM": 2.867119024879664,
+      "first": "DEBE06YYA0000SqG",
+      "minimumBoundingStripWidthM": 0.0003290969645523579,
+      "nearestSurveyedEntranceBuildingId": "DEBE06YYA0000SqG",
+      "overlapM2": 0.0005869644927281037,
+      "second": "DEBE06YYA00036eB"
+    }
+  ],
+  "placementSha256": "f22f45e3d18112acde65670d9598df51f89815ebe0f26da9c0060621f0dc0af8"
+}

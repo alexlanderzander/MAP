@@ -1,0 +1,451 @@
+{
+  "candidateTile": "LoD2_377_5811",
+  "candidateWallsIntersectingHeightChange": [],
+  "currentAvusRoadModelsChecked": 49,
+  "currentAvusRoadOverlap": [],
+  "exactBuildingAnchorSamples": 102,
+  "exactDoorwaySamples": 76,
+  "existingSignedCityModelCount": 9221,
+  "existingWorldProofSha256": "817f49a84e52b0a96d1ff1f983187bcad32bbe75fc2e8b67f481e313f92730d8",
+  "existingWrpSha256": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+  "format": "berlin-havelchaussee-city-source-preflight-1",
+  "maximumAnchorTerrainDeltaM": 0.0,
+  "maximumDoorwayTerrainDeltaM": 0.0,
+  "minimumBuildingDistanceToTerrainHeightChangeM": 275.5532288507702,
+  "nativeCompiledModelAvailable": false,
+  "newModelCityIdentityConflicts": [],
+  "newModelCount": 102,
+  "nonmatchingGridVerticesInTileWindow": [
+    {
+      "newMnhn": 45.47236633300781,
+      "oldMnhn": 45.71799850463867,
+      "utm": [
+        377672,
+        5811540
+      ]
+    },
+    {
+      "newMnhn": 42.03606033325195,
+      "oldMnhn": 42.73899841308594,
+      "utm": [
+        377756,
+        5811552
+      ]
+    },
+    {
+      "newMnhn": 46.458614349365234,
+      "oldMnhn": 46.459999084472656,
+      "utm": [
+        377672,
+        5811564
+      ]
+    },
+    {
+      "newMnhn": 46.255435943603516,
+      "oldMnhn": 46.27299880981445,
+      "utm": [
+        377684,
+        5811564
+      ]
+    },
+    {
+      "newMnhn": 44.66143035888672,
+      "oldMnhn": 45.25600051879883,
+      "utm": [
+        377732,
+        5811564
+      ]
+    },
+    {
+      "newMnhn": 41.528648376464844,
+      "oldMnhn": 43.74100112915039,
+      "utm": [
+        377744,
+        5811564
+      ]
+    },
+    {
+      "newMnhn": 41.954750061035156,
+      "oldMnhn": 45.18899917602539,
+      "utm": [
+        377756,
+        5811564
+      ]
+    },
+    {
+      "newMnhn": 46.38516616821289,
+      "oldMnhn": 46.43299865722656,
+      "utm": [
+        377672,
+        5811576
+      ]
+    },
+    {
+      "newMnhn": 46.46384048461914,
+      "oldMnhn": 46.5,
+      "utm": [
+        377684,
+        5811576
+      ]
+    },
+    {
+      "newMnhn": 41.520050048828125,
+      "oldMnhn": 43.87099838256836,
+      "utm": [
+        377732,
+        5811576
+      ]
+    },
+    {
+      "newMnhn": 42.37491989135742,
+      "oldMnhn": 46.07699966430664,
+      "utm": [
+        377744,
+        5811576
+      ]
+    },
+    {
+      "newMnhn": 46.38127899169922,
+      "oldMnhn": 46.494998931884766,
+      "utm": [
+        377684,
+        5811588
+      ]
+    },
+    {
+      "newMnhn": 43.174808502197266,
+      "oldMnhn": 43.7239990234375,
+      "utm": [
+        377708,
+        5811588
+      ]
+    },
+    {
+      "newMnhn": 41.53749084472656,
+      "oldMnhn": 43.762001037597656,
+      "utm": [
+        377720,
+        5811588
+      ]
+    },
+    {
+      "newMnhn": 43.04801940917969,
+      "oldMnhn": 43.638999938964844,
+      "utm": [
+        377732,
+        5811588
+      ]
+    },
+    {
+      "newMnhn": 42.40497970581055,
+      "oldMnhn": 46.266998291015625,
+      "utm": [
+        377696,
+        5811600
+      ]
+    },
+    {
+      "newMnhn": 41.520050048828125,
+      "oldMnhn": 46.332000732421875,
+      "utm": [
+        377708,
+        5811600
+      ]
+    },
+    {
+      "newMnhn": 44.30070877075195,
+      "oldMnhn": 46.053001403808594,
+      "utm": [
+        377720,
+        5811600
+      ]
+    },
+    {
+      "newMnhn": 43.52613067626953,
+      "oldMnhn": 43.617000579833984,
+      "utm": [
+        377684,
+        5811612
+      ]
+    },
+    {
+      "newMnhn": 41.520050048828125,
+      "oldMnhn": 45.994998931884766,
+      "utm": [
+        377696,
+        5811612
+      ]
+    },
+    {
+      "newMnhn": 46.452178955078125,
+      "oldMnhn": 46.52199935913086,
+      "utm": [
+        377708,
+        5811612
+      ]
+    },
+    {
+      "newMnhn": 42.88246536254883,
+      "oldMnhn": 44.32400131225586,
+      "utm": [
+        377684,
+        5811624
+      ]
+    },
+    {
+      "newMnhn": 46.37822723388672,
+      "oldMnhn": 46.43299865722656,
+      "utm": [
+        377708,
+        5811624
+      ]
+    },
+    {
+      "newMnhn": 46.42485427856445,
+      "oldMnhn": 46.42499923706055,
+      "utm": [
+        377720,
+        5811624
+      ]
+    },
+    {
+      "newMnhn": 46.16853713989258,
+      "oldMnhn": 46.37900161743164,
+      "utm": [
+        377720,
+        5811636
+      ]
+    },
+    {
+      "newMnhn": 46.34871292114258,
+      "oldMnhn": 46.367000579833984,
+      "utm": [
+        377732,
+        5811636
+      ]
+    },
+    {
+      "newMnhn": 45.84300231933594,
+      "oldMnhn": 46.11800003051758,
+      "utm": [
+        377744,
+        5811636
+      ]
+    },
+    {
+      "newMnhn": 45.77436828613281,
+      "oldMnhn": 45.775001525878906,
+      "utm": [
+        377720,
+        5811648
+      ]
+    }
+  ],
+  "officialCityGmlArchiveSha256": "f8d8343427fe00518fa171e3b28b85b37d59b342e3be2eecf6f6dbb8d13130b8",
+  "officialFootprintsOverlap": [
+    {
+      "first": "DEBE06YYA0000384",
+      "overlapM2": 0.00030240653642654713,
+      "second": "DEBE06YYA00004Io"
+    },
+    {
+      "first": "DEBE06YYA0000445",
+      "overlapM2": 0.001544219993279753,
+      "second": "DEBE06YYA0000WWO"
+    },
+    {
+      "first": "DEBE06YYA00005zU",
+      "overlapM2": 0.0021600005134567724,
+      "second": "DEBE06YYA0000Y87"
+    },
+    {
+      "first": "DEBE06YYA00006eO",
+      "overlapM2": 0.0033901748717883495,
+      "second": "DEBE06YYA000364S"
+    },
+    {
+      "first": "DEBE06YYA0000Aw2",
+      "overlapM2": 0.00041500012111717055,
+      "second": "DEBE06YYA0000Z2F"
+    },
+    {
+      "first": "DEBE06YYA0000JBW",
+      "overlapM2": 0.0027310204481212613,
+      "second": "DEBE06YYA0000SYN"
+    },
+    {
+      "first": "DEBE06YYA0000SqG",
+      "overlapM2": 0.0005869644927281037,
+      "second": "DEBE06YYA00036eB"
+    }
+  ],
+  "placementSha256": "f22f45e3d18112acde65670d9598df51f89815ebe0f26da9c0060621f0dc0af8",
+  "proposedStockProxyRetirements": [
+    {
+      "id": 33728859,
+      "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+      "recordSha256": "434eb86068f32db391eee228c434b8d9b5a554e50a8ca4c012ada8e9802dd150"
+    },
+    {
+      "id": 33563578,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "45c103c0d8e854df82182c0b1ddd3a5eec3e6e93713c6a9ca2bc0fef93000f71"
+    },
+    {
+      "id": 33563655,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "5901b99937f7ce7c672163ab13e2ad305ab71cd8192cb35867b383f8cca43e11"
+    },
+    {
+      "id": 33563411,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "d77d768b40261d33e386b029a11371c21f5720c77f876e5970af85983e8d70cf"
+    },
+    {
+      "id": 33563654,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "714e4817fd430f4d19dee622e8dbad080eb1bbb4dc1aa6acd4fb5ef78e9f6324"
+    },
+    {
+      "id": 33564868,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "84d3f37017119d47acb45e37acf096d0416e610e1dca108a78e4beb6e54ba42a"
+    },
+    {
+      "id": 33564464,
+      "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+      "recordSha256": "7b87368dbd986db7f6af214572da8a5f9e09492f0d14bb351892e4833dc3d6dd"
+    },
+    {
+      "id": 33564610,
+      "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+      "recordSha256": "24aa7d8ac9ea0f9dd2e8f0687e92ad83f3b3f14704e6f1598d2d44c8596f3327"
+    },
+    {
+      "id": 33564739,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "a208b843021b6d8a3c1c18bff9e4ec8ec65f208fc2ec85877b2cccf349b5c8fa"
+    },
+    {
+      "id": 33564866,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "462b8cf4d0968c8bbd29eef762882b2d53fb3ef36109b4bbe92bd58d2efb538e"
+    },
+    {
+      "id": 33564867,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "bc9a8bb27f4fdc70ea87b6185dd0bacaf1817718b3105b127ae4503cceee7ad2"
+    },
+    {
+      "id": 33564737,
+      "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+      "recordSha256": "73738d461bf41f64e3a8c27844cd1a9cfa8570b8985dab2d661dedfa58aa5c78"
+    },
+    {
+      "id": 33564738,
+      "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+      "recordSha256": "a7cb8b7e5053bb2c0875a983f6917a62bc99021751ae4e03f5372e408cf972ca"
+    },
+    {
+      "id": 33563805,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "4255ebba7d2d1cb6acb1a39b502d133c42ccf38b2f6fdce6c14945c44477ce23"
+    },
+    {
+      "id": 33563733,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "8a2a6d7db5e272e58dcdaa0ff3a9174f23c54aa8851a94677be4b1a1f93cb237"
+    },
+    {
+      "id": 33563734,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "3a55724eaf89f758f3342810710f05c3d59ad13f19edd038f422ed24fcac51db"
+    },
+    {
+      "id": 33563803,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "8df44da0dc8c6949caf01a6da9ec05e9cf9a2536a10777f739990275eaf8c4b8"
+    },
+    {
+      "id": 33563804,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "b62b8ca42f9fbadaef10aa66c9e34efcf8e8c10caaf0a529a4feba18f701183b"
+    },
+    {
+      "id": 33563892,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "d3c7b1e91bd6c1a7ca02215884b934141eeb590ca9011a829c036349b114f8a3"
+    },
+    {
+      "id": 33564609,
+      "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+      "recordSha256": "7f36b1e77d52460778218e1582e1e22e7762bb8f805f2bbb779d2b2cd7df3ca6"
+    },
+    {
+      "id": 33564334,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "ef7d67fad8642403ce3fe16a9bd9e8619bf4169dbde8ee3c520b72865d9091ef"
+    },
+    {
+      "id": 33564463,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "c1f0481c4ab304f92734e69b0e1e683cea7939906a6c9f2c067f864fdfac387c"
+    },
+    {
+      "id": 33564865,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "d89f0e4a65d96edfd801eef8f3bc07996c0d795fcf14bbe9cc842a4723cf5274"
+    },
+    {
+      "id": 33564608,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "76f9819b017ebbe27184d092d605a16b388d00f3e05ccd5afb5c0a2b4a8faae7"
+    },
+    {
+      "id": 33564462,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "e9b912e7ef5ea0ab2fcc90db03ecfb68cb23a152447410b42501909f854bf61e"
+    },
+    {
+      "id": 33564735,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "a9272f21fac3ae37c8b520643930ba3ac849df997c74b6649d00617526735476"
+    },
+    {
+      "id": 33564736,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "b790aa4aeaa09b4a9c5bb4a1da0551d31a01998b2ae668b7d1c1256175407c51"
+    },
+    {
+      "id": 33564864,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "9e01839178c2026a00bb5b038a4fd3cd9af91b58cb20a4078cac6d32151f01f8"
+    },
+    {
+      "id": 33565007,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "cee82dee08eafc4351caeb0c1c6cd678e2bb8ea55f085aad2cc319dfe03f083e"
+    },
+    {
+      "id": 33565008,
+      "model": "dz/structures/residential/houses/house_1w03.p3d",
+      "recordSha256": "a6d1fcb82d17a506b1de5014c37dcb327d9b79fda8017db05d39fcaa80cb871f"
+    }
+  ],
+  "retirementPlanSha256": "a20f0ac223fe2515ac9457b5ba405365edc30c2b5c7454b4884d5883d49e8884",
+  "signedNativeArchiveAvailable": false,
+  "sourceCityGeometrySha256": "ae02bd8610c6009dc344c2f08ea1671bcde973fe3f27f14f9ad70b3134b3f734",
+  "sourceGroundWrpSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+  "sourceMlodManifestSha256": "2439445b8a404a27347dfa2b33238b8c21a0b5925ae199fd08934516c575ade6",
+  "sourceMlodReadyReceiptSha256": "44508f3dec2f60a77b4cfaa92b0891333359e85f4c9e501b22ec2e794cad62fa",
+  "stockModelHashes": {
+    "dz/plants/tree/t_betulapendula_2f.p3d": "f51089f5d21320b35642092100757a0f33081df5e65165a2c143078b419ca10a",
+    "dz/plants/tree/t_pinussylvestris_2f.p3d": "0659c96f463f2fbdf9f9db83a6c304ac743ef8657c4a29637cceb36d35dfd871",
+    "dz/structures/industrial/houses/workshop3.p3d": "f05d4a568814ba0a66243209285e688213681e83ce04754c4c07c325d76c2b28",
+    "dz/structures/residential/houseblocks/houseblock_2f1.p3d": "5675eaab9a7ecf018973cb6c0236d146b501b489cb3f519e856092f667156ad2",
+    "dz/structures/residential/houseblocks/houseblock_3f1.p3d": "ac085868104bd2ad461f2226f7954b673eb8256d511a49ff2d62448090a859a7",
+    "dz/structures/residential/houses/house_1w03.p3d": "0271274234891884b3a08ee21bd480e93f8ab315d8efaa6ab8ee9b769fc0c5b1"
+  },
+  "unresolvedOtherModelAnchors": [],
+  "wrpComposed": false
+}
