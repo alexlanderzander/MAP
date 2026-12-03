@@ -14,3 +14,5 @@ python "$NATIVE/stage_additive_havel_compiler_inputs.py" \
 ```
 
 `--prepare` erstellt eine neue Compiler-Eingabe mit dem vorhandenen `stage_city_world.sh`. Ein unabhängiger Wiederholungstest desselben Snapshots kann die Option weglassen und einen neuen Pfad für `--output` verwenden. Der Prüfer startet weder Binarize noch DayZ und baut kein Paket.
+
+Für Havel-25 sind 13.516 Prüfsummen erfasst. 12.400 vorhandene Eingaben bleiben unverändert. Neu hinzugekommen sind genau 1.107 signierte Modelle, eine native Kachelkonfiguration und fünf signierte Abhängigkeitsdateien. Die Weltdatei mit 300.368 Platzierungen verwendet den unveränderten Havel-Geländestand. Ein Erwartungswert von 1.106 Modellen und ein abweichender Vorgängerbeleg wurden jeweils vor dem Anlegen der Compiler-Eingabe abgewiesen. [Beleg der versiegelten Compiler-Eingabe](proofs/berlin-havel-25-additive-compiler-ready.json)
