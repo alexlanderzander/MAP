@@ -73,7 +73,7 @@ Das lokale Diagnosepaket liegt unter `diagnostic-output/package/release/@BerlinF
 
 ## Unabhängige Reserve nach Proton-Status 247
 
-Für die Reserve bleiben der primäre Ausgabeordner und seine Belege erhalten. Der andere Durchlauf bekommt dieselben verifizierten Eingaben in separaten Dateien und den sauberen Proton-Prefix aus dem ursprünglichen Seed. Der Prüfer liest alle 14.235 Hashes erneut und bestätigt exakt dieselbe normalisierte Eingabeliste. Die signierten Kacheln und das Terrain bleiben über ihre Prüfbelege gebunden. Die Vorbereitung führt keinen Compiler aus.
+Für die Reserve bleiben der primäre Ausgabeordner und seine Belege erhalten. Der andere Durchlauf bekommt dieselben verifizierten Eingaben in separaten Dateien und den sauberen Proton-Prefix aus dem ursprünglichen Seed. Der Prüfer liest alle 14.235 Hashes erneut und bestätigt exakt dieselbe normalisierte Eingabeliste. Die signierten Kacheln und das Terrain bleiben über ihre Prüfbelege gebunden. Die Vorbereitung führt keinen Compiler aus. [Prüfbeleg der unabhängigen Reserve](proofs/berlin-havel26-nine-floor-recovery-input.json)
 
 ```bash
 seed="$p/staging/berlin-havelchaussee-native.GqbLZ9/world-base/compiler-seed"
