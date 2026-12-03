@@ -60,18 +60,27 @@ def rectangle(center, axis, inward, half_width, near, far):
                                          (half_width, far), (-half_width, far))])
 
 
-def near_facade(footprint, approach_blocked, road_distance):
-    ring = list(orient(footprint, sign=1.0).exterior.coords)
+def near_facade(footprint, approach_blocked, road_distance, *, finer=False):
+    outline = footprint.simplify(0.001) if finer else footprint
+    ring = list(orient(outline, sign=1.0).exterior.coords)
+    margin = DOOR_WIDTH / 2 + 0.24
     candidates = []
     for start, end in zip(ring, ring[1:]):
         dx, dz = end[0] - start[0], end[1] - start[1]
         length = math.hypot(dx, dz)
-        if length < DOOR_WIDTH + 0.65:
+        if length < (2 * margin if finer else DOOR_WIDTH + 0.65):
             continue
         axis = dx / length, dz / length
         inward = -axis[1], axis[0]
-        for fraction in (0.5, 0.3, 0.7):
-            if min(fraction, 1 - fraction) * length < DOOR_WIDTH / 2 + 0.24:
+        if finer:
+            span = length - 2 * margin
+            steps = min(48, max(1, math.ceil(span / 0.65)))
+            fractions = ((margin + span * step / steps) / length for step in range(steps + 1))
+        else:
+            fractions = (0.5, 0.3, 0.7)
+        for fraction in fractions:
+            clearance = min(fraction, 1 - fraction) * length
+            if clearance + (1e-8 if finer else 0) < margin:
                 continue
             center = start[0] + fraction * dx, start[1] + fraction * dz
             inside = rectangle(center, axis, inward, DOOR_WIDTH / 2 + 0.02, 0.05, 2.1)
@@ -81,6 +90,16 @@ def near_facade(footprint, approach_blocked, road_distance):
             score = (road_distance(Point(*center)), -length, abs(0.5 - fraction), center)
             candidates.append((score, center, axis, inward))
     return sorted(candidates)
+
+
+def entrance_candidates(footprint, approach_blocked, road_distance):
+    seen = set()
+    for candidate in near_facade(footprint, approach_blocked, road_distance):
+        seen.add(candidate[1:])
+        yield candidate
+    for candidate in near_facade(footprint, approach_blocked, road_distance, finer=True):
+        if candidate[1:] not in seen:
+            yield candidate
 
 
 def cut_facade(surfaces, center, axis, inward, bottom, head):
@@ -201,7 +220,7 @@ def generate(model, footprint, approach_blocked, road_distance, terrain=None):
         return max(FLOOR_Y, terrain.height(origin[0] + x, origin[1] + z) - origin[2] + FLOOR_Y)
 
     failure = "no_clear_approach_with_matching_source_facade"
-    for (_, center, axis, inward) in near_facade(footprint, approach_blocked, road_distance):
+    for (_, center, axis, inward) in entrance_candidates(footprint, approach_blocked, road_distance):
         cx, cz = center
         nx, nz = inward
         approach = Point(cx + nx * 0.6, cz + nz * 0.6)

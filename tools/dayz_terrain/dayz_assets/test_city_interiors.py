@@ -62,6 +62,17 @@ class InteriorTest(unittest.TestCase):
         self.assertEqual(generate(model, footprint, lambda _: False, lambda _: 0),
                          (None, "split_level_surveyed_foundation"))
 
+    def test_selects_an_open_part_of_a_surrounded_facade(self):
+        footprint = box(0, 0, 20, 10)
+        clear_access = box(1.0, -2.0, 3.8, 0.0)
+        result, reason = generate(model_for(footprint), footprint,
+                                  lambda candidate: not clear_access.covers(candidate),
+                                  lambda point: abs(point.y))
+        self.assertIsNone(reason)
+        center = result["interior"]["entrance"]["localXYZ"]
+        self.assertTrue(clear_access.covers(Point(*center[:2])))
+        self.assertTrue(result["interior"]["lootSlots"])
+
     def test_native_slope_adapts_floor_and_portal_without_raising_the_facade(self):
         footprint = box(0, 0, 13, 9)
         model = model_for(footprint)
