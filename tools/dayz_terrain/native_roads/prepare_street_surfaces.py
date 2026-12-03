@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sqlite3
 import sys
 from tempfile import TemporaryDirectory
 
@@ -17,16 +18,10 @@ sys.path.insert(0, str(HERE.parent / "dayz_assets"))
 from city_interiors import triangulated
 from native_ground import NativeGround
 from prepare_detailnetz import CRS_URN, check_manifest, geometry_parts, pages
+from street_index import FRAME, LAYERS, TILE, StreetIndex, block_bounds
 
-FRAME = (368_000, 5_796_000, 417_152, 5_845_152)
-TILE = 96
 OFFSET = 0.045
 MIN_FACE_AREA = 0.00006
-STREET_LAYERS = (
-    ("carriageway", "road_carriageways"),
-    ("cycleway", "road_cycleways"),
-    ("sidewalk", "road_sidewalks"),
-)
 
 
 def json_file(path):
@@ -63,29 +58,33 @@ def load_exclusions(water_path, bridge_paths, scope):
     return wet, clip_polygons(bridge_parts, scope)
 
 
-def surface_layers(manifest, sources_dir, scope, wet, bridge):
+def scanned_features(source, source_name, sources_dir, scope):
+    ids = set()
+    for feature in pages(sources_dir, source):
+        key = feature["id"]
+        if not key or key in ids:
+            raise ValueError(f"{source_name}: missing or duplicate source ID {key}")
+        ids.add(key)
+        geometry = shape(feature["geometry"])
+        if scope.intersects(geometry.envelope):
+            yield key, geometry
+
+
+def surface_layers(sources, features_for, scope, wet, bridge):
     claimed = shapely.union(wet, bridge)
-    for kind, source_name in STREET_LAYERS:
-        source = manifest["sources"][source_name]
-        ids = set()
+    for kind, source_name in LAYERS:
         features = []
         horizontal = []
-        for feature in pages(sources_dir, source):
-            key = feature["id"]
-            if not key or key in ids:
-                raise ValueError(f"{source_name}: missing or duplicate source ID {key}")
-            ids.add(key)
-            geom = shape(feature["geometry"])
-            if scope.intersects(geom.envelope):
-                features.append(key)
-                horizontal.append(geom)
+        for key, geometry in features_for(source_name):
+            features.append(key)
+            horizontal.append(geometry)
         footprint = clip_polygons(horizontal, scope)
         usable = shapely.difference(footprint, claimed)
         claimed = shapely.union(claimed, usable)
         yield kind, usable, {
             "sourceFeaturesInWindow": len(features),
             "sourceIds": sorted(features),
-            "sourceLicense": source["license"],
+            "sourceLicense": sources[source_name]["license"],
             "surveyedSurfaceAreaM2": footprint.area,
             "waterIntersectionM2": footprint.intersection(wet).area,
             "bridgeIntersectionM2": footprint.intersection(bridge).area,
@@ -156,15 +155,44 @@ def tessellate(geometry, ground, kind):
 
 
 def prepare(args):
-    manifest = check_manifest(args.survey)
-    west, south, east, north = args.bounds or manifest["bounds"]
-    sw, ss, se, sn = manifest["bounds"]
+    if args.index:
+        with StreetIndex(args.index) as index:
+            return prepare_window(args, index)
+    return prepare_window(args)
+
+
+def prepare_window(args, index=None):
+    if index is None:
+        manifest = check_manifest(args.survey)
+        coverage = manifest["bounds"]
+        sources = manifest["sources"]
+        provenance = {"surveyManifestSha256": digest(args.survey)}
+    else:
+        coverage = index.metadata["boundsUtm"]
+        sources = index.metadata["sources"]
+        provenance = {"streetIndexReceiptSha256": index.receipt_sha256,
+                      "surveyLayerReceiptSha256": {name: proof["receiptSha256"]
+                                                   for name, proof in sources.items()}}
+    bounds = args.bounds or coverage
+    if args.native_block:
+        if index is None or tuple(coverage) != FRAME:
+            raise ValueError("An aligned native street block requires the full Berlin street index")
+        bounds = block_bounds(*args.native_block)
+        provenance["nativeBlock"] = dict(zip(("row", "column"), args.native_block, strict=True))
+    west, south, east, north = bounds
+    sw, ss, se, sn = coverage
     if not (sw <= west < east <= se and ss <= south < north <= sn):
         raise ValueError("Choose a window covered by the verified road survey manifest")
     if (east - west) * (north - south) > 4_000_000:
         raise ValueError("Process one local survey window (up to 4 km²) at a time")
     scope = box(west, south, east, north)
     wet, bridge = load_exclusions(args.water, args.bridge, scope)
+
+    def features_for(source):
+        if index is not None:
+            return index.features(source, bounds)
+        return scanned_features(sources[source], source, args.survey.resolve().parent, scope)
+
     result = {
         "format": "berlin-terrain-street-meshes-1",
         "world": "berlinfull",
@@ -174,7 +202,7 @@ def prepare(args):
         "surfaceOffsetM": OFFSET,
         "sourceSurvey": "Berlin Straßenbefahrung 2014/2015",
         "terrainSha256": digest(args.terrain_wrp),
-        "surveyManifestSha256": digest(args.survey),
+        **provenance,
         "waterSourceSha256": digest(args.water),
         "bridgeSourceSha256": [digest(path) for path in args.bridge],
         "sourceStatus": "native_validation_pending",
@@ -182,7 +210,7 @@ def prepare(args):
         "tiles": [],
     }
     with NativeGround(args.terrain_wrp, FRAME) as ground:
-        for kind, geometry, details in surface_layers(manifest, args.survey.parent, scope, wet, bridge):
+        for kind, geometry, details in surface_layers(sources, features_for, scope, wet, bridge):
             meshes, omitted = tessellate(geometry, ground, kind)
             coverage = sum(tile["meshedAreaM2"] for tile in meshes)
             if abs(geometry.area - coverage - omitted) > 0.001:
@@ -192,7 +220,9 @@ def prepare(args):
             result["layers"][kind] = details
             result["tiles"].extend(meshes)
     if not result["tiles"]:
-        raise ValueError("No dry terrain-following surface lies in this window")
+        if not args.native_block:
+            raise ValueError("No dry terrain-following surface lies in this window")
+        result["sourceStatus"] = "no_dry_surveyed_surface"
     if args.out.exists():
         raise FileExistsError(args.out)
     with TemporaryDirectory(prefix=".survey-streets-", dir=args.out.parent) as temp:
@@ -206,14 +236,19 @@ def prepare(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("survey", "water", "terrain-wrp", "out"):
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--survey", type=Path)
+    source.add_argument("--index", type=Path)
+    for name in ("water", "terrain-wrp", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--bridge", type=Path, action="append", default=[])
-    parser.add_argument("--bounds", type=float, nargs=4)
+    window = parser.add_mutually_exclusive_group()
+    window.add_argument("--bounds", type=float, nargs=4)
+    window.add_argument("--native-block", type=int, nargs=2, metavar=("ROW", "COLUMN"))
     args = parser.parse_args()
     try:
         prepare(args)
-    except (OSError, KeyError, ValueError, shapely.GEOSException) as error:
+    except (OSError, KeyError, ValueError, sqlite3.Error, shapely.GEOSException) as error:
         parser.exit(1, f"Survey road surfaces: {error}\n")
 
 

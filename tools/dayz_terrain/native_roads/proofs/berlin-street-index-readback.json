@@ -1,0 +1,260 @@
+{
+  "format": "berlin-street-index-readback-1",
+  "index": {
+    "receiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+    "sourcePageBytes": 908099477,
+    "databaseBytes": 498393088,
+    "buildPeakRssKiB": 241564,
+    "buildAndFullSqliteCheckSeconds": 931.469,
+    "fullSqliteCheckPassed": true,
+    "possibleNativeBlocks": 1044,
+    "emptyNativeBlocks": 1660,
+    "receipt": {
+      "format": "berlin-street-index-1",
+      "boundsUtm": [
+        368000.0,
+        5796000.0,
+        417152.0,
+        5845152.0
+      ],
+      "sources": {
+        "road_carriageways": {
+          "license": "https://www.govdata.de/dl-de/zero-2-0",
+          "receiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+          "features": 63175,
+          "pages": 22,
+          "featureBoundsUtm": [
+            370109.196,
+            5799757.1025,
+            415514.5603,
+            5835832.8327
+          ]
+        },
+        "road_cycleways": {
+          "license": "https://www.govdata.de/dl-de/zero-2-0",
+          "receiptSha256": "896517e962b3a2d7b52e95b6484281d34a3100c4c8b0388b33be4496029a6501",
+          "features": 27433,
+          "pages": 10,
+          "featureBoundsUtm": [
+            370109.1961,
+            5803051.2479,
+            415521.3953,
+            5834387.2263
+          ]
+        },
+        "road_sidewalks": {
+          "license": "https://www.govdata.de/dl-de/zero-2-0",
+          "receiptSha256": "a2cf88f7895565ee0d05eac14925abadcf5f25c082e4bae4d3faefbac2295988",
+          "features": 713598,
+          "pages": 238,
+          "featureBoundsUtm": [
+            370109.1947,
+            5799773.0523,
+            415522.3407,
+            5835833.1284
+          ]
+        }
+      },
+      "featureCount": 804206
+    },
+    "coverageCheckPassed": true,
+    "coverageCheckSeconds": 46.954019,
+    "planSeconds": 0.470202
+  },
+  "sourceWindowReadback": {
+    "scan_seconds": 115.078245,
+    "windows": [
+      {
+        "boundsUtm": [
+          374900,
+          5809200,
+          375000,
+          5809700
+        ],
+        "rawWkbAndIdsExact": true,
+        "features": {
+          "road_carriageways": 14,
+          "road_cycleways": 8,
+          "road_sidewalks": 120
+        }
+      },
+      {
+        "boundsUtm": [
+          375000,
+          5809200,
+          375100,
+          5809700
+        ],
+        "rawWkbAndIdsExact": true,
+        "features": {
+          "road_carriageways": 12,
+          "road_cycleways": 4,
+          "road_sidewalks": 101
+        }
+      },
+      {
+        "boundsUtm": [
+          375620,
+          5808480,
+          375680,
+          5809440
+        ],
+        "rawWkbAndIdsExact": true,
+        "features": {
+          "road_carriageways": 5,
+          "road_cycleways": 4,
+          "road_sidewalks": 29
+        }
+      },
+      {
+        "boundsUtm": [
+          375680,
+          5808480,
+          375740,
+          5809440
+        ],
+        "rawWkbAndIdsExact": true,
+        "features": {
+          "road_carriageways": 5,
+          "road_cycleways": 4,
+          "road_sidewalks": 31
+        }
+      }
+    ],
+    "indexWindowSeconds": 0.021686,
+    "oneKmEdge": {
+      "carriageway": {
+        "partitionDifferenceM2": 3.5590538707624356e-09,
+        "overlapM2": 0.0,
+        "sharedSeamM": 72.84528794698417
+      },
+      "cycleway": {
+        "partitionDifferenceM2": 6.078185788016555e-09,
+        "overlapM2": 0.0,
+        "sharedSeamM": 3.4006120078265667
+      },
+      "sidewalk": {
+        "partitionDifferenceM2": 1.2154639822512144e-08,
+        "overlapM2": 0.0,
+        "sharedSeamM": 56.442064709961414
+      }
+    },
+    "nativeBlockEdge": {
+      "carriageway": {
+        "partitionDifferenceM2": 1.581069037384598e-09,
+        "overlapM2": 0.0,
+        "sharedSeamM": 23.534728430211544
+      },
+      "cycleway": {
+        "partitionDifferenceM2": 5.551896553601665e-09,
+        "overlapM2": 0.0,
+        "sharedSeamM": 3.34963424410671
+      },
+      "sidewalk": {
+        "partitionDifferenceM2": 1.0334348263073409e-08,
+        "overlapM2": 0.0,
+        "sharedSeamM": 24.11271305847913
+      }
+    }
+  },
+  "nativeMeshes": {
+    "bounds": [
+      [
+        374720,
+        5808480,
+        375680,
+        5809440
+      ],
+      [
+        375680,
+        5808480,
+        376640,
+        5809440
+      ]
+    ],
+    "models": 194,
+    "triangles": 28178,
+    "anchorHeightErrorM": 0,
+    "vertexHeightErrorM": 0,
+    "unchangedMasks": {
+      "water": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+      "bridge": "5de745e87d9b3404b039fd0d6d5f44354f1f81df2c459bf24355751356c26f21"
+    },
+    "terrainSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+    "seam": {
+      "carriageway": {
+        "sharedSeamM": 23.534728430211544,
+        "unsharedSeamM": 0.0,
+        "maxHeightDifferenceM": 0.0
+      },
+      "cycleway": {
+        "sharedSeamM": 3.34963424410671,
+        "unsharedSeamM": 0.0,
+        "maxHeightDifferenceM": 0.0
+      },
+      "sidewalk": {
+        "sharedSeamM": 24.11271305847913,
+        "unsharedSeamM": 0.0,
+        "maxHeightDifferenceM": 7.105427357601002e-15
+      }
+    }
+  },
+  "waterAndBridgeMaskComparison": {
+    "windowUtm": [
+      389190.0,
+      5818510.0,
+      389315.0,
+      5818640.0
+    ],
+    "sourceWater": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+    "sourceBridge": "5de745e87d9b3404b039fd0d6d5f44354f1f81df2c459bf24355751356c26f21",
+    "perLayer": {
+      "carriageway": {
+        "rawWaterOverlapM2": 591.6300852834122,
+        "rawBridgeOverlapM2": 766.3556850671237,
+        "indexedDryDifferenceM2": 0.0,
+        "indexedDryWaterOverlapM2": 0.0,
+        "indexedDryBridgeOverlapM2": 3.783984304822803e-11
+      },
+      "cycleway": {
+        "rawWaterOverlapM2": 58.78175253566941,
+        "rawBridgeOverlapM2": 73.86392602324355,
+        "indexedDryDifferenceM2": 0.0,
+        "indexedDryWaterOverlapM2": 0.0,
+        "indexedDryBridgeOverlapM2": 5.086130903378047e-11
+      },
+      "sidewalk": {
+        "rawWaterOverlapM2": 154.60517400445994,
+        "rawBridgeOverlapM2": 193.28537439166456,
+        "indexedDryDifferenceM2": 0.0,
+        "indexedDryWaterOverlapM2": 0.0,
+        "indexedDryBridgeOverlapM2": 1.2078803045658185e-10
+      }
+    }
+  },
+  "rustMlodExports": [
+    {
+      "nativeBlock": [
+        13,
+        7
+      ],
+      "inputSha256": "86ac2f014554720a633d3adee6d919bb832d615b733caed92e18c927390f8dc2",
+      "manifestSha256": "9e7554ae620040629928c16f0e3827c774a2f4caed3cc723fc578f37b7606e57",
+      "modelCount": 105,
+      "maxWorldCoordinateErrorM": 0.0004891334101557732,
+      "faces": 16636
+    },
+    {
+      "nativeBlock": [
+        13,
+        8
+      ],
+      "inputSha256": "adab6a565db054d4c72b4b95565e7865dce37f40f9d33a61c2cd65943015b11b",
+      "manifestSha256": "767824c3dbb6fa7af49cb58b71f722e061f86ec9fa9cb4da248c3a456cfe7ed1",
+      "modelCount": 89,
+      "maxWorldCoordinateErrorM": 0.0004899762570858002,
+      "faces": 11542
+    }
+  ],
+  "runtimeDriveTested": false
+}

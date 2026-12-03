@@ -15,6 +15,27 @@ Wasserflächen und die separat vermessene Brücke bleiben aus der Geländeauflag
 
 Die Potsdamer Probe erzeugte 92 Modelle mit 10.345 Dreiecken auf rund 54.695 m² trockener Fläche. Unter 0,001 m² wurden als zu kleine Dreiecksfragmente erfasst. Der Export las alle P3Ds zurück. Durch die Weltkoordinaten-Rundung verschob sich keine einzelne Achse um mehr als 0,98 mm.
 
+## Stadtweite Verarbeitung
+
+`street_index.py` prüft die drei vollständigen Straßenbefahrungs-Manifeste und liest die WFS-Seiten einzeln. Jedes Polygon bleibt unter seiner amtlichen ID und mit seinen zweidimensionalen UTM-Koordinaten gespeichert. Doppelte IDs innerhalb einer Ebene beenden den Import. Der räumliche Index liefert Kandidaten für das gewählte Fenster. Eine zweite Prüfung mit den ursprünglichen Koordinaten entfernt Treffer, die nur durch die Rundung des Indexes entstanden sind. Die Wasser- und Brückenmasken werden bei der Flächenberechnung weiterhin aus den angegebenen Quellen geladen. [SQLite zum räumlichen Index](https://sqlite.org/rtree.html#roundoff_error)
+
+```bash
+python tools/dayz_terrain/native_roads/street_index.py build \
+  --survey "$CARRIAGEWAY_RECEIPT" --survey "$CYCLEWAY_RECEIPT" \
+  --survey "$SIDEWALK_RECEIPT" "$STREET_INDEX" > "$STREET_INDEX_RECEIPT"
+python tools/dayz_terrain/native_roads/street_index.py plan "$STREET_INDEX" > "$BLOCK_PLAN"
+python tools/dayz_terrain/native_roads/prepare_street_surfaces.py \
+  --index "$STREET_INDEX" --native-block "$ROW" "$COLUMN" \
+  --water "$OFFICIAL_WATER_GEOJSON" --bridge "$BRIDGE_GEOMETRY" \
+  --terrain-wrp "$EDITABLE_WRP" --out "$STREET_MESHES"
+```
+
+Die Eingabemanifeste müssen denselben Kartenrahmen abdecken. Der Bauplan gruppiert die 96-m-DayZ-Kacheln in 960-m-Blöcke. Randblöcke sind entsprechend kürzer. Jeder Modellname gehört genau einem Block. Ein Polygon kann mehrere Blöcke schneiden. Jeder Block übernimmt dabei seine eigene Fläche und verwendet dieselbe Geländehöhe an der gemeinsamen Kante. Blöcke, deren Quellen vollständig unter einer Maske liegen, erzeugen einen Beleg mit `no_dry_surveyed_surface`. Für lokale Vorschauen bleibt `--bounds` verfügbar. Für einen zusammenhängenden Mehrblock-Export liefert `--native-block` die eindeutige Aufteilung.
+
+Der vollständige Index enthält 804.206 Geometrien und belegt rund 476 MiB. Der Bauplan enthält 1.044 mögliche Blöcke. In vier Prüffenstern am Wannsee stimmten die IDs und Geometriekoordinaten exakt mit einem separaten Durchlauf über die amtlichen WFS-Dateien überein. Das Prüfen und Lesen aller WFS-Seiten für diesen Vergleich dauerte rund 115 Sekunden. Die vier Indexabfragen dauerten zusammen 22 Millisekunden. Der Prüflauf mit vollständiger SQLite-Integritätsprüfung erreichte rund 236 MiB Arbeitsspeicher und dauerte unter gleichzeitiger Last rund 15½ Minuten. Die gezielte Prüfung des räumlichen Baums und der Datensatzzahlen dauerte am fertigen Index 47 Sekunden. [Index- und Quellbeleg](proofs/berlin-street-index-readback.json)
+
+Am Wannsee verläuft die geprüfte amtliche Kilometergrenze bei E 375.000 und die DayZ-Blockgrenze bei E 375.680. An beiden Grenzen ergab die getrennte Verarbeitung dieselbe Straßenfläche wie das gemeinsame Fenster, bis auf Rechenrundung. Die vollständigen Blöcke `13 7` und `13 8` ergaben 194 vom Rust-Exporter zurückgelesene MLODs mit 28.178 Dreiecken. Fahrbahn, Radweg und Gehweg schließen über rund 51 m bündig aneinander. Der größte Fehler beim Schreiben der Weltkoordinaten lag bei 0,49 mm. Ein weiterer Vergleich an der Potsdamer Brücke bestätigte exakt dieselben trockenen Flächen und dieselben Wasser- und Brückenaussparungen wie der lokale Import. [Nahtmessungen und MLOD-Belege](proofs/berlin-street-index-readback.json)
+
 ## Anschlüsse der Potsdamer Brücke
 
 ```bash
