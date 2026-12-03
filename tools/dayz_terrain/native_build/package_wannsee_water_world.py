@@ -160,7 +160,8 @@ def assemble(args):
             and audit["signedWaterArchiveSha256"] == fixture_proof["archiveSha256"] == sha(water)
             and audit["nativeWaterGameplayAcceptancePending"] is True,
             "Expected the exact independently checked native world and signed water tile")
-    require(read_json(fixture / "package.json") == PACKAGE
+    expected_water_package = {**PACKAGE, "files_sha256": sha(members_file(fixture, ARCHIVE))}
+    require(read_json(fixture / "package.json") == expected_water_package
             and fixture_proof["packageDescriptorSha256"] == sha(fixture / "package.json")
             and fixture_proof["signatureVerifiedWithFixtureKey"] is True
             and fixture_proof["verifiedNativeWaterModels"] == audit["customPlacementsVerified"]
