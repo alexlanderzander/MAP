@@ -1,0 +1,53 @@
+{
+  "visualVolumeM3": 4104.16784451517,
+  "closedConvexParts": 32,
+  "collisionVolumeM3": 4104.16784451517,
+  "surfaceElevationMNHN": 39.795,
+  "roadwayTotalAreaM2": 1287.6481350009567,
+  "roadwayOverlapOutsideMeasuredSlabM2": 0.0,
+  "roadwayStrictSolidInteriorOverlapM2": 0.0,
+  "roadwayCoplanarCollisionUpperBoundaryM2": 1287.6481350008348,
+  "roadwayPatches": {
+    "cm_fahrbahn.17137": {
+      "surfaceAreaM2": 644.5066693540724,
+      "faceCount": 13
+    },
+    "cm_fahrbahn.19933": {
+      "surfaceAreaM2": 643.1414656468846,
+      "faceCount": 8
+    }
+  },
+  "wallFootprintProof": {
+    "DEBEATKB100008S5": {
+      "includedMeasuredRoadwayM2": 0.0,
+      "excludedUnprovenRoadwayM2": 8.916662460036633,
+      "gapFromTopOfWallToSlabUnderfaceM": null
+    },
+    "DEBEATKB100008SM": {
+      "includedMeasuredRoadwayM2": 6.088202636549905,
+      "excludedUnprovenRoadwayM2": 2.902724605244087,
+      "gapFromTopOfWallToSlabUnderfaceM": 2.0790000000000006
+    }
+  },
+  "format": "riffy-berlin-surveyed-bridge-source-v1",
+  "bridgeSourceId": "DEBEATKB100008MB",
+  "cityGmlCrs": "urn:adv:crs:ETRS89_UTM33*DE_DHHN2016_NH",
+  "cityGmlOriginalFaces": 36,
+  "cityGmlCapPolygonIds": {
+    "38.795": [
+      "ID_25868b2e-2374-48bb-b6ad-2a9274f0d86d"
+    ],
+    "39.795": [
+      "ID_db7afddc-765b-474f-b49f-61553a403a7d"
+    ]
+  },
+  "sourceSha256": "d6a3b5d64e4f005d1ca2d754cb9cc7a96aa863e327e1f73b57f281c8a3835836",
+  "pinnedInputSha256": {
+    "LoD2_384_5818.zip": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+    "road-carriageways.json": "77e6524a7e473f383dfa6aa153c985c157ce14551ff264a4e8fed0498f56da04",
+    "geometry.json": "b8aa47b80bd8c3c9f25a3681744825a3be71ba1a9af14b603ae7be24dcce562e"
+  },
+  "outputVisualFaces": 98,
+  "scope": "Source geometry only, no approaches, railings, walls or terrain placement.",
+  "exporterStatus": "Unexported. Generic bridge exporter rejects positive-area support contact at the exact upper collision boundary."
+}

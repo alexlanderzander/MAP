@@ -1,0 +1,29 @@
+{
+  "geometrySha256": "d6a3b5d64e4f005d1ca2d754cb9cc7a96aa863e327e1f73b57f281c8a3835836",
+  "originUtm": [
+    384859.814,
+    5818526.086,
+    38.795
+  ],
+  "float32FaceChecks": {
+    "visual": {
+      "minimumCrossNorm": 7.138209342956543,
+      "maximumFacePlanarityErrorM": 2.384185791015625e-07,
+      "maximumSignedCollisionHalfspaceErrorM": null,
+      "minimumUpwardRoadwayNormal": null
+    },
+    "collision": {
+      "minimumCrossNorm": 7.138209342956543,
+      "maximumFacePlanarityErrorM": 1.9073486328125e-06,
+      "maximumSignedCollisionHalfspaceErrorM": 1.9073486328125e-06,
+      "minimumUpwardRoadwayNormal": null
+    },
+    "roadway": {
+      "minimumCrossNorm": 4.889716625213623,
+      "maximumFacePlanarityErrorM": 0.0,
+      "maximumSignedCollisionHalfspaceErrorM": null,
+      "minimumUpwardRoadwayNormal": 1.0
+    }
+  },
+  "status": "Float32 coordinate/normal tolerances pass. Exact upper-cap contact remains the separate export rule."
+}
