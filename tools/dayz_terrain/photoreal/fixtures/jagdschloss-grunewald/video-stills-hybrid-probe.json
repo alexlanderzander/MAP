@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Sparse visual attachment of prepared original stills to a fixed existing video reconstruction",
+  "pycolmap": "4.2.1",
+  "input": {
+    "videoDatabaseSha256": "82fa80e49f3a45f6b474420e19a2a9fd50a217108fa2d557271e71483768a719",
+    "stillsDatabaseSha256": "4c325381d81f0d10024355651f9218c2b826f343007aceae18263b2112fe9e8a",
+    "videoModelSha256": {
+      "cameras.bin": "7187426af2f4d2af022566033783d01a8919b958ee4c530b7e17041676abe226",
+      "frames.bin": "42217cfb7b59c016353e5b837b25b82fb9c0d32a9b7aa5ef3ecf1fa10e8ecd0a",
+      "images.bin": "c1f7271228823a7183eeece144a7495b7d32847bbb51899a5801e74a941c132e",
+      "points3D.bin": "cc1c6fc27578689e840c3115473cc60f6afd42ed1e8d41ef9f47dd75625fc921",
+      "rigs.bin": "73e4d5f0da0a84a5711b46ae716a149f1532832f95bb09b4b01e73cf2c5afbe9"
+    },
+    "preparedPhotoSha256": {
+      "0321.jpg": "c06f34d179e9104d93ad161ed4f7e09fe709373d5e631766b5965de85e051194",
+      "0323.jpg": "60f375de4a4721649279717ef0fc0fc2b7a476d5cba4578b185ec5f682eff95a",
+      "0324.jpg": "466baa4f4df235a197449bcbda5cbcc7c18599db204832acae823099fb786349",
+      "0331.jpg": "c88eb3848d1170a4976b2046f08d91a7aeae5007f2895ac09e34af7bc73dbf03",
+      "0335.jpg": "02ca2f107d2deb1d036721c9f640c689cfe100be0e9ceeb11b3c4483a4bd2cf8",
+      "0339.jpg": "81ae761a20436912ee156b1708268ac747704b424777c0f381f9fefb6b3179f7",
+      "0342.jpg": "87f8f605a9b4f32767e9e4987d3e8c414d5149a78b690f550e52e49be9d5fd85",
+      "0345.jpg": "4d56a637ba5bd20e1d62d4c7a8cfd41c40425e5beda8b558539545399b26d63a",
+      "0350.jpg": "b5409acea5a5e50fe96ca941536a70b8b5cdf069c8986b3d5ceea5052b0daec6",
+      "0351.jpg": "e6b8b2ededb7348e54c00888fa4c1b7a7f7909b5f6d92c028ffc9c9cd8c6a096"
+    }
+  },
+  "matching": {
+    "shortlistedPairsPerPhoto": 8,
+    "attemptedCrossPairs": 80,
+    "verifiedCrossPairs": 56,
+    "strongestPairInliers": 1227
+  },
+  "savedModelReadback": {
+    "sqliteQuickCheck": "ok",
+    "colmapIsValid": true,
+    "registeredImages": 47,
+    "registeredOriginalVideoFrames": 37,
+    "registeredStills": 10,
+    "originalVideoPoints3D": 8884,
+    "hybridPoints3D": 10264,
+    "originalPointIdsRetained": 8841,
+    "originalPointShiftMedianModelUnits": 5.739563741175944e-09,
+    "originalPointShiftP95ModelUnits": 0.019207618457691263,
+    "originalPointShiftMaxModelUnits": 0.7557954662258114,
+    "maxOriginalCameraCenterDeltaModelUnits": 2.6272671962866384e-15,
+    "maxOriginalPoseMatrixDelta": 1.7763568394002505e-15,
+    "maxOriginalCameraCalibrationDelta": 0.0,
+    "meanReprojectionErrorPx": 0.51080872482247,
+    "stills": [
+      {
+        "image": "0321.jpg",
+        "observedPoints": 1090,
+        "observationCount": 1095,
+        "videoSharedTracks": 1062,
+        "videoFramesOnSharedTracks": 22,
+        "medianReprojectionErrorPx": 0.44518,
+        "p95ReprojectionErrorPx": 1.58205
+      },
+      {
+        "image": "0323.jpg",
+        "observedPoints": 546,
+        "observationCount": 547,
+        "videoSharedTracks": 285,
+        "videoFramesOnSharedTracks": 16,
+        "medianReprojectionErrorPx": 0.49454,
+        "p95ReprojectionErrorPx": 1.8366
+      },
+      {
+        "image": "0324.jpg",
+        "observedPoints": 443,
+        "observationCount": 443,
+        "videoSharedTracks": 226,
+        "videoFramesOnSharedTracks": 19,
+        "medianReprojectionErrorPx": 0.85874,
+        "p95ReprojectionErrorPx": 2.61552
+      },
+      {
+        "image": "0331.jpg",
+        "observedPoints": 740,
+        "observationCount": 741,
+        "videoSharedTracks": 736,
+        "videoFramesOnSharedTracks": 26,
+        "medianReprojectionErrorPx": 0.48511,
+        "p95ReprojectionErrorPx": 1.96188
+      },
+      {
+        "image": "0335.jpg",
+        "observedPoints": 603,
+        "observationCount": 604,
+        "videoSharedTracks": 593,
+        "videoFramesOnSharedTracks": 25,
+        "medianReprojectionErrorPx": 0.4691,
+        "p95ReprojectionErrorPx": 1.73873
+      },
+      {
+        "image": "0339.jpg",
+        "observedPoints": 576,
+        "observationCount": 576,
+        "videoSharedTracks": 561,
+        "videoFramesOnSharedTracks": 31,
+        "medianReprojectionErrorPx": 0.83557,
+        "p95ReprojectionErrorPx": 2.25157
+      },
+      {
+        "image": "0342.jpg",
+        "observedPoints": 368,
+        "observationCount": 369,
+        "videoSharedTracks": 126,
+        "videoFramesOnSharedTracks": 16,
+        "medianReprojectionErrorPx": 0.68485,
+        "p95ReprojectionErrorPx": 1.85306
+      },
+      {
+        "image": "0345.jpg",
+        "observedPoints": 445,
+        "observationCount": 445,
+        "videoSharedTracks": 310,
+        "videoFramesOnSharedTracks": 31,
+        "medianReprojectionErrorPx": 0.54144,
+        "p95ReprojectionErrorPx": 1.86026
+      },
+      {
+        "image": "0350.jpg",
+        "observedPoints": 240,
+        "observationCount": 241,
+        "videoSharedTracks": 87,
+        "videoFramesOnSharedTracks": 33,
+        "medianReprojectionErrorPx": 0.52053,
+        "p95ReprojectionErrorPx": 1.98038
+      },
+      {
+        "image": "0351.jpg",
+        "observedPoints": 187,
+        "observationCount": 187,
+        "videoSharedTracks": 63,
+        "videoFramesOnSharedTracks": 31,
+        "medianReprojectionErrorPx": 0.68134,
+        "p95ReprojectionErrorPx": 2.07428
+      }
+    ]
+  },
+  "outputs": {
+    "modelSha256": {
+      "cameras.bin": "d3ba1f28ffe45798f19e0e5e0d38c827f2301caa25b924a11991506533155c93",
+      "frames.bin": "fe55c3302f7d690a9017a673cc38b8e3c97031482b1b24ea41451238710f3661",
+      "images.bin": "18cd04d64cfafef484bf5356972e425a697db5c95c765fd0afee70493e9c7034",
+      "points3D.bin": "0dc2fe554e903126a8263b37df31080434c368e15b89ae58ad0bd571045a7d94",
+      "rigs.bin": "3f4d57bd686e26b64f2aceb0f944457bd8fa94a55270d66a23fe5f74bbee36c7"
+    },
+    "pointCloudPlySha256": "84c059d5c20dc089bb4f2a4a222cc7d05ba65374b2eaf2aa848fec6c7a0af422",
+    "verificationLogSha256": "43fbff75669413886df4c0613636dbe945ecb1ed1d5cb07f8e002b5d8cbad551",
+    "reproductionScriptSha256": "bf327cf15cbe6f633324e63008b582c4c8b5ba3162531d703c4d275e8a189542",
+    "independentReadbackScriptSha256": "dbd13e90ffa89f2d41ca62470d68899947967e8a0bd32d696a56a60a2630b29a"
+  },
+  "systemdResources": {
+    "cpuQuotaPercent": 80,
+    "memoryLimitMiB": 780,
+    "elapsedSeconds": 61.254,
+    "cpuSeconds": 42.375,
+    "peakMemoryMiB": 261.6
+  },
+  "georeferenced": false,
+  "denseSurfaceTested": false
+}
