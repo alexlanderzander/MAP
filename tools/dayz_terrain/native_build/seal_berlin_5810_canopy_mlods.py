@@ -18,13 +18,14 @@ def f32(value):
     return unpack('<f', pack('<f', value))[0]
 
 
-def roof_geometry_readback(path, slabs):
+def roof_geometry_readback(path, slabs, *, visuals=None):
     data = path.read_bytes()
     require(data[:4] == b'MLOD', f'Expected editable roof MLOD: {path.name}')
     cursor = 12
     lods = unpack_from('<I', data, 8)[0]
     checked_lods = {1e13: 'Geometry', 6e15: 'View Geometry', 7e15: 'Fire Geometry'}
     collision_groups = {}
+    close_visuals = []
     for _ in range(lods):
         code, _, _, npoints, nnormals, nfaces, _ = unpack_from('<4s6I', data, cursor)
         require(code == b'P3DM', f'Unsupported source LOD {path.name}')
@@ -62,6 +63,8 @@ def roof_geometry_readback(path, slabs):
         resolution = unpack_from('<f',data,cursor)[0]
         cursor += 4
         require(not isclose(resolution, 3e15, rel_tol=1e-7), 'A roof-only asset has a synthetic walking surface')
+        if visuals is not None and isclose(resolution, 1, rel_tol=1e-7):
+            close_visuals.append(sorted(tuple(sorted(points[i] for i in face)) for face in faces))
         for value, name in checked_lods.items():
             if isclose(resolution, value, rel_tol=1e-7):
                 require(name not in collision_groups, f'Duplicate roof LOD: {name}')
@@ -76,9 +79,15 @@ def roof_geometry_readback(path, slabs):
     require(collision_groups.keys() == set(checked_lods.values())
             and all(sorted(groups) == sorted(expected) for groups in collision_groups.values()),
             'MLOD collision changes a measured roof vertex or its explicit thickness')
-    return {'closedCollisionPrisms':len(expected), 'roofVertexCoordinatesExactInFloat32':True,
-            'modeledRoadwayAbsent':True, 'readbackLowestCollisionZ': min(p[2] for group in expected for p in group),
-            'checkedCollisionLods':list(collision_groups)}
+    result = {'closedCollisionPrisms':len(expected), 'roofVertexCoordinatesExactInFloat32':True,
+              'modeledRoadwayAbsent':True, 'readbackLowestCollisionZ': min(p[2] for group in expected for p in group),
+              'checkedCollisionLods':list(collision_groups)}
+    if visuals is not None:
+        triangles = sorted(tuple(sorted(tuple(f32(value) for value in mesh['vertices'][i]) for i in face))
+                           for mesh in visuals for face in mesh['faces'])
+        require(close_visuals == [triangles], 'MLOD visual faces do not match exact measured Float32 triangles')
+        result['verifiedVisualTriangles'] = len(triangles)
+    return result
 
 
 def seal(args):

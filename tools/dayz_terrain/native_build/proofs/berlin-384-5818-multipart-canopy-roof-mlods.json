@@ -1,0 +1,79 @@
+{
+  "clearance": {
+    "after": "measured_roof_overlap_above_modeled_walkable_floor_headroom",
+    "before": "material_solid_collision_review",
+    "neighborDoor": {
+      "blockedCentrelineM": 0.0,
+      "crossings": [
+        {
+          "blockedWidthM": 0.0,
+          "stationRelativeToThresholdM": -0.35
+        },
+        {
+          "blockedWidthM": 0.0,
+          "stationRelativeToThresholdM": 0.0
+        },
+        {
+          "blockedWidthM": 0.0,
+          "stationRelativeToThresholdM": 0.35
+        }
+      ],
+      "doorUtm": [
+        384480.4868,
+        5818318.388499999
+      ],
+      "doorWidthM": 1.35,
+      "maximumBlockedWidthM": 0.0,
+      "probeBodyHeightAboveThresholdM": 1.05
+    },
+    "neighborFloorHeadroomMnhn": 36.818,
+    "priorContactBottomMnhn": 33.32,
+    "priorMaximumCollisionStackM": 9.893,
+    "repairedMaximumCollisionStackM": 0.06000000013954576,
+    "repairedMinimumContactMnhn": 36.94,
+    "residualCollisionPlanM2": 1543.4132189855743,
+    "reviewedPairs": 383,
+    "roofContactAboveModeledHeadroomM": 0.12199999999999989,
+    "unrelatedMaterialPairsExact": 44
+  },
+  "effectivePlacementFileSha256": "e8227fb73b3072129fe7fa4c5141bd7aa5239c6c5801ae38bf691a8dd9423307",
+  "elevatedRoofInterfaceCollisionUnverified": true,
+  "format": "berlin-5818-multipart-measured-canopy-mlod-1",
+  "models": 713,
+  "nativeValidationPending": true,
+  "otherNorthernOverlapHoldsStillApply": true,
+  "placement": {
+    "importPlanSha256": "e9793404a1a15c78839e419fd7792aa71e70de747f2f5076264c6818ab674242",
+    "modelsTsvSha256": "ee0335f692f4f1d0f44689e900af35cab58fb9a988a2b1012995c51c17c22138",
+    "parentWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "provisionalLootBuildingsAfter": 608,
+    "provisionalLootBuildingsBefore": 609,
+    "removedProvisionalLootCandidate": "berlin_debe04yy50002bcd_floor_0001",
+    "removedSourceLootSlots": 5,
+    "unchangedPlacements": 713,
+    "unchangedProxyRetirements": 252
+  },
+  "priorMlodManifestSha256": "82814d52f3ea09907444fd3bef9b13bd957c3b126c36b1af1d6a210509b38e6e",
+  "repairedMlod": {
+    "checkedCollisionLods": [
+      "Geometry",
+      "View Geometry",
+      "Fire Geometry"
+    ],
+    "closedCollisionPrisms": 17,
+    "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002bcd.p3d",
+    "modeledRoadwayAbsent": true,
+    "officialId": "DEBE04YY50002bcD",
+    "priorSha256": "de6ece9c29a9f3d6c689639f8c39c7eae96497bd375711fd6f388d25b2b42831",
+    "readbackLowestCollisionZ": 3.120000123977661,
+    "roofVertexCoordinatesExactInFloat32": true,
+    "sealedSha256": "4ee60b57fdab00cd8ed0542d665423627cdfa52180ff74e3178d7fe2ecb96488",
+    "verifiedVisualTriangles": 24
+  },
+  "sealedMlodManifestSha256": "bee6ecf20053ff885916595e5c23c074d7dd4d8dd88905b5db02bff7d58ebf15",
+  "sealedMlodTileStateSha256": "f7c3f6f0baa5d12a84a11b7c6efa388d3c96753172d696224dd6f7aaa460a273",
+  "sourceClearanceReviewSha256": "cf41ccf1084ef1d8eb0bbd386a3d926d8f4e4e8979829355cae9a3d110157081",
+  "sourceGeometryProofSha256": "8f0643181da480ce05777aef3899a26c15d071fad6a954415bd342a7a7effbc5",
+  "tile": "LoD2_384_5818",
+  "unchangedMlods": 712
+}

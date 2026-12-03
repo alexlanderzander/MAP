@@ -54,7 +54,7 @@ def review_correction(args, source):
             'preservedSharedRoofDisposition': newer['resolvedClass']}
 
 
-def verify_plans(args, source):
+def verify_plans(args, canopy, removed_slots):
     pins = {}
     for name in ('import-plan.json', 'models.tsv'):
         pins[name] = file_sha256(args.plan / name)
@@ -70,14 +70,14 @@ def verify_plans(args, source):
         with (folder/'loot-candidates.tsv').open(newline='', encoding='utf-8') as file:
             old_and_new.append(list(csv.DictReader(file, delimiter='\t')))
     previous, corrected = old_and_new
-    own = [entry for entry in previous if entry['building_id'] == CANOPY]
-    require(len(own) == 1 and own[0]['id'] in source['canopyRepair']['falseGeneratedLootSlotIdsRemoved']
-            and corrected == [entry for entry in previous if entry['building_id'] != CANOPY],
+    own = [entry for entry in previous if entry['building_id'] == canopy]
+    require(len(own) == 1 and own[0]['id'] in removed_slots
+            and corrected == [entry for entry in previous if entry['building_id'] != canopy],
             'Only the removed canopy may lose a provisional model-plan loot representative')
     return {'parentWrpSha256': import_plan['source_wrp_sha256'], 'importPlanSha256': pins['import-plan.json'],
             'modelsTsvSha256': pins['models.tsv'], 'unchangedPlacements': 713, 'unchangedProxyRetirements': 252,
             'provisionalLootBuildingsBefore': len(previous), 'provisionalLootBuildingsAfter': len(corrected),
-            'removedSourceLootSlots': len(source['canopyRepair']['falseGeneratedLootSlotIdsRemoved']),
+            'removedSourceLootSlots': len(removed_slots),
             'removedProvisionalLootCandidate': own[0]['id']}
 
 
@@ -89,7 +89,7 @@ def seal(args):
             and source['canopyMetadataCorrectedPlacementFileSha256'] == file_sha256(args.geometry/'placements.json'),
             'Source canopy proof does not bind exact geometry and corrected placement metadata')
     review = review_correction(args, source)
-    placement = verify_plans(args, source)
+    placement = verify_plans(args, CANOPY, source['canopyRepair']['falseGeneratedLootSlotIdsRemoved'])
     geometry = next(row for row in read_json(geometry_path)['buildings'] if row['cityGmlId'] == CANOPY)
     original_manifest = args.prior/'manifest.json'
     old_manifest, patch_manifest = read_json(original_manifest), read_json(args.repaired/'manifest.json')
