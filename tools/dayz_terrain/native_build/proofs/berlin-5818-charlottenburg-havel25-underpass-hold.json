@@ -1,0 +1,99 @@
+{
+  "absolutePavementMeasurementsProvided": 0,
+  "capPortalStationsM": [
+    64.76811810402394,
+    136.54862892517116
+  ],
+  "coverageSha256": "56751643149ae9e9b701c318018cda727089ce3a8fb91d6de4c1326403cd4656",
+  "format": "berlin-5818-havel25-charlottenburg-lower-grade-intake-1",
+  "laneHoldAreasM2": {
+    "cm_fahrbahn.17137": 644.5066693540722,
+    "cm_fahrbahn.19933": 643.1414656468846
+  },
+  "lowerRoadMeshGenerated": false,
+  "matchedAbsoluteClearancePointCount": 0,
+  "nativeCompilerRun": false,
+  "nativeTerrainUnderLaneProjectionMnhn": [
+    34.073955600162016,
+    40.50678906855132
+  ],
+  "officialClearancePointCount": 6,
+  "officialObjectRegistryNumber": "05615-0010",
+  "officialTunnelId": "b_bauwerke.18505",
+  "openApproachCoverageM2": 536.4113302699479,
+  "portalRetainingWallsAwaitingLowerGrade": {
+    "DEBEATKB100008S5": {
+      "nativeTerrainMinMaxMNHN": [
+        34.054358772427385,
+        34.58969099203679
+      ],
+      "uncoveredProjectionM2": 8.916662460036633,
+      "wallTopAboveNativeTerrainM": [
+        1.3243090079632083,
+        1.8596412275726166
+      ]
+    },
+    "DEBEATKB100008SM": {
+      "nativeTerrainMinMaxMNHN": [
+        34.562805329999705,
+        35.49230117416493
+      ],
+      "uncoveredProjectionM2": 2.902724605142228,
+      "wallTopAboveNativeTerrainM": [
+        1.223698825835072,
+        2.153194670000296
+      ]
+    }
+  },
+  "roadAtTerrainOffsetClearanceChecks": {
+    "2.18": {
+      "candidateCenterlineBlockedLengthM": 49.995547343820505,
+      "carriagewayAreaBelowClearanceM2": {
+        "cm_fahrbahn.17137": 453.3338513191849,
+        "cm_fahrbahn.19933": 457.79253531780023
+      },
+      "nativeRoadwayOffsetM": 0.045,
+      "referenceClearanceM": 2.18,
+      "targetIsCaseStudyThreshold": true
+    },
+    "4.6": {
+      "candidateCenterlineBlockedLengthM": 71.78051082114719,
+      "carriagewayAreaBelowClearanceM2": {
+        "cm_fahrbahn.17137": 644.5066693540722,
+        "cm_fahrbahn.19933": 642.5542681344964
+      },
+      "nativeRoadwayOffsetM": 0.045,
+      "referenceClearanceM": 4.6,
+      "targetIsCaseStudyThreshold": true
+    }
+  },
+  "routeSurveyStationRangeM": [
+    49.76811810402394,
+    151.54862892517116
+  ],
+  "scope": "source_only_no_world_change",
+  "signedCityModelProjectedContacts": [],
+  "signedCityModelsScreenedForProjectedCollision": 713,
+  "sourceHoldOnly": true,
+  "sourceOnlyRoadHoldMaskSha256": "944a2a2113bf5a58ac73e78ebc705edc9a4a19f19b842a049f9cf7bf2f55ff73",
+  "sourceProofs": {
+    "charlottenburg-underpass-final.json": "faf70ff4d12f99ad219c5e4b6e6808100943068e6ff9c052de1b70a09fafdc4e",
+    "city-model-index.json": "fe236e3093e66f87c5f2af3c9822169a2d1701b8f2525fa4fc834659eb2b0a89",
+    "havel25BakedWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+    "havel25EditableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+    "havel25TerrainPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+    "manifest.json": "71faa83787db0f42ed770226d6e09a659d2d51af6c887bd7bb21238664807044",
+    "northCityPboSha256": "1070fb54a971799f5e63f56272ff932f08e7f13701969d2c6437a31d990712d4",
+    "northCityPhysicsReadbackSha256": {
+      "lod2_384_5818": "282fcc25656836b299c00d428ed87096d6d8db2fdcf2b611b8517f58f479d50a"
+    },
+    "package-acceptance-proof.json": "05ee37133fee741ad36c13b468fa9594ef1a2058cf8a0edffed6cb282d3591d6",
+    "proof.json": "37c80d0f21410102fa16744139121229d73a4d4efd0239d6812832df33cb8247",
+    "whole-world-ready.json": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa"
+  },
+  "surveySamplesCsvSha256": "6f159b2b585df9f797db9479e63d9ad3fbbcedab4ba9ebcb065d9bf0aaacc842",
+  "surveyedRouteLengthBelowSlabM": 71.78051082114719,
+  "surveyedSlabUndersideMnhn": 38.795,
+  "transverseSurveyRowCount": 210,
+  "worldModified": false
+}

@@ -1,0 +1,153 @@
+{
+  "crs": {
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::25833"
+    },
+    "type": "name"
+  },
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              384853.6763,
+              5818501.2111
+            ],
+            [
+              384843.4593,
+              5818526.0884
+            ],
+            [
+              384836.8718,
+              5818542.3774
+            ],
+            [
+              384832.02619094815,
+              5818554.570805475
+            ],
+            [
+              384833.835,
+              5818555.171
+            ],
+            [
+              384840.5129835306,
+              5818557.3868719
+            ],
+            [
+              384843.8238,
+              5818548.8318
+            ],
+            [
+              384848.3805,
+              5818537.8808
+            ],
+            [
+              384851.2273,
+              5818530.9314
+            ],
+            [
+              384856.1208,
+              5818518.8541
+            ],
+            [
+              384860.2161,
+              5818508.9943
+            ],
+            [
+              384866.39,
+              5818494.358
+            ],
+            [
+              384867.8645429299,
+              5818490.967594302
+            ],
+            [
+              384865.427,
+              5818490.154
+            ],
+            [
+              384859.30790171446,
+              5818488.111589408
+            ],
+            [
+              384853.6763,
+              5818501.2111
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "cm_fahrbahn.17137",
+      "properties": {
+        "preferredScope": "exclude_ground_draped_roadway_and_navigation_until_measured_lower_grade",
+        "reason": "absolute_lower_grade_unconfirmed_and_current_terrain_blocks_route",
+        "roadFeatureId": "cm_fahrbahn.17137",
+        "tunnelStructureId": "b_bauwerke.18505"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              384858.3011,
+              5818522.2476
+            ],
+            [
+              384844.4685,
+              5818557.2911
+            ],
+            [
+              384843.99688378733,
+              5818558.5428910265
+            ],
+            [
+              384847.469,
+              5818559.695
+            ],
+            [
+              384852.4489198824,
+              5818561.346694126
+            ],
+            [
+              384868.3884,
+              5818521.2949
+            ],
+            [
+              384879.4300375271,
+              5818494.8288607225
+            ],
+            [
+              384878.969,
+              5818494.675
+            ],
+            [
+              384872.198,
+              5818492.414
+            ],
+            [
+              384870.92102284706,
+              5818491.987775164
+            ],
+            [
+              384858.3011,
+              5818522.2476
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "cm_fahrbahn.19933",
+      "properties": {
+        "preferredScope": "exclude_ground_draped_roadway_and_navigation_until_measured_lower_grade",
+        "reason": "absolute_lower_grade_unconfirmed_and_current_terrain_blocks_route",
+        "roadFeatureId": "cm_fahrbahn.19933",
+        "tunnelStructureId": "b_bauwerke.18505"
+      },
+      "type": "Feature"
+    }
+  ],
+  "type": "FeatureCollection"
+}
