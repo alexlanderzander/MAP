@@ -1,0 +1,8 @@
+id,role,modeledFeature,eastM,northM,nhnM,imageMatchStatus
+R01,fit_candidate,main_roof_ridge_southwest_end,381889.887,5814433.465,53.729,pending
+R02,fit_candidate,main_roof_ridge_northeast_end,381904.034,5814444.374,53.729,pending
+R03,holdout_candidate,main_roof_far_south_corner,381890.334,5814429.23,51.127,pending
+R04,fit_candidate,lower_roof_ridge_southeast_end,381901.639,5814432.21,46.193,pending
+R05,fit_candidate,west_roof_ridge_far_northwest_end,381885.22,5814439.911,53.548,pending
+R06,holdout_candidate,north_roof_ridge_northwest_end,381899.393,5814450.492,53.795,pending
+R07,holdout_candidate,main_roof_far_east_corner,381908.226,5814443.049,51.139,pending
