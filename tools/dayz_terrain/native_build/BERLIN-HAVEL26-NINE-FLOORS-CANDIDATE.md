@@ -43,3 +43,30 @@ nice -n 19 ionice -c3 "$p/survival-input/.geo-venv/bin/python" -B "$code/verify_
   --previous-package-acceptance "$accepted/package-acceptance-proof.json" \
   --source "$out" --stage "$stage" --output "$out-compiler-stage-diagnostic-receipt.json"
 ```
+
+## Signiertes Diagnosepaket nach dem nativen Rücklesetest
+
+Die Paketvorprüfung vergleicht die bereitgestellten 26 Stadt-PBOs mit Havel-25 und den beiden geprüften Änderungen. Nach erfolgreicher nativer Kompilierung prüft das Skript die vollständige Rücklesezeile für 300.829 Objekte und 13.011 Modellpfade erneut. Es übernimmt die Stadt-PBOs bytegleich, signiert den neuen Terrain-PBO lokal und prüft das vollständige Diagnosepaket mit 27 Signaturen und 13.004 eigenen Modellen. Der Beleg kennzeichnet die ausstehende Kartenabnahme. Die Paketprüfung startet weder einen Compiler noch das Spiel.
+
+```bash
+p="$PWD/work/berlin-native"
+code="$p/MAP/tools/dayz_terrain/native_build"
+work="$p/test-prep/berlin-havel26-nine-floors-combined.eamwtV"
+base="$p/staging/berlin-havel-25-offline-acceptance.7CxhS3/accepted/package"
+args=(
+  --stage "$work/compile-input" --ready "$work/compiler-stage-diagnostic-receipt.json"
+  --combined "$work/combined-world/combined-candidate-proof.json" --base "$base"
+  --terrain "$p/staging/berlin-havelchaussee-native.GqbLZ9/world-base/terrain-assets"
+  --importer "$p/test-prep/berlin-ce-multi-build.GVI9bF/release-cache/release/riffy-berlin-city"
+  --dayzmake "$p/dayzmake-3.2.1/binary/dayzmake-v3.2.1-debian-trixie-x86_64/dayzmake"
+  --private-key "$BERLIN_SIGNING_PRIVATE_KEY" --public-key "$BERLIN_SIGNING_PUBLIC_KEY"
+  --mod "$base/release/@BerlinFull/mod.cpp" --output "$work/diagnostic-output"
+)
+geo="$p/survival-input/.geo-venv/bin/python"
+nice -n 19 ionice -c3 "$geo" -B "$code/package_havel26_nine_floor_diagnostic.py" --preflight "${args[@]}"
+# Nach dem erfolgreichen nativen Rücklesetest.
+nice -n 16 ionice -c3 "$geo" -B "$code/package_havel26_nine_floor_diagnostic.py" "${args[@]}" \
+  --native-readback-log "$work/native-bake.log"
+```
+
+Das lokale Diagnosepaket liegt unter `diagnostic-output/package/release/@BerlinFull`. Der zugehörige Beleg liegt unter `diagnostic-output/offline-diagnostic-package-proof.json`.
