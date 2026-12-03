@@ -3,6 +3,7 @@ set -euo pipefail
 shopt -s nullglob
 
 group=false
+batch=false
 if [[ $# == 1 ]]; then
     build=$(realpath -- "$1")
     asset=berlinfull.wrp
@@ -32,6 +33,13 @@ elif [[ $# == 3 && $1 == --city-group && $3 =~ ^lod2_[0-9]{3}_[0-9]{4}$ ]]; then
     source_magic=MLOD
     output_magic=ODOL
     group=true
+elif [[ $# == 2 && $1 == --city-batch ]]; then
+    build=$(realpath -- "$2")
+    asset='*.p3d'
+    source_magic=MLOD
+    output_magic=ODOL
+    group=true
+    batch=true
 elif [[ $# == 2 && $1 == --street-group ]]; then
     build=$(realpath -- "$2")
     asset='*.p3d'
@@ -41,7 +49,7 @@ elif [[ $# == 2 && $1 == --street-group ]]; then
     output_magic=ODOL
     group=true
 else
-    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n       %s --street-group STAGED_BERLIN_BUILD\n' "$0" "$0" "$0" "$0" "$0" >&2
+    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n       %s --city-batch STAGED_BERLIN_BUILD\n       %s --street-group STAGED_BERLIN_BUILD\n' "$0" "$0" "$0" "$0" "$0" "$0" >&2
     exit 2
 fi
 
@@ -61,12 +69,33 @@ if [[ ! -x "${launcher[0]}" || ! -x "$proton" || ! -s "$prefix/system.reg" || ! 
     printf 'Expected a staged Berlin build, a prepared Proton prefix and a new output file.\n' >&2
     exit 2
 fi
-if $group; then
-    sources=("$project/$source_folder/"*.p3d)
+output_root="$build/output"
+source_folders=()
+exe_inputs=()
+output_suffixes=()
+if $batch; then
+    shopt -s dotglob
+    previous_outputs=("$output_root"/*)
+    if [[ ! -d "$output_root" || -L "$output_root" || ${#previous_outputs[@]} -ne 0 ]]; then
+        printf 'Use an empty output directory for the city batch.\n' >&2
+        exit 2
+    fi
+    for folder in "$project/riffy/berlinfull/models/city/"*; do
+        tile=${folder##*/}
+        if [[ ! -d "$folder" || -L "$folder" || ! "$tile" =~ ^lod2_[0-9]{3}_[0-9]{4}$ ]]; then
+            printf 'Unexpected entry in the city batch: %s\n' "$folder" >&2
+            exit 2
+        fi
+        source_folders+=("${folder#"$project/"}")
+        exe_inputs+=("P:\\riffy\\berlinfull\\models\\city\\$tile")
+        output_suffixes+=("$tile")
+    done
 else
-    sources=("$project/$source_folder/$asset")
+    source_folders+=("$source_folder")
+    exe_inputs+=("$exe_input")
+    output_suffixes+=('')
 fi
-[[ ${#sources[@]} -gt 0 ]] || { printf 'The model group is empty.\n' >&2; exit 2; }
+[[ ${#source_folders[@]} -gt 0 ]] || { printf 'The city batch is empty.\n' >&2; exit 2; }
 sha256sum --strict --quiet --check "$build/inputs.sha256"
 declare -A pinned_inputs=()
 if $group; then
@@ -77,33 +106,58 @@ if $group; then
     done < "$build/inputs.sha256"
 fi
 outputs=()
-for source_asset in "${sources[@]}"; do
-    name=${source_asset##*/}
-    output="$build/output/$name"
-    if [[ ! -s "$source_asset" || -e "$output" || -L "$output" ||
-          $(head -c 4 -- "$source_asset") != "$source_magic" ]]; then
-        printf 'Expected a fresh output and valid source for %s.\n' "$name" >&2
-        exit 2
+for i in "${!source_folders[@]}"; do
+    source="$project/${source_folders[i]}"
+    destination="$output_root${output_suffixes[i]:+/}${output_suffixes[i]}"
+    if $batch; then
+        sources=("$source"/*)
+    elif $group; then
+        sources=("$source/"*.p3d)
+    else
+        sources=("$source/$asset")
     fi
-    if $group &&
-       [[ ! "$name" =~ ^[a-z0-9_]+\.p3d$ || -z ${pinned_inputs["$source_asset"]+present} ]]; then
-        printf 'Model group has an unpinned or noncanonical input %s.\n' "$name" >&2
-        exit 2
-    fi
-    outputs+=("$output")
+    [[ ${#sources[@]} -gt 0 ]] || { printf 'The model group is empty: %s\n' "$source" >&2; exit 2; }
+    for source_asset in "${sources[@]}"; do
+        name=${source_asset##*/}
+        output="$destination/$name"
+        if [[ ! -f "$source_asset" || ! -s "$source_asset" ||
+              -e "$output" || -L "$output" || $(head -c 4 -- "$source_asset") != "$source_magic" ]]; then
+            printf 'Expected a fresh output and valid source for %s.\n' "$name" >&2
+            exit 2
+        fi
+        if $group &&
+           [[ ! "$name" =~ ^[a-z0-9_]+\.p3d$ || -z ${pinned_inputs["$source_asset"]+present} ]]; then
+            printf 'Model group has an unpinned or noncanonical input %s.\n' "$name" >&2
+            exit 2
+        fi
+        if $batch && [[ -L "$source_asset" ]]; then
+            printf 'City batch input must be a regular file: %s\n' "$source_asset" >&2
+            exit 2
+        fi
+        outputs+=("$output")
+    done
 done
 ln -sfn -- "$build" "$prefix/dosdevices/z:"
 ln -sfn -- "$project" "$prefix/dosdevices/p:"
 
 native_status=$(mktemp "$build/binarize-native.XXXXXX")
-printf '%s\r\n' \
-    '@echo off' \
-    'cd /d P:\ || exit /b 2' \
-    'cd' \
-    "Z:\\Binarize\\binarize.exe -norecurse -always -maxProcesses=0 $exe_input Z:\\output $asset" \
-    'set "RIFFY_BUILD_EXIT=%errorlevel%"' \
-    ">Z:\\${native_status##*/} echo %RIFFY_BUILD_EXIT%" \
-    'exit /b %RIFFY_BUILD_EXIT%' > "$build/binarize-direct.cmd"
+{
+    printf '%s\r\n' '@echo off' 'cd /d P:\ || exit /b 2' 'cd'
+    for i in "${!exe_inputs[@]}"; do
+        target='Z:\output'
+        if $batch; then
+            tile=${output_suffixes[i]}
+            mkdir -- "$output_root/$tile"
+            target+="\\$tile"
+            printf '%s\r\n' "echo Binarizing $tile"
+        fi
+        printf '%s\r\n' \
+            "Z:\\Binarize\\binarize.exe -norecurse -always -maxProcesses=0 ${exe_inputs[i]} $target $asset" \
+            'set "RIFFY_BUILD_EXIT=%errorlevel%"' \
+            'if not "%RIFFY_BUILD_EXIT%"=="0" goto record_status'
+    done
+    printf '%s\r\n' ':record_status' ">Z:\\${native_status##*/} echo %RIFFY_BUILD_EXIT%" 'exit /b %RIFFY_BUILD_EXIT%'
+} > "$build/binarize-direct.cmd"
 
 cd -- "$project"
 status=0
@@ -137,7 +191,7 @@ for output in "${outputs[@]}"; do
         exit 1
     fi
 done
-sha256sum -- "${outputs[@]}" | tee "$build/output.sha256"
+printf '%s\0' "${outputs[@]}" | xargs -0 sha256sum -- | tee "$build/output.sha256"
 if (( status != 0 )); then
     printf 'Binarize returned %s. Verify the complete %s before using it.\n' "$status" "$output_magic" >&2
     exit "$status"

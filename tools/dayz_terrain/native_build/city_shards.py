@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 from package_catalog import BuildError, CITY, CITY_MODEL_INDEX_FORMAT, CITY_TILE, checked_file, read_json, require_new, write_json
@@ -88,20 +89,36 @@ def config(tile, prefix, models):
     )
 
 
-def stage_tile(tile, build, export_paths, work, dayzmake):
-    prefix = f"{CITY}/{tile}"
-    source = build / "project" / prefix
-    compiled = build / "output"
+@dataclass(frozen=True)
+class CompilerReceipt:
+    inputs: dict
+    outputs: dict
+    input_sha: str
+    output_sha: str
+    tool_sha: str
+
+
+def read_compiler_receipt(build, shared):
     inputs_receipt = build / "inputs.sha256"
     outputs_receipt = build / "output.sha256"
     if checked_file(build / "binarize-direct.exit").read_bytes() != b"0\n":
-        raise BuildError(f"Native compiler failed for {tile}: {build}")
+        raise BuildError(f"Native compiler failed: {build}")
+    if shared:
+        log = checked_file(build / "binarize-direct.log").read_text(encoding="utf-8").splitlines()
+        status = [line for line in log if line.startswith(("Proton exit:", "Windows compiler exit:"))]
+        if status != ["Proton exit: 0", "Windows compiler exit: 0"]:
+            raise BuildError(f"Native city batch is missing successful compiler and Proton statuses: {build}")
     inputs = observations(inputs_receipt)
     outputs = observations(outputs_receipt)
     tool = build / "Binarize" / "binarize.exe"
     if tool not in inputs:
         raise BuildError(f"Binarize executable is not pinned: {build}")
+    return CompilerReceipt(inputs, outputs, digest(inputs_receipt), digest(outputs_receipt), inputs[tool])
 
+
+def stage_tile(tile, source, compiled, receipt, export_paths, work, dayzmake):
+    prefix = f"{CITY}/{tile}"
+    inputs, outputs = receipt.inputs, receipt.outputs
     models, exports = export_models(tile, prefix, export_paths)
     names = {f"{name}.p3d" for name in models}
     if {file.name for file in source.iterdir()} != names:
@@ -137,32 +154,60 @@ def stage_tile(tile, build, export_paths, work, dayzmake):
     check_magic(config_bin, b"\0raP")
     return {
         "tile": tile, "package": package, "models": files, "exports": exports,
-        "inputsManifestSha256": digest(inputs_receipt), "outputsManifestSha256": digest(outputs_receipt),
-        "binarizeSha256": inputs[tool], "configSourceSha256": digest(cpp), "configSha256": digest(config_bin),
+        "inputsManifestSha256": receipt.input_sha, "outputsManifestSha256": receipt.output_sha,
+        "binarizeSha256": receipt.tool_sha, "configSourceSha256": digest(cpp), "configSha256": digest(config_bin),
+    }
+
+
+def shared_compiler_receipts(build, tiles):
+    source = build / "project" / CITY
+    compiled = build / "output"
+    names = set(tiles)
+    for path in (source, compiled):
+        entries = list(path.iterdir())
+        if {entry.name for entry in entries} != names or any(entry.is_symlink() or not entry.is_dir() for entry in entries):
+            raise BuildError(f"City batch tile directories differ from its declared tiles: {path}")
+    receipt = read_compiler_receipt(build, shared=True)
+    by_tile = {tile: {} for tile in tiles}
+    for path, digest_value in receipt.outputs.items():
+        if path.parent.parent != compiled or path.parent.name not in by_tile:
+            raise BuildError(f"Compiled model outside the declared city batch: {path}")
+        by_tile[path.parent.name][path] = digest_value
+    return {
+        tile: CompilerReceipt(receipt.inputs, outputs, receipt.input_sha, receipt.output_sha, receipt.tool_sha)
+        for tile, outputs in by_tile.items()
     }
 
 
 def stage_batch(batch, output, dayzmake, max_tiles):
+    plan = read_json(batch)
+    shared = resolve(batch.parent, plan["build"]) if "build" in plan else None
     ordered = {}
-    for row in read_json(batch)["tiles"]:
+    for row in plan["tiles"]:
         tile = row["tile"]
         if not CITY_TILE.fullmatch(tile) or tile in ordered or not row["exports"]:
             raise BuildError(f"Invalid or duplicate tile in {batch}: {tile}")
+        if ("build" in row) == (shared is not None):
+            raise BuildError(f"Use one batch compiler directory or one per tile: {tile}")
         ordered[tile] = row
     if not 0 < len(ordered) <= max_tiles:
         raise BuildError(f"Expected 1 to {max_tiles} tiles; found {len(ordered)}")
     require_new(output)
+    receipts = shared_compiler_receipts(shared, ordered) if shared is not None else {}
 
     with tempfile.TemporaryDirectory(prefix=".city-shards-", dir=output.parent) as temp:
         work = Path(temp) / "stage"
         work.mkdir()
-        tiles = [
-            stage_tile(
-                tile, resolve(batch.parent, row["build"]),
-                [resolve(batch.parent, path) for path in row["exports"]], work, dayzmake,
-            )
-            for tile, row in sorted(ordered.items())
-        ]
+        tiles = []
+        for tile, row in sorted(ordered.items()):
+            if shared is not None:
+                build, compiled, receipt = shared, shared / "output" / tile, receipts[tile]
+            else:
+                build = resolve(batch.parent, row["build"])
+                compiled, receipt = build / "output", read_compiler_receipt(build, shared=False)
+            source = build / "project" / CITY / tile
+            exports = [resolve(batch.parent, path) for path in row["exports"]]
+            tiles.append(stage_tile(tile, source, compiled, receipt, exports, work, dayzmake))
         write_json(work / "city-packages.json", {"packages": [tile["package"] for tile in tiles]})
         write_json(work / "city-model-index.json", {"format": CITY_MODEL_INDEX_FORMAT, "tiles": tiles})
         require_new(output)

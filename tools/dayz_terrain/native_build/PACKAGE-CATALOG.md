@@ -63,6 +63,17 @@ Lege die von `city-validated/compiled/city/` erzeugten Kachelordner unter `compi
 
 Der Kachelbau gleicht MLOD-Exporte, Eingabe-Hashliste, erfolgreichen Compilerstatus und ODOL-v56-Ausgaben ab. Der Modellindex bindet den Compiler-Hash, die Hashlisten, die Modellpfade und die Konfiguration an jedes Paket. Die Quelle einer statischen Kachel enthält ausschließlich die erklärten P3Ds. Für Türen mit eigenem `model.cfg` und `CfgVehicles` braucht die Paketstufe einen separaten Konfigurationspfad, der diese Eingaben vollständig übernimmt und mitprüft.
 
+Mehrere fertig exportierte Kacheln können dieselbe Proton-Sitzung und dieselbe Compiler-Hashliste verwenden. Binarize arbeitet die Kacheln nacheinander unter ihren späteren Paketpfaden ab und schreibt je ein Ausgabeverzeichnis. Das Staging stoppt bei geänderten Modelldateien, wiederholt verwendeten Namen, zusätzlichen Ausgaben oder einem fehlgeschlagenen Windows-Compiler. `COMPILER_SEED` enthält die vorhandenen Ordner `Binarize` und `compat` mit einem vorbereiteten isolierten Prefix.
+
+```bash
+native=tools/dayz_terrain/native_build
+python3 "$native/stage_city_batch.py" "$MLOD_ROOT" "$COMPILER_SEED" "$BUILD" LoD2_371_5809 LoD2_371_5812
+bash "$native/binarize-linux.sh" --city-batch "$BUILD"
+python3 "$native/city_shards.py" "$BUILD/batch.json" "$SHARDS" --dayzmake "$DAYZMAKE"
+```
+
+Der erste gemeinsame Compilerlauf verarbeitete acht Kacheln mit 854 Modellen, 500 Roadway-Ebenen und drei exakten Kollisions-LODs pro Modell. Der Rücklesetest bestätigte die Kollisionsflächen. Die acht PBOs wurden lokal signiert und anhand von 862 nativen Dateien einschließlich Konfigurationen verifiziert. [Compiler- und Paketprüfsummen](proofs/berlin-first-eight-native-shards.json)
+
 Für `lod2_389_5818` am Potsdamer Platz wurden zwei vorhandene native ODOL-v56-Modelle und ihre binäre Konfiguration als einzelnes PBO mit einem lokalen Testschlüssel signiert. Präfix, Signatur und alle drei Dateiinhalte wurden gegen den Index geprüft. Der PBO-SHA-256 lautet `c3ba7b69b7c1511d80ff8ef520066dc420c53f740ed3cdc95bd697cc835640ec`. Der Versuch deckt Verpackung und Prüfkette ab. Die vollständige Kachel benötigt den nativen Compilerlauf für ihre übrigen Modelle und die zugehörige WRP. Danach folgen die DayZ-Prüfung mit CE und Navigation und der Windows-Spieltest.
 
 Der nachfolgende vollständige Compilerlauf für `lod2_389_5818` meldete sowohl unter Windows als auch in Proton den Status 0. Die unabhängige Kollisionsprüfung bestand für 539 Modelle. Bei 315 davon stimmte auch die vorhandene Roadway-Ebene mit dem Quellmodell überein. Das separate Kachel-PBO und seine Testsignatur wurden geprüft. Alle 540 Einträge einschließlich der binären Konfiguration passen zum verwendeten Modellindex. Der Archiv-SHA-256 lautet `3f7da60bc02529f517ae6dbf7828f35f68733599f839d3ce15955e9bcf9a0c76`. Der Nachweis gilt für dieses Kachelpaket. [Prüfsummen und Dateizahlen](proofs/potsdamer-city-tile.json)

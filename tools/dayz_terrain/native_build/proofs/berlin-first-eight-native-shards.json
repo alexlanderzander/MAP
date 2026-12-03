@@ -1,0 +1,43 @@
+{
+  "archivesSha256": {
+    "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+    "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+    "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+    "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+    "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+    "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+    "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+    "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024"
+  },
+  "cityModelIndexSha256": "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+  "compilerInputsSha256": "85d34427918da7b9614d1a1d665573243469521ce542a8976f01e6c14a37ebff",
+  "compilerOutputsSha256": "56cbb31f47892c63da6be7e67139161fcec11980ab2d2113b8ada44e2fa628e3",
+  "exactPboMembersVerified": 862,
+  "format": "berlin-first-eight-native-shards-1",
+  "physicsReadbackSha256": {
+    "lod2_371_5809": "c0a9a2a8936950f42be5ddf466710ae1ab91df7b94ee9b3d303135a7e254be3e",
+    "lod2_371_5812": "bda83676b14a5d6a67c35a8bc470f99faeb5956fe98845e7417f9d811ed72e2f",
+    "lod2_371_5813": "f2f32e4aa124f11e841ed2cbfe190830bf46c83f321e4dd78c9ffabc7dc47411",
+    "lod2_371_5814": "2e9f56613e3d0608dd431239c829cb761f59a02a0a066c03c75323ee1fc497b3",
+    "lod2_372_5805": "4f6d9b84e1498442c493ea4199748dd07bac69d4812ddfae3e99fa9accfbfb62",
+    "lod2_372_5806": "112d32bc50532535abc2f8e563f93ef558e47b956dd1ed3db759403ed4dbe95b",
+    "lod2_372_5807": "ad05eda33ac6be14d273ec73c2f4fed4d5d10aad3e5ff1f96e4928d9a99a2f89",
+    "lod2_372_5808": "d4012128cd8034ffbdfd151101b29c52e10b66cf92cd26194491e64647e01cdb"
+  },
+  "protonExit": 0,
+  "roadwayModels": 500,
+  "scope": "standalone signed LoD2 shards; world placement and DayZ gameplay pending",
+  "signatureVerifiedWithFixtureKey": true,
+  "tileModelCounts": {
+    "lod2_371_5809": 21,
+    "lod2_371_5812": 298,
+    "lod2_371_5813": 142,
+    "lod2_371_5814": 61,
+    "lod2_372_5805": 128,
+    "lod2_372_5806": 106,
+    "lod2_372_5807": 2,
+    "lod2_372_5808": 96
+  },
+  "verifiedNativeModelCount": 854,
+  "windowsCompilerExit": 0
+}

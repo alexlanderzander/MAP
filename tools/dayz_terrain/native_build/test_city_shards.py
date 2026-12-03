@@ -85,6 +85,57 @@ class CityShardsTest(unittest.TestCase):
         stage_batch(self.batch, repeated, self.tool, 2)
         self.assertEqual(receipt.read_bytes(), (repeated / receipt.name).read_bytes())
 
+    def shared_town(self):
+        build = self.root / "shared"
+        tool = build / "Binarize/binarize.exe"
+        tool.parent.mkdir(parents=True)
+        tool.write_bytes(b"compiler fixture")
+        inputs = [tool]
+        outputs, tiles = [], []
+        for tile, name in (("lod2_389_5818", "berlin_first"), ("lod2_390_5818", "berlin_second")):
+            row = self.town(tile, name)
+            individual = Path(row.pop("build"))
+            asset = f"{name}.p3d"
+            source = build / "project" / CITY / tile / asset
+            native = build / "output" / tile / asset
+            source.parent.mkdir(parents=True)
+            native.parent.mkdir(parents=True)
+            source.write_bytes((individual / "project" / CITY / tile / asset).read_bytes())
+            native.write_bytes((individual / "output" / asset).read_bytes())
+            inputs.append(source)
+            outputs.append(native)
+            tiles.append(row)
+        for label, paths in (("inputs", inputs), ("output", outputs)):
+            (build / f"{label}.sha256").write_text("".join(f"{digest(path)}  {path}\n" for path in paths))
+        (build / "binarize-direct.exit").write_bytes(b"0\n")
+        (build / "binarize-direct.log").write_text("Proton exit: 0\nWindows compiler exit: 0\n")
+        write_json(self.batch, {"build": str(build), "tiles": tiles})
+        return build
+
+    @unittest.skipUnless(os.environ.get("BERLIN_TEST_DAYZMAKE"), "needs the local dayzmake tool")
+    def test_multi_tile_shared_build_preserves_canonical_paths(self):
+        build = self.shared_town()
+        self.assertEqual(stage_batch(self.batch, self.stage, self.tool, 2), 2)
+        tiles = read_json(self.stage / "city-model-index.json")["tiles"]
+        self.assertEqual({row["outputsManifestSha256"] for row in tiles}, {digest(build / "output.sha256")})
+        self.assertEqual([row["models"][0]["path"] for row in tiles], [
+            f"{CITY}/lod2_389_5818/berlin_first.p3d", f"{CITY}/lod2_390_5818/berlin_second.p3d",
+        ])
+
+    def test_shared_build_rejects_nonzero_windows_status_and_extra_model(self):
+        build = self.shared_town()
+        log = build / "binarize-direct.log"
+        good = log.read_text()
+        log.write_text(good.replace("compiler exit: 0", "compiler exit: 247"))
+        with self.assertRaisesRegex(BuildError, "missing successful compiler"):
+            stage_batch(self.batch, self.stage, self.tool, 2)
+        log.write_text(good)
+        extra = build / "output/lod2_389_5818/berlin_unlisted.p3d"
+        extra.write_bytes(ODOL + b"unlisted")
+        with self.assertRaisesRegex(BuildError, "output differs from the exported model set"):
+            stage_batch(self.batch, self.stage, self.tool, 2)
+        self.assertFalse(self.stage.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
