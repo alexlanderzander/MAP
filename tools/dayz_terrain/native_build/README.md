@@ -115,6 +115,14 @@ python3 "$native/reconcile_reviewed_city_mission.py" \
   "$SIGNED_PARENT_MISSION" "$REVIEWED_MISSION" --retain-object 33843159 --retain-object 33843493
 ```
 
+Für die signierte Satellitenvariante bindet `bind_reviewed_city_mission.py` das geprüfte Missions-Overlay an die aktuelle Terrain-PBO-Prüfsumme. Es prüft die Paketsignatur und übernimmt die bereinigten Lootgruppen, die Fahrzeugposition und den Navigations-Prüfplan. Der Terrain-Bezeichner in `init.c` dient der Zuordnung im Spielprotokoll.
+
+```bash
+python3 "$native/bind_reviewed_city_mission.py" --original-package "$REVIEWED_PACKAGE" \
+  --satellite-package "$SATELLITE_TEST_PACKAGE" --baseline-mission "$SIGNED_PARENT_MISSION" \
+  --reconciled-mission "$REVIEWED_MISSION" --dayzmake "$DAYZMAKE" --output "$SATELLITE_TEST_MISSION"
+```
+
 ## Terrain-Builder-Import
 
 Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.
