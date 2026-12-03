@@ -319,6 +319,8 @@ dependencies = [
  "anyhow",
  "csv",
  "dayzmake-core",
+ "lzokay-native",
+ "memchr",
  "roxmltree",
  "serde",
  "serde_json",

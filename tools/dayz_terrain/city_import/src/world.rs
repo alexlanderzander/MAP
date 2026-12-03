@@ -7,6 +7,8 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{BufWriter, Read, Write};
 use std::path::Path;
 
+mod physical;
+
 const GRID: usize = 4096;
 const CELL: f64 = 12.0;
 const TERRAIN_OFFSET: usize = 24;
@@ -435,6 +437,15 @@ pub fn check_bake(source: &Path, compiled: &Path, full: bool) -> Result<()> {
     } else {
         println!("{count} native object IDs and positions match the source WRP");
     }
+    Ok(())
+}
+
+pub fn check_physical_bake(source: &Path, compiled: &Path) -> Result<()> {
+    let terrain = Terrain::read(source)?;
+    let world = fs::read(compiled)?;
+    let (objects, models) = compare_baked_world(&terrain, &world, true, true)?;
+    let (heights, material_cells, materials) = physical::check_terrain(&terrain, &world)?;
+    println!("{heights} native elevations, {material_cells} material cells, {materials} ordered terrain materials, {objects} object IDs/transforms and {models} indexed model paths match the source WRP");
     Ok(())
 }
 

@@ -79,6 +79,10 @@ Mit `--city-group BUILD lod2_389_5818` kompiliert ein Aufruf alle P3D-Modelle de
 
 Der gestartete Windows-Batch protokolliert den Rückgabewert des Compilers zusätzlich zum Rückgabewert von Proton. Ein vollständiger Potsdamer Kachelversuch schrieb alle 539 Ausgabedateien, endete aber über Proton mit Status 247. Zwei separat kompilierte Modelle aus derselben Kachel lieferten anschließend beide Rückgabewerte als 0 und waren bytegleich mit den entsprechenden Ausgaben des ersten Versuchs. Die Statusprüfung und die unabhängige Prüfung der vollständigen Geometrie bleiben für den Paketbau erforderlich.
 
+Für eine native Berlin-WRP vergleicht `riffy-berlin-city check-bake QUELLE.wrp NATIV.wrp --physical` die Binarize-Ausgabe mit der editierbaren Quelle. Geprüft werden das Kartenraster, sämtliche 16.777.216 Höhenwerte, die Materialpalette, alle 1.048.576 Materialzellen sowie sämtliche Objekt-IDs, Transformationen und indizierten Modellpfade. Die Höhenwerte werden aus dem vollständigen LZO-Datenblock gelesen. Die beiden Werte jedes Materialblatts gelten für zwei benachbarte X-Zellen.
+
+Laufen zwei unabhängige Durchläufe mit exakt gleichen Eingaben im Windows-Compiler erfolgreich bis zum Ende und beendet Proton beide mit Status 247, kann `assemble_staged_city_world.py --confirm-native-finish ZWEITER_BUILD` ein signiertes Offline-Diagnosepaket erzeugen. Das setzt den gespeicherten Windows-Exitmarker 0 und eine vollständige Geometrieprüfung für beide Ausgaben voraus. `diagnostic-compiler-recovery.json` hält beide Ausgabedatei-Prüfsummen und den Proton-Status fest. Zur Freigabe gehört die Abnahme des vollständigen Kartenstands in DayZ.
+
 Für den geprüften Potsdamer Stand behielt der Importer alle umliegenden Rasterwerte, ersetzte einen überlappenden Platzhalter und setzte das amtliche Hausmodell und den vermessenen Brückenkörper nativ in die Welt. Die kompilierte WRP bewahrte alle 288.498 Objekt-IDs und Positionen. Der [Paketkatalog](PACKAGE-CATALOG.md) bestätigte 42 eigene Modellpfade in zwei signierten PBOs. Der Server prüft die tatsächliche Gebäudeklasse und die Auflageflächen separat.
 ### Geprüfte Stadtplatzierungen in die WRP übernehmen
 

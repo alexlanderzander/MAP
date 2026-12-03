@@ -7,7 +7,7 @@ import sqlite3
 import subprocess
 from tempfile import TemporaryDirectory
 
-from city_shards import observations
+from city_shards import SHA_ROW, observations
 from package_catalog import (
     CITY, CITY_MODEL_INDEX_FORMAT, CITY_TILE, HASH, ROOT, TERRAIN, BuildError,
     checked_file, compiled_tree, create_manifest, file_sha256, pack, read_json,
@@ -19,14 +19,56 @@ def copy_tree(source, destination):
     subprocess.run(["cp", "-a", "--reflink=auto", "--", source, destination], check=True)
 
 
-def verify_compiler(build, wrp):
+def verify_compiler(build, wrp, *, confirm_native_exit=False):
     log = checked_file(build / "binarize-direct.log").read_text(encoding="utf-8").splitlines()
     statuses = [line for line in log if line.startswith(("Proton exit:", "Windows compiler exit:"))]
-    if (statuses != ["Proton exit: 0", "Windows compiler exit: 0"]
-            or checked_file(build / "binarize-direct.exit").read_bytes() != b"0\n"):
+    proton = 247 if confirm_native_exit else 0
+    if (statuses != [f"Proton exit: {proton}", "Windows compiler exit: 0"]
+            or checked_file(build / "binarize-direct.exit").read_bytes() != f"{proton}\n".encode()):
         raise BuildError(f"Native world compiler did not succeed: {build}")
-    if set(observations(build / "output.sha256")) != {wrp}:
+    if confirm_native_exit:
+        markers = list(build.glob("binarize-native.*"))
+        if len(markers) != 1 or checked_file(markers[0]).read_bytes() != b"0\r\n":
+            raise BuildError(f"No independent Windows compiler completion marker: {build}")
+    outputs = observations(build / "output.sha256")
+    if set(outputs) != {wrp}:
         raise BuildError("World compiler must supply exactly the staged Berlin WRP")
+    return outputs[wrp]
+
+
+def compiler_inputs(build):
+    entries = {}
+    for line in checked_file(build / "inputs.sha256").read_text(encoding="utf-8").splitlines():
+        row = SHA_ROW.fullmatch(line)
+        if row is None:
+            raise BuildError(f"Malformed compiler input receipt: {build}")
+        digest, name = row.groups()
+        relative = Path(name).relative_to(build)
+        if ".." in relative.parts or relative in entries:
+            raise BuildError(f"Repeated or noncanonical compiler input: {name}")
+        entries[relative] = digest
+    return entries
+
+
+def confirm_world_build(build, confirmation, wrp, editable, importer):
+    alternate = confirmation / "output" / "berlinfull.wrp"
+    expected_inputs = compiler_inputs(build)
+    if (build == confirmation or wrp.samefile(alternate) or not expected_inputs
+            or expected_inputs != compiler_inputs(confirmation)
+            or expected_inputs.get(Path("project") / ROOT / "berlinfull.wrp") != file_sha256(editable)):
+        raise BuildError("Diagnostic recovery requires two distinct outputs with the same sealed compiler inputs")
+    digests = [verify_compiler(item, candidate, confirm_native_exit=True)
+               for item, candidate in ((build, wrp), (confirmation, alternate))]
+    physical = subprocess.check_output(
+        [importer, "check-bake", editable, alternate, "--physical"], text=True,
+    ).strip()
+    return {
+        "diagnostic_only": True,
+        "proton_exit": 247,
+        "windows_compiler_exit": 0,
+        "wrp_sha256_by_attempt": digests,
+        "confirmed_alternate_physical_readback": physical,
+    }
 
 
 def city_dependencies(artifacts, world):
@@ -80,15 +122,26 @@ def assemble(args):
     world = read_json(artifacts / "verified-world.json")
     if file_sha256(editable) != world["editableWrpSha256"]:
         raise BuildError("Editable WRP changed after staging")
-    verify_compiler(build, wrp)
+    recovery = None
+    if args.confirm_native_finish is None:
+        verify_compiler(build, wrp)
+    else:
+        recovery = confirm_world_build(
+            build, args.confirm_native_finish.resolve(strict=True), wrp, editable, args.importer,
+        )
     packages, receipts, reuse, hashes = city_dependencies(artifacts, world)
 
     with TemporaryDirectory(prefix="berlin-world-", dir=target.parent) as temp:
         output = Path(temp) / "build"
         compiled = output / "compiled"
         (compiled / "city").mkdir(parents=True)
-        with (output / "check-bake.log").open("x", encoding="utf-8") as report:
-            subprocess.run([args.importer, "check-bake", editable, wrp, "--full"], check=True, stdout=report)
+        bake_mode = "--physical" if recovery else "--full"
+        readback = subprocess.check_output([args.importer, "check-bake", editable, wrp, bake_mode], text=True)
+        (output / "check-bake.log").write_text(readback, encoding="utf-8")
+        if recovery is not None:
+            if recovery["confirmed_alternate_physical_readback"] != readback.strip():
+                raise BuildError("The two compiler attempts disagree about the source geometry")
+            write_json(output / "diagnostic-compiler-recovery.json", recovery)
         world_models = output / "world-models.txt"
         subprocess.run([args.importer, "world-models", editable, world_models], check=True)
         if file_sha256(world_models) != file_sha256(checked_file(build / "world-models.txt")):
@@ -109,6 +162,8 @@ def assemble(args):
         if (proof["wrp_sha256"] != file_sha256(wrp)
                 or any(proof["archives_sha256"][name] != digest for name, digest in hashes.items())):
             raise BuildError("Verified release differs from its native WRP or city shards")
+        if recovery is not None:
+            proof["native_compiler_recovery"] = recovery
         write_json(output / "package-proof.json", proof)
         require_new(target)
         output.rename(target)
@@ -120,6 +175,8 @@ def main():
         parser.add_argument(name, type=Path)
     for flag in ("importer", "dayzmake", "private-key", "public-key", "mod"):
         parser.add_argument("--" + flag, type=Path, required=True)
+    parser.add_argument("--confirm-native-finish", type=Path, metavar="SECOND_BUILD",
+                        help="assemble a diagnostic package using two independently completed Windows builds after Proton exit 247")
     args = parser.parse_args()
     try:
         assemble(args)

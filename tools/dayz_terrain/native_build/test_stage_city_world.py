@@ -6,6 +6,9 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+from assemble_staged_city_world import verify_compiler
+from package_catalog import BuildError
+
 
 SCRIPT = Path(__file__).with_name("stage_city_world.sh")
 
@@ -22,6 +25,26 @@ def write(path, data):
 
 def json_file(path, data):
     return write(path, json.dumps(data).encode())
+
+
+class CompilerCompletion(unittest.TestCase):
+    def test_proton_failure_requires_an_explicit_native_marker(self):
+        with TemporaryDirectory() as work:
+            build = Path(work)
+            wrp = write(build / "output" / "berlinfull.wrp", b"OPRW")
+            write(build / "output.sha256", f"{sha(wrp)}  {wrp}\n".encode())
+            write(build / "binarize-direct.log", b"Proton exit: 247\nWindows compiler exit: 0\n")
+            write(build / "binarize-direct.exit", b"247\n")
+            marker = build / "binarize-native.test"
+            with self.assertRaisesRegex(BuildError, "compiler did not succeed"):
+                verify_compiler(build, wrp)
+            with self.assertRaisesRegex(BuildError, "completion marker"):
+                verify_compiler(build, wrp, confirm_native_exit=True)
+            write(marker, b"1\r\n")
+            with self.assertRaisesRegex(BuildError, "completion marker"):
+                verify_compiler(build, wrp, confirm_native_exit=True)
+            write(marker, b"0\r\n")
+            self.assertEqual(verify_compiler(build, wrp, confirm_native_exit=True), sha(wrp))
 
 
 class CityWorldStage(unittest.TestCase):
