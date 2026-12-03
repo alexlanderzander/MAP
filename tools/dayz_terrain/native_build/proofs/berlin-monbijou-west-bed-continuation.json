@@ -1,0 +1,95 @@
+{
+  "format": "riffy-berlin-monbijou-west-continuation-proof-1",
+  "scope": "One unplaced source strip. No native world read, write, compilation, signing or game execution.",
+  "officialSource": {
+    "officialWaterFeature": "e_gew_gewaesser_fl.100",
+    "officialWaterId": "582",
+    "officialAttribution": "© Geoportal Berlin",
+    "officialLicense": "https://www.govdata.de/dl-de/zero-2-0",
+    "officialService": "https://gdi.berlin.de/services/wfs/gewaesserkarte",
+    "verifiedHydrologySha256": "b7c67257698ebf66a1224b825b4045dbcbe2156929cb718237aa4d54a48dffcc",
+    "originalFeatureBytesOffset": 3574006,
+    "originalFeatureByteCount": 702753,
+    "originalFeatureSha256": "a6f3c343ae5959561248bd8e00bf572221fa61e8b4e548ceae3ad3ccb436ceaa",
+    "westernClipBoundsEpsg25833": [
+      391076.0,
+      5820280.0,
+      391085.0,
+      5820390.0
+    ],
+    "waterFootprintGridM": 0.00390625
+  },
+  "coordinateSpace": {
+    "crs": "EPSG:25833",
+    "subtractEastNorth": [
+      368000,
+      5796000
+    ],
+    "horizontalScale": 1,
+    "seamDayzZ": [
+      24318.90625,
+      24359.3671875
+    ],
+    "scaleChanges": 0
+  },
+  "sealedExistingWindowSeam": {
+    "x": 23085.0,
+    "matchedLengthM": 40.4609375,
+    "matchedSegments": 9,
+    "maxHeightResidualM": 0.0
+  },
+  "westCorridor": {
+    "spanM": 9.0,
+    "bedAreaM2": 360.37317657470703,
+    "modeledCoreAreaM2": 82.6248824223876,
+    "distanceToChartedBridgeM": 91.00434597733204,
+    "reusedCells": [
+      [
+        1923,
+        2026
+      ],
+      [
+        1923,
+        2027
+      ],
+      [
+        1923,
+        2028
+      ],
+      [
+        1923,
+        2029
+      ]
+    ],
+    "newCells": [
+      {
+        "columnSouthRow": [
+          1923,
+          2030
+        ],
+        "stripWaterAreaM2": 3.1852798461914062,
+        "preserveMappedDryM2": 140.8147201538086
+      }
+    ],
+    "remainingFarWestTerminalX": 23076.0,
+    "remainingFarWestTerminalM": 39.37109375
+  },
+  "readback": {
+    "boundaryEqualsOldPrecisionOfficialSource": true,
+    "exactSeamSegments": 9,
+    "seamHeightMaxAbsErrorM": 0,
+    "areaOutsideSnappedOfficialSourceM2": 0.0,
+    "areaOutsideUnsnappedOfficialSourceM2": 0.010184794523642224,
+    "minimumTriangleAreaM2": 1.5331649780273438,
+    "minimumAbsoluteFloat32TriangleAreaM2": 1.5331649780273438,
+    "allTrianglesPositiveAfterFloat32": true,
+    "rawBoundaryWithinPrecisionM": 0.0018579181825053525,
+    "retainedOpeningCellsWaterAreaM2": 357.1878967285156
+  },
+  "sourcePath": "DataSources/monbijou-west-bed-continuation.json",
+  "sourceSha256": "1e90079930e36943e1d087c9d18435c9f227ac81dc256fb7161ef216103aacb5",
+  "constraintSha256": "686284335c1435c047ef32ce9dcd2f0220f85df1133ad9177856d8d37cd0a82f",
+  "westRepeatByteIdentical": true,
+  "eastRegressionByteIdentical": true,
+  "unitTestsPassed": 14
+}
