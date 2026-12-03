@@ -1,0 +1,277 @@
+{
+  "auditSha256": "3fd4debf407787426e22ba8b73534eedeff5c9e3d907c8ff4137019e068e476c",
+  "axis": {
+    "bbox": [
+      389220.67924855,
+      5818382.15926517,
+      389296.08549855,
+      5818466.5613485
+    ],
+    "geometry": {
+      "coordinates": [
+        [
+          389220.67924855,
+          5818382.15926517
+        ],
+        [
+          389296.08549855,
+          5818466.5613485
+        ]
+      ],
+      "type": "LineString"
+    },
+    "geometry_name": "geom",
+    "id": "c_strassenabschnitte.70347",
+    "properties": {
+      "beginnt_bei_vp": "44530006",
+      "bezirk": "Mitte",
+      "dnez__sdatenid": 70347,
+      "element_nr": "44530006_44530076.01",
+      "endet_bei_vp": "44530076",
+      "gueltig_von": "2014-12-04",
+      "laenge": 113.18,
+      "okstra_id": "8683CB1031EF4A20A6EB026996657ACE",
+      "stadtteil": "Tiergarten",
+      "str_bez": null,
+      "strassenklasse": "P",
+      "strassenklasse1": "V",
+      "strassenklasse2": "PSTR",
+      "strassenname": "Am Karlsbad",
+      "strassenschluessel": "00189",
+      "verkehrsebene": 0,
+      "verkehrsrichtung": "B"
+    },
+    "type": "Feature"
+  },
+  "format": "berlin-am-karlsbad-native-axis-obstructions-1",
+  "historicRoadComparisonSha256": "9408904c400902b3819716bdbbee695d1474409a9a85042a1556fe169125e92b",
+  "scope": "staged BerlinFull native collision; ground-level source verification pending",
+  "sources": {
+    "detailnetzPageSha256": "37dff6a7e2baa562bb9e290142c150d83541290a607618c96a2ce39abaa48b0f",
+    "geometrySha256": "3fc17b5c63adb99821698187d7c12699824f6c9caeb6a76c2d62450e1d07c96e",
+    "nativeOutputReceiptSha256": "09d80466ae0172dc6163616ea313b74844a1ee0e74ac6f06073cf52542d6855a",
+    "sourceCityGmlZipSha256": "827a94eda224f55ec638b1b4de8c440c80405ea6797068efe7558c83a4fd30c1",
+    "terrainSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0"
+  },
+  "structures": [
+    {
+      "axisInsideFootprintEndpointsUtm": [],
+      "axisInsideFootprintIntervalsM": [],
+      "id": "DEBE00YY1xB000AH",
+      "model": "berlin_debe00yy1xb000ah",
+      "nativeCollisionAxisIntervals": [],
+      "nativeSha256": "eeec431db5bb6f60377c33c141d37f38480be4783db0bf6614ced0d335b0d305",
+      "walkabilityByNativeAxisSamples": []
+    },
+    {
+      "axisInsideFootprintEndpointsUtm": [
+        [
+          [
+            389228.1412166332,
+            5818390.511432954
+          ],
+          [
+            389236.47267744364,
+            5818399.836822422
+          ]
+        ]
+      ],
+      "axisInsideFootprintIntervalsM": [
+        [
+          11.199985462870396,
+          23.705029563867104
+        ]
+      ],
+      "id": "DEBE01YYK0002ThR",
+      "model": "berlin_debe01yyk0002thr",
+      "nativeCollisionAxisIntervals": [
+        {
+          "bottomAboveRoadAtMidM": -0.6258437907446961,
+          "component": "component15",
+          "stationM": [
+            11.199985524358414,
+            19.821368661930414
+          ],
+          "volumeBottomTopM": [
+            33.914,
+            59.805000747680666
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": -0.5998900516891865,
+          "component": "component28",
+          "stationM": [
+            19.821368661930414,
+            22.38998364144722
+          ],
+          "volumeBottomTopM": [
+            33.914,
+            59.805000747680666
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": -0.5850859000884014,
+          "component": "component20",
+          "stationM": [
+            22.38998364144722,
+            22.737200837728803
+          ],
+          "volumeBottomTopM": [
+            33.914,
+            59.805000747680666
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": -0.5784091986615181,
+          "component": "component02",
+          "stationM": [
+            22.737200837728803,
+            23.7050296751632
+          ],
+          "volumeBottomTopM": [
+            33.914,
+            59.805000747680666
+          ]
+        }
+      ],
+      "nativeSha256": "583e461cf8a82385819bbb6d38cf50f4e21b1371280aab5497902dcdafc41f5e",
+      "walkabilityByNativeAxisSamples": [
+        {
+          "blocked": false,
+          "stationM": [
+            11.199985462870396,
+            11.199985462870396
+          ]
+        },
+        {
+          "blocked": true,
+          "stationM": [
+            11.300025815678369,
+            23.705029563867104
+          ]
+        }
+      ]
+    },
+    {
+      "axisInsideFootprintEndpointsUtm": [
+        [
+          [
+            389277.5755241032,
+            5818445.843166576
+          ],
+          [
+            389285.73334469274,
+            5818454.974200849
+          ]
+        ]
+      ],
+      "axisInsideFootprintIntervalsM": [
+        [
+          85.39804137169915,
+          97.64246147540452
+        ]
+      ],
+      "id": "DEBE01YYK0003Rvu",
+      "model": "berlin_debe01yyk0003rvu",
+      "nativeCollisionAxisIntervals": [
+        {
+          "bottomAboveRoadAtMidM": 2.194188561480523,
+          "component": "component54",
+          "stationM": [
+            85.3980235663622,
+            85.62232780020503
+          ],
+          "volumeBottomTopM": [
+            36.69765066146851,
+            61.190000762939455
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": 2.192991535295974,
+          "component": "component53",
+          "stationM": [
+            85.62232780020503,
+            85.63805911671136
+          ],
+          "volumeBottomTopM": [
+            36.69765066146851,
+            61.190000762939455
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": 2.977262303032802,
+          "component": "component56",
+          "stationM": [
+            85.63807969040154,
+            90.43062697710009
+          ],
+          "volumeBottomTopM": [
+            37.505899896621706,
+            37.65589999198914
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": 3.0043543860037047,
+          "component": "component76",
+          "stationM": [
+            90.43062697710009,
+            97.40246626591006
+          ],
+          "volumeBottomTopM": [
+            37.505899896621706,
+            37.65589999198914
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": -0.6600395360684388,
+          "component": "component21",
+          "stationM": [
+            97.40246626591006,
+            97.54743857419028
+          ],
+          "volumeBottomTopM": [
+            33.865,
+            61.190000762939455
+          ]
+        },
+        {
+          "bottomAboveRoadAtMidM": -0.6580423382389924,
+          "component": "component13",
+          "stationM": [
+            97.54743857419028,
+            97.64246138143267
+          ],
+          "volumeBottomTopM": [
+            33.865,
+            61.190000762939455
+          ]
+        }
+      ],
+      "nativeSha256": "d500b59badb68c67a7fea1a55b7474d1584055a0a581dc8ba4d9a6e779c5659f",
+      "walkabilityByNativeAxisSamples": [
+        {
+          "blocked": false,
+          "stationM": [
+            85.39804137169915,
+            97.34136917777242
+          ]
+        },
+        {
+          "blocked": true,
+          "stationM": [
+            97.44173327698311,
+            97.54209737619382
+          ]
+        },
+        {
+          "blocked": false,
+          "stationM": [
+            97.64246147540452,
+            97.64246147540452
+          ]
+        }
+      ]
+    }
+  ],
+  "trueDopControlSha256": "91571caaaa8f943dc7845308498725666ee2ad32107d2acb0b73efd7d6d625b3"
+}
