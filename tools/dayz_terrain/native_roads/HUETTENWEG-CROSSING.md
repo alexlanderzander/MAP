@@ -53,6 +53,31 @@ python "$BUILD/verify_huettenweg_junction.py" \
 
 Der Ordner `source-models` enthält die hinzugekommenen Modelle am jeweiligen virtuellen DayZ-Pfad. Für die spätere Binarisierung benötigt die Kopie zusätzlich die Modellpakete der bisherigen Berlin-Karte. Der Weltbeleg enthält die Prüfsummen aller neu platzierten MLODs und ihre in das WRP geschriebenen Koordinaten.
 
+### Native Modelle prüfen
+
+Der Compiler erhält acht geprüfte Straßenblöcke mit den Korrekturen am Hüttenweg und eine getrennte Gruppe mit Brücke und Unterführung. Der Quellabgleich prüft jede Datei und ihren Positionsanker gegen `verified-world.json`. Die zwei Compilerläufe prüfen anschließend die befahrbaren Flächen und die Kollisionskörper. Der Ausgabeordner enthält die geprüften ODOL-Modelle an den virtuellen Pfaden der Karte.
+
+```bash
+python "$BUILD/stage_avus_native.py" prepare \
+  --world "$EDITABLE_CANDIDATE" --avus "$AVUS" \
+  --avus-proof "$ROAD/proofs/berlin-avus-road-corridor.json" \
+  --bridges "$BRIDGE_MODELS" --seed "$COMPILER_SEED" --output "$ASSET_BUILD"
+bash "$BUILD/binarize-linux.sh" --street-group "$ASSET_BUILD/roads"
+bash "$BUILD/binarize-linux.sh" --bridge-group "$ASSET_BUILD/bridges"
+python "$BUILD/stage_avus_native.py" verify --build "$ASSET_BUILD" \
+  --road-verifier "$VERIFY_ROAD_ODOL" --bridge-verifier "$VERIFY_CITY_ODOL" \
+  --output "$VERIFIED_ASSET_OVERLAY"
+```
+
+Für eine anschließende Kartenfassung mit weiteren Gebäuden prüft `stage_avus_world_base.py` die unveränderten Gelände-, Material- und AVUS-Objektdaten. Verwende dieselbe Python-Umgebung mit Shapely wie für die WRP-Quellprüfung. Verifizierte ODOL-Dateien werden sowohl in die Compilerbasis als auch in die Terrain-Quelldateien für den Paketbau übernommen. Die so erzeugte Basis geht anschließend zusammen mit den signierten Gebäudepaketen an `stage_city_world.sh`.
+
+```bash
+python "$BUILD/stage_avus_world_base.py" --avus "$EDITABLE_CANDIDATE" \
+  --candidate "$COMBINED_WORLD/berlinfull.wrp" --native "$VERIFIED_ASSET_OVERLAY" \
+  --compiler "$PREVIOUS_COMPILER_BASE" --terrain "$PREVIOUS_TERRAIN_ASSETS" \
+  --output "$COMBINED_BASE"
+```
+
 ## Reproduktion
 
 Der Prüfbeleg enthält die benötigten WFS-Merkmale und SHA-256-Prüfsummen der vollständigen Antworten. `$SURVEY_DIR` enthält die örtlichen Straßen-, Gehweg-, Radweg- und Widerlagermerkmale. `$DETAILNETZ` enthält die beiden A115-Achsen und die drei Teile der Hüttenweg-Achse. `$STRUCTURES` enthält die ALKIS-Brückenfläche. Für dieselben Ergebnisse verwende die Gelände- und Rasterdateien aus dem Beleg. Die Erzeugung schreibt ihre Dateien in ein neues Verzeichnis.

@@ -1,0 +1,17 @@
+{
+  "bridgeModelCount": 2,
+  "compilerInputProofSha256": "1a6b44e82e534c5d77032b91670cf5b1e1b1653451d50ad079b0b4f5c8543ae8",
+  "compilerInputsSha256": {
+    "bridges": "471902f611681b60fe715061baa7942799d85342119dee79d0046b1f2cb916d1",
+    "roads": "51c221926356dc87e1f087529b48150e9c0b8c2bc3e314bc3a984584eb440842"
+  },
+  "editableAvusProofSha256": "e86161bb1bc999252e06fc3d539b40f282d16641d05f2029647436f3032d07c6",
+  "editableAvusWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+  "format": "berlin-avus-native-input-proof-1",
+  "rejectsDifferentTerrain": true,
+  "rejectsModifiedPlacement": true,
+  "roadModelCount": 368,
+  "scope": "editable world and compiler inputs; output verification pending",
+  "testedDescendantWrpSha256": "b253909e666a11c30c1830791d991cc0c57dced9e5b2e6accba3b3dd0e33807d",
+  "testedPreservedAvusPlacements": 370
+}

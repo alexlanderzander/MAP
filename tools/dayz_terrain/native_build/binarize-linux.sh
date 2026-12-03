@@ -40,16 +40,20 @@ elif [[ $# == 2 && $1 == --city-batch ]]; then
     output_magic=ODOL
     group=true
     batch=true
-elif [[ $# == 2 && $1 == --street-group ]]; then
+elif [[ $# == 2 && ( $1 == --street-group || $1 == --bridge-group ) ]]; then
     build=$(realpath -- "$2")
     asset='*.p3d'
-    source_folder=riffy/berlinfull/models/streets
-    exe_input='P:\riffy\berlinfull\models\streets'
+    kind=streets
+    if [[ $1 == --bridge-group ]]; then
+        kind=bridge
+    fi
+    source_folder=riffy/berlinfull/models/$kind
+    exe_input="P:\\riffy\\berlinfull\\models\\$kind"
     source_magic=MLOD
     output_magic=ODOL
     group=true
 else
-    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n       %s --city-batch STAGED_BERLIN_BUILD\n       %s --street-group STAGED_BERLIN_BUILD\n' "$0" "$0" "$0" "$0" "$0" "$0" >&2
+    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n       %s --city-batch STAGED_BERLIN_BUILD\n       %s --street-group STAGED_BERLIN_BUILD\n       %s --bridge-group STAGED_BERLIN_BUILD\n' "$0" "$0" "$0" "$0" "$0" "$0" "$0" >&2
     exit 2
 fi
 
