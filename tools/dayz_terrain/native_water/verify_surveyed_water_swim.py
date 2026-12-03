@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Verify sealed native DayZ evidence for the three surveyed Köpenick swim probes."""
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path, PurePosixPath
+import re
+import sys
+
+
+CASES = ("koepenick_dahme", "koepenick_spree", "koepenick_mueggelspree")
+TERRAIN = "berlinfull.pbo"
+WORLD = "berlinfull"
+MISSION = "compoundSwim.berlinfull"
+NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+VECTOR = rf"[<\[(]?\s*({NUMBER})[, ]+\s*({NUMBER})[, ]+\s*({NUMBER})\s*[>\])]?"
+START = re.compile(rf"start={VECTOR}\s+target={VECTOR}")
+SWIM = re.compile(rf"native_swim_entered={VECTOR}")
+FINISH = re.compile(rf"status=(spawn_failed|incomplete|returned_to_bank)\s+"
+                    rf"waded=(0|1|false|true)\s+swam=(0|1|false|true)\s+"
+                    rf"swimMetres=({NUMBER})\s+final={VECTOR}")
+MARKER = re.compile(r"\bSCRIPT\s*:\s*\[Berlin (Surveyed Swim|Swim Actor)\] (.*)$")
+PBO_LOAD = re.compile(r"\bENGINE\s*:\s*PBO Load '([^']+)'\s*$", re.IGNORECASE)
+PBO_LOADED = re.compile(r"\bENGINE\s*:\s*Loaded\s*$", re.IGNORECASE)
+SHA256 = re.compile(r"[a-f0-9]{64}")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def bounded_read(path, limit):
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    require(len(data) <= limit, f"Input exceeds {limit} bytes: {path}")
+    return data
+
+
+def read_document(path):
+    data = bounded_read(path, 2 * 1024 * 1024)
+    return json.loads(data), hashlib.sha256(data).hexdigest()
+
+
+def valid_sha(value):
+    return isinstance(value, str) and SHA256.fullmatch(value) is not None
+
+
+def read_bindings(args):
+    package, package_hash = read_document(args.package_proof)
+    probe, probe_hash = read_document(args.probe)
+    routes, route_hash = read_document(args.routes)
+    launch, launch_hash = read_document(args.launch)
+    result, _ = read_document(args.result)
+    init_hash = hashlib.sha256(bounded_read(args.init, 64 * 1024)).hexdigest()
+    archives = package["archives_sha256"]
+    require(isinstance(archives, dict) and TERRAIN in archives and
+            all(re.fullmatch(r"[a-z0-9_]+\.pbo", name) and valid_sha(digest)
+                for name, digest in archives.items()), "Invalid package archive inventory")
+    require(valid_sha(package["wrp_sha256"]), "Invalid package WRP hash")
+    expected = {
+        "mission": MISSION,
+        "compiledWrpSha256": package["wrp_sha256"],
+        "terrainArchiveSha256": archives[TERRAIN],
+        "modelArchivesSha256": {name: digest for name, digest in archives.items() if name != TERRAIN},
+        "initSha256": init_hash,
+        "routePlanSha256": route_hash,
+        "packageProofSha256": package_hash,
+        "stagedRoutes": len(CASES),
+    }
+    require(probe.get("format") == "berlin-surveyed-water-swim-probe-1" and
+            probe.get("nativeGameRun") is False and all(probe.get(k) == v for k, v in expected.items()),
+            "Staged probe does not match package, WRP, mission init or route-plan inputs")
+    runtime = {**expected, "format": "berlin-surveyed-water-swim-runtime-1",
+               "evidenceKind": "native_engine", "swimProbeInputProofSha256": probe_hash,
+               "world": WORLD, "cases": len(CASES)}
+    require(all(launch.get(k) == v for k, v in runtime.items()) and
+            launch.get("networkIsolated") is True and valid_sha(launch.get("dayzServerSha256")),
+            "Native isolated launch does not match the staged probe")
+    require(isinstance(launch.get("addonRoot"), str) and launch["addonRoot"].startswith("/") and
+            PurePosixPath(launch["addonRoot"]).name.lower() == "@berlinfull",
+            "Launch does not name the mounted Berlin addon root")
+    require(result.get("format") == "berlin-surveyed-water-swim-process-result-1" and
+            result.get("launchSha256") == launch_hash and
+            type(result.get("engineProcessExitCode")) is int,
+            "Runtime result is not sealed to the exact launch and process exit")
+    require(routes.get("format") == "berlin-surveyed-water-swim-plan-1" and
+            tuple(case["reach"] for case in routes["cases"]) == CASES and
+            all(case.get("status") == "reviewed_geometric_swim_route" for case in routes["cases"]),
+            "Expected exactly three reviewed Köpenick shore routes in mission order")
+    return launch, result, archives, routes["cases"]
+
+
+def read_logs(result_path, result):
+    sealed = result["logSha256"]
+    require(isinstance(sealed, dict) and "engine.log" in sealed and len(sealed) <= 16,
+            "Missing or invalid sealed engine log inventory")
+    anchor = result_path.resolve().parent
+    logs = {}
+    for name, digest in sealed.items():
+        relative = PurePosixPath(name)
+        require(str(relative) == name and not relative.is_absolute() and ".." not in relative.parts,
+                "Unsafe path in sealed engine log inventory")
+        path = (anchor / relative).resolve()
+        require(path.is_relative_to(anchor) and valid_sha(digest), "Invalid sealed engine log path or hash")
+        data = bounded_read(path, 16 * 1024 * 1024)
+        require(hashlib.sha256(data).hexdigest() == digest, f"Engine log hash mismatch: {name}")
+        if name == "engine.log" or path.suffix.lower() == ".rpt" or path.name.startswith("script_"):
+            logs[name] = data.decode("utf-8-sig", errors="replace").splitlines()
+    return logs
+
+
+def archive_loads(lines, addon_root, archives):
+    prefix = addon_root.rstrip("/").lower() + "/addons/"
+    loaded = set()
+    pending = None
+    for line in lines:
+        record = PBO_LOAD.search(line)
+        if record:
+            require(pending is None, f"Archive lacks native Loaded record before next open: {pending}")
+            path = record[1].replace("\\", "/").lower()
+            if path.startswith(prefix):
+                archive = path[len(prefix):]
+                if not archive.endswith(".pbo"):
+                    archive += ".pbo"
+                require(archive in archives and archive not in loaded,
+                        f"Unexpected or duplicate archive opened: {archive}")
+                pending = archive
+        elif pending and PBO_LOADED.search(line):
+            loaded.add(pending)
+            pending = None
+    require(pending is None, f"Archive lacks native Loaded record: {pending}")
+    return sorted(loaded)
+
+
+def markers(lines):
+    return [record.groups() for line in lines if (record := MARKER.search(line))]
+
+
+def xyz(groups):
+    coordinates = tuple(map(float, groups))
+    require(all(math.isfinite(value) for value in coordinates), "Non-finite actor coordinate")
+    return coordinates
+
+
+def horizontal_distance(one, two):
+    return math.hypot(one[0] - two[0], one[2] - two[2])
+
+
+def parse_trace(records, terrain_hash, routes):
+    scene = ("Surveyed Swim", f"world={WORLD} terrain_sha256={terrain_hash} cases={len(CASES)}")
+    require(records and records[0] == scene, "Missing or conflicting native Berlin scene marker")
+    require(records[-1] == ("Surveyed Swim", "result=PROBE_DONE"), "Incomplete native probe log")
+    cursor = 1
+    cases = []
+    for route in routes:
+        case_id = route["reach"]
+        prefix = f"id={case_id} "
+
+        def actor_message(index):
+            if index < len(records) - 1 and records[index][0] == "Swim Actor":
+                message = records[index][1]
+                if message.startswith(prefix):
+                    return message[len(prefix):]
+            return ""
+
+        start = START.fullmatch(actor_message(cursor))
+        entered = None
+        if start:
+            bank, target = xyz(start.groups()[:3]), xyz(start.groups()[3:])
+            require(horizontal_distance(bank, route["bankDayzXYZ"]) <= 0.1 and
+                    math.dist(target, route["targetDayzXYZ"]) <= 0.1,
+                    f"Actor spawned outside its reviewed route: {case_id}")
+            cursor += 1
+            entry = SWIM.fullmatch(actor_message(cursor))
+            if entry:
+                entered = xyz(entry.groups())
+                cursor += 1
+        finish = FINISH.fullmatch(actor_message(cursor))
+        require(finish is not None, f"Missing, duplicate or out-of-order actor evidence: {case_id}")
+        status, waded, swam, metres = finish.groups()[:4]
+        native_water = waded in ("1", "true")
+        distance = float(metres)
+        final = xyz(finish.groups()[4:])
+        require(math.isfinite(distance) and distance >= 0 and
+                (swam in ("1", "true")) == (entered is not None) and
+                (entered is not None or distance == 0), f"Conflicting native swim state: {case_id}")
+        require(bool(start) == (status != "spawn_failed") and
+                (start or not native_water), f"Conflicting actor spawn state: {case_id}")
+        bank_distance = horizontal_distance(final, route["bankDayzXYZ"]) if start else None
+        returned = status == "returned_to_bank"
+        if returned:
+            # The mission checks 1.6 m before printing the rounded vector.
+            require(entered is not None and distance >= 3 and bank_distance <= 1.65,
+                    f"False return-to-bank success: {case_id}")
+        cases.append({"reach": case_id, "status": status, "nativeWaterFlagObserved": native_water,
+                      "nativeSwimConfirmed": entered is not None, "swimDisplacementMetres": distance,
+                      "distanceThresholdReached": distance >= 3, "dryBankReturnConfirmed": returned,
+                      "bankReturnDistanceMetres": bank_distance, "firstSwimDayzXYZ": entered,
+                      "finalDayzXYZ": final})
+        cursor += 1
+    require(cursor == len(records) - 1, "Additional scene or actor records after the three expected cases")
+    return cases
+
+
+def verify(args):
+    launch, result, archives, routes = read_bindings(args)
+    logs = read_logs(args.result, result)
+    console_name = "engine.log"
+    console = logs[console_name]
+    loaded = archive_loads(console, launch["addonRoot"], archives)
+    missing = archives.keys() - set(loaded)
+    if missing:
+        names = ", ".join(sorted(missing)[:3]) + (", …" if len(missing) > 3 else "")
+        raise ValueError(f"Native engine loaded {len(loaded)}/{len(archives)} Berlin archives; missing: {names}")
+    runtime_root = PurePosixPath(launch["addonRoot"]).parent
+    companion = {}
+    if "survivorsArchiveSha256" in launch:
+        survivors_hash = launch["survivorsArchiveSha256"]
+        companion_archives = archive_loads(console, str(runtime_root / "@riffysurvivors"), {"riffy_survivors.pbo"})
+        require(valid_sha(survivors_hash) and companion_archives == ["riffy_survivors.pbo"],
+                "Missing native load record for the pinned Riffy Survivors archive")
+        companion = {"riffy_survivors.pbo": survivors_hash}
+    mission_directory = runtime_root / "mpmissions" / MISSION
+    mounted = f"FileSystem: Adding relative directory '{mission_directory}' to filesystem under name mission"
+    require(sum(mounted in line for line in console) == 1, "Missing or duplicate native mission mount record")
+    traces = {name: trace for name, lines in logs.items() if (trace := markers(lines))}
+    require(traces, "No native swim actor records in sealed engine logs")
+    trace = traces.get(console_name) or next(iter(traces.values()))
+    require(all(record == trace for record in traces.values()), "Conflicting console and RPT probe records")
+    cases = parse_trace(trace, launch["terrainArchiveSha256"], routes)
+    require(result.get("outcome") == "probe_reported_done", "Native process ended without acknowledging probe completion")
+    passed = all(case["dryBankReturnConfirmed"] for case in cases)
+    return {"format": "berlin-surveyed-water-swim-verification-1", "evidenceKind": "native_engine",
+            "mission": MISSION, "world": WORLD,
+            "allThreeRoutesPassed": passed, "cases": cases, "nativeLoadedArchives": loaded,
+            "nativeLoadedCompanionArchives": companion,
+            "packageProofSha256": launch["packageProofSha256"], "terrainArchiveSha256": launch["terrainArchiveSha256"],
+            "compiledWrpSha256": launch["compiledWrpSha256"], "initSha256": launch["initSha256"],
+            "routePlanSha256": launch["routePlanSha256"], "swimProbeInputProofSha256": launch["swimProbeInputProofSha256"],
+            "sourceRuntimeOutcome": result.get("outcome"), "engineProcessExitCode": result["engineProcessExitCode"],
+            "launchSha256": result["launchSha256"], "logSha256": result["logSha256"],
+            "actorTraceLogs": sorted(traces), "seamSwimVerified": False, "citywidePlayabilityVerified": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("package-proof", "probe", "init", "routes", "launch", "result"):
+        parser.add_argument("--" + arg, required=True, type=Path)
+    parser.add_argument("--output", type=Path, help="Write the verification JSON to a new file")
+    args = parser.parse_args()
+    try:
+        receipt = verify(args)
+        rendered = json.dumps(receipt, indent=2, allow_nan=False) + "\n"
+        if args.output:
+            with args.output.open("x", encoding="utf-8") as output:
+                output.write(rendered)
+        else:
+            print(rendered, end="")
+        return 0 if receipt["allThreeRoutesPassed"] else 1
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        print(f"Unverified: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
