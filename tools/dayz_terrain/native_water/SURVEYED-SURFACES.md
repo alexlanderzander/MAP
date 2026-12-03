@@ -83,6 +83,30 @@ Der Abgleich misst das unveränderte Havel-25-Terrain. Der separate
 Wannsee-Test auf Windows bleibt erforderlich. [Prüfbeleg mit
 Quellprüfsummen](../native_build/proofs/berlin-havel25-river-terrain-coverage.json)
 
+## Mehrere vermessene Gewässerflächen für eine gemeinsame Karte
+
+Der Köpenicker Quellstand verbindet die amtlichen Uferflächen von Dahme, Spree und Müggelspree. `compose_surveyed_water_batch.py prepare` verknüpft die geprüfte Geländevariante mit den Compiler-Gruppen des vorhandenen Wasser-Stagers. Die originalen WRP-Bytes werden mit der Sohlenkorrektur verglichen. Jede Abweichung muss einem freigegebenen Float32-Höhenwert entsprechen. Der Helfer erfasst die ursprünglichen Objektdatensätze und prüft, dass alle vorgesehenen Wassermodelle in den Compiler-Gruppen vorliegen.
+
+```bash
+water=tools/dayz_terrain/native_water
+python3 "$water/compose_surveyed_water_batch.py" prepare \
+  --compiler-base "$HEERSTRASSE_COMPILER_INPUT" \
+  --bed "$BED_VARIANT" --edits "$SURVEYED_EDIT_TSV" \
+  --group "$DAHME_GROUP" --group "$SPREE_GROUP" --group "$MUEGGELSPREE_GROUP" \
+  --out "$WATER_HANDOFF"
+```
+
+Die MLOD-Quellen enthalten `class=pond` und `autocenter=0`. Der WRP-Importer addiert den tatsächlich im nativen ODOL gespeicherten Modellmittelpunkt zur Platzierungskoordinate. Deshalb müssen nach dem späteren Gruppenbau die nativen ODOL-Belege die Nullzentren, unveränderte gerichtete Dreiecke und die identischen DayZ-Ressourcen bestätigen. Verwende dafür `verify_water_odol` je Gruppe. Die Eingaben von `prepare` können vor dem Gruppenbau verifiziert werden.
+
+```bash
+python3 "$water/compose_surveyed_water_batch.py" compose \
+  --handoff "$WATER_HANDOFF" --importer "$CITY_IMPORTER" \
+  --native-proof "$DAHME_ODOL_PROOF" --native-proof "$SPREE_ODOL_PROOF" \
+  --native-proof "$MUEGGELSPREE_ODOL_PROOF" --out "$NEW_EDITABLE_WORLD"
+```
+
+Der zweite Schritt übernimmt alle bestätigten Wasserobjekte in eine neue editierbare WRP. Er prüft Gelände, Materialien und jedes ursprüngliche Objekt bytegenau. Der Ausgabeordner enthält die verwendeten nativen Wasserdateien, Platzierungstabelle, WRP und Objektliste für den anschließenden isolierten Welt-Build. Der reine Quellenbeleg ist der Zwischenstand, während die nativen Modelle fehlen.
+
 
 Alle sieben Höhenkorrekturen des früher modellierten Brücken-Prüfbetts
 sind in Havel-25 bereits vorhanden. Setzt man im Abgleich nur diese sieben
