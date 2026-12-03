@@ -1,0 +1,129 @@
+{
+  "artifactStage": "staging/berlin-havel-24-offline-acceptance.hBXUgZ/accepted",
+  "engineTestResultsPending": true,
+  "format": "berlin-havel-24-offline-package-and-loot-result-1",
+  "gameServerRun": false,
+  "isolatedLootProofSha256": "64e9537af668fbc2e9e5de0c298ac2c8bb783fd9b76484d6a1d4e1fd48007b19",
+  "nativeCompilerLaunchedByAcceptanceTool": false,
+  "packageAcceptanceProofSha256": "49871f49e45706b49113bea2c33ac87a9b1603fe52c3579c5ce2afc7fa07b971",
+  "packageProofSha256": "46eb6cf20686cb5c70c4ab11a1f3773532de41155ee455fc24ff7b706dee35c3",
+  "verifiedDiagnosticPackage": {
+    "archives_sha256": {
+      "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+      "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+      "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+      "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+      "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+      "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+      "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+      "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+      "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+      "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+      "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+      "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+      "berlin_city_lod2_374_5809.pbo": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+      "berlin_city_lod2_375_5809.pbo": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+      "berlin_city_lod2_376_5809.pbo": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+      "berlin_city_lod2_377_5809.pbo": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+      "berlin_city_lod2_377_5811.pbo": "35574893aa9eafe2ef93a5719ad7c1015ab0c5956d78cadde1fb80a9e299ec11",
+      "berlin_city_lod2_378_5809.pbo": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+      "berlin_city_lod2_379_5809.pbo": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+      "berlin_city_lod2_379_5819.pbo": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+      "berlin_city_lod2_380_5809.pbo": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4",
+      "berlin_city_lod2_380_5819.pbo": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+      "berlin_city_lod2_383_5824.pbo": "a87e185dd880dfd044397234e8904d373764b8fe43da829b67db3086b222f694",
+      "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31",
+      "berlinfull.pbo": "ef312a0bc0b217860b17f128a928739f34bd5c5c3e12c334ca2a3024c6163fcd"
+    },
+    "catalog_sha256": "2de07dd13782ef496c0e943dda7965b5f42ae3ac323c45beb8b2542ce06e3f51",
+    "native_compiler_recovery": {
+      "confirmed_alternate_physical_readback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 299514 object IDs/transforms and 11191 indexed model paths match the source WRP",
+      "diagnostic_only": true,
+      "proton_exit": 247,
+      "windows_compiler_exit": 0,
+      "wrp_sha256_by_attempt": [
+        "061cfd18b7379e96af1e39752b525ec326922ec3467e5b9888b6c28f8bdb7684",
+        "7a909c91cb4e8f2b936e3ec6ce349c77292cd301f2ddf9b6f3fbcfbe8cd14ebc"
+      ]
+    },
+    "native_model_count": 11184,
+    "wrp_sha256": "061cfd18b7379e96af1e39752b525ec326922ec3467e5b9888b6c28f8bdb7684"
+  },
+  "verifiedIsolatedLootDiagnostics": {
+    "bakedWrpSha256": "061cfd18b7379e96af1e39752b525ec326922ec3467e5b9888b6c28f8bdb7684",
+    "batches": {
+      "placements-0001": {
+        "buildings": 1024,
+        "planSha256": "c4a3e48dbe972d4264a8a268cac6d1ad39ea4e6f54732e71a64c56334ac0ac31",
+        "points": 9824,
+        "stagedSignedContentSha256": "67cc39ba2c091e95e890c0f55c30f8bf06b5adb9fd9ab984a51c34487a07e219"
+      },
+      "placements-0002": {
+        "buildings": 1024,
+        "planSha256": "3b5c6ec1fc8edc7d3c8893ee31c8ffff9bff53ce59db2b56f77faab88454b5d2",
+        "points": 9154,
+        "stagedSignedContentSha256": "8f317c78e54421d67c62fce8d1abed78fedebdce48c4f16d79a16b55dbaf065f"
+      },
+      "placements-0003": {
+        "buildings": 1024,
+        "planSha256": "75f431cdab9d5b031eb7aae8738d90f196989e65634294d8d1522208040cbcd7",
+        "points": 9725,
+        "stagedSignedContentSha256": "92074fd1bee638ec13ff18b4a0592598a51ff7c1935438860bea5db262a26c55"
+      },
+      "placements-0004": {
+        "buildings": 1024,
+        "planSha256": "0f38c4ffa7f3df4063b19ceb12af31b940c926d6fda36105d8858392a1a54df5",
+        "points": 9315,
+        "stagedSignedContentSha256": "dc4e1d6582c01f8832ed4bec1b3ce26b3bb58f365bfc205cf56130895172b3fc"
+      },
+      "placements-0005": {
+        "buildings": 1024,
+        "planSha256": "26f769c9f8b03bba61107e22ddda029980c40917d2894984e0dded31debb9fac",
+        "points": 9685,
+        "stagedSignedContentSha256": "605ef53bd7ea8b9d1ffdecfaf5cd5f201dc45cc39b94fbc2647ca1c31c6a24ac"
+      },
+      "placements-0006": {
+        "buildings": 287,
+        "planSha256": "53a6016932e7f5e875f90b2e05171064e091b1bee7b73e61148115dfc3e1e8c5",
+        "points": 3839,
+        "stagedSignedContentSha256": "5af83a881b2a8d36ee08e7eaf31334e1c46094523b0395a251d8ab89b3206f06"
+      }
+    },
+    "buildings": 5407,
+    "editableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "floorPoints": 51542,
+    "format": "berlin-havel-24-loot-diagnostics-offline-stage-1",
+    "nativeGameServerRun": false,
+    "packageProofSha256": "46eb6cf20686cb5c70c4ab11a1f3773532de41155ee455fc24ff7b706dee35c3",
+    "riffyDiagnosticScriptSha256": {
+      "BerlinSurveyLootBatch.c": "fcb663e03cc61991013f983d0fc466e62133d850603c26dcbe466447b542d68c",
+      "prepare-loot-survey-set.py": "f3ec33e9dd9bc019e85a1f2bb349dbed3f77e74929f9bb3f0014aaba1554d984",
+      "stage-baked-pond.sh": "4515a8ca79e44c3e7e8386924f83d85f3c13a1595c27372a1748c2fd3bd7283f",
+      "stage-survey-structures.sh": "62073b9760e15df6ababc2761f04ebace1c99844e3556986442b1eae91a20ab2"
+    },
+    "sourceExtensionProofSha256": "7c0cf3bfd1b318a7a84f12440bbb0495cb2f0e59e994af685e9ed9f223fc53df",
+    "terrainPboSha256": "ef312a0bc0b217860b17f128a928739f34bd5c5c3e12c334ca2a3024c6163fcd"
+  },
+  "verifiedPackageAcceptance": {
+    "format": "berlin-havel-24-offline-package-acceptance-1",
+    "gameServerRun": false,
+    "independentReserveNative": {
+      "bakedWrpSha256": "7a909c91cb4e8f2b936e3ec6ce349c77292cd301f2ddf9b6f3fbcfbe8cd14ebc",
+      "build": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/staging/berlin-havel-24-native-reserve.FiHyvZ/compile-input",
+      "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 299514 object IDs/transforms and 11191 indexed model paths match the source WRP",
+      "protonExit": 247,
+      "windowsCompilerExit": 0
+    },
+    "nativeCompilerLaunchedByThisTool": false,
+    "packageProofSha256": "46eb6cf20686cb5c70c4ab11a1f3773532de41155ee455fc24ff7b706dee35c3",
+    "primaryNative": {
+      "bakedWrpSha256": "061cfd18b7379e96af1e39752b525ec326922ec3467e5b9888b6c28f8bdb7684",
+      "build": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-havel-two-signed-city.ewBkBR/whole-world-compile-input",
+      "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 299514 object IDs/transforms and 11191 indexed model paths match the source WRP",
+      "protonExit": 247,
+      "windowsCompilerExit": 0
+    },
+    "readyProofSha256": "23259d2efa192e6d30183e2202a9f339785f90eefd8081bc23a84f065cae92fd",
+    "signedArchiveCount": 25
+  }
+}
