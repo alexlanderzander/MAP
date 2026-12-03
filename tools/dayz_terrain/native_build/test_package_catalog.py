@@ -102,6 +102,10 @@ class PackageCatalogTest(unittest.TestCase):
         self.assertEqual(verified["native_model_count"], 1)
         pbo = release / "addons/berlin_bridge.pbo"
         signature = release / "addons/berlin_bridge.pbo.fixture.bisign"
+        reused = self.root / "reused" / "@BerlinFull"
+        proof = pack(self.catalog, self.inputs, private, public, mod, reused, tool, reuse={pbo.name: pbo})
+        self.assertEqual(proof["archives_sha256"][pbo.name], file_sha256(pbo))
+        self.assertEqual((reused / "addons" / signature.name).read_bytes(), signature.read_bytes())
 
         def repackage(prefix):
             subprocess.run((tool, "pack", "-f", "-e", f"prefix={prefix}", self.model.parent, pbo), check=True)
@@ -130,6 +134,10 @@ class PackageCatalogTest(unittest.TestCase):
         signature.write_bytes(signature.read_bytes()[:30])
         with self.assertRaisesRegex(BuildError, "tool failed .*verify"):
             verify_release(self.catalog, release, tool)
+        rejected = self.root / "rejected" / "@BerlinFull"
+        with self.assertRaisesRegex(BuildError, "tool failed .*verify"):
+            pack(self.catalog, self.inputs, private, public, mod, rejected, tool, reuse={pbo.name: pbo})
+        self.assertFalse(rejected.exists())
 
 
 if __name__ == "__main__":

@@ -412,7 +412,7 @@ def verify_release(catalog, release, tool):
             "archives_sha256": observed, "native_model_count": models}
 
 
-def pack(catalog, root, private, public, mod, output, tool):
+def pack(catalog, root, private, public, mod, output, tool, *, reuse=None):
     if (output.name != "@BerlinFull" or private.suffix != ".biprivatekey"
             or public.suffix != ".bikey" or private.stem != public.stem):
         raise BuildError("Expected @BerlinFull output and the matching DayZ keypair")
@@ -425,6 +425,9 @@ def pack(catalog, root, private, public, mod, output, tool):
         temporary = Path(temp)
         with inventory(temporary / "inventory.sqlite") as index:
             packages = read_catalog(catalog, index)
+        existing = {} if reuse is None else reuse
+        if not existing.keys() <= {package["archive"] for package in packages} - {TERRAIN}:
+            raise BuildError("Only catalogued non-terrain archives can be reused")
         release = temporary / output.name
         (release / "addons").mkdir(parents=True)
         (release / "keys").mkdir()
@@ -432,14 +435,19 @@ def pack(catalog, root, private, public, mod, output, tool):
         shutil.copyfile(checked_file(mod), release / "mod.cpp")
         for package in packages:
             archive = release / "addons" / package["archive"]
+            signature = archive.with_name(f"{archive.name}.{public.stem.lower()}.bisign")
+            if archive.name in existing:
+                original = existing[archive.name]
+                shutil.copyfile(checked_file(original), archive)
+                shutil.copyfile(checked_file(original.with_name(signature.name)), signature)
+                continue
             prefix = package["prefix"].replace("/", "\\")
             source = compiled_tree(root, package["source"])
             # Recheck compiled input before packing in case a build folder changed.
             for _ in compiled_files(source):
                 pass
             command(tool, "pack", "-e", "prefix=" + prefix, source, archive)
-            command(tool, "sign", private, archive,
-                    archive.with_name(f"{archive.name}.{public.stem.lower()}.bisign"))
+            command(tool, "sign", private, archive, signature)
         proof = verify_release(catalog, release, tool)
         require_new(output)
         release.rename(output)

@@ -88,6 +88,19 @@ Eine zweite Fassung ergänzt die 92 vermessenen Straßenmodelle einschließlich 
 
 Die gemeinsame Prüffassung ergänzt 854 Gebäude aus acht weiteren Kacheln. Sie enthält jetzt 1.393 amtliche Gebäudemodelle und die 92 vermessenen Straßenmodelle. Bei der Übernahme wurden 155 überlappende Altobjekte entfernt. Gelände, Materialdaten und 288.748 vorausgehende Objektdatensätze blieben bytegleich. Nach einem ersten Proton-Fehlerstatus meldete der getrennte Wiederholungslauf zweimal Status 0. Das Rücklesen bestätigte für alle 289.602 Objekte dieselben IDs, Transformationen und Modellpfade. Der Paketkatalog verifizierte alle zehn lokal signierten PBOs und 1.526 eigene Modelle. Dieser Stand verwendet die bisherige Potsdamer Gebäudekachel. Die zwei separat geprüften Durchfahrtsmodelle folgen mit der nächsten Kachelfassung. [Prüfsummen der gemeinsamen WRP und aller PBOs](proofs/berlin-nine-shard-world.json)
 
+## Kompilierte Welt mit den signierten Kacheln verpacken
+
+Der Paketbau liest die Kachelindizes und Originalsignaturen aus dem vorbereiteten Build-Ordner. Er prüft beide Compilerstatus, vergleicht die vollständigen WRP-Transformationen und ermittelt die referenzierten Modellpfade erneut. Der Terrainordner liefert die kompilierten Materialien, Konfigurationen und übrigen Assets für denselben Kartenstand. Die neu kompilierte WRP ersetzt die WRP aus diesem Ordner. Der Paketbau signiert das Terrain-PBO und prüft darin sowie in den unverändert übernommenen Kachelpaketen jeden Eintrag.
+
+```bash
+native=tools/dayz_terrain/native_build
+python3 "$native/assemble_staged_city_world.py" "$BUILD" "$COMPILED_TERRAIN_ASSETS" "$NEW_PACKAGE" \
+  --importer "$CITY_IMPORTER" --dayzmake "$DAYZMAKE" --mod "$MOD_CPP" \
+  --private-key "$PRIVATE_KEY" --public-key "$PUBLIC_KEY"
+```
+
+Der neu verifizierte Build enthält beide korrigierten Durchfahrtsmodelle. Acht Kachel-PBOs, alle 92 Straßenmodelle und die übrigen Terrain-Dateien wurden bytegleich übernommen. Die WRP und das Potsdamer Kachel-PBO sind neu. Der Prüfbericht umfasst zehn signierte PBOs und 289.602 vollständig abgeglichene Objektplatzierungen. [Prüfbericht der Welt mit den Durchfahrten](proofs/berlin-nine-shard-karlsbad-world.json)
+
 ## Kompilierte Kollisionsflächen prüfen
 
 `verify_city_odol.rs` verlangt bei statischen Gebäuden Geometry, View Geometry und Fire Geometry jeweils einmal in Quelle und kompiliertem Modell. Bei einem Gebäude ohne begehbaren Innenraum kann Roadway in beiden Dateien fehlen. Sobald die Quelle Roadway enthält, muss der Compiler diese Ebene samt Betonbelag und gerichteten Flächen erhalten. Zusätzlich prüft das Werkzeug Modellklasse, Kollisionsmasse und `autocenter=0` sowie die exakten lokalen Positionen und die Zuordnung der gerichteten Flächen zu den benannten Kollisionskörpern. Erfolgreich geprüfte Modelle erhalten die SHA-256-Werte von MLOD und ODOL für den Abgleich mit dem Paketkatalog.

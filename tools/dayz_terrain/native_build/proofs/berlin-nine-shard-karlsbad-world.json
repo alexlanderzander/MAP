@@ -1,0 +1,42 @@
+{
+  "changedArchivesFromPriorRelease": [
+    "berlin_city_lod2_389_5818.pbo",
+    "berlinfull.pbo"
+  ],
+  "changedMembersWithinTerrainArchive": [
+    "berlinfull.wrp"
+  ],
+  "cityBuildingModels": 1393,
+  "compilerInputsSha256": "47654109861b598c212969307a18df0121b52582fabeca1bbb2fc787b7f25836",
+  "compilerOutputsSha256": "5b3ba1feebb7d0318a9d0b56c61b5bbaedae8795d940463f97eaa66386ad58b0",
+  "editedWrpSha256": "853b29ed7c88647d73266e3e7db2dec24bb6de8fe54ea379700f70b873471da0",
+  "format": "berlin-nine-shard-karlsbad-world-1",
+  "nativeObjectsVerified": 289602,
+  "pakModelIndexesSha256": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30"
+  ],
+  "potsdamerPassageShardProofSha256": "9c922298b61ea29d96904a4f735652c0ddad6de0e37f5cf799eefe804b7bf881",
+  "protonExit": 0,
+  "referenceListSha256": "547adb3ae2d90a0b0ff9c51f43f83c8c668e7473dae71c9decd3fb8e7cbdb71d",
+  "release": {
+    "archives_sha256": {
+      "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+      "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+      "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+      "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+      "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+      "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+      "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+      "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+      "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31",
+      "berlinfull.pbo": "edcf7eae598156cb89c4394b8f2012be3e4c6fb51c557f7469c42b60a0fb4b4a"
+    },
+    "catalog_sha256": "0e847b2c1dfc62318dfbfbf8ac07b7d7eb1a477bdd24aadc1dc0bab24e22b5e3",
+    "native_model_count": 1526,
+    "wrp_sha256": "63f475c0b6db1a8bdbe3ee1accc50eaa5e0adea48d134ec951dde40597039f94"
+  },
+  "scope": "locally signed native world with revised central passages; gameplay acceptance pending",
+  "surveyedRoadModels": 92,
+  "windowsCompilerExit": 0
+}
