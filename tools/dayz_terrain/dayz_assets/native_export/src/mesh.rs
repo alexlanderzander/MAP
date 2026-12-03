@@ -255,6 +255,36 @@ fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<(Mesh, bool)> 
     Ok((Mesh::from_source(points, faces)?, clockwise))
 }
 
+pub fn sloped_roof_slab(top: [Position; 3], thickness: f32) -> Result<Mesh> {
+    ensure!(
+        thickness.is_finite() && thickness > 0.,
+        "Invalid roof collision thickness"
+    );
+    ensure!(
+        top.iter()
+            .flatten()
+            .all(|value| value.is_finite() && value.abs() <= 1000.),
+        "Invalid measured roof coordinates"
+    );
+    let outline = top.map(|[e, n, _]| [e, n]);
+    let (mut shell, _) = prism(&outline, [0., thickness])?;
+    for (index, point) in shell.points.iter_mut().enumerate() {
+        let measured = top
+            .iter()
+            .find(|[e, n, _]| *e == point[0] && *n == point[2])
+            .context("Prism corner does not match the measured roof")?;
+        point[1] = if index < top.len() {
+            measured[2] - thickness
+        } else {
+            measured[2]
+        };
+    }
+    for face in &shell.faces {
+        shell.normal(face)?;
+    }
+    Ok(shell)
+}
+
 fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
     let [a, b, c] = *outline else {
         return None;

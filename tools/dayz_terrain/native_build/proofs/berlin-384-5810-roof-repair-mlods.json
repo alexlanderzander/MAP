@@ -1,0 +1,33 @@
+{
+  "format": "berlin-5810-repaired-roof-mlod-cohort-1",
+  "models": 1107,
+  "nativeValidationPending": true,
+  "newMlodManifestSha256": "2c693c3319b261bda17c78b71894bedfa1b1cf0d3a3698c24991182d78790f7b",
+  "repairedMlods": [
+    {
+      "closedCollisionPrisms": 2,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5810\\berlin_debe06yyb0004u7u_77a3919005a51249.p3d",
+      "modeledRoadwayAbsent": true,
+      "officialId": "DEBE06YYB0004u7U",
+      "originalMlodSha256": "f9b5a4efa0759d15559b545b8a9d851f45a3ec30229dc735819f40a0f335df14",
+      "readbackLowestCollisionZ": 8.210000038146973,
+      "repairedMlodSha256": "36be6640921aefc32275aa9d7a197fb517e1bce2fcb99f357746e0c213792dfa",
+      "roofVertexCoordinatesExactInFloat32": true
+    },
+    {
+      "closedCollisionPrisms": 2,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5810\\berlin_debe06yyb0004ufz.p3d",
+      "modeledRoadwayAbsent": true,
+      "officialId": "DEBE06YYB0004uFz",
+      "originalMlodSha256": "d0f4cd55f4ba13e18a385a49259b512f400f22c1cd09a5ecd4a11e513442c6ff",
+      "readbackLowestCollisionZ": 7.499000072479248,
+      "repairedMlodSha256": "88df2a3a7faf676312a544e64d09ccb33a45ca1c74783644653c1015d7ae6b55",
+      "roofVertexCoordinatesExactInFloat32": true
+    }
+  ],
+  "reusedExactOriginalMlods": 1105,
+  "sourceCanopyGeometryProofSha256": "a11f3ac1bf3b8a78c29dd56b6bd5b608c622f47714cf7d7c5919f895622bf6b9",
+  "sourceClearanceReviewSha256": "b27c2c86578a492cdc91033c722b4b25034a23aee15a35244dc1cd215ca95aed",
+  "sourceMlodManifestSha256": "de1deccf152d6ea5dd890f21302d90cb83e18c0f3e13a3af2efa7c9d60cd7b4b",
+  "unchangedPlacementFileSha256": "2286cd10ea9a1e0266c182f812ee67654c537970902c88e04744b74af77d303a"
+}

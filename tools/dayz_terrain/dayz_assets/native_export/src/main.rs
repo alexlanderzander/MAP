@@ -46,7 +46,15 @@ struct Building {
     collision_top: f32,
     collision_components: Vec<Vec<[f32; 2]>>,
     collision_limits: Option<Vec<[f32; 2]>>,
+    #[serde(default)]
+    roof_collision_slabs: Vec<RoofCollisionSlab>,
     interior: Value,
+}
+
+#[derive(Deserialize)]
+struct RoofCollisionSlab {
+    top: [Position; 3],
+    thickness: f32,
 }
 
 #[derive(Deserialize)]
@@ -219,7 +227,8 @@ impl Building {
             .take()
             .unwrap_or_else(|| vec![range; self.collision_components.len()]);
         ensure!(
-            !limits.is_empty() && limits.len() == self.collision_components.len(),
+            limits.len() == self.collision_components.len()
+                && (!limits.is_empty() || !self.roof_collision_slabs.is_empty()),
             "Collision limits do not match the convex component list"
         );
         ensure!(
@@ -229,9 +238,20 @@ impl Building {
             "Collision geometry exceeds the surveyed shell height"
         );
         let mesh::CollisionParts {
-            solids: components,
+            solids: mut components,
             changes,
         } = mesh::collision_parts(&self.collision_components, &limits)?;
+        for (index, slab) in self.roof_collision_slabs.iter().enumerate() {
+            ensure!(
+                slab.top.iter().all(|point| point[2] <= range[1] + 0.00015
+                    && point[2] - slab.thickness >= range[0] - 0.00015),
+                "Roof collision exceeds the surveyed shell height"
+            );
+            components.push(
+                mesh::sloped_roof_slab(slab.top, slab.thickness)
+                    .with_context(|| format!("Roof collision slab {index}"))?,
+            );
+        }
         let selection_weights: usize = components
             .iter()
             .map(|mesh| mesh.points.len() + mesh.faces.len())
@@ -522,7 +542,8 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
             "nativeModelPath": building.native_model_path, "dayzXYZ": building.dayz_xyz,
             "tile":building.tile, "originUtm":building.origin_utm, "file": file, "sha256": file_sha(&path)?,
             "interior":building.interior,
-            "collisionComponents":building.collision_components.len() - changes.collision.covered_collapses.len(),
+            "collisionComponents":building.collision_components.len() + building.roof_collision_slabs.len()
+                - changes.collision.covered_collapses.len(),
             "coveredDegenerateCollision":collapsed_records(&changes.collision.covered_collapses),
             "normalizedCollisionWinding":changes.collision.reversed_rings,
             "lods": lod_statistics(&reread)});

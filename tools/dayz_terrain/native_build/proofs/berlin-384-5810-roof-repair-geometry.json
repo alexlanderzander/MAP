@@ -1,0 +1,115 @@
+{
+  "format": "berlin-5810-surveyed-canopy-roof-collision-repair-1",
+  "officialArchiveSha256": "aa8f241b87505ccd690e85c85b333ee11c884e299cbe4139365117025de27bb4",
+  "originalSourceCheckpointSha256": "7530167c8563f0f2a9d25cdb75a2157e5fac52db0d918dcf4f4278e21308cb3d",
+  "originalSourceGeometrySha256": "2ac9121e3241864e290cdb49cc4d4a2cd3eab5f0ff1c558d37c8c0245597a45b",
+  "physicalNativeCompilePending": true,
+  "preservedOtherBuildingRecords": 1105,
+  "repairedCanopies": [
+    {
+      "canopyId": "DEBE06YYB0004u7U",
+      "groundAndVerticalSurfacesAreModeledPerimeterClosure": true,
+      "maxSolidAltitudeMnhn": 56.501999999999995,
+      "measuredSoffitPresent": false,
+      "measuredSupportsPresent": false,
+      "minClearanceFromPublishedGroundM": 8.21,
+      "minSolidAltitudeMnhn": 55.092,
+      "modelName": "berlin_debe06yyb0004u7u_77a3919005a51249",
+      "modeledVerticalSlabThicknessM": 0.06,
+      "officialFunction": "51009_1610",
+      "originUtm": [
+        384542.8645,
+        5810756.3875,
+        46.882
+      ],
+      "retainedMeasuredRoofPolygon": {
+        "polygonId": "UUID_ff162a4d-79e4-4624-b8e5-7db45c60aa82",
+        "rings": [
+          [
+            [
+              384544.002,
+              5810757.825,
+              56.502
+            ],
+            [
+              384541.935,
+              5810757.985,
+              55.152
+            ],
+            [
+              384541.727,
+              5810754.939,
+              55.153
+            ],
+            [
+              384543.794,
+              5810754.79,
+              56.502
+            ],
+            [
+              384544.002,
+              5810757.825,
+              56.502
+            ]
+          ]
+        ]
+      },
+      "roofTriangleCount": 2,
+      "sourceRoofFootprintM2": 6.316849500223102
+    },
+    {
+      "canopyId": "DEBE06YYB0004uFz",
+      "groundAndVerticalSurfacesAreModeledPerimeterClosure": true,
+      "maxSolidAltitudeMnhn": 56.603,
+      "measuredSoffitPresent": false,
+      "measuredSupportsPresent": false,
+      "minClearanceFromPublishedGroundM": 7.499000000000002,
+      "minSolidAltitudeMnhn": 54.919000000000004,
+      "modelName": "berlin_debe06yyb0004ufz",
+      "modeledVerticalSlabThicknessM": 0.06,
+      "officialFunction": "51009_1610",
+      "originUtm": [
+        384542.3635,
+        5810749.4775,
+        47.42
+      ],
+      "retainedMeasuredRoofPolygon": {
+        "polygonId": "UUID_e2f026e2-293a-465e-90fa-6b0ebea08378",
+        "rings": [
+          [
+            [
+              384541.216,
+              5810748.009,
+              54.979
+            ],
+            [
+              384543.273,
+              5810747.88,
+              56.586
+            ],
+            [
+              384543.511,
+              5810750.925,
+              56.603
+            ],
+            [
+              384541.434,
+              5810751.075,
+              54.979
+            ],
+            [
+              384541.216,
+              5810748.009,
+              54.979
+            ]
+          ]
+        ]
+      },
+      "roofTriangleCount": 2,
+      "sourceRoofFootprintM2": 6.3475245004690075
+    }
+  ],
+  "repairedSourceGeometrySha256": "a07bd19fd6cc919558b44898a6f0341e5a95018d1203c2c4e7eb1e9d0740b6e6",
+  "tile": "LoD2_384_5810",
+  "unchangedPlacementFileSha256": "2286cd10ea9a1e0266c182f812ee67654c537970902c88e04744b74af77d303a"
+}

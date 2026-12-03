@@ -1,0 +1,4034 @@
+{
+  "directOfficialShellRecords": {
+    "DEBE04YY5000003t": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "31001_3041"
+      ],
+      "roofHeightRangeMnhn": [
+        52.681,
+        52.681
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 16
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_6d5f7183-bb41-40eb-a773-37fdd566f068",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_f0757f24-085f-4a09-be9b-38ff0833b89d",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_435f1c7d-e236-485c-a814-b8a5070eb732",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_6bc79c2e-869e-4e34-bf67-6f679d4f764e",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_4770e35e-9d45-4f6b-8b45-e8cd9a99a985",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_584fa8e0-043b-449f-9ea9-bda686ef10d6",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_de8ca422-0211-4b35-aae2-c9135aebd3a7",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_f054288c-855e-4c2f-9168-6fee76a9fa63",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_44a04b43-f37a-42b0-8612-881b1c171df4",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_da486142-ae8d-4bf0-9bf1-b80c66375984",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_feec7aac-70c9-4174-b6a6-b3ed97d11ed0",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_db3439ff-b149-4a7b-8221-af3b24c4d3c8",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_c3720d04-3296-45ca-90f8-f3b9bc46beb3",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_ee262b8d-2e1e-4a92-917e-d877d948d823",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_ec36b633-f302-4cf1-a834-6943d7a1041a",
+          "lowestMnhn": 34.918
+        },
+        {
+          "highestMnhn": 52.681,
+          "id": "UUID_6c25ebd0-0963-49a6-b881-9d94ff98c345",
+          "lowestMnhn": 34.918
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY500005RO": {
+      "explicitSupportsOrParts": [
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart"
+      ],
+      "function": [
+        "31001_1022"
+      ],
+      "roofHeightRangeMnhn": [
+        35.667,
+        55.15
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 18,
+        "RoofSurface": 26,
+        "WallSurface": 106
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_a4c72b05-da19-43d1-9226-eb8fc3106a47",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_a1f68b75-dd63-4ce7-b333-f91e6e729d25",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_3e0ab41d-4b9c-4cb7-83c6-0b00ff9019c0",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_09803424-98bc-413d-a660-e0f214130ffc",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_19f4e464-424c-40f0-a7ee-747a2c7d5c90",
+          "lowestMnhn": 38.8
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_ef2e2fea-dde7-4369-acc4-010f00190931",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_8716ae26-347b-417d-ab55-f8b85c7921a1",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_af21d4f9-6afc-4240-8f5a-fa8543c7132a",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.941,
+          "id": "UUID_7405b04c-6a75-4b36-bb7a-9f9833acf4f7",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.978,
+          "id": "UUID_e83e7372-d14e-4fab-be7e-c58a902d382e",
+          "lowestMnhn": 54.91
+        },
+        {
+          "highestMnhn": 55.15,
+          "id": "UUID_b85b5688-10d9-48dc-9120-478208305dbf",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 55.15,
+          "id": "UUID_bbdea5af-6735-4832-842d-8e02eac76a35",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.818,
+          "id": "UUID_64bc76e4-61a3-4dcf-a2ef-91683feac19a",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 40.717,
+          "id": "UUID_c35b6866-7a68-4ff0-9965-93367dd04d00",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.304,
+          "id": "UUID_826803d9-aaca-4475-9393-1731f3155b71",
+          "lowestMnhn": 37.662
+        },
+        {
+          "highestMnhn": 40.731,
+          "id": "UUID_ee21b23b-c9fd-4a44-aeea-493b8080a51f",
+          "lowestMnhn": 38.941
+        },
+        {
+          "highestMnhn": 42.304,
+          "id": "UUID_a13bf796-c7a6-465b-b1c1-c44fc0634899",
+          "lowestMnhn": 35.667
+        },
+        {
+          "highestMnhn": 40.731,
+          "id": "UUID_8c934bd4-c413-4a5f-aa18-019a50dc6065",
+          "lowestMnhn": 37.662
+        },
+        {
+          "highestMnhn": 35.696,
+          "id": "UUID_75ec6862-172d-4f1c-85bf-f872b7f37d82",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 39.269,
+          "id": "UUID_0df3fc50-5b19-4f84-a39a-5dc9cbf7d8b6",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 39.139,
+          "id": "UUID_aef5000d-8db5-4e99-9ffd-462ea0c59b46",
+          "lowestMnhn": 38.941
+        },
+        {
+          "highestMnhn": 39.28,
+          "id": "UUID_a7da241f-296a-4a53-a725-edca4502c24d",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 39.28,
+          "id": "UUID_e92523dc-f2a1-4f4c-87fa-ed5a6c8730da",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.162,
+          "id": "UUID_c6bfa6a3-e56b-437a-ba05-794226b75fa7",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.034,
+          "id": "UUID_fca9276e-5ecb-451b-bf80-6d5e735c6362",
+          "lowestMnhn": 53.982
+        },
+        {
+          "highestMnhn": 54.162,
+          "id": "UUID_fd726e4f-5b70-40c5-b84f-b36b062295bf",
+          "lowestMnhn": 38.528
+        },
+        {
+          "highestMnhn": 54.162,
+          "id": "UUID_b9e5d185-772d-4afd-b44a-d23de7631767",
+          "lowestMnhn": 38.631
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_3e674a3f-4fa0-475b-8361-06dbf9855990",
+          "lowestMnhn": 35.696
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_4832bef7-13a6-47f5-b6dc-d65b2b177d33",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_bba74c8b-a2e3-4a8d-ad51-42fabe4d23e8",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_3ed906a0-4139-4d04-8e88-850192048d0d",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 50.99,
+          "id": "UUID_d8ce3131-46d5-46c8-b455-91beb8ee41d6",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 50.99,
+          "id": "UUID_8edf5bdf-8e53-4107-aadc-b6f7e9aa0d60",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 50.99,
+          "id": "UUID_64bdda01-ad4b-4e37-99a8-6b36ba0996e6",
+          "lowestMnhn": 44.561
+        },
+        {
+          "highestMnhn": 50.99,
+          "id": "UUID_9f2dafcf-74be-48e9-915d-980e5a0ca7d1",
+          "lowestMnhn": 38.941
+        },
+        {
+          "highestMnhn": 50.99,
+          "id": "UUID_4a7a6066-3a8a-42ac-82b8-de42f58a0712",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 52.661,
+          "id": "UUID_09cfc3b2-4edc-4ce4-b6a2-8bb0602b3b10",
+          "lowestMnhn": 50.99
+        },
+        {
+          "highestMnhn": 50.99,
+          "id": "UUID_10965e5e-5011-4aad-9e85-35d8101bcdfc",
+          "lowestMnhn": 38.941
+        },
+        {
+          "highestMnhn": 42.568,
+          "id": "UUID_0e7df807-8395-4100-9945-74d16fc9f8c8",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.568,
+          "id": "UUID_9b2710a7-2221-4a9c-b6be-8cca60fc0df3",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 42.568,
+          "id": "UUID_3bdd099a-6354-4815-9302-8534899af412",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.568,
+          "id": "UUID_7a6d4be9-097f-4e39-8e21-6c843214592a",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 44.561,
+          "id": "UUID_b5fb4637-5e4e-4e02-8ac9-74a4b1ac3386",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 44.561,
+          "id": "UUID_fd3ea0ba-5743-4abf-a557-13772bbb70ca",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 44.561,
+          "id": "UUID_f8306041-8bb8-47f4-b18b-204df99b709b",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.527,
+          "id": "UUID_263e4ccc-f810-44e9-9265-a0868ac054bf",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.528,
+          "id": "UUID_688b2009-b263-4bc6-b7f1-adb469b310b1",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.527,
+          "id": "UUID_d8d511be-c5e3-4136-957a-a10860c816f3",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.848,
+          "id": "UUID_8d49d4bd-b1b1-4705-8705-ee430740ffcd",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.83,
+          "id": "UUID_dc5c6f6f-b117-49ba-978d-40b48b1c4208",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.8,
+          "id": "UUID_44fda300-dee6-426b-bbf8-81e2b3f47916",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.809,
+          "id": "UUID_1ce74750-a8e1-45da-a4c0-eb17a4ecb128",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.185,
+          "id": "UUID_5b1ffe5a-ea64-4983-93e3-7569ba040b9b",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.8,
+          "id": "UUID_63193833-0795-4de2-9144-a4dd352259e1",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.8,
+          "id": "UUID_2f87c091-88c5-485f-863d-a6b357abafee",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.809,
+          "id": "UUID_95f218e0-db29-46f1-bdd7-c4223dd19975",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.8,
+          "id": "UUID_7f73976d-9968-4cd7-8f4e-2f020066f3b3",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.631,
+          "id": "UUID_11db41dc-9b1f-489d-8e9f-b360b254556d",
+          "lowestMnhn": 38.525
+        },
+        {
+          "highestMnhn": 38.631,
+          "id": "UUID_50641f57-80a4-4f28-a7d6-e63819c6bb35",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.631,
+          "id": "UUID_3d9082af-9fc0-472c-ac4d-63b2fb3b95f2",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 38.631,
+          "id": "UUID_e0d7a708-5093-4713-99f6-02465752f7e7",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 53.481,
+          "id": "UUID_c7b09bfc-c18a-45ae-8e2f-b2585c6e5dbb",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.424,
+          "id": "UUID_b45ae1fe-14d0-4063-8983-e9b23b65f73c",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.352,
+          "id": "UUID_9bc930f7-8b9a-4647-bf30-96166afccf60",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.352,
+          "id": "UUID_c8d670a8-90ec-4728-8a31-0307fed4b279",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.766,
+          "id": "UUID_1fbb0aeb-e621-43c1-b882-9fd0eb92630f",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 53.546,
+          "id": "UUID_491d123f-53c7-4d65-956d-503a2a12e4e5",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.766,
+          "id": "UUID_d71d2a84-fdad-4c6f-b14e-92909b1b5172",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.38,
+          "id": "UUID_4b7eccb7-47a4-4350-b9db-28d6b8d89d60",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.529,
+          "id": "UUID_2abcb397-70f8-4a0d-8ee9-24d2de06b5b1",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.481,
+          "id": "UUID_1fe88670-4cb8-47c9-8fcf-b17ec0617256",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.424,
+          "id": "UUID_ae3c3bbb-0820-4913-a3a1-a5bac68c90d6",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.558,
+          "id": "UUID_5e7d66c7-c449-429a-b695-6ba9b07e6d4f",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 53.38,
+          "id": "UUID_679c7632-acde-4565-a246-ebb8f2d1c11c",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 38.716,
+          "id": "UUID_9542883e-86b4-473d-9490-3a84a9873a1b",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 39.033,
+          "id": "UUID_3fc57cd1-f332-4b47-baa7-e13799ddf9bd",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 39.033,
+          "id": "UUID_39ca28be-e31a-4333-86f8-7582477267c9",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 39.03,
+          "id": "UUID_722e8185-90ae-4de3-b5ab-d535d2a6524e",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 53.982,
+          "id": "UUID_d33708a1-a4f4-4854-bf82-ae44221c52b8",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 53.982,
+          "id": "UUID_16c1175f-2dce-4753-8e4a-afb31896ca68",
+          "lowestMnhn": 53.897
+        },
+        {
+          "highestMnhn": 53.982,
+          "id": "UUID_5c5c64a0-a63d-4079-a29f-b15ac278b3a4",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 53.982,
+          "id": "UUID_31912ca5-e704-4a57-8877-7d7d1f575652",
+          "lowestMnhn": 38.631
+        },
+        {
+          "highestMnhn": 54.079,
+          "id": "UUID_ba36f0b3-cf51-4c71-8844-7b2679024e28",
+          "lowestMnhn": 53.897
+        },
+        {
+          "highestMnhn": 54.079,
+          "id": "UUID_28bb6296-59ec-4669-9b77-e996b1a40c7c",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.079,
+          "id": "UUID_a916ea23-11a9-429f-b27c-4ba4e1edabeb",
+          "lowestMnhn": 53.982
+        },
+        {
+          "highestMnhn": 54.079,
+          "id": "UUID_9e67e87a-91ef-4e74-a281-e84a2cb0a547",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.079,
+          "id": "UUID_e238840e-ad78-4c9f-8ea8-fa305d4f842b",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.177,
+          "id": "UUID_be1ce3da-11e6-4fe2-b5bb-ac9a07369f1a",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.91,
+          "id": "UUID_299365a9-1ba8-4a00-9bdd-44f6b0e62780",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 54.91,
+          "id": "UUID_2c22b235-c457-403a-ac1e-9c8a0b9b79c2",
+          "lowestMnhn": 42.554
+        },
+        {
+          "highestMnhn": 54.91,
+          "id": "UUID_0df5a2dc-d7a6-4641-8e20-252f773fb005",
+          "lowestMnhn": 54.818
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_ba573f78-7483-4232-b8cf-4a913a3d6b18",
+          "lowestMnhn": 37.662
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_572ac28e-068c-487b-94a7-b76f020524ba",
+          "lowestMnhn": 38.8
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_c559d2a0-25a2-41c8-ac57-97979c61d400",
+          "lowestMnhn": 38.98
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_fcc9f8a5-24de-4100-b3d2-fe57e888eb37",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_fdf339a0-faa7-448c-afc5-3a9434d360d2",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_5d008b44-71ae-4221-bf17-9d10a06ab6dd",
+          "lowestMnhn": 38.716
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_b2ae4e54-6e62-4ca4-a39c-984e973da564",
+          "lowestMnhn": 37.662
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_0678f6fc-f700-405e-b86b-a9d4108930e6",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_189ab99a-dcc1-4e3e-8046-8f786c03b850",
+          "lowestMnhn": 37.662
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_8d77fdd1-f5f3-4f72-a8b5-bbd6623a1442",
+          "lowestMnhn": 38.631
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_d7e26c64-1e32-452c-a12d-3efca1e7a560",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_06924f99-6af5-4c2f-9718-bc055d862a27",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_9793c967-a0e8-46c2-9d52-01539e0be61f",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_2ba6d2bd-1a47-4e7f-a067-80bdf2c6fea2",
+          "lowestMnhn": 32.424
+        },
+        {
+          "highestMnhn": 42.554,
+          "id": "UUID_936f4047-d7bb-4ef6-9703-b819923240a8",
+          "lowestMnhn": 32.424
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": [
+        {
+          "id": "UUID_a4c72b05-da19-43d1-9226-eb8fc3106a47",
+          "lineOutsideRoofOutlineM": 0.02408318914134275,
+          "verticalRangeMnhn": [
+            32.424,
+            38.941
+          ]
+        },
+        {
+          "id": "UUID_09803424-98bc-413d-a660-e0f214130ffc",
+          "lineOutsideRoofOutlineM": 0.02002168671339037,
+          "verticalRangeMnhn": [
+            32.424,
+            38.941
+          ]
+        },
+        {
+          "id": "UUID_19f4e464-424c-40f0-a7ee-747a2c7d5c90",
+          "lineOutsideRoofOutlineM": 5.305425524637427,
+          "verticalRangeMnhn": [
+            38.8,
+            38.941
+          ]
+        },
+        {
+          "id": "UUID_e83e7372-d14e-4fab-be7e-c58a902d382e",
+          "lineOutsideRoofOutlineM": 3.220984728273648,
+          "verticalRangeMnhn": [
+            54.91,
+            54.978
+          ]
+        },
+        {
+          "id": "UUID_64bc76e4-61a3-4dcf-a2ef-91683feac19a",
+          "lineOutsideRoofOutlineM": 1.458087802807702,
+          "verticalRangeMnhn": [
+            42.554,
+            54.818
+          ]
+        },
+        {
+          "id": "UUID_ee21b23b-c9fd-4a44-aeea-493b8080a51f",
+          "lineOutsideRoofOutlineM": 3.728517103708785,
+          "verticalRangeMnhn": [
+            38.941,
+            40.731
+          ]
+        },
+        {
+          "id": "UUID_aef5000d-8db5-4e99-9ffd-462ea0c59b46",
+          "lineOutsideRoofOutlineM": 6.852472402202601,
+          "verticalRangeMnhn": [
+            38.941,
+            39.139
+          ]
+        },
+        {
+          "id": "UUID_fca9276e-5ecb-451b-bf80-6d5e735c6362",
+          "lineOutsideRoofOutlineM": 4.919180694752201,
+          "verticalRangeMnhn": [
+            53.982,
+            54.034
+          ]
+        },
+        {
+          "id": "UUID_fd726e4f-5b70-40c5-b84f-b36b062295bf",
+          "lineOutsideRoofOutlineM": 4.8058938454917275,
+          "verticalRangeMnhn": [
+            38.528,
+            54.162
+          ]
+        },
+        {
+          "id": "UUID_b9e5d185-772d-4afd-b44a-d23de7631767",
+          "lineOutsideRoofOutlineM": 1.2514607465165148,
+          "verticalRangeMnhn": [
+            38.631,
+            54.162
+          ]
+        },
+        {
+          "id": "UUID_3e674a3f-4fa0-475b-8361-06dbf9855990",
+          "lineOutsideRoofOutlineM": 1.2617230406781155,
+          "verticalRangeMnhn": [
+            35.696,
+            37.662
+          ]
+        },
+        {
+          "id": "UUID_64bdda01-ad4b-4e37-99a8-6b36ba0996e6",
+          "lineOutsideRoofOutlineM": 2.1003728269031585,
+          "verticalRangeMnhn": [
+            44.561,
+            50.99
+          ]
+        },
+        {
+          "id": "UUID_9f2dafcf-74be-48e9-915d-980e5a0ca7d1",
+          "lineOutsideRoofOutlineM": 0.402688177015516,
+          "verticalRangeMnhn": [
+            38.941,
+            50.99
+          ]
+        },
+        {
+          "id": "UUID_9b2710a7-2221-4a9c-b6be-8cca60fc0df3",
+          "lineOutsideRoofOutlineM": 5.509211452571061,
+          "verticalRangeMnhn": [
+            42.554,
+            42.568
+          ]
+        },
+        {
+          "id": "UUID_7a6d4be9-097f-4e39-8e21-6c843214592a",
+          "lineOutsideRoofOutlineM": 1.3382131777822623,
+          "verticalRangeMnhn": [
+            42.554,
+            42.568
+          ]
+        },
+        {
+          "id": "UUID_688b2009-b263-4bc6-b7f1-adb469b310b1",
+          "lineOutsideRoofOutlineM": 0.04916299478886037,
+          "verticalRangeMnhn": [
+            32.424,
+            38.528
+          ]
+        },
+        {
+          "id": "UUID_63193833-0795-4de2-9144-a4dd352259e1",
+          "lineOutsideRoofOutlineM": 0.02002168671339037,
+          "verticalRangeMnhn": [
+            32.424,
+            38.8
+          ]
+        },
+        {
+          "id": "UUID_7f73976d-9968-4cd7-8f4e-2f020066f3b3",
+          "lineOutsideRoofOutlineM": 0.02408318914134275,
+          "verticalRangeMnhn": [
+            32.424,
+            38.8
+          ]
+        },
+        {
+          "id": "UUID_11db41dc-9b1f-489d-8e9f-b360b254556d",
+          "lineOutsideRoofOutlineM": 2.8494973174362968,
+          "verticalRangeMnhn": [
+            38.525,
+            38.631
+          ]
+        },
+        {
+          "id": "UUID_50641f57-80a4-4f28-a7d6-e63819c6bb35",
+          "lineOutsideRoofOutlineM": 0.04916299478886037,
+          "verticalRangeMnhn": [
+            32.424,
+            38.631
+          ]
+        },
+        {
+          "id": "UUID_c7b09bfc-c18a-45ae-8e2f-b2585c6e5dbb",
+          "lineOutsideRoofOutlineM": 0.41625232769741116,
+          "verticalRangeMnhn": [
+            42.554,
+            53.481
+          ]
+        },
+        {
+          "id": "UUID_b45ae1fe-14d0-4063-8983-e9b23b65f73c",
+          "lineOutsideRoofOutlineM": 0.41495662437867276,
+          "verticalRangeMnhn": [
+            42.554,
+            53.424
+          ]
+        },
+        {
+          "id": "UUID_9bc930f7-8b9a-4647-bf30-96166afccf60",
+          "lineOutsideRoofOutlineM": 0.4154816482489509,
+          "verticalRangeMnhn": [
+            42.554,
+            53.352
+          ]
+        },
+        {
+          "id": "UUID_c8d670a8-90ec-4728-8a31-0307fed4b279",
+          "lineOutsideRoofOutlineM": 0.4147915139994607,
+          "verticalRangeMnhn": [
+            42.554,
+            53.352
+          ]
+        },
+        {
+          "id": "UUID_491d123f-53c7-4d65-956d-503a2a12e4e5",
+          "lineOutsideRoofOutlineM": 0.4150771010480023,
+          "verticalRangeMnhn": [
+            42.554,
+            53.546
+          ]
+        },
+        {
+          "id": "UUID_d71d2a84-fdad-4c6f-b14e-92909b1b5172",
+          "lineOutsideRoofOutlineM": 1.4313464388628057,
+          "verticalRangeMnhn": [
+            42.554,
+            53.766
+          ]
+        },
+        {
+          "id": "UUID_4b7eccb7-47a4-4350-b9db-28d6b8d89d60",
+          "lineOutsideRoofOutlineM": 0.4161634288641177,
+          "verticalRangeMnhn": [
+            42.554,
+            53.38
+          ]
+        },
+        {
+          "id": "UUID_2abcb397-70f8-4a0d-8ee9-24d2de06b5b1",
+          "lineOutsideRoofOutlineM": 0.30851904330711466,
+          "verticalRangeMnhn": [
+            42.554,
+            53.529
+          ]
+        },
+        {
+          "id": "UUID_1fe88670-4cb8-47c9-8fcf-b17ec0617256",
+          "lineOutsideRoofOutlineM": 0.4150337334647293,
+          "verticalRangeMnhn": [
+            42.554,
+            53.481
+          ]
+        },
+        {
+          "id": "UUID_ae3c3bbb-0820-4913-a3a1-a5bac68c90d6",
+          "lineOutsideRoofOutlineM": 0.41578119236556804,
+          "verticalRangeMnhn": [
+            42.554,
+            53.424
+          ]
+        },
+        {
+          "id": "UUID_5e7d66c7-c449-429a-b695-6ba9b07e6d4f",
+          "lineOutsideRoofOutlineM": 2.08611562180434,
+          "verticalRangeMnhn": [
+            42.554,
+            53.558
+          ]
+        },
+        {
+          "id": "UUID_679c7632-acde-4565-a246-ebb8f2d1c11c",
+          "lineOutsideRoofOutlineM": 0.41580885036728904,
+          "verticalRangeMnhn": [
+            42.554,
+            53.38
+          ]
+        },
+        {
+          "id": "UUID_16c1175f-2dce-4753-8e4a-afb31896ca68",
+          "lineOutsideRoofOutlineM": 0.0741080292541809,
+          "verticalRangeMnhn": [
+            53.897,
+            53.982
+          ]
+        },
+        {
+          "id": "UUID_31912ca5-e704-4a57-8877-7d7d1f575652",
+          "lineOutsideRoofOutlineM": 27.848525809027443,
+          "verticalRangeMnhn": [
+            38.631,
+            53.982
+          ]
+        },
+        {
+          "id": "UUID_ba36f0b3-cf51-4c71-8844-7b2679024e28",
+          "lineOutsideRoofOutlineM": 15.71495848472847,
+          "verticalRangeMnhn": [
+            53.897,
+            54.079
+          ]
+        },
+        {
+          "id": "UUID_a916ea23-11a9-429f-b27c-4ba4e1edabeb",
+          "lineOutsideRoofOutlineM": 8.698168407746039,
+          "verticalRangeMnhn": [
+            53.982,
+            54.079
+          ]
+        },
+        {
+          "id": "UUID_2c22b235-c457-403a-ac1e-9c8a0b9b79c2",
+          "lineOutsideRoofOutlineM": 2.4083503549027143,
+          "verticalRangeMnhn": [
+            42.554,
+            54.91
+          ]
+        },
+        {
+          "id": "UUID_0df5a2dc-d7a6-4641-8e20-252f773fb005",
+          "lineOutsideRoofOutlineM": 4.359479785658343,
+          "verticalRangeMnhn": [
+            54.818,
+            54.91
+          ]
+        },
+        {
+          "id": "UUID_ba573f78-7483-4232-b8cf-4a913a3d6b18",
+          "lineOutsideRoofOutlineM": 13.539213827248245,
+          "verticalRangeMnhn": [
+            37.662,
+            42.554
+          ]
+        },
+        {
+          "id": "UUID_572ac28e-068c-487b-94a7-b76f020524ba",
+          "lineOutsideRoofOutlineM": 1.8573078947809551,
+          "verticalRangeMnhn": [
+            38.8,
+            42.554
+          ]
+        },
+        {
+          "id": "UUID_c559d2a0-25a2-41c8-ac57-97979c61d400",
+          "lineOutsideRoofOutlineM": 1.1014366847215111,
+          "verticalRangeMnhn": [
+            38.98,
+            42.554
+          ]
+        },
+        {
+          "id": "UUID_5d008b44-71ae-4221-bf17-9d10a06ab6dd",
+          "lineOutsideRoofOutlineM": 5.706315975462347,
+          "verticalRangeMnhn": [
+            38.716,
+            42.554
+          ]
+        },
+        {
+          "id": "UUID_b2ae4e54-6e62-4ca4-a39c-984e973da564",
+          "lineOutsideRoofOutlineM": 4.3654527891624015,
+          "verticalRangeMnhn": [
+            37.662,
+            42.554
+          ]
+        },
+        {
+          "id": "UUID_189ab99a-dcc1-4e3e-8046-8f786c03b850",
+          "lineOutsideRoofOutlineM": 2.185808088606088,
+          "verticalRangeMnhn": [
+            37.662,
+            42.554
+          ]
+        },
+        {
+          "id": "UUID_8d77fdd1-f5f3-4f72-a8b5-bbd6623a1442",
+          "lineOutsideRoofOutlineM": 4.223580181035844,
+          "verticalRangeMnhn": [
+            38.631,
+            42.554
+          ]
+        }
+      ]
+    },
+    "DEBE04YY5000063f": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "31001_2421"
+      ],
+      "roofHeightRangeMnhn": [
+        46.206,
+        46.206
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 4
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 46.206,
+          "id": "UUID_5a7eb378-9bc3-4360-bd1d-b9af4a8fe54f",
+          "lowestMnhn": 40.14
+        },
+        {
+          "highestMnhn": 46.206,
+          "id": "UUID_118a78db-36b3-47f1-b5ae-ec145df4662e",
+          "lowestMnhn": 40.14
+        },
+        {
+          "highestMnhn": 46.206,
+          "id": "UUID_9161370a-bb36-4b26-9cbf-6214fbd4332d",
+          "lowestMnhn": 40.14
+        },
+        {
+          "highestMnhn": 46.206,
+          "id": "UUID_0fb92fba-9518-4f6f-88ca-171c2640de4c",
+          "lowestMnhn": 40.14
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY500008jE": {
+      "explicitSupportsOrParts": [
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart"
+      ],
+      "function": [
+        "31001_1024"
+      ],
+      "roofHeightRangeMnhn": [
+        54.378,
+        59.84
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 10,
+        "RoofSurface": 14,
+        "WallSurface": 56
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 56.942,
+          "id": "UUID_78b40dd7-0ec1-40be-a90e-7204ea7cbc19",
+          "lowestMnhn": 54.485
+        },
+        {
+          "highestMnhn": 56.942,
+          "id": "UUID_f7e1d425-29b5-4277-8237-cf40887613c8",
+          "lowestMnhn": 54.69
+        },
+        {
+          "highestMnhn": 56.942,
+          "id": "UUID_b65ebaeb-d02b-400b-9ebe-a49b6bb81b02",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 54.889,
+          "id": "UUID_6de8b3e7-fb0a-4716-aeab-9360dbc88019",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 54.889,
+          "id": "UUID_95ca3034-92b6-4978-9504-d6884f7d70d2",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 54.889,
+          "id": "UUID_18c66355-f4a6-4ae6-a35b-eea5e58f0095",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 54.889,
+          "id": "UUID_7168fae8-39a6-4214-96e8-0de892a194b7",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.592,
+          "id": "UUID_6910d605-976c-4951-85c1-64ceb760d01f",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.592,
+          "id": "UUID_d2a87942-3176-4cd5-8b0c-677546468561",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.592,
+          "id": "UUID_b093a0cf-72e5-4baa-97ed-f52755c76a08",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.592,
+          "id": "UUID_f192d1ff-1fc3-4f57-ac95-296c66b7e878",
+          "lowestMnhn": 54.69
+        },
+        {
+          "highestMnhn": 54.69,
+          "id": "UUID_585ed362-37e6-4d18-b2ad-3899eacc4f23",
+          "lowestMnhn": 54.487
+        },
+        {
+          "highestMnhn": 54.69,
+          "id": "UUID_0ad337ce-52c1-437e-abe4-76d9e6d08c39",
+          "lowestMnhn": 54.378
+        },
+        {
+          "highestMnhn": 57.6,
+          "id": "UUID_4aa09833-46ce-4a87-ae62-f690c1c499cd",
+          "lowestMnhn": 56.925
+        },
+        {
+          "highestMnhn": 57.6,
+          "id": "UUID_1d813701-d53f-4524-b3b1-e53a49977b98",
+          "lowestMnhn": 57.592
+        },
+        {
+          "highestMnhn": 57.6,
+          "id": "UUID_95f5d447-70a6-4f96-bc41-6a36a368033e",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.6,
+          "id": "UUID_488e0703-99e1-4638-a965-518322b09eff",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.6,
+          "id": "UUID_7877c6ee-f719-46e2-9a3f-2303c148ff99",
+          "lowestMnhn": 54.889
+        },
+        {
+          "highestMnhn": 57.826,
+          "id": "UUID_85739d8b-62a8-4f50-8c3a-63360e9fd02f",
+          "lowestMnhn": 57.61
+        },
+        {
+          "highestMnhn": 56.925,
+          "id": "UUID_1577ee1a-e15a-4ee0-a817-61ff0f09fea6",
+          "lowestMnhn": 55.109
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_ff110f04-3593-476b-a80a-9eb2a38d02ad",
+          "lowestMnhn": 54.378
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_593fd8ed-1275-4a1a-9e80-374552fa7f58",
+          "lowestMnhn": 54.889
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_5dc2d81c-413e-4767-986e-75e13989a04f",
+          "lowestMnhn": 54.509
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_ab5d3fe1-703b-4c5c-8694-db2b0edee87d",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_edeed355-a2e7-4a95-9165-ee43f12a2a2c",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_6ed1baad-04b2-4374-9ecb-5777748478f6",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_63fdb61f-524b-4930-bffb-4c4d10bac8c5",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_99a9153b-6dde-4d73-ba68-b5ec38a85f0d",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_e17fa4a7-5c39-40b7-9706-22a4955f50aa",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_5ba6649e-e06f-44ce-a089-133688d892c4",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_2e457cdb-4177-43b8-884c-a88228c17330",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_460e57af-1298-4136-b5a5-b8ef5f620d65",
+          "lowestMnhn": 54.69
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_7bbbb715-d128-4915-a936-12f1724a8987",
+          "lowestMnhn": 54.889
+        },
+        {
+          "highestMnhn": 55.109,
+          "id": "UUID_08939f16-6f4d-4208-a827-1888092c4d39",
+          "lowestMnhn": 54.889
+        },
+        {
+          "highestMnhn": 55.228,
+          "id": "UUID_21b191f2-4bed-4b82-823c-5b1e60bee410",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 56.039,
+          "id": "UUID_dc2b00dc-91ab-49c0-b0f1-0161f59f7a7b",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.794,
+          "id": "UUID_2d1e502a-e0f2-425a-8c20-894469302b53",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.248,
+          "id": "UUID_ad2b9545-41c9-4978-b14c-da674a915587",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 54.776,
+          "id": "UUID_58308a56-0d1c-4ad5-932a-ac44fffb4656",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.056,
+          "id": "UUID_b935c9d9-7492-4090-ba3e-e6e2a69019b9",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.056,
+          "id": "UUID_13098cf0-29ee-4138-93f6-fc867055a741",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 56.003,
+          "id": "UUID_38a1c473-4700-42db-8b96-bf3f4560dca5",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.475,
+          "id": "UUID_d1bd40ab-c39a-4ec0-b366-e2b58a20528d",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.056,
+          "id": "UUID_55d787f1-85d8-4142-a43f-a9c942cd58b6",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 56.039,
+          "id": "UUID_b31cd558-0418-4278-be6e-5b2aa78b4e24",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.776,
+          "id": "UUID_1c2fc87b-f4c2-4db8-9263-46a2b0323b5a",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 55.462,
+          "id": "UUID_188bff81-45d1-4f11-b481-6493b6f8b0e5",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 59.791,
+          "id": "UUID_1425f7f9-bf0c-4278-a608-72f1ee3472ea",
+          "lowestMnhn": 57.61
+        },
+        {
+          "highestMnhn": 57.61,
+          "id": "UUID_fc316504-4f30-4669-ba34-fe439c3eb9c7",
+          "lowestMnhn": 54.69
+        },
+        {
+          "highestMnhn": 57.61,
+          "id": "UUID_10cde2fa-1880-4b2b-873a-f8dca4a6f28e",
+          "lowestMnhn": 57.592
+        },
+        {
+          "highestMnhn": 57.61,
+          "id": "UUID_593a5b4a-a10d-41d0-81f4-8fd3e12e7b0a",
+          "lowestMnhn": 57.6
+        },
+        {
+          "highestMnhn": 57.61,
+          "id": "UUID_ce0113bf-eaa1-42dc-a1c5-83c7c7e1f49b",
+          "lowestMnhn": 54.518
+        },
+        {
+          "highestMnhn": 57.61,
+          "id": "UUID_a7c87d65-2c20-4daf-a882-a4ca98fb61c9",
+          "lowestMnhn": 56.944
+        },
+        {
+          "highestMnhn": 57.445,
+          "id": "UUID_8f84ce58-65a8-4e99-bfb4-50c30abb2fa3",
+          "lowestMnhn": 54.889
+        },
+        {
+          "highestMnhn": 57.445,
+          "id": "UUID_b1036953-81b7-4c67-a462-2a4e199e78a7",
+          "lowestMnhn": 32.836
+        },
+        {
+          "highestMnhn": 57.445,
+          "id": "UUID_11959b4d-e1c8-44a6-bf8c-dae388e8549c",
+          "lowestMnhn": 54.889
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": [
+        {
+          "id": "UUID_78b40dd7-0ec1-40be-a90e-7204ea7cbc19",
+          "lineOutsideRoofOutlineM": 0.918969994045944,
+          "verticalRangeMnhn": [
+            54.485,
+            56.942
+          ]
+        },
+        {
+          "id": "UUID_f7e1d425-29b5-4277-8237-cf40887613c8",
+          "lineOutsideRoofOutlineM": 25.349182432475764,
+          "verticalRangeMnhn": [
+            54.69,
+            56.942
+          ]
+        },
+        {
+          "id": "UUID_f192d1ff-1fc3-4f57-ac95-296c66b7e878",
+          "lineOutsideRoofOutlineM": 3.047397584131427,
+          "verticalRangeMnhn": [
+            54.69,
+            57.592
+          ]
+        },
+        {
+          "id": "UUID_585ed362-37e6-4d18-b2ad-3899eacc4f23",
+          "lineOutsideRoofOutlineM": 10.027655558331203,
+          "verticalRangeMnhn": [
+            54.487,
+            54.69
+          ]
+        },
+        {
+          "id": "UUID_0ad337ce-52c1-437e-abe4-76d9e6d08c39",
+          "lineOutsideRoofOutlineM": 4.282952836838032,
+          "verticalRangeMnhn": [
+            54.378,
+            54.69
+          ]
+        },
+        {
+          "id": "UUID_1d813701-d53f-4524-b3b1-e53a49977b98",
+          "lineOutsideRoofOutlineM": 3.3347851031263502,
+          "verticalRangeMnhn": [
+            57.592,
+            57.6
+          ]
+        },
+        {
+          "id": "UUID_7877c6ee-f719-46e2-9a3f-2303c148ff99",
+          "lineOutsideRoofOutlineM": 7.8321206690705605,
+          "verticalRangeMnhn": [
+            54.889,
+            57.6
+          ]
+        },
+        {
+          "id": "UUID_85739d8b-62a8-4f50-8c3a-63360e9fd02f",
+          "lineOutsideRoofOutlineM": 1.9908775312690024,
+          "verticalRangeMnhn": [
+            57.61,
+            57.826
+          ]
+        },
+        {
+          "id": "UUID_1577ee1a-e15a-4ee0-a817-61ff0f09fea6",
+          "lineOutsideRoofOutlineM": 3.9507957808369096,
+          "verticalRangeMnhn": [
+            55.109,
+            56.925
+          ]
+        },
+        {
+          "id": "UUID_ff110f04-3593-476b-a80a-9eb2a38d02ad",
+          "lineOutsideRoofOutlineM": 1.5916774178915567,
+          "verticalRangeMnhn": [
+            54.378,
+            55.109
+          ]
+        },
+        {
+          "id": "UUID_593fd8ed-1275-4a1a-9e80-374552fa7f58",
+          "lineOutsideRoofOutlineM": 1.108774256594007,
+          "verticalRangeMnhn": [
+            54.889,
+            55.109
+          ]
+        },
+        {
+          "id": "UUID_5dc2d81c-413e-4767-986e-75e13989a04f",
+          "lineOutsideRoofOutlineM": 2.2664196053961163,
+          "verticalRangeMnhn": [
+            54.509,
+            55.109
+          ]
+        },
+        {
+          "id": "UUID_460e57af-1298-4136-b5a5-b8ef5f620d65",
+          "lineOutsideRoofOutlineM": 24.960475255151305,
+          "verticalRangeMnhn": [
+            54.69,
+            55.109
+          ]
+        },
+        {
+          "id": "UUID_7bbbb715-d128-4915-a936-12f1724a8987",
+          "lineOutsideRoofOutlineM": 0.07993530702672058,
+          "verticalRangeMnhn": [
+            54.889,
+            55.109
+          ]
+        },
+        {
+          "id": "UUID_1425f7f9-bf0c-4278-a608-72f1ee3472ea",
+          "lineOutsideRoofOutlineM": 10.357927247372226,
+          "verticalRangeMnhn": [
+            57.61,
+            59.791
+          ]
+        },
+        {
+          "id": "UUID_fc316504-4f30-4669-ba34-fe439c3eb9c7",
+          "lineOutsideRoofOutlineM": 5.817562805738779,
+          "verticalRangeMnhn": [
+            54.69,
+            57.61
+          ]
+        },
+        {
+          "id": "UUID_10cde2fa-1880-4b2b-873a-f8dca4a6f28e",
+          "lineOutsideRoofOutlineM": 5.178963602881052,
+          "verticalRangeMnhn": [
+            57.592,
+            57.61
+          ]
+        },
+        {
+          "id": "UUID_593a5b4a-a10d-41d0-81f4-8fd3e12e7b0a",
+          "lineOutsideRoofOutlineM": 5.93063146304252,
+          "verticalRangeMnhn": [
+            57.6,
+            57.61
+          ]
+        },
+        {
+          "id": "UUID_ce0113bf-eaa1-42dc-a1c5-83c7c7e1f49b",
+          "lineOutsideRoofOutlineM": 1.6906617045938908,
+          "verticalRangeMnhn": [
+            54.518,
+            57.61
+          ]
+        },
+        {
+          "id": "UUID_a7c87d65-2c20-4daf-a882-a4ca98fb61c9",
+          "lineOutsideRoofOutlineM": 2.7021264498300943,
+          "verticalRangeMnhn": [
+            56.944,
+            57.61
+          ]
+        },
+        {
+          "id": "UUID_8f84ce58-65a8-4e99-bfb4-50c30abb2fa3",
+          "lineOutsideRoofOutlineM": 9.993787021233777,
+          "verticalRangeMnhn": [
+            54.889,
+            57.445
+          ]
+        },
+        {
+          "id": "UUID_11959b4d-e1c8-44a6-bf8c-dae388e8549c",
+          "lineOutsideRoofOutlineM": 0.8546614420348897,
+          "verticalRangeMnhn": [
+            54.889,
+            57.445
+          ]
+        }
+      ]
+    },
+    "DEBE04YY500008nb": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "31001_2421"
+      ],
+      "roofHeightRangeMnhn": [
+        45.928,
+        45.928
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 4
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 45.928,
+          "id": "UUID_35fa9609-b54d-4cc4-92dd-a138c53490a5",
+          "lowestMnhn": 40.117
+        },
+        {
+          "highestMnhn": 45.928,
+          "id": "UUID_3bff4c12-83d4-4711-8b57-dd39b28db88c",
+          "lowestMnhn": 40.117
+        },
+        {
+          "highestMnhn": 45.928,
+          "id": "UUID_bb384a80-2151-4fd4-a626-77d49c1cd1e9",
+          "lowestMnhn": 40.117
+        },
+        {
+          "highestMnhn": 45.928,
+          "id": "UUID_f341ab6f-829c-411e-82a9-bfb74218875b",
+          "lowestMnhn": 40.117
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50000GEv": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "31001_2130"
+      ],
+      "roofHeightRangeMnhn": [
+        38.612,
+        39.362
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 5
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 39.362,
+          "id": "UUID_59b86801-664a-4a73-bff6-a33dec3677e8",
+          "lowestMnhn": 34.69
+        },
+        {
+          "highestMnhn": 39.362,
+          "id": "UUID_03a13ce4-041b-41c1-99e1-78577006d0ce",
+          "lowestMnhn": 34.69
+        },
+        {
+          "highestMnhn": 38.614,
+          "id": "UUID_27fc4aff-8a2c-421e-80b3-0e18a881f251",
+          "lowestMnhn": 34.69
+        },
+        {
+          "highestMnhn": 39.362,
+          "id": "UUID_a873dbfc-466c-44b7-a47a-5ca643c7a5bc",
+          "lowestMnhn": 34.69
+        },
+        {
+          "highestMnhn": 39.362,
+          "id": "UUID_8ad00b87-86d4-4695-ba65-16d217b9688d",
+          "lowestMnhn": 34.69
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50000MQK": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "31001_2420"
+      ],
+      "roofHeightRangeMnhn": [
+        45.5,
+        45.5
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 12
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_0829486b-b809-4f07-8b6c-3e97243c0461",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_8f3f0693-e801-45ac-9949-7d1bb33cf77b",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_151cf2f5-9ac4-4f29-9286-ff177710cebb",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_bc39c8a4-eafb-42c0-8052-6376ab6cb829",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_85d63916-3100-454f-9655-2334b363ec3f",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_f3b3eca4-d82a-44b4-91cd-8bac3fbbdd7c",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_e631e4a1-254e-46ec-a341-4e4fb30d4627",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_d35bd0b5-5856-49dc-adae-8e969b8df1f8",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_e4401987-1c93-4a6b-b408-430c033e2a8b",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_e6be8bae-cf80-4293-a7d8-d43c9f026ccf",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_93c4d1b0-38cf-4da8-812d-18cd5ce79879",
+          "lowestMnhn": 41.018
+        },
+        {
+          "highestMnhn": 45.5,
+          "id": "UUID_09a7e735-005d-46bf-968d-44c5a65ff079",
+          "lowestMnhn": 41.018
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50000PXE": {
+      "explicitSupportsOrParts": [
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart"
+      ],
+      "function": [
+        "31001_2054"
+      ],
+      "roofHeightRangeMnhn": [
+        36.82,
+        43.213
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 5,
+        "RoofSurface": 7,
+        "WallSurface": 36
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 36.82,
+          "id": "UUID_dd5e0b34-5663-477e-9f28-eeb92aace876",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 36.82,
+          "id": "UUID_f3faafbd-7db6-4a51-b361-6fddd6810fda",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 36.82,
+          "id": "UUID_dd27b7d9-99ce-4b97-80bb-7184b37f01b3",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.993,
+          "id": "UUID_9f22e5da-a9ed-4cc6-9040-c5ef3ea25f24",
+          "lowestMnhn": 38.875
+        },
+        {
+          "highestMnhn": 40.646,
+          "id": "UUID_15765b6b-bca4-45f8-ac73-cbceac0b6696",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.124,
+          "id": "UUID_66993d2e-e1c7-4368-b89d-9aa316e58a2a",
+          "lowestMnhn": 38.965
+        },
+        {
+          "highestMnhn": 40.645,
+          "id": "UUID_9a98e06e-43cf-4ae4-b59d-6d81fe792dd2",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.335,
+          "id": "UUID_fe11c6dc-736d-491a-8556-aa0c2ce50643",
+          "lowestMnhn": 38.965
+        },
+        {
+          "highestMnhn": 38.965,
+          "id": "UUID_b673402e-2ea9-4663-8530-4a94f5b75357",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.715,
+          "id": "UUID_e1a35638-f1bb-4d05-ba0b-8144a9d89246",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.715,
+          "id": "UUID_9a9cb2a1-324f-438c-b1d2-b511b38ce5a0",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.175,
+          "id": "UUID_62b87777-9ee5-4c2d-b5f0-95edf12fd79f",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.175,
+          "id": "UUID_dae14e30-76d0-4b32-94a0-02b6db8ab333",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.603,
+          "id": "UUID_8ea2dfba-11e9-4a86-98a7-3f779fd0306a",
+          "lowestMnhn": 38.969
+        },
+        {
+          "highestMnhn": 39.715,
+          "id": "UUID_41368938-37a7-4b80-8dc9-a94c9a8097d8",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.385,
+          "id": "UUID_8c58d19f-aa08-4fe1-8c36-0c25490a7c39",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 40.821,
+          "id": "UUID_372e8a15-d947-49df-bf43-14e87e35349f",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 40.821,
+          "id": "UUID_d1c73f9d-0b98-4cbd-9728-639390bbee09",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.385,
+          "id": "UUID_0f74d7e8-3b64-44ee-99bb-311a7c711de6",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.385,
+          "id": "UUID_3a6e10b7-e998-4cc4-a7c7-4785564251ef",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.213,
+          "id": "UUID_1753e687-bcf2-4c0e-80b3-0d314cfe9474",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.213,
+          "id": "UUID_19e51e82-7a8d-4be3-bb9a-961374630a7d",
+          "lowestMnhn": 41.335
+        },
+        {
+          "highestMnhn": 43.213,
+          "id": "UUID_60b2d9ed-fac0-48ab-a8e6-2134c00fb1d3",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.969,
+          "id": "UUID_05c2eed7-a3e0-40e5-9869-2b6696484fd1",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.875,
+          "id": "UUID_6aa18929-3877-4fd3-9d6b-996350a5c9fc",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.033,
+          "id": "UUID_7cca0122-4af1-4f11-bd94-196cc966ee6f",
+          "lowestMnhn": 36.82
+        },
+        {
+          "highestMnhn": 40.815,
+          "id": "UUID_c87d751c-a191-43e4-b6fe-cb97255983b5",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.56,
+          "id": "UUID_dd318530-abde-496c-b40c-38fbaeb31843",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.033,
+          "id": "UUID_3127bf2b-a6c3-4ea3-8814-12164d33c7ae",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 40.731,
+          "id": "UUID_13e35815-e9c7-4e57-be63-bb0366131969",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 40.815,
+          "id": "UUID_a0bcb15e-32f6-4ebb-adf7-a14385ceb540",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.56,
+          "id": "UUID_cf0950f0-d430-4acd-8cac-4773d02cbe72",
+          "lowestMnhn": 40.84
+        },
+        {
+          "highestMnhn": 43.213,
+          "id": "UUID_c43dba98-497e-4fe1-af06-7d8d7f854af7",
+          "lowestMnhn": 40.646
+        },
+        {
+          "highestMnhn": 39.769,
+          "id": "UUID_4efead2f-769b-4d01-8cfc-dc26e0e01ccb",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.969,
+          "id": "UUID_08268cc4-5ab7-4424-849b-a02a8b55d77b",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 39.769,
+          "id": "UUID_d5c40c70-0be9-4234-a5ca-db0a435d3681",
+          "lowestMnhn": 39.603
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": [
+        {
+          "id": "UUID_9f22e5da-a9ed-4cc6-9040-c5ef3ea25f24",
+          "lineOutsideRoofOutlineM": 0.32819054079237986,
+          "verticalRangeMnhn": [
+            38.875,
+            38.993
+          ]
+        },
+        {
+          "id": "UUID_fe11c6dc-736d-491a-8556-aa0c2ce50643",
+          "lineOutsideRoofOutlineM": 13.719513070232024,
+          "verticalRangeMnhn": [
+            38.965,
+            41.335
+          ]
+        },
+        {
+          "id": "UUID_8ea2dfba-11e9-4a86-98a7-3f779fd0306a",
+          "lineOutsideRoofOutlineM": 1.7667645570178412,
+          "verticalRangeMnhn": [
+            38.969,
+            39.603
+          ]
+        },
+        {
+          "id": "UUID_19e51e82-7a8d-4be3-bb9a-961374630a7d",
+          "lineOutsideRoofOutlineM": 10.472079863058006,
+          "verticalRangeMnhn": [
+            41.335,
+            43.213
+          ]
+        },
+        {
+          "id": "UUID_7cca0122-4af1-4f11-bd94-196cc966ee6f",
+          "lineOutsideRoofOutlineM": 5.535045900945531,
+          "verticalRangeMnhn": [
+            36.82,
+            39.033
+          ]
+        },
+        {
+          "id": "UUID_cf0950f0-d430-4acd-8cac-4773d02cbe72",
+          "lineOutsideRoofOutlineM": 2.153095145159072,
+          "verticalRangeMnhn": [
+            40.84,
+            41.56
+          ]
+        },
+        {
+          "id": "UUID_c43dba98-497e-4fe1-af06-7d8d7f854af7",
+          "lineOutsideRoofOutlineM": 7.434114824093902,
+          "verticalRangeMnhn": [
+            40.646,
+            43.213
+          ]
+        },
+        {
+          "id": "UUID_d5c40c70-0be9-4234-a5ca-db0a435d3681",
+          "lineOutsideRoofOutlineM": 0.4629578816858524,
+          "verticalRangeMnhn": [
+            39.603,
+            39.769
+          ]
+        }
+      ]
+    },
+    "DEBE04YY50000Qii": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "31001_2130"
+      ],
+      "roofHeightRangeMnhn": [
+        39.1,
+        39.1
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 6
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 39.1,
+          "id": "UUID_5f28dd06-6f61-4b2b-9ee9-5bb5ff766d0d",
+          "lowestMnhn": 34.703
+        },
+        {
+          "highestMnhn": 39.1,
+          "id": "UUID_8e973439-63d7-45e5-9145-b9b6abf93cde",
+          "lowestMnhn": 34.703
+        },
+        {
+          "highestMnhn": 39.1,
+          "id": "UUID_6149ccc7-6ea5-44d8-bca0-25e77972092b",
+          "lowestMnhn": 34.703
+        },
+        {
+          "highestMnhn": 39.1,
+          "id": "UUID_aa5a7ed1-7cca-43e5-9a91-c3b881054e8e",
+          "lowestMnhn": 34.703
+        },
+        {
+          "highestMnhn": 39.1,
+          "id": "UUID_a336bfb7-0e35-4b50-a20e-a19bb07dcaed",
+          "lowestMnhn": 34.703
+        },
+        {
+          "highestMnhn": 39.1,
+          "id": "UUID_20364e71-63ca-4f4d-a8c6-a8eef384ffd5",
+          "lowestMnhn": 34.703
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002bcD": {
+      "explicitSupportsOrParts": [
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart"
+      ],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        37.0,
+        50.203
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 3,
+        "RoofSurface": 6,
+        "WallSurface": 18
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 37.0,
+          "id": "UUID_c353a51e-75b2-4c49-be8b-0e73fac5e02d",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 37.0,
+          "id": "UUID_43d8744e-8ae6-4570-8672-bbe11c82728b",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 37.0,
+          "id": "UUID_b7a8614c-eb90-4392-95d7-57ee9643218f",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.248,
+          "id": "UUID_e59b57db-66f7-4da0-a3d7-df29d7285063",
+          "lowestMnhn": 37.0
+        },
+        {
+          "highestMnhn": 38.908,
+          "id": "UUID_6a21afff-5618-4136-b357-6acce5212720",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.777,
+          "id": "UUID_edc6b8ed-1ff1-47af-9d7d-e32cab992969",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.248,
+          "id": "UUID_ae2c6fee-6817-4bfe-955c-2da03b34115b",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 40.615,
+          "id": "UUID_4cf389c3-fa29-49b4-b6eb-9c0347b7b1f7",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 41.01,
+          "id": "UUID_90a41211-06ee-4836-aeae-db0ed0b46922",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.777,
+          "id": "UUID_83ca68e5-7902-4efb-8ca8-9d28943b7ee8",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.248,
+          "id": "UUID_40384900-f8b8-4ffd-a4b8-07761075fb9d",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 38.908,
+          "id": "UUID_1b5379f1-6ff0-4320-9955-d00b8fc73726",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 43.248,
+          "id": "UUID_bb3fef64-bcfb-4956-a408-0a051c96b224",
+          "lowestMnhn": 37.0
+        },
+        {
+          "highestMnhn": 45.49,
+          "id": "UUID_a6f06859-2e22-4e03-96cf-4bc968ac4319",
+          "lowestMnhn": 38.776
+        },
+        {
+          "highestMnhn": 45.49,
+          "id": "UUID_676153bf-4d31-4b0e-bce3-3fc645a05b79",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 50.203,
+          "id": "UUID_be581477-e808-41f9-9c11-f806a4f5d913",
+          "lowestMnhn": 45.49
+        },
+        {
+          "highestMnhn": 45.49,
+          "id": "UUID_de13e367-8c3a-498e-b251-5e420f8d9cb6",
+          "lowestMnhn": 33.82
+        },
+        {
+          "highestMnhn": 45.49,
+          "id": "UUID_8d8c15fe-2ba9-49c8-8362-844cd6ce10ad",
+          "lowestMnhn": 33.82
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": [
+        {
+          "id": "UUID_e59b57db-66f7-4da0-a3d7-df29d7285063",
+          "lineOutsideRoofOutlineM": 12.246662789530587,
+          "verticalRangeMnhn": [
+            37.0,
+            43.248
+          ]
+        },
+        {
+          "id": "UUID_bb3fef64-bcfb-4956-a408-0a051c96b224",
+          "lineOutsideRoofOutlineM": 7.283247338606093,
+          "verticalRangeMnhn": [
+            37.0,
+            43.248
+          ]
+        },
+        {
+          "id": "UUID_a6f06859-2e22-4e03-96cf-4bc968ac4319",
+          "lineOutsideRoofOutlineM": 5.535045918229647,
+          "verticalRangeMnhn": [
+            38.776,
+            45.49
+          ]
+        }
+      ]
+    },
+    "DEBE04YY50002bjn": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        40.175,
+        40.175
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 11
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_d0c3077e-c646-45a7-bc07-19e4b9c5e17d",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_11a46f5d-5670-4a5a-aff7-eda7906c2b56",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_bfd4574b-3666-4693-a4b7-a78a539650e1",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_7f6b55c1-f404-468d-a066-a617db782249",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_031db356-11de-49c2-9516-393867a09c3f",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_c99fdbf1-2e59-474e-aad3-f0c3cfe49abf",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_444c327b-4851-4707-b262-a724c8e9500a",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_c74e368b-3e00-4983-baa3-e067190aa954",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_41dd5047-3738-4c3a-a748-7daba230908a",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_f58cad94-e8b1-4f74-a1db-a353bdb6053e",
+          "lowestMnhn": 34.602
+        },
+        {
+          "highestMnhn": 40.175,
+          "id": "UUID_a2c998e2-c6f5-43c0-b359-6e13d4ba5779",
+          "lowestMnhn": 34.602
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002bw1": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        37.63,
+        43.06
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 16,
+        "WallSurface": 12
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_2c3e44d9-0358-4336-afa3-c85d9e072d93",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_4bd50789-9dbb-431b-8e13-f1ce548a66dc",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_ff1c7754-d80b-4089-a45e-525a7d310bf5",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_78c0d532-3e8d-420b-b908-f7736f0f8696",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_cfee657d-5f0d-4c30-ae77-fb3233c804ef",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_e49898d8-c3ba-4a11-94a4-c4387939ce74",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_0c86f274-965f-438c-9ae0-d212da34693f",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_d3d11c5f-480e-47aa-b123-1a1a431d3733",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_a66b1074-1a81-404d-b691-ff477d016d21",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_2d37b2c6-4873-4de8-9303-dcb7047757cb",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_2805aff0-cc40-4b07-9f2d-134fae5b3348",
+          "lowestMnhn": 34.521
+        },
+        {
+          "highestMnhn": 37.63,
+          "id": "UUID_ebc7f7fc-7f8e-4e03-a745-71882559e703",
+          "lowestMnhn": 34.521
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002c6D": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        46.048,
+        46.048
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 4
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 46.048,
+          "id": "UUID_d0478dda-5482-4166-ac83-8cb9e9a97a70",
+          "lowestMnhn": 40.115
+        },
+        {
+          "highestMnhn": 46.048,
+          "id": "UUID_033ad923-0068-40ba-b8ee-d3b3d8d945ad",
+          "lowestMnhn": 40.115
+        },
+        {
+          "highestMnhn": 46.048,
+          "id": "UUID_96dbc7af-a0c9-4c05-b8a8-0ae6b03889ca",
+          "lowestMnhn": 40.115
+        },
+        {
+          "highestMnhn": 46.048,
+          "id": "UUID_b83909d3-9cab-4d89-92aa-52002496876a",
+          "lowestMnhn": 40.115
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002cEz": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        37.662,
+        37.662
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 4
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_170976e7-3e93-40c5-b3ae-8fb289d4b9c2",
+          "lowestMnhn": 34.662
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_7b1151a1-fce5-415b-948d-12aeece08519",
+          "lowestMnhn": 34.662
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_4459c543-8c33-40c5-a73a-2557ee4506c2",
+          "lowestMnhn": 34.662
+        },
+        {
+          "highestMnhn": 37.662,
+          "id": "UUID_d3da76ed-c330-4950-92b1-d779e53dff4a",
+          "lowestMnhn": 34.662
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002cIE": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        45.274,
+        46.145
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 2,
+        "WallSurface": 6
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 45.283,
+          "id": "UUID_5881ce47-6123-461d-ad9b-2bcf40191e1c",
+          "lowestMnhn": 40.143
+        },
+        {
+          "highestMnhn": 46.145,
+          "id": "UUID_6196533e-f681-417f-aa39-ac523da5913b",
+          "lowestMnhn": 45.274
+        },
+        {
+          "highestMnhn": 45.33,
+          "id": "UUID_0e4c3661-3ec7-4af5-b4db-e329f6b73fcd",
+          "lowestMnhn": 40.143
+        },
+        {
+          "highestMnhn": 46.145,
+          "id": "UUID_b38b7402-7642-4d7d-9693-ed708bcf4951",
+          "lowestMnhn": 45.283
+        },
+        {
+          "highestMnhn": 45.33,
+          "id": "UUID_7820eb6f-d457-4a59-8165-277bf675985a",
+          "lowestMnhn": 40.143
+        },
+        {
+          "highestMnhn": 45.322,
+          "id": "UUID_ceabfbdc-6d3e-4d7d-9711-fe9a4038ba9d",
+          "lowestMnhn": 40.143
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002cIz": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        52.676,
+        52.676
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 6
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 52.676,
+          "id": "UUID_0c2a4802-c04b-4132-bd6c-866f5405e786",
+          "lowestMnhn": 34.922
+        },
+        {
+          "highestMnhn": 52.676,
+          "id": "UUID_6731d31e-c28e-4b2b-8da5-dbbf7a48dfd0",
+          "lowestMnhn": 34.922
+        },
+        {
+          "highestMnhn": 52.676,
+          "id": "UUID_d2f0f87c-74ad-46e9-8a1c-709bab7d7235",
+          "lowestMnhn": 34.922
+        },
+        {
+          "highestMnhn": 52.676,
+          "id": "UUID_6c95afef-d561-4b81-a9e4-486762ec940b",
+          "lowestMnhn": 34.922
+        },
+        {
+          "highestMnhn": 52.676,
+          "id": "UUID_1453abaf-3efe-493b-9d90-ae65716a2b03",
+          "lowestMnhn": 34.922
+        },
+        {
+          "highestMnhn": 52.676,
+          "id": "UUID_a4e1ccb6-aff1-46ad-b730-00231e9a6b58",
+          "lowestMnhn": 34.922
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50002ckE": {
+      "explicitSupportsOrParts": [],
+      "function": [
+        "51009_1610"
+      ],
+      "roofHeightRangeMnhn": [
+        45.791,
+        45.791
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 1,
+        "RoofSurface": 1,
+        "WallSurface": 21
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_7cfc1cf1-458c-4fc9-a6d9-35f65bb1d5e6",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_da8a637c-cabf-4045-ac93-910b18c6a5ce",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_db697739-e81f-4ffc-88f9-f96815cca782",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_a04680b6-041d-420f-b83a-faee3516d8e7",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_f030ed4f-7fd7-4475-b807-d6878ba7f512",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_601cc8bd-1464-437a-a780-b3f2862f137c",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_592f98b3-a236-4d64-a3e5-326e26fa877b",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_0271cfcf-1394-49c6-a5c1-967cfc1311a6",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_aee2fb7c-4d12-45eb-9ee5-d87ccc8fb5e5",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_561134b0-dd36-4dd0-912c-060a552ac386",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_dfedbde5-0205-41cc-b53b-4326146c797a",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_3d128e27-9e72-4af2-bd5b-28d85c7616fb",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_25e8495d-47a6-4ce4-bcc6-313635304f05",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_9015e945-6645-437a-b5ad-d54b69d32338",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_ea4216a4-5133-4496-b84e-a56aa4511ffa",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_73cbe85a-a054-46a4-a074-4a6940247964",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_6ebe7671-5a9e-4082-82fb-8146a7a24877",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_4faddd06-f535-4c7e-8ccc-a9f2dd7cb385",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_9178db71-837c-4120-8306-bb6b796a3f6b",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_2d7fe7be-811a-4671-846b-a9dae5631cf8",
+          "lowestMnhn": 40.029
+        },
+        {
+          "highestMnhn": 45.791,
+          "id": "UUID_edbfffe0-b22d-40ec-a15e-a396f83899a6",
+          "lowestMnhn": 40.029
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": []
+    },
+    "DEBE04YY50003DMT": {
+      "explicitSupportsOrParts": [
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart"
+      ],
+      "function": [
+        "31001_2020"
+      ],
+      "roofHeightRangeMnhn": [
+        40.614,
+        61.058
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 10,
+        "RoofSurface": 18,
+        "WallSurface": 48
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 57.46,
+          "id": "UUID_1cbfdf5b-79b8-4188-9998-893bf2736e78",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 58.982,
+          "id": "UUID_8f2414f0-2aa5-49d1-838d-2815125825c5",
+          "lowestMnhn": 57.272
+        },
+        {
+          "highestMnhn": 58.982,
+          "id": "UUID_9dcd02cf-4f65-4c49-b311-568628b6408e",
+          "lowestMnhn": 57.941
+        },
+        {
+          "highestMnhn": 57.92,
+          "id": "UUID_f9dffbda-f18e-4b0a-b159-69c8b3cd0069",
+          "lowestMnhn": 57.46
+        },
+        {
+          "highestMnhn": 57.728,
+          "id": "UUID_cb6a58b5-30e0-4068-87bb-43f1d0d10ea8",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.728,
+          "id": "UUID_2c4878ee-805d-4d1f-b99b-d73cf523c9fd",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.728,
+          "id": "UUID_250192b4-26b4-49ed-ad95-a07c0a40bbd3",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.728,
+          "id": "UUID_01eb9959-ca1d-4f58-9246-c9933dcfe2f3",
+          "lowestMnhn": 57.468
+        },
+        {
+          "highestMnhn": 57.728,
+          "id": "UUID_fc114cf5-5930-4518-bc5a-e91a4dc4b0f3",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.728,
+          "id": "UUID_10fa3b37-c8ff-417b-9118-1376b0490333",
+          "lowestMnhn": 57.46
+        },
+        {
+          "highestMnhn": 57.815,
+          "id": "UUID_7a5850c5-82bd-496f-b405-725b919e8f3e",
+          "lowestMnhn": 57.728
+        },
+        {
+          "highestMnhn": 59.176,
+          "id": "UUID_dfac4952-8a28-4369-b903-99014b290f0c",
+          "lowestMnhn": 57.37
+        },
+        {
+          "highestMnhn": 57.815,
+          "id": "UUID_57768ff8-03dd-4566-ad0c-6ebc51189a6c",
+          "lowestMnhn": 57.495
+        },
+        {
+          "highestMnhn": 59.176,
+          "id": "UUID_6f75ac71-0901-47b3-a207-d6fad06d61dd",
+          "lowestMnhn": 57.575
+        },
+        {
+          "highestMnhn": 57.495,
+          "id": "UUID_23afe9fe-594a-4497-aac4-5d5b66b1a986",
+          "lowestMnhn": 57.378
+        },
+        {
+          "highestMnhn": 57.378,
+          "id": "UUID_7f35cf84-dd82-4a05-a81f-dc8a2c902700",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.809,
+          "id": "UUID_43118625-53ae-4979-9390-afd83efce94d",
+          "lowestMnhn": 57.46
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_c0629c03-12db-49ef-b9cf-8a7896a70d12",
+          "lowestMnhn": 57.782
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_d11e68a8-709a-4804-929f-c56423e402d4",
+          "lowestMnhn": 58.093
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_a00ac06d-6759-461a-b4b0-8de837088926",
+          "lowestMnhn": 57.728
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_10603c31-9628-4118-b76c-2d01c79ec912",
+          "lowestMnhn": 40.614
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_df7eea30-ae66-4d1a-873b-5a08ddf2e8e1",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_ed173e93-74d1-406b-a715-58707303deff",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 60.583,
+          "id": "UUID_08fb0b35-8795-4320-94a2-2c92765b1908",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.782,
+          "id": "UUID_669a156f-8dc0-48b6-b46d-4d797106facf",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 61.058,
+          "id": "UUID_2186709f-f3bf-47d6-a787-b8e668e5211c",
+          "lowestMnhn": 60.583
+        },
+        {
+          "highestMnhn": 58.092,
+          "id": "UUID_449e1ee0-15e3-4702-9d5b-48e64d9be702",
+          "lowestMnhn": 57.46
+        },
+        {
+          "highestMnhn": 61.058,
+          "id": "UUID_45c35f00-3ec8-4a17-a122-e02f8fc9ce52",
+          "lowestMnhn": 57.781
+        },
+        {
+          "highestMnhn": 58.093,
+          "id": "UUID_a7d45912-ba92-4e6a-97c1-61f4c86bbfe1",
+          "lowestMnhn": 57.452
+        },
+        {
+          "highestMnhn": 57.495,
+          "id": "UUID_2c33d4c1-72d1-4666-ac57-6ea81db4728c",
+          "lowestMnhn": 57.378
+        },
+        {
+          "highestMnhn": 57.78,
+          "id": "UUID_5c5697c2-e8dd-4d41-8f68-1d6e1d2e9685",
+          "lowestMnhn": 57.495
+        },
+        {
+          "highestMnhn": 57.575,
+          "id": "UUID_0a5059fd-1f71-47c1-a931-9a4b9daf08d6",
+          "lowestMnhn": 57.492
+        },
+        {
+          "highestMnhn": 58.537,
+          "id": "UUID_6ee2b9d5-8516-4a6c-bdf3-466e488a6672",
+          "lowestMnhn": 57.468
+        },
+        {
+          "highestMnhn": 57.492,
+          "id": "UUID_e07d665a-6477-4d6b-ac82-86c5c4a15347",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.476,
+          "id": "UUID_4ade4286-548f-41ed-8b6f-ef3d18ad2df4",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 40.614,
+          "id": "UUID_33644949-dd55-424c-baf7-c65ffb207b8b",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.613,
+          "id": "UUID_7e6b94bc-a9f0-49c0-a2b4-84a4d8c32aaa",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.613,
+          "id": "UUID_c3aa2b3b-cee1-4ee8-9144-08ce467f6f74",
+          "lowestMnhn": 40.614
+        },
+        {
+          "highestMnhn": 57.613,
+          "id": "UUID_bdcb6a78-cd77-47b4-b211-1d0548b9cd0e",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.613,
+          "id": "UUID_e91e7460-e4e5-4bd2-bef7-1c6a93b6acd4",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 58.008,
+          "id": "UUID_5d71b08c-3ca5-4e86-9e51-387e93ead732",
+          "lowestMnhn": 57.723
+        },
+        {
+          "highestMnhn": 57.059,
+          "id": "UUID_a6205b99-8474-4d78-92d5-5d51e4aea0e7",
+          "lowestMnhn": 40.614
+        },
+        {
+          "highestMnhn": 57.254,
+          "id": "UUID_610854ec-f7ce-4552-9366-0cd6dd37fcbd",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.272,
+          "id": "UUID_93574d84-834a-4058-920f-68be6b20cc2f",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.111,
+          "id": "UUID_08b3196c-0562-4dbf-bad0-4ca67bf13bfc",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 60.584,
+          "id": "UUID_50647cab-2183-4d45-996c-439b78c5b19a",
+          "lowestMnhn": 57.46
+        },
+        {
+          "highestMnhn": 57.46,
+          "id": "UUID_62f96719-b0dd-4252-b949-bf728630b18c",
+          "lowestMnhn": 37.389
+        },
+        {
+          "highestMnhn": 57.46,
+          "id": "UUID_ef4438e6-50fb-4e73-b8ae-ac73455fb9ed",
+          "lowestMnhn": 57.37
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": [
+        {
+          "id": "UUID_8f2414f0-2aa5-49d1-838d-2815125825c5",
+          "lineOutsideRoofOutlineM": 1.4468591752397284,
+          "verticalRangeMnhn": [
+            57.272,
+            58.982
+          ]
+        },
+        {
+          "id": "UUID_f9dffbda-f18e-4b0a-b159-69c8b3cd0069",
+          "lineOutsideRoofOutlineM": 0.20082330487099637,
+          "verticalRangeMnhn": [
+            57.46,
+            57.92
+          ]
+        },
+        {
+          "id": "UUID_01eb9959-ca1d-4f58-9246-c9933dcfe2f3",
+          "lineOutsideRoofOutlineM": 10.923233163962244,
+          "verticalRangeMnhn": [
+            57.468,
+            57.728
+          ]
+        },
+        {
+          "id": "UUID_7a5850c5-82bd-496f-b405-725b919e8f3e",
+          "lineOutsideRoofOutlineM": 2.2131846330675655,
+          "verticalRangeMnhn": [
+            57.728,
+            57.815
+          ]
+        },
+        {
+          "id": "UUID_57768ff8-03dd-4566-ad0c-6ebc51189a6c",
+          "lineOutsideRoofOutlineM": 4.130856132122059,
+          "verticalRangeMnhn": [
+            57.495,
+            57.815
+          ]
+        },
+        {
+          "id": "UUID_6f75ac71-0901-47b3-a207-d6fad06d61dd",
+          "lineOutsideRoofOutlineM": 5.340386219549505,
+          "verticalRangeMnhn": [
+            57.575,
+            59.176
+          ]
+        },
+        {
+          "id": "UUID_23afe9fe-594a-4497-aac4-5d5b66b1a986",
+          "lineOutsideRoofOutlineM": 1.51799497273841,
+          "verticalRangeMnhn": [
+            57.378,
+            57.495
+          ]
+        },
+        {
+          "id": "UUID_c0629c03-12db-49ef-b9cf-8a7896a70d12",
+          "lineOutsideRoofOutlineM": 2.7813465004504225,
+          "verticalRangeMnhn": [
+            57.782,
+            60.583
+          ]
+        },
+        {
+          "id": "UUID_d11e68a8-709a-4804-929f-c56423e402d4",
+          "lineOutsideRoofOutlineM": 3.1350928057565706,
+          "verticalRangeMnhn": [
+            58.093,
+            60.583
+          ]
+        },
+        {
+          "id": "UUID_a00ac06d-6759-461a-b4b0-8de837088926",
+          "lineOutsideRoofOutlineM": 13.475323928594465,
+          "verticalRangeMnhn": [
+            57.728,
+            60.583
+          ]
+        },
+        {
+          "id": "UUID_2186709f-f3bf-47d6-a787-b8e668e5211c",
+          "lineOutsideRoofOutlineM": 2.1332162742967387,
+          "verticalRangeMnhn": [
+            60.583,
+            61.058
+          ]
+        },
+        {
+          "id": "UUID_449e1ee0-15e3-4702-9d5b-48e64d9be702",
+          "lineOutsideRoofOutlineM": 13.977306460785528,
+          "verticalRangeMnhn": [
+            57.46,
+            58.092
+          ]
+        },
+        {
+          "id": "UUID_45c35f00-3ec8-4a17-a122-e02f8fc9ce52",
+          "lineOutsideRoofOutlineM": 13.977306408658944,
+          "verticalRangeMnhn": [
+            57.781,
+            61.058
+          ]
+        },
+        {
+          "id": "UUID_a7d45912-ba92-4e6a-97c1-61f4c86bbfe1",
+          "lineOutsideRoofOutlineM": 2.4890018300092907,
+          "verticalRangeMnhn": [
+            57.452,
+            58.093
+          ]
+        },
+        {
+          "id": "UUID_2c33d4c1-72d1-4666-ac57-6ea81db4728c",
+          "lineOutsideRoofOutlineM": 1.51799497273841,
+          "verticalRangeMnhn": [
+            57.378,
+            57.495
+          ]
+        },
+        {
+          "id": "UUID_5c5697c2-e8dd-4d41-8f68-1d6e1d2e9685",
+          "lineOutsideRoofOutlineM": 4.130856132122059,
+          "verticalRangeMnhn": [
+            57.495,
+            57.78
+          ]
+        },
+        {
+          "id": "UUID_0a5059fd-1f71-47c1-a931-9a4b9daf08d6",
+          "lineOutsideRoofOutlineM": 0.30884393502505153,
+          "verticalRangeMnhn": [
+            57.492,
+            57.575
+          ]
+        },
+        {
+          "id": "UUID_c3aa2b3b-cee1-4ee8-9144-08ce467f6f74",
+          "lineOutsideRoofOutlineM": 8.231929402613419,
+          "verticalRangeMnhn": [
+            40.614,
+            57.613
+          ]
+        },
+        {
+          "id": "UUID_5d71b08c-3ca5-4e86-9e51-387e93ead732",
+          "lineOutsideRoofOutlineM": 0.26095454376240007,
+          "verticalRangeMnhn": [
+            57.723,
+            58.008
+          ]
+        },
+        {
+          "id": "UUID_a6205b99-8474-4d78-92d5-5d51e4aea0e7",
+          "lineOutsideRoofOutlineM": 8.183770705692195,
+          "verticalRangeMnhn": [
+            40.614,
+            57.059
+          ]
+        },
+        {
+          "id": "UUID_50647cab-2183-4d45-996c-439b78c5b19a",
+          "lineOutsideRoofOutlineM": 5.060650256953439,
+          "verticalRangeMnhn": [
+            57.46,
+            60.584
+          ]
+        }
+      ]
+    },
+    "DEBE04YY50003En7": {
+      "explicitSupportsOrParts": [
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart",
+        "BuildingPart"
+      ],
+      "function": [
+        "31001_2010"
+      ],
+      "roofHeightRangeMnhn": [
+        40.362,
+        64.027
+      ],
+      "sourcesBySurface": {
+        "GroundSurface": 11,
+        "RoofSurface": 20,
+        "WallSurface": 105
+      },
+      "wallHeights": [
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_bb0e6ed7-ebe7-4d49-bd56-49806653c0d5",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_349ee687-8e72-4df2-afb6-a262e2e0113c",
+          "lowestMnhn": 45.192
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_d5c7bfef-8d45-4099-9333-cd461714bdf3",
+          "lowestMnhn": 40.362
+        },
+        {
+          "highestMnhn": 54.328,
+          "id": "UUID_49af6a45-f333-4a0b-a884-ba2f83aa5c5f",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 52.063,
+          "id": "UUID_37c7b809-77cf-4782-bbed-89f62f4df5c1",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_7a56162a-8980-49d8-aa57-2e4fa2763828",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_d90b16f3-3e0d-467d-bf5f-0ec33a97f406",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_8480dda6-2247-416e-835e-f1eb7d70578f",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 52.067,
+          "id": "UUID_78dc8100-4f1f-40ed-8c93-796338d05a3f",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_25dcbfd8-1dfc-49f8-9cc6-a150f5d1c8bc",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_e386dfd3-9cb1-49a5-8add-6492fa8ecb84",
+          "lowestMnhn": 49.46
+        },
+        {
+          "highestMnhn": 53.823,
+          "id": "UUID_8773ddf0-31d0-4163-b0de-cd83b22453c4",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_666f224c-ef79-4910-bf66-dc392addfcb8",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 54.331,
+          "id": "UUID_1f4c1504-3e4f-4786-863c-09008bebb41e",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 52.065,
+          "id": "UUID_1d65e396-1d9f-4f6b-b6f8-27c28cf11d3e",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.259,
+          "id": "UUID_d786a9af-7d93-484e-b720-25b246c04cf6",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.259,
+          "id": "UUID_208837b4-5c64-47aa-810f-7616c4dbeefa",
+          "lowestMnhn": 41.591
+        },
+        {
+          "highestMnhn": 59.259,
+          "id": "UUID_fa956d8b-6b7a-4109-95ca-3f7ad38437e2",
+          "lowestMnhn": 40.362
+        },
+        {
+          "highestMnhn": 40.362,
+          "id": "UUID_46712b68-688e-457a-ad8b-aa9ae3b35efe",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.362,
+          "id": "UUID_e9849358-2cad-4605-b6e5-50dd28ebee94",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.362,
+          "id": "UUID_9dcb69da-2d54-4ac8-aebb-46f05e20a36d",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.362,
+          "id": "UUID_d63d5bf5-488b-4027-9022-293bf86c8731",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.362,
+          "id": "UUID_b6b84cb4-75fa-4049-a94b-5b8672d61730",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.362,
+          "id": "UUID_7c3676af-832a-4e28-aad6-4fc0f639f7fd",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 51.054,
+          "id": "UUID_47f3d355-53e4-40d0-89be-9beb7fb21f84",
+          "lowestMnhn": 49.46
+        },
+        {
+          "highestMnhn": 49.46,
+          "id": "UUID_fcb219f0-c5cf-4487-9771-d3d662940260",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 50.329,
+          "id": "UUID_5bad69d4-ac74-4022-ad7a-5932820d9e99",
+          "lowestMnhn": 49.46
+        },
+        {
+          "highestMnhn": 54.192,
+          "id": "UUID_de20c769-cc08-4638-aa2f-346458fe2ceb",
+          "lowestMnhn": 49.46
+        },
+        {
+          "highestMnhn": 49.46,
+          "id": "UUID_f118a2df-c1cc-4d93-8816-276804901754",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 49.464,
+          "id": "UUID_79c2c8d9-ebcd-4817-9c5b-3cd29deb4d1f",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 49.462,
+          "id": "UUID_51112170-9cca-4ff7-b02f-b7a89ef91804",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 50.909,
+          "id": "UUID_4e10d6b0-535f-46a6-b17b-2766887c9cb3",
+          "lowestMnhn": 49.46
+        },
+        {
+          "highestMnhn": 50.303,
+          "id": "UUID_c9f756dd-9185-4800-b312-8c5ba483fbc5",
+          "lowestMnhn": 49.46
+        },
+        {
+          "highestMnhn": 49.46,
+          "id": "UUID_93d259f7-b462-488c-b00e-8f72b837b1a9",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 49.46,
+          "id": "UUID_c5cf272f-98a8-4ae9-ab81-8dcb65738abe",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 49.464,
+          "id": "UUID_4ad33b19-6929-42ee-b280-8e9190cd1305",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.175,
+          "id": "UUID_003d4d9f-3c2c-4b7c-acc6-1664fa2e97a9",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.669,
+          "id": "UUID_24bebee9-dc75-469f-8855-88a45cc3e205",
+          "lowestMnhn": 57.24
+        },
+        {
+          "highestMnhn": 59.669,
+          "id": "UUID_7bdf6dea-66a9-484a-98bf-30401334a34f",
+          "lowestMnhn": 57.24
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_ff0586f6-41f7-4449-93dc-c1269297fbb4",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_d2f18d80-41ba-4807-95fc-07ad2c51fe1c",
+          "lowestMnhn": 59.259
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_ca8bdcd6-10ef-440c-9487-9e0be175ff43",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_dd3209b8-d5f6-40a7-ad9f-4225089be1be",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_d9ab84b9-c581-4d33-bb6a-87ff875ebf2b",
+          "lowestMnhn": 41.591
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_c423ce4d-ab78-41eb-948d-2f36ae63b893",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 59.878,
+          "id": "UUID_7aa9e4be-549c-420f-830b-73e1404befa2",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 57.24,
+          "id": "UUID_dfc9aac3-468d-43ef-87ec-b6e50dfba96d",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 57.24,
+          "id": "UUID_f1050993-e642-4b66-9031-f20446d64e76",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 57.24,
+          "id": "UUID_ff09135b-a86e-4cd2-a04f-81eef111b0ab",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 57.24,
+          "id": "UUID_0e2f30d2-4abb-4348-94ff-b6de434fb0e4",
+          "lowestMnhn": 40.362
+        },
+        {
+          "highestMnhn": 57.24,
+          "id": "UUID_cd57ae5d-3e80-4a24-abba-dd26bcee9f41",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 57.24,
+          "id": "UUID_ed20a6a3-5df8-4bb6-aeb5-af2ad7a990e3",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_caad77ca-e3ae-45ae-8e93-6aaaf0da26a4",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_6aafcae8-7035-4463-a514-85a9eb6bd727",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_4c9ea7dc-f12a-46c8-9e69-add3a8d0ec8f",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_1c56b1c3-465c-45f1-a50b-5dd48da0500c",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_b9002f15-f7ae-427e-b423-651454663834",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_6eda7e60-379e-4682-8bc8-d6afb113ae83",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_3256368d-71f6-4603-9cb4-967fc366b759",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_027dfd91-2bf8-4265-a4ba-6253c126daef",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_33e49cb5-7de3-4921-9f71-f51ba99fe721",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_69684068-3f4c-4245-a684-83cb92b6912e",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_4ed8fc6e-6ef3-4936-a0c1-9f65f8d76385",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_efa33bdb-a667-4b47-bc3c-fd67e57b453b",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_c78b9521-3141-42c0-901f-84c27ae214d0",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_206f8f95-41b8-4a30-8fc6-cf657bd5dc54",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_4479c9af-2341-4f73-adb2-17111a62eacc",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_2f51a67d-5811-4f13-89d5-d4427360a551",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_51c29c6d-c838-4318-aa56-18faafa13cf0",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_dd5db869-c4cb-4366-a9f8-88f3e4be5ac3",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_71f9a4a6-31ed-4be0-a292-7835aa080cb9",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_904832b3-0f8f-4227-a22f-c03630b2b182",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_aa451d6d-fdc1-4f0a-83fa-5cc9d878d428",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_64ca6418-84f1-4cee-a51b-eb7b3ba6a685",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_18392da1-7a42-4bf9-b6b5-8ac1baea2837",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_a8ec08ce-b911-4097-9f99-7c4df8ae85d4",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_0f7333c8-0ff9-4433-8780-8928388f7319",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_06c677ec-9b7c-46f8-89a2-06aa45dc183b",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_0d8b7d49-d5c9-4cd0-8178-74151193904c",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_b6495550-b8c7-47be-a26f-df72e988a60b",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_b30d70ae-eacc-4b9a-a779-754a55a15a33",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_fed2c8a7-6cee-442b-a43f-f44e3ab478fc",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_3ca50c83-7ad0-4f16-9065-8dad0fc47db4",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_311149bc-25f6-4e29-b0e9-b0e51c224bf2",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_38efa1e8-79fc-4a17-b9cb-3143f6748b19",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_84dadb68-f907-4bca-8faa-c5ad3a492d55",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_f78ec5ce-a105-4e33-b791-bf05ec97a7bb",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_4ac522bc-51c9-49a0-bcde-33862fa02229",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_badf629f-3201-4e01-8905-1a9cd58f69c2",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_008a7895-d3c4-47f6-a8a5-ba89a6734a21",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_9da677f9-30f9-4e33-b74d-bdf5471935a8",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_ca4d3dfb-52cf-4fc2-bb6f-e8de7c04758b",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_b799c75a-dc43-4957-be57-b1d9ec6f83c4",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 64.027,
+          "id": "UUID_74b26876-33fe-4757-8373-4384b251966d",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.614,
+          "id": "UUID_e779ccf6-1c4a-4fc3-9e1f-1f3f456aaf70",
+          "lowestMnhn": 40.362
+        },
+        {
+          "highestMnhn": 40.614,
+          "id": "UUID_75fddcd3-29a7-42ab-9319-ce522d37a3a5",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.614,
+          "id": "UUID_3bb8865e-2fe2-4470-815c-00d7b99d8044",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 40.614,
+          "id": "UUID_68851a3f-b089-4808-a444-449bc4ef757e",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 53.874,
+          "id": "UUID_0974496a-c373-436a-8819-3d6fdcc1fdef",
+          "lowestMnhn": 45.186
+        },
+        {
+          "highestMnhn": 45.192,
+          "id": "UUID_137d2104-661b-41fc-82ca-79a3bc7ad4f3",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 49.258,
+          "id": "UUID_45b85822-352e-447d-9605-3e1811f277c3",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 49.263,
+          "id": "UUID_e33b2bbd-b40d-4ec1-9639-f26c667ea26a",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 41.591,
+          "id": "UUID_50afe6c5-3843-4374-bbfb-240b7f204638",
+          "lowestMnhn": 40.362
+        },
+        {
+          "highestMnhn": 41.591,
+          "id": "UUID_41def607-a274-4650-9ba1-a44ee84dd7f2",
+          "lowestMnhn": 34.934
+        },
+        {
+          "highestMnhn": 41.591,
+          "id": "UUID_ec78bbcf-2d08-4d83-8d50-ea10ebd2c7a7",
+          "lowestMnhn": 34.934
+        }
+      ],
+      "wallProjectionOutsideRoofOutline": [
+        {
+          "id": "UUID_d5c7bfef-8d45-4099-9333-cd461714bdf3",
+          "lineOutsideRoofOutlineM": 12.290206829546774,
+          "verticalRangeMnhn": [
+            40.362,
+            54.331
+          ]
+        },
+        {
+          "id": "UUID_e386dfd3-9cb1-49a5-8add-6492fa8ecb84",
+          "lineOutsideRoofOutlineM": 19.469555663266597,
+          "verticalRangeMnhn": [
+            49.46,
+            54.331
+          ]
+        },
+        {
+          "id": "UUID_208837b4-5c64-47aa-810f-7616c4dbeefa",
+          "lineOutsideRoofOutlineM": 10.899654031491044,
+          "verticalRangeMnhn": [
+            41.591,
+            59.259
+          ]
+        },
+        {
+          "id": "UUID_fa956d8b-6b7a-4109-95ca-3f7ad38437e2",
+          "lineOutsideRoofOutlineM": 24.710950122166494,
+          "verticalRangeMnhn": [
+            40.362,
+            59.259
+          ]
+        },
+        {
+          "id": "UUID_24bebee9-dc75-469f-8855-88a45cc3e205",
+          "lineOutsideRoofOutlineM": 7.477322100689371,
+          "verticalRangeMnhn": [
+            57.24,
+            59.669
+          ]
+        },
+        {
+          "id": "UUID_7bdf6dea-66a9-484a-98bf-30401334a34f",
+          "lineOutsideRoofOutlineM": 7.510664221445612,
+          "verticalRangeMnhn": [
+            57.24,
+            59.669
+          ]
+        },
+        {
+          "id": "UUID_d2f18d80-41ba-4807-95fc-07ad2c51fe1c",
+          "lineOutsideRoofOutlineM": 12.368011034363242,
+          "verticalRangeMnhn": [
+            59.259,
+            59.878
+          ]
+        },
+        {
+          "id": "UUID_d9ab84b9-c581-4d33-bb6a-87ff875ebf2b",
+          "lineOutsideRoofOutlineM": 3.5633070763570696,
+          "verticalRangeMnhn": [
+            41.591,
+            59.878
+          ]
+        },
+        {
+          "id": "UUID_0e2f30d2-4abb-4348-94ff-b6de434fb0e4",
+          "lineOutsideRoofOutlineM": 41.44313784316515,
+          "verticalRangeMnhn": [
+            40.362,
+            57.24
+          ]
+        },
+        {
+          "id": "UUID_caad77ca-e3ae-45ae-8e93-6aaaf0da26a4",
+          "lineOutsideRoofOutlineM": 0.7063065906922499,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_6aafcae8-7035-4463-a514-85a9eb6bd727",
+          "lineOutsideRoofOutlineM": 0.7053126966183788,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_4c9ea7dc-f12a-46c8-9e69-add3a8d0ec8f",
+          "lineOutsideRoofOutlineM": 0.7058668430594122,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_1c56b1c3-465c-45f1-a50b-5dd48da0500c",
+          "lineOutsideRoofOutlineM": 0.7054395786603035,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_b9002f15-f7ae-427e-b423-651454663834",
+          "lineOutsideRoofOutlineM": 0.7057619995362998,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_6eda7e60-379e-4682-8bc8-d6afb113ae83",
+          "lineOutsideRoofOutlineM": 0.705898717671241,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_3256368d-71f6-4603-9cb4-967fc366b759",
+          "lineOutsideRoofOutlineM": 0.7058987179596824,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_027dfd91-2bf8-4265-a4ba-6253c126daef",
+          "lineOutsideRoofOutlineM": 0.7052836304044653,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_33e49cb5-7de3-4921-9f71-f51ba99fe721",
+          "lineOutsideRoofOutlineM": 0.7057619997243426,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_69684068-3f4c-4245-a684-83cb92b6912e",
+          "lineOutsideRoofOutlineM": 0.7060113314892692,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_4ed8fc6e-6ef3-4936-a0c1-9f65f8d76385",
+          "lineOutsideRoofOutlineM": 0.7063065906922499,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_efa33bdb-a667-4b47-bc3c-fd67e57b453b",
+          "lineOutsideRoofOutlineM": 0.7057492475566434,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_c78b9521-3141-42c0-901f-84c27ae214d0",
+          "lineOutsideRoofOutlineM": 0.705360191603677,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_206f8f95-41b8-4a30-8fc6-cf657bd5dc54",
+          "lineOutsideRoofOutlineM": 0.7050709183059133,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_4479c9af-2341-4f73-adb2-17111a62eacc",
+          "lineOutsideRoofOutlineM": 0.7052694520024799,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_2f51a67d-5811-4f13-89d5-d4427360a551",
+          "lineOutsideRoofOutlineM": 0.7052729968267849,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_51c29c6d-c838-4318-aa56-18faafa13cf0",
+          "lineOutsideRoofOutlineM": 0.7059702542210922,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_dd5db869-c4cb-4366-a9f8-88f3e4be5ac3",
+          "lineOutsideRoofOutlineM": 0.7058987184075994,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_71f9a4a6-31ed-4be0-a292-7835aa080cb9",
+          "lineOutsideRoofOutlineM": 0.7050709185613407,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_904832b3-0f8f-4227-a22f-c03630b2b182",
+          "lineOutsideRoofOutlineM": 0.7052836310818785,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_aa451d6d-fdc1-4f0a-83fa-5cc9d878d428",
+          "lineOutsideRoofOutlineM": 0.7058668430068009,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_64ca6418-84f1-4cee-a51b-eb7b3ba6a685",
+          "lineOutsideRoofOutlineM": 0.7058668431951457,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_18392da1-7a42-4bf9-b6b5-8ac1baea2837",
+          "lineOutsideRoofOutlineM": 0.7052729967587784,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_a8ec08ce-b911-4097-9f99-7c4df8ae85d4",
+          "lineOutsideRoofOutlineM": 14.996085922491176,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_0f7333c8-0ff9-4433-8780-8928388f7319",
+          "lineOutsideRoofOutlineM": 0.7052729967587784,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_06c677ec-9b7c-46f8-89a2-06aa45dc183b",
+          "lineOutsideRoofOutlineM": 0.7056826482541965,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_0d8b7d49-d5c9-4cd0-8178-74151193904c",
+          "lineOutsideRoofOutlineM": 0.7052836309900217,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_b6495550-b8c7-47be-a26f-df72e988a60b",
+          "lineOutsideRoofOutlineM": 0.7063200401832314,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_b30d70ae-eacc-4b9a-a779-754a55a15a33",
+          "lineOutsideRoofOutlineM": 0.7052729967695902,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_fed2c8a7-6cee-442b-a43f-f44e3ab478fc",
+          "lineOutsideRoofOutlineM": 0.705312696683493,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_3ca50c83-7ad0-4f16-9065-8dad0fc47db4",
+          "lineOutsideRoofOutlineM": 0.705312696685226,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_311149bc-25f6-4e29-b0e9-b0e51c224bf2",
+          "lineOutsideRoofOutlineM": 0.705360191820297,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_38efa1e8-79fc-4a17-b9cb-3143f6748b19",
+          "lineOutsideRoofOutlineM": 0.7057619995362998,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_84dadb68-f907-4bca-8faa-c5ad3a492d55",
+          "lineOutsideRoofOutlineM": 14.996085922484877,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_f78ec5ce-a105-4e33-b791-bf05ec97a7bb",
+          "lineOutsideRoofOutlineM": 0.7057492475566434,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_4ac522bc-51c9-49a0-bcde-33862fa02229",
+          "lineOutsideRoofOutlineM": 0.7053353811392756,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_badf629f-3201-4e01-8905-1a9cd58f69c2",
+          "lineOutsideRoofOutlineM": 0.7053126965601969,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_008a7895-d3c4-47f6-a8a5-ba89a6734a21",
+          "lineOutsideRoofOutlineM": 0.706306590653022,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_9da677f9-30f9-4e33-b74d-bdf5471935a8",
+          "lineOutsideRoofOutlineM": 0.7053601916595443,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_ca4d3dfb-52cf-4fc2-bb6f-e8de7c04758b",
+          "lineOutsideRoofOutlineM": 0.7057492472259955,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_b799c75a-dc43-4957-be57-b1d9ec6f83c4",
+          "lineOutsideRoofOutlineM": 0.705682648392275,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_74b26876-33fe-4757-8373-4384b251966d",
+          "lineOutsideRoofOutlineM": 0.7057619997243426,
+          "verticalRangeMnhn": [
+            34.934,
+            64.027
+          ]
+        },
+        {
+          "id": "UUID_e779ccf6-1c4a-4fc3-9e1f-1f3f456aaf70",
+          "lineOutsideRoofOutlineM": 9.104690024879389,
+          "verticalRangeMnhn": [
+            40.362,
+            40.614
+          ]
+        },
+        {
+          "id": "UUID_50afe6c5-3843-4374-bbfb-240b7f204638",
+          "lineOutsideRoofOutlineM": 4.655242626870132,
+          "verticalRangeMnhn": [
+            40.362,
+            41.591
+          ]
+        }
+      ]
+    }
+  },
+  "format": "berlin-5818-measured-shell-dispositions-1",
+  "originalCityGmlArchiveSha256": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+  "sourceOverlapReviewSha256": "44ec079e75ab55f40e4525731698de030cedf5f06da2711a87ff7e7ec2615416"
+}
