@@ -92,6 +92,24 @@ Die Messung der vier lokal vollständigen Archive Mitte, Nordwest, Ost und Südo
 
 Der Reinickendorf-Ausschnitt wurde auf der Vorschau bei Spalte 1984 und Zeile 2824 eingesetzt. Die unabhängige Rückleseprüfung bestätigte 1.024 exakt gemittelte Bildpixel und 67.107.840 unveränderte Pixel außerhalb des Ausschnitts. Der Farbwechsel an den Rändern zur WMS-Grundtextur ist im direkten Vergleich sichtbar. Die mittlere absolute RGB-Abweichung an den vier Kanten liegt zwischen 23,70 und 38,41 von 255 Stufen. Die Prüfung in DayZ und ein durchgängiger Farbübergang stehen aus.
 
+### Geprüften Ausschnitt für Terrain Builder übernehmen
+
+`merge_truedop_atlas.py` erzeugt aus einem vorhandenen 8K- oder 16K-Texturpaket und einem geprüften TrueDOP-Ausschnitt ein neues Importpaket. Verwende als `--base` den Ordner mit `satellite_lco.png` und `mask_lca.png` und als `--profile` das zugehörige `photoreal.json` oder das `manifest.json` eines vorbereiteten Terrain-Builder-Projekts. `--ortho` erwartet den Ausgabeordner von `truedop_tiles.py crop`. Der geprüfte Potsdamer Einzelblatt-Ausschnitt mit `proof.json` ist ebenfalls verwendbar. `--bounds` prüft auf Wunsch die vier exakten Koordinaten in EPSG:25833.
+
+```bash
+VIPS_CONCURRENCY=1 python3 tools/dayz_terrain/photoreal/merge_truedop_atlas.py \
+  --base "$TERRAIN_WORKDRIVE" --profile "$TERRAIN_WORKDRIVE/manifest.json" \
+  --ortho GeneratedBerlin/Potsdamer-TrueDOP \
+  --bounds 389432 5818422 389792 5818854 \
+  --out GeneratedBerlin/Textures-Potsdamer
+```
+
+Der Helfer benötigt libvips mit dem Programm `vips`, NumPy und pyproj. Er prüft Kartenrahmen, Raster, Worldfiles und Prüfsummen. Das 8K-Raster benötigt eine Ausrichtung an ganzen 6-m-Pixeln und mittelt jeweils 30 × 30 Originalpixel. Das 16K-Raster nutzt den geprüften 3-m-Ausschnitt direkt. Bis zu 24 m Überblendung liegen innerhalb des Ausschnitts. Die äußerste Pixelreihe an jeder Seite übernimmt die ursprünglichen Farbwerte. libvips liest und schreibt das große PNG fortlaufend. Die Materialmaske wird bytegenau kopiert.
+
+Gib den erzeugten Ordner an `build_berlin.py stage --textures <Ordner>` weiter. Die Prüfsummen und Bildköpfe werden vom vorhandenen Staging-Helfer übernommen und geprüft. `photoreal.json` enthält die Herkunft, den Pixelversatz und eine Messung des RGB-Übergangs. Das kleine Vergleichsbild zeigt Grundtextur, harten Austausch und Überblendung. [Import und Layer-Generierung](../native_build/README.md#terrain-builder-import)
+
+Die Potsdamer Probe wurde mit dem 8K-Paar aus dem Terrain-Builder-Projekt geprüft. Beim Rücklesen stimmten alle 67.104.544 Pixel außerhalb des Ausschnitts bytegenau mit dem Original überein. Das native Staging akzeptierte Textur, Maske und Manifest. Für die 16K-Probe wird das entsprechende originale Textur- und Maskenpaar benötigt. Die Prüfung in Terrain Builder und DayZ steht aus.
+
 ## Datenquellen
 
 - Luftbild für die Gesamtkarte über den LGB-WMS, © GeoBasis-DE/LGB, dl-de/by-2-0 und © Geoportal Berlin, dl-de/by-2-0 (Daten geändert). [LGB-Dienst](https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductPreview&PRODUCTID=7a503f0f-db46-4772-80e3-b27733fd7acd) · [Datenlizenz Deutschland – Namensnennung](https://www.govdata.de/dl-de/by-2-0)
