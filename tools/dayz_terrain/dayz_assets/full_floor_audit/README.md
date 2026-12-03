@@ -35,3 +35,15 @@ systemd-run --user --wait --pipe --unit=riffy-berlin-full-room-sweep-replay \
 ```
 
 Running the last command again resumes the same plan from the sealed tile directories. `--max-new-tiles 3` limits a window to three additional tiles. The original run is stored alongside this checkout in `entry-room-census.json`, `sample-first/`, and `sweep/`.
+
+## Collision-component probe
+
+`collision-probe-proof.json` records a 15-case diagnostic from the 229 buildings that exceeded the 160-component limit. The sample selects three stable ID ranks from each original component band. The probe preserves the exact union on native `f32` coordinates, the height bands, the lintel and the existing cap. It merges adjacent outlines only when their original union is convex and still uses source vertices. The measured exterior and the floor/roof acceptance checks are unchanged.
+
+Twelve cases reached the existing component limit after the merge. Three passed the complete geometry check and the independent readback. Eight had incomplete measured roof coverage, one breached the terrain grade and three still exceeded the component limit. This sample demonstrates where the merge helps and gives a reason to check roof coverage before prioritizing the remaining buildings.
+
+With the finished sweep from the replay above, run a new isolated probe directory as follows.
+
+```bash
+"$python" "$script/exact_collision_probe.py" "$batch" "$terrain" "$run/sweep" "$run/collision-probe"
+```
