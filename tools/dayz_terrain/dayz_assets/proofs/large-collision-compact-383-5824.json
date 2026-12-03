@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "sourceBlock": "LoD2_383_5824",
+  "sourceZipSha256": "8b6b98a677a5427f0d6372eba55f4d22588485d969a5eb13454669120288a18c",
+  "sourceTileStateSha256": "69700a8b95eeec525b70309646679d06d0487512e43d9b2e4e6ca3dfac46c631",
+  "sourceArtifactSha256": {
+    "coverage.json": "cecf8ea8992a769145a67d71699ec491031352137bafd37c71c42bf4f7c3ea99",
+    "identities.jsonl": "339eb154a8ed631bebf350857369452be1908cdc35a4771a49bcb0ee74316c31",
+    "geometry.json": "e54a920531a7539207d53b1fc44f9355bda28897db05568dd4fca28ce2dabe3a",
+    "placements.json": "12ac032dc7faa47831b289f0de01d68001e1e494fbfcaa96163b985d6b8fd44c"
+  },
+  "sourceExportFailure": {
+    "cityGmlId": "DEBE12YYJ0001w72",
+    "error": "Building collision exceeds the per-model selection capacity",
+    "name": "berlin_debe12yyj0001w72"
+  },
+  "exporterSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "derivedGeometrySha256": "d438b678ec475aca66f7c7a0c60aaf633dc1186e38a67e0cd5eee9836807fa1e",
+  "compactionSha256": "2e128b77f436ef4d66e198bce22430db45b0c061a1ab4ab85b56cbf02404a782",
+  "exportManifestSha256": "dd00ab43bd1fca40db06c03a17275ecff739bd7a79e7576bf2a6371b8a0d5800",
+  "exportCheckpointSha256": "05b7d025a62b45c6b863564e898354a1939e5b03373c112213319cf468ce4787",
+  "exportFilesSha256": {
+    "models/berlin_debe12yyj0001tun.p3d": "ec157307df816356feaec482894cb20f7151705f88930ef1f21d928da92607db",
+    "models/berlin_debe12yyj0001w72.p3d": "b0815ae923fe7da63de97fc8f42229291f60005a821e5503447f5d3f545539a4",
+    "models/berlin_debe12yyj0002ciu_ae35a738b8ca9e90.p3d": "a3f922d379d189993e985e77743e693c2b63a743943fbcad8c6b7c9011c3266a",
+    "models/berlin_debe12yyj0003uwu_f06ca779ea352139.p3d": "d6eb9adb038ec8a33f8f0e164a3f191bd32dc0c81efc6cbea4c0dcb2f56746e5",
+    "cfgVehicles-city.hpp": "67140f434eef16a7ea079f10c0fe721dc31cc0d9796b9b3a8a9ad8d16632702c",
+    "template-names.csv": "f8a1fbbeae6b71fb0ed33a11710829c06d3cdbf6fea08b1ef974051f18a98601",
+    "manifest.json": "dd00ab43bd1fca40db06c03a17275ecff739bd7a79e7576bf2a6371b8a0d5800",
+    "terrain-builder-pilot.txt": "a09c93ad1932c0c6eed58b198c22cb147b23a5c88ffc1dcae8b7165f5f8e5949"
+  },
+  "checkedBuildings": [
+    {
+      "cityGmlId": "DEBE12YYJ0001tUN",
+      "name": "berlin_debe12yyj0001tun",
+      "className": "Land_berlin_debe12yyj0001tun",
+      "model": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0001tun.p3d",
+      "dayzXYZ": [
+        15057.943,
+        32.554,
+        28013.215
+      ],
+      "p3dSha256": "ec157307df816356feaec482894cb20f7151705f88930ef1f21d928da92607db",
+      "visibleFaces": 40,
+      "geometryComponents": 20,
+      "roadwayFaces": 8,
+      "baselineMlodUnchanged": true
+    },
+    {
+      "cityGmlId": "DEBE12YYJ0001w72",
+      "name": "berlin_debe12yyj0001w72",
+      "className": "Land_berlin_debe12yyj0001w72",
+      "model": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0001w72.p3d",
+      "dayzXYZ": [
+        16166.692,
+        31.961,
+        28076.436
+      ],
+      "p3dSha256": "b0815ae923fe7da63de97fc8f42229291f60005a821e5503447f5d3f545539a4",
+      "visibleFaces": 4012,
+      "geometryComponents": 214,
+      "roadwayFaces": 0,
+      "baselineMlodUnchanged": false,
+      "exactCollisionReadback": {
+        "Geometry": {
+          "f32BottomCapUnionSymmetricDifferenceM2": 0,
+          "bottomCapTriangles": 781
+        },
+        "View Geometry": {
+          "f32BottomCapUnionSymmetricDifferenceM2": 0,
+          "bottomCapTriangles": 781
+        },
+        "Fire Geometry": {
+          "f32BottomCapUnionSymmetricDifferenceM2": 0,
+          "bottomCapTriangles": 781
+        }
+      }
+    },
+    {
+      "cityGmlId": "DEBE12YYJ0002CiU",
+      "name": "berlin_debe12yyj0002ciu_ae35a738b8ca9e90",
+      "className": "Land_berlin_debe12yyj0002ciu_ae35a738b8ca9e90",
+      "model": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0002ciu_ae35a738b8ca9e90.p3d",
+      "dayzXYZ": [
+        15054.2685,
+        32.207,
+        28955.6895
+      ],
+      "p3dSha256": "a3f922d379d189993e985e77743e693c2b63a743943fbcad8c6b7c9011c3266a",
+      "visibleFaces": 28,
+      "geometryComponents": 14,
+      "roadwayFaces": 4,
+      "baselineMlodUnchanged": true
+    },
+    {
+      "cityGmlId": "DEBE12YYJ0003UWu",
+      "name": "berlin_debe12yyj0003uwu_f06ca779ea352139",
+      "className": "Land_berlin_debe12yyj0003uwu_f06ca779ea352139",
+      "model": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0003uwu_f06ca779ea352139.p3d",
+      "dayzXYZ": [
+        15526.4295,
+        34.624,
+        28037.3725
+      ],
+      "p3dSha256": "d6eb9adb038ec8a33f8f0e164a3f191bd32dc0c81efc6cbea4c0dcb2f56746e5",
+      "visibleFaces": 70,
+      "geometryComponents": 14,
+      "roadwayFaces": 50,
+      "baselineMlodUnchanged": true
+    }
+  ],
+  "compaction": {
+    "cityGmlId": "DEBE12YYJ0001w72",
+    "name": "berlin_debe12yyj0001w72",
+    "className": "Land_berlin_debe12yyj0001w72",
+    "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0001w72.p3d",
+    "dayzXYZ": [
+      16166.692,
+      31.961,
+      28076.436
+    ],
+    "originUtm": [
+      384166.692,
+      5824076.436,
+      31.961
+    ],
+    "collisionInterval": [
+      -0.5,
+      28.792
+    ],
+    "collisionAreaM2": 42651.38478050001,
+    "originalPrisms": 781,
+    "compactedPrisms": 214,
+    "originalSelectionBytes": 8539454,
+    "compactedSelectionBytes": 1369172,
+    "sourceOutlineSymmetricDifferenceM2": 0.0,
+    "nativeOutlineSymmetricDifferenceM2": 0.0
+  },
+  "unchangedPlacementFile": true,
+  "sourceGeometryWriterChanged": false,
+  "nativeValidationPending": true
+}

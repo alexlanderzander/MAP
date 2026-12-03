@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "tile": "LoD2_383_5824",
+  "scope": "standalone stage, editable MLOD, no native execution",
+  "sourceOriginalPlacementFileSha256": "12ac032dc7faa47831b289f0de01d68001e1e494fbfcaa96163b985d6b8fd44c",
+  "sourceMlodManifestSha256": "dd00ab43bd1fca40db06c03a17275ecff739bd7a79e7576bf2a6371b8a0d5800",
+  "sourceMlodTileStateSha256": "05b7d025a62b45c6b863564e898354a1939e5b03373c112213319cf468ce4787",
+  "compilerStageToolSha256": "6c4be7ef7e2e6b9fc77d3450d46f5d83e1ac156d563a1c8ca2c336c209a0ba1a",
+  "compilerSeedDependenciesSha256": {
+    "Binarize/binarize.exe": "bb0f8bdb468fc09fbf7f03bbf71f4145ec85d8ec1e93150ee4544095f989c41f",
+    "Binarize/bin.txt": "712497ac445a11ae3c010223250879f610f02c2348c03e9014c985f1394d8601",
+    "Binarize/steam_api64.dll": "a44e5537939ae4eebc69000589aa9b2437a667813a1657cc779198bae9b815a9",
+    "Binarize/bin/config.cpp": "dcf19f271d6537e6ba45fe6af47cc0865d52768bca05ecc9abc1b0314bc1f4ea"
+  },
+  "compilerBatchSha256": "f5db89a856a388d1c60a0e88b2902733790dbea56f368e743b380313036c937b",
+  "compilerInputsListSha256": "1cc47fc9e80dcf40e158e299a374b122d7681b0e2e93015d1e8b38f5bfec6075",
+  "verifiedStagedFiles": 8,
+  "isolatedDriveMappingsVerified": true,
+  "independentStagedInodesVerified": true,
+  "compilerOutputInitiallyEmpty": true,
+  "expectedShard": "berlin_city_lod2_383_5824.pbo",
+  "models": [
+    {
+      "cityGmlId": "DEBE12YYJ0001tUN",
+      "className": "Land_berlin_debe12yyj0001tun",
+      "normalizedGamePath": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0001tun.p3d",
+      "dayzXYZ": [
+        15057.943,
+        32.554,
+        28013.215
+      ],
+      "stagedFile": "project/riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0001tun.p3d",
+      "sha256": "ec157307df816356feaec482894cb20f7151705f88930ef1f21d928da92607db",
+      "visibleFaces": 40,
+      "geometryComponents": 20,
+      "roadwayFaces": 8
+    },
+    {
+      "cityGmlId": "DEBE12YYJ0001w72",
+      "className": "Land_berlin_debe12yyj0001w72",
+      "normalizedGamePath": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0001w72.p3d",
+      "dayzXYZ": [
+        16166.692,
+        31.961,
+        28076.436
+      ],
+      "stagedFile": "project/riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0001w72.p3d",
+      "sha256": "b0815ae923fe7da63de97fc8f42229291f60005a821e5503447f5d3f545539a4",
+      "visibleFaces": 4012,
+      "geometryComponents": 214,
+      "roadwayFaces": 0
+    },
+    {
+      "cityGmlId": "DEBE12YYJ0002CiU",
+      "className": "Land_berlin_debe12yyj0002ciu_ae35a738b8ca9e90",
+      "normalizedGamePath": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0002ciu_ae35a738b8ca9e90.p3d",
+      "dayzXYZ": [
+        15054.2685,
+        32.207,
+        28955.6895
+      ],
+      "stagedFile": "project/riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0002ciu_ae35a738b8ca9e90.p3d",
+      "sha256": "a3f922d379d189993e985e77743e693c2b63a743943fbcad8c6b7c9011c3266a",
+      "visibleFaces": 28,
+      "geometryComponents": 14,
+      "roadwayFaces": 4
+    },
+    {
+      "cityGmlId": "DEBE12YYJ0003UWu",
+      "className": "Land_berlin_debe12yyj0003uwu_f06ca779ea352139",
+      "normalizedGamePath": "riffy\\berlinfull\\models\\city\\lod2_383_5824\\berlin_debe12yyj0003uwu_f06ca779ea352139.p3d",
+      "dayzXYZ": [
+        15526.4295,
+        34.624,
+        28037.3725
+      ],
+      "stagedFile": "project/riffy/berlinfull/models/city/lod2_383_5824/berlin_debe12yyj0003uwu_f06ca779ea352139.p3d",
+      "sha256": "d6eb9adb038ec8a33f8f0e164a3f191bd32dc0c81efc6cbea4c0dcb2f56746e5",
+      "visibleFaces": 70,
+      "geometryComponents": 14,
+      "roadwayFaces": 50
+    }
+  ]
+}
