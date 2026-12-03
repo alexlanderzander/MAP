@@ -1,0 +1,36 @@
+{
+  "artifactStage": "staging/berlin-havel-25-floor-nav.ZqPsBL/pilot",
+  "bakedWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+  "bothGeneratedTsvsParsedByExistingRustNativeTool": true,
+  "captureTerrains": [
+    {
+      "name": "adjacent-doorways",
+      "oldCaptureRejectionLogSha256": "c2ada8f61628d88541d65d0799a6043917b6e2512a6e900f38a36dc80a6460dd",
+      "tileCount": 16,
+      "tsvSha256": "6156fb621ec28def18b9d68ef5567d829f41f5e8604303f0616c1ace566270ba"
+    },
+    {
+      "name": "roof-and-floor",
+      "oldCaptureRejectionLogSha256": "a8ee2475a7869218d7ca195fc63f333fb7b3b66c2b9b3078d0581b01858f576f",
+      "tileCount": 9,
+      "tsvSha256": "53e5e6136d76e210f5490b21e808d3aa5bc77f585bf3339875b93aa804eb02bd"
+    }
+  ],
+  "caseCount": 3,
+  "currentSignedTerrainHasNativeNavmesh": false,
+  "exactNewTileFloorBuildings": 798,
+  "exactNewTileLootFloorPoints": 9420,
+  "format": "berlin-havel-25-signed-floor-navigation-pilot-offline-proof-1",
+  "gameFloorOrPathTestsRun": false,
+  "gameServerRun": false,
+  "generatorSha256": "379db888ed1d9789204ffecb0f4e989233852aa91581f69a45a4585ac376a719",
+  "nativeCaptureRunForThisWorld": false,
+  "navigationPilotSha256": "43654dbb288165e866701225145524c2cf7aa49b4a248f12a0243359126db97c",
+  "offlineLootStageProofSha256": "1550a35b469a3111a27fd273819727a1440fb792575fe059d06fb27a3f6c87ef",
+  "oldCaptureRejectedWithoutPublishingAnyMesh": true,
+  "packageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+  "signedIndexSha256": "ceab83465e9dccb651a1cb39698f190ed060134dfa4b645de79ec98a40a2efbc",
+  "signedNativeModelTile": "lod2_384_5810",
+  "sourceEditableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "terrainPboSha256": "3d8369f8fe997035a68079d23fff49a4d4c5beee20be45887be955318ba269e3"
+}

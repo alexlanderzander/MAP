@@ -1,0 +1,372 @@
+{
+  "bakedWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+  "captureAreas": {
+    "adjacent-doorways": {
+      "coordinates": [
+        [
+          333,
+          286
+        ],
+        [
+          334,
+          286
+        ],
+        [
+          335,
+          286
+        ],
+        [
+          336,
+          286
+        ],
+        [
+          333,
+          287
+        ],
+        [
+          334,
+          287
+        ],
+        [
+          335,
+          287
+        ],
+        [
+          336,
+          287
+        ],
+        [
+          333,
+          288
+        ],
+        [
+          334,
+          288
+        ],
+        [
+          335,
+          288
+        ],
+        [
+          336,
+          288
+        ],
+        [
+          333,
+          289
+        ],
+        [
+          334,
+          289
+        ],
+        [
+          335,
+          289
+        ],
+        [
+          336,
+          289
+        ]
+      ],
+      "inclusiveRangeX0Z0X1Z1": [
+        333,
+        286,
+        336,
+        289
+      ],
+      "requiredCaptureTiles": 16,
+      "suggestedTilesTsv": "capture-adjacent-doorways.tsv",
+      "suggestedTilesTsvSha256": "6156fb621ec28def18b9d68ef5567d829f41f5e8604303f0616c1ace566270ba"
+    },
+    "roof-and-floor": {
+      "coordinates": [
+        [
+          330,
+          294
+        ],
+        [
+          331,
+          294
+        ],
+        [
+          332,
+          294
+        ],
+        [
+          330,
+          295
+        ],
+        [
+          331,
+          295
+        ],
+        [
+          332,
+          295
+        ],
+        [
+          330,
+          296
+        ],
+        [
+          331,
+          296
+        ],
+        [
+          332,
+          296
+        ]
+      ],
+      "inclusiveRangeX0Z0X1Z1": [
+        330,
+        294,
+        332,
+        296
+      ],
+      "requiredCaptureTiles": 9,
+      "suggestedTilesTsv": "capture-roof-and-floor.tsv",
+      "suggestedTilesTsvSha256": "53e5e6136d76e210f5490b21e808d3aa5bc77f585bf3339875b93aa804eb02bd"
+    }
+  },
+  "cases": [
+    {
+      "approachTerrainToThresholdDeltaM": -0.06891590889699017,
+      "buildingId": "DEBE06YYB000044O",
+      "captureArea": "roof-and-floor",
+      "checks": [
+        "restored-roof-approach-runtime-roadway-floor",
+        "restored-roof-approach-open-ingress",
+        "restored-roof-approach-open-egress"
+      ],
+      "className": "Land_berlin_debe06yyb000044o",
+      "doorInwardDayzXZ": [
+        -0.9969933987328923,
+        0.07748653355929601
+      ],
+      "doorSourceClearHeightM": 2.18,
+      "doorSourceWidthM": 1.35,
+      "doorThresholdDayzXYZ": [
+        16559.019499999995,
+        47.2008,
+        14751.700499999557
+      ],
+      "exteriorApproachDayzXYZ": [
+        16560.26574174841,
+        47.13188409110301,
+        14751.603641832608
+      ],
+      "floorToThresholdDeltaM": -0.001100000000000989,
+      "lootBatch": "placements-0006",
+      "lootBatchPlanSha256": "862070b002ceb58fd16ac14529c299a7d2bdde4b657814f8a61a400af6859e26",
+      "lootPointDayzXYZ": [
+        16556.174,
+        47.2497,
+        14752.3765
+      ],
+      "lootPointId": "berlin_debe06yyb000044o_floor_0009",
+      "nativeModelPath": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb000044o.p3d",
+      "plannedCentrelineDoorEdgeClearanceM": 0.5380575215744998,
+      "requestedFloorDayzXYZ": [
+        16556.174,
+        47.1997,
+        14752.3765
+      ],
+      "signedFloorDistanceInsideM": 2.889325612810701,
+      "signedOdolSha256": "2b04dced2f85f6cb47972d7206128a155ff1a64d2b03fd23b1ce65fd0220cfd6",
+      "tag": "restored-roof-approach",
+      "wrpId": 33855723
+    },
+    {
+      "approachTerrainToThresholdDeltaM": -0.21391477031548334,
+      "buildingId": "DEBE06YYB0000cYb",
+      "captureArea": "adjacent-doorways",
+      "checks": [
+        "previously-reviewed-door-runtime-roadway-floor",
+        "previously-reviewed-door-open-ingress",
+        "previously-reviewed-door-open-egress"
+      ],
+      "className": "Land_berlin_debe06yyb0000cyb",
+      "doorInwardDayzXZ": [
+        0.9971436564838899,
+        -0.07552832802292296
+      ],
+      "doorSourceClearHeightM": 2.18,
+      "doorSourceWidthM": 1.35,
+      "doorThresholdDayzXYZ": [
+        16752.689799999986,
+        44.168,
+        14401.075999999863
+      ],
+      "exteriorApproachDayzXYZ": [
+        16751.44337042938,
+        43.954085229684516,
+        14401.170410409892
+      ],
+      "floorToThresholdDeltaM": 7.105427357601002e-15,
+      "lootBatch": "placements-0006",
+      "lootBatchPlanSha256": "862070b002ceb58fd16ac14529c299a7d2bdde4b657814f8a61a400af6859e26",
+      "lootPointDayzXYZ": [
+        16755.234,
+        44.218,
+        14400.749
+      ],
+      "lootPointId": "berlin_debe06yyb0000cyb_floor_0013",
+      "nativeModelPath": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000cyb.p3d",
+      "plannedCentrelineDoorEdgeClearanceM": 0.6310861165703975,
+      "requestedFloorDayzXYZ": [
+        16755.234,
+        44.168000000000006,
+        14400.749
+      ],
+      "reviewedSourceDoorObstruction": {
+        "actualDoorBodyProbe": {
+          "blockedCentrelineM": 0.0,
+          "crossings": [
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": -0.35
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.0
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.35
+            }
+          ],
+          "doorUtm": [
+            384752.6898,
+            5810401.075999999
+          ],
+          "doorWidthM": 1.35,
+          "maximumBlockedWidthM": 0.0,
+          "probeBodyHeightAboveThresholdM": 1.05
+        },
+        "buildingId": "DEBE06YYB0000cYb",
+        "neighbor": "DEBE06YYB0000tEu",
+        "outwardLineBlockedM": 0.027259983826606396
+      },
+      "signedFloorDistanceInsideM": 2.561630654094236,
+      "signedOdolSha256": "f6a6f300a9a083b8bce58cb00327430515cc6805f92ee00ef097b849bc197fcc",
+      "tag": "previously-reviewed-door",
+      "wrpId": 33855914
+    },
+    {
+      "approachTerrainToThresholdDeltaM": -0.046134976102372605,
+      "buildingId": "DEBE06YYB0000tEu",
+      "captureArea": "adjacent-doorways",
+      "checks": [
+        "adjacent-house-floor-runtime-roadway-floor",
+        "adjacent-house-floor-open-ingress",
+        "adjacent-house-floor-open-egress"
+      ],
+      "className": "Land_berlin_debe06yyb0000teu",
+      "doorInwardDayzXZ": [
+        0.07497346472626401,
+        0.9971855291704446
+      ],
+      "doorSourceClearHeightM": 2.18,
+      "doorSourceWidthM": 1.35,
+      "doorThresholdDayzXYZ": [
+        16736.999399999982,
+        44.2844,
+        14367.025500000029
+      ],
+      "exteriorApproachDayzXYZ": [
+        16736.905683169076,
+        44.238265023897625,
+        14365.779018088566
+      ],
+      "floorToThresholdDeltaM": -0.010299999999993759,
+      "lootBatch": "placements-0006",
+      "lootBatchPlanSha256": "862070b002ceb58fd16ac14529c299a7d2bdde4b657814f8a61a400af6859e26",
+      "lootPointDayzXYZ": [
+        16738.651,
+        44.3241,
+        14370.3185
+      ],
+      "lootPointId": "berlin_debe06yyb0000teu_floor_0003",
+      "nativeModelPath": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000teu.p3d",
+      "plannedCentrelineDoorEdgeClearanceM": 0.2992494553957082,
+      "requestedFloorDayzXYZ": [
+        16738.651,
+        44.274100000000004,
+        14370.3185
+      ],
+      "signedFloorDistanceInsideM": 3.407558121872259,
+      "signedOdolSha256": "88d062bb06e1248867e7375bffb86dff6a9e594df09c61795c9526c4a5efb33f",
+      "tag": "adjacent-house-floor",
+      "wrpId": 33856414
+    }
+  ],
+  "doorwaySourceReviewSha256": "b27c2c86578a492cdc91033c722b4b25034a23aee15a35244dc1cd215ca95aed",
+  "editableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "enginePathTestsRun": false,
+  "format": "berlin-signed-floor-navigation-pilot-1",
+  "grid": {
+    "captureAgainstThisExactSignedWorldPending": true,
+    "columns": 983,
+    "legacyCaptureHeaderSha256": "d763e7b056ec7f00b60dc49bf350ec54201138b6619ecd4eabad8b406226d472",
+    "legacyReferenceHeaderOnly": true,
+    "planningOriginDayzXZ": [
+      0,
+      0
+    ],
+    "rows": 983,
+    "tileLengthM": 50.0,
+    "tileWidthM": 50.0
+  },
+  "modelPbos": {
+    "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+    "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+    "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+    "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+    "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+    "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+    "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+    "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+    "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+    "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+    "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+    "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+    "berlin_city_lod2_374_5809.pbo": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+    "berlin_city_lod2_375_5809.pbo": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+    "berlin_city_lod2_376_5809.pbo": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+    "berlin_city_lod2_377_5809.pbo": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+    "berlin_city_lod2_377_5811.pbo": "35574893aa9eafe2ef93a5719ad7c1015ab0c5956d78cadde1fb80a9e299ec11",
+    "berlin_city_lod2_378_5809.pbo": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+    "berlin_city_lod2_379_5809.pbo": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+    "berlin_city_lod2_379_5819.pbo": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+    "berlin_city_lod2_380_5809.pbo": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4",
+    "berlin_city_lod2_380_5819.pbo": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+    "berlin_city_lod2_383_5824.pbo": "a87e185dd880dfd044397234e8904d373764b8fe43da829b67db3086b222f694",
+    "berlin_city_lod2_384_5810.pbo": "f98f1869c2aa4a490b2c0e807fee8f9171e4bdc21c0aba0d34cdcb395f34aca3",
+    "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31"
+  },
+  "nativeCaptureRun": false,
+  "nativeMeshBuilt": false,
+  "nativeSignedTile": "lod2_384_5810",
+  "offlineLootStageProofSha256": "1550a35b469a3111a27fd273819727a1440fb792575fe059d06fb27a3f6c87ef",
+  "packageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+  "pathQuery": {
+    "maximumFinalWaypointErrorM": 0.5,
+    "maximumHorizontalSnapM": 0.5,
+    "maximumVerticalSnapM": 0.35,
+    "minimumRouteWaypoints": 2,
+    "openPassageFlags": [
+      "WALK",
+      "INSIDE",
+      "DOOR"
+    ],
+    "snapRadiusM": 0.5
+  },
+  "runtimeFloorTestsRun": false,
+  "signedIndexSha256": "ceab83465e9dccb651a1cb39698f190ed060134dfa4b645de79ec98a40a2efbc",
+  "sourcePlacementsSha256": "2286cd10ea9a1e0266c182f812ee67654c537970902c88e04744b74af77d303a",
+  "terrainAlreadyContainsNavmesh": false,
+  "terrainPboSha256": "3d8369f8fe997035a68079d23fff49a4d4c5beee20be45887be955318ba269e3",
+  "tileFloorBuildings": 798,
+  "tileLootFloorPoints": 9420,
+  "tileReviewSha256": "b6edcd54d8ec1998d43028b94b708317a0de65d9095b15d02393cec248ba4f12"
+}
