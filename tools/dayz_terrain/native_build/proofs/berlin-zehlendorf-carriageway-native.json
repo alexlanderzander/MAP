@@ -1,0 +1,15 @@
+{
+  "compiledModels": {
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": "1cd922b9735c22b48affe27bc590145ab09f2a4cb5c0849b7018217bd758487f",
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": "6caa0d2d4d3a985afb0a1510a1d560a20c573e0984726a4803cea7cc321d58d0",
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": "5a1fd4d9c261854bd9aa9e61acf8183aefaab9f8aecacd6fa6b5288b5ef8fcd6",
+    "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": "01d3073802abb4eedca80729bf7f12d82633ba9cfe0d0d7cfc5ee14c0cfa423a"
+  },
+  "compilerInputsSha256": "4c474b137e9182dda148032aa3224517cf77e052b4b3f1f27f1b521b60c921b0",
+  "compilerOutputsSha256": "d9ee9d97d20b2522d540d220507d6232393b68f96e343688f83d160d0b17866a",
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "format": "berlin-zehlendorf-carriageway-native-proof-1",
+  "nativeRoadwayProofSha256": "59ae05d099067551332bdf09176449a5a13311c34082f88f2bcce2173afd3418",
+  "scope": "four native roadway replacements; package carry-forward and game testing pending",
+  "verifiedRoadwayFaces": 828
+}

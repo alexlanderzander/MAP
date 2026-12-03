@@ -1,0 +1,12 @@
+{
+  "compiledWrpBytes": 108539157,
+  "compiledWrpSha256": "b0ef296d0c8fc18a19cebede8b030bd233cdeaaf638d08ab8890361843907b2e",
+  "compilerInputsSha256": "6a8f3c5dc39076e5214ecccfabfa9fa576a35748dbb4a42fb9ef5e76810d0e6f",
+  "completeCompilerInputCount": 12279,
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "format": "berlin-wannsee-avus-first-native-readback-1",
+  "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 299435 object IDs/transforms and 11079 indexed model paths match the source WRP",
+  "protonExit": 247,
+  "scope": "physical verification of first Binarize output; independent second build and package verification pending",
+  "windowsCompilerExit": 0
+}
