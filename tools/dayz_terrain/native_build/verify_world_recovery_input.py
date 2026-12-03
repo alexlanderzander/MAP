@@ -18,6 +18,7 @@ WRP = Path('project/riffy/berlinfull/berlinfull.wrp')
 HASH = re.compile(r'[a-f0-9]{64}')
 HAVEL_24 = 'berlin-havel-24-signed-city-whole-world-compiler-ready-1'
 HAVEL_ADDITIVE = 'berlin-havel-additive-signed-city-whole-world-compiler-ready-1'
+HAVEL26_DIAGNOSTIC = 'berlin-havel26-nine-floors-diagnostic-compiler-input-1'
 SIGNED_GROUPS = {'berlin-fischerhuettenweg-whole-world-compiler-ready-1': 7, HAVEL_24: 9}
 
 
@@ -91,6 +92,33 @@ def input_expectation(active, source_manifest_sha, seed_proof, stage_proof):
             'signedGroupCount': 7,
         }
     ready = json.loads(stage_proof.read_bytes())
+    if ready['format'] == HAVEL26_DIAGNOSTIC:
+        world_path = active / WORLD_PROOF
+        world = json.loads(world_path.read_bytes())
+        seed = json.loads(seed_proof.read_bytes())
+        require(Path(ready['stageDirectory']) == active
+                and ready['diagnosticOnly'] is True and ready['releaseApproval'] is False
+                and ready['emptyCompilerOutputVerified'] is True and ready['nativeCompilerRun'] is False
+                and ready['compilerInputsSha256'] == source_manifest_sha
+                and ready['stagedWorldProofSha256'] == digest(world_path)
+                and ready['requiredModelListSha256'] == world['worldModelsSha256'] == digest(active/'world-models.txt')
+                and ready['editableWrpSha256'] == world['editableWrpSha256']
+                and ready['editableTerrainAndMaterialsSha256'] == world['terrainAndMaterialPrefixSha256']
+                and ready['signedTiles'] == 26 and ready['verifiedSignedCityModels'] == 11147
+                and ready['updatedHavelFloorModels'] == 9 and ready['includedNewCharlottenburgModels'] == 713
+                and ready['editableObjects'] == world['editableObjectCount'] == 300829
+                and world['format'] == 'berlin-havel26-floor-combined-diagnostic-world-1'
+                and world['diagnosticOnly'] is True and world['releaseApproval'] is False
+                and len(world['modelIndexSha256s']) == 11
+                and seed['compilerSeedInputsSha256'] == world['previousAssetSeedInputsSha256']
+                and seed['assetBaseProofSha256'] == world['previousAssetBaseProofSha256'] == digest(seed_proof.parent/'proof.json'),
+                'The diagnostic reserve must use the exact combined Havel-26 world and verified seed')
+        return {**ready, 'terrainProofField': 'terrainAndMaterialPrefixSha256',
+                'editableTerrainAndMaterialPrefixSha256': ready['editableTerrainAndMaterialsSha256'],
+                'compilerSeedInputsSha256': seed['compilerSeedInputsSha256'],
+                'readyReceiptSha256': digest(stage_proof), 'signedGroupCount': 11,
+                'worldModelIndexSha256s': world['modelIndexSha256s'],
+                'pinnedInputCount': ready['pins'], 'editableObjectCount': ready['editableObjects']}
     additive = ready['format'] == HAVEL_ADDITIVE
     require((ready['format'] in SIGNED_GROUPS or additive)
             and ready['compilerInputsSha256'] == source_manifest_sha
@@ -139,7 +167,7 @@ def finish(active, seed, trial, stage_proof=None):
                 and world_proof['modelIndexSha256s'] == expectation['worldModelIndexSha256s']
                 and prefix_sha == expectation['editableTerrainAndMaterialPrefixSha256'],
                 'Recovery WRP, terrain or city index differs from the ready snapshot')
-    havel = expectation.get('format') in (HAVEL_24, HAVEL_ADDITIVE)
+    havel = expectation.get('format') in (HAVEL_24, HAVEL_ADDITIVE, HAVEL26_DIAGNOSTIC)
     if havel:
         groups = world_proof['signedTileIndexes']
         require(seed_manifest_sha == expectation['compilerSeedInputsSha256']
@@ -199,6 +227,9 @@ def finish(active, seed, trial, stage_proof=None):
     if havel:
         details['verifiedSignedCityGroups'] = len(groups)
         details['verifiedSignedCityTiles'] = sorted(tiles)
+    if expectation.get('format') == HAVEL26_DIAGNOSTIC:
+        details['diagnosticOnly'] = True
+        details['releaseApproval'] = False
     with (trial / 'recovery-ready-proof.json').open('x', encoding='utf-8') as proof:
         json.dump(details, proof, sort_keys=True, indent=2)
         proof.write('\n')

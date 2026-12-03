@@ -70,3 +70,32 @@ nice -n 16 ionice -c3 "$geo" -B "$code/package_havel26_nine_floor_diagnostic.py"
 ```
 
 Das lokale Diagnosepaket liegt unter `diagnostic-output/package/release/@BerlinFull`. Der zugehörige Beleg liegt unter `diagnostic-output/offline-diagnostic-package-proof.json`.
+
+## Unabhängige Reserve nach Proton-Status 247
+
+Für die Reserve bleiben der primäre Ausgabeordner und seine Belege erhalten. Der andere Durchlauf bekommt dieselben verifizierten Eingaben in separaten Dateien und den sauberen Proton-Prefix aus dem ursprünglichen Seed. Der Prüfer liest alle 14.235 Hashes erneut und bestätigt exakt dieselbe normalisierte Eingabeliste. Die signierten Kacheln und das Terrain bleiben über ihre Prüfbelege gebunden. Die Vorbereitung führt keinen Compiler aus.
+
+```bash
+seed="$p/staging/berlin-havelchaussee-native.GqbLZ9/world-base/compiler-seed"
+trial="$work/independent-native-reserve"
+source="$work/compile-input"
+mkdir -m 700 -- "$trial"
+mkdir -m 700 -- "$trial/clone-pending" "$trial/clone-pending/output"
+nice -n 19 ionice -c3 cp -a --reflink=always -- \
+  "$source/project" "$source/dependency-artifacts" "$source/Binarize" \
+  "$source/world-models.txt" "$seed/compat" "$trial/clone-pending/"
+ln -sfn -- "$trial/compile-input/Binarize" "$trial/clone-pending/project/binarize"
+ln -sfn -- "$trial/compile-input/project" "$trial/clone-pending/compat/pfx/dosdevices/p:"
+ln -sfn -- "$trial/compile-input" "$trial/clone-pending/compat/pfx/dosdevices/z:"
+nice -n 19 ionice -c3 "$geo" -B "$code/verify_world_recovery_input.py" "$source" "$seed" "$trial" \
+  --stage-proof "$work/compiler-stage-diagnostic-receipt.json"
+```
+
+Für ein Diagnosepaket nach dem Status 247 sind zwei getrennte native Ergebnisse und ihre vollständigen Rücklesetests erforderlich. Liefert auch die Reserve Status 247 mit Windows-Exitmarker 0, vergleicht der bestehende Paketprüfer beide Ausgaben physisch. Endet die Reserve mit Proton-Status 0, nutzt das Diagnosepaket ihre unabhängig geprüfte WRP. Ein einzelnes 247-Ergebnis bleibt gesperrt.
+
+```bash
+nice -n 16 ionice -c3 "$geo" -B "$code/package_havel26_nine_floor_diagnostic.py" "${args[@]}" \
+  --native-readback-log "$work/native-247-physical-readback.txt" \
+  --reserve "$trial/compile-input" --reserve-ready "$trial/recovery-ready-proof.json" \
+  --reserve-native-readback-log "$trial/native-reserve.log"
+```

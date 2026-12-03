@@ -2,12 +2,13 @@
 """Package an already verified Havel-26 diagnostic bake with its sealed city shards."""
 
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import sqlite3
 import subprocess
 from tempfile import TemporaryDirectory
 
-from assemble_staged_city_world import assemble
+from assemble_staged_city_world import assemble, compiler_inputs, verify_compiler
 from package_catalog import BuildError, checked_file, checked_signing_keys, file_sha256, read_json, require_new, write_json
 
 
@@ -72,24 +73,74 @@ def preflight(args):
     return world, archives, model_count
 
 
-def package(args, world, archives, model_count):
-    require(args.native_readback_log is not None, 'Supply the successful native physical readback log')
-    log = checked_file(args.native_readback_log).read_text(encoding='utf-8').splitlines()
+def physical_log(path):
+    require(path is not None, 'Supply the successful native physical readback log')
+    log = checked_file(path).read_text(encoding='utf-8').splitlines()
     require(PHYSICAL_READBACK in log, 'The exact combined world has no completed native physical readback')
-    direct = checked_file(args.stage/'binarize-direct.log').read_text(encoding='utf-8').splitlines()
-    require('Windows compiler exit: 0' in direct and 'Proton exit: 0' in direct
-            and checked_file(args.stage/'binarize-direct.exit').read_bytes() == b'0\n',
-            'This diagnostic package requires a clean native and Proton completion for the existing attempt')
+    return file_sha256(path)
+
+
+def compiler_for_package(args, world):
+    first_log_sha = physical_log(args.native_readback_log)
+    info = {'nativePhysicalReadbackLogSha256': first_log_sha}
+    reserve_args = (args.reserve, args.reserve_ready, args.reserve_native_readback_log)
+    primary_exit = checked_file(args.stage/'binarize-direct.exit').read_bytes()
+    if not any(reserve_args):
+        require(primary_exit == b'0\n', 'A single Proton 247 result cannot be packaged. Supply the verified independent reserve.')
+        return args.stage, None, info
+    require(all(reserve_args) and primary_exit == b'247\n' and args.reserve != args.stage
+            and not args.reserve_native_readback_log.samefile(args.native_readback_log),
+            'Recovery requires the primary 247 result, a distinct reserve and its own physical readback log')
+
+    reserve_log_sha = physical_log(args.reserve_native_readback_log)
+    reserve = read_json(args.reserve_ready)
+    stage_inputs = args.stage/'inputs.sha256'
+    world_proof = args.reserve/'dependency-artifacts/verified-world.json'
+    pins = compiler_inputs(args.stage)
+    normalized = ''.join(f'{value}  {path.as_posix()}\n' for path,value in sorted(pins.items()))
+    require(reserve['format'] == 'berlin-reflink-native-recovery-input-1'
+            and args.reserve_ready.parent/'compile-input' == args.reserve
+            and reserve['diagnosticOnly'] is True and reserve['releaseApproval'] is False
+            and reserve['freshOutputDirectoryEmpty'] and not reserve['nativeCompilerRun']
+            and reserve['sourceWholeWorldReadyReceiptSha256'] == file_sha256(args.ready)
+            and reserve['activeFrozenInputsSha256'] == file_sha256(stage_inputs)
+            and reserve['recoveryInputsSha256'] == file_sha256(args.reserve/'inputs.sha256')
+            and reserve['independentInputFileCount'] == len(pins)
+            and reserve['relativeNormalizedInputsSha256'] == sha256(normalized.encode()).hexdigest()
+            and compiler_inputs(args.reserve) == pins
+            and reserve['verifiedWorldProofSha256'] == file_sha256(world_proof)
+            == file_sha256(args.stage/'dependency-artifacts/verified-world.json')
+            and reserve['editableWrpSha256'] == world['editableWrpSha256']
+            and reserve['cityModelIndexSha256s'] == world['modelIndexSha256s']
+            and len(reserve['verifiedSignedCityTiles']) == 26 and reserve['verifiedSignedCityGroups'] == 11,
+            'Reserve inputs do not independently reproduce the exact diagnostic compiler input')
+    original_wrp = args.stage/'output/berlinfull.wrp'
+    reserve_wrp = args.reserve/'output/berlinfull.wrp'
+    require(not checked_file(original_wrp).samefile(checked_file(reserve_wrp)),
+            'Primary and reserve native output files must be distinct')
+    reserve_exit = checked_file(args.reserve/'binarize-direct.exit').read_bytes()
+    require(reserve_exit in (b'0\n', b'247\n'), 'The independent reserve did not reach a verified native exit')
+    info.update({'independentReserveReadyProofSha256': file_sha256(args.reserve_ready),
+                 'independentReservePhysicalReadbackLogSha256': reserve_log_sha})
+    if reserve_exit == b'247\n':
+        # The common assembler verifies both Windows exit markers, output hashes and matching physical readbacks.
+        return args.stage, args.reserve, info
+    info['primary247BakedWrpSha256'] = verify_compiler(args.stage, original_wrp, confirm_native_exit=True)
+    return args.reserve, None, info
+
+
+def package(args, world, archives, model_count):
+    build, confirmation, native_evidence = compiler_for_package(args, world)
     with TemporaryDirectory(prefix='.havel26-diagnostic-package-', dir=args.output.parent) as temp:
         target = Path(temp)/'diagnostic-output'
         target.mkdir()
         packed = target/'package'
-        assemble(argparse.Namespace(build=args.stage, terrain=args.terrain, output=packed,
+        assemble(argparse.Namespace(build=build, terrain=args.terrain, output=packed,
                                     importer=args.importer, dayzmake=args.dayzmake, private_key=args.private_key,
-                                    public_key=args.public_key, mod=args.mod, confirm_native_finish=None))
+                                    public_key=args.public_key, mod=args.mod, confirm_native_finish=confirmation))
         package_file = packed/'package-proof.json'
         proof = read_json(package_file)
-        compiled_wrp = args.stage/'output/berlinfull.wrp'
+        compiled_wrp = build/'output/berlinfull.wrp'
         require(proof['archives_sha256'] == {**archives, 'berlinfull.pbo':proof['archives_sha256']['berlinfull.pbo']}
                 and proof['native_model_count'] == model_count
                 and proof['wrp_sha256'] == file_sha256(compiled_wrp),
@@ -99,7 +150,7 @@ def package(args, world, archives, model_count):
             'releaseApproval': False, 'nativeGameRun': False, 'nativeCompilerLaunchedByThisTool': False,
             'previousCompilerReceiptSha256': file_sha256(args.ready),
             'verifiedCombinedCandidateProofSha256': file_sha256(args.combined),
-            'nativePhysicalReadbackLogSha256': file_sha256(args.native_readback_log),
+            **native_evidence,
             'packageProofSha256': file_sha256(package_file), 'independentPackageReadbackSha256': file_sha256(packed/'check-bake.log'),
             'verifiedBuildingArchives': len(archives), 'verifiedSignedArchives': len(proof['archives_sha256']),
             'verifiedNativeModelCount': proof['native_model_count'], 'editableWrpSha256': world['editableWrpSha256'],
@@ -115,7 +166,8 @@ def main():
     parser.add_argument('--preflight', action='store_true', help='Check package metadata and signing selection without writing an output')
     for field in ('stage','ready','combined','base','terrain','output','importer','dayzmake','private-key','public-key','mod'):
         parser.add_argument('--'+field, type=lambda value: Path(value).resolve(), required=True)
-    parser.add_argument('--native-readback-log', type=lambda value: Path(value).resolve())
+    for field in ('native-readback-log','reserve','reserve-ready','reserve-native-readback-log'):
+        parser.add_argument('--'+field, type=lambda value: Path(value).resolve())
     args = parser.parse_args()
     try:
         world, archives, model_count = preflight(args)
