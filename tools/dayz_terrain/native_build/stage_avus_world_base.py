@@ -72,6 +72,24 @@ def retained_placements(source, candidate, placements):
         raise BuildError("Candidate did not keep every source placement byte for byte")
 
 
+def replace_native_asset(compiler, terrain, path, compiled, old_sha, new_sha):
+    relative = Path(model_reference(path))
+    check_magic(compiled, ODOL)
+    if digest(compiled) != new_sha:
+        raise BuildError(f"Changed verified native replacement: {path}")
+    destinations = (compiler / "project" / relative, terrain / relative.relative_to(ROOT))
+    for target in destinations:
+        if target.resolve() != target or digest(target) != old_sha:
+            raise BuildError(f"Stale or linked base asset: {target}")
+    for target in destinations:
+        with TemporaryDirectory(prefix="verified-road-replacement-", dir=target.parent) as temp:
+            staged = Path(temp, target.name)
+            copyfile(compiled, staged)
+            if digest(staged) != new_sha:
+                raise BuildError(f"Native asset changed during staging: {target}")
+            staged.replace(target)
+
+
 def stage_sidewalks(args, compiler, terrain):
     root = args.sidewalk.resolve(strict=True)
     source = read_json(root / "source-verified/proof.json")
@@ -100,18 +118,10 @@ def stage_sidewalks(args, compiler, terrain):
             raise BuildError(f"Native sidewalk does not preserve the approved source: {path}")
         relative = Path(path)
         compiled = build / "output" / relative.name
-        check_magic(compiled, ODOL)
         if compiler_receipt.outputs.get(compiled) != model["odolSha256"]:
             raise BuildError(f"Changed verified native sidewalk: {path}")
-        destination = compiler / "project" / relative
-        packaged = terrain / relative.relative_to(ROOT)
-        if (destination.resolve() != destination or packaged.resolve() != packaged
-                or digest(destination) != digest(packaged)):
-            raise BuildError(f"Stale or linked base sidewalk: {path}")
-        for target in (destination, packaged):
-            copyfile(compiled, target)
-            if digest(target) != model["odolSha256"]:
-                raise BuildError(f"Native sidewalk changed during staging: {target}")
+        old_sha = digest(compiler / "project" / relative)
+        replace_native_asset(compiler, terrain, path, compiled, old_sha, model["odolSha256"])
     return ({"replacedSidewalkModels": len(models), "nativeSidewalkProofSha256": digest(native_path)},
             {path: model["odolSha256"] for path, model in models.items()})
 

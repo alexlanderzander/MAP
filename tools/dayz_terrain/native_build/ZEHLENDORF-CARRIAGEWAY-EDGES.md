@@ -13,7 +13,7 @@ Die Prüfung verschneidet die Straßenflächen in 3D mit den aus den signierten 
 
 ## Nativer Build und Übernahme
 
-`compile-input/inputs.sha256` prüft die zehn Eingabedateien des isolierten Blocks. Der vorbereitete Build verwendet `stage_road_group.py`, die vier Modelle unter `native-blocks/r0014-c0011` und denselben Compiler wie die bisherige Zehlendorfer Straßenserie. Eine neue Ausgabe des Compilers steht aus.
+`compile-input/inputs.sha256` prüft die zehn Eingabedateien des isolierten Blocks. Der Build verwendet `stage_road_group.py`, die vier Modelle unter `native-blocks/r0014-c0011` und denselben Compiler wie die bisherige Zehlendorfer Straßenserie. Proton und Binarize endeten mit Status 0. Das Rücklesen aller vier ODOLs bestätigt 828 Roadway-Dreiecke. [Nativer Fahrbahnbeleg](proofs/berlin-zehlendorf-carriageway-native.json)
 
 ```bash
 bash "$NATIVE/binarize-linux.sh" --street-group "$BUILD"
@@ -29,4 +29,12 @@ python3 "$NATIVE/append_verified_roads.py" \
   --road-source-manifest "$BUILD/src/manifest.json"
 ```
 
-Das Übernahmewerkzeug prüft den Originalanker, den vollständigen Gelände-/Materialbereich und die exakten MLOD- und ODOL-Prüfsummen. Anschließend kann die Paketstufe die vier `replaced-road-package-hashes.json`-Einträge übernehmen. Bei einer geänderten Terrainbasis muss der Bezug neu verifiziert werden. Native ODOL-Prüfung, Paketbau und Spieltest sind separate Schritte.
+Das Übernahmewerkzeug prüft den Originalanker, den vollständigen Gelände-/Materialbereich und die exakten MLOD- und ODOL-Prüfsummen. Der nächste Befehl ersetzt die vier geprüften Modelle sowohl in den Eingaben für Binarize als auch in den Terrain-Dateien für den späteren Paketbau. `$PREDECESSOR` enthält die bereits verifizierte Charlottenburg-Compilerbasis mit 21 korrigierten Gehwegen. `$COHORT` enthält `native-proof.json` und das geprüfte Verzeichnis `compile-input`.
+
+```bash
+python3 "$NATIVE/stage_carriageway_world_base.py" \
+  --predecessor "$PREDECESSOR" --world "$WORLD" --overlay "$NEW_WORLD" \
+  --roads "$COHORT" --output "$COMPILER_BASE"
+```
+
+In der neuen Compilerbasis ändern sich vier von 3.509 Eingabeprüfsummen. Das bearbeitbare WRP behält alle 299.435 Platzierungen. Die 21 Gehwegmodelle bleiben mit ihren bisherigen Prüfsummen gebunden. Die neue Basis kann auch für die spätere Fischerhüttenweg-Kopie verwendet werden. Deren Geländeprüfung bestätigt die unveränderten Höhenfenster dieser vier Straßen. Der Paketbau und der Spieltest stehen aus. [Prüfbeleg der Compilerbasis](proofs/berlin-zehlendorf-carriageway-compiler-base.json)

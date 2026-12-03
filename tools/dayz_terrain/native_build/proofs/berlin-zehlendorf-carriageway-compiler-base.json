@@ -1,0 +1,94 @@
+{
+  "assetBaseProof": {
+    "avusEditableWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+    "carriagewayBindings": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": {
+        "previousOdolSha256": "088372e1c1875d95021ff86669311a64e5936d9975f40983c52cd03a0a746193",
+        "rawRecordSha256": "56a68eb51b528443aa39756621fd3f2aa695e255814f4d823e13da2e7ddaca46",
+        "storedDayzXYZ": [
+          11088.0,
+          43.305999755859375,
+          13776.0
+        ],
+        "verifiedOdolSha256": "1cd922b9735c22b48affe27bc590145ab09f2a4cb5c0849b7018217bd758487f",
+        "verifiedRoadwayFaces": 235,
+        "wrpId": 33848296
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": {
+        "previousOdolSha256": "ccd803115dec565296651916b0e770cfd15dff5280ed14108f34ce2c5481baae",
+        "rawRecordSha256": "58d4b7ee9420ed2ba0b92b0f025424e94874d78f1682631e2b0bf64519ea128d",
+        "storedDayzXYZ": [
+          11184.0,
+          42.74800109863281,
+          13776.0
+        ],
+        "verifiedOdolSha256": "6caa0d2d4d3a985afb0a1510a1d560a20c573e0984726a4803cea7cc321d58d0",
+        "verifiedRoadwayFaces": 256,
+        "wrpId": 33848297
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": {
+        "previousOdolSha256": "89ce111cfc69a1fceb07663b018c39140455f2fec6933f67f0dcfeebb5afc34f",
+        "rawRecordSha256": "68c610271ee755ccd0d80f1f086ec9e2ea466081026f80a39647cc5d2a98f1cc",
+        "storedDayzXYZ": [
+          11088.0,
+          40.3849983215332,
+          13872.0
+        ],
+        "verifiedOdolSha256": "5a1fd4d9c261854bd9aa9e61acf8183aefaab9f8aecacd6fa6b5288b5ef8fcd6",
+        "verifiedRoadwayFaces": 156,
+        "wrpId": 33848324
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": {
+        "previousOdolSha256": "c2dccd7cd243abcbf25c16f74a118e8bad81cb7941a627a48ec6c45effe79203",
+        "rawRecordSha256": "853924ce0186e764d3c17e603289df7cb5443d402cf332728c908ed1b4eb8cca",
+        "storedDayzXYZ": [
+          11184.0,
+          39.987998962402344,
+          13968.0
+        ],
+        "verifiedOdolSha256": "01d3073802abb4eedca80729bf7f12d82633ba9cfe0d0d7cfc5ee14c0cfa423a",
+        "verifiedRoadwayFaces": 181,
+        "wrpId": 33848357
+      }
+    },
+    "carriagewayCompilerReadyProofSha256": "8defc1892c543f8c3b6ea52b4e08567039f4be74b1a5662adcf19504ef5fd8a6",
+    "carriagewayOverlayProofSha256": "fcc05b7da1fb330eef537df17531fa4de7482f56cc6b5cf25952ceaecc0cf0b2",
+    "compilerSeedInputCount": 3509,
+    "compilerSeedInputsSha256": "19139a73a79df627a9cf2910dd83aaaeedfb09098eb75def7549f6a645540f0a",
+    "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+    "format": "berlin-world-avus-native-asset-base-1",
+    "nativeAssetProofSha256": "0b5f5de3ff9764bf459b74191c9651916766d6c5fbec6627515faf6ff0f71a2a",
+    "nativeBridgeModels": 2,
+    "nativeCarriagewayProofSha256": "59ae05d099067551332bdf09176449a5a13311c34082f88f2bcce2173afd3418",
+    "nativeRoadModels": 368,
+    "nativeSidewalkProofSha256": "01d25a3c038f4dd634fc193943f12347fe119af66afc7013391cd150aecffa47",
+    "preservedAvusPlacements": 370,
+    "previousAssetBaseProofSha256": "700a0d05f9d952f871dfaec7b2f080581c58c06fe4e97510f4a0e2baf2e67728",
+    "previousCompilerInputsSha256": "131ec600be7f3335c8d42d46b90011aaa23e4cdfb29207fc44c59cb2c037b2e0",
+    "replacedCarriagewayModels": 4,
+    "replacedSidewalkModels": 21,
+    "scope": "charlottenburg-native-carriageway-replacement-base"
+  },
+  "assetBaseStage": "staging/berlin-avus-native-compiler.ijPQl2/combined-world-base-charlottenburg-with-carriageways",
+  "authoritativeEditableObjectCount": 299435,
+  "compilerSeedProof": {
+    "assetBaseProofSha256": "33022bd2e2c8b38de26cb9722f2ead2366c0f1b88ec9c60d9115cb647d176250",
+    "compilerSeedInputCount": 3509,
+    "compilerSeedInputsSha256": "19139a73a79df627a9cf2910dd83aaaeedfb09098eb75def7549f6a645540f0a",
+    "format": "berlin-relocated-verified-compiler-seed-1",
+    "previousCompilerInputsSha256": "131ec600be7f3335c8d42d46b90011aaa23e4cdfb29207fc44c59cb2c037b2e0"
+  },
+  "engineRun": false,
+  "format": "berlin-zehlendorf-carriageway-compiler-base-proof-1",
+  "hardlinkedSourcePreservationFixturePassed": true,
+  "nativeRoadwayFaces": 828,
+  "nativeWorldCompilerRun": false,
+  "preservedCompilerInputHashes": 3505,
+  "preservedCorrectedSidewalkModels": 21,
+  "reasonForIndependentReplacement": "The approved four ODOLs replace existing compiler and terrain assets with identical WRP record bytes.",
+  "toolsSha256": {
+    "stage_avus_world_base.py": "5bcb7baf41d5ba3a7760d2d68e2adc210d5e970dcad70c8f69af6523a84c587d",
+    "stage_carriageway_world_base.py": "148fa914f81302462311ef6509d078d8484ca7b7b5dfa540103fad194dd7f7ca"
+  },
+  "wrongOldHashRejectedBeforeReplacingFixturePassed": true
+}
