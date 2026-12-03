@@ -98,3 +98,36 @@ Der native 350-m-Versuch auf der Hauptstraße platzierte 17 Stock-Modelle. Nach 
 4. Die vollständige Route abschnittsweise als WRP-Objekte in Terrain Builder übernehmen und die verbauten Anschlüsse erfassen. Nach dem Export die geänderte Paket-Prüfsumme, durchgehende Fahr- und Fußtests, sichere Querungen und neue CE- und Navmesh-Nachweise gemeinsam ablegen. [Bohemia Interactive · natives Road Tool](https://community.bistudio.com/wiki/DayZ:Using_Road_Tool_in_Terrain_Builder)
 
 Die Offline-Fixtures in `test_routes.py` prüfen Topologie, Zugang, Sperren, genaue Platzierung, Höheninterpolation und Gewässerquerungen. Die Werkzeuge verwenden PyOsmium, PyProj, PyShp und Shapely wie die Werkzeuge unter `native_coverage`.
+
+## Amtliche Detailnetz-Achsen vorbereiten
+
+`prepare_detailnetz.py` liest aus dem City-Import die geprüften WFS-Seiten für `roads`, `structures`, `bridge_areas` und `water`. Es beantwortet für jede amtliche Achse, welche Abschnitte im Kartenrahmen liegen und welche für den vorhandenen DayZ-Straßenfitter infrage kommen. Die Originalstützpunkte werden nach EPSG:25833 → DayZ X/Z übertragen. Die Verbindungen behalten ihre amtlichen Verbindungspunkt-IDs und Verkehrsebenen. Identische Achsen auf derselben Ebene erhalten geometrisch nur einen Straßenkandidaten. [Geoportal Berlin · Detailnetz-Datenformat](https://gdi.berlin.de/data/detailnetz/docs/Datenformatbeschreibung_Detailnetz.pdf)
+
+Das Werkzeug nimmt Abschnitte auf mehreren Ebenen, Brückendecks und Wasserüberschneidungen aus der ebenerdigen Platzierung heraus. Eine ebenerdige Achse oberhalb eines kartierten Tunnels bleibt auf ihrer eigenen Ebene und erhält die dokumentierte Überlagerung. Mehrdeutige Bereiche an registrierten Bauwerken werden zur Prüfung ausgewiesen. Die vorläufige Arbeitsbreite von 8 m dient der Kontrolle am Gewässer. Für die endgültige Breite und den Querschnitt werden passende Vermessungsdaten oder Straßenflächen benötigt.
+
+```bash
+python3 tools/dayz_terrain/native_roads/prepare_detailnetz.py \
+  --source RawData/sources-<strassendaten>.json \
+  --dgm RawData/sources-<dgm1>.json \
+  --terrain-wrp GeneratedBerlin/berlinfull-source.wrp \
+  --districts GeneratedBerlin/NativeCoverage/boundaries/berlin-districts-epsg25833.geojson \
+  --fit-id c_strassenabschnitte.62860-1 \
+  --out GeneratedBerlin/Detailnetz
+```
+
+`corridors.jsonl` enthält die unveränderten Achsen, Abschnittsgrenzen und die für Profil und Steigung ausgewerteten Punkte an den exakten 12-m-Terraindreiecken. Die nächstgelegenen 1-m-DGM1-Zellhöhen stehen daneben. `connections.jsonl` weist die Abweichung der gemeldeten Endpunkte vom zuerst erfassten Punkt derselben ID und Verkehrsebene aus. Der Lauf hält pro Seite nur den aktuellen Datensatz im Speicher und legt das stadtweite Zwischeninventar diskbasiert ab.
+
+Der Potsdamer Ausschnitt enthält 128 geprüfte amtliche Achsen. Von 127 im Prüfgebiet liegenden Achsen ergaben sich **10,32 km trockene Fitterkandidaten**. Für 4.585 von 4.585 abgefragten 1-m-Zellen lagen Höhenwerte vor. Ein gleichstufiger Verbindungspunkt weist 0,161 m Abstand zwischen seinen Quellendpunkten auf. Der größte gemessene Versatz der transformierten Profilpunkte von der amtlichen Achse lag unter 0,000001 m.
+
+Übergebe `fit-route.json` dem vorhandenen `fit_stock_corridor --expand` mit einem passenden ASC-Raster und den lokalen DayZ-Straßenmodellen. Die Messpunkte des Höhenprofils bleiben separat und erzwingen beim Fitting keine zusätzlichen Kurven. Die Fitterausgabe enthält globale P3D-Positionen für Terrain Builder. Prüfe für jeden tatsächlich gefitteten Abschnitt die Abweichung und die dreidimensionale Fuge.
+
+```bash
+python3 tools/dayz_terrain/native_roads/verify_detailnetz_fit.py \
+  --route GeneratedBerlin/Detailnetz/fit-route.json \
+  --fit GeneratedBerlin/RoadFit/nodes_0000_0002/fit.json \
+  --out GeneratedBerlin/RoadFit/detailnetz-axis-evidence.json
+```
+
+Die Achsmessung verwendet beide Richtungen zwischen amtlicher und modellierter Linie und gibt eine durch die Abtastweite begrenzte Obergrenze an. Ungelöste Kreuzungen, zu enge Kurven, Decks und die native Begeh- oder Befahrprüfung bleiben im jeweiligen Abschnitt offen.
+
+Mit installierten Straßenstücken ergab der Offline-Fit 16 native Modelle für 288,086 m der Köthener Straße und acht für 162,877 m der Bernburger Straße. Der Abstand an den modellinternen 3D-Fugen war kleiner als 0,001 mm. An den Streckenenden blieben 1,728 m beziehungsweise 0,378 m offen. Die bidirektionale Abschätzung der maximalen Achsabweichung liegt bei 1,81 m beziehungsweise 0,43 m. Diese beiden Abschnitte brauchen angepasste Übergänge und erneut vermessene native Roadway-Punkte.
