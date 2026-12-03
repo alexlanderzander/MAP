@@ -1,0 +1,74 @@
+{
+  "crs": {
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::25833"
+    },
+    "type": "name"
+  },
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              [
+                384663.814,
+                5818746.938
+              ],
+              [
+                384668.201,
+                5818746.7951
+              ],
+              [
+                384670.655,
+                5818746.7151
+              ],
+              [
+                384671.0516,
+                5818746.7023
+              ],
+              [
+                384671.0037,
+                5818747.1797
+              ],
+              [
+                384668.9081,
+                5818747.248
+              ],
+              [
+                384668.9053,
+                5818747.1286
+              ],
+              [
+                384667.431,
+                5818747.1623
+              ],
+              [
+                384667.4341,
+                5818747.296
+              ],
+              [
+                384663.8085,
+                5818747.4141
+              ],
+              [
+                384663.814,
+                5818746.938
+              ]
+            ]
+          ]
+        ],
+        "type": "MultiPolygon"
+      },
+      "properties": {
+        "operation": "omit_exact_duplicate_sidewalk_feature",
+        "reviewedBuildingIds": [
+          "DEBE04YY50000CXO"
+        ],
+        "roadFeature": "cl_gehweg.607573"
+      },
+      "type": "Feature"
+    }
+  ],
+  "type": "FeatureCollection"
+}
