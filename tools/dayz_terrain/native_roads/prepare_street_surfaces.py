@@ -75,6 +75,33 @@ def scanned_features(source, source_name, sources_dir, scope):
             yield key, geometry
 
 
+def reviewed_sidewalk_trims(directory, terrain_sha, index_sha):
+    proof_path = directory / "proof.json"
+    geometry_path = directory / "verified-trims-epsg25833.geojson"
+    proof = json_file(proof_path)
+    source = json_file(geometry_path)
+    if (proof["format"] != "berlin-city-sidewalk-cohort-review-1"
+            or proof["currentEditableWrpSha256"] != terrain_sha or proof["streetIndexReceiptSha256"] != index_sha
+            or proof["verifiedTrimGeojsonSha256"] != digest(geometry_path)
+            or source["crs"]["properties"]["name"] != CRS_URN):
+        raise ValueError("The sidewalk review is bound to another terrain, index or geometry")
+    accepted = {row["roadFeature"]: row for row in proof["features"] if row["state"] == "verified_offline_trim"}
+    trims = {}
+    for feature in source["features"]:
+        key = feature["properties"]["roadFeature"]
+        proposed = shape(feature["geometry"])
+        row = accepted.get(key)
+        if (row is None or key in trims or not proposed.is_valid or proposed.is_empty
+                or proposed.geom_type not in ("Polygon", "MultiPolygon")
+                or feature["properties"]["reviewedBuildingIds"] != row["buildings"]
+                or abs(proposed.area - row["retainedAreaM2"]) > .00001):
+            raise ValueError(f"Invalid or unreviewed sidewalk shape: {key}")
+        trims[key] = (proposed, row["beforeAreaM2"])
+    if trims.keys() != accepted.keys() or len(trims) != proof["verifiedFeatureCount"]:
+        raise ValueError("The sidewalk changes do not match the complete verified feature set")
+    return trims, digest(proof_path)
+
+
 def surface_layers(sources, features_for, scope, wet, bridge):
     claimed = shapely.union(wet, bridge)
     for kind, source_name in LAYERS:
@@ -197,13 +224,32 @@ def prepare_window(args, index=None):
         raise ValueError("Process one local survey window (up to 4 km²) at a time")
     scope = box(west, south, east, north)
     wet, bridge = load_exclusions(args.water, args.bridge, scope)
+    terrain_sha = digest(args.terrain_wrp)
+    trims = {}
+    applied = []
+    review = getattr(args, "sidewalk_cohort", None)
+    if review is not None:
+        if index is None:
+            raise ValueError("A sidewalk cohort requires the exact indexed street source")
+        trims, proof_sha = reviewed_sidewalk_trims(review, terrain_sha, index.receipt_sha256)
+        provenance["sidewalkCohort"] = {"proofSha256": proof_sha, "appliedStreetFeatureIds": applied}
 
     def features_for(source):
         if index is not None:
-            return index.features(source, bounds)
-        return scanned_features(sources[source], source, args.survey.resolve().parent, scope)
+            for key, polygon in index.features(source, bounds):
+                if source == "road_sidewalks" and key in trims:
+                    replacement, expected_area = trims[key]
+                    if abs(polygon.area - expected_area) > .00001 or replacement.difference(polygon).area > .00001:
+                        raise ValueError(f"Reviewed sidewalk grows beyond its original survey: {key}")
+                    if polygon.difference(replacement).intersection(scope).area > .00001:
+                        applied.append(key)
+                    yield key, replacement
+                else:
+                    yield key, polygon
+        else:
+            yield from scanned_features(sources[source], source, args.survey.resolve().parent, scope)
 
-    provenance.update(terrainSha256=digest(args.terrain_wrp), waterSourceSha256=digest(args.water),
+    provenance.update(terrainSha256=terrain_sha, waterSourceSha256=digest(args.water),
                       bridgeSourceSha256=[digest(path) for path in args.bridge])
     with NativeGround(args.terrain_wrp, FRAME) as ground:
         result, _ = mesh_window(bounds, scope, sources, features_for, wet, bridge, ground, provenance,
@@ -272,6 +318,7 @@ def main():
     for name in ("water", "terrain-wrp", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--bridge", type=Path, action="append", default=[])
+    parser.add_argument("--sidewalk-cohort", type=Path, help="Use the reviewed sidewalk trims in this surveyed window")
     window = parser.add_mutually_exclusive_group()
     window.add_argument("--bounds", type=float, nargs=4)
     window.add_argument("--native-block", type=int, nargs=2, metavar=("ROW", "COLUMN"))

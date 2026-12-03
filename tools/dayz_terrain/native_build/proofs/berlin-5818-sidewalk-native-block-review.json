@@ -1,0 +1,36 @@
+{
+  "appliedFeatures": 118,
+  "auditSha256": "e477b8d8fb8e469454f6e84b20906ad622cb448e6448309287a7da605a47ac55",
+  "auditedResults": {
+    "hold_for_clearance_or_mesh": 66,
+    "hold_for_level_or_structure": 10,
+    "verified_offline_trim": 171
+  },
+  "baselineMeshSha256": "ab792fcd6325c769d64fea9ba59cb08a30a838a9cc38291564c1277bc3d46919",
+  "boundsUtm": [
+    384320,
+    5818080,
+    385280,
+    5819040
+  ],
+  "format": "berlin-5818-sidewalk-block-offline-1",
+  "nativeBlock": {
+    "column": 17,
+    "row": 23
+  },
+  "nativeSurfaceObjects": 194,
+  "nativeSurfaceTriangles": 64183,
+  "removedSidewalkMeshAreaM2": 211.8649151903519,
+  "reviewedMeshSha256": "b08cd6d8db800a3bbad36aa3637ce8ad412e1beb65018632cff9c50c8b4a0ad5",
+  "scope": "editable Havel-25 terrain, complete surveyed native block, no world placement",
+  "sidewalkAreaAfterM2": 111897.40577636818,
+  "sidewalkAreaBeforeM2": 112109.27069155853,
+  "streetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "terrainSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "unchangedLayersAndNativeTiles": [
+    "carriageway",
+    "cycleway"
+  ],
+  "waterSourceSha256": "b7c67257698ebf66a1224b825b4045dbcbe2156929cb718237aa4d54a48dffcc",
+  "wrongTerrainRejectedWithoutOutput": true
+}
