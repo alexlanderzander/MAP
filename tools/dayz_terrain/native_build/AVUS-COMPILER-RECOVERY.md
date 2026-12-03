@@ -1,0 +1,22 @@
+# Reserve-Build für die AVUS- und Charlottenburg-Welt
+
+Der erste Lauf für den Stand mit 299.435 Objekten erzeugte `output/berlinfull.wrp` und protokollierte Windows-Compiler-Status 0. Proton meldete Status 247. Der Reserve-Ordner enthält dieselben eingefrorenen Projektdateien und Paketabhängigkeiten und einen frischen Proton-Prefix aus dem bereits geprüften Compiler-Seed. Das Prüfprotokoll bindet beide Eingabelisten über ihre relative Pfadnormalisierung.
+
+## Isolierte Eingabe erzeugen
+
+`SOURCE` ist der eingefrorene `combined-world-compile-input`. `SEED` verweist auf `combined-world-base-charlottenburg/compiler-seed` neben dieser Eingabe. Lege `TRIAL` als neuen absoluten Pfad auf demselben Reflink-fähigen Dateisystem an.
+
+```bash
+mkdir -m 700 -- "$TRIAL/clone-pending" "$TRIAL/clone-pending/output"
+nice -n 19 ionice -c3 cp -a --reflink=always -- \
+  "$SOURCE/project" "$SOURCE/dependency-artifacts" "$SOURCE/Binarize" \
+  "$SOURCE/world-models.txt" "$SEED/compat" "$TRIAL/clone-pending/"
+ln -sfn -- "$TRIAL/compile-input/Binarize" "$TRIAL/clone-pending/project/binarize"
+ln -sfn -- "$TRIAL/compile-input/project" "$TRIAL/clone-pending/compat/pfx/dosdevices/p:"
+ln -sfn -- "$TRIAL/compile-input" "$TRIAL/clone-pending/compat/pfx/dosdevices/z:"
+nice -n 19 ionice -c3 python3 -B "$NATIVE/verify_world_recovery_input.py" "$SOURCE" "$SEED" "$TRIAL"
+```
+
+Die Prüfung liest alle 12.279 verzeichneten Dateien erneut und prüft das leere Ausgabeverzeichnis, die Laufwerksziele und die vollständige WRP- und Indexbindung. Die Ressourcenverknüpfungen `project/DZ` und `project/riffy/berlinfull/data` behalten ihre eingefrorenen Ziele. Ihre Dateien werden ebenfalls gegen die Projektprüfsummen gelesen. Beim Erfolg stehen `compile-input/inputs.sha256` und `recovery-ready-proof.json` im neuen Arbeitsordner. Die Routine benötigt keinen Compilerlauf.
+
+Ein erneuter nativer Lauf nutzt diese Eingabe erst nach vollständiger Prüfung des ersten OPRW und bei freiem Compiler. Die bestehende Prüfkette für einen optionalen Diagnosebau verlangt zwei getrennte native Ergebnisse, dieselben normalisierten Eingaben, beide Windows-Exitmarker 0 und die vollständige Geometrieprüfung. Der Einsatz in DayZ benötigt einen eigenen Spieltest.

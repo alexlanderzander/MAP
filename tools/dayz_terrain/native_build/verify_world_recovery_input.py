@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Verify the reflink-only recovery input for the combined AVUS native world."""
+
+import argparse
+from collections import Counter
+from hashlib import file_digest, sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+REGISTRIES = {Path('compat/pfx') / name for name in ('system.reg', 'user.reg', 'userdef.reg')}
+PINNED_GROUPS = {'Binarize', 'compat', 'dependency-artifacts', 'project', 'world-models.txt'}
+EXTERNAL_RESOURCES = (Path('project/DZ'), Path('project/riffy/berlinfull/data'))
+WORLD_PROOF = Path('dependency-artifacts/verified-world.json')
+WRP = Path('project/riffy/berlinfull/berlinfull.wrp')
+HASH = re.compile(r'[a-f0-9]{64}')
+
+
+def require(condition, note):
+    if not condition:
+        raise ValueError(note)
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return file_digest(stream, 'sha256').hexdigest()
+
+
+def read_pins(path, root):
+    pins = {}
+    for line in path.read_text(encoding='utf-8').splitlines():
+        expected, filename = line.split('  ', 1)
+        relative = Path(filename).relative_to(root)
+        require(str(relative) != '.' and '..' not in relative.parts and relative not in pins
+                and HASH.fullmatch(expected), f'Invalid or repeated compiler pin: {relative}')
+        pins[relative] = expected
+    return pins
+
+
+def check_clone(active, seed, clone, final, pins):
+    require(not final.exists() and clone.is_dir() and not list((clone / 'output').iterdir()),
+            'Expected a fresh compiler clone')
+    require({item.name for item in clone.iterdir()} == PINNED_GROUPS | {'output'},
+            'Previous compiler output/results were copied into the clone')
+
+    for relative in REGISTRIES:
+        require(digest(seed / relative) == pins[relative] == digest(clone / relative),
+                f'Fresh prefix registry differs from the original frozen input: {relative}')
+    aliases = {
+        Path('project/binarize'): final / 'Binarize',
+        Path('compat/pfx/dosdevices/p:'): final / 'project',
+        Path('compat/pfx/dosdevices/z:'): final,
+    }
+    for relative, target in aliases.items():
+        link = clone / relative
+        require(link.is_symlink() and link.readlink() == target,
+                f'Wrong isolated drive or compiler alias: {relative}')
+    for relative in EXTERNAL_RESOURCES:
+        old_link = active / relative
+        link = clone / relative
+        require(old_link.is_symlink() and link.is_symlink() and link.readlink() == old_link.readlink()
+                and not link.resolve(strict=True).is_relative_to(active),
+                f'Unapproved or mutable shared asset binding: {relative}')
+
+    copied = 0
+    for relative in pins:
+        original = (seed if relative in REGISTRIES else active) / relative
+        target = clone / relative
+        require(target.is_file(), f'Missing immutable clone input: {relative}')
+        if any(relative.is_relative_to(link) for link in EXTERNAL_RESOURCES):
+            require(target.resolve(strict=True) == original.resolve(strict=True),
+                    f'Unexpected shared asset target: {relative}')
+        else:
+            require(not target.is_symlink() and not target.samefile(original),
+                    f'Input still hard linked or source-linked: {relative}')
+            copied += 1
+    return copied, aliases
+
+
+def finish(active, seed, trial):
+    clone = trial / 'clone-pending'
+    final = trial / 'compile-input'
+    previous = active / 'inputs.sha256'
+    seed_proof = seed.parent / 'compiler-seed-proof.json'
+    source_manifest_sha = digest(previous)
+    pins = read_pins(previous, active)
+    require(len(pins) == 12279 and {path.parts[0] for path in pins} == PINNED_GROUPS
+            and {path for path in pins if path.parts[0] == 'compat'} == REGISTRIES,
+            'Source changed the exact frozen pin inventory')
+    seed_manifest_sha = digest(seed / 'inputs.sha256')
+    require(seed_manifest_sha == json.loads(seed_proof.read_bytes())['compilerSeedInputsSha256'],
+            'Fresh immutable prefix seed is not verified')
+    copied, aliases = check_clone(active, seed, clone, final, pins)
+
+    # Check all cloned data at the temporary path; relative pin hashes stay exactly the same.
+    validation = ''.join(f'{expected}  {clone / path}\n' for path, expected in pins.items())
+    subprocess.run(['sha256sum', '--strict', '--quiet', '--check', '-'],
+                   input=validation, text=True, check=True)
+    with (clone / 'inputs.sha256').open('x', encoding='utf-8') as receipt:
+        for path, expected in pins.items():
+            receipt.write(f'{expected}  {final / path}\n')
+    require(digest(previous) == source_manifest_sha and read_pins(clone / 'inputs.sha256', final) == pins,
+            'Frozen source or normalized pins changed')
+    world_proof = json.loads((clone / WORLD_PROOF).read_bytes())
+    require(world_proof['editableWrpSha256'] == pins[WRP] and world_proof['editableObjectCount'] == 299435
+            and len(world_proof['modelIndexSha256s']) == 7, 'Wrong editable world or signed city groups')
+    (clone / 'status.txt').write_text('Reflink-verified recovery input. No compiler has run.\n', encoding='utf-8')
+    clone.rename(final)
+    require(all((final / relative).resolve(strict=True) == target for relative, target in aliases.items())
+            and not list((final / 'output').iterdir()), 'Final recovery links or output state changed')
+
+    normalized = ''.join(f'{value}  {path.as_posix()}\n' for path, value in sorted(pins.items()))
+    details = {
+        'format': 'berlin-reflink-native-recovery-input-1',
+        'activeFrozenInputsSha256': source_manifest_sha,
+        'freshCompilerSeedProofSha256': digest(seed_proof),
+        'freshCompilerSeedInputsSha256': seed_manifest_sha,
+        'relativeNormalizedInputsSha256': sha256(normalized.encode()).hexdigest(),
+        'recoveryInputsSha256': digest(final / 'inputs.sha256'),
+        'independentInputFileCount': len(pins),
+        'pinnedInputGroups': dict(Counter(path.parts[0] for path in pins)),
+        'separateInputFileInodes': copied,
+        'sharedReadOnlyResourcePins': len(pins) - copied,
+        'editableWrpSha256': world_proof['editableWrpSha256'],
+        'editableObjectCount': world_proof['editableObjectCount'],
+        'cityModelIndexSha256s': world_proof['modelIndexSha256s'],
+        'verifiedWorldProofSha256': pins[WORLD_PROOF],
+        'preservedTerrainAndMaterialPrefixSha256': world_proof['preservedTerrainAndMaterialPrefixSha256'],
+        'newPrefixUsesVerifiedSeedRegistryHashes': {path.as_posix(): pins[path] for path in sorted(REGISTRIES)},
+        'freshOutputDirectoryEmpty': True,
+        'nativeCompilerRun': False,
+        'oldCompilerStateNotRead': True,
+    }
+    with (trial / 'recovery-ready-proof.json').open('x', encoding='utf-8') as proof:
+        json.dump(details, proof, sort_keys=True, indent=2)
+        proof.write('\n')
+    print(f'Verified and published {len(pins):,} exact input files in {final}.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ('active', 'compiler_seed', 'trial'):
+        parser.add_argument(key, type=lambda value: Path(value).resolve(strict=True))
+    args = parser.parse_args()
+    try:
+        finish(args.active, args.compiler_seed, args.trial)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f'World compiler recovery: {error}\n')
+
+
+if __name__ == '__main__':
+    main()
