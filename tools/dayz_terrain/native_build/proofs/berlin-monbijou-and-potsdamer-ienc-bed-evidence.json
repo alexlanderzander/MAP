@@ -1,0 +1,209 @@
+{
+  "format": "riffy-berlin-elwis-bed-evidence-1",
+  "publisher": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
+  "sourceEditionDate": "2025-09-01",
+  "terms": "https://www.gesetze-im-internet.de/geonutzv/BJNR054700013.html",
+  "legalDraftSource": "https://www.gesetze-im-internet.de/binschstro_2012/__21_02.html",
+  "chartSpec": "https://ris.cesni.eu/docs/File/468/inland_enc_encoding_guide_edition_2_3_6.pdf#page=128",
+  "archiveTransport": "Read the public official ENC ZIP archives. GDAL 3.12.4 decoded spatial layers. Raw ISO 8211 FRID and DSPM fields independently verify class counts and datum codes. Coverage is compared with official shoreline-derived water meshes at 1/256-m precision in EPSG:25833.",
+  "verticalEvidence": "SDAT 31 is the local low-water reference. The nearby chart profile lines have no HEIGHT. Chart gauges do not supply a verified absolute height for the DEPARE depth reference in either fixture. Depth classes and permissible loaded draft do not identify local measured bed points.",
+  "reviewedSurveyIndex": "https://www.elwis.de/DE/Service/Tiefenatlas-BWaStr/Tiefenatlas-BWaStr-node",
+  "reviewedSurveyIndexResult": "The published 2026-10-07 overview provides no volume for the two reaches.",
+  "sites": [
+    {
+      "reach": "Spree am Monbijoupark",
+      "cell": "1W7SO010.000",
+      "cellSha256": "a1070d736733342a50492ada71b047a125743610daa9e7255fc9535f2b2e0f69",
+      "officialArchiveUrl": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW96_2025-09-01_1_129",
+      "officialArchiveSha256": "8d19ee4a954bd41fe2a7329f99958bcc63bb741d72e636f91caa5f91dd190505",
+      "projectedSurfaceAreaM2": 11318.18782043457,
+      "datumCodes": {
+        "horizontalDatum": 2,
+        "verticalDatum": 32,
+        "soundingDatum": 31
+      },
+      "rawFeatureCounts": {
+        "DEPARE": 12,
+        "depare": 0,
+        "DEPCNT": 0,
+        "DRGARE": 0,
+        "SOUNDG": 0,
+        "M_SDAT": 0,
+        "wtwgag": 2
+      },
+      "permissibleLoadedDraftM": 2.0,
+      "legalReference": "§ 21.02 Nr. 1.1.3",
+      "legalMaxVesselBeamM": 9.0,
+      "officialObjects": [
+        {
+          "layer": "DEPARE",
+          "LNAM": "1F3068B5798100AA",
+          "areaInSelectedSurfaceM2": 11255.96062756871,
+          "lineInSelectedSurfaceM": null,
+          "DRVAL1": 0.0,
+          "DRVAL2": 2.0,
+          "QUASOU": [
+            "10"
+          ],
+          "SORDAT": null,
+          "SORIND": null
+        },
+        {
+          "layer": "wtwaxs",
+          "LNAM": "1F3068B579810014",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 267.34260375093305,
+          "OBJNAM": "Spree-Oder-Wasserstrasse",
+          "catccl": [
+            "5"
+          ]
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B5798300DC",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 39.800064204350534,
+          "wtwdis": 16.4,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B5798300DD",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 40.16143987530797,
+          "wtwdis": 16.5,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B5798300DE",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 37.13932836618923,
+          "wtwdis": 16.6,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B5798300DF",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 0.0,
+          "wtwdis": 16.7,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "bridge",
+          "LNAM": "1F3068B57985000E",
+          "areaInSelectedSurfaceM2": 870.0927801728195,
+          "lineInSelectedSurfaceM": null,
+          "OBJNAM": "Eisenbahnbruecke Museumsinsel",
+          "HORCLR": 12.5
+        }
+      ]
+    },
+    {
+      "reach": "Landwehrkanal an der Potsdamer Brücke",
+      "cell": "1W7LWK01.000",
+      "cellSha256": "e89836b7c8a44806fadea542b5bdac78c9fa030882d93880ef57b3d2aec436b2",
+      "officialArchiveUrl": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW103_2025-09-01_1_10",
+      "officialArchiveSha256": "3cbc28395f6f2f189d0a1b10eaf997c359635ad040cf496d8d107e7360ba3126",
+      "projectedSurfaceAreaM2": 7136.718528747559,
+      "datumCodes": {
+        "horizontalDatum": 2,
+        "verticalDatum": 32,
+        "soundingDatum": 31
+      },
+      "rawFeatureCounts": {
+        "DEPARE": 5,
+        "depare": 0,
+        "DEPCNT": 0,
+        "DRGARE": 0,
+        "SOUNDG": 0,
+        "M_SDAT": 0,
+        "wtwgag": 2
+      },
+      "permissibleLoadedDraftM": 1.4,
+      "legalReference": "§ 21.02 Nr. 1.1.10",
+      "legalMaxVesselBeamM": 7.0,
+      "officialObjects": [
+        {
+          "layer": "DEPARE",
+          "LNAM": "1F3068B575420012",
+          "areaInSelectedSurfaceM2": 6982.21854329902,
+          "lineInSelectedSurfaceM": null,
+          "DRVAL1": 0.0,
+          "DRVAL2": 1.4,
+          "QUASOU": [
+            "10"
+          ],
+          "SORDAT": null,
+          "SORIND": null
+        },
+        {
+          "layer": "wtwaxs",
+          "LNAM": "1F3068B575410092",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 306.13611369529343,
+          "OBJNAM": "Landwehrkanal",
+          "catccl": [
+            "2"
+          ]
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B575430091",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 23.51144665901878,
+          "wtwdis": 4.0,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B575430092",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 20.5753367639147,
+          "wtwdis": 4.1,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "wtwprf",
+          "LNAM": "1F3068B575430093",
+          "areaInSelectedSurfaceM2": null,
+          "lineInSelectedSurfaceM": 23.389501677388065,
+          "wtwdis": 4.2,
+          "HEIGHT": null,
+          "verdat": null
+        },
+        {
+          "layer": "bridge",
+          "LNAM": "1F3068B575440033",
+          "areaInSelectedSurfaceM2": 857.9800681382524,
+          "lineInSelectedSurfaceM": null,
+          "OBJNAM": "Potsdamer Bruecke",
+          "HORCLR": 14.0
+        }
+      ]
+    }
+  ],
+  "interpolatedCandidate": {
+    "path": "DataSources/monbijou-interpolated-bed-fixture.json",
+    "sha256": "dd1cbbeaf15ccace3b5c7e49818423537588d9f7b40dea6dd0cf2b58984f93e5",
+    "site": "spree_monbijou_0253_0240",
+    "meshTriangles": 18,
+    "meshVertices": 17,
+    "matchedBoundaryEdges": 14,
+    "pairedInternalEdges": 20,
+    "exactBoundary": true,
+    "areaOutsideSourceM2": 0.0,
+    "modeledAtLeast150CmAreaM2": 880.8792412131677,
+    "baselineAtLeast150CmAreaM2": 0.0,
+    "scope": "One authored and unplaced test mesh.",
+    "boundaryReference": "official shoreline-derived source water mesh"
+  },
+  "decoderScope": "The installed GDAL schema lacks Inland attribute 17103 (waterway distance units) and omits some optional wtwdis values on other feature classes. Raw feature class 17067 is waterway gauge. The local charts and candidate do not depend on omitted fields."
+}

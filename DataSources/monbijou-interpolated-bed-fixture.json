@@ -1,0 +1,206 @@
+{
+  "format": "riffy-berlin-interpolated-bed-fixture-1",
+  "scope": "Source only. Potential bed under a separately proposed terrain cut. No measured elevations, WRP edits, engine placement or swimming claim.",
+  "coordinates": "EPSG:25833 easting, m NHN elevation, EPSG:25833 northing",
+  "sourceTile": "berlin_water_spree_monbijou_0253_0240",
+  "surfaceManifestSha256": "87361bc91e2dfd1421d6ca1dd981d20ce8a814cc04888227fd20ce6dd017cb4a",
+  "surfaceMeshSha256": "a9d3012833bc2d1efd4b34854aace9982b4bbfc89b0ca83b1c4a87ea0fb09f3b",
+  "sourceAttribution": "Wasserstra\u00dfen- und Schifffahrtsverwaltung des Bundes, IENC Spree-Oder-Wasserstra\u00dfe, 2025-09-01. Georeferenced and used as reference for an interpolated DayZ design.",
+  "sourceUseTerms": "https://www.gesetze-im-internet.de/geonutzv/BJNR054700013.html",
+  "chartCellSha256": "a1070d736733342a50492ada71b047a125743610daa9e7255fc9535f2b2e0f69",
+  "chartDepthAreaLnam": "1F3068B5798100AA",
+  "chartAxisLnam": "1F3068B579810014",
+  "stageMNHN": 30.791,
+  "designCoreWidthM": 9.0,
+  "designDepthRangeM": [
+    0.0,
+    2.0
+  ],
+  "designMethod": "Use the official chart axis with a 9 m design width based on the legal vessel maximum. Apply 2.0 m at the core as a design value. Interpolate linearly in triangles between the core and the independently mapped banks. The area chart and legal draft constrain the choice of design depth only.",
+  "waterAreaM2": 2069.279136657715,
+  "designCoreAreaM2": 472.9288754377203,
+  "modeledAtLeast150CmAreaM2": 880.8792412131677,
+  "floorplanMismatchAreaM2": 0.0,
+  "boundaryMaxShiftM": 0.0,
+  "unchangedShoreVertices": 10,
+  "bridgeDistanceM": 52.45434111114174,
+  "verticesEnhn": [
+    [
+      391085.0,
+      30.791,
+      5820318.90625
+    ],
+    [
+      391085.0,
+      28.791,
+      5820334.403510873
+    ],
+    [
+      391085.0,
+      28.791,
+      5820343.584053365
+    ],
+    [
+      391085.0,
+      30.791,
+      5820359.3671875
+    ],
+    [
+      391098.1875,
+      30.791,
+      5820316.03125
+    ],
+    [
+      391102.0118954183,
+      28.791,
+      5820330.978962314
+    ],
+    [
+      391103.9329142737,
+      28.791,
+      5820339.772797611
+    ],
+    [
+      391104.2205258927,
+      28.791,
+      5820339.705004034
+    ],
+    [
+      391106.47265625,
+      30.791,
+      5820354.9609375
+    ],
+    [
+      391114.55859375,
+      30.791,
+      5820353.21875
+    ],
+    [
+      391123.01171875,
+      30.791,
+      5820351.453125
+    ],
+    [
+      391133.0546875,
+      30.791,
+      5820308.640625
+    ],
+    [
+      391133.796875,
+      30.791,
+      5820309.359375
+    ],
+    [
+      391136.0,
+      30.791,
+      5820308.86328125
+    ],
+    [
+      391136.0,
+      28.791,
+      5820321.7797989175
+    ],
+    [
+      391136.0,
+      28.791,
+      5820331.103624858
+    ],
+    [
+      391136.0,
+      30.791,
+      5820348.52734375
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      4,
+      5
+    ],
+    [
+      0,
+      5,
+      1
+    ],
+    [
+      1,
+      5,
+      6
+    ],
+    [
+      1,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      8
+    ],
+    [
+      2,
+      8,
+      3
+    ],
+    [
+      4,
+      11,
+      14
+    ],
+    [
+      4,
+      14,
+      5
+    ],
+    [
+      5,
+      7,
+      6
+    ],
+    [
+      5,
+      14,
+      15
+    ],
+    [
+      5,
+      15,
+      7
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      7,
+      9,
+      8
+    ],
+    [
+      7,
+      10,
+      9
+    ],
+    [
+      7,
+      15,
+      10
+    ],
+    [
+      10,
+      15,
+      16
+    ],
+    [
+      11,
+      12,
+      14
+    ],
+    [
+      12,
+      13,
+      14
+    ]
+  ]
+}
