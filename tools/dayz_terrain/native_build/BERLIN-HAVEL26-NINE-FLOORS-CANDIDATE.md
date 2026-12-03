@@ -71,6 +71,8 @@ nice -n 16 ionice -c3 "$geo" -B "$code/package_havel26_nine_floor_diagnostic.py"
 
 Das lokale Diagnosepaket liegt unter `diagnostic-output/package/release/@BerlinFull`. Der zugehörige Beleg liegt unter `diagnostic-output/offline-diagnostic-package-proof.json`.
 
+Beide getrennten Durchläufe haben den Windows-Exitmarker 0 und Proton-Status 247 aufgezeichnet. Ihre unterschiedlichen WRP-Dateien liefern dieselben 16.777.216 Höhenwerte, 1.048.576 Materialzellen, 731 geordneten Geländematerialien, 300.829 Platzierungen und 13.011 Modellpfade wie die editierbare Eingabe. Die Paketstufe hat 27 Archive mit ihren Signaturen verifiziert und 13.004 eigene Modelle im Paket abgeglichen. Der Straßen- und Infrastruktureinbau, der native Spieltest und die Freigabe stehen aus. [Paketbeleg](proofs/berlin-havel26-nine-floor-signed-diagnostic-package.json) · [Archivprüfsummen](proofs/berlin-havel26-nine-floor-signed-diagnostic-catalog.json)
+
 ## Unabhängige Reserve nach Proton-Status 247
 
 Für die Reserve bleiben der primäre Ausgabeordner und seine Belege erhalten. Der andere Durchlauf bekommt dieselben verifizierten Eingaben in separaten Dateien und den sauberen Proton-Prefix aus dem ursprünglichen Seed. Der Prüfer liest alle 14.235 Hashes erneut und bestätigt exakt dieselbe normalisierte Eingabeliste. Die signierten Kacheln und das Terrain bleiben über ihre Prüfbelege gebunden. Die Vorbereitung führt keinen Compiler aus. [Prüfbeleg der unabhängigen Reserve](proofs/berlin-havel26-nine-floor-recovery-input.json)

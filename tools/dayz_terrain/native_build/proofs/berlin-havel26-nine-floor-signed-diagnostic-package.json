@@ -1,0 +1,20 @@
+{
+  "bakedWrpSha256": "a0bc6403a2c36bfb9ba5f0fd227ba511b8e80682fb2e3c56eda721d05aab2981",
+  "diagnosticOnly": true,
+  "editableWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "format": "berlin-havel26-nine-floors-offline-diagnostic-package-1",
+  "independentPackageReadbackSha256": "e4e7b893b700fa6bd917a5bc0e66ef1d239aadd54f22c5ff157a7c626001c2e3",
+  "independentReservePhysicalReadbackLogSha256": "99ecb6c9a7bf7d103848b955cb7f14996cfe2c76c68a44473cd17dfea14e4e03",
+  "independentReserveReadyProofSha256": "7d966cfe6b09da0ede5b93612951f37d35955988db3fafd666cc1a7049ae4e6c",
+  "nativeCompilerLaunchedByThisTool": false,
+  "nativeGameRun": false,
+  "nativePhysicalReadbackLogSha256": "e4e7b893b700fa6bd917a5bc0e66ef1d239aadd54f22c5ff157a7c626001c2e3",
+  "packageProofSha256": "5c8d3bbacc082aa21dfecd7a155e3c448567231e7d3bddbe14aa8c3b37d977d0",
+  "previousCompilerReceiptSha256": "09c1e86fab285454f30bb6b5584902b80d5041ba8d72aa223f6c58d0f42ca6af",
+  "releaseApproval": false,
+  "streetAndInfrastructureIntegrationPending": true,
+  "verifiedBuildingArchives": 26,
+  "verifiedCombinedCandidateProofSha256": "378ffd41e3b6a9199b5899e5377e214910f835ab4872660d5b1e89ded480d477",
+  "verifiedNativeModelCount": 13004,
+  "verifiedSignedArchives": 27
+}
