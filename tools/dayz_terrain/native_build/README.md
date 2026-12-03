@@ -91,6 +91,22 @@ python3 "$native/package_reviewed_city_world.py" "$ENTRANCE_COMPILER" "$REVIEWED
 
 Mit `loot-source-batches` erzeugt der Importer aus `official-selected-placements.json` die Prüfpunkte für den späteren nativen Loot-Test. Die Punkte werden erst nach diesem Test als neue Central-Economy-Gruppen übernommen.
 
+Für die vermessene Ostzufahrt der Heerstraße kann `stage_measured_road_append.py` die beiden Platzierungen in einer isolierten editierbaren WRP vorbereiten. Der Lauf prüft die Roadway-Fläche gegen die Ausdehnungen aller vorhandenen Modelle im referenzierten Weltstand. Die Binarisierung muss für beide Modelle den Mittelpunkt `[0, 0, 0]` und die zuvor geprüften Roadway-Flächen bestätigen.
+
+```bash
+"$GEO_PYTHON" "$native/stage_measured_road_append.py" --base "$ENTRANCE_COMPILER" \
+  --surveyed "$REVIEWED_COMPILER" --extents "$MODEL_EXTENTS/proof.json" \
+  --review "$HEERSTRASSE_SURVEY" --importer "$CITY_IMPORTER" --output "$ROAD_EDITABLE_WORLD"
+```
+
+Wenn `verify_road_odol` den Compilerlauf vollständig geprüft hat, vergleicht `verify_measured_road_append.py` die editierbare WRP mit einer zweiten Platzierung anhand der nativen ODOL-Dateien. Der Nachweis erfordert bytegleiche WRP-Ausgaben.
+
+```bash
+python3 "$native/verify_measured_road_append.py" --base "$ENTRANCE_COMPILER" \
+  --draft "$ROAD_EDITABLE_WORLD" --authored "$HEERSTRASSE_SURVEY" --build "$ROAD_BUILD" \
+  --native-proof "$ROAD_PROOF" --importer "$CITY_IMPORTER" --output "$ROAD_REPLAY_PROOF"
+```
+
 Die Missionsvorbereitung prüft die Lootgruppen gegen beide editierbaren WRP-Dateien. Sie entfernt genau die Gruppen bestätigter ersetzter Standardobjekte. Mit `--retain-object` geprüfte Türen oder Fahrzeugunterlagen behalten ihre exakten Weltobjekt-Datensätze. Die Startdatei erhält die Prüfsumme des neuen Terrain-PBOs, sobald dessen nativer Build und Signierung abgeschlossen sind.
 
 ```bash
@@ -129,6 +145,14 @@ py -3 .\NativeBuild\build_berlin.py stage --terrain .\TerrainBuilder --work-driv
 Der Helfer prüft P3D, Texturen, Kartenrahmen, absolute Position und Template-Zuordnung für jedes Paket. Die Modelle landen gemeinsam in `P:\riffy\berlinfull\models\bridge`. Gleichnamige Texturen werden einmal übernommen, wenn ihre Prüfsummen übereinstimmen. Jedes Brückenmodell benötigt einen eigenen Dateinamen. Beim Packen prüft der Helfer die Modelle und Texturen aller Brücken im PBO. [Monbijoubrücke und Prüfung](../native_bridge/README.md)
 
 Wähle die beiden Bilder aus derselben Variante. Das Luftbildpaket mit 16.384 × 16.384 Pixeln entspricht 3 m/Pixel. Das Paket mit 8192 × 8192 Pixeln entspricht 6 m/Pixel und eignet sich als Ausweichoption, wenn Terrain Builder beim größeren Paar an die Speichergrenze kommt. Prüfe mit der aktuellen DayZ-Tools-Version die Randkacheln, Übergänge und generierten Layer. [DayZ-Patchnotes zu Terrain Builder](https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes)
+
+Für ein bereits natives lokales Testpaket kann `package_terrain_satellite_overlay.py` verifizierte DXT1-Stage0-Texturen übernehmen. Der Helfer verlangt die ursprünglichen PAA-Prüfsummen und die zugehörigen Masken und Materialien im kompilierten Weltstand. Er packt nur das Terrain-PBO neu. Die native WRP und die übrigen signierten Archive bleiben bytegleich. Die Ansicht in DayZ bleibt Teil der Spielabnahme.
+
+```bash
+python3 "$native/package_terrain_satellite_overlay.py" --parent "$LOCAL_TEST_PACKAGE" \
+  --overlay "$VERIFIED_NATIVE_LAYER_OVERLAY" --dayzmake "$DAYZMAKE" \
+  --private-key "$PRIVATE_KEY" --public-key "$PUBLIC_KEY" --output "$SATELLITE_TEST_PACKAGE"
+```
 
 ### Mapframe und WRP
 
