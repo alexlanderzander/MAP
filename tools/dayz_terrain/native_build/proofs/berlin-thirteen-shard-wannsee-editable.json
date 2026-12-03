@@ -1,0 +1,47 @@
+{
+  "addedCityObjectsVerified": 1573,
+  "addedWannseeExactRoadwayFaces": 28178,
+  "addedWannseeRoadModelsVerified": 194,
+  "additionalSharedCityCompilerProof": {
+    "archivesSha256": {
+      "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+      "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+      "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+      "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64"
+    },
+    "cityModelIndexSha256": "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "exactPboMembersVerified": 1577,
+    "format": "berlin-signed-city-shards-1",
+    "physicsReadbackSha256": {
+      "lod2_372_5809": "f4015861004867340f963427ac051e26dbf5335a5e8c6da04eaa5bd807818c92",
+      "lod2_372_5810": "16612df5df608edf1255b08806227234b58eeab6ffb35a11f173a4ff628b844d",
+      "lod2_372_5811": "094867378388c62e472e56c4290992476403ed89cd8f5802c7567a1124e62fcb",
+      "lod2_372_5812": "aeacf381c281b4149fdffe32188ee1181efb8cf000d5ff2021c0fa93f3060537"
+    },
+    "signatureVerifiedWithFixtureKey": true,
+    "verifiedNativeModelCount": 1573
+  },
+  "customModelPathCount": 3293,
+  "editableObjectCount": 291159,
+  "editableWrpSha256": "a17fa3393d1e1e73945114711363b73620816a1a2730c3a74e5e0a653f257411",
+  "format": "berlin-thirteen-shard-wannsee-editable-world-1",
+  "maxAdditionalCityPlacementErrorM": 0.0009687499987194315,
+  "modelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d"
+  ],
+  "nativeWannseeCompilerInputSha256": "17ae1eb7a50a81591da862dc8f635f947509b0e536d37dad19d7c1a3f6199647",
+  "nativeWannseeCompilerOutputSha256": "09cabbb0a78b2d7e8f2f2a3e70d716585b9267511327745a644952779cd970ef",
+  "nativeWannseeMlodSourceSha256": "8dc9294d69ab69bdc60161f7ea229378273994ca661d3937a2890971da1ae01b",
+  "preservedTerrainAndMaterialPrefixSha256": "3b2f3cdfe933613d93fd3613de044efe3a01d1592da1d379fe859f532809e3b4",
+  "removedAdditionalProxyObjects": 210,
+  "resourcedCityModels": 2966,
+  "retainedOtherObjectAnchorsInsideAddedFootprints": 0,
+  "scope": "editable world, native building and road model proofs",
+  "sourceWrpSha256": "853b29ed7c88647d73266e3e7db2dec24bb6de8fe54ea379700f70b873471da0",
+  "surveyedRoadModels": 286,
+  "verifiedAdditionalCityPlacementsSha256": "8803ed77e6d2ff4252e909f9a25d91d7e868b3db276bf88dc4e5afe19e11fea1",
+  "verifiedAdditionalRoadModelsSha256": "bf44c60ab25e5bb1b3b4c73c59775e80c47ffe71f10af457def4d3226bae178a",
+  "worldModelsSha256": "b5e65ff8864cc2c2e7d2ae7353b3e91f12da831ce076fa50f6a3bec4954c96cb"
+}
