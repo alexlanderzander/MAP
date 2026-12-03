@@ -1,0 +1,242 @@
+{
+  "format": "riffy-wannsee-adjacent-static-surface-candidate-v1",
+  "scope": "Offline geometry and surveyed depth only. No terrain edit, WRP placement, native compilation or swimming test.",
+  "sourceSha256": {
+    "official": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+    "bathymetry": "e26299338c9bcf3d3b9f52b248598a908b0d73441020dbbb41f36c4c55c2048a",
+    "terrain": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+    "pilot_proof": "af7df900481a91ffc6fb444549ca16540d8e911e2fc916cd9b76a347a96fc7b1",
+    "stages": "a61a5e21e524f00b114aff71c19f07e14aa148afaf3ce925d45167756b7b0e3c"
+  },
+  "officialOutline": "e_gew_gewaesser_fl.050",
+  "crs": "EPSG:25833",
+  "levelMNHN": 29.41,
+  "levelStation": "Pfaueninsel 5803500",
+  "levelPeriod": "2011–2020 mean water level",
+  "referenceWindowWidthM": 96.0,
+  "windowBoundsUtm": [
+    375308.27450340183,
+    5810139.079366442,
+    375832.9206335582,
+    5810340.121333168
+  ],
+  "distancePilotCenterToOfficialBankM": 419.9578520634228,
+  "minimumCandidateDistanceToOfficialBankM": 0.05869852888688493,
+  "nearestOfficialBankUtm": [
+    375365.19513696,
+    5810283.20069961
+  ],
+  "officialBankLengthInWindowM": 107.5839607944143,
+  "existingPilotAreaM2": 2704.0,
+  "officialWaterInWindowM2": 45966.077345530626,
+  "surveyedWaterInWindowM2": 45044.39039231138,
+  "surveyedPositiveDepthBands": [
+    {
+      "id": "morphologie_gewaesser_pol.40618",
+      "minimumDepthM": 6.5,
+      "contributingAreaM2": 12579.78863872464
+    },
+    {
+      "id": "morphologie_gewaesser_pol.40738",
+      "minimumDepthM": 7.0,
+      "contributingAreaM2": 1236.8082442544985
+    },
+    {
+      "id": "morphologie_gewaesser_pol.40896",
+      "minimumDepthM": 0.5,
+      "contributingAreaM2": 1612.0359301367
+    },
+    {
+      "id": "morphologie_gewaesser_pol.40924",
+      "minimumDepthM": 1.0,
+      "contributingAreaM2": 1418.2018916355196
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41032",
+      "minimumDepthM": 2.0,
+      "contributingAreaM2": 703.5445752387544
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41070",
+      "minimumDepthM": 2.5,
+      "contributingAreaM2": 603.9814540585518
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41139",
+      "minimumDepthM": 3.0,
+      "contributingAreaM2": 571.689532198356
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41144",
+      "minimumDepthM": 3.5,
+      "contributingAreaM2": 672.8795603730515
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41193",
+      "minimumDepthM": 4.0,
+      "contributingAreaM2": 800.1459868174793
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41285",
+      "minimumDepthM": 4.5,
+      "contributingAreaM2": 1110.9454969163478
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41389",
+      "minimumDepthM": 1.5,
+      "contributingAreaM2": 1040.5412461094184
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41418",
+      "minimumDepthM": 5.0,
+      "contributingAreaM2": 3068.613648631236
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41527",
+      "minimumDepthM": 5.5,
+      "contributingAreaM2": 9464.223293131667
+    },
+    {
+      "id": "morphologie_gewaesser_pol.41551",
+      "minimumDepthM": 6.0,
+      "contributingAreaM2": 10160.990894085175
+    }
+  ],
+  "bandOverlapM2": 1.4551915228366852e-11,
+  "officialWaterWithoutPositiveDepthSurveyM2": 921.6869531350479,
+  "inwardQuantizationMarginM": 0.0078125,
+  "candidateOmittedFromSurveyByInwardQuantizationM2": 9.320011146839533,
+  "comparisonOfAdditionalSurfaceM2": {
+    "stock": 37898.25,
+    "customToFillStockResidue": 4432.893653869629,
+    "hybrid": 42331.14365386963,
+    "stockShareOfHybridPercent": 89.52805600974024
+  },
+  "stockScales": {
+    "6.5": {
+      "count": 109,
+      "geometricAreaM2": 4605.25,
+      "unchangedBedAreaM2": 4472.612750731569,
+      "fullySupportedOnUnchangedBed": 104
+    },
+    "13.0": {
+      "count": 53,
+      "geometricAreaM2": 8957.0,
+      "unchangedBedAreaM2": 8955.90762665157,
+      "fullySupportedOnUnchangedBed": 52
+    },
+    "26.0": {
+      "count": 20,
+      "geometricAreaM2": 13520.0,
+      "unchangedBedAreaM2": 13520.0,
+      "fullySupportedOnUnchangedBed": 20
+    },
+    "52.0": {
+      "count": 4,
+      "geometricAreaM2": 10816.0,
+      "unchangedBedAreaM2": 10816.0,
+      "fullySupportedOnUnchangedBed": 4
+    }
+  },
+  "maxStockOriginAxisErrorAfterFloat32M": 0.0004687309265136719,
+  "coarserStockAlternative": {
+    "minimumStockWidthM": 26.0,
+    "stockCount": 24,
+    "stockAreaM2": 24336.0,
+    "customAreaM2": 17995.14365386963,
+    "customMeshes": 13,
+    "customTriangles": 147,
+    "customNeighborSeamsChecked": 15,
+    "totalGeometricDifferenceM2": 0.0
+  },
+  "officialBankCoverageByNominalSurfaceWithinDistanceM": {
+    "0.25": {
+      "stockOnlyNearBankLengthM": 0.0,
+      "hybridNearBankLengthM": 10.227545546356035
+    },
+    "1.0": {
+      "stockOnlyNearBankLengthM": 0.0,
+      "hybridNearBankLengthM": 17.817357412071512
+    },
+    "3.0": {
+      "stockOnlyNearBankLengthM": 0.0,
+      "hybridNearBankLengthM": 23.706132502208987
+    },
+    "6.5": {
+      "stockOnlyNearBankLengthM": 18.742749423782634,
+      "hybridNearBankLengthM": 35.04483603149782
+    },
+    "12.0": {
+      "stockOnlyNearBankLengthM": 66.13338354895997,
+      "hybridNearBankLengthM": 74.14800053023917
+    }
+  },
+  "pilotConnectedWaterColumn": {
+    "0.05": {
+      "componentCount": 1,
+      "pilotConnectedAreaM2IncludingPilot": 44726.316521450746,
+      "pilotConnectedMinimumDistanceToOfficialBankM": 3.025029133770938
+    },
+    "1.5": {
+      "componentCount": 1,
+      "pilotConnectedAreaM2IncludingPilot": 41310.0102055793,
+      "pilotConnectedMinimumDistanceToOfficialBankM": 38.77001204784028
+    }
+  },
+  "unchangedTerrainColumnThresholdM": 0.05,
+  "unchangedTerrainDeepReferenceM": 1.5,
+  "unchangedTerrainSupportM2": {
+    "pilot": {
+      "minimumColumn": 2704.0,
+      "deepReference": 2704.0
+    },
+    "stockExtension": {
+      "minimumColumn": 37764.520377383036,
+      "deepReference": 34965.62529663143
+    },
+    "customExtension": {
+      "minimumColumn": 4257.771881103516,
+      "deepReference": 3640.383964538574
+    },
+    "hybridExtension": {
+      "minimumColumn": 42022.31652145072,
+      "deepReference": 38606.01020557931
+    }
+  },
+  "seams": {
+    "stockToExistingPilotNominalBoundaryM": 208.0,
+    "customToStockNominalBoundaryM": 1339.0,
+    "customNeighborSeamsChecked": 15,
+    "customMeshes": 13,
+    "customTriangles": 283,
+    "customTriangulationAreaDifferenceM2": 0.0,
+    "spillOutsideOfficialShoreM2": 0.0
+  },
+  "windowsPilotGate": "pending",
+  "geometrySha256": "245a3a7ac4b1a1a4357ad72ce18250955d9e0dc1662f4a9a876d9215f7dcad7a",
+  "customSourceSha256": "d1b917b81be98f751e381af0914c6382284be8912c04ccc2becd717b58a95411",
+  "coarserCustomSourceSha256": "13ec95aaf64ccd66378a64b0677c1d2e3d51e1f390c35386b9366333ed0c6281",
+  "offlineVerification": {
+    "plannerSha256": "adadec729329a9d8b3d1be4ba8568639a7ee3e67c678bf83da0aee6f65cbfa6d",
+    "generatedProofSha256": "efc9ab9d48481e5ffc7d38403a0ce5cfe12b77156fcbd9d69e6b99729eca225f",
+    "freshRepetitionMatchedAllFilesByteForByte": true,
+    "independentGeometryReadbackSha256": "dc1a7a4addec3f117cb14e5b0904230b966d51e74b05d029c8cf81908aefabaa",
+    "independentGeometryReadback": {
+      "custom-surface-source.json": {
+        "triangles": 283,
+        "combinedNominalAreaM2": 45035.14365386963,
+        "positiveAreaOverlapWithStockM2": 0.0,
+        "positiveAreaSpillM2": 0.0,
+        "customWorldPointsExactlyRepresentableF32": true
+      },
+      "coarser-custom-surface-source.json": {
+        "triangles": 147,
+        "combinedNominalAreaM2": 45035.14365386963,
+        "positiveAreaOverlapWithStockM2": 0.0,
+        "positiveAreaSpillM2": 0.0,
+        "customWorldPointsExactlyRepresentableF32": true
+      }
+    },
+    "wrongTerrainResult": "ValueError: The exact Havel-25 terrain and Berlin-wide official shoreline snapshot are required"
+  }
+}
