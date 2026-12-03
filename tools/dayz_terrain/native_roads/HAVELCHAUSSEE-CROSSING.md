@@ -1,0 +1,35 @@
+# AVUS und Eisenbahn am Kronprinzessinnenweg nahe Havelchaussee
+
+Der Kronprinzessinnenweg führt auf dem Detailnetz-Abschnitt `49711` in Verkehrsebene −2 unter der AVUS und der parallelen Bahntrasse hindurch. Die Havelchaussee trifft diesen Weg rund 46 m nordwestlich der registrierten Bauwerksmitte. Der Berliner Bauwerksbestand führt die AVUS-Teilbauwerke unter `3545064 1` bis `3545064 5`. Die beiden ALKIS-Umrisse haben 227,90 m² und 184,39 m² Grundfläche. Die Luftaufnahme TrueDOP 2025 bestätigt die Lage der getrennten Trassen und der Wegmündungen. [Berliner Bauwerksbestand](https://pardok.parlament-berlin.de/starweb/adis/citat/VT/18/SchrAnfr/s18-16492.pdf#page=6) · [Detailnetz, ALKIS, Straßenbefahrung und Luftaufnahme](proofs/havelchaussee-sources/sources.json)
+
+Das bisherige Geländeraster ragt bis zu 3,70 m in die untere Wegefläche. In der früheren AVUS-Geländeprobe erreichte die Längsneigung 18,40 %. Das amtliche 1-m-Oberflächenmodell setzt die AVUS an der Brücke auf etwa 46,3–46,6 m NHN. Die freien Messpunkte an den unteren Portalen liegen etwa auf 41,9–43,8 m NHN. Zwischen sichtbaren Portalpunkten verwendet das Modell stetige Höhenverläufe. Der A115- und der Bahnkörper folgen den ALKIS-Flächen und den amtlich erfassten Widerlagern. Der Grundriss des unteren Weges stammt aus der Straßenbefahrung. Die Prüfspuren gehen von der gemessenen Wegmitte aus. [Bisherige AVUS-Geländeprobe](proofs/berlin-avus-road-corridor.json) · [Messgrundlage und Quellengeometrie](proofs/berlin-avus-havelchaussee-crossing.json)
+
+Die drei MLODs enthalten 1.604 Roadway-Dreiecke und 1.050 geschlossene Kollisionskörper. Der unabhängige Rücklesetest verifiziert 7.082 Punkte zwischen Roadway und dem vorgeschlagenen Terrain. Der kleinste Abstand beträgt 25,05 mm. Die Widerlager überdecken den unteren Weg in der Draufsicht mit 0 m². Die A115-Längsneigung ist in den sechs geprüften Spuren höchstens 4,09 %. Auf den drei Prüfspuren des unteren Weges sind es höchstens 13,56 %. [MLOD-Rücklesetest](proofs/berlin-avus-havelchaussee-mlod-readback.json) · [Messreihen](proofs/berlin-avus-havelchaussee-crossing.json)
+
+Die modellierte lichte Höhe beträgt mindestens 2,68 m unter der AVUS und 3,27 m unter der Bahnbrücke. Die Plattendicken von 0,73 und 0,75 m sind Modellannahmen. Amtliche Messungen der tatsächlichen Unterkanten liegen in den genutzten Datensätzen nicht vor. Das Bahnmodell enthält den Brückenkörper mit Widerlagern. Die Gleise und die Eignung für einzelne Fahrzeugklassen in DayZ bleiben offen. [Höhenprofile und lichte Höhe](proofs/berlin-avus-havelchaussee-crossing.json)
+
+## Gelände und Straßenanschlüsse
+
+Der Patch senkt 28 Stützpunkte im Straßenblock `r0016-c0010` um bis zu 4,81 m. Er ist mit der Ausgangs-WRP gebunden. Die dort vorhandenen 73 Änderungen am Hüttenweg und Fischerhüttenweg bleiben bytegleich. In der geprüften Ausgangs-WRP braucht kein bestehender Objektanker mehr als 5 mm Höhenkorrektur im betroffenen Bereich. Spätere Weltstände müssen den lokalen Terrainbereich und ihre zusätzlichen Anker erneut prüfen. [Höhenpatch](proofs/berlin-avus-havelchaussee-height-patch.json) · [Rücklesetest](proofs/berlin-avus-havelchaussee-mlod-readback.json)
+
+Die Quellmodelle treffen an den gemessenen Nähten die bisherigen Straßenhöhen. Ein gewöhnlicher Neuaufbau benachbarter Straßen auf dem abgesenkten Gelände kann am unteren westlichen Anschluss jedoch bis zu 74,32 cm und an der südwestlichen A115-Zufahrt bis zu 16,26 cm Höhenunterschied erzeugen. Beim Einbau müssen die Straßen an ihren exakten vorhandenen Anschlussprofilen bleiben und in kurzen Anschlussmodellen zum geänderten Boden übergehen. Die Objektdateien, Aussparungen der alten Straßenmodelle und der Höhenpatch werden dann gemeinsam übernommen. Der Kandidat enthält die überprüften MLOD-Quellen und die lokale Höhenänderung. Der Einbau ins WRP, die Native-Kompilierung und der Fahrtest stehen aus. [Nähte vor und nach Höhenpatch](proofs/berlin-avus-havelchaussee-crossing.json)
+
+## Quellenbau reproduzieren
+
+`$SURVEY` ist `proofs/havelchaussee-sources/`. `DGM1` und `BDOM` sind die beiden im Quellenmanifest angegebenen Archive. `EDITABLE_WRP` bezeichnet den geprüften Fischerhüttenweg-Weltstand aus `berlin-avus-fischerhuettenweg-world.json`. `$OUT` ist ein neuer Ordner. Der letzte Schritt liest die tatsächlich exportierten MLOD-Roadway-Flächen und vergleicht sie mit der amtlichen Geometrie und den betroffenen Höhenzellen.
+
+```bash
+ROAD=tools/dayz_terrain/native_roads
+BUILD=tools/dayz_terrain/native_build
+python "$ROAD/prepare_havelchaussee_crossing.py" \
+  --survey "$SURVEY" --terrain "$EDITABLE_WRP" \
+  --dgm1 "$DGM1" --bdom "$BDOM" --out "$OUT"
+for layer in highway lower railway; do
+  export-bridge-mlod "$OUT/$layer-geometry.json" "$OUT/$layer-mlod"
+done
+PYTHONPATH="$ROAD" python "$BUILD/verify_havelchaussee_crossing.py" \
+  --candidate "$OUT" --terrain "$EDITABLE_WRP" --structures "$SURVEY/bauwerkeflaechen.json" \
+  --prior-patch "$ROAD/proofs/berlin-avus-huettenweg-height-patch.json" \
+  --prior-patch "$ROAD/proofs/berlin-avus-fischerhuettenweg-height-patch.json" \
+  --out "$OUT/independent-proof.json"
+```

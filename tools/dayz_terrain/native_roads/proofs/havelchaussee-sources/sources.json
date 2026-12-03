@@ -1,0 +1,43 @@
+{
+  "datasets": {
+    "bauwerkeflaechen.json": {
+      "numberMatched": 10,
+      "sha256": "36c1c882d58e0bc1b9fc46259a0fb8a60d27eddf92acb9a91a1c04d303ad07a3",
+      "timestamp": "2026-12-03T06:37:45.620Z",
+      "url": "https://gdi.berlin.de/services/wfs/alkis?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis%3Abauwerkeflaechen&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=377590%2C5811490%2C377830%2C5811710%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=8000"
+    },
+    "bauwerkelinien.json": {
+      "numberMatched": 66,
+      "sha256": "127efa124cdc0fed81d05c56e8de40c2bff629919c984f9b1a64ede214d717c7",
+      "timestamp": "2026-12-03T06:37:45.652Z",
+      "url": "https://gdi.berlin.de/services/wfs/alkis?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis%3Abauwerkelinien&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=377590%2C5811490%2C377830%2C5811710%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=8000"
+    },
+    "cm_fahrbahn.json": {
+      "numberMatched": 9,
+      "sha256": "6c847d011810b858f3b1a28cd70a75d62d6a7d8beebd0f6d0b6bb796bf0825e4",
+      "timestamp": "2026-12-03T06:37:45.636Z",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Acm_fahrbahn&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=377590%2C5811490%2C377830%2C5811710%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=8000"
+    },
+    "detailnetz.json": {
+      "numberMatched": 9,
+      "sha256": "0d5bd5369ac6b18056d75645d3d1dddebf59aa908de822575634fe682f396ad4",
+      "timestamp": "2026-12-03T06:37:45.620Z",
+      "url": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ac_strassenabschnitte&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=377590%2C5811490%2C377830%2C5811710%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=8000"
+    }
+  },
+  "rasterArchives": {
+    "bdom": "https://gdi.berlin.de/data/bdom/atom/376_5810.zip",
+    "dgm1": "https://gdi.berlin.de/data/dgm1/atom/DGM1_376_5810.zip"
+  },
+  "referenceAerialImage": {
+    "sha256": "2a5344a2a0e90b4197f87fd7c8fa96add7cd7e8a3728ab905e2e4d022b442fdf",
+    "url": "https://gdi.berlin.de/services/wms/truedop_2025_sommer?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=truedop_2025_sommer_rgb&STYLES=&CRS=EPSG:25833&BBOX=377618,5811523,377792,5811673&WIDTH=770&HEIGHT=650&FORMAT=image%2Fpng"
+  },
+  "surveyBoundingBox": [
+    377590,
+    5811490,
+    377830,
+    5811710
+  ],
+  "surveyCrs": "EPSG:25833"
+}
