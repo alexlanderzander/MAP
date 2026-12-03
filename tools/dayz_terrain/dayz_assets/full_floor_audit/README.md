@@ -36,6 +36,23 @@ systemd-run --user --wait --pipe --unit=riffy-berlin-full-room-sweep-replay \
 
 Running the last command again resumes the same plan from the sealed tile directories. `--max-new-tiles 3` limits a window to three additional tiles. The original run is stored alongside this checkout in `entry-room-census.json`, `sample-first/`, and `sweep/`.
 
+## Weitere geprüfte Kacheln
+
+`advance_entry_rooms.py` setzt die Prüfung nach einem beliebigen versiegelten Bezirksbericht fort. Der Lauf fixiert die neuen Kacheln samt Prüfsummen, prüft die offiziellen Funktionscodes im CityGML-Archiv und verarbeitet danach einzelne Kacheln. Überdachungen, Mauern und Brücken sind als Infrastruktur erfasst und bleiben außerhalb der Erdgeschossprüfung. Die geprüften Gebäudemodelle behalten Lage, amtliche Außenflächen und vorhandene Eingänge. Der zweite Lesevorgang kontrolliert Bodenkontakt, Innenraum und Lootpunkte.
+
+Im ersten Lauf bis zur 358. Quellkachel wurden auf sechs Kacheln 240 zusätzliche vollständige Erdgeschosse exportiert und als editierbare P3Ds geprüft. Die amtliche Klassifikation schloss zwölf Infrastrukturkandidaten aus. Sechs davon hätten die reine Geometrieprüfung bestanden. Der Beleg erfasst diese sechs Kacheln. Der native Welt- und Spieltest der neuen Innenräume steht aus. [Prüfbeleg](cohorts/berlin-172-358-six-tile-entry-room-audit.json)
+
+```bash
+python3 tools/dayz_terrain/dayz_assets/full_floor_audit/advance_entry_rooms.py \
+  --batch /data/CityBuildings --terrain /data/berlinfull.wrp \
+  --districts /data/berlin-districts-epsg25833.geojson \
+  --after-report tools/dayz_terrain/dayz_assets/proofs/berlin-171-tile-districts.json \
+  --lod2-cache /data/LoD2 --through-sealed-tiles 358 \
+  --output /data/berlin-entry-room-sweep --max-new-tiles 6
+```
+
+Verwende das Verzeichnis `tools/dayz_terrain/dayz_assets` im Python-Modulpfad. Weitere Aufrufe mit denselben Eingaben bestätigen die gespeicherten Kachelergebnisse und nehmen anschließend die nächsten Kacheln auf.
+
 ## Collision-component probe
 
 `collision-probe-proof.json` records a 15-case diagnostic from the 229 buildings that exceeded the 160-component limit. The sample selects three stable ID ranks from each original component band. The probe preserves the exact union on native `f32` coordinates, the height bands, the lintel and the existing cap. It merges adjacent outlines only when their original union is convex and still uses source vertices. The measured exterior and the floor/roof acceptance checks are unchanged.

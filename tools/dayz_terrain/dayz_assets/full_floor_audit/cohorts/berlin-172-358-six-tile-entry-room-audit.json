@@ -1,0 +1,164 @@
+{
+  "candidateTiles": 171,
+  "checkpointRange": [
+    172,
+    358
+  ],
+  "finished": false,
+  "format": "berlin-new-entry-room-mlod-audit-1",
+  "fullFloorsVerifiedSourceOnly": 240,
+  "officialInfrastructureExcluded": 12,
+  "outcomes": {
+    "collision_component_budget": 189,
+    "collision_ring_quantization": 5,
+    "exact_native_roadway_grade": 11,
+    "expanded_full_ground_floor": 240,
+    "surveyed_roof_evidence_incomplete": 402,
+    "surveyed_roof_headroom": 36
+  },
+  "planSha256": "43d765e2243c12e0a1cd4a9829c55294702afef40a4b59d2a6235386d5d7b0b9",
+  "scope": "First six tiles of the sealed 172–358 source expansion. No native world or playtest.",
+  "source": {
+    "districtBoundarySha256": "5a3eaeb94addd4e5275ab3fc2a272d9de950b4bda5198d94e927b6be4b10ea35",
+    "priorDistrictProofSha256": "897aa84514f26f874c87575228dbf5b028ccc6b932038b84354799680cd2a159",
+    "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+    "terrainSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0"
+  },
+  "tiles": [
+    {
+      "candidateCount": 217,
+      "exactMlodManifestSha256": "4b502fc0977bc02af054f7a9c17de9352303d164a8f8d6e74b3665a6b23ed407",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE04AL36G00000",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "replacementGeometrySha256": "1f9639762b72adcef6e29715220ee636ecf35039eea550cb5e3adc5ca07cfe71",
+      "resultSha256": "7330e40330bd41bf2161521630a3789ffde9b539801f68fef12c45a2e6f2be4c",
+      "tile": "LoD2_385_5818",
+      "verifiedModels": 56
+    },
+    {
+      "candidateCount": 190,
+      "exactMlodManifestSha256": "db7b98dfa0607f0f333bef861f7a4889a331645f60c03135530aaf12e17edff4",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE04AL24g00000",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE04YY50002bzp",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE04YY50002cek",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE04YY50002d4Q",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "replacementGeometrySha256": "86ac88fbd4323f591064dacd3f1088859950b798ff18ee2752bef5b2dbb3d201",
+      "resultSha256": "e42dfb4fe53b80c9e1ef86862284600d7272db4e14e63642f1f1be400f647505",
+      "tile": "LoD2_386_5818",
+      "verifiedModels": 37
+    },
+    {
+      "candidateCount": 130,
+      "exactMlodManifestSha256": "6cc3e7b5087386cd5d8c096843e63c6a8fdd5cb6220f08ec7ef5c02698095c67",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE04YY50002bcD",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE04YY50002cIE",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE04YY50002ckE",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE04YY50002cqI",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "replacementGeometrySha256": "9dfa77e46f9f269fb9bb5345d8a32032507e440bbb7182e54a1d7902e30e1cc9",
+      "resultSha256": "052feff9eddbd2863c7d354f72acb58d1583dc7614b1c39b3e78b7bcdeca5e67",
+      "tile": "LoD2_384_5818",
+      "verifiedModels": 34
+    },
+    {
+      "candidateCount": 124,
+      "exactMlodManifestSha256": "f96a7746d7e9a91108fcc5e03f9f540d3c2ad69cb2f8d4cb211f27d3513e023f",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE04YY50005aOc",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "replacementGeometrySha256": "c688e50dfa884fc5c47603696685b17f6b29a11cb17cb2a2426f73e71e582b3f",
+      "resultSha256": "0b79a7d644fa9095b551830a75bc15c546033a9d882450fa1300dca5bcb06bfb",
+      "tile": "LoD2_386_5817",
+      "verifiedModels": 45
+    },
+    {
+      "candidateCount": 112,
+      "exactMlodManifestSha256": "6f4233fa5b846b1f08379dca655f381dee4ff5778399bd79b17de01cccda36f7",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE04YY50005a93",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "replacementGeometrySha256": "b40b49762f67f759f63cbe4bb6c0e5d33dbb748468f3558a51b7a6b676e57cd5",
+      "resultSha256": "30c786fbfbe2ca99518360baadd1d2e813eb00bdf27b79cf09fb863d34707f8f",
+      "tile": "LoD2_385_5817",
+      "verifiedModels": 39
+    },
+    {
+      "candidateCount": 110,
+      "exactMlodManifestSha256": "09333a085ca64a3629b971ecee3d7a79f3477ba190185bd65c421f6f364bd348",
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE04YY50002cQ2",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "replacementGeometrySha256": "0ae16a56ced2996f7442187a285d7b889c477d67d27cc5735d31b025296c3753",
+      "resultSha256": "8224819c191ef98910cfcb175e4550a978a4d2a074135e70b67a814dc0ea1307",
+      "tile": "LoD2_384_5819",
+      "verifiedModels": 29
+    }
+  ],
+  "tilesEvaluated": 6,
+  "verifiedEditableMlods": 240,
+  "verifiedSourceProgressSha256": "e9d08891bb89e82bf5234111dd6b059b2d7ad66499ed0c6682bcab90c4b2665d"
+}
