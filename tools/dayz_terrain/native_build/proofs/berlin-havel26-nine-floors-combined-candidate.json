@@ -1,0 +1,121 @@
+{
+  "checkedNewSignaturesWithAcceptedKey": 2,
+  "combinedEditableWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "combinedWorldProofSha256": "0847146b082a058477a5c41fa7c0577c4136c0556909cf67671af64e51dec446",
+  "format": "berlin-havel26-floor-combined-candidate-1",
+  "nativeGameRun": false,
+  "newCharlottenburgPlacements": 713,
+  "newNativeCompilerRun": false,
+  "preservedOriginalObjectRecords": 300116,
+  "releaseApproval": false,
+  "remainingStreetAndLootSource": {
+    "deferredSidewalkRetirements": [
+      "cl_gehweg.607573"
+    ],
+    "lootRuntimeMerged": false,
+    "pendingRoadSurfaceModels": 366,
+    "pendingSidewalkHolds": 7,
+    "rehearsalLootBuildings": 6808,
+    "rehearsalLootFloorPoints": 76317,
+    "streetSourceProofSha256": "6c2a02962f75873c7966be5b82e934e46512b94655247f0a9ea806ccd05b699a",
+    "streetSurfaceSourceSha256": "866076b7c2d29bd56e38dddb63ae55460415bc537a49ae40b7befdb7a8d8e58a",
+    "unplacedInfrastructureRecordsByReason": {
+      "missing_surveyed_ground_polygon": 29
+    },
+    "verifiedRehearsalLootManifestSha256": "6d841874d4f3aae4243a2eb7a19454b43b35cbdf6179a390516dff02383b73a8"
+  },
+  "retainedPriorSignedTileCount": 24,
+  "retiredReviewedStockRecords": 252,
+  "signedCharlottenburgTileSha256": "1070fb54a971799f5e63f56272ff932f08e7f13701969d2c6437a31d990712d4",
+  "signedCityModels": 11147,
+  "signedCityTiles": 26,
+  "signedFloorTileSha256": "7de0bb1d539908f24e8594d7bbe269e7ea6e2f065bc115280142cfcb50b39a7f",
+  "unchangedEarlierHeightValues": 73,
+  "unchangedHavelHeightValues": 28,
+  "updatedFloorsWithPreservedRecords": {
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06al32y00012.p3d": {
+      "dayzXYZ": [
+        16371.37890625,
+        44.887001037597656,
+        14318.677734375
+      ],
+      "rawRecordSha256": "938badbb891e068e4aa4ca855ca957ed0955304999a4b3704e71fd3c24fdb504",
+      "wrpId": 33855662
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000apk.p3d": {
+      "dayzXYZ": [
+        16133.8232421875,
+        42.305999755859375,
+        14427.923828125
+      ],
+      "rawRecordSha256": "b56bc06591791d75a912361521328cb6bf20c362d4020406c20f7487916574a7",
+      "wrpId": 33855844
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000ekf.p3d": {
+      "dayzXYZ": [
+        16675.1796875,
+        47.49399948120117,
+        14717.5751953125
+      ],
+      "rawRecordSha256": "826535291a9fb34a687483a8273b5feb765c4c36e1b306d70998d2eca21f0570",
+      "wrpId": 33855961
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000esm.p3d": {
+      "dayzXYZ": [
+        16629.62890625,
+        42.82600021362305,
+        14543.6494140625
+      ],
+      "rawRecordSha256": "584a0a0f59007a83309b679e5e2b49f5dfc3a7a055d69b27410b7b427d81299f",
+      "wrpId": 33855966
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000jg7.p3d": {
+      "dayzXYZ": [
+        16112.154296875,
+        46.0629997253418,
+        14349.7802734375
+      ],
+      "rawRecordSha256": "3023d6aef45c4746f8df765483ef837f2fe0c2aab500ff61cc74c858eb05d142",
+      "wrpId": 33856106
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000m4g.p3d": {
+      "dayzXYZ": [
+        16631.41796875,
+        43.94200134277344,
+        14401.1953125
+      ],
+      "rawRecordSha256": "07ea097bc26a8494aae16fcc7659cc33c5dee31f9030e1e79b255a9bf743a7c0",
+      "wrpId": 33856186
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000p4e.p3d": {
+      "dayzXYZ": [
+        16887.134765625,
+        44.8849983215332,
+        14800.44921875
+      ],
+      "rawRecordSha256": "8f7ab00d9195cfe829f0e6c6330c43367dbbaf4cb335ee27addb6e6faad827d3",
+      "wrpId": 33856286
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000qbb.p3d": {
+      "dayzXYZ": [
+        16104.4365234375,
+        46.59199905395508,
+        14243.1357421875
+      ],
+      "rawRecordSha256": "28504734ead9ae9495aa5d90a9be47f86e61b46af61f75f7efb2b527d450cb09",
+      "wrpId": 33856320
+    },
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000wwh_42181aa8c0d0970b.p3d": {
+      "dayzXYZ": [
+        16512.578125,
+        44.12099838256836,
+        14562.4541015625
+      ],
+      "rawRecordSha256": "3804e64093066893882a4b1220708bc72f2cd8fe3850ddc0070be37fc3b5b086",
+      "wrpId": 33856516
+    }
+  },
+  "verifiedCharlottenburgRehearsalSha256": "d700ec2e3b2a9e1db6d1b0da5a6f46809bdb0c75f36fe9a5d3ad217e89584753",
+  "verifiedFloorReplacementSha256": "6e13415748873462103a50e96d65784099476c4a9ba0e06f1743086e5f4955dd",
+  "wholeWorldPlacementCount": 300829
+}
