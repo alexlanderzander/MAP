@@ -4,6 +4,12 @@ Das Modell verwendet die amtliche ALKIS-Fläche `DEBE01YYK0002PDv` mit 32 Punkte
 
 Der Schnappschuss in [DataSources](../../../DataSources/potsdamer-bridge-survey.json) enthält ausschließlich die für die Brücke benötigten öffentlich nutzbaren Geodaten, die Abrufadressen und die SHA-256-Prüfsummen der Antworten. Die Quelldaten stammen vom Geoportal Berlin und stehen unter der Datenlizenz Deutschland – Zero 2.0. Bauwerkspläne wären erforderlich, um Maße der Unterseite, Widerlagertiefe, Geländerprofil und die innere Trennfuge zu überprüfen. Diese Bauteile sind im Modell als Annahmen ausgewiesen. [Datenlizenz](https://www.govdata.de/dl-de/zero-2-0)
 
+## Bildreferenzen für die sichtbaren Bauteile
+
+Für die Sichtprüfung stehen zwei Aufnahmen der Ostseite und ein Foto von unter der Brücke aus derselben Bootsfahrt vom September 2026 zur Verfügung. Ein separates Foto vom April 2025 zeigt die Überfahrt auf Straßenniveau. Diese Ansichten ergänzen einen möglichen Rundflug besonders an der Unterseite. Die Bootspositionen sind näherungsweise angegeben. Für den maßlichen Abgleich von Unterseite, Widerlagern und Geländern fehlen vermessene Bildbezugspunkte oder Bauwerkspläne. Umriss und Deckhöhen stammen weiterhin aus dem amtlichen Datensatz. [Ostseite 1, Joe Mabel](https://commons.wikimedia.org/wiki/File:Berlin_-_approaching_the_Potsdamer_Br%C3%BCcke_from_the_east_01.jpg) · [Ostseite 2, Joe Mabel](https://commons.wikimedia.org/wiki/File:Berlin_-_approaching_the_Potsdamer_Br%C3%BCcke_from_the_east_02.jpg) · [Unterseite, Joe Mabel](https://commons.wikimedia.org/wiki/File:Berlin_-_view_west_from_under_the_Potsdamer_Br%C3%BCcke.jpg) · [Straßenniveau, Roy Zuo](https://commons.wikimedia.org/wiki/File:Potsdamer_Stra%C3%9Fe_und_Potsdamer_Br%C3%BCcke,_2025-04-30.jpg)
+
+Die Fotos stehen unter CC BY-SA 4.0 und sind hier als Referenzen verlinkt. Eine Übernahme von Bildmaterial in Workshop-Texturen braucht eine dafür passende Freigabe. [Aufnahmen für Berliner Modelle](../photoreal/DRONE-ASSETS.md) · [Creative Commons](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en) · [Steam Workshop, Abschnitt 6](https://store.steampowered.com/agreement/?l=english#6)
+
 ## Erzeugen und prüfen
 
 Verwende Python mit Shapely ab 2.1 und einen neuen Ausgabeordner. Der zweite Aufruf erzeugt das Roadway-Netz, konvexe Kollisionskörper, die Platzierung und das Prüfprofil. Der vorhandene Rust-Exporter schreibt und prüft das MLOD.
