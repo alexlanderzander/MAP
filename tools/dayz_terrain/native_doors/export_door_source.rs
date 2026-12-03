@@ -1,0 +1,609 @@
+//! Add one original native door to the verified, terrain-adapted Potsdamer MLOD.
+
+use anyhow::{anyhow, ensure, Context, Result};
+use dayzmake_core::p3d::{Face, Point, Tagg, Vertex, LOD, P3D};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::BTreeSet,
+    env, fs,
+    path::{Path, PathBuf},
+};
+
+const BASE_SHA: &str = "f8b8cb113e132c622c775e8f9ca6b428f383e19c71e3a790defab2a3f1a7122a";
+const BASE_GEO_SHA: &str = "f82f44822caa39c07d6e576287f19f7302ee1dfc47ec3d4577fc3c74f459d908";
+const NAME: &str = "berlin_debe01yyk0002lsg";
+const TILE: &str = "lod2_389_5818";
+const VEHICLE: &str = "Land_berlin_debe01yyk0002lsg";
+const SELECTION: &str = "door1";
+const AXIS: &str = "door1_axis";
+const SOUND: &str = "door1_action";
+const GEOMETRY: f32 = 1e13;
+const MEMORY: f32 = 1e15;
+const ROADWAY: f32 = 3e15;
+const VIEW: f32 = 6e15;
+const FIRE: f32 = 7e15;
+const COLOR: &str = "#(argb,8,8,3)color(0.25,0.16,0.09,1,CO)";
+
+type Coord = [f32; 3];
+
+fn sha(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+
+fn array<const N: usize>(value: &Value) -> Result<[f32; N]> {
+    let rows = value.as_array().context("Coordinate must be an array")?;
+    ensure!(rows.len() == N, "Wrong coordinate dimensions");
+    let mut result = [0.; N];
+    for (out, number) in result.iter_mut().zip(rows) {
+        *out = number
+            .as_f64()
+            .filter(|n| n.abs() < 100.)
+            .context("Invalid local coordinate")? as f32;
+    }
+    Ok(result)
+}
+
+fn engine([e, n, h]: Coord) -> Coord {
+    [e, h, n]
+}
+
+fn point([x, y, z]: Coord) -> Point {
+    let mut p = Point::new();
+    p.coords = (x, y, z);
+    p
+}
+
+fn normalized(a: Coord, b: Coord, c: Coord) -> Result<(f32, f32, f32)> {
+    let [x, y, z]: Coord = std::array::from_fn(|i| b[i] - a[i]);
+    let [u, v, w]: Coord = std::array::from_fn(|i| c[i] - a[i]);
+    let (a, b, c) = (y * w - z * v, z * u - x * w, x * v - y * u);
+    let length = (a * a + b * b + c * c).sqrt();
+    ensure!(length > 0.0001, "Door face is degenerate");
+    Ok((a / length, b / length, c / length))
+}
+
+fn read_mlod(bytes: &[u8]) -> Result<P3D> {
+    let mut input = bytes;
+    P3D::read(&mut input).map_err(|error| anyhow!("{error}"))
+}
+
+struct Door {
+    vertices: [Coord; 8],
+    memory: [Coord; 4],
+}
+
+impl Door {
+    fn parse(plan: &Value) -> Result<Self> {
+        let native_path = format!(r"riffy\berlinfull\models\city\{TILE}\{NAME}.p3d");
+        ensure!(
+            plan["version"] == 1
+                && plan["id"] == "DEBE01YYK0002LSg"
+                && plan["name"] == NAME
+                && plan["className"] == VEHICLE
+                && plan["nativeModelPath"] == native_path
+                && plan["baseGeometrySha256"] == BASE_GEO_SHA
+                && plan["baseMlodSha256"] == BASE_SHA
+                && plan["selection"] == SELECTION
+                && plan["localAxisOrder"] == "east_north_up_m"
+                && plan["openRadians"] == std::f64::consts::FRAC_PI_2
+                && plan["proof"]["nativeAnimationTested"] == false
+                && plan["proof"]["sweptWallClearanceM"]
+                    .as_f64()
+                    .is_some_and(|v| v > 0.),
+            "Plan is not the checked Potsdamer door fixture"
+        );
+        let [bottom, top] = array(&plan["bounds"])?;
+        ensure!(
+            (1.95..=2.18).contains(&(top - bottom)),
+            "Door height disagrees with the source opening"
+        );
+        let corners = plan["slabCornersHorizontal"]
+            .as_array()
+            .context("Missing slab corners")?;
+        ensure!(corners.len() == 4, "Expected four ordered slab corners");
+        let mut vertices = [[0.; 3]; 8];
+        for (i, corner) in corners.iter().enumerate() {
+            let [e, n] = array(corner)?;
+            vertices[i] = engine([e, n, bottom]);
+            vertices[4 + i] = engine([e, n, top]);
+        }
+        let hinge = [
+            engine(array(&plan["hinge"][0])?),
+            engine(array(&plan["hinge"][1])?),
+        ];
+        let mid = [
+            (vertices[0][0] + vertices[1][0]) / 2.,
+            (vertices[0][2] + vertices[1][2]) / 2.,
+        ];
+        ensure!(
+            hinge[0][0] == hinge[1][0]
+                && hinge[0][2] == hinge[1][2]
+                && hinge[0][1] == bottom
+                && hinge[1][1] == top
+                && (hinge[0][0] - mid[0]).abs() < 1e-5
+                && (hinge[0][2] - mid[1]).abs() < 1e-5,
+            "The memory axis is not vertical at the door hinge"
+        );
+        let memory = [
+            hinge[0],
+            hinge[1],
+            engine(array(&plan["sound"])?),
+            engine(array(&plan["widget"])?),
+        ];
+        let width = ((vertices[1][0] - vertices[2][0]).powi(2)
+            + (vertices[1][2] - vertices[2][2]).powi(2))
+        .sqrt();
+        let thickness = ((vertices[0][0] - vertices[1][0]).powi(2)
+            + (vertices[0][2] - vertices[1][2]).powi(2))
+        .sqrt();
+        ensure!(
+            (width - 1.266).abs() < 1e-4 && (thickness - 0.055).abs() < 1e-4,
+            "Door slab dimensions differ from the checked geometry"
+        );
+        let door = Self { vertices, memory };
+        door.verify_convex()?;
+        Ok(door)
+    }
+
+    fn face_order() -> [[usize; 4]; 6] {
+        // MLOD stores the inverse winding from the native collision faces.
+        let outward = [
+            [0, 1, 2, 3],
+            [4, 7, 6, 5],
+            [0, 4, 5, 1],
+            [1, 5, 6, 2],
+            [2, 6, 7, 3],
+            [3, 7, 4, 0],
+        ];
+        outward.map(|mut face| {
+            face.reverse();
+            face
+        })
+    }
+
+    fn verify_convex(&self) -> Result<()> {
+        for face in Self::face_order() {
+            let [a, b, c, fourth] = face.map(|i| self.vertices[i]);
+            let (x, y, z) = normalized(a, b, c)?;
+            let height = |p: Coord| x * (p[0] - a[0]) + y * (p[1] - a[1]) + z * (p[2] - a[2]);
+            ensure!(
+                height(fourth).abs() <= 1e-5 && self.vertices.iter().all(|&p| height(p) >= -1e-5),
+                "The moving collision slab is not a planar convex solid"
+            );
+        }
+        Ok(())
+    }
+
+    fn component(lod: &LOD) -> Result<String> {
+        let largest = lod
+            .selections()
+            .into_iter()
+            .filter_map(|name| {
+                name.to_ascii_lowercase()
+                    .strip_prefix("component")?
+                    .parse::<u32>()
+                    .ok()
+            })
+            .max()
+            .context("Source collision LOD has no existing components")?;
+        Ok(format!("component{:02}", largest + 1))
+    }
+
+    fn append(&self, lod: &mut LOD) -> Result<()> {
+        let visible = lod.resolution < 1_000.;
+        let component = (!visible).then(|| Self::component(lod)).transpose()?;
+        let (n_points, n_faces) = (lod.points.len(), lod.faces.len());
+        ensure!(
+            !lod.selections().contains(&SELECTION),
+            "The baseline already has this door"
+        );
+        ensure!(
+            lod.uv_set_count() == 0,
+            "The fixture relies on per-face UVs only"
+        );
+        for tag in &mut lod.taggs {
+            if tag.is_selection() {
+                ensure!(
+                    tag.data.len() == n_points + n_faces,
+                    "Original selection has invalid weights"
+                );
+                tag.data.splice(n_points..n_points, [0; 8]);
+                tag.data.extend([0; 6]);
+            }
+            if tag.name == "#Mass#" {
+                ensure!(
+                    lod.resolution == GEOMETRY && tag.data.len() == n_points * 4,
+                    "Unexpected source vertex mass tag"
+                );
+                for _ in self.vertices {
+                    tag.data.extend_from_slice(&2_f32.to_le_bytes());
+                }
+            }
+        }
+        lod.points.extend(self.vertices.map(point));
+        for order in Self::face_order() {
+            let normal = normalized(
+                self.vertices[order[0]],
+                self.vertices[order[1]],
+                self.vertices[order[2]],
+            )?;
+            let normal_index = lod.face_normals.len() as u32;
+            lod.face_normals.push(normal);
+            let mut face = Face::new();
+            if visible {
+                face.texture = COLOR.to_owned();
+            }
+            for (index, uv) in order
+                .into_iter()
+                .zip([(0., 0.), (0., 1.), (1., 1.), (1., 0.)])
+            {
+                let mut v = Vertex::new();
+                v.point_index = (n_points + index) as u32;
+                v.normal_index = normal_index;
+                v.uv = uv;
+                face.vertices.push(v);
+            }
+            lod.faces.push(face);
+        }
+        let weight = [vec![0; n_points], vec![1; 8], vec![0; n_faces], vec![1; 6]].concat();
+        lod.taggs.push(Tagg::new(1, SELECTION, weight.clone()));
+        if let Some(component) = component {
+            lod.taggs.push(Tagg::new(1, component, weight));
+        }
+        Ok(())
+    }
+
+    fn install(&self, model: &mut P3D) -> Result<()> {
+        ensure!(
+            model.lods.iter().map(LOD::name).collect::<Vec<_>>()
+                == [
+                    "Resolution 1",
+                    "Geometry",
+                    "Roadway",
+                    "View Geometry",
+                    "Fire Geometry"
+                ],
+            "Unrecognized baseline LODs"
+        );
+        for lod in &mut model.lods {
+            if lod.resolution == GEOMETRY {
+                ensure!(
+                    lod.properties()
+                        .iter()
+                        .any(|(key, value)| key == "class" && value == "house")
+                        && lod.taggs.iter().any(|tag| tag.name == "#Mass#"),
+                    "The baseline needs a native house class and mass"
+                );
+            }
+            if lod.resolution != ROADWAY {
+                self.append(lod)?;
+            }
+        }
+        let mut memory = LOD::new(MEMORY);
+        memory.points.extend(self.memory.map(point));
+        memory.taggs.extend([
+            Tagg::new(1, AXIS, vec![1, 1, 0, 0]),
+            Tagg::new(1, SOUND, vec![0, 0, 1, 0]),
+            Tagg::new(1, SELECTION, vec![0, 0, 0, 1]),
+        ]);
+        model.lods.insert(2, memory);
+        Ok(())
+    }
+
+    fn verify(&self, base: &P3D, model: &P3D) -> Result<()> {
+        ensure!(
+            model.lods.len() == base.lods.len() + 1,
+            "Wrong exported LOD count"
+        );
+        for old in &base.lods {
+            let lod = model
+                .lods
+                .iter()
+                .find(|lod| lod.resolution == old.resolution)
+                .context("Lost baseline LOD")?;
+            let (n_points, n_faces) = (old.points.len(), old.faces.len());
+            let changed = old.resolution != ROADWAY;
+            ensure!(
+                (lod.points.len(), lod.faces.len())
+                    == (
+                        n_points + if changed { 8 } else { 0 },
+                        n_faces + if changed { 6 } else { 0 }
+                    ),
+                "Unrelated baseline geometry changed"
+            );
+            let new_tags = if !changed {
+                0
+            } else if lod.resolution < 1_000. {
+                1
+            } else {
+                2
+            };
+            ensure!(
+                lod.taggs.len() == old.taggs.len() + new_tags,
+                "Unrelated baseline tags changed"
+            );
+            ensure!(
+                old.points
+                    .iter()
+                    .zip(&lod.points)
+                    .all(|(a, b)| a.coords == b.coords && a.flags == b.flags)
+                    && old
+                        .faces
+                        .iter()
+                        .zip(&lod.faces)
+                        .all(|(a, b)| same_face(a, b))
+                    && lod.face_normals.starts_with(&old.face_normals),
+                "Original building buffers did not survive"
+            );
+            for (a, b) in old.taggs.iter().zip(&lod.taggs) {
+                ensure!(
+                    a.name == b.name && a.active == b.active,
+                    "Changed original tag header"
+                );
+                if changed && a.is_selection() {
+                    ensure!(
+                        b.data[..n_points] == a.data[..n_points]
+                            && b.data[n_points + 8..n_points + 8 + n_faces] == a.data[n_points..],
+                        "Original components did not retain their memberships"
+                    );
+                } else if changed && a.name == "#Mass#" {
+                    ensure!(
+                        b.data.starts_with(&a.data) && b.data.len() == a.data.len() + 32,
+                        "Original mass buffer changed"
+                    );
+                } else {
+                    ensure!(
+                        a.data == b.data,
+                        "Original properties, edges or Roadway changed"
+                    );
+                }
+            }
+            if changed {
+                let selection = lod
+                    .taggs
+                    .iter()
+                    .find(|tag| tag.name == SELECTION)
+                    .context("Door lost its bone")?;
+                let weight = [vec![0; n_points], vec![1; 8], vec![0; n_faces], vec![1; 6]].concat();
+                ensure!(selection.data == weight, "Wrong exported door membership");
+                if [GEOMETRY, VIEW, FIRE].contains(&lod.resolution) {
+                    let name = Self::component(old)?;
+                    ensure!(
+                        lod.taggs
+                            .iter()
+                            .any(|tag| tag.name == name && tag.data == weight),
+                        "Lost dedicated moving collision component"
+                    );
+                }
+                ensure!(
+                    lod.points[n_points..]
+                        .iter()
+                        .map(|p| p.coords)
+                        .eq(self.vertices.iter().map(|&p| point(p).coords)),
+                    "Door vertices changed after export"
+                );
+                let mut edges = BTreeSet::new();
+                for (face, expected) in lod.faces[n_faces..].iter().zip(Self::face_order()) {
+                    let actual: Vec<_> = face
+                        .vertices
+                        .iter()
+                        .map(|vertex| vertex.point_index as usize - n_points)
+                        .collect();
+                    ensure!(actual == expected, "Door slab face changed after export");
+                    for (&a, &b) in actual.iter().zip(actual.iter().cycle().skip(1)) {
+                        ensure!(edges.insert((a, b)), "Door slab repeats a directed edge");
+                    }
+                }
+                ensure!(
+                    edges.iter().all(|&(a, b)| edges.contains(&(b, a))),
+                    "Door slab is not closed"
+                );
+            }
+        }
+        let memory = model
+            .lods
+            .iter()
+            .find(|lod| lod.resolution == MEMORY)
+            .context("Missing door memory")?;
+        ensure!(
+            memory.faces.is_empty()
+                && memory
+                    .taggs
+                    .iter()
+                    .map(|tag| (tag.name.as_str(), tag.data.as_slice()))
+                    .eq([
+                        (AXIS, &[1, 1, 0, 0][..]),
+                        (SOUND, &[0, 0, 1, 0][..]),
+                        (SELECTION, &[0, 0, 0, 1][..])
+                    ])
+                && memory
+                    .points
+                    .iter()
+                    .map(|p| p.coords)
+                    .eq(self.memory.iter().map(|&p| point(p).coords)),
+            "The original hinge, sound and action coordinates did not survive"
+        );
+        Ok(())
+    }
+}
+
+fn same_face(a: &Face, b: &Face) -> bool {
+    let vertex = |v: &Vertex| (v.point_index, v.normal_index, v.uv);
+    a.flags == b.flags
+        && a.texture == b.texture
+        && a.material == b.material
+        && a.vertices
+            .iter()
+            .map(vertex)
+            .eq(b.vertices.iter().map(vertex))
+        && a.spare_vertex.as_ref().map(vertex) == b.spare_vertex.as_ref().map(vertex)
+}
+
+const MODEL_CFG: &str = r#"
+class CfgSkeletons {
+    class BerlinPotsdamerDoorSkeleton {
+        isDiscrete = 1;
+        skeletonInherit = "";
+        skeletonBones[] = {"door1", ""};
+    };
+};
+class CfgModels {
+    class berlin_debe01yyk0002lsg {
+        skeletonName = "BerlinPotsdamerDoorSkeleton";
+        sectionsInherit = "";
+        sections[] = {};
+        class Animations {
+            class Door1 {
+                type = "rotation";
+                source = "door1";
+                selection = "door1";
+                axis = "door1_axis";
+                memory = 1;
+                minValue = 0;
+                maxValue = 1;
+                angle0 = 0;
+                angle1 = 1.570796327;
+            };
+        };
+    };
+};
+"#;
+
+const CONFIG_CPP: &str = r#"
+class CfgPatches {
+    class Riffy_Berlin_CityModels {
+        units[] = {"Land_berlin_debe01yyk0002lsg"};
+        weapons[] = {};
+        requiredAddons[] = {"DZ_Structures"};
+        requiredVersion = 0.1;
+    };
+};
+class CfgVehicles {
+    class HouseNoDestruct;
+    class Land_berlin_debe01yyk0002lsg : HouseNoDestruct {
+        model = "\riffy\berlinfull\models\city\lod2_389_5818\berlin_debe01yyk0002lsg.p3d";
+        class Doors {
+            class door1 {
+                displayName = "Entry door";
+                component = "door1";
+                soundPos = "door1_action";
+                animPeriod = 1;
+                initPhase = 0;
+                initOpened = 0;
+                soundOpen = "doorWoodFrontOpen";
+                soundClose = "doorWoodFrontClose";
+                soundLocked = "doorWoodFrontRattle";
+                soundOpenABit = "doorWoodFrontOpenABit";
+            };
+        };
+        class DamageSystem {
+            class GlobalHealth { class Health { hitpoints = 1000; }; };
+            class GlobalArmor {
+                class Projectile { class Health { damage = 0; }; };
+                class Melee { class Health { damage = 0; }; };
+                class FragGrenade { class Health { damage = 0; }; };
+            };
+            class DamageZones {
+                class door1 {
+                    class Health { hitpoints = 1000; transferToGlobalCoef = 0; };
+                    componentNames[] = {"door1"};
+                    fatalInjuryCoef = -1;
+                    class ArmorType {
+                        class Projectile { class Health { damage = 3; }; };
+                        class Melee { class Health { damage = 5; }; };
+                    };
+                };
+            };
+        };
+    };
+};
+"#;
+
+fn export(base: &[u8], plan_raw: &[u8], out: &Path) -> Result<()> {
+    let plan: Value = serde_json::from_slice(plan_raw)?;
+    ensure!(
+        sha(base) == BASE_SHA,
+        "Original MLOD differs from the verified Potsdamer house"
+    );
+    let door = Door::parse(&plan)?;
+    let original = read_mlod(base)?;
+    let mut model = read_mlod(base)?;
+    door.install(&mut model)?;
+    let mut encoded = Vec::new();
+    model.write(&mut encoded).map_err(|err| anyhow!("{err}"))?;
+    door.verify(&original, &read_mlod(&encoded)?)?;
+    let addon = out.join("addon");
+    let tile = addon.join(TILE);
+    fs::create_dir_all(&tile)?;
+    fs::write(tile.join(format!("{NAME}.p3d")), &encoded)?;
+    fs::write(tile.join("model.cfg"), MODEL_CFG)?;
+    fs::write(addon.join("config.cpp"), CONFIG_CPP)?;
+    let proof = json!({
+        "root_prefix": "riffy/berlinfull/models/city",
+        "native_asset": plan["nativeModelPath"], "source_mlod_sha256": sha(&encoded),
+        "base_mlod_sha256": BASE_SHA, "door_plan_sha256": sha(plan_raw),
+        "vehicle_config_sha256": sha(CONFIG_CPP.as_bytes()), "model_config_sha256": sha(MODEL_CFG.as_bytes()),
+        "world_anchor": plan["dayzXYZ"], "animated_lods": ["Resolution 1", "Geometry", "View Geometry", "Fire Geometry"],
+        "memory": [AXIS, SOUND, SELECTION], "roadway_unchanged": true,
+        "original_geometry_unchanged": true, "source_only": true, "swept_dimensions": plan["proof"],
+    });
+    fs::write(
+        out.join("door-source-proof.json"),
+        serde_json::to_string_pretty(&proof)? + "\n",
+    )?;
+    println!("Verified closed source door, four animated LODs and unchanged native source floor");
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
+    let [base, plan, out] = args.as_slice() else {
+        anyhow::bail!("Usage: export_door_source BASE_MLOD DOOR_PLAN_JSON NEW_DIRECTORY");
+    };
+    ensure!(
+        !out.exists() && !out.is_symlink(),
+        "Use a fresh door source directory"
+    );
+    let base = fs::read(base)?;
+    let plan = fs::read(plan)?;
+    let temporary = out.with_extension(format!("door-part-{}", std::process::id()));
+    fs::create_dir(&temporary)?;
+    let result = export(&base, &plan, &temporary).and_then(|_| {
+        ensure!(
+            !out.exists() && !out.is_symlink(),
+            "Output appeared during export"
+        );
+        fs::rename(&temporary, out)?;
+        Ok(())
+    });
+    if result.is_err() {
+        let _ = fs::remove_dir_all(temporary);
+    }
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn winding_forms_a_convex_slab_and_rejects_a_moved_corner() {
+        let mut door = Door {
+            vertices: [
+                [0., 0., 0.],
+                [1., 0., 0.],
+                [1., 0., 1.],
+                [0., 0., 1.],
+                [0., 2., 0.],
+                [1., 2., 0.],
+                [1., 2., 1.],
+                [0., 2., 1.],
+            ],
+            memory: [[0.; 3]; 4],
+        };
+        door.verify_convex().unwrap();
+        door.vertices[6][1] = 2.2;
+        assert!(door.verify_convex().is_err());
+    }
+}

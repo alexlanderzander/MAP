@@ -1,0 +1,27 @@
+# Native Testtür am Potsdamer Prüfgebäude
+
+Der Quellprüfbau ergänzt eine einzelne Eingangstür im Gebäude `DEBE01YYK0002LSg`. Das Türblatt folgt der vorhandenen Öffnung am Weltanker DayZ X 21234,700 / Y 34,240 / Z 22453,957. Im Modell ist es geschlossen. Die Animation ist für einen Schwenk von 90 Grad nach innen eingerichtet.
+
+Die lokale Standarddatei `House_1W03.p3d` hat die native Klasse `house` und das Skelett `Skeleton3Doors`. Ihre Tür `doors1` ist in den sichtbaren, physischen, View- und Fire-LODs ausgewählt. Die zugehörigen Memory-Selektionen umfassen Achse, Tonpunkt und Aktionspunkt. Der installierte `structures_residential.pbo` ordnet diese Auswahl in `Land_House_1W03` den Fronttürgeräuschen zu. Bohemias separates Beispielmodell bestätigt am einzelnen `door3` zwei Achspunkte sowie je einen Ton- und Aktionspunkt. [Bohemia · Gebäudetüren](https://community.bohemia.net/wiki/DayZ%3ADoors_on_buildings) · [Bohemia · offizielles Testgebäude, geprüfter Stand](https://github.com/BohemiaInteractive/DayZ-Samples/tree/da5e5437c9502620d9853fb6eed14701135ab2ea/Test_Building)
+
+## Quelle erzeugen
+
+Der Geometrieplan verwendet das unveränderte `geometry.json` des höhenangepassten Potsdamer Ein-Haus-Ausschnitts und das daraus erstellte MLOD. Beide Originalprüfsummen sind fest an den Prüfstand gebunden.
+
+```bash
+door=tools/dayz_terrain/native_doors
+python3 "$door/prepare_door.py" /path/to/geometry.json /path/to/door-plan.json
+export_door_source /path/to/berlin_debe01yyk0002lsg.p3d /path/to/door-plan.json /path/to/door-source
+```
+
+Baue `export_door_source.rs` mit Rust 2021 und den Bibliotheken `dayzmake_core` 0.4.0, `anyhow`, `serde_json` und `sha2`. Der bestehende [MLOD-Build für Wasserquellen](../native_water/SURVEYED-SURFACES.md) verwendet dieselben Rust-Bibliotheken. Der Geometrieplan benötigt Shapely.
+
+Der Export legt `model.cfg` neben das MLOD und erzeugt die zugehörige Gebäudeklasse als `config.cpp`. Der native Modellpfad und der Gebäudeanker bleiben gleich. Für diesen getrennten Test ersetzt der neue Bestand das einzelne bestehende Modellpaket. Verwende nur eine Definition der Gebäudeklasse. Der vorhandene Terrain-, Modellpaket- und Navmesh-Bau braucht anschließend einen frisch aus genau diesem Modellstand erzeugten Nachweis. [Geometriebezogener Paketworkflow](../native_build/PACKAGE-CATALOG.md)
+
+## Offline-Befund
+
+- Das Türblatt misst 1,266 × 2,114 × 0,055 m. Der konservativ geprüfte Schwenk hält mindestens 8,97 mm Abstand zur vorhandenen Wandkollision, 30,0 mm zum geneigten Innenboden und 35,0 mm zum Sturz.
+- Die Durchgangsfläche und alle 25 originalen Roadway-Dreiecke bleiben erhalten. Die MLOD-Leseprüfung erhält die bestehenden Punkte, Flächen, Normalen, Eigenschaften und Zuordnungen. Die neue Bewegungsauswahl und ihre eigene Kollisionskomponente lassen sich in den vorgesehenen LODs vollständig wieder einlesen. Nur die geschlossene Türfläche gehört zur neuen Kollisionskomponente.
+- Beide Konfigurationen bestehen `dayzmake rapify`. Die Tests prüfen die Konvexität, die Bodeninterpolation, die ursprüngliche Höhe und die Ablehnung einer neuen Wand oder eines angehobenen Bodens in der Schwenkzone. Der Quellbericht hält Modelldatei, Plan und beide Konfigurationen mit ihren Prüfsummen fest.
+
+Die native Binarisierung und der Spieleinsatz sind eigene Prüfschritte. Prüfe dabei die Drehrichtung, die Interaktion von beiden Seiten, den Durchgang bei geöffneter Tür und den Zustand nach erneutem Start. Die KI-Routen brauchen einen geprüften Navmesh-Stand mit der Türgeometrie.
