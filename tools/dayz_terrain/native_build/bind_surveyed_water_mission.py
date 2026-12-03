@@ -22,10 +22,27 @@ VEHICLES = "cfgeventspawns.xml"
 
 def changed_cells(edits):
     with edits.open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream, delimiter="\t"))
+        table = csv.DictReader(stream, delimiter="\t")
+        require({"column", "southRow"} <= set(table.fieldnames or ()), "Expected a water bed edit table")
+        rows = list(table)
     vertices = {(int(row["column"]), int(row["southRow"])) for row in rows}
-    require(len(rows) == len(vertices) > 0, "Expected unique, reviewed bed-height edits")
+    require(len(rows) == len(vertices), "Expected unique, reviewed bed-height edits")
     return vertices, {(x - dx, z - dz) for x, z in vertices for dx in (0, 1) for dz in (0, 1)}
+
+
+def reviewed_bed(review, bed, edits):
+    vertices, affected_cells = changed_cells(edits)
+    require(review["format"] == "berlin-surveyed-water-batch-handoff-1"
+            and bed["sourceEditsSha256"] == sha(edits)
+            and bed["baselineEditableWrpSha256"] == review["baseWrpSha256"]
+            and bed["stagedEditableWrpSha256"] == review["bedWrpSha256"]
+            and len(vertices) == review["verifiedBedVertexCount"] == bed["changedFloat32HeightVertices"],
+            "The reviewed water bed and exact surveyed height edits must match")
+    if vertices:
+        require(bed.get("appliedBedHeightUpdatesOnly") is True, "The terrain patch must change only bed heights")
+    else:
+        require(review["baseWrpSha256"] == review["bedWrpSha256"], "A no-edit bed must preserve the exact editable WRP")
+    return vertices, affected_cells
 
 
 def audit(args):
@@ -36,15 +53,7 @@ def audit(args):
     from audit_reach_terrain import ORIGIN, checked_surface
 
     review, bed = (read_json(path) for path in (args.handoff, args.bed_proof))
-    require(review["format"] == "berlin-surveyed-water-batch-handoff-1"
-            and bed["appliedBedHeightUpdatesOnly"] is True
-            and bed["sourceEditsSha256"] == sha(args.edits)
-            and bed["baselineEditableWrpSha256"] == review["baseWrpSha256"]
-            and bed["stagedEditableWrpSha256"] == review["bedWrpSha256"],
-            "The reviewed water bed and exact surveyed height edits must match")
-    vertices, affected_cells = changed_cells(args.edits)
-    require(len(vertices) == review["verifiedBedVertexCount"] == bed["changedFloat32HeightVertices"],
-            "Unexpected number of revised terrain vertices")
+    vertices, affected_cells = reviewed_bed(review, bed, args.edits)
 
     expected = {group["sourceSurfaceSha256"] for group in review["compilerGroups"]}
     require({sha(path) for path in args.surface} == expected and len(args.surface) == len(expected),

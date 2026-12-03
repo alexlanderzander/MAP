@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from bind_surveyed_water_mission import changed_cells
+from bind_surveyed_water_mission import reviewed_bed
 from build_surveyed_water_successor import FORMAT, HANDOFF
 from package_catalog import TERRAIN, read_json, require_new, write_json
 from verify_city_wrp import digest, require
@@ -20,7 +20,7 @@ GRID = 983
 def covering_tiles(bounds, padding=0):
     x0, z0, x1, z1 = bounds
     require(all(math.isfinite(value) for value in bounds) and 0 <= x0 < x1 <= 49152 and 0 <= z0 < z1 <= 49152,
-            "Water bounds lie outside the native Berlin world")
+            "Capture bounds lie outside the native Berlin world")
     return {(x, z) for x in range(max(0, math.floor(x0 / STEP) - padding), min(GRID, math.ceil(x1 / STEP) + padding))
             for z in range(max(0, math.floor(z0 / STEP) - padding), min(GRID, math.ceil(z1 / STEP) + padding))}
 
@@ -51,16 +51,13 @@ def rebind(args):
             and original["packageProofSha256"] == stage["parentPackageProofSha256"] == package["parentPackageProofSha256"]
             and original["compilerStageProofSha256"] == stage["parentCompilerStageProofSha256"]
             and package["compilerStageProofSha256"] == digest(stage_path)
-            and package["waterHandoffSha256"] == stage["waterHandoffSha256"] == digest(handoff_path)
-            and bed["sourceEditsSha256"] == digest(args.edits)
-            and bed["baselineEditableWrpSha256"] == handoff["baseWrpSha256"]
-            and bed["stagedEditableWrpSha256"] == handoff["bedWrpSha256"],
+            and package["waterHandoffSha256"] == stage["waterHandoffSha256"] == digest(handoff_path),
             "The old navigation selection, local water edit and new signed world describe different candidates")
     surface_hashes = {digest(path) for path in args.surface}
     require(len(surface_hashes) == len(args.surface) == len(handoff["compilerGroups"])
             and surface_hashes == {group["sourceSurfaceSha256"] for group in handoff["compilerGroups"]},
             "Use the exact new water footprint manifests")
-    _, cells = changed_cells(args.edits)
+    _, cells = reviewed_bed(handoff, bed, args.edits)
     old = prior_tiles(previous_table)
     require(len(old) == original["uniqueTiles"], "The original navigation tile count changed")
     # Include the bank approach, exits and terrain triangles outside the new surface.
