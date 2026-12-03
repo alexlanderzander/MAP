@@ -64,6 +64,12 @@ python3 "$native/package_reviewed_city_world.py" "$REVIEWED_COMPILER" "$LOCAL_TE
 
 Auch hier akzeptiert der Paketbau einen zweiten unabhängigen Compiler-Stand mit `--confirm-native-finish "$SECOND_BUILD"`, wenn beide Windows-Läufe erfolgreich waren und Proton jeweils den Status 247 meldet.
 
+Für die Prüfung benachbarter Platzierungen erfasst `verify_world_model_extents.py` die lokalen ODOL-Modellgrenzen aller in der editierbaren WRP verwendeten Modelle. Der Beleg bindet jede Grenze an die Prüfsumme des Compiler-Eingabemodells und zählt die Instanzen je Modellpfad. Fehlt für ein Modell ein geprüfter Eintrag, bleibt `globalModelBoundsComplete` falsch. Kollision und Begehbarkeit werden im Spiel geprüft.
+
+```bash
+python3 "$native/verify_world_model_extents.py" "$REVIEWED_COMPILER" "$MODEL_EXTENTS"
+```
+
 Die Missionsvorbereitung prüft die Lootgruppen gegen beide editierbaren WRP-Dateien. Sie entfernt genau die Gruppen bestätigter ersetzter Standardobjekte. Mit `--retain-object` geprüfte Türen oder Fahrzeugunterlagen behalten ihre exakten Weltobjekt-Datensätze. Die Startdatei erhält die Prüfsumme des neuen Terrain-PBOs, sobald dessen nativer Build und Signierung abgeschlossen sind.
 
 ```bash

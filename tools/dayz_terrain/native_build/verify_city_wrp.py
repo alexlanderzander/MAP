@@ -71,13 +71,16 @@ def objects(data, cursor):
 
 def odol_bounds(path):
     with path.open("rb") as stream:
-        header = stream.read(512)
+        return odol_header_bounds(stream.read(512), path)
+
+
+def odol_header_bounds(header, source):
     magic, version, lods = struct.unpack_from("<4sII", header)
-    require(magic == b"ODOL" and version == 56 and 1 <= lods <= 64, f"Unexpected ODOL header {path}")
+    require(magic == b"ODOL" and version == 56 and 1 <= lods <= 64, f"Unexpected ODOL header {source}")
     low, high, center = [
         struct.unpack_from("<3f", header, 108 + lods * 4 + delta) for delta in (-24, -12, 0)
     ]
-    require(all(map(math.isfinite, (*low, *high, *center))), f"Nonfinite ODOL box {path}")
+    require(all(map(math.isfinite, (*low, *high, *center))), f"Nonfinite ODOL box {source}")
     return low, high, center
 
 
