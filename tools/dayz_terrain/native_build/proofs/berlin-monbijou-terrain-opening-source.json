@@ -1,0 +1,129 @@
+{
+  "format": "riffy-berlin-monbijou-cell-opening-proof-1",
+  "scope": "Offline editable source. Both wet ends require connection before native placement. No Havel WRP change, new engine execution or signing.",
+  "nativeInterfaceEvidence": {
+    "existingFixture": "Synthetic Berlin 12-metre channel cell, separate completed engine test",
+    "configClass": "CfgWorlds.berlinfull.Holes.Hole_1",
+    "columnSouthRow": [
+      1959,
+      1979
+    ],
+    "verifiedConfigSha256": "fc89a14aaea591a07c7f28773ddace38550e7427b2cc22727076b11272dfafd4",
+    "engineLogSha256": "52260e0baa326dbf8abaa676f24a436c7acbfed03a653a976857b090e669a9e3",
+    "fixturePackedWrpSha256": "06c774b4c97944ab32f9c2a8bf1f31b43eca45ecb3a70cb4504c67c6f34a0ac7",
+    "engineSourceLocations": {
+      "holeControlsLines": [
+        1700,
+        1705
+      ],
+      "swimAndWalkLine": 1829
+    },
+    "engineObserved": [
+      {
+        "region": "inside",
+        "surfaceIsHole": true
+      },
+      {
+        "region": "west and north outside",
+        "surfaceIsHole": false
+      }
+    ],
+    "engineReportedWaterDepthM": 2.02921,
+    "engineReportedDryWalkM": 4.00977,
+    "engineReportedNativeSwim": true,
+    "limitation": "The old model produced no matching Roadway support ray. DayZ recognized the dry walk and swim in that fixture. There is no comparable engine readback yet for Monbijou."
+  },
+  "artifacts": {
+    "sourcePath": "DataSources/monbijou-terrain-opening-fixture.json",
+    "sourceSha256": "1c9dc164a77dec87d489f2d1ad2e035d07701eb91991461e948366e67809aca4",
+    "generatorSha256": "b01b36dfbcad491a2eb0c24b9946be928e3cbe2fc658d7e00bbb860a69914caf",
+    "repeatedByteForByte": true
+  },
+  "monbijouOfflineReadback": {
+    "terrainSample": {
+      "previouslyVerifiedFullWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+      "sampleSha256": "d4b4a174673455562bccfd65b032177130a532ad0f6b8806e61adc7597e7d54d",
+      "inclusiveBoundsColumnsRows": [
+        1922,
+        2024,
+        1929,
+        2031
+      ],
+      "heightSamples": 64,
+      "bytesRead": 280
+    },
+    "waterStageMNHN": 30.791,
+    "bedAreaM2": 2069.2791366649603,
+    "restoredOriginalTerrainM2": 1098.7208633350392,
+    "restoredMappedDryTerrainM2": 666.7208633365667,
+    "restoredBeyondWindowM2": 432.0,
+    "overlapAreaM2": 0.0,
+    "holeMaskAreaM2": 3168.0,
+    "topTriangleCounts": {
+      "authored_interpolated_bed": 216,
+      "restored_original": 48
+    },
+    "supportingPrisms": {
+      "baseElevationMNHN": 28.54099999994247,
+      "vertexOrder": "Indices 0–2 are the listed top vertices. Indices 3–5 have the same x/z and the common base elevation.",
+      "outwardFaces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          4
+        ],
+        [
+          2,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          5,
+          3
+        ]
+      ],
+      "count": 264,
+      "maxPer12mCell": 25
+    }
+  },
+  "topology": {
+    "outerMaskBoundaryM": 240.0,
+    "outerOriginalTerrainContinuousM": 200.3359375,
+    "maxErrorOnContinuousSeamsM": 5.752909260081651e-11,
+    "stepsLengthByRoleM": {
+      "mapped_bank": 104.57143670769696,
+      "mapped_window_end": 40.4609375,
+      "neighboring_water_end": 39.6640625
+    }
+  },
+  "projectionFloat32Simulation": {
+    "assumedOrigin": "Cell center for x/z, Float32 y translation 30.75 m NHN. Identity rotation and scale.",
+    "exactAreaMin": 0.015032369415382526,
+    "localFloat32AreaMin": 0.015032353287097067,
+    "absoluteFloat32AreaMin": 0.015399932861328125,
+    "degenLocal": [],
+    "degenAbsolute": [],
+    "sharedAbsolutePointDisagreementCount": 0,
+    "worstCoordinateErrorM": 0.0013660560977713353
+  },
+  "validation": {
+    "passedUnitTests": 12,
+    "nativeCompilerRun": false,
+    "fullWrpRehashedThisRun": false,
+    "fullWrpBytesChanged": 0
+  }
+}
