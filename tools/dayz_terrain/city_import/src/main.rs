@@ -10,6 +10,7 @@ mod canopy;
 mod fetch;
 mod loot;
 mod models;
+mod tree_plan;
 mod trees;
 mod world;
 
@@ -105,6 +106,10 @@ fn main() -> Result<()> {
         [cmd, rasters, vectors, osm, wrp, output] if cmd == "canopy-bulk" => canopy::bulk::export(
             Path::new(rasters), Path::new(vectors), Path::new(osm), Path::new(wrp), Path::new(output),
         ),
+        [cmd, official, wrp, stock, forest, base, output] if cmd == "tree-plan" => tree_plan::export(
+            Path::new(official), Path::new(wrp), Path::new(stock), Path::new(forest), Path::new(base),
+            Path::new(output),
+        ),
         [cmd, geometry, wrp, models, output] if cmd == "model-plan" => models::prepare(
             Path::new(geometry), Path::new(wrp), Path::new(models), Path::new(output),
         ),
@@ -127,6 +132,7 @@ fn main() -> Result<()> {
             "riffy-berlin-city trees MANIFEST.json SOURCE.wrp NEW_TREES.tsv\n",
             "riffy-berlin-city canopy MANIFEST.json EKM_NKM SOURCE.wrp NEW_DIRECTORY\n",
             "riffy-berlin-city canopy-bulk RASTERS.json VECTORS.json OSM_COVERAGE_DIRECTORY SOURCE.wrp NEW_DIRECTORY\n",
+            "riffy-berlin-city tree-plan OFFICIAL.json SOURCE.wrp STOCK_TREE_TEXT FOREST_DIR_OR_- BASE_PLAN_OR_- NEW_DIRECTORY\n",
             "riffy-berlin-city model-plan GEOMETRY_ROOT SOURCE.wrp STOCK_MODEL_ROOT NEW_DIRECTORY\n",
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_BUILDING_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",

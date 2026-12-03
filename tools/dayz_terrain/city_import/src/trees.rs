@@ -10,8 +10,8 @@ use std::collections::BTreeMap;
 use std::fs::OpenOptions;
 use std::path::Path;
 
-const LEAFY: &str = "dz/plants/tree/t_betulapendula_2f.p3d";
-const NEEDLED: &str = "dz/plants/tree/t_pinussylvestris_2f.p3d";
+pub(super) const LEAFY: &str = "dz/plants/tree/t_betulapendula_2f.p3d";
+pub(super) const NEEDLED: &str = "dz/plants/tree/t_pinussylvestris_2f.p3d";
 
 fn height(value: &Value) -> Option<f64> {
     value
@@ -68,39 +68,52 @@ fn tree(feature: &Value, terrain: &Terrain) -> Result<Option<Placement>> {
     }))
 }
 
-pub fn export(sources: &Path, ground: &Path, output: &Path) -> Result<()> {
-    let (manifest, root) = Manifest::load(sources)?;
-    manifest.verify_selected(&root, ["street_trees", "park_trees"])?;
-    let terrain = Terrain::read(ground)?;
-    let mut trees = BTreeMap::new();
-    let mut duplicate_positions = 0;
-    let mut missing_geometry = 0;
+pub(super) fn visit_surveyed(
+    manifest: &Manifest,
+    root: &Path,
+    terrain: &Terrain,
+    mut accept: impl FnMut(Option<Placement>) -> Result<()>,
+) -> Result<()> {
+    manifest.verify_selected(root, ["street_trees", "park_trees"])?;
     for kind in ["street_trees", "park_trees"] {
         let layer = manifest
             .sources
             .get(kind)
             .with_context(|| format!("Missing downloaded layer {kind}"))?;
         for item in &layer.artifacts {
-            let page = feature_page(&file_in(&root, &item.path)?)?;
+            let page = feature_page(&file_in(root, &item.path)?)?;
             for record in page["features"].as_array().unwrap() {
-                if let Some(tree) = tree(record, &terrain)? {
-                    // Same inventory point in the two overlapping inventories.
-                    // Prefer the street record, with no change to its source position.
-                    let position = (tree.x.to_bits(), tree.z.to_bits());
-                    match trees.entry(position) {
-                        std::collections::btree_map::Entry::Vacant(slot) => {
-                            slot.insert(tree);
-                        }
-                        std::collections::btree_map::Entry::Occupied(_) => {
-                            duplicate_positions += 1;
-                        }
-                    }
-                } else {
-                    missing_geometry += 1;
-                }
+                accept(tree(record, terrain)?)?;
             }
         }
     }
+    Ok(())
+}
+
+pub fn export(sources: &Path, ground: &Path, output: &Path) -> Result<()> {
+    let (manifest, root) = Manifest::load(sources)?;
+    let terrain = Terrain::read(ground)?;
+    let mut trees = BTreeMap::new();
+    let mut duplicate_positions = 0;
+    let mut missing_geometry = 0;
+    visit_surveyed(&manifest, &root, &terrain, |tree| {
+        if let Some(tree) = tree {
+            // Same inventory point in the two overlapping inventories.
+            // Prefer the street record, with no change to its source position.
+            let position = (tree.x.to_bits(), tree.z.to_bits());
+            match trees.entry(position) {
+                std::collections::btree_map::Entry::Vacant(slot) => {
+                    slot.insert(tree);
+                }
+                std::collections::btree_map::Entry::Occupied(_) => {
+                    duplicate_positions += 1;
+                }
+            }
+        } else {
+            missing_geometry += 1;
+        }
+        Ok(())
+    })?;
     ensure!(!trees.is_empty(), "No surveyed trees were exportable");
     let file = OpenOptions::new()
         .create_new(true)

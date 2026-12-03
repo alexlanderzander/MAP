@@ -1,6 +1,7 @@
 use crate::{file_in, read_json, WORLD_SIZE};
 use anyhow::{ensure, Context, Result};
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufWriter, Read, Write};
@@ -39,6 +40,10 @@ impl Terrain {
             "Expected the corrected BerlinFull 1WZD source"
         );
         Ok(Self(data))
+    }
+
+    pub fn sha256(&self) -> String {
+        format!("{:x}", Sha256::digest(&self.0))
     }
 
     fn object_offset(&self) -> Result<usize> {
@@ -106,6 +111,7 @@ struct Plan {
     #[serde(default)]
     remove_ids: Vec<u32>,
     placements: Vec<String>,
+    source_wrp_sha256: Option<String>,
 }
 
 #[derive(Deserialize, serde::Serialize)]
@@ -250,6 +256,12 @@ pub fn compose(source: &Path, plan: &Path, models: &Path, output: &Path) -> Resu
         plan.version == 1 && !plan.placements.is_empty(),
         "Unsupported or empty placement plan"
     );
+    if let Some(expected) = &plan.source_wrp_sha256 {
+        ensure!(
+            data.sha256() == *expected,
+            "Placement plan is bound to another source WRP"
+        );
+    }
     let mut removals: BTreeSet<_> = plan.remove_ids.iter().copied().collect();
     ensure!(
         removals.len() == plan.remove_ids.len(),
