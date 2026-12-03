@@ -1,0 +1,38 @@
+{
+  "format": "berlinfull-blender-preview-1",
+  "build": "Havel-25",
+  "tile": "LoD2_384_5810",
+  "image": "Havel-25-Signierte-Kachel.png",
+  "imageSha256": "3957e928c15ead12d80fbd1ee405e253f8c469ce74a754d6ad45ad6c2141b69c",
+  "imageSizePixels": [
+    1024,
+    680
+  ],
+  "centerEpsg25833": [
+    384550.0,
+    5810753.0
+  ],
+  "centerDayzXZ": [
+    16550.0,
+    14753.0
+  ],
+  "sourceSquareSideMeters": 174,
+  "matchedCityModels": 46,
+  "sources": {
+    "editableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+    "nativeWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+    "nativePackageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+    "signedTileIndexSha256": "ceab83465e9dccb651a1cb39698f190ed060134dfa4b645de79ec98a40a2efbc",
+    "signedTilePboSha256": "f98f1869c2aa4a490b2c0e807fee8f9171e4bdc21c0aba0d34cdcb395f34aca3",
+    "cityPlacementReadbackSha256": "db826d2f515361a9bfa488a7d64277a283cd76304f55b695b286ce099952ab86",
+    "completeModelAuditSha256": "099e388413528ed6213d6d99b3a98421bf576616de164d8bccee77eff8df3eef"
+  },
+  "technique": [
+    "Read the signed tile index and verify source MLOD hashes against the entries for the compiled ODOL models.",
+    "Use each MLOD primary visual LOD at resolution 1 and place it at its exact origin from the WRP placement readback.",
+    "Read the editable WRP terrain as a 12 m triangulated grid. Use authored procedural model colors and neutral materials for other textures."
+  ],
+  "renderer": "Blender 4.5.17 Cycles CPU, 5 samples",
+  "nativeEngineRun": false,
+  "viewScope": "A cropped building and terrain view. DayZ ground textures, roads and vegetation are outside the rendered scene."
+}
