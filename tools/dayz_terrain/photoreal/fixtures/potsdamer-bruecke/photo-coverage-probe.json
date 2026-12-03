@@ -1,0 +1,205 @@
+{
+  "format": "berlin-potsdamer-bridge-photo-coverage-1",
+  "photos": [
+    {
+      "file": "boat-east-far.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_approaching_the_Potsdamer_Br%C3%BCcke_from_the_east_01.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Berlin_-_approaching_the_Potsdamer_Br%C3%BCcke_from_the_east_01.jpg",
+      "author": "Joe Mabel",
+      "captured": "2026-09-15",
+      "view": "boat east, distant",
+      "license": "CC BY-SA 4.0",
+      "sha256": "2a9206e2d3e3b14fb9dabe4555fa016e2d12bbe05b6f94df92f519d43adaad47"
+    },
+    {
+      "file": "boat-east-near.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_approaching_the_Potsdamer_Br%C3%BCcke_from_the_east_02.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Berlin_-_approaching_the_Potsdamer_Br%C3%BCcke_from_the_east_02.jpg",
+      "author": "Joe Mabel",
+      "captured": "2026-09-15",
+      "view": "boat east, near",
+      "license": "CC BY-SA 4.0",
+      "sha256": "6e88f30c56f03b0c61023ebf8390e733c1b72d61f5555f1cae16c721f275a98c"
+    },
+    {
+      "file": "boat-under.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Berlin_-_view_west_from_under_the_Potsdamer_Br%C3%BCcke.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/98/Berlin_-_view_west_from_under_the_Potsdamer_Br%C3%BCcke.jpg",
+      "author": "Joe Mabel",
+      "captured": "2026-09-15",
+      "view": "under deck, looking west",
+      "license": "CC BY-SA 4.0",
+      "sha256": "79c6f8f76254b0c5ce42c79fa1c343d296f5007fffda1dc211df644077cb3c17"
+    },
+    {
+      "file": "street-approach.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Potsdamer_Stra%C3%9Fe_und_Potsdamer_Br%C3%BCcke%2C_2025-04-30.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/01/Potsdamer_Stra%C3%9Fe_und_Potsdamer_Br%C3%BCcke%2C_2025-04-30.jpg",
+      "author": "Roy Zuo",
+      "captured": "2025-04-30",
+      "view": "southwest approach, looking northeast",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c8b7e177722e1d7182d5a5d9232139c56d37b34123f3b073c136e168567e5ef2"
+    },
+    {
+      "file": "street-approach-west.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Potsdamer_Stra%C3%9Fe_und_Potsdamer_Br%C3%BCcke%2C_2025-04-30_%282%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/Potsdamer_Stra%C3%9Fe_und_Potsdamer_Br%C3%BCcke%2C_2025-04-30_%282%29.jpg",
+      "author": "Roy Zuo",
+      "captured": "2025-04-30",
+      "view": "second southwest approach, looking northeast",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5dff14f446d88dc1734cec211824b894e7c74fa87c7470b7df6a42d63e3f14c0"
+    },
+    {
+      "file": "bridge-edge.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Potsdamer_Br%C3%BCcke_%28Berlin%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Potsdamer_Br%C3%BCcke_%28Berlin%29.jpg",
+      "author": "Anastasiya Lvova",
+      "captured": "2026-06-20",
+      "view": "near bridge, handheld photograph",
+      "license": "CC BY-SA 4.0",
+      "sha256": "92436aea9ff82272b3061e1b77c0f1dc629c7d726e78fc9073957f6ccc32ac10"
+    }
+  ],
+  "probe": {
+    "photoSha256": {
+      "boat-east-far.jpg": "2a9206e2d3e3b14fb9dabe4555fa016e2d12bbe05b6f94df92f519d43adaad47",
+      "boat-east-near.jpg": "6e88f30c56f03b0c61023ebf8390e733c1b72d61f5555f1cae16c721f275a98c",
+      "boat-under.jpg": "79c6f8f76254b0c5ce42c79fa1c343d296f5007fffda1dc211df644077cb3c17",
+      "bridge-edge.jpg": "92436aea9ff82272b3061e1b77c0f1dc629c7d726e78fc9073957f6ccc32ac10",
+      "street-approach-west.jpg": "5dff14f446d88dc1734cec211824b894e7c74fa87c7470b7df6a42d63e3f14c0",
+      "street-approach.jpg": "c8b7e177722e1d7182d5a5d9232139c56d37b34123f3b073c136e168567e5ef2"
+    },
+    "maximumImageEdgePixels": 1920,
+    "inputImages": 6,
+    "colmapVersion": "4.2.1",
+    "isGeoreferenced": false,
+    "reconstructions": []
+  },
+  "geometricMatches": [
+    {
+      "files": [
+        "boat-east-far.jpg",
+        "boat-east-near.jpg"
+      ],
+      "inlierMatches": 16,
+      "configuration": 3
+    },
+    {
+      "files": [
+        "boat-east-far.jpg",
+        "boat-under.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-far.jpg",
+        "bridge-edge.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-far.jpg",
+        "street-approach-west.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-far.jpg",
+        "street-approach.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-near.jpg",
+        "boat-under.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-near.jpg",
+        "bridge-edge.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-near.jpg",
+        "street-approach-west.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-east-near.jpg",
+        "street-approach.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-under.jpg",
+        "bridge-edge.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-under.jpg",
+        "street-approach-west.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "boat-under.jpg",
+        "street-approach.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "bridge-edge.jpg",
+        "street-approach-west.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "bridge-edge.jpg",
+        "street-approach.jpg"
+      ],
+      "inlierMatches": 0,
+      "configuration": 1
+    },
+    {
+      "files": [
+        "street-approach-west.jpg",
+        "street-approach.jpg"
+      ],
+      "inlierMatches": 42,
+      "configuration": 3
+    }
+  ],
+  "status": "visual_reference_only",
+  "captureScope": "Two street approaches, three canal views, and one handheld bridge view. No common model or metric control was produced.",
+  "sourceProbeSha256": "91a90870c7b07afcd9479a5dbaebbd2ef8069cc99330ea9128413cac57df2b0d"
+}

@@ -1,0 +1,39 @@
+{
+  "compilerDeltaProofSha256": "9f6d1b17ba20df623678cefc2052f3d4b6a302283b1945ed654b3d7e6add01f8",
+  "format": "berlin-5818-native-archive-crosscheck-1",
+  "independentArchiveReadbackSha256": "95bb87beb9931328515ffc96481561066387b2bf6f0d75e82aea91007e3244c8",
+  "nativeCompilerExit": 0,
+  "nativeReaderSha256": "997e1c6673ea3e542804fa14c23e0108679fe0c911799039d0c0275b671a348d",
+  "priorNativePhysicsReadbackSha256": "d2e122023a3ef6be78cd7db43944f242d2051d23d17535e4eacaf622932c501f",
+  "publicVerificationKeySha256": "8cb6143b87840e0b9d1a5cf76d3be7af1329d6007c54793b67cdbd478a766903",
+  "readBackDirectlyFromSignedArchive": [
+    "berlin_debe04yy50002bcd",
+    "berlin_debe04yy50002bjn",
+    "berlin_debe04yy50002bw1",
+    "berlin_debe04yy50002c6d",
+    "berlin_debe04yy50002cez_79935714e08b54d8",
+    "berlin_debe04yy50002cie_c2ee6735951b35b7",
+    "berlin_debe04yy50002ciz",
+    "berlin_debe04yy50002cke_423e00e41de758dc",
+    "berlin_debe04yy50003dmt_4a1d75b32399aacb",
+    "berlin_debe04yy50003en7"
+  ],
+  "reusedExactModelAndPhysicsRows": 703,
+  "scope": "Standalone signed archive with ten native repairs; no WRP placement or runtime test",
+  "signatureSha256": "c2e61ab434750450212c8b008e537d7b2fc175d46db2d007b71f9d0cbc9fb407",
+  "signedArchive": {
+    "archivesSha256": {
+      "berlin_city_lod2_384_5818.pbo": "1070fb54a971799f5e63f56272ff932f08e7f13701969d2c6437a31d990712d4"
+    },
+    "cityModelIndexSha256": "fe236e3093e66f87c5f2af3c9822169a2d1701b8f2525fa4fc834659eb2b0a89",
+    "exactPboMembersVerified": 714,
+    "format": "berlin-signed-city-shards-1",
+    "physicsReadbackSha256": {
+      "lod2_384_5818": "282fcc25656836b299c00d428ed87096d6d8db2fdcf2b611b8517f58f479d50a"
+    },
+    "signatureVerifiedWithFixtureKey": true,
+    "verifiedNativeModelCount": 713
+  },
+  "signedArchiveProofSha256": "37c80d0f21410102fa16744139121229d73a4d4efd0239d6812832df33cb8247",
+  "sourceManifestSha256": "71faa83787db0f42ed770226d6e09a659d2d51af6c887bd7bb21238664807044"
+}
