@@ -103,35 +103,36 @@ def finish(active, seed, trial, stage_proof=None):
     previous = active / 'inputs.sha256'
     seed_proof = seed.parent / 'compiler-seed-proof.json'
     source_manifest_sha = digest(previous)
-    expected = input_expectation(active, source_manifest_sha, seed_proof, stage_proof)
+    expectation = input_expectation(active, source_manifest_sha, seed_proof, stage_proof)
     pins = read_pins(previous, active)
-    require(len(pins) == expected['pinnedInputCount'] and {path.parts[0] for path in pins} == PINNED_GROUPS
+    require(len(pins) == expectation['pinnedInputCount'] and {path.parts[0] for path in pins} == PINNED_GROUPS
             and {path for path in pins if path.parts[0] == 'compat'} == REGISTRIES,
             'Source changed the exact frozen pin inventory')
     seed_manifest_sha = digest(seed / 'inputs.sha256')
     require(seed_manifest_sha == json.loads(seed_proof.read_bytes())['compilerSeedInputsSha256'],
             'Fresh immutable prefix seed is not verified')
     copied, aliases = check_clone(active, seed, clone, final, pins)
+    world_proof = json.loads((clone / WORLD_PROOF).read_bytes())
+    require(world_proof['editableWrpSha256'] == pins[WRP]
+            and world_proof['editableObjectCount'] == expectation['editableObjectCount']
+            and len(world_proof['modelIndexSha256s']) == 7, 'Wrong editable world or signed city groups')
+    prefix_sha = world_proof[expectation['terrainProofField']]
+    if stage_proof is not None:
+        require(expectation['editableWrpSha256'] == pins[WRP]
+                and expectation['stagedWorldProofSha256'] == pins[WORLD_PROOF]
+                and world_proof['modelIndexSha256s'] == expectation['worldModelIndexSha256s']
+                and prefix_sha == expectation['editableTerrainAndMaterialPrefixSha256'],
+                'Fischer recovery WRP, terrain or city index differs from the ready snapshot')
 
     # Check all cloned data at the temporary path; relative pin hashes stay exactly the same.
-    validation = ''.join(f'{expected}  {clone / path}\n' for path, expected in pins.items())
+    validation = ''.join(f'{checksum}  {clone / path}\n' for path, checksum in pins.items())
     subprocess.run(['sha256sum', '--strict', '--quiet', '--check', '-'],
                    input=validation, text=True, check=True)
     with (clone / 'inputs.sha256').open('x', encoding='utf-8') as receipt:
-        for path, expected in pins.items():
-            receipt.write(f'{expected}  {final / path}\n')
+        for path, checksum in pins.items():
+            receipt.write(f'{checksum}  {final / path}\n')
     require(digest(previous) == source_manifest_sha and read_pins(clone / 'inputs.sha256', final) == pins,
             'Frozen source or normalized pins changed')
-    world_proof = json.loads((clone / WORLD_PROOF).read_bytes())
-    require(world_proof['editableWrpSha256'] == pins[WRP] and world_proof['editableObjectCount'] == expected['editableObjectCount']
-            and len(world_proof['modelIndexSha256s']) == 7, 'Wrong editable world or signed city groups')
-    prefix_sha = world_proof[expected['terrainProofField']]
-    if stage_proof is not None:
-        require(expected['editableWrpSha256'] == pins[WRP]
-                and expected['stagedWorldProofSha256'] == pins[WORLD_PROOF]
-                and world_proof['modelIndexSha256s'] == expected['worldModelIndexSha256s']
-                and prefix_sha == expected['editableTerrainAndMaterialPrefixSha256'],
-                'Fischer recovery WRP, terrain or city index differs from the ready snapshot')
     (clone / 'status.txt').write_text('Reflink-verified recovery input. No compiler has run.\n', encoding='utf-8')
     clone.rename(final)
     require(all((final / relative).resolve(strict=True) == target for relative, target in aliases.items())
@@ -160,7 +161,7 @@ def finish(active, seed, trial, stage_proof=None):
         'oldCompilerStateNotRead': True,
     }
     if stage_proof is not None:
-        details['sourceWholeWorldReadyReceiptSha256'] = expected['readyReceiptSha256']
+        details['sourceWholeWorldReadyReceiptSha256'] = expectation['readyReceiptSha256']
     with (trial / 'recovery-ready-proof.json').open('x', encoding='utf-8') as proof:
         json.dump(details, proof, sort_keys=True, indent=2)
         proof.write('\n')

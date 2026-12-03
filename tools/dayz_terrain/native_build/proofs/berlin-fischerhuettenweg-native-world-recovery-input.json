@@ -1,0 +1,49 @@
+{
+  "format": "berlin-fischerhuettenweg-world-native-reserve-proof-1",
+  "nativeCompilerRun": false,
+  "normalizedPinMappingsIndependentlyEqual": true,
+  "offlineVerifiedRecoveryInput": {
+    "activeFrozenInputsSha256": "92722a791f8a403f28901bf1dc6142025875c9ac61d6895e763ff15e8b8b7cd4",
+    "cityModelIndexSha256s": [
+      "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+      "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+      "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+      "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+      "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+      "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+      "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+    ],
+    "editableObjectCount": 299439,
+    "editableWrpSha256": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+    "format": "berlin-reflink-native-recovery-input-1",
+    "freshCompilerSeedInputsSha256": "e8817cf3b63b9c7b1dd9235ff369237938d356790f34445b162d21b83e1ca31e",
+    "freshCompilerSeedProofSha256": "d14f7ca94778df46862fc833f22106c30b59050bdd2d8b308921b44db45af05c",
+    "freshOutputDirectoryEmpty": true,
+    "independentInputFileCount": 12283,
+    "nativeCompilerRun": false,
+    "newPrefixUsesVerifiedSeedRegistryHashes": {
+      "compat/pfx/system.reg": "3a4078b17476ce165a91a6632773ab77680d5a9faf8f3ee5c43ede710dc1e56c",
+      "compat/pfx/user.reg": "71f1d07aa1d509ef33ecac241b4688d6bab3d9a98b0ac62207bb0722baadd820",
+      "compat/pfx/userdef.reg": "5fbc5b11b2cea7f5fd4ef17add54db55c7c94f852db2a83f8729f40ea2402bb1"
+    },
+    "oldCompilerStateNotRead": true,
+    "pinnedInputGroups": {
+      "Binarize": 4,
+      "compat": 3,
+      "dependency-artifacts": 66,
+      "project": 12209,
+      "world-models.txt": 1
+    },
+    "preservedTerrainAndMaterialPrefixSha256": "4586c381ba8c2edd08873c40ab83508edc7bc64adfa48b67ce9e85746f07e6e7",
+    "recoveryInputsSha256": "bdb8147b97b7bb2751596924ff7a937bbae04a9aeaeaea6936df46f3c751f5e6",
+    "relativeNormalizedInputsSha256": "2f26df3db0a86e1cb3aafe7a8535d9c95ff219178c1fa4f3eb135e2e3c32d201",
+    "separateInputFileInodes": 11198,
+    "sharedReadOnlyResourcePins": 1085,
+    "sourceWholeWorldReadyReceiptSha256": "87b63d29b7ab104e8e3811dc324df600fad3ed629d81f3fd53de4be0cd37b856",
+    "verifiedWorldProofSha256": "b548291a4760188c65af10647f1a2f49aba81dc86e79ce715d4aa4171fc79d5e"
+  },
+  "preservedFirstNativeReadbackSha256": "902a7852956ad94639aee33f172b2eb22ee0faf969ae06afa91642830abb2b9e",
+  "recoveryReadyReceiptSha256": "43b8f740b106a6c765a652aeed640a9db8400cbb39e98cdf91347308a45cfb12",
+  "reserveStage": "staging/berlin-fischerhuettenweg-compiler-stage.NWYrVi/whole-world-recovery.dBZsyZ/compile-input",
+  "untouchedEmptyCompilerOutputs": true
+}
