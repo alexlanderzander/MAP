@@ -1,0 +1,14 @@
+{
+  "compilerInputsSha256": "e9195fc08c4b2f6f1c2c44237fe651e93ac9f06ecf6b3b39152c0de458cd3c80",
+  "editableWrpSha256": "f29a4ba532e7a98c87fb51dff5064f676865cf64daf1dc924f0bb2efe3a33758",
+  "format": "berlin-wannsee-sidewalk-repair-source-ready-1",
+  "maximumAreaResidualM2": 2.724453692162787e-14,
+  "mlodManifestSha256": "4d00bd4b5f418ac21168dee18d911a10ea445dc538bc67b9f948bd46229e4a51",
+  "models": 21,
+  "removedAreaM2": 316.89295804507685,
+  "repairPlanSha256": "af93ea937424c8e5864b7a9c65b2d0733c543461ccb1979484c1ba2f122b59cc",
+  "scope": "surveyed sidewalk source clipping and MLOD readback; native compile and game testing pending",
+  "sourceProofSha256": "3c4cce662e05b883b89c91ac2f1a3a72440932b8db18785966dd1a813282e152",
+  "stagedTriangles": 7978,
+  "untouchedTriangles": 7567
+}

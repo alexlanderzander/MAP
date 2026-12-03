@@ -1,0 +1,63 @@
+{
+  "bridgeModels": {
+    "riffy/berlinfull/models/bridge/berlin_avus_huettenweg_below.p3d": {
+      "mlodSha256": "99faa709bd5493bb7d2f8f5d88a10e26fb8c890b5dd9fcc58ce9b7af7808b845",
+      "odolSha256": "951ad2137e9d6d9ff7d51159f386bd465a68af66118a3d4da3edf5e06ab9817e",
+      "physicsLods": [
+        {
+          "collisionComponents": 470,
+          "faces": 2350,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 0,
+          "faces": 900,
+          "resolution": "Roadway"
+        },
+        {
+          "collisionComponents": 470,
+          "faces": 2350,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 470,
+          "faces": 2350,
+          "resolution": "Fire Geometry"
+        }
+      ]
+    },
+    "riffy/berlinfull/models/bridge/berlin_avus_huettenweg_bridge.p3d": {
+      "mlodSha256": "da8464dcbef72af36398e6e26290a35d8ef4c61908654badf4b438668ec939cd",
+      "odolSha256": "87838171661151f79a4f1d642822a2688815769beef8468dfce8c2461879c464",
+      "physicsLods": [
+        {
+          "collisionComponents": 811,
+          "faces": 4055,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 0,
+          "faces": 1305,
+          "resolution": "Roadway"
+        },
+        {
+          "collisionComponents": 811,
+          "faces": 4055,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 811,
+          "faces": 4055,
+          "resolution": "Fire Geometry"
+        }
+      ]
+    }
+  },
+  "editableWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+  "format": "berlin-avus-verified-native-assets-1",
+  "nativeOverlayProofSha256": "0b5f5de3ff9764bf459b74191c9651916766d6c5fbec6627515faf6ff0f71a2a",
+  "roadModels": 368,
+  "roadOdolInventorySha256": "7ed043dda34a8bd3b06f8ec95265b00e61717af62f2733caa8cd86fda4301441",
+  "roadwayFaces": 50677,
+  "scope": "verified source to native Roadway and bridge collisions; game testing pending"
+}
