@@ -62,3 +62,32 @@ python3 "$water/prepare_surface.py" \
 Der Geometrieexport erstellt sieben MLOD-Quellmodelle mit 105 Dreiecken. Sieben gemeinsame Wasserkanten stimmen punktgenau überein. Das native Raster verändert 0,620 m² innerhalb des 7,8125-mm-Prüfstreifens am Ufer. Im vorhandenen Berliner Tiefenband-Datensatz beträgt die gemessene Deckung im Ausschnitt 0 m². Der Prüfstand enthält die Oberfläche mit ihrem Mittelwasser und belässt den vorhandenen Gewässergrund.
 
 Der Quellplan gilt ausschließlich für diesen Bereich. Der stadtweite Index führt den gesamten Landwehrkanal weiterhin als Gewässer mit mehreren Pegelständen. Die vorbereitete Wasserfläche wird erst nach der Windows-Abnahme des Wannsee-Teichs in einen eigenen DayZ-Prüfbau übernommen.
+
+## Bodenabgleich mit Havel-25
+
+Der Offline-Abgleich rekonstruiert alle 244 Oberflächendreiecke aus den 13
+geprüften Mesh-Dateien. Er schneidet die Wasserflächen entlang der tatsächlichen
+12-m-Geländedreiecke des Havel-25-WRP. Das Ergebnis enthält die Flächen je
+Wasserkachel und berücksichtigt das trockene Loch der Spree-Geometrie. Maßgeblich
+sind die Oberflächenhöhen, die die späteren Platzierungen als Float32 speichern.
+
+| Ausgewählter Ausschnitt | Wasserfläche der Quelle | Gelände auf oder über Sollspiegel | Potenziell mindestens 1,50 m Wassertiefe |
+|---|---:|---:|---:|
+| Spree am Monbijoupark | 11.318,19 m² | 4.930,80 m² | 0,00 m² |
+| Landwehrkanal an der Potsdamer Brücke | 7.136,72 m² | 6.096,39 m² | 745,83 m² |
+
+Beide Ausschnitte enthalten im vorhandenen amtlichen Datensatz 0 m²
+vermessene Tiefenbänder. Für spätere Wasserplatzierungen muss das Flussbett
+separat belegt oder als modelliertes Bett gekennzeichnet und geprüft werden.
+Der Abgleich misst das unveränderte Havel-25-Terrain. Der separate
+Wannsee-Test auf Windows bleibt erforderlich. [Prüfbeleg mit
+Quellprüfsummen](../native_build/proofs/berlin-havel25-river-terrain-coverage.json)
+
+```bash
+python3 tools/dayz_terrain/native_water/audit_reach_terrain.py \
+  --terrain "$havel25_editable_wrp" \
+  --terrain-sha256 c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b \
+  --manifest "$spree_source/surface-manifest.json" \
+  --manifest "$landwehr_source/surface-manifest.json" \
+  --out "$new_report"
+```

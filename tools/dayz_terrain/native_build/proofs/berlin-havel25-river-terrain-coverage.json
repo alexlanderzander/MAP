@@ -1,0 +1,148 @@
+{
+  "format": "berlin-native-water-column-audit-1",
+  "editableTerrainSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "existingTerrainOnly": true,
+  "scope": "Theoretical water-column area on unchanged native terrain. No seabed measurement, placement, gameplay, or Windows validation.",
+  "reaches": [
+    {
+      "reach": "spree_monbijou",
+      "officialId": "e_gew_gewaesser_fl.100",
+      "surfaceManifestSha256": "87361bc91e2dfd1421d6ca1dd981d20ce8a814cc04888227fd20ce6dd017cb4a",
+      "surveyedBedAreaM2": 0.0,
+      "plannedWaterAreaM2": 11318.18782043457,
+      "plannedSurfaceComponents": 1,
+      "plannedSurfaceHoles": 1,
+      "sourceStageM": 30.791,
+      "float32StageM": 30.791000366210938,
+      "positiveColumnM2": 6387.386923331454,
+      "atLeast5CmM2": 4003.617896512251,
+      "atLeast150CmM2": 0.0,
+      "terrainOccludedM2": 4930.800897103116,
+      "largest150CmComponentM2": 0.0,
+      "tiles": [
+        {
+          "id": "berlin_water_spree_monbijou_0252_0241",
+          "meshSha256": "a1c8721fca86624c950d52e3b00a2a1341db8b83b884e2d23a1fafa73d488dc0",
+          "plannedAreaM2": 237.4881591796875,
+          "positiveColumnM2": 82.4216953212715,
+          "atLeast5CmM2": 0.0,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_spree_monbijou_0252_0242",
+          "meshSha256": "352c7a828611cf74e65348e12c441719c2f41a2480edffd705addbcbc73bd464",
+          "plannedAreaM2": 2927.7734756469727,
+          "positiveColumnM2": 1807.8378489522174,
+          "atLeast5CmM2": 1005.7171967993927,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_spree_monbijou_0252_0243",
+          "meshSha256": "12de549e21b559ba710c3ee81ad6e88f177fce30b6ae2ef6c39bbbd61c216880",
+          "plannedAreaM2": 1330.2978973388672,
+          "positiveColumnM2": 749.8591589498016,
+          "atLeast5CmM2": 456.6599516308404,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_spree_monbijou_0253_0240",
+          "meshSha256": "a9d3012833bc2d1efd4b34854aace9982b4bbfc89b0ca83b1c4a87ea0fb09f3b",
+          "plannedAreaM2": 2069.279136657715,
+          "positiveColumnM2": 1280.7075480520025,
+          "atLeast5CmM2": 948.3981782553626,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_spree_monbijou_0253_0241",
+          "meshSha256": "41596b0304c91634eb1ae99cdfc6b5168209e434505916e66c664b1b6628dbc1",
+          "plannedAreaM2": 3771.072738647461,
+          "positiveColumnM2": 2192.9293839032425,
+          "atLeast5CmM2": 1353.1523926535206,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_spree_monbijou_0253_0242",
+          "meshSha256": "7e84f7e34525bcc3d9677ff28e10a952d375586654aae993072d2e436c23ccbf",
+          "plannedAreaM2": 982.2764129638672,
+          "positiveColumnM2": 273.63128815357237,
+          "atLeast5CmM2": 239.6901771784163,
+          "atLeast150CmM2": 0.0
+        }
+      ]
+    },
+    {
+      "reach": "landwehr_potsdamer",
+      "officialId": "e_gew_gewaesser_fl.140",
+      "surfaceManifestSha256": "131dc83c11b20791edfe5af2d622298f09fdf6adb5e83ecc7b79500262fa49e4",
+      "surveyedBedAreaM2": 0.0,
+      "plannedWaterAreaM2": 7136.718528747559,
+      "plannedSurfaceComponents": 1,
+      "plannedSurfaceHoles": 0,
+      "sourceStageM": 32.03,
+      "float32StageM": 32.029998779296875,
+      "positiveColumnM2": 1040.3292441295569,
+      "atLeast5CmM2": 1030.9638804838805,
+      "atLeast150CmM2": 745.8301628504217,
+      "terrainOccludedM2": 6096.3892846180015,
+      "largest150CmComponentM2": 703.6526252648839,
+      "tiles": [
+        {
+          "id": "berlin_water_landwehr_potsdamer_0234_0221",
+          "meshSha256": "434a9aedb8e0735e71bb5dbd84ccacc0c3896de082bdab32cb7197265ef06b19",
+          "plannedAreaM2": 412.5116424560547,
+          "positiveColumnM2": 162.4812792550102,
+          "atLeast5CmM2": 160.6774520624786,
+          "atLeast150CmM2": 100.36214400038989
+        },
+        {
+          "id": "berlin_water_landwehr_potsdamer_0234_0222",
+          "meshSha256": "afb8a05168d5cb57984ef05a8c68c2451a012180e6dfded33e150cfa3fe6553c",
+          "plannedAreaM2": 2166.8802947998047,
+          "positiveColumnM2": 0.0,
+          "atLeast5CmM2": 0.0,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_landwehr_potsdamer_0234_0223",
+          "meshSha256": "8ee5bc336030b450c595c66f9ab4bc79c15fc077cbc5f987271845c881629008",
+          "plannedAreaM2": 79.60521697998047,
+          "positiveColumnM2": 0.0,
+          "atLeast5CmM2": 0.0,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_landwehr_potsdamer_0235_0219",
+          "meshSha256": "49cea0e4da9c27c1a0e8ee682e92d5ab20759039f084483d8cf96b6beec2be6b",
+          "plannedAreaM2": 234.38699340820312,
+          "positiveColumnM2": 0.0,
+          "atLeast5CmM2": 0.0,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_landwehr_potsdamer_0235_0220",
+          "meshSha256": "0f54ef092e2c66ac5045acd9f104bf877f69dcc0a94fe45215dd7f20a6cfce47",
+          "plannedAreaM2": 2340.752555847168,
+          "positiveColumnM2": 0.0,
+          "atLeast5CmM2": 0.0,
+          "atLeast150CmM2": 0.0
+        },
+        {
+          "id": "berlin_water_landwehr_potsdamer_0235_0221",
+          "meshSha256": "390eb1f45bc97d00d8fadb49a3d7f587c1df261205c0ffe608e74c2de91aaaae",
+          "plannedAreaM2": 1807.8358535766602,
+          "positiveColumnM2": 877.8479648769284,
+          "atLeast5CmM2": 870.2864284226163,
+          "atLeast150CmM2": 645.4680188500317
+        },
+        {
+          "id": "berlin_water_landwehr_potsdamer_0235_0222",
+          "meshSha256": "a82a2bfbbd224a789b27e62e15b1870414b46728744c2325de619025c93f48b2",
+          "plannedAreaM2": 94.7459716796875,
+          "positiveColumnM2": 0.0,
+          "atLeast5CmM2": 0.0,
+          "atLeast150CmM2": 0.0
+        }
+      ]
+    }
+  ]
+}
