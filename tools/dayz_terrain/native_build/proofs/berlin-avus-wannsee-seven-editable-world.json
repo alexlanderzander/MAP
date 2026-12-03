@@ -1,0 +1,108 @@
+{
+  "addedCityBuildingModels": 5666,
+  "appendedAbsoluteWestModelsUnchanged": 3794,
+  "appendedEastBuildingModels": 1872,
+  "appendedEastSignedRoadwayModels": 1096,
+  "appendedWestSignedRoadwayModels": 2223,
+  "cityTiles": 21,
+  "combinedPlacementReadbackSha256": "5aad94eb0a626ec3ea12f238ab9174b68aefe86d133045944d476cfcba0e9dd8",
+  "combinedPlanSha256": "e63a190b4ace078a49b91f0a62bbdba367d8a1e021f6f31c247961d046634281",
+  "editableObjectCount": 299218,
+  "editableWrpSha256": "f29a4ba532e7a98c87fb51dff5064f676865cf64daf1dc924f0bb2efe3a33758",
+  "enginePlaytestPending": true,
+  "exactDoorwayGroundSamples": 3319,
+  "exactTerrainVertexSamples": 54280,
+  "format": "berlin-avus-wannsee-seven-editable-world-handoff-1",
+  "inheritedRoadPlanOverlapSummary": {
+    "carriageway": {
+      "modelsChecked": 382,
+      "modelsWithFootprintOverlap": 5,
+      "overlapAreaM2": 1.7480603366810255,
+      "overlapPairs": 5
+    },
+    "cycleway": {
+      "modelsChecked": 127,
+      "modelsWithFootprintOverlap": 0,
+      "overlapAreaM2": 0,
+      "overlapPairs": 0
+    },
+    "sidewalk": {
+      "modelsChecked": 390,
+      "modelsWithFootprintOverlap": 21,
+      "overlapAreaM2": 316.892958040959,
+      "overlapPairs": 26
+    }
+  },
+  "maxPlacementAxisErrorM": [
+    0.00048437499935971573,
+    1.8920898412488896e-06,
+    0.00048437499935971573
+  ],
+  "measuredPromotedEastRooms": 19,
+  "measuredPromotedWestRooms": 10,
+  "minimumSeparationToTheInsertedAvusSurfaceBoundsM": 340.2319999998435,
+  "modelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e"
+  ],
+  "nativeWorldCompilePending": true,
+  "preservedObjectCountExact": 293552,
+  "preservedTerrainAndMaterialPrefixSha256": "4577cc0a8f21776791f3bfee940b55c814667a8ab4cee6f2f08777f957cbe904",
+  "previousWestWorldProofSha256": "5891a78c4089ddae8792bd63ad6dd61506ab59c5bc41ae00c46b969eeff34a50",
+  "resourcedCityModels": 8943,
+  "retiredCombinedStockProxies": 929,
+  "retiredCombinedStockProxyKinds": {
+    "house_1w03.p3d": 700,
+    "houseblock_2f1.p3d": 83,
+    "houseblock_3f1.p3d": 100,
+    "t_betulapendula_2f.p3d": 39,
+    "t_pinussylvestris_2f.p3d": 7
+  },
+  "roadClearanceReadbackSha256": "33f053c7f75b41c3a0c81e2006579d8b7f30d6b2e14611510f9d311207f0a23b",
+  "roadFootprintClearanceHoldBuildingIds": [
+    "DEBE00YY1680008V",
+    "DEBE06AL1XH0000F",
+    "DEBE06YYA00002fU",
+    "DEBE06YYA00003Hr",
+    "DEBE06YYA000082c",
+    "DEBE06YYA00008II",
+    "DEBE06YYA0000B2u",
+    "DEBE06YYA0000F4r",
+    "DEBE06YYA0000G2M",
+    "DEBE06YYA0000GRd",
+    "DEBE06YYA0000IEJ",
+    "DEBE06YYA0000MSW",
+    "DEBE06YYA0000OFS",
+    "DEBE06YYA0000Pcl",
+    "DEBE06YYA00036Y1",
+    "DEBE06YYD00000fL",
+    "DEBE06YYD00001ZR",
+    "DEBE06YYD00002Dj",
+    "DEBE06YYD00004cg",
+    "DEBE06YYD00004fe",
+    "DEBE06YYD00006Zr",
+    "DEBE06YYD00007hr",
+    "DEBE06YYD00008G7",
+    "DEBE06YYD0001CuB",
+    "DEBE06YYD0001D84",
+    "DEBE06YYD0001D87"
+  ],
+  "roadFootprintClearanceHoldByKind": {
+    "carriageway": 4,
+    "sidewalk": 25
+  },
+  "roadFootprintClearanceHoldThresholdM2": 0.001,
+  "roadRepairExactInputSha256": "af93ea937424c8e5864b7a9c65b2d0733c543461ccb1979484c1ba2f122b59cc",
+  "scope": "editable compilation candidate with exact seven signed city tiles; surveyed-road footprint hold rows require separate review",
+  "sourceWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+  "terrainEquivalenceSha256": "5d8ea2b4ace985c782e3a901791d1cff850ce717ecb974225d3e2a52efc2cb7f",
+  "verifiedWorldReceiptSha256": "b8b13ff4ba53df67de3ad07e419eb01eddd49ea43712953b89c0ec4c9e12e68d",
+  "westWorldEditableSha256": "b253909e666a11c30c1830791d991cc0c57dced9e5b2e6accba3b3dd0e33807d",
+  "wholeTerrainGridExactToAvus": true,
+  "worldCustomModelPaths": 10794,
+  "worldModelsSha256": "3fe3c94fd37c407deb65c618fb5810d42ab88020991da9eb080b975e00a69594"
+}
