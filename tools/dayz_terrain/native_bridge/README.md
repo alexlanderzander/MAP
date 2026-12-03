@@ -51,3 +51,18 @@ python3 tools/dayz_terrain/native_bridge/verify_marshall_pavement.py \
 ```
 
 Eine Messzelle von 0,75&nbsp;m wird nur verwendet, wenn die Medianhöhen von mindestens zwei Befliegungsstreifen innerhalb von 10&nbsp;cm übereinstimmen. Die Prüfung hält für jede Fahrbahnseite abwechselnd ganze Ein-Meter-Stationen zurück und vergleicht deren Messwerte mit dem berechneten Profil. Sie misst damit die Profilgüte an wiederholt beobachteten Punkten. Die Ausgaben enthalten die Messzellen, die Prüfwerte beider Fahrbahnseiten und ein nach oben offenes Diagnosemodell der gemessenen Oberfläche. Für eine DayZ-Überquerung fehlen die vollständigen Geländeanschlüsse und die geschlossene Kollisionsgeometrie.
+
+## Die beiden Herkulesbrücken zuordnen
+
+`verify_herkules_spans.py` ordnet die beiden amtlichen LoD2-Brückenhüllen den getrennten Einträgen für Platten- und Bogenbrücke in der WSA-Tabelle zu. Das Skript benötigt Shapely 2. Es richtet die Achse des Landwehrkanals anhand von vier benannten Querungen aus und prüft je Brückenhülle, welcher WSA-Eintrag innerhalb von 10&nbsp;m liegt. Der Prüfbericht enthält die Achsenquerungen in EPSG:25833, die Originaldaten der WSA-Tabelle, den Abgleich mit der vorhandenen OSM-Route und die Prüfsummen der Eingaben.
+
+```bash
+python3 tools/dayz_terrain/native_bridge/verify_herkules_spans.py \
+  --worklist "$central/central-bridge-worklist.json" \
+  --nautical "$central/central-marshall-bridge-source/nautical-reference.json" \
+  --wsa "$central/central-marshall-bridge-source/als-verification/wsa-2021-reported-underside-controls.json" \
+  --connections "$survival_input/coverage-geodata-2/native-connection-candidates.json" \
+  --lod2-cache "$source_inventory/LoD2" --out "$new_proof"
+```
+
+Die drei Unterkantenhöhen je Querung sind als Angaben der WSA-Tabelle belegt. Für ihre räumliche Zuordnung sind die Lage der Messquerschnitte und die Realisierung des Höhendatums erforderlich. Für befahrbare Übergänge werden zusätzlich Fahrbahnhöhen und Anschlüsse an beiden Enden benötigt.
