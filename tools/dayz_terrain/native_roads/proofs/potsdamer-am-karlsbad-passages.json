@@ -1,0 +1,1310 @@
+{
+  "format": "berlin-karlsbad-passage-controls-1",
+  "captureDate": "2021-01-09",
+  "roadSurvey": "Berlin Straßenbefahrung 2014/2015",
+  "crs": "EPSG:25833",
+  "verticalReference": "NHN; DGM1 and WRP controls reported independently",
+  "axisId": "c_strassenabschnitte.70347",
+  "axisUtm": [
+    [
+      389220.67924855,
+      5818382.15926517
+    ],
+    [
+      389296.08549855,
+      5818466.5613485
+    ]
+  ],
+  "sources": {
+    "alkisCurrent": {
+      "url": "https://gdi.berlin.de/services/wfs/alkis_gebaeude?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis_gebaeude:gebaeude&bbox=389195,5818370,389315,5818480,EPSG:25833&srsName=EPSG:25833&outputFormat=application/json&count=500",
+      "rawSha256": "14978361337affaecb75d32db70eb120f4f88c47a522f2627aa20443e6692a4a"
+    },
+    "roadClearanceSurvey": {
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung:al_durchfahrtshoehe&bbox=389195,5818370,389315,5818480,EPSG:25833&srsName=EPSG:25833&outputFormat=application/json&count=500",
+      "rawSha256": "63c588f5222ec1c3d2aeed54c4f20df4127df8585c546f664894bc245e0676df"
+    },
+    "roadCurbsSurvey": {
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung:bd_bordstein&bbox=389195,5818370,389315,5818480,EPSG:25833&srsName=EPSG:25833&outputFormat=application/json&count=500",
+      "rawSha256": "6710f8def62043e2d9a8467489eaa2a273b923ca18c21d230dcacd5dc9e61079"
+    },
+    "streetSequence": {
+      "url": "https://api.kartaview.org/2.0/sequence/3461313/photos?itemsPerPage=250&page=5",
+      "rawSha256": "9956c54b20a27e20189e712619e7e6d14d507c23db527a61548cbf9434a46f38",
+      "frames": [
+        {
+          "id": "1255151637",
+          "sequenceIndex": 1002,
+          "captured": "2021-01-09 11:42:14",
+          "view": "https://kartaview.org/details/3461313/1002/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_c911e_604d67af6718f.jpg",
+          "imageLthSha256": "bddd280e66e586be6875b7a25818d9417fe4c3257525b8409a98c43c1130e82c"
+        },
+        {
+          "id": "1255151649",
+          "sequenceIndex": 1003,
+          "captured": "2021-01-09 11:42:17",
+          "view": "https://kartaview.org/details/3461313/1003/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_2dba5_604d67b1290f1.jpg",
+          "imageLthSha256": "426c797df9efe568e75110d459b26e5f243758faca8c39fd401a2037e3521f63"
+        },
+        {
+          "id": "1255151725",
+          "sequenceIndex": 1007,
+          "captured": "2021-01-09 11:42:23",
+          "view": "https://kartaview.org/details/3461313/1007/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_1d246_604d67b870777.jpg",
+          "imageLthSha256": "2ca55304e5dd42cc7904a79321b14e7afdb0038427a05a60501a0d2e3274483c"
+        },
+        {
+          "id": "1255151749",
+          "sequenceIndex": 1008,
+          "captured": "2021-01-09 11:42:26",
+          "view": "https://kartaview.org/details/3461313/1008/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_92885_604d67ba54031.jpg",
+          "imageLthSha256": "dabda4c1a4fec6220dc0640c1894b9537c0b00962b4f3de8f0920297a27a2438"
+        },
+        {
+          "id": "1255151765",
+          "sequenceIndex": 1009,
+          "captured": "2021-01-09 11:42:28",
+          "view": "https://kartaview.org/details/3461313/1009/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_921ed_604d67bc2fbd4.jpg",
+          "imageLthSha256": "e140ae0c1e78c4e66ba8ca61c5d49281fb59c8bfb34d1193695bd5ff9a89e80a"
+        },
+        {
+          "id": "1255151781",
+          "sequenceIndex": 1010,
+          "captured": "2021-01-09 11:42:29",
+          "view": "https://kartaview.org/details/3461313/1010/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_aef88_604d67bdd5ec5.jpg",
+          "imageLthSha256": "996ea85b55e33a8ec5d29d6a8cc57dda4e822b4d07838e066329f28ffeaeeb07"
+        },
+        {
+          "id": "1255151801",
+          "sequenceIndex": 1011,
+          "captured": "2021-01-09 11:42:31",
+          "view": "https://kartaview.org/details/3461313/1011/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_5daef_604d67bf7f596.jpg",
+          "imageLthSha256": "33006c2e70649f5d82c9f06be00cdf48018931d3b36cad6704e9f9ec6acacf85"
+        },
+        {
+          "id": "1255151821",
+          "sequenceIndex": 1012,
+          "captured": "2021-01-09 11:42:32",
+          "view": "https://kartaview.org/details/3461313/1012/track-info",
+          "imageLandingUrl": "https://storage13.openstreetcam.org/files/photo/2021/3/14/lth/3461313_db913_604d67c153a87.jpg",
+          "imageLthSha256": "627c0a61986361123c2348fb37767463e72735bb014cc2fa9463fe7bb6905259"
+        }
+      ]
+    },
+    "geometrySha256": "3fc17b5c63adb99821698187d7c12699824f6c9caeb6a76c2d62450e1d07c96e",
+    "wrpSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+    "dgm1Sha256": "c70b223f4602baf5f4283e03e6c4d12948dcb7d4098754abc4d1ac08b1a1273e",
+    "bdomSha256": "8ce190c9a5c859eb3573993e096fa9513de3a97157caf67db731f704222a6331"
+  },
+  "wings": [
+    {
+      "id": "DEBE01YYK0002ThR",
+      "sourceBuildingSha256": "0e2a327309f76a0d975ff0b9bff573c7659ce94f7fd36f513b21351e8f5fcdeb",
+      "alkis": {
+        "id": "DEBE00YYcc00009R",
+        "bauart": 2620,
+        "areaM2": 199.61,
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  389236.988,
+                  5818397.718
+                ],
+                [
+                  389237.814,
+                  5818398.656
+                ],
+                [
+                  389231.847,
+                  5818403.909
+                ],
+                [
+                  389230.579,
+                  5818405.026
+                ],
+                [
+                  389229.753,
+                  5818404.088
+                ],
+                [
+                  389229.523,
+                  5818403.824
+                ],
+                [
+                  389223.927,
+                  5818397.407
+                ],
+                [
+                  389218.807,
+                  5818401.911
+                ],
+                [
+                  389217.236,
+                  5818400.125
+                ],
+                [
+                  389221.852,
+                  5818396.063
+                ],
+                [
+                  389221.888,
+                  5818395.654
+                ],
+                [
+                  389222.026,
+                  5818395.267
+                ],
+                [
+                  389222.256,
+                  5818394.926
+                ],
+                [
+                  389222.565,
+                  5818394.655
+                ],
+                [
+                  389222.932,
+                  5818394.47
+                ],
+                [
+                  389223.333,
+                  5818394.383
+                ],
+                [
+                  389223.744,
+                  5818394.4
+                ],
+                [
+                  389233.798,
+                  5818385.509
+                ],
+                [
+                  389234.339,
+                  5818386.228
+                ],
+                [
+                  389240.594,
+                  5818394.543
+                ],
+                [
+                  389241.349,
+                  5818395.547
+                ],
+                [
+                  389239.496,
+                  5818397.176
+                ],
+                [
+                  389238.669,
+                  5818396.238
+                ],
+                [
+                  389236.988,
+                  5818397.718
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "axisAtLod2FacadeUtm": [
+        [
+          389228.141216633,
+          5818390.511432954
+        ],
+        [
+          389236.47267744347,
+          5818399.836822422
+        ]
+      ],
+      "photoFrames": [
+        1002,
+        1003
+      ],
+      "surveyMouths": [
+        {
+          "id": "al_durchfahrtshoehe.15225",
+          "mouth": "southwest",
+          "stationOffsetM": [
+            11.171825724545801,
+            0.6402519858264819
+          ],
+          "heightAboveSurveyedRoadM": 4.35,
+          "utm": [
+            389227.645,
+            5818390.917
+          ],
+          "dgm1M": 34.47,
+          "bdomM": 38.61,
+          "wrpGroundM": 34.51708307647775,
+          "inferredDgmSoffitNhnM": 38.82
+        },
+        {
+          "id": "al_durchfahrtshoehe.15226",
+          "mouth": "southwest",
+          "stationOffsetM": [
+            11.13013028720696,
+            -1.6605525454533634
+          ],
+          "heightAboveSurveyedRoadM": 4.37,
+          "utm": [
+            389229.333,
+            5818389.353
+          ],
+          "dgm1M": 34.48,
+          "bdomM": 46.94,
+          "wrpGroundM": 34.508494763692525,
+          "inferredDgmSoffitNhnM": 38.85
+        },
+        {
+          "id": "al_durchfahrtshoehe.15223",
+          "mouth": "northeast",
+          "stationOffsetM": [
+            23.63831259987363,
+            0.9725063641247829
+          ],
+          "heightAboveSurveyedRoadM": 4.42,
+          "utm": [
+            389235.703,
+            5818400.435
+          ],
+          "dgm1M": 34.41,
+          "bdomM": 46.97,
+          "wrpGroundM": 34.44923880195782,
+          "inferredDgmSoffitNhnM": 38.83
+        },
+        {
+          "id": "al_durchfahrtshoehe.15224",
+          "mouth": "northeast",
+          "stationOffsetM": [
+            23.6801716770318,
+            -1.5298884523611296
+          ],
+          "heightAboveSurveyedRoadM": 4.43,
+          "utm": [
+            389237.597,
+            5818398.799
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 48.71,
+          "wrpGroundM": 34.43320518811652,
+          "inferredDgmSoffitNhnM": 38.85
+        }
+      ],
+      "curbCrossSections": [
+        {
+          "stationM": 11.2,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.525228,
+              "utm": [
+                389230.02436529775,
+                5818388.829015553
+              ]
+            },
+            {
+              "id": "bd_bordstein.238950",
+              "offsetM": 2.438986,
+              "utm": [
+                389226.3224004141,
+                5818392.136413647
+              ]
+            }
+          ],
+          "widthM": 4.964214
+        },
+        {
+          "stationM": 12.0,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.508339,
+              "utm": [
+                389230.54476931586,
+                5818389.436851785
+              ]
+            },
+            {
+              "id": "bd_bordstein.238950",
+              "offsetM": 2.419784,
+              "utm": [
+                389226.86971838766,
+                5818392.720204496
+              ]
+            }
+          ],
+          "widthM": 4.928123
+        },
+        {
+          "stationM": 15.0,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.603686,
+              "utm": [
+                389232.61461638735,
+                5818391.610517841
+              ]
+            },
+            {
+              "id": "bd_bordstein.238950",
+              "offsetM": 2.347777,
+              "utm": [
+                389228.9221607884,
+                5818394.909420178
+              ]
+            }
+          ],
+          "widthM": 4.951463
+        },
+        {
+          "stationM": 20.0,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.785879,
+              "utm": [
+                389236.08172324335,
+                5818395.217783331
+              ]
+            },
+            {
+              "id": "bd_bordstein.238950",
+              "offsetM": 2.227764,
+              "utm": [
+                389232.34289812314,
+                5818398.558112984
+              ]
+            }
+          ],
+          "widthM": 5.013643
+        },
+        {
+          "stationM": 23.7,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.920702,
+              "utm": [
+                389238.64738231647,
+                5818397.887159794
+              ]
+            },
+            {
+              "id": "bd_bordstein.238950",
+              "offsetM": 2.138954,
+              "utm": [
+                389234.8742437508,
+                5818401.258145659
+              ]
+            }
+          ],
+          "widthM": 5.059656
+        }
+      ],
+      "terrainSamples": [
+        {
+          "stationOffsetM": [
+            10,
+            -1.6
+          ],
+          "utm": [
+            389228.5348970755,
+            5818388.55057069
+          ],
+          "dgm1M": 34.45,
+          "bdomM": 35.55,
+          "wrpGroundM": 34.5062225235395
+        },
+        {
+          "stationOffsetM": [
+            10,
+            0
+          ],
+          "utm": [
+            389227.3417287005,
+            5818389.616567514
+          ],
+          "dgm1M": 34.47,
+          "bdomM": 35.22,
+          "wrpGroundM": 34.51789382120977
+        },
+        {
+          "stationOffsetM": [
+            10,
+            1.8
+          ],
+          "utm": [
+            389225.99941427866,
+            5818390.815813941
+          ],
+          "dgm1M": 34.49,
+          "bdomM": 34.57,
+          "wrpGroundM": 34.53944862329959
+        },
+        {
+          "stationOffsetM": [
+            11.2,
+            -1.6
+          ],
+          "utm": [
+            389229.33439469355,
+            5818389.445446971
+          ],
+          "dgm1M": 34.48,
+          "bdomM": 46.94,
+          "wrpGroundM": 34.50873391987942
+        },
+        {
+          "stationOffsetM": [
+            11.2,
+            0
+          ],
+          "utm": [
+            389228.14122631855,
+            5818390.511443795
+          ],
+          "dgm1M": 34.46,
+          "bdomM": 45.99,
+          "wrpGroundM": 34.51118945953438
+        },
+        {
+          "stationOffsetM": [
+            11.2,
+            1.8
+          ],
+          "utm": [
+            389226.7989118967,
+            5818391.710690222
+          ],
+          "dgm1M": 34.5,
+          "bdomM": 40.36,
+          "wrpGroundM": 34.53076710178429
+        },
+        {
+          "stationOffsetM": [
+            12.0,
+            -1.6
+          ],
+          "utm": [
+            389229.8673931056,
+            5818390.042031159
+          ],
+          "dgm1M": 34.45,
+          "bdomM": 52.01,
+          "wrpGroundM": 34.510408184107625
+        },
+        {
+          "stationOffsetM": [
+            12.0,
+            0
+          ],
+          "utm": [
+            389228.6742247306,
+            5818391.1080279825
+          ],
+          "dgm1M": 34.46,
+          "bdomM": 51.71,
+          "wrpGroundM": 34.51286372376259
+        },
+        {
+          "stationOffsetM": [
+            12.0,
+            1.8
+          ],
+          "utm": [
+            389227.33191030874,
+            5818392.30727441
+          ],
+          "dgm1M": 34.49,
+          "bdomM": 53.95,
+          "wrpGroundM": 34.52838512831431
+        },
+        {
+          "stationOffsetM": [
+            15.0,
+            -1.6
+          ],
+          "utm": [
+            389231.86613715073,
+            5818392.279221862
+          ],
+          "dgm1M": 34.47,
+          "bdomM": 54.22,
+          "wrpGroundM": 34.48752527993362
+        },
+        {
+          "stationOffsetM": [
+            15.0,
+            0
+          ],
+          "utm": [
+            389230.67296877573,
+            5818393.345218685
+          ],
+          "dgm1M": 34.49,
+          "bdomM": 54.26,
+          "wrpGroundM": 34.49696469475847
+        },
+        {
+          "stationOffsetM": [
+            15.0,
+            1.8
+          ],
+          "utm": [
+            389229.3306543539,
+            5818394.5444651125
+          ],
+          "dgm1M": 34.58,
+          "bdomM": 55.46,
+          "wrpGroundM": 34.507584036436334
+        },
+        {
+          "stationOffsetM": [
+            20.0,
+            -1.6
+          ],
+          "utm": [
+            389235.197377226,
+            5818396.007873033
+          ],
+          "dgm1M": 34.46,
+          "bdomM": 54.25,
+          "wrpGroundM": 34.466759672454025
+        },
+        {
+          "stationOffsetM": [
+            20.0,
+            0
+          ],
+          "utm": [
+            389234.004208851,
+            5818397.073869857
+          ],
+          "dgm1M": 34.43,
+          "bdomM": 54.28,
+          "wrpGroundM": 34.47619908727888
+        },
+        {
+          "stationOffsetM": [
+            20.0,
+            1.8
+          ],
+          "utm": [
+            389232.6618944292,
+            5818398.273116284
+          ],
+          "dgm1M": 34.49,
+          "bdomM": 56.19,
+          "wrpGroundM": 34.48681842895674
+        },
+        {
+          "stationOffsetM": [
+            23.7,
+            -1.6
+          ],
+          "utm": [
+            389237.6624948817,
+            5818398.767074901
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 48.71,
+          "wrpGroundM": 34.432566527616316
+        },
+        {
+          "stationOffsetM": [
+            23.7,
+            0
+          ],
+          "utm": [
+            389236.4693265067,
+            5818399.8330717245
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 48.15,
+          "wrpGroundM": 34.44254644805358
+        },
+        {
+          "stationOffsetM": [
+            23.7,
+            1.8
+          ],
+          "utm": [
+            389235.1270120849,
+            5818401.032318152
+          ],
+          "dgm1M": 34.43,
+          "bdomM": 39.63,
+          "wrpGroundM": 34.45377385854427
+        },
+        {
+          "stationOffsetM": [
+            25,
+            -1.6
+          ],
+          "utm": [
+            389238.52861730126,
+            5818399.736524205
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 36.08,
+          "wrpGroundM": 34.419365907062
+        },
+        {
+          "stationOffsetM": [
+            25,
+            0
+          ],
+          "utm": [
+            389237.33544892626,
+            5818400.802521029
+          ],
+          "dgm1M": 34.41,
+          "bdomM": 35.89,
+          "wrpGroundM": 34.42934582749923
+        },
+        {
+          "stationOffsetM": [
+            25,
+            1.8
+          ],
+          "utm": [
+            389235.9931345044,
+            5818402.001767456
+          ],
+          "dgm1M": 34.39,
+          "bdomM": 35.4,
+          "wrpGroundM": 34.440573237989945
+        }
+      ],
+      "candidateRectangleStationOffsetM": [
+        11.0,
+        -1.65,
+        23.9,
+        2.0
+      ],
+      "candidateVerticalNhnM": [
+        34.2,
+        38.82
+      ],
+      "nearbyUntouchedBuilding": {
+        "id": "DEBE00YY1xB000AH",
+        "nearestToAxisM": 1.787,
+        "usedForReason": "The greater negative-offset side of the central lane meets this surveyed roof part. The pilot leaves its collision intact."
+      }
+    },
+    {
+      "id": "DEBE01YYK0003Rvu",
+      "sourceBuildingSha256": "2fe3f11866bfc48951a8e75a90b6e4c50b1f6e31e473b2dc9bc591b5734dfd53",
+      "alkis": {
+        "id": "DEBE01YYK0002QGp",
+        "bauart": 2620,
+        "areaM2": 174.51,
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  389283.351,
+                  5818442.508
+                ],
+                [
+                  389290.568,
+                  5818450.721
+                ],
+                [
+                  389288.317,
+                  5818452.702
+                ],
+                [
+                  389287.739,
+                  5818453.21
+                ],
+                [
+                  389282.672,
+                  5818457.667
+                ],
+                [
+                  389282.123,
+                  5818458.148
+                ],
+                [
+                  389279.872,
+                  5818460.129
+                ],
+                [
+                  389272.566,
+                  5818451.822
+                ],
+                [
+                  389271.74,
+                  5818450.883
+                ],
+                [
+                  389274.006,
+                  5818448.926
+                ],
+                [
+                  389274.581,
+                  5818448.429
+                ],
+                [
+                  389279.689,
+                  5818444.02
+                ],
+                [
+                  389280.256,
+                  5818443.53
+                ],
+                [
+                  389282.526,
+                  5818441.569
+                ],
+                [
+                  389283.351,
+                  5818442.508
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "axisAtLod2FacadeUtm": [
+        [
+          389277.57552410336,
+          5818445.843166576
+        ],
+        [
+          389285.7333446928,
+          5818454.974200849
+        ]
+      ],
+      "photoFrames": [
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "surveyMouths": [
+        {
+          "id": "al_durchfahrtshoehe.15229",
+          "mouth": "southwest",
+          "stationOffsetM": [
+            85.25940215600608,
+            1.7354211231829026
+          ],
+          "heightAboveSurveyedRoadM": 4.51,
+          "utm": [
+            389276.189,
+            5818446.896
+          ],
+          "dgm1M": 34.36,
+          "bdomM": 46.83,
+          "wrpGroundM": 34.450480161029695,
+          "inferredDgmSoffitNhnM": 38.87
+        },
+        {
+          "id": "al_durchfahrtshoehe.15230",
+          "mouth": "southwest",
+          "stationOffsetM": [
+            85.28131119607895,
+            -0.6936116048434755
+          ],
+          "heightAboveSurveyedRoadM": 4.54,
+          "utm": [
+            389278.015,
+            5818445.294
+          ],
+          "dgm1M": 34.35,
+          "bdomM": 53.77,
+          "wrpGroundM": 34.45837002181893,
+          "inferredDgmSoffitNhnM": 38.89
+        },
+        {
+          "id": "al_durchfahrtshoehe.15227",
+          "mouth": "northeast",
+          "stationOffsetM": [
+            97.71053259988528,
+            1.933268731608898
+          ],
+          "heightAboveSurveyedRoadM": 4.39,
+          "utm": [
+            389284.337,
+            5818456.313
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 45.76,
+          "wrpGroundM": 34.502461256344866,
+          "inferredDgmSoffitNhnM": 38.81
+        },
+        {
+          "id": "al_durchfahrtshoehe.15228",
+          "mouth": "northeast",
+          "stationOffsetM": [
+            97.84635836154078,
+            -0.5857472199135003
+          ],
+          "heightAboveSurveyedRoadM": 4.44,
+          "utm": [
+            389286.306,
+            5818454.736
+          ],
+          "dgm1M": 34.41,
+          "bdomM": 44.73,
+          "wrpGroundM": 34.46587661806924,
+          "inferredDgmSoffitNhnM": 38.85
+        }
+      ],
+      "curbCrossSections": [
+        {
+          "stationM": 85.3,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.13987,
+              "utm": [
+                389279.10597029247,
+                5818444.344369751
+              ]
+            },
+            {
+              "id": "bd_bordstein.465951",
+              "offsetM": 2.818139,
+              "utm": [
+                389275.40863279765,
+                5818447.647633658
+              ]
+            }
+          ],
+          "widthM": 4.958009
+        },
+        {
+          "stationM": 88.0,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.101144,
+              "utm": [
+                389280.8759602326,
+                5818446.383642997
+              ]
+            },
+            {
+              "id": "bd_bordstein.465951",
+              "offsetM": 2.86463,
+              "utm": [
+                389277.1728327976,
+                5818449.692079734
+              ]
+            }
+          ],
+          "widthM": 4.965774
+        },
+        {
+          "stationM": 92.0,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -2.043771,
+              "utm": [
+                389283.4981675517,
+                5818449.404788546
+              ]
+            },
+            {
+              "id": "bd_bordstein.465951",
+              "offsetM": 2.933505,
+              "utm": [
+                389279.7864624275,
+                5818452.720888736
+              ]
+            }
+          ],
+          "widthM": 4.977276
+        },
+        {
+          "stationM": 96.0,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -1.986398,
+              "utm": [
+                389286.1203748708,
+                5818452.425934096
+              ]
+            },
+            {
+              "id": "bd_bordstein.465951",
+              "offsetM": 3.002381,
+              "utm": [
+                389282.4000920576,
+                5818455.749697738
+              ]
+            }
+          ],
+          "widthM": 4.988779
+        },
+        {
+          "stationM": 97.7,
+          "curbs": [
+            {
+              "id": "bd_bordstein.238953",
+              "offsetM": -1.962014,
+              "utm": [
+                389287.23481298116,
+                5818453.709920955
+              ]
+            },
+            {
+              "id": "bd_bordstein.465951",
+              "offsetM": 3.031653,
+              "utm": [
+                389283.51088465005,
+                5818457.036941564
+              ]
+            }
+          ],
+          "widthM": 4.993667
+        }
+      ],
+      "terrainSamples": [
+        {
+          "stationOffsetM": [
+            82,
+            -1.6
+          ],
+          "utm": [
+            389276.50475415925,
+            5818442.243147563
+          ],
+          "dgm1M": 34.26,
+          "bdomM": 34.45,
+          "wrpGroundM": 34.42850562082033
+        },
+        {
+          "stationOffsetM": [
+            82,
+            0
+          ],
+          "utm": [
+            389275.31158578425,
+            5818443.309144387
+          ],
+          "dgm1M": 34.29,
+          "bdomM": 34.34,
+          "wrpGroundM": 34.433721411993986
+        },
+        {
+          "stationOffsetM": [
+            82,
+            1.8
+          ],
+          "utm": [
+            389273.9692713624,
+            5818444.508390814
+          ],
+          "dgm1M": 34.31,
+          "bdomM": 34.41,
+          "wrpGroundM": 34.44805962323545
+        },
+        {
+          "stationOffsetM": [
+            85.3,
+            -1.6
+          ],
+          "utm": [
+            389278.70337260887,
+            5818444.704057337
+          ],
+          "dgm1M": 34.31,
+          "bdomM": 44.1,
+          "wrpGroundM": 34.46141896543468
+        },
+        {
+          "stationOffsetM": [
+            85.3,
+            0
+          ],
+          "utm": [
+            389277.51020423387,
+            5818445.770054161
+          ],
+          "dgm1M": 34.34,
+          "bdomM": 45.5,
+          "wrpGroundM": 34.45636586220301
+        },
+        {
+          "stationOffsetM": [
+            85.3,
+            1.8
+          ],
+          "utm": [
+            389276.16788981203,
+            5818446.969300588
+          ],
+          "dgm1M": 34.36,
+          "bdomM": 46.83,
+          "wrpGroundM": 34.450681121068946
+        },
+        {
+          "stationOffsetM": [
+            88.0,
+            -1.6
+          ],
+          "utm": [
+            389280.50224224955,
+            5818446.71752897
+          ],
+          "dgm1M": 34.36,
+          "bdomM": 59.83,
+          "wrpGroundM": 34.48834806557582
+        },
+        {
+          "stationOffsetM": [
+            88.0,
+            0
+          ],
+          "utm": [
+            389279.30907387455,
+            5818447.783525794
+          ],
+          "dgm1M": 34.37,
+          "bdomM": 59.84,
+          "wrpGroundM": 34.48329496234415
+        },
+        {
+          "stationOffsetM": [
+            88.0,
+            1.8
+          ],
+          "utm": [
+            389277.9667594527,
+            5818448.982772221
+          ],
+          "dgm1M": 34.36,
+          "bdomM": 59.72,
+          "wrpGroundM": 34.477610221210085
+        },
+        {
+          "stationOffsetM": [
+            92.0,
+            -1.6
+          ],
+          "utm": [
+            389283.1672343097,
+            5818449.700449907
+          ],
+          "dgm1M": 34.41,
+          "bdomM": 59.83,
+          "wrpGroundM": 34.46942344470527
+        },
+        {
+          "stationOffsetM": [
+            92.0,
+            0
+          ],
+          "utm": [
+            389281.9740659347,
+            5818450.766446731
+          ],
+          "dgm1M": 34.4,
+          "bdomM": 59.85,
+          "wrpGroundM": 34.465907042994836
+        },
+        {
+          "stationOffsetM": [
+            92.0,
+            1.8
+          ],
+          "utm": [
+            389280.6317515129,
+            5818451.965693158
+          ],
+          "dgm1M": 34.41,
+          "bdomM": 59.85,
+          "wrpGroundM": 34.46195109106892
+        },
+        {
+          "stationOffsetM": [
+            96.0,
+            -1.6
+          ],
+          "utm": [
+            389285.83222636994,
+            5818452.683370844
+          ],
+          "dgm1M": 34.44,
+          "bdomM": 60.36,
+          "wrpGroundM": 34.4558201380364
+        },
+        {
+          "stationOffsetM": [
+            96.0,
+            0
+          ],
+          "utm": [
+            389284.63905799494,
+            5818453.749367668
+          ],
+          "dgm1M": 34.44,
+          "bdomM": 60.27,
+          "wrpGroundM": 34.47531140080113
+        },
+        {
+          "stationOffsetM": [
+            96.0,
+            1.8
+          ],
+          "utm": [
+            389283.2967435731,
+            5818454.948614095
+          ],
+          "dgm1M": 34.44,
+          "bdomM": 60.11,
+          "wrpGroundM": 34.49723907141478
+        },
+        {
+          "stationOffsetM": [
+            97.7,
+            -1.6
+          ],
+          "utm": [
+            389286.96484799555,
+            5818453.951112243
+          ],
+          "dgm1M": 34.43,
+          "bdomM": 53.92,
+          "wrpGroundM": 34.45449239192256
+        },
+        {
+          "stationOffsetM": [
+            97.7,
+            0
+          ],
+          "utm": [
+            389285.77167962055,
+            5818455.017109067
+          ],
+          "dgm1M": 34.41,
+          "bdomM": 45.62,
+          "wrpGroundM": 34.476293922019536
+        },
+        {
+          "stationOffsetM": [
+            97.7,
+            1.8
+          ],
+          "utm": [
+            389284.4293651987,
+            5818456.216355494
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 45.76,
+          "wrpGroundM": 34.50082064337713
+        },
+        {
+          "stationOffsetM": [
+            99,
+            -1.6
+          ],
+          "utm": [
+            389287.8309704151,
+            5818454.920561547
+          ],
+          "dgm1M": 34.42,
+          "bdomM": 36.8,
+          "wrpGroundM": 34.43285564177088
+        },
+        {
+          "stationOffsetM": [
+            99,
+            0
+          ],
+          "utm": [
+            389286.6378020401,
+            5818455.986558371
+          ],
+          "dgm1M": 34.43,
+          "bdomM": 37.06,
+          "wrpGroundM": 34.45465717186786
+        },
+        {
+          "stationOffsetM": [
+            99,
+            1.8
+          ],
+          "utm": [
+            389285.29548761825,
+            5818457.185804798
+          ],
+          "dgm1M": 34.4,
+          "bdomM": 34.97,
+          "wrpGroundM": 34.47918389322545
+        },
+        {
+          "stationOffsetM": [
+            102,
+            -1.6
+          ],
+          "utm": [
+            389289.82971446024,
+            5818457.157752251
+          ],
+          "dgm1M": 34.44,
+          "bdomM": 34.4,
+          "wrpGroundM": 34.38277228742633
+        },
+        {
+          "stationOffsetM": [
+            102,
+            0
+          ],
+          "utm": [
+            389288.63654608524,
+            5818458.223749075
+          ],
+          "dgm1M": 34.4,
+          "bdomM": 34.39,
+          "wrpGroundM": 34.40467319360237
+        },
+        {
+          "stationOffsetM": [
+            102,
+            1.8
+          ],
+          "utm": [
+            389287.2942316634,
+            5818459.422995502
+          ],
+          "dgm1M": 34.39,
+          "bdomM": 34.34,
+          "wrpGroundM": 34.429252931328236
+        }
+      ],
+      "candidateRectangleStationOffsetM": [
+        85.2,
+        -1.9,
+        97.95,
+        2.55
+      ],
+      "candidateVerticalNhnM": [
+        34.2,
+        38.81
+      ]
+    }
+  ]
+}
