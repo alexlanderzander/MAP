@@ -87,16 +87,34 @@ done
 ln -sfn -- "$build" "$prefix/dosdevices/z:"
 ln -sfn -- "$project" "$prefix/dosdevices/p:"
 
+native_status=$(mktemp "$build/binarize-native.XXXXXX")
+printf '%s\r\n' \
+    '@echo off' \
+    'cd /d P:\ || exit /b 2' \
+    'cd' \
+    "Z:\\Binarize\\binarize.exe -norecurse -always -maxProcesses=0 $exe_input Z:\\output $asset" \
+    'set "RIFFY_BUILD_EXIT=%errorlevel%"' \
+    ">Z:\\${native_status##*/} echo %RIFFY_BUILD_EXIT%" \
+    'exit /b %RIFFY_BUILD_EXIT%' > "$build/binarize-direct.cmd"
+
 cd -- "$project"
 status=0
 env SteamAppId=830640 SteamGameId=830640 STEAM_COMPAT_APP_ID=830640 \
     STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam" STEAM_COMPAT_INSTALL_PATH="$dayz_tools" \
     STEAM_COMPAT_LIBRARY_PATHS="$steam/steamapps" STEAM_COMPAT_DATA_PATH="$build/compat" \
     PROTON_USE_WINED3D=1 PROTON_USE_XALIA=0 WINEDEBUG="${RIFFY_WINEDEBUG:--all}" \
-    "${launcher[@]}" runinprefix cmd.exe /d /s /c \
-    "cd /d P:\\ && cd && Z:\\Binarize\\binarize.exe -norecurse -always -maxProcesses=0 $exe_input Z:\\output $asset" \
+    "${launcher[@]}" runinprefix cmd.exe /d /s /c 'Z:\binarize-direct.cmd' \
     > "$build/binarize-direct.log" 2>&1 || status=$?
 printf '%s\n' "$status" > "$build/binarize-direct.exit"
+{
+    printf 'Proton exit: %s\n' "$status"
+    if [[ -s "$native_status" ]]; then
+        printf 'Windows compiler exit: '
+        tr -d '\r' < "$native_status"
+    else
+        printf 'Windows command did not record a compiler exit.\n'
+    fi
+} >> "$build/binarize-direct.log"
 if [[ ${RIFFY_PROTON_HOST:-0} == 1 ]]; then
     wineserver="$(dirname -- "$proton")/files/bin/wineserver"
     if [[ -x "$wineserver" ]]; then
