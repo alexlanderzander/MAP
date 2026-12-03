@@ -1,0 +1,313 @@
+{
+  "region": "Möckernbrücke, Landwehrkanal, Berlin-Kreuzberg",
+  "event": "GLAM Deutsches Technikmuseum",
+  "date": "2024-06-24",
+  "camera": "DJI Mini 4 Pro",
+  "collection": "https://commons.wikimedia.org/wiki/Category:GLAM_Deutsches_Technikmuseum_2024",
+  "commonsUploader": "Raymond",
+  "commonsDisplayCredit": "Raimond Spekking",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attributionUse": "Raimond Spekking & Elke Wetzig via Wikimedia Commons. The original metadata credits both.",
+  "sources": [
+    {
+      "file": "0032.jpg",
+      "commonsEntry": "https://commons.wikimedia.org/wiki/File:Tempelhofer_Ufer,_Landwehrkanal,_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke,_Berlin-Kreuzberg-0032.jpg",
+      "originalSha1": "844efa7dd912e5a3241b7c474c0fa185978b32f2",
+      "originalSizeBytes": 51427083,
+      "originalDimensions": [
+        7497,
+        5623
+      ],
+      "rendition": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tempelhofer_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0032.jpg/1280px-Tempelhofer_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0032.jpg",
+      "renditionSha256": "1a027b0d50e9b5b4e567be6a42406280330c40152ca29290f0c193cb84aa7132",
+      "captureTimeLocal": "2024:06:24 09:26:57",
+      "latitude": 52.49964877833333,
+      "longitude": 13.378153583333333,
+      "embeddedAttribution": "Raimond Spekking & Elke Wetzig"
+    },
+    {
+      "file": "0042.jpg",
+      "commonsEntry": "https://commons.wikimedia.org/wiki/File:Tempelhofer_Ufer,_Hallesches_Ufer,_Landwehrkanal,_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke,_Berlin-Kreuzberg-0042.jpg",
+      "originalSha1": "d08a3e7d1db16e447028c4ed9cbe384d49686b65",
+      "originalSizeBytes": 57921965,
+      "originalDimensions": [
+        7061,
+        5563
+      ],
+      "rendition": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Tempelhofer_Ufer%2C_Hallesches_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0042.jpg/1280px-Tempelhofer_Ufer%2C_Hallesches_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0042.jpg",
+      "renditionSha256": "d86d89957e3b288dd10c5a9d034cc50e087e56220ccbdad2ee766c3bee6e8699",
+      "captureTimeLocal": "2024:06:24 09:28:23",
+      "latitude": 52.49911725,
+      "longitude": 13.378118861666668,
+      "embeddedAttribution": "Raimond Spekking & Elke Wetzig"
+    },
+    {
+      "file": "0051.jpg",
+      "commonsEntry": "https://commons.wikimedia.org/wiki/File:Tempelhofer_Ufer,_Landwehrkanal,_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke,_Berlin-Kreuzberg-0051.jpg",
+      "originalSha1": "35a896a8b77d96ddce4aeffe7989262c19526a80",
+      "originalSizeBytes": 60177545,
+      "originalDimensions": [
+        8064,
+        6048
+      ],
+      "rendition": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Tempelhofer_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0051.jpg/1280px-Tempelhofer_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0051.jpg",
+      "renditionSha256": "1dab9113bee18e72c7cc78c7fb195e852a9f227f485337b2d4525c6a1fd80b82",
+      "captureTimeLocal": "2024:06:24 09:29:31",
+      "latitude": 52.49889361166667,
+      "longitude": 13.379038833333333,
+      "embeddedAttribution": "Raimond Spekking & Elke Wetzig"
+    },
+    {
+      "file": "0053.jpg",
+      "commonsEntry": "https://commons.wikimedia.org/wiki/File:Tempelhofer_Ufer,_Hallesches_Ufer,_Landwehrkanal,_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke,_Berlin-Kreuzberg-0053.jpg",
+      "originalSha1": "8eb171d86fa4f4e9b13b0fb52f15eac4e1e04d65",
+      "originalSizeBytes": 66813723,
+      "originalDimensions": [
+        8064,
+        6048
+      ],
+      "rendition": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tempelhofer_Ufer%2C_Hallesches_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0053.jpg/1280px-Tempelhofer_Ufer%2C_Hallesches_Ufer%2C_Landwehrkanal%2C_M%C3%B6ckernbr%C3%BCcke_und_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0053.jpg",
+      "renditionSha256": "7dcb4264fd6c34e7ca42714b62fa4f5c84b3f5e294aee0f6471d7c6db0b92374",
+      "captureTimeLocal": "2024:06:24 09:30:03",
+      "latitude": 52.498695833333336,
+      "longitude": 13.379319083333334,
+      "embeddedAttribution": "Raimond Spekking & Elke Wetzig"
+    },
+    {
+      "file": "0059.jpg",
+      "commonsEntry": "https://commons.wikimedia.org/wiki/File:Hallesches_Ufer,_Tempelhofer_Ufer,_Landwehrkanal,_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke,_Berlin-Kreuzberg-0059.jpg",
+      "originalSha1": "3a98359abba1adb0fe2a24424b494413ccc1f63e",
+      "originalSizeBytes": 52860386,
+      "originalDimensions": [
+        6346,
+        6048
+      ],
+      "rendition": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Hallesches_Ufer%2C_Tempelhofer_Ufer%2C_Landwehrkanal%2C_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0059.jpg/1280px-Hallesches_Ufer%2C_Tempelhofer_Ufer%2C_Landwehrkanal%2C_U-Bahnhof_M%C3%B6ckernbr%C3%BCcke%2C_Berlin-Kreuzberg-0059.jpg",
+      "renditionSha256": "9ae32082f1f514a3df932769eecf1a0dc50fa6149b1e1b0952cb2c4e46cb8e9f",
+      "captureTimeLocal": "2024:06:24 09:30:55",
+      "latitude": 52.499821445,
+      "longitude": 13.379980945,
+      "embeddedAttribution": "Raimond Spekking & Elke Wetzig"
+    }
+  ],
+  "baseline": {
+    "photoSha256": {
+      "0032.jpg": "1a027b0d50e9b5b4e567be6a42406280330c40152ca29290f0c193cb84aa7132",
+      "0042.jpg": "d86d89957e3b288dd10c5a9d034cc50e087e56220ccbdad2ee766c3bee6e8699",
+      "0051.jpg": "1dab9113bee18e72c7cc78c7fb195e852a9f227f485337b2d4525c6a1fd80b82",
+      "0053.jpg": "7dcb4264fd6c34e7ca42714b62fa4f5c84b3f5e294aee0f6471d7c6db0b92374"
+    },
+    "maximumImageEdgePixels": 1920,
+    "inputImages": 4,
+    "colmapVersion": "4.2.1",
+    "isGeoreferenced": false,
+    "reconstructions": [],
+    "matches": [
+      {
+        "first": "0032.jpg",
+        "second": "0042.jpg",
+        "verifiedInliers": 43
+      },
+      {
+        "first": "0032.jpg",
+        "second": "0051.jpg",
+        "verifiedInliers": 0
+      },
+      {
+        "first": "0032.jpg",
+        "second": "0053.jpg",
+        "verifiedInliers": 0
+      },
+      {
+        "first": "0042.jpg",
+        "second": "0051.jpg",
+        "verifiedInliers": 153
+      },
+      {
+        "first": "0042.jpg",
+        "second": "0053.jpg",
+        "verifiedInliers": 108
+      },
+      {
+        "first": "0051.jpg",
+        "second": "0053.jpg",
+        "verifiedInliers": 228
+      }
+    ]
+  },
+  "lensRetry": {
+    "inputs": [
+      "0032.jpg",
+      "0042.jpg",
+      "0051.jpg",
+      "0053.jpg",
+      "0059.jpg"
+    ],
+    "focalPriors": [
+      {
+        "name": "0032.jpg",
+        "initialFocalPixels": 954.6436990498061,
+        "publishedWidth": 7497
+      },
+      {
+        "name": "0042.jpg",
+        "initialFocalPixels": 1013.5906828744364,
+        "publishedWidth": 7061
+      },
+      {
+        "name": "0051.jpg",
+        "initialFocalPixels": 887.5203139603666,
+        "publishedWidth": 8064
+      },
+      {
+        "name": "0053.jpg",
+        "initialFocalPixels": 887.5203139603666,
+        "publishedWidth": 8064
+      },
+      {
+        "name": "0059.jpg",
+        "initialFocalPixels": 1127.7913349789467,
+        "publishedWidth": 6346
+      }
+    ],
+    "matches": [
+      {
+        "first": "0032.jpg",
+        "second": "0042.jpg",
+        "verifiedInliers": 38
+      },
+      {
+        "first": "0032.jpg",
+        "second": "0051.jpg",
+        "verifiedInliers": 16
+      },
+      {
+        "first": "0032.jpg",
+        "second": "0053.jpg",
+        "verifiedInliers": 0
+      },
+      {
+        "first": "0032.jpg",
+        "second": "0059.jpg",
+        "verifiedInliers": 0
+      },
+      {
+        "first": "0042.jpg",
+        "second": "0051.jpg",
+        "verifiedInliers": 151
+      },
+      {
+        "first": "0042.jpg",
+        "second": "0053.jpg",
+        "verifiedInliers": 107
+      },
+      {
+        "first": "0042.jpg",
+        "second": "0059.jpg",
+        "verifiedInliers": 17
+      },
+      {
+        "first": "0051.jpg",
+        "second": "0053.jpg",
+        "verifiedInliers": 231
+      },
+      {
+        "first": "0051.jpg",
+        "second": "0059.jpg",
+        "verifiedInliers": 15
+      },
+      {
+        "first": "0053.jpg",
+        "second": "0059.jpg",
+        "verifiedInliers": 22
+      }
+    ],
+    "colmapVersion": "4.2.1",
+    "isGeoreferenced": false,
+    "photoSha256": {
+      "0032.jpg": "1a027b0d50e9b5b4e567be6a42406280330c40152ca29290f0c193cb84aa7132",
+      "0042.jpg": "d86d89957e3b288dd10c5a9d034cc50e087e56220ccbdad2ee766c3bee6e8699",
+      "0051.jpg": "1dab9113bee18e72c7cc78c7fb195e852a9f227f485337b2d4525c6a1fd80b82",
+      "0053.jpg": "7dcb4264fd6c34e7ca42714b62fa4f5c84b3f5e294aee0f6471d7c6db0b92374",
+      "0059.jpg": "9ae32082f1f514a3df932769eecf1a0dc50fa6149b1e1b0952cb2c4e46cb8e9f"
+    },
+    "reconstructions": [
+      {
+        "id": 0,
+        "registeredImages": 3,
+        "points3D": 54,
+        "meanReprojectionErrorPixels": 0.881655668701964,
+        "meanTrackLength": 2.759259259259259,
+        "registeredPhotoNames": [
+          "0042.jpg",
+          "0051.jpg",
+          "0053.jpg"
+        ]
+      }
+    ],
+    "priorEvidence": "24 mm equivalent in all five original metadata entries and the DJI Mini 4 Pro specifications, full image dimensions 8064×6048. Initialize focal length as 24 × hypot(8064,6048) ÷ hypot(36,24) × rendition width ÷ published file width. Allow recalibration in bundle adjustment. Published crop principal point remains approximate.",
+    "priorDocumentation": "https://www.dji.com/mini-4-pro/specs",
+    "plySha256": "d9c0aca56036f1361dda6e6d54511393ab8f87a732d3bbc8de27c30d54588efa",
+    "trackLengthCounts": {
+      "2": 13,
+      "3": 41
+    },
+    "imageTrackReadback": [
+      {
+        "name": "0042.jpg",
+        "width": 1280,
+        "height": 1008,
+        "points": 49
+      },
+      {
+        "name": "0051.jpg",
+        "width": 1280,
+        "height": 960,
+        "points": 48
+      },
+      {
+        "name": "0053.jpg",
+        "width": 1280,
+        "height": 960,
+        "points": 52
+      }
+    ]
+  },
+  "visualReadback": "All five retained drone photographs show the U-Bahn and canal. Plotted tie points cluster on adjacent façades/roofs and street context, with sparse structure observations. The road bridge center/deck lacks useful coverage. 0040 points in the opposite direction and was excluded. The 0056 and 0057 Anhalter Steg images are a distinct target.",
+  "boundary": "Ungrounded, unscaled sparse diagnostics only. No complete appearance, collision, bridge underside, or native asset is supported by this run.",
+  "studioKVideo": {
+    "source": "https://commons.wikimedia.org/wiki/File:BERLIN_VIA_DRONE_by_STUDIO_K.webm",
+    "rendition": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/50/BERLIN_VIA_DRONE_by_STUDIO_K.webm/BERLIN_VIA_DRONE_by_STUDIO_K.webm.240p.vp9.webm",
+    "author": "studio kippenberger",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sizeBytes": 9203348,
+    "sha256": "568158cd91c8dca30a13facafeb9c86f66a30845bb9deb485e0c3ab98322b5dc",
+    "recordedDate": "2014-06-13",
+    "commonsUploader": "80686",
+    "commonsPermissionLabel": "permission given",
+    "originalSha1": "31fcd4f965093af8278a532771d52156731a983a",
+    "originalSizeBytes": 101364257,
+    "originalRuntimeSeconds": 176.683,
+    "examined": [
+      "Silent 240p whole-montage index at 5s intervals",
+      "Silent targeted 1s review of the Berliner Dom and Siegessäule shots"
+    ],
+    "sceneBoundariesSeconds": {
+      "Berliner Dom front shot": [
+        6.526,
+        9.366
+      ]
+    },
+    "scope": "Black-and-white historical imagery. No Möckernbrücke or Liesenbrücken identified in the coarse index. No assumption of continuous overlap between edits; audio excluded from processing."
+  },
+  "secondCollection": {
+    "subject": "Liesenbrücken",
+    "collection": "https://commons.wikimedia.org/wiki/Category:Liesenbr%C3%BCcken",
+    "date": "2024-07-30",
+    "attribution": "A.Savin, Wikipedia",
+    "license": "Free Art License",
+    "licenseUrl": "https://artlibre.org/licence/lal/en/",
+    "coverage": "Three DJI FC8482 views and one ground photo from the adjacent cemetery. Same-day differing elevation. Source inspection only, no reconstruction."
+  }
+}
