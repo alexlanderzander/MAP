@@ -56,3 +56,5 @@ verify_door_odol "$BASE_ODOL/$name.p3d" "$DOOR_ODOL/$name.p3d" "$PLAN" \
 ```
 
 Beide Haus-Huth-Varianten wurden mit dem isolierten Compiler nativ als ODOL geschrieben. Die Rückleseprüfung akzeptierte die fünf bewegten LODs, Achse, Aktionspunkt, Tonpunkt, den 90-Grad-Schwenk und alle zwölf ursprünglichen Roadway-Flächen. Der Beleg `odol-verification.json` bindet beide nativen Dateien an die geprüfte Fenstergeometrie und den Tür-Quellbeleg. Im Spiel werden Bedienung, Kollision am geöffneten Blatt und KI-Wegfindung noch geprüft.
+
+`native_build/stage_haus_huth_door_tile.py` erzeugt die passende signierte Testkachel aus dem Havel-26-Diagnosepaket. Der geprüfte Austausch änderte das Haus-Huth-ODOL und dessen Konfiguration. Die übrigen 538 PBO-Einträge blieben bytegleich. Die neue Signatur und der Kachelindex gehören gemeinsam in den isolierten Testaufbau. Der Exportordner enthält keine privaten Schlüssel.
