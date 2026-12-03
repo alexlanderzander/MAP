@@ -68,9 +68,16 @@
   "wrpObjects": 300368,
   "blenderVersion": "4.5.17 LTS",
   "blendFile": "Berlin-Gesamtkarte-Havel25.blend",
-  "blendSha256": "8675793109a9da6ed53344538b2295b6f48a7d28ee5a431c44398a6e51d2cb89",
-  "exactVerifiedVisibleInstances": 298562,
+  "blendSha256": "a8fa06de28ff4472897bcdd8aa061b2102a701356ddde58f16778c9a2e59b028",
+  "exactVerifiedVisibleInstances": 10486,
   "standalonePackedSurface": true,
+  "hiddenOnOpen": [
+    "buildings",
+    "leafy",
+    "conifers",
+    "roads",
+    "water"
+  ],
   "fullFrameInsideOpeningCamera": true,
   "reopenedInBlender": true,
   "nativeGameRun": false

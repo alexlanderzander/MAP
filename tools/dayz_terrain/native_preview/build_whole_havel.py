@@ -24,6 +24,7 @@ NAMES = {
     'roads': '07 · Native Straßenkörper · Standortmarker',
     'water': '08 · Wasserobjekt des Prüfbaus · Standortmarker',
 }
+HIDDEN_ON_OPEN = {'buildings', 'leafy', 'conifers', 'roads', 'water'}
 
 
 def require(condition, reason):
@@ -162,8 +163,8 @@ def placements(scene, name, rows, ids, mats):
     mesh.attributes.new('WRP_ID', 'INT', 'POINT').data.foreach_set('value', ids)
     mesh.update()
     obj = bpy.data.objects.new(NAMES[name], mesh)
-    coll = collection(scene, NAMES[name], name in ('roads','water'))
-    coll.hide_viewport = name in ('roads','water')
+    coll = collection(scene, NAMES[name], name in HIDDEN_ON_OPEN)
+    coll.hide_viewport = name in HIDDEN_ON_OPEN
     coll.objects.link(obj)
     obj.modifiers.new('Originale Low-Poly-Silhouetten pro Standort', 'NODES').node_group = instanced_style(name, mats)
     obj['represented_wrp_objects'] = len(rows)
@@ -327,8 +328,9 @@ Das Textfeld DayZXYZ bewahrt je Instanz den originalen WRP-Mittelpunkt in der Re
 Die IDs in WRP_ID stammen direkt aus der aktuellen editierbaren Karte.
 
 Signierte Gebäudestandorte sind als warme Terrakotta-Silhouetten mit den Maßen der nativen Modellhülle dargestellt.
-Helle Gebäude und Bäume sind vereinfachte Platzhalter an den echten Kartenstandorten.
-Straßenkörper und das einzelne Wasser-Prüfobjekt sind im Outliner als optionale Standortmarker verfügbar.
+Helle Gebäude und Bäume bleiben als optionale Platzhalter an den echten Kartenstandorten gespeichert.
+Bestandsgebäude, Bäume, Straßenkörper und das Wasser-Prüfobjekt sind beim Öffnen ausgeblendet.
+Im Outliner können die Sammlungen über die Monitor-Spalte einzeln aktiviert werden.
 Die Farblage zeigt das ursprüngliche OSM-Landbedeckungsraster in einer eigenen warmen Palette.
 Blaue Farbe markiert Flächen im Raster. Spielphysik und Streckentauglichkeit brauchen einen DayZ-Test.
 Die Übersicht verwendet jedes achte native Geländesample. Ganz außen ist das letzte Sample bis zum Kartenrahmen verlängert.
@@ -349,7 +351,7 @@ Outliner: Ansichten für Gesamtberlin, Potsdamer Platz und Wannsee.
     require(all(0. <= p.x <= 1. and 0. <= p.y <= 1. and p.z > 0. for p in corners),
             f'The opening camera crops the full native frame: {[tuple(p) for p in corners]}')
     # Count model instances by owning object to exclude repeated glyphs from the map labels.
-    expected_visible = {placed[name].name: counts[name] for name in NAMES if name not in ('roads','water')}
+    expected_visible = {placed[name].name: counts[name] for name in NAMES if name not in HIDDEN_ON_OPEN}
     observed = Counter(entry.parent.original.name for entry in dg.object_instances
                        if entry.is_instance and entry.parent and entry.parent.original.name in expected_visible)
     require(observed == expected_visible, f'Visible proxy instances differ from the input: {observed}')
@@ -362,10 +364,13 @@ Outliner: Ansichten für Gesamtberlin, Potsdamer Platz und Wannsee.
             reopened.camera.name == 'Gesamtes Berlin · Übersicht' and
             bpy.data.images.get('Berlin · Landbedeckung, warme Farbpalette · 2048 px').packed_file,
             'Saved Blender scene fails the full-frame reopen check')
+    require(all(bpy.data.collections[label].hide_viewport == (name in HIDDEN_ON_OPEN)
+                for name, label in NAMES.items()), 'Saved scene changed opening layer visibility')
     report = {
         **sources, 'format': 'berlin-havel25-whole-blender-verified-1', 'blenderVersion': bpy.app.version_string,
         'blendFile': args.blend.name, 'blendSha256': hash_file(args.blend),
         'exactVerifiedVisibleInstances': instances, 'standalonePackedSurface': True,
+        'hiddenOnOpen': [name for name in NAMES if name in HIDDEN_ON_OPEN],
         'fullFrameInsideOpeningCamera': True, 'reopenedInBlender': True, 'nativeGameRun': False,
     }
     args.blend.with_suffix('.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
