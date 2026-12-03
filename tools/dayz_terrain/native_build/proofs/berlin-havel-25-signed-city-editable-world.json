@@ -1,0 +1,56 @@
+{
+  "addedModelPlacements": 1107,
+  "byteExactExistingModelsReused": 1105,
+  "byteExactExistingPhysicsRowsReused": 1105,
+  "compilerSourcesRebuilt": 2,
+  "correctedModels": [
+    {
+      "cityGmlId": "DEBE06YYB0004u7U",
+      "className": "Land_berlin_debe06yyb0004u7u_77a3919005a51249",
+      "mlodSha256": "36be6640921aefc32275aa9d7a197fb517e1bce2fcb99f357746e0c213792dfa",
+      "odolSha256": "29bcfb1aaa8a7d6a47bd0521256adf18621e521e9b2e382da2e5aa5acabc624a",
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0004u7u_77a3919005a51249.p3d"
+    },
+    {
+      "cityGmlId": "DEBE06YYB0004uFz",
+      "className": "Land_berlin_debe06yyb0004ufz",
+      "mlodSha256": "88df2a3a7faf676312a544e64d09ccb33a45ca1c74783644653c1015d7ae6b55",
+      "odolSha256": "b7e88f9267831a34df3d9288d1c98b4c8b73db4fc6ae7ffa4feff0a79f013888",
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0004ufz.p3d"
+    }
+  ],
+  "editableObjectCount": 300368,
+  "editableWorldProofSha256": "1db0c963705594f12f87880f288639e2df3a94757d394ffd620daae765c132ef",
+  "editableWorldSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "enginePlaytestPending": true,
+  "exactInheritedObjectRecords": 299261,
+  "format": "berlin-havel-25-signed-city-editable-audit-1",
+  "independentTwoModelReadbackSha256": "f558d7608517205c65a7c887d94811ef0c480be1c95cf7321b92408c379bfeb3",
+  "inputHashesSha256": "2d5389c5d9baefe5b264e5ffea2cec076f94b367dc5f89a8fb4673998fa2f5cc",
+  "localTilePlacementReviewSha256": "b6edcd54d8ec1998d43028b94b708317a0de65d9095b15d02393cec248ba4f12",
+  "nativeWorldCompilePending": true,
+  "outputHashesSha256": "7e37eabbc1749d51460e13d601ad1cfd042431b48387e86daa5724b0c2c739f9",
+  "placementReadbackSha256": "db826d2f515361a9bfa488a7d64277a283cd76304f55b695b286ce099952ab86",
+  "preservedEarlierHeightValues": 73,
+  "preservedHavelHeightValues": 28,
+  "protonExit": 0,
+  "retiredStockRecords": 253,
+  "signedTile": "lod2_384_5810",
+  "signedTileProof": {
+    "archivesSha256": {
+      "berlin_city_lod2_384_5810.pbo": "f98f1869c2aa4a490b2c0e807fee8f9171e4bdc21c0aba0d34cdcb395f34aca3"
+    },
+    "cityModelIndexSha256": "ceab83465e9dccb651a1cb39698f190ed060134dfa4b645de79ec98a40a2efbc",
+    "exactPboMembersVerified": 1108,
+    "format": "berlin-signed-city-shards-1",
+    "physicsReadbackSha256": {
+      "lod2_384_5810": "b09586aa09a1130fe11b624110736fd8dce5e106d18db257e7aaddd366efb6a5"
+    },
+    "signatureVerifiedWithFixtureKey": true,
+    "verifiedNativeModelCount": 1107
+  },
+  "signedTileProofSha256": "5bb8d0fda2abf8f064430a91145c82549a021440e2405da2eb92395b21b8e7c1",
+  "signedTilesInEditableWorld": 25,
+  "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+  "windowsCompilerExit": 0
+}

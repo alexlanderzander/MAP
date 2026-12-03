@@ -51,3 +51,9 @@ Der bisherige Vorschlag mit 5.328 Gebäuden ist anhand der tatsächlichen WRP-Da
   --output "$NEW_BATCHES" \
   "$GEOMETRY/LoD2_377_5811/placements.json" "$GEOMETRY/LoD2_383_5824/placements.json"
 ```
+
+## Südliche Gebäudekachel im 25-Kachel-Stand
+
+Das Modellpaket `lod2_384_5810` enthält 1.107 native Gebäudemodelle. Binarize kompilierte die zwei reparierten Überdachungen. Die übrigen 1.105 Modelle und ihre physischen Prüfzeilen sind bytegleich zum vorherigen nativen Stand. Beide neuen Kollisionskörper wurden einmal für sich und erneut beim Signieren geprüft. Die lokale Signatur und alle 1.108 Paketdateien wurden verifiziert. [Signatur, native Prüfung und Karteneinbau](proofs/berlin-havel-25-signed-city-editable-world.json)
+
+Die editierbare Welt enthält 300.368 Platzierungen in 25 signierten Gebäudekacheln. Sie behält 299.261 frühere Objektdatensätze und übernimmt die 1.107 neuen Platzierungen nach dem Ersetzen von 253 Standardobjekten. Das Gelände und alle 101 bereits geprüften Höhenkorrekturen bleiben erhalten. Für die spätere Spielprüfung gibt es sieben Loot-Quellsätze mit 6.205 Gebäuden und 60.962 Bodenpositionen. Die ursprünglichen 5.407 Loot-Anker stimmen bytegleich mit dem 24-Kachel-Stand überein. [Loot-Quellenprüfung](proofs/berlin-havel-25-loot-source-extension.json)
