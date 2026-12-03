@@ -23,6 +23,14 @@ Ohne Auswahl werden alle Quellen im vorhandenen 49.152-m-Kartenrahmen berücksic
 
 Die Bäume übernehmen die Standorte aus den amtlichen Straßen- und Anlagenbaumdaten. Die Bodenhöhe stammt aus dem vorhandenen Spielraster. Die Baumhöhe skaliert das native Modell, falls sie erfasst ist. Der erste Modellbestand nutzt zwei DayZ-Baumtypen nach Gattung. Die Position und die Höhenquelle sind unabhängig von der optischen Baumart.
 
+Für Waldflächen ergänzt `canopy-bulk` abgeleitete Baumkronen. Das Rastermanifest enthält DGM1 und bDOM. Das Vektormanifest enthält Gebäude, Gewässer sowie Straßen- und Anlagenbäume. Die erzeugte OSM-Abdeckung liefert `coverage.json` und `woodland-epsg25833.geojsonl.gz`. [OSM-Waldflächenexport](../native_coverage/README.md)
+
+```bash
+./target/release/riffy-berlin-city canopy-bulk raster-quellen.json vektor-quellen.json osm-abdeckung korrigiert.wrp wald-ausgabe
+```
+
+Jede WFS-Seite wird einmal in die berührten Kachelbereiche eingelesen. Anschließend verarbeitet der Import immer ein Rasterpaar. Das Profil erlaubt höchstens einen ergänzenden Baum pro 25-m-Zelle und verlangt einen Standort mindestens 2 m innerhalb einer kartierten Waldfläche. Zu Gebäuden und Gewässern hält es mehr als 2 m Abstand. Zu amtlich erfassten Bäumen hält es mehr als 7 m Abstand. Die geprüften Positionen werden als `canopy-placements.tsv` geschrieben. `canopy-provenance.json` enthält Prüfsummen, Zählwerte und nicht abgedeckte Kacheln. Bei der WRP-Zusammenstellung wird die Liste mit den amtlichen Baumpositionen kombiniert. Prüfung von überlappenden Bestandsobjekten, Wegen und Spielleistung erfolgt am Gesamtbuild.
+
 `model-plan` übernimmt die absoluten Gebäudeanker aus den vom Stadt-Extractor geschriebenen `placements.json`. Es prüft die tatsächlichen Quellgrundrisse gegen die gedrehten Begrenzungsmaße der bisherigen Standardmodelle und schreibt die zu ersetzenden WRP-Objekt-IDs in den Plan. Innenhöfe bleiben bei diesem Vergleich frei. `compose` kopiert Raster, Materialien und alle übrigen Objekte unverändert in eine neue 1WZD-Quelldatei. Neue Platzierungen verwenden den gemessenen Mittelpunkt des endgültigen ODOL. Die Modellwurzel muss die virtuellen Modellpfade klein geschrieben auflösen. Sie muss sowohl die verwendeten Standardmodelle aus der installierten DayZ-Version als auch die kompilierten eigenen Modelle bereitstellen.
 
 Für den gleichen WRP können mehrere Listen im Feld `placements` des Plans kombiniert werden. Jede Liste nutzt die TSV-Spalten `id, model, x, y, z, yaw, scale, height`. `height` ist optional. `remove_ids` enthält eindeutige IDs aus genau dem gewählten Quell-WRP. Nach Binarize vergleicht `check-bake stadtquelle.wrp kompiliert.wrp` jede native Objekt-ID und Position mit dem jeweiligen Quelldatensatz. [Nativer Terrain-Build](../native_build/README.md)

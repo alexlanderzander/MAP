@@ -12,6 +12,7 @@ use serde_json::json;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+pub mod bulk;
 mod masks;
 mod raster;
 
@@ -26,6 +27,26 @@ const SUPPORT_FRACTION: f32 = 0.65;
 const LEAFY: &str = "dz/plants/tree/t_betulapendula_2f.p3d";
 
 #[derive(Clone, Copy)]
+struct Sampling {
+    step: usize,
+    inset: usize,
+    require_woodland: bool,
+}
+
+impl Sampling {
+    const DIAGNOSTIC: Self = Self {
+        step: SAMPLE_GRID,
+        inset: 2,
+        require_woodland: false,
+    };
+    const FOREST: Self = Self {
+        step: 25,
+        inset: 8,
+        require_woodland: true,
+    };
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct Tile {
     easting: i32,
     northing: i32,
@@ -88,6 +109,7 @@ struct Counts {
     near_measured_tree: usize,
     near_building: usize,
     near_water: usize,
+    outside_woodland: usize,
     candidates: usize,
 }
 
@@ -154,11 +176,16 @@ fn crown(surface: &Raster, ground: &Raster, x: usize, z: usize) -> Option<f32> {
     (support >= SUPPORT_COUNT).then_some(height)
 }
 
-fn pick(surface: &Raster, ground: &Raster, x: usize, z: usize) -> Option<(usize, usize, f32)> {
+fn pick(
+    surface: &Raster,
+    ground: &Raster,
+    x: usize,
+    z: usize,
+    sampling: Sampling,
+) -> Option<(usize, usize, f32)> {
     let mut best = None::<(_, _, f32)>;
-    // Keep sample centers at least five metres apart, including across tile edges.
-    for near_z in z + 2..z + SAMPLE_GRID - 2 {
-        for near_x in x + 2..x + SAMPLE_GRID - 2 {
+    for near_z in z + sampling.inset..z + sampling.step - sampling.inset {
+        for near_x in x + sampling.inset..x + sampling.step - sampling.inset {
             if let Some(height) = crown(surface, ground, near_x, near_z) {
                 if best.is_none_or(|(_, _, last)| height > last) {
                     best = Some((near_x, near_z, height));
@@ -180,20 +207,22 @@ fn samples(
     surface: &Raster,
     ground: &Raster,
     masks: &Masks,
+    sampling: Sampling,
     game_height: impl Fn(f64, f64) -> Result<f64>,
 ) -> Result<(Vec<Placement>, Counts)> {
     let mut counts = Counts::default();
     let mut placements = Vec::new();
-    for z in (0..TILE_WIDTH).step_by(SAMPLE_GRID) {
-        for x in (0..TILE_WIDTH).step_by(SAMPLE_GRID) {
-            let southwest = tile.point(x + 2, z + 2);
-            let northeast = tile.point(x + SAMPLE_GRID - 3, z + SAMPLE_GRID - 3);
+    for z in (0..TILE_WIDTH).step_by(sampling.step) {
+        for x in (0..TILE_WIDTH).step_by(sampling.step) {
+            let far = sampling.step - sampling.inset - 1;
+            let southwest = tile.point(x + sampling.inset, z + sampling.inset);
+            let northeast = tile.point(x + far, z + far);
             if !in_bounds(southwest, coverage) || !in_bounds(northeast, coverage) {
                 counts.outside_verified_coverage += 1;
                 continue;
             }
             counts.grid_cells_in_verified_coverage += 1;
-            let Some((near_x, near_z, height)) = pick(surface, ground, x, z) else {
+            let Some((near_x, near_z, height)) = pick(surface, ground, x, z, sampling) else {
                 counts.without_supported_canopy += 1;
                 continue;
             };
@@ -208,6 +237,10 @@ fn samples(
             }
             if masks.water(point) {
                 counts.near_water += 1;
+                continue;
+            }
+            if sampling.require_woodland && !masks.woodland_contains(point) {
+                counts.outside_woodland += 1;
                 continue;
             }
             let [world_x, world_z] = [point[0] - ORIGIN[0], point[1] - ORIGIN[1]];
@@ -250,10 +283,15 @@ pub fn export(sources: &Path, tile: &str, terrain_path: &Path, output: &Path) ->
     let dgm_raster = Raster::read_zip(&dgm_file, tile)?;
     let dom_raster = Raster::read_zip(&dom_file, tile)?;
     let terrain = Terrain::read(terrain_path)?;
-    let (placements, counts) =
-        samples(tile, coverage, &dom_raster, &dgm_raster, &masks, |x, z| {
-            terrain.ground(x, z)
-        })?;
+    let (placements, counts) = samples(
+        tile,
+        coverage,
+        &dom_raster,
+        &dgm_raster,
+        &masks,
+        Sampling::DIAGNOSTIC,
+        |x, z| terrain.ground(x, z),
+    )?;
     let sources_sha256 = sha(sources)?;
     let terrain_sha256 = sha(terrain_path)?;
 

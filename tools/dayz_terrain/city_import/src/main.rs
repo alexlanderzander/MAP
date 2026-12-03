@@ -102,6 +102,9 @@ fn main() -> Result<()> {
         [cmd, manifest, tile, wrp, output] if cmd == "canopy" => {
             canopy::export(Path::new(manifest), tile, Path::new(wrp), Path::new(output))
         }
+        [cmd, rasters, vectors, osm, wrp, output] if cmd == "canopy-bulk" => canopy::bulk::export(
+            Path::new(rasters), Path::new(vectors), Path::new(osm), Path::new(wrp), Path::new(output),
+        ),
         [cmd, geometry, wrp, models, output] if cmd == "model-plan" => models::prepare(
             Path::new(geometry), Path::new(wrp), Path::new(models), Path::new(output),
         ),
@@ -120,6 +123,7 @@ fn main() -> Result<()> {
             "riffy-berlin-city verify MANIFEST.json\n",
             "riffy-berlin-city trees MANIFEST.json SOURCE.wrp NEW_TREES.tsv\n",
             "riffy-berlin-city canopy MANIFEST.json EKM_NKM SOURCE.wrp NEW_DIRECTORY\n",
+            "riffy-berlin-city canopy-bulk RASTERS.json VECTORS.json OSM_COVERAGE_DIRECTORY SOURCE.wrp NEW_DIRECTORY\n",
             "riffy-berlin-city model-plan GEOMETRY_ROOT SOURCE.wrp STOCK_MODEL_ROOT NEW_DIRECTORY\n",
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_BUILDING_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",

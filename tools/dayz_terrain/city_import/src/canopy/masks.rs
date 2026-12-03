@@ -4,6 +4,7 @@ use crate::{
     file_in,
 };
 use anyhow::{ensure, Context, Result};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::path::Path;
@@ -13,6 +14,32 @@ const CELL: f64 = 64.0;
 type Cell = (i32, i32);
 pub(super) type Point = [f64; 2];
 type Ring = Vec<Point>;
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+pub(super) enum Kind {
+    Building,
+    Water,
+    Tree,
+    Woodland,
+}
+
+impl Kind {
+    pub(super) fn vector_layer(layer: &str) -> Self {
+        match layer {
+            "buildings" => Self::Building,
+            "water" => Self::Water,
+            _ => Self::Tree,
+        }
+    }
+
+    pub(super) fn halo(self) -> f64 {
+        match self {
+            Self::Building | Self::Water => STRUCTURE_CLEARANCE,
+            Self::Tree => MEASURED_CLEARANCE,
+            Self::Woodland => 0.0,
+        }
+    }
+}
 
 struct Polygon {
     rings: Vec<Ring>,
@@ -29,6 +56,7 @@ struct Polygons {
 pub(super) struct Masks {
     buildings: Polygons,
     water: Polygons,
+    woodland: Polygons,
     measured: HashMap<Cell, Vec<Point>>,
     pub(super) measured_missing_geometry: usize,
 }
@@ -41,33 +69,43 @@ impl Masks {
             for item in &manifest.sources[layer].artifacts {
                 let page = feature_page(&file_in(directory, &item.path)?)?;
                 for feature in page["features"].as_array().unwrap() {
-                    let geometry = &feature["geometry"];
-                    let id = &feature["id"];
-                    match layer {
-                        "buildings" => masks
-                            .buildings
-                            .add_geometry(geometry, tile)
-                            .with_context(|| format!("Building footprint {id}"))?,
-                        "water" => masks
-                            .water
-                            .add_geometry(geometry, tile)
-                            .with_context(|| format!("Water footprint {id}"))?,
-                        _ if geometry.is_null() => masks.measured_missing_geometry += 1,
-                        _ => {
-                            ensure!(
-                                geometry["type"] == "Point",
-                                "Expected measured tree Point for {id}"
-                            );
-                            let point = parse_point(&geometry["coordinates"])?;
-                            if in_bounds(point, tile.bounds(MEASURED_CLEARANCE)) {
-                                masks.add_measured(point);
-                            }
-                        }
-                    }
+                    masks
+                        .add(Kind::vector_layer(layer), &feature["geometry"], tile)
+                        .with_context(|| format!("{layer} geometry {}", feature["id"]))?;
                 }
             }
         }
         Ok(masks)
+    }
+
+    pub(super) fn add(&mut self, kind: Kind, geometry: &Value, tile: Tile) -> Result<()> {
+        match kind {
+            Kind::Building => self.buildings.add_geometry(geometry, tile),
+            Kind::Water => self.water.add_geometry(geometry, tile),
+            Kind::Woodland => self.woodland.add_geometry(geometry, tile),
+            Kind::Tree => {
+                if geometry.is_null() {
+                    self.measured_missing_geometry += 1;
+                    return Ok(());
+                }
+                ensure!(geometry["type"] == "Point", "Expected measured tree Point");
+                let point = parse_point(&geometry["coordinates"])?;
+                if in_bounds(point, tile.bounds(MEASURED_CLEARANCE)) {
+                    self.add_measured(point);
+                }
+                Ok(())
+            }
+        }
+    }
+
+    pub(super) fn woodland_contains(&self, point: Point) -> bool {
+        self.woodland
+            .near(point)
+            .any(|polygon| polygon.contains(point) && !polygon.near_edge(point))
+    }
+
+    pub(super) fn has_woodland(&self) -> bool {
+        !self.woodland.shapes.is_empty()
     }
 
     pub(super) fn building(&self, point: Point) -> bool {
@@ -167,26 +205,35 @@ impl Polygons {
     }
 
     fn excludes(&self, point: Point) -> bool {
-        self.cells.get(&cell(point)).is_some_and(|ids| {
-            ids.iter().any(|&id| {
-                let polygon = &self.shapes[id];
-                if !in_bounds(point, polygon.bounds) {
-                    return false;
-                }
-                let in_footprint = inside(point, &polygon.rings[0])
-                    && !polygon.rings[1..].iter().any(|ring| inside(point, ring));
-                in_footprint
-                    || polygon.rings.iter().any(|ring| {
-                        ring.windows(2).any(|edge| {
-                            distance_squared(point, edge[0], edge[1]) <= STRUCTURE_CLEARANCE.powi(2)
-                        })
-                    })
+        self.near(point)
+            .any(|polygon| polygon.contains(point) || polygon.near_edge(point))
+    }
+
+    fn near(&self, point: Point) -> impl Iterator<Item = &Polygon> {
+        self.cells
+            .get(&cell(point))
+            .into_iter()
+            .flatten()
+            .map(|&id| &self.shapes[id])
+            .filter(move |polygon| in_bounds(point, polygon.bounds))
+    }
+}
+
+impl Polygon {
+    fn contains(&self, point: Point) -> bool {
+        inside(point, &self.rings[0]) && !self.rings[1..].iter().any(|ring| inside(point, ring))
+    }
+
+    fn near_edge(&self, point: Point) -> bool {
+        self.rings.iter().any(|ring| {
+            ring.windows(2).any(|edge| {
+                distance_squared(point, edge[0], edge[1]) <= STRUCTURE_CLEARANCE.powi(2)
             })
         })
     }
 }
 
-fn parse_point(value: &Value) -> Result<Point> {
+pub(super) fn parse_point(value: &Value) -> Result<Point> {
     let point = [
         value[0].as_f64().context("Missing EPSG:25833 easting")?,
         value[1].as_f64().context("Missing EPSG:25833 northing")?,

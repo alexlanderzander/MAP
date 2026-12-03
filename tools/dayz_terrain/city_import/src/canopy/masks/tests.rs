@@ -1,5 +1,5 @@
 use super::*;
-use crate::canopy::{raster::Raster, samples};
+use crate::canopy::{raster::Raster, samples, Sampling};
 use serde_json::json;
 use std::fmt::Write;
 use std::io::Cursor;
@@ -97,7 +97,18 @@ fn only_supported_surplus_crowns_become_repeatable_placements() {
     let ground = Raster::read_xyz(Cursor::new(ground), tile).unwrap();
     let dom = Raster::read_xyz(Cursor::new(dom), tile).unwrap();
     let coverage = [378_000.0, 5_810_000.0, 378_039.0, 5_810_007.0];
-    let run = || samples(tile, coverage, &dom, &ground, &masks, |_, _| Ok(36.75)).unwrap();
+    let run = || {
+        samples(
+            tile,
+            coverage,
+            &dom,
+            &ground,
+            &masks,
+            Sampling::DIAGNOSTIC,
+            |_, _| Ok(36.75),
+        )
+        .unwrap()
+    };
     let (placements, counts) = run();
     assert_eq!(counts.grid_cells_in_verified_coverage, 5);
     assert_eq!(counts.near_measured_tree, 1);
@@ -112,4 +123,51 @@ fn only_supported_surplus_crowns_become_repeatable_placements() {
         serde_json::to_value(placements).unwrap(),
         serde_json::to_value(run().0).unwrap()
     );
+}
+
+#[test]
+fn bulk_forest_requires_woodland_even_where_other_canopy_is_supported() {
+    let tile = Tile::parse("378_5810").unwrap();
+    let mut masks = Masks::default();
+    masks
+        .add(
+            Kind::Woodland,
+            &json!({
+                "type": "Polygon", "coordinates": [rectangle(0.0, 0.0, 50.0, 25.0)],
+            }),
+            tile,
+        )
+        .unwrap();
+    masks.add_measured(point(37.5, 12.5));
+    let mut ground = String::new();
+    let mut dom = String::new();
+    for center_x in [12, 37, 62] {
+        for z in 11..=13 {
+            for x in center_x - 1..=center_x + 1 {
+                let [e, n] = tile.point(x, z);
+                let elevation = if x == center_x && z == 12 { 46 } else { 43 };
+                writeln!(ground, "{e} {n} 30").unwrap();
+                writeln!(dom, "{e} {n} {elevation}").unwrap();
+            }
+        }
+    }
+    let ground = Raster::read_xyz(Cursor::new(ground), tile).unwrap();
+    let dom = Raster::read_xyz(Cursor::new(dom), tile).unwrap();
+    let coverage = [378_000.0, 5_810_000.0, 378_075.0, 5_810_025.0];
+    let (placements, counts) = samples(
+        tile,
+        coverage,
+        &dom,
+        &ground,
+        &masks,
+        Sampling::FOREST,
+        |_, _| Ok(36.75),
+    )
+    .unwrap();
+    assert_eq!(counts.grid_cells_in_verified_coverage, 3);
+    assert_eq!(counts.near_measured_tree, 1);
+    assert_eq!(counts.outside_woodland, 1);
+    assert_eq!(placements.len(), 1);
+    assert_eq!(placements[0].id, "canopy-378000-5810000");
+    assert_eq!(placements[0].x, 10_012.5);
 }
