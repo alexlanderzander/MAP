@@ -171,3 +171,19 @@ fn bulk_forest_requires_woodland_even_where_other_canopy_is_supported() {
     assert_eq!(placements[0].id, "canopy-378000-5810000");
     assert_eq!(placements[0].x, 10_012.5);
 }
+
+#[test]
+fn official_water_geometry_collections_exclude_polygon_and_linear_parts() {
+    let tile = Tile::parse("378_5810").unwrap();
+    let mut masks = Masks::default();
+    masks.add(Kind::Water, &json!({
+        "type":"GeometryCollection",
+        "geometries":[
+            {"type":"Polygon", "coordinates":[rectangle(2.0, 2.0, 8.0, 8.0)]},
+            {"type":"LineString", "coordinates":[point(20.0, 10.0), point(40.0, 10.0), point(30.0, 30.0)]}
+        ]
+    }), tile).unwrap();
+    assert!(masks.water(point(4.0, 4.0)));
+    assert!(masks.water(point(30.0, 11.5)));
+    assert!(!masks.water(point(30.0, 15.0)));
+}

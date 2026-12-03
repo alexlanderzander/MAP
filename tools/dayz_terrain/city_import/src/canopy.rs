@@ -101,7 +101,7 @@ impl Tile {
     }
 }
 
-#[derive(Default, Serialize)]
+#[derive(Default, serde::Deserialize, Serialize)]
 struct Counts {
     grid_cells_in_verified_coverage: usize,
     without_supported_canopy: usize,
@@ -254,6 +254,8 @@ fn samples(
                 yaw: yaw(cell_e, cell_n),
                 scale: 1.0,
                 height: Some(f64::from(height)),
+                pitch: 0.0,
+                roll: 0.0,
             });
         }
     }
@@ -303,7 +305,7 @@ pub fn export(sources: &Path, tile: &str, terrain_path: &Path, output: &Path) ->
         tsv.serialize(placement)?;
     }
     if placements.is_empty() {
-        tsv.write_record(["id", "model", "x", "y", "z", "yaw", "scale", "height"])?;
+        tsv.write_record(crate::world::PLACEMENT_TSV_HEADER)?;
     }
     tsv.flush()?;
     write_json(

@@ -247,6 +247,8 @@ pub fn prepare(geometry: &Path, source: &Path, stock_root: &Path, output: &Path)
                 yaw: 0.0,
                 scale: 1.0,
                 height: None,
+                pitch: 0.0,
+                roll: 0.0,
             })?;
             for slot in building.interior.loot_slots.iter().take(1) {
                 let [x, y, z] = slot.dayz_xyz;

@@ -12,6 +12,9 @@ const CELL: f64 = 12.0;
 const TERRAIN_OFFSET: usize = 24;
 const MATERIAL_OFFSET: usize = TERRAIN_OFFSET + 4 * GRID * GRID + 2 * 1024 * 1024;
 const OBJECT_BYTES: usize = 60;
+pub const PLACEMENT_TSV_HEADER: [&str; 10] = [
+    "id", "model", "x", "y", "z", "yaw", "scale", "height", "pitch", "roll",
+];
 
 fn word(data: &[u8], offset: usize) -> Result<u32> {
     Ok(u32::from_le_bytes(
@@ -139,6 +142,10 @@ pub struct Placement {
     pub yaw: f64,
     pub scale: f64,
     pub height: Option<f64>,
+    #[serde(default)]
+    pub pitch: f64,
+    #[serde(default)]
+    pub roll: f64,
 }
 
 pub struct Bounds3d {
@@ -147,17 +154,26 @@ pub struct Bounds3d {
     pub corners: [[f64; 2]; 4],
 }
 
-pub fn model_info(root: &Path, path: &str) -> Result<Bounds3d> {
+pub fn model_path(root: &Path, path: &str) -> Result<std::path::PathBuf> {
     let relative = path.replace('\\', "/");
     ensure!(
         path == path.to_ascii_lowercase()
             && relative.ends_with(".p3d")
-            && relative
-                .bytes()
-                .all(|ch| ch.is_ascii_alphanumeric() || b"/_.-".contains(&ch)),
+            && relative.split('/').all(|segment| {
+                !segment.is_empty()
+                    && segment.trim() == segment
+                    && !matches!(segment, "." | "..")
+                    && segment
+                        .bytes()
+                        .all(|ch| ch.is_ascii_alphanumeric() || b" _.-".contains(&ch))
+            }),
         "Unsafe or noncanonical P3D path {path}"
     );
-    let path = file_in(root, &relative)?;
+    file_in(root, &relative)
+}
+
+pub fn model_info(root: &Path, path: &str) -> Result<Bounds3d> {
+    let path = model_path(root, path)?;
     let mut header = Vec::new();
     File::open(&path)
         .with_context(|| path.display().to_string())?
@@ -214,6 +230,8 @@ fn matrix(p: &Placement, model: &Bounds3d) -> Result<[f32; 12]> {
             && p.y.is_finite()
             && p.y.abs() < 1000.0
             && p.yaw.is_finite()
+            && (-90.0..=90.0).contains(&p.pitch)
+            && (-180.0..=180.0).contains(&p.roll)
             && p.scale.is_finite()
             && p.scale > 0.0,
         "Invalid placement {}",
@@ -234,10 +252,20 @@ fn matrix(p: &Placement, model: &Bounds3d) -> Result<[f32; 12]> {
         "Unsafe model scale in {}",
         p.id
     );
-    let (sin, cos) = p.yaw.to_radians().sin_cos();
-    let x = [cos * scale, 0.0, -sin * scale];
-    let y = [0.0, scale, 0.0];
-    let z = [sin * scale, 0.0, cos * scale];
+    let (sin_yaw, cos_yaw) = p.yaw.to_radians().sin_cos();
+    let (sin_pitch, cos_pitch) = p.pitch.to_radians().sin_cos();
+    let (sin_roll, cos_roll) = p.roll.to_radians().sin_cos();
+    // DayZ uses east/up/north. The fit defines positive pitch as nose-up
+    // and positive roll as right-side-down around the new forward axis.
+    let horizontal_right = [cos_yaw, 0.0, -sin_yaw];
+    let pitched_up = [-sin_yaw * sin_pitch, cos_pitch, -cos_yaw * sin_pitch];
+    let x: [f64; 3] = std::array::from_fn(|i| {
+        scale * (horizontal_right[i] * cos_roll - pitched_up[i] * sin_roll)
+    });
+    let y: [f64; 3] = std::array::from_fn(|i| {
+        scale * (pitched_up[i] * cos_roll + horizontal_right[i] * sin_roll)
+    });
+    let z = [sin_yaw * cos_pitch, sin_pitch, cos_yaw * cos_pitch].map(|v| v * scale);
     let mut matrix = [0.0; 12];
     for (index, value) in x.into_iter().chain(y).chain(z).enumerate() {
         matrix[index] = value as f32;
@@ -473,6 +501,8 @@ mod tests {
             yaw: 90.0,
             scale: 1.0,
             height: Some(20.0),
+            pitch: 0.0,
+            roll: 0.0,
         };
         let model = Bounds3d {
             center: [2.0, 3.0, 4.0],
@@ -482,5 +512,27 @@ mod tests {
         let output = matrix(&entry, &model).unwrap();
         assert_eq!(&output[9..], &[108.0, 41.0, 196.0]);
         assert_eq!(output[5], 0.0_f32);
+    }
+
+    #[test]
+    fn z_forward_pitches_up_and_x_right_rolls_down_with_rotated_center() {
+        let fixture = "id\tmodel\tx\ty\tz\tyaw\tscale\tpitch\troll\nroad\tdz/a.p3d\t100\t35\t200\t90\t1\t30\t60\n";
+        let mut reader = csv::ReaderBuilder::new()
+            .delimiter(b'\t')
+            .from_reader(fixture.as_bytes());
+        let placement = reader.deserialize::<Placement>().next().unwrap().unwrap();
+        let model = Bounds3d {
+            center: [2.0, 3.0, 4.0],
+            height: 10.0,
+            corners: [[0.0; 2]; 4],
+        };
+        let expected = [
+            0.4330127, -0.75, -0.5, -0.25, 0.4330127, -0.8660254, 0.8660254, 0.5, 0.0, 103.580127,
+            36.799038, 196.401924,
+        ];
+        let actual = matrix(&placement, &model).unwrap().map(f64::from);
+        for (result, target) in actual.into_iter().zip(expected) {
+            assert!((result - target).abs() < 0.00002, "{actual:?}");
+        }
     }
 }

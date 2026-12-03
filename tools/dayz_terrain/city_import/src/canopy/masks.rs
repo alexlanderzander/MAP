@@ -43,6 +43,7 @@ impl Kind {
 
 struct Polygon {
     rings: Vec<Ring>,
+    has_area: bool,
     bounds: [f64; 4],
 }
 
@@ -154,8 +155,41 @@ impl Polygons {
                 }
                 Ok(())
             }
-            _ => anyhow::bail!("Expected Polygon or MultiPolygon"),
+            Some("GeometryCollection") => {
+                let parts = geometry["geometries"]
+                    .as_array()
+                    .context("Missing geometry collection members")?;
+                ensure!(!parts.is_empty(), "Empty geometry collection");
+                for part in parts {
+                    self.add_geometry(part, tile)?;
+                }
+                Ok(())
+            }
+            Some("LineString") => self.add_line(coordinates, tile),
+            Some("MultiLineString") => {
+                let parts = coordinates
+                    .as_array()
+                    .context("Missing MultiLineString coordinates")?;
+                ensure!(!parts.is_empty(), "Empty MultiLineString");
+                for part in parts {
+                    self.add_line(part, tile)?;
+                }
+                Ok(())
+            }
+            _ => anyhow::bail!("Expected a polygon or linear mask geometry"),
         }
+    }
+
+    fn add_line(&mut self, line: &Value, tile: Tile) -> Result<()> {
+        let points = line
+            .as_array()
+            .context("Missing LineString coordinates")?
+            .iter()
+            .map(parse_point)
+            .collect::<Result<Vec<_>>>()?;
+        ensure!(points.len() >= 2, "LineString needs at least two points");
+        self.add_shape(vec![points], false, tile);
+        Ok(())
     }
 
     fn add_polygon(&mut self, polygon: &Value, tile: Tile) -> Result<()> {
@@ -176,6 +210,11 @@ impl Polygons {
             })
             .collect::<Result<Vec<_>>>()?;
 
+        self.add_shape(rings, true, tile);
+        Ok(())
+    }
+
+    fn add_shape(&mut self, rings: Vec<Ring>, has_area: bool, tile: Tile) {
         let mut bounds = [
             f64::INFINITY,
             f64::INFINITY,
@@ -199,9 +238,12 @@ impl Polygons {
             for cell in keys(overlap) {
                 self.cells.entry(cell).or_default().push(self.shapes.len());
             }
-            self.shapes.push(Polygon { rings, bounds });
+            self.shapes.push(Polygon {
+                rings,
+                has_area,
+                bounds,
+            });
         }
-        Ok(())
     }
 
     fn excludes(&self, point: Point) -> bool {
@@ -221,7 +263,9 @@ impl Polygons {
 
 impl Polygon {
     fn contains(&self, point: Point) -> bool {
-        inside(point, &self.rings[0]) && !self.rings[1..].iter().any(|ring| inside(point, ring))
+        self.has_area
+            && inside(point, &self.rings[0])
+            && !self.rings[1..].iter().any(|ring| inside(point, ring))
     }
 
     fn near_edge(&self, point: Point) -> bool {

@@ -5,9 +5,10 @@ use super::{
     STRUCTURE_CLEARANCE, SUPPORT_COUNT, SUPPORT_FRACTION, TILE_WIDTH,
 };
 use crate::{
-    fetch::{feature_page, sha, Manifest},
-    file_in,
-    world::Terrain,
+    checkpoint::{self, FileStamp, Work},
+    fetch::{feature_page, sha, Artifact, Manifest},
+    file_in, read_json,
+    world::{Terrain, PLACEMENT_TSV_HEADER},
     write_json, Bounds, CRS, HEIGHT_DATUM, ORIGIN,
 };
 use anyhow::{bail, ensure, Context, Result};
@@ -21,6 +22,7 @@ use std::process::{Command, Stdio};
 
 const WOODLAND_FILE: &str = "woodland-epsg25833.geojsonl.gz";
 const MAX_RECORD_BYTES: u64 = 8 * 1024 * 1024;
+const VECTOR_BLOCK_PAGES: usize = 8;
 const WIDTH: i32 = TILE_WIDTH as i32;
 
 #[derive(Deserialize)]
@@ -36,7 +38,7 @@ struct OsmCoverage {
     osm_attribution: String,
 }
 
-#[derive(Default, Serialize)]
+#[derive(Default, Deserialize, Serialize)]
 struct VectorCounts {
     pages: usize,
     features: BTreeMap<String, usize>,
@@ -45,7 +47,19 @@ struct VectorCounts {
     indexed_geometry_copies: usize,
 }
 
-#[derive(Serialize)]
+impl VectorCounts {
+    fn add(&mut self, other: &Self) {
+        self.pages += other.pages;
+        self.measured_without_geometry += other.measured_without_geometry;
+        self.woodland_features += other.woodland_features;
+        self.indexed_geometry_copies += other.indexed_geometry_copies;
+        for (layer, count) in &other.features {
+            *self.features.entry(layer.clone()).or_default() += count;
+        }
+    }
+}
+
+#[derive(Deserialize, Serialize)]
 struct Summary {
     tile: String,
     dgm_sha256: String,
@@ -53,6 +67,78 @@ struct Summary {
     dgm_valid_samples: usize,
     bdom_valid_samples: usize,
     counts: Counts,
+}
+
+#[derive(Deserialize, Serialize)]
+struct IndexedBlock {
+    masks: BTreeMap<String, FileStamp>,
+    counts: VectorCounts,
+}
+
+struct CachedBlock {
+    directory: PathBuf,
+    index: IndexedBlock,
+}
+
+impl CachedBlock {
+    fn load(directory: PathBuf) -> Result<Self> {
+        let index = read_json(&directory.join("index.json"))?;
+        Ok(Self { directory, index })
+    }
+}
+
+struct Page<'a> {
+    layer: &'static str,
+    artifact: &'a Artifact,
+    directory: &'a Path,
+    layer_total: usize,
+}
+
+fn pages<'a>(
+    vectors: (&'a Manifest, &'a Path),
+    buildings: Option<(&'a Manifest, &'a Path)>,
+) -> Result<Vec<Page<'a>>> {
+    let mut list = Vec::new();
+    for layer in LAYERS {
+        let (manifest, root) = if layer == "buildings" {
+            buildings.unwrap_or(vectors)
+        } else {
+            vectors
+        };
+        let source = manifest
+            .sources
+            .get(layer)
+            .with_context(|| format!("Missing downloaded WFS layer {layer}"))?;
+        let expected = source
+            .expected_features
+            .context("WFS inventory lacks the final feature count")?;
+        ensure!(
+            !source.artifacts.is_empty()
+                && source
+                    .artifacts
+                    .iter()
+                    .map(|asset| asset.feature_count.unwrap_or(0))
+                    .sum::<usize>()
+                    == expected,
+            "Incomplete downloaded WFS layer {layer}"
+        );
+        for artifact in &source.artifacts {
+            ensure!(
+                !artifact.path.is_empty()
+                    && artifact.sha256.is_some()
+                    && artifact.size.is_some()
+                    && artifact.feature_count.is_some(),
+                "Unverified WFS page in {layer}"
+            );
+            list.push(Page {
+                layer,
+                artifact,
+                directory: root,
+                layer_total: expected,
+            });
+        }
+    }
+    Ok(list)
 }
 
 fn tiles(manifest: &Manifest, source: &str, prefix: &str) -> Result<BTreeSet<Tile>> {
@@ -98,7 +184,8 @@ fn geometry_bounds(geometry: &Value) -> Result<[f64; 4]> {
 
     let depth = match geometry["type"].as_str() {
         Some("Point") => 0,
-        Some("Polygon") => 2,
+        Some("LineString") => 1,
+        Some("Polygon" | "MultiLineString") => 2,
         Some("MultiPolygon") => 3,
         _ => bail!("Expected Point, Polygon or MultiPolygon"),
     };
@@ -133,6 +220,16 @@ impl Spools {
             self.counts.measured_without_geometry += 1;
             return Ok(());
         }
+        if geometry["type"] == "GeometryCollection" {
+            let parts = geometry["geometries"]
+                .as_array()
+                .context("Missing geometry collection members")?;
+            ensure!(!parts.is_empty(), "Empty geometry collection");
+            for part in parts {
+                self.index(kind, part)?;
+            }
+            return Ok(());
+        }
         let [w, s, e, n] = geometry_bounds(geometry)?;
         let padding = kind.halo();
         let tile_grid = |metres: f64| (metres as i32).div_euclid(WIDTH);
@@ -158,30 +255,35 @@ impl Spools {
         Ok(())
     }
 
-    fn official_layers(&mut self, manifest: &Manifest, root: &Path) -> Result<()> {
-        manifest.verify_selected(root, LAYERS)?;
-        for layer in LAYERS {
-            let mut features = 0;
-            for item in &manifest.sources[layer].artifacts {
-                let page = feature_page(&file_in(root, &item.path)?)?;
-                let page = page["features"].as_array().unwrap();
-                ensure!(
-                    item.feature_count == Some(page.len()),
-                    "Invalid feature count in {}",
-                    item.path
-                );
-                self.counts.pages += 1;
-                for feature in page {
-                    self.index(Kind::vector_layer(layer), &feature["geometry"])
-                        .with_context(|| format!("{layer} geometry {}", feature["id"]))?;
-                    features += 1;
-                }
-            }
+    fn official_pages(&mut self, pages: &[Page<'_>]) -> Result<()> {
+        for Page {
+            layer,
+            artifact,
+            directory,
+            layer_total,
+        } in pages
+        {
+            let path = file_in(directory, &artifact.path)?;
             ensure!(
-                manifest.sources[layer].expected_features == Some(features),
-                "Incomplete vector layer {layer}"
+                Some(fs::metadata(&path)?.len()) == artifact.size
+                    && Some(sha(&path)?) == artifact.sha256,
+                "WFS page changed: {}",
+                path.display()
             );
-            self.counts.features.insert(layer.into(), features);
+            let page = feature_page(&path)?;
+            let features = page["features"].as_array().unwrap();
+            ensure!(
+                page["numberMatched"].as_u64() == Some(*layer_total as u64)
+                    && artifact.feature_count == Some(features.len()),
+                "Invalid feature count in {}",
+                artifact.path
+            );
+            self.counts.pages += 1;
+            for feature in features {
+                self.index(Kind::vector_layer(layer), &feature["geometry"])
+                    .with_context(|| format!("{layer} geometry {}", feature["id"]))?;
+            }
+            *self.counts.features.entry((*layer).to_owned()).or_default() += features.len();
         }
         Ok(())
     }
@@ -217,15 +319,23 @@ impl Spools {
             "Reading or verifying woodland gzip failed"
         );
         ensure!(self.counts.woodland_features != 0, "Empty woodland source");
-        self.tile_writers.retain(|_, slot| slot.is_some());
         Ok(())
     }
 
-    fn finish(mut self) -> Result<(Vec<Tile>, VectorCounts)> {
-        for writer in self.tile_writers.values_mut().flatten() {
-            writer.flush()?;
+    fn finish(self) -> Result<IndexedBlock> {
+        let mut masks = BTreeMap::new();
+        for (tile, writer) in self.tile_writers {
+            if let Some(mut writer) = writer {
+                writer.flush()?;
+                let name = tile.name();
+                let stamp = FileStamp::seal(&self.directory.join(&name))?;
+                masks.insert(name, stamp);
+            }
         }
-        Ok((self.tile_writers.into_keys().collect(), self.counts))
+        Ok(IndexedBlock {
+            masks,
+            counts: self.counts,
+        })
     }
 }
 
@@ -262,17 +372,19 @@ mod tests {
             )
             .unwrap();
         spools.index(Kind::Tree, &Value::Null).unwrap();
-        let (_, counts) = spools.finish().unwrap();
-        let west = mask_for_tile(&parent, west).unwrap();
-        let east = mask_for_tile(&parent, east).unwrap();
+        let block = spools.finish().unwrap();
+        let mut west_masks = Masks::default();
+        let mut east_masks = Masks::default();
+        read_mask(&mut west_masks, &parent, &block, west).unwrap();
+        read_mask(&mut east_masks, &parent, &block, east).unwrap();
         fs::remove_dir_all(parent).unwrap();
-        assert_eq!(counts.indexed_geometry_copies, 4);
-        assert_eq!(counts.measured_without_geometry, 1);
-        assert!(west.measured_near([379997.5, 5810020.5]));
-        assert!(east.measured_near([380004.5, 5810020.5]));
-        assert!(east.woodland_contains([380016.5, 5810035.5]));
-        assert!(!east.woodland_contains([380005.5, 5810035.5]));
-        assert!(!east.woodland_contains([380029.5, 5810035.5]));
+        assert_eq!(block.counts.indexed_geometry_copies, 4);
+        assert_eq!(block.counts.measured_without_geometry, 1);
+        assert!(west_masks.measured_near([379997.5, 5810020.5]));
+        assert!(east_masks.measured_near([380004.5, 5810020.5]));
+        assert!(east_masks.woodland_contains([380016.5, 5810035.5]));
+        assert!(!east_masks.woodland_contains([380005.5, 5810035.5]));
+        assert!(!east_masks.woodland_contains([380029.5, 5810035.5]));
     }
 }
 
@@ -299,60 +411,75 @@ fn read_records<T: serde::de::DeserializeOwned>(
     Ok(())
 }
 
-fn mask_for_tile(spools: &Path, tile: Tile) -> Result<Masks> {
-    let mut masks = Masks::default();
-    let input = BufReader::new(File::open(spools.join(tile.name()))?);
+fn read_mask(masks: &mut Masks, spools: &Path, block: &IndexedBlock, tile: Tile) -> Result<()> {
+    let name = tile.name();
+    let Some(stamp) = block.masks.get(&name) else {
+        return Ok(());
+    };
+    let path = spools.join(&name);
+    stamp.verify(&path)?;
+    let input = BufReader::new(File::open(path)?);
     read_records(input, |(kind, geometry): (Kind, Value)| {
         masks.add(kind, &geometry, tile)
     })
-    .with_context(|| format!("Reading geometry for tile {}", tile.name()))?;
-    Ok(masks)
+    .with_context(|| format!("Reading geometry for tile {name}"))
+}
+
+struct Options {
+    buildings: Option<PathBuf>,
+    vector_limit: usize,
+    tile_limit: usize,
+}
+
+impl Options {
+    fn parse(mut args: &[String]) -> Result<Self> {
+        let mut result = Self {
+            buildings: None,
+            vector_limit: usize::MAX,
+            tile_limit: usize::MAX,
+        };
+        while let [flag, value, rest @ ..] = args {
+            match flag.as_str() {
+                "--buildings" => result.buildings = Some(value.into()),
+                "--max-vector-blocks" => {
+                    result.vector_limit = value.parse().context("Expected a vector block count")?
+                }
+                "--max-tiles" => {
+                    result.tile_limit = value.parse().context("Expected a raster tile count")?
+                }
+                _ => bail!("Unknown canopy option {flag}"),
+            }
+            args = rest;
+        }
+        ensure!(args.is_empty(), "Missing canopy option value");
+        Ok(result)
+    }
 }
 
 pub fn export(
     raster_manifest: &Path,
     vector_manifest: &Path,
     osm_directory: &Path,
-    terrain: &Path,
-    output: &Path,
-) -> Result<()> {
-    ensure!(
-        !output.exists() && fs::symlink_metadata(output).is_err(),
-        "Output already exists"
-    );
-    let name = output
-        .file_name()
-        .and_then(|name| name.to_str())
-        .context("Invalid output name")?;
-    let scratch = output.with_file_name(format!(".{name}.{}.part", std::process::id()));
-    fs::create_dir(&scratch)?;
-    let result = run(
-        raster_manifest,
-        vector_manifest,
-        osm_directory,
-        terrain,
-        &scratch,
-    )
-    .and_then(|()| {
-        fs::rename(&scratch, output)?;
-        Ok(())
-    });
-    if result.is_err() {
-        let _ = fs::remove_dir_all(&scratch);
-    }
-    result
-}
-
-fn run(
-    raster_manifest: &Path,
-    vector_manifest: &Path,
-    osm_directory: &Path,
     terrain_path: &Path,
-    scratch: &Path,
+    output: &Path,
+    args: &[String],
 ) -> Result<()> {
+    let options = Options::parse(args)?;
     let (rasters, raster_root) = Manifest::load(raster_manifest)?;
     let (vectors, vector_root) = Manifest::load(vector_manifest)?;
-    let [w, s, e, n] = vectors.bounds.0;
+    let buildings = options
+        .buildings
+        .as_deref()
+        .map(Manifest::load)
+        .transpose()?;
+    let buildings_input = buildings
+        .as_ref()
+        .map(|(manifest, directory)| (manifest, directory.as_path()));
+    let [mut w, mut s, mut e, mut n] = vectors.bounds.0;
+    if let Some((manifest, _)) = buildings_input {
+        let [bw, bs, be, bn] = manifest.bounds.0;
+        [w, s, e, n] = [w.max(bw), s.max(bs), e.min(be), n.min(bn)];
+    }
     let coverage = [
         w + MEASURED_CLEARANCE,
         s + MEASURED_CLEARANCE,
@@ -392,100 +519,294 @@ fn run(
         .copied()
         .filter(|tile| domain.overlaps(Bounds(tile.bounds(-(Sampling::FOREST.inset as f64)))))
         .collect();
-    let state = scratch.join("spools");
-    let mut spools = Spools::new(state.clone(), &candidates)?;
-    spools.woodlands_only(&woodland_path)?;
-    spools.official_layers(&vectors, &vector_root)?;
-    let (wooded, vector_counts) = spools.finish()?;
-
-    let terrain = Terrain::read(terrain_path)?;
-    let mut placements = csv::WriterBuilder::new()
-        .delimiter(b'\t')
-        .has_headers(false)
-        .from_path(scratch.join("canopy-placements.tsv"))?;
-    placements.write_record(["id", "model", "x", "y", "z", "yaw", "scale", "height"])?;
-    let mut rows = Vec::new();
-    for tile in &wooded {
-        let key = tile.name();
-        let masks = mask_for_tile(&state, *tile)?;
-        if !masks.has_woodland() {
-            continue;
+    let pages = pages((&vectors, &vector_root), buildings_input)?;
+    let inputs = json!({
+        "kind": "Berlin woodland checkpoint",
+        "algorithm_sha256": checkpoint::algorithm(&[
+            include_bytes!("bulk.rs"), include_bytes!("masks.rs"), include_bytes!("raster.rs"),
+            include_bytes!("../canopy.rs"), include_bytes!("../world.rs"), include_bytes!("../checkpoint.rs"),
+        ]),
+        "raster_manifest_sha256": sha(raster_manifest)?,
+        "vector_manifest_sha256": sha(vector_manifest)?,
+        "building_manifest_sha256": options.buildings.as_deref().map(sha).transpose()?,
+        "coverage_report_sha256": sha(&report_path)?,
+        "woodland_gzip_sha256": sha(&woodland_path)?,
+        "terrain_sha256": sha(terrain_path)?,
+    });
+    let work = Work::open(output, &inputs)?;
+    let woods_path = match work.existing("woodland")? {
+        Some(path) => path,
+        None => work.stage("woodland", |pending| {
+            let mut spools = Spools::new(pending.join("masks"), &candidates)?;
+            spools.woodlands_only(&woodland_path)?;
+            write_json(&pending.join("index.json"), &spools.finish()?)
+        })?,
+    };
+    let woods = CachedBlock::load(woods_path)?;
+    let wooded = woods
+        .index
+        .masks
+        .keys()
+        .map(|key| Tile::parse(key))
+        .collect::<Result<Vec<_>>>()?;
+    ensure!(
+        wooded
+            .iter()
+            .all(|tile| candidates.binary_search(tile).is_ok()),
+        "Woodland checkpoint contains out-of-scope tiles"
+    );
+    let mut vector_counts = VectorCounts::default();
+    vector_counts.add(&woods.index.counts);
+    let mut blocks = Vec::new();
+    let mut vector_steps = 0;
+    for (number, page_group) in pages.chunks(VECTOR_BLOCK_PAGES).enumerate() {
+        let name = format!("vectors-{number:04}");
+        let path = match work.existing(&name)? {
+            Some(path) => path,
+            None if vector_steps >= options.vector_limit => {
+                println!(
+                    "Checkpoint saved after {number}/{} vector blocks, no raster decoded",
+                    pages.len().div_ceil(VECTOR_BLOCK_PAGES)
+                );
+                return Ok(());
+            }
+            None => {
+                vector_steps += 1;
+                let path = work.stage(&name, |pending| {
+                    let mut spools = Spools::new(pending.join("masks"), &wooded)?;
+                    spools.official_pages(page_group)?;
+                    write_json(&pending.join("index.json"), &spools.finish()?)
+                })?;
+                println!(
+                    "Committed vector block {} ({} source pages)",
+                    number + 1,
+                    page_group.len()
+                );
+                path
+            }
+        };
+        let block = CachedBlock::load(path)?;
+        let mut expected = BTreeMap::<String, usize>::new();
+        for page in page_group {
+            *expected.entry(page.layer.to_owned()).or_default() +=
+                page.artifact.feature_count.unwrap();
         }
-        let (dgm, dgm_file) = archive(&rasters, &raster_root, "DGM1", &format!("DGM1_{key}.zip"))?;
-        let (dom, dom_file) = archive(&rasters, &raster_root, "bDOM", &format!("{key}.zip"))?;
-        let dgm_raster = Raster::read_zip(&dgm_file, *tile)?;
-        let dom_raster = Raster::read_zip(&dom_file, *tile)?;
-        let (points, counts) = samples(
-            *tile,
-            coverage,
-            &dom_raster,
-            &dgm_raster,
-            &masks,
-            Sampling::FOREST,
-            |x, z| terrain.ground(x, z),
-        )?;
-        for point in points {
-            placements.serialize(point)?;
-        }
-        println!("{key}: {} woodland canopy candidates", counts.candidates);
-        rows.push(Summary {
-            tile: key,
-            dgm_sha256: dgm.sha256.clone().unwrap(),
-            bdom_sha256: dom.sha256.clone().unwrap(),
-            dgm_valid_samples: dgm_raster.samples,
-            bdom_valid_samples: dom_raster.samples,
-            counts,
-        });
+        ensure!(
+            block.index.counts.pages == page_group.len()
+                && block.index.counts.features == expected
+                && block
+                    .index
+                    .masks
+                    .keys()
+                    .all(|name| woods.index.masks.contains_key(name)),
+            "Vector checkpoint does not match planned scope or source pages"
+        );
+        vector_counts.add(&block.index.counts);
+        blocks.push(block);
     }
-    placements.flush()?;
-    fs::remove_dir_all(state)?;
-    let count: usize = rows.iter().map(|row| row.counts.candidates).sum();
-    write_json(
-        &scratch.join("canopy-provenance.json"),
-        &json!({
-            "version": 1,
-            "kind": "inferred_woodland_candidates",
-            "crs": CRS,
-            "height_datum": HEIGHT_DATUM,
-            "origin": ORIGIN,
-            "vector_verified_bounds": coverage,
-            "vector_manifest_sha256": sha(vector_manifest)?,
-            "raster_manifest_sha256": sha(raster_manifest)?,
-            "terrain_sha256": sha(terrain_path)?,
-            "placement_sha256": sha(&scratch.join("canopy-placements.tsv"))?,
-            "woodland": {
-                "osm_source": report.osm_source,
-                "osm_pbf_sha256": report.osm_sha256,
-                "osm_license": report.osm_license,
-                "osm_attribution": report.osm_attribution,
-                "projected_woodland_gzip_sha256": sha(&woodland_path)?,
-                "coverage_report_sha256": sha(&report_path)?,
-                "required_interior_clearance_metres": STRUCTURE_CLEARANCE,
-            },
-            "grid_metres": Sampling::FOREST.step,
-            "grid_sample_inset_metres": Sampling::FOREST.inset,
-            "minimum_candidate_spacing_metres": 2 * Sampling::FOREST.inset + 1,
-            "maximum_points_per_sq_km": (1_000 / Sampling::FOREST.step).pow(2),
-        "minimum_height_metres": MIN_HEIGHT,
-        "maximum_height_metres": MAX_HEIGHT,
-        "minimum_crown_support_count": SUPPORT_COUNT,
-        "minimum_crown_support_fraction": SUPPORT_FRACTION,
-            "building_water_clearance_metres": STRUCTURE_CLEARANCE,
-            "measured_tree_clearance_metres": MEASURED_CLEARANCE,
-            "vector_sources": vector_counts,
-            "paired_tiles": paired.len(),
-            "unpaired_ground_tiles": dgm.difference(&dom).map(|tile| tile.name()).collect::<Vec<_>>(),
-            "unpaired_surface_tiles": dom.difference(&dgm).map(|tile| tile.name()).collect::<Vec<_>>(),
-            "outside_vector_coverage": paired.len() - candidates.len(),
-            "without_woodland": candidates.len() - rows.len(),
-            "placements": count,
-            "tiles": rows,
-        }),
-    )?;
+
+    let mut tile_steps = 0;
+    let mut completed = Vec::new();
+    let mut terrain = None;
+    for (number, tile) in wooded.iter().copied().enumerate() {
+        let key = tile.name();
+        let name = format!("tile-{key}");
+        let path = match work.existing(&name)? {
+            Some(path) => path,
+            None if tile_steps >= options.tile_limit => {
+                println!(
+                    "Checkpoint saved after {number}/{} woodland tiles",
+                    wooded.len()
+                );
+                return Ok(());
+            }
+            None => {
+                tile_steps += 1;
+                if terrain.is_none() {
+                    let source = Terrain::read(terrain_path)?;
+                    ensure!(
+                        inputs["terrain_sha256"] == source.sha256(),
+                        "Source WRP changed during the canopy run"
+                    );
+                    terrain = Some(source);
+                }
+                work.stage(&name, |pending| {
+                    let mut masks = Masks::default();
+                    for block in std::iter::once(&woods).chain(&blocks) {
+                        read_mask(
+                            &mut masks,
+                            &block.directory.join("masks"),
+                            &block.index,
+                            tile,
+                        )?;
+                    }
+                    let result = if masks.has_woodland() {
+                        Some(write_tile(
+                            tile,
+                            coverage,
+                            &rasters,
+                            &raster_root,
+                            terrain.as_ref().unwrap(),
+                            &masks,
+                            pending,
+                        )?)
+                    } else {
+                        None
+                    };
+                    write_json(&pending.join("tile.json"), &result)
+                })?
+            }
+        };
+        if let Some(tile) = read_json::<Option<FinishedTile>>(&path.join("tile.json"))? {
+            ensure!(
+                tile.summary.tile == key,
+                "Checkpoint tile ID differs from source tile"
+            );
+            completed.push((path, tile));
+        }
+    }
+    let count = completed
+        .iter()
+        .map(|(_, tile)| tile.summary.counts.candidates)
+        .sum::<usize>();
+    let rows = completed
+        .iter()
+        .map(|(_, tile)| &tile.summary)
+        .collect::<Vec<_>>();
+    let finalize = |pending: &Path| -> Result<()> {
+        let table = pending.join("canopy-placements.tsv");
+        let mut writer = BufWriter::new(File::create_new(&table)?);
+        let header = PLACEMENT_TSV_HEADER.join("\t");
+        writeln!(writer, "{header}")?;
+        for (path, tile) in &completed {
+            let table = path.join("placements.tsv");
+            tile.table.verify(&table)?;
+            let mut source = BufReader::new(File::open(table)?);
+            let mut first = String::new();
+            source.read_line(&mut first)?;
+            ensure!(
+                first.trim_end_matches(['\r', '\n']) == header,
+                "Unexpected resumed TSV header"
+            );
+            std::io::copy(&mut source, &mut writer)?;
+        }
+        writer.flush()?;
+        write_json(
+            &pending.join("canopy-provenance.json"),
+            &json!({
+                "version": 1,
+                "kind": "inferred_woodland_candidates",
+                "crs": CRS,
+                "height_datum": HEIGHT_DATUM,
+                "origin": ORIGIN,
+                "vector_verified_bounds": coverage,
+                "vector_manifest_sha256": inputs["vector_manifest_sha256"],
+                "building_manifest_sha256": inputs["building_manifest_sha256"],
+                "raster_manifest_sha256": inputs["raster_manifest_sha256"],
+                "terrain_sha256": inputs["terrain_sha256"],
+                "algorithm_sha256": inputs["algorithm_sha256"],
+                "placement_sha256": sha(&table)?,
+                "woodland": {
+                    "osm_source": report.osm_source,
+                    "osm_pbf_sha256": report.osm_sha256,
+                    "osm_license": report.osm_license,
+                    "osm_attribution": report.osm_attribution,
+                    "projected_woodland_gzip_sha256": inputs["woodland_gzip_sha256"],
+                    "coverage_report_sha256": inputs["coverage_report_sha256"],
+                    "required_interior_clearance_metres": STRUCTURE_CLEARANCE,
+                },
+                "grid_metres": Sampling::FOREST.step,
+                "grid_sample_inset_metres": Sampling::FOREST.inset,
+                "minimum_candidate_spacing_metres": 2 * Sampling::FOREST.inset + 1,
+                "maximum_points_per_sq_km": (1_000 / Sampling::FOREST.step).pow(2),
+                "minimum_height_metres": MIN_HEIGHT,
+                "maximum_height_metres": MAX_HEIGHT,
+                "minimum_crown_support_count": SUPPORT_COUNT,
+                "minimum_crown_support_fraction": SUPPORT_FRACTION,
+                "building_water_clearance_metres": STRUCTURE_CLEARANCE,
+                "measured_tree_clearance_metres": MEASURED_CLEARANCE,
+                "vector_sources": vector_counts,
+                "paired_tiles": paired.len(),
+                "unpaired_ground_tiles": dgm.difference(&dom).map(|tile| tile.name()).collect::<Vec<_>>(),
+                "unpaired_surface_tiles": dom.difference(&dgm).map(|tile| tile.name()).collect::<Vec<_>>(),
+                "outside_vector_coverage": paired.len() - candidates.len(),
+                "without_woodland": candidates.len() - rows.len(),
+                "placements": count,
+                "tiles": rows,
+            }),
+        )
+    };
+    let staged = match work.existing("release")? {
+        Some(path) => {
+            let receipt: Value = read_json(&path.join("canopy-provenance.json"))?;
+            ensure!(
+                receipt["algorithm_sha256"] == inputs["algorithm_sha256"]
+                    && receipt["terrain_sha256"] == inputs["terrain_sha256"]
+                    && receipt["placement_sha256"] == sha(&path.join("canopy-placements.tsv"))?,
+                "Staged woodland release changed before publication"
+            );
+            path
+        }
+        None => work.stage("release", finalize)?,
+    };
+    work.publish(&staged, output)?;
     println!(
         "{count} woodland canopy candidates across {} of {} paired tiles",
         rows.len(),
         paired.len()
     );
     Ok(())
+}
+
+#[derive(Deserialize, Serialize)]
+struct FinishedTile {
+    summary: Summary,
+    table: FileStamp,
+}
+
+fn write_tile(
+    tile: Tile,
+    coverage: [f64; 4],
+    rasters: &Manifest,
+    root: &Path,
+    terrain: &Terrain,
+    masks: &Masks,
+    output: &Path,
+) -> Result<FinishedTile> {
+    let key = tile.name();
+    let (dgm, dgm_file) = archive(rasters, root, "DGM1", &format!("DGM1_{key}.zip"))?;
+    let (dom, dom_file) = archive(rasters, root, "bDOM", &format!("{key}.zip"))?;
+    let ground = Raster::read_zip(&dgm_file, tile)?;
+    let surface = Raster::read_zip(&dom_file, tile)?;
+    let (points, counts) = samples(
+        tile,
+        coverage,
+        &surface,
+        &ground,
+        masks,
+        Sampling::FOREST,
+        |x, z| terrain.ground(x, z),
+    )?;
+    let path = output.join("placements.tsv");
+    let mut placements = csv::WriterBuilder::new()
+        .delimiter(b'\t')
+        .has_headers(false)
+        .from_path(&path)?;
+    placements.write_record(PLACEMENT_TSV_HEADER)?;
+    for point in points {
+        placements.serialize(point)?;
+    }
+    placements.flush()?;
+    println!("{key}: {} woodland canopy candidates", counts.candidates);
+    Ok(FinishedTile {
+        summary: Summary {
+            tile: key,
+            dgm_sha256: dgm.sha256.clone().unwrap(),
+            bdom_sha256: dom.sha256.clone().unwrap(),
+            dgm_valid_samples: ground.samples,
+            bdom_valid_samples: surface.samples,
+            counts,
+        },
+        table: FileStamp::seal(&path)?,
+    })
 }

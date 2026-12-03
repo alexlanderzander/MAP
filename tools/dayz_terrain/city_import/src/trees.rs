@@ -65,6 +65,8 @@ fn tree(feature: &Value, terrain: &Terrain) -> Result<Option<Placement>> {
         yaw: 0.0,
         scale: 1.0,
         height: height(&feature["properties"]["baumhoehe"]),
+        pitch: 0.0,
+        roll: 0.0,
     }))
 }
 
