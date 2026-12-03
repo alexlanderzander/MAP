@@ -22,3 +22,16 @@ python "$NATIVE/verify_havel_signed_city_stage.py" \
 ```
 
 In der neuen Compiler-Eingabe kommen ausschließlich 106 ODOLs, zwei native Kachelkonfigurationen und die zehn signierten Abhängigkeitsdateien der beiden Kacheln hinzu. Von den vorhandenen Prüfsummen ändern sich nur Weltdatei, Modellliste und Weltbeleg. [Prüfbeleg der 24-Kachel-Compiler-Eingabe](proofs/berlin-havel-two-signed-city-compiler-ready.json)
+
+## Loot-Vorschläge für den neuen Kartenstand
+
+Der bisherige Vorschlag mit 5.328 Gebäuden ist anhand der tatsächlichen WRP-Datensätze erhalten. Für die neu platzierten Gebäude prüft der Lauf die versiegelten Quelldateien, die signierten Modell-Mittelpunkte und die unabhängig gemessenen Platzierungen. Daraus entstehen sechs Prüfsätze mit insgesamt 5.407 Gebäuden und 51.542 Bodenpositionen. Die Positionsprüfung im DayZ-Client steht aus. [Quellen- und Platzierungsprüfung](proofs/berlin-havel-24-loot-source-extension.json)
+
+```bash
+"$GEOSPATIAL_PYTHON" "$NATIVE/extend_city_loot_batches.py" \
+  --previous-batches "$PRIOR_BATCHES" --previous-proof "$PRIOR_LOOT_PROOF" \
+  --previous-wrp "$PRIOR_EDITABLE_WRP" --world "$WORLD" \
+  --readback "$WORLD/city-placement-readback.json" --importer "$CITY_IMPORTER" \
+  --output "$NEW_BATCHES" \
+  "$GEOMETRY/LoD2_377_5811/placements.json" "$GEOMETRY/LoD2_383_5824/placements.json"
+```
