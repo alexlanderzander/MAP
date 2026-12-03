@@ -61,6 +61,14 @@ Die Blöcke `14 10` bis `14 13` verlängern den Ausschnitt bis E 381.440 und erg
 
 Innerhalb von Block `14 11` bleiben der westliche und östliche Teil der vermessenen Fahrbahn geometrisch getrennt. Ihre engste Annäherung nahe der Potsdamer Chaussee liegt bei 0,071 mm. Über einen zusammenhängenden Abschnitt von 5,70 m liegen die gegenüberliegenden Kanten höchstens 0,10 mm auseinander. Die exakten Quellpolygone bleiben erhalten. Die Durchfahrt wird in DayZ geprüft. [Vermessene Verbindung](proofs/berlin-zehlendorf-east-road.json)
 
+### A115 durch den Grunewald bis hinter den Hüttenweg
+
+Die acht Blöcke `15 9`, `16 9`, `16 10`, `17 10`, `17 11`, `18 11`, `18 12` und `19 12` folgen den beiden amtlichen A115-Fahrbahnachsen. Sie schließen am Nordrand des bereits geprüften Blocks `14 9` an und verlängern die Fahrbahn in Richtung Charlottenburg um rund 5,8 km je Fahrtrichtung. Der Rust-Exporter hat 368 MLODs mit 51.047 Dreiecken zurückgelesen. Die Blöcke teilen 360,54 m Fahrbahnkanten mit 0 m gemessenem Höhenversatz. Die unabhängige Prüfung der fertigen Dreiecke ergab 0 m² Überdeckung mit der amtlichen Gewässerfläche. Der Wannseebrücken-Umriss liegt außerhalb dieser acht Blöcke. Der Lauf behielt die ursprünglichen Prüfsummen für Index, Gelände und Masken. [Block-, Naht- und Wasserbelege](proofs/berlin-avus-road-corridor.json) · [Detailnetz Berlin](https://daten.berlin.de/datensaetze/detailnetz-berlin-wfs-4f2045ef)
+
+Beide amtlichen Achsen verlaufen im Grundriss über die erzeugten Fahrbahnflächen. Das vorhandene Gelände weist an fünf amtlich registrierten Überführungen noch Gefällespitzen auf. Stichproben auf den Fahrbahnachsen ergaben bis zu 19,9 % an der Spanischen Allee, 18,4 % an der Havelchaussee, 35,4 % am Fischerhüttenweg, 25,8 % am Forstübergang Jagen 65/66–41/42 und 45,1 % am Hüttenweg. Die fünf Stellen brauchen jeweils eine Prüfung von Brückendeck, Unterführung und Zufahrten im Höhenprofil. Der Prüfbeleg enthält passende ALKIS-Umrisse für alle fünf Bauwerke. Die native Kompilierung und der Fahrtest in DayZ stehen für diese Erweiterung aus. [Koordinaten, Bauwerksnummern und Höhenproben](proofs/berlin-avus-road-corridor.json)
+
+Für die Wiederholung sind im Prüfbeleg die beiden Achslisten, der Abruf der Geoportal-Daten, die acht Blocknummern und die MLOD-Prüfsummen festgehalten. Verwende den fortsetzbaren Blockbau mit fünf Zeilenfenstern (`15 9 15 9`, `16 9 16 10`, `17 10 17 11`, `18 11 18 12`, `19 12 19 12`) und den geprüften Block `r0014-c0009` als Anschluss. Prüfe anschließend die neuen Dateien mit `audit_street_corridor.py` und übergib den Anschluss als `--connection 14 9`. `--axis` erwartet einen Namen je Fahrtrichtung und die zugehörigen vollständigen Detailnetz-IDs. `--original-bridge` bezeichnet die beim Blockbau verwendete Potsdamer Brücke, `--additional-bridge` für diesen Lauf die Wannseebrücke. Der Lauf prüft, dass die zweite Maske keinen neuen Block schneidet.
+
 ## Anschlüsse der Potsdamer Brücke
 
 ```bash

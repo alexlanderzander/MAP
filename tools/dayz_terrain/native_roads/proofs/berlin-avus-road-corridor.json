@@ -1,0 +1,3771 @@
+{
+  "batch": {
+    "batchSha256": "e18c127b70309da6deb4dc7671cb78ddd75633150b916107c194414e3cd6ca23",
+    "format": "berlin-street-batch-1",
+    "geos": "3.14.1",
+    "implementationSha256": {
+      "city_interiors.py": "9227b4b9e9370164fef6672488bb37e7b0976c2ea9df61663c268644b73677f7",
+      "native_ground.py": "5536c50c6e7dbee772b534b19b0371fb7f461d8cdaf58806e25294ba70244636",
+      "prepare_detailnetz.py": "4ae76ab908a8b0dab1a3cd73c5b770741d774c8b2ac0b48c15252e200f53fda7",
+      "prepare_street_batch.py": "1087f748e068b90a057ec3c51b1e644681fc3fa40af4a798d2a4ced9b232d1d2",
+      "prepare_street_surfaces.py": "7b2db8ee560f584a6a5f795c3a3f6ed45915e60be373e89002c7d6add351e473",
+      "street_index.py": "16ba562ebc671143b3ecce1f3cf6ada82f41f6cff159ee80629b7a173a23a3ec",
+      "street_seams.py": "1ab8139ccb0ecb3df16ddc0b0ae0cd7135f9f093c3efa3562df813715bd899ce"
+    },
+    "indexFileSha256": "601f6b0cbaf0d78b27dea44d1dbbb2e151a7feed97c321cddcc5c0399e10c3ad",
+    "inputs": {
+      "bridgeSourceSha256": [
+        "5de745e87d9b3404b039fd0d6d5f44354f1f81df2c459bf24355751356c26f21"
+      ],
+      "streetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+      "surveyLayerReceiptSha256": {
+        "road_carriageways": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+        "road_cycleways": "896517e962b3a2d7b52e95b6484281d34a3100c4c8b0388b33be4496029a6501",
+        "road_sidewalks": "a2cf88f7895565ee0d05eac14925abadcf5f25c082e4bae4d3faefbac2295988"
+      },
+      "terrainSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+      "waterSourceSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4"
+    },
+    "planSha256": "b1e4a0b061cdc1a740d154cad9bb482df3ce3dda062c33c186fec14fbc5c98e6",
+    "python": [
+      3,
+      14
+    ],
+    "shapely": "2.2.0"
+  },
+  "blocks": {
+    "r0014-c0009": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 896.4303212642031,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 792.8628386335564,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        376640,
+        5809440,
+        377600,
+        5810400
+      ],
+      "checkpointSha256": "8c515a70110979a56fb9c26e23aa5ec87ed3f0d6a3180b5bf7c2b9a9932fe883",
+      "existingTie": true,
+      "meshSha256": "7beb08f0054ca06cdb588a213eee341a205ff3c2a39239e37f013d95ff1a43c0",
+      "models": 174,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 49911.91084136418,
+      "surveyedStreetWaterOverlapM2": 0.0,
+      "triangles": 35181
+    },
+    "r0015-c0009": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 1096.268439606209,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 1091.902801752499,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        376640,
+        5810400,
+        377600,
+        5811360
+      ],
+      "checkpointSha256": "f2ab76f836a818523bbc8ba3663ffd39f19b0796484e51fa6218f2a27cd90e4d",
+      "existingTie": false,
+      "meshSha256": "7e8e9826baed7f3dd58c576c20a150f2d005bcf48c0ec923227fd584cffcc939",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0004899604246020317,
+        "sha256": "d64a7723226691c2436dbec722f4f04ac29395f59985602b4d89036a7d9043ae"
+      },
+      "models": 162,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 1191.11742236651,
+      "surveyedStreetWaterOverlapM2": 0.0,
+      "triangles": 32001
+    },
+    "r0016-c0009": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 119.39226884116795,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 154.02436227211277,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        376640,
+        5811360,
+        377600,
+        5812320
+      ],
+      "checkpointSha256": "0ae0623f1c507e9a2730414b04b02e965dbcf45513cebd423c7d3cb30a8e60fe",
+      "existingTie": false,
+      "meshSha256": "dd24b891f89cc0eb72f3556d52a0b1ca0e6bf4209b360208b8967f181e1360c9",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0004891501739621162,
+        "sha256": "449a82e02b45630d20bb27383c7aed81532a28db937bacbbaaccb8cc22411a76"
+      },
+      "models": 31,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 0.0,
+      "triangles": 1472
+    },
+    "r0016-c0010": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 1116.5249590252588,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 1081.4781885999437,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        377600,
+        5811360,
+        378560,
+        5812320
+      ],
+      "checkpointSha256": "0f90465506ea5c297da31635f48c3513eee7cdbef2289c0c99c87899879a0b0e",
+      "existingTie": false,
+      "meshSha256": "5aaca2309d43c4de9ec08ff715a4c71f12425bdd1e81898af7e79f19392ba34a",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0004901697975583375,
+        "sha256": "3d1023d69fea9c5b3ed0d01d365fce3dee0adf20795e828f76715a47ee32c0ae"
+      },
+      "models": 63,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 133142.2684050499,
+      "surveyedStreetWaterOverlapM2": 0.0,
+      "triangles": 7711
+    },
+    "r0017-c0010": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 405.82952322731995,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 441.7264544523631,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        377600,
+        5812320,
+        378560,
+        5813280
+      ],
+      "checkpointSha256": "9b19f3f39cb04ae083fdd6d7e5f5ae7199c4db00fb3976dcd0d1d9fc7e60e3d5",
+      "existingTie": false,
+      "meshSha256": "4c22b2786a3982ca2a7a7d764e2bd9799cc02fca9f0ee280c6bca74ad8a7c908",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0009735217317938805,
+        "sha256": "5db93a93067aded802de209a2b0f6d1cfe93c1f8c25a713d4ec01a3938c7371d"
+      },
+      "models": 10,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 0.0,
+      "triangles": 911
+    },
+    "r0017-c0011": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 831.0783761237765,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 795.7637164930723,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        378560,
+        5812320,
+        379520,
+        5813280
+      ],
+      "checkpointSha256": "d51c83aecc2ad2bfadc8c2ff3e5fc5806aff038c0ad6f750a587b9a9012582b0",
+      "existingTie": false,
+      "meshSha256": "0161e8f8adf3de906f1497a8f28a3b96f103e132c072b7a1517c57fd30ae442c",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0009779352694749832,
+        "sha256": "8e3da8c72574cb627da149c9ad8fc6271a0c91ca2ab205555b684a902afddb29"
+      },
+      "models": 32,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 0.0,
+      "triangles": 2137
+    },
+    "r0018-c0011": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 691.3676393078384,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 727.9998582678036,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        378560,
+        5813280,
+        379520,
+        5814240
+      ],
+      "checkpointSha256": "d9599dcf0a2ba673fe80e9bc0fe0c89c423e98b2cd5da90b33e54e75b5b2b1c1",
+      "existingTie": false,
+      "meshSha256": "119b81f4ee752be613c47c63df31a832d86ff7d1ddb6a0274769e222a55ec360",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.000977308489382267,
+        "sha256": "218a22d476c9cadc0c5aa78e4c5593a3fb10a5f986578fb707dc3043c509e57d"
+      },
+      "models": 16,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 0.0,
+      "triangles": 1416
+    },
+    "r0018-c0012": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 545.5126604656309,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        },
+        "southwest": {
+          "axisLengthM": 509.9652207492801,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 0.0
+        }
+      },
+      "boundsUtm": [
+        379520,
+        5813280,
+        380480,
+        5814240
+      ],
+      "checkpointSha256": "60bedcda3f3b1cc9de035c2f818c22638faa3196c7c1890e92db7d27fbf4b590",
+      "existingTie": false,
+      "meshSha256": "c9203edb5ac2240307855fd3d6b9e5a51098308fa938eca1b6beaf2aa9184ed9",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0009752707555890083,
+        "sha256": "d1505866c1f0c4052fdd4a5a95db90d2194db19c0a5d68ace010ef0b4337edc3"
+      },
+      "models": 11,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 0.0,
+      "triangles": 980
+    },
+    "r0019-c0012": {
+      "axes": {
+        "northeast": {
+          "axisLengthM": 977.4523218793549,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 2.0031167739281797e-05
+        },
+        "southwest": {
+          "axisLengthM": 1010.9911406314291,
+          "gapsOver10cm": [],
+          "missingBeyond10cmM": 0.0,
+          "overOfficialWaterM": 0.0,
+          "strictMissingM": 7.182583903135177e-06
+        }
+      },
+      "boundsUtm": [
+        379520,
+        5814240,
+        380480,
+        5815200
+      ],
+      "checkpointSha256": "a19547313b6954398016a855bd32763decae7c20cf495db18f37eed43a27dd8e",
+      "existingTie": false,
+      "meshSha256": "557c683a3c49d12f215be47f7d3ea82a3dd49e690170f5835c967f58e40b95d8",
+      "mlod": {
+        "maxWorldCoordinateErrorM": 0.0009757373481988907,
+        "sha256": "e9ccf980c3d95beb697e4a62fefd29c1cf410e0e7c6763274f4fdb7ea42891bb"
+      },
+      "models": 43,
+      "nativeRoadWaterOverlapM2": 0.0,
+      "officialWaterAreaM2": 220.27614900156266,
+      "surveyedStreetWaterOverlapM2": 0.0,
+      "triangles": 4419
+    }
+  },
+  "detailnetzAxisIds": {
+    "northeast": [
+      "c_strassenabschnitte.299399",
+      "c_strassenabschnitte.299403",
+      "c_strassenabschnitte.299484",
+      "c_strassenabschnitte.299485",
+      "c_strassenabschnitte.299486",
+      "c_strassenabschnitte.299487",
+      "c_strassenabschnitte.299404",
+      "c_strassenabschnitte.299552",
+      "c_strassenabschnitte.299550",
+      "c_strassenabschnitte.299542",
+      "c_strassenabschnitte.299406"
+    ],
+    "southwest": [
+      "c_strassenabschnitte.299400",
+      "c_strassenabschnitte.299401",
+      "c_strassenabschnitte.299402",
+      "c_strassenabschnitte.299494",
+      "c_strassenabschnitte.299483",
+      "c_strassenabschnitte.299482",
+      "c_strassenabschnitte.299481",
+      "c_strassenabschnitte.299398",
+      "c_strassenabschnitte.299480"
+    ]
+  },
+  "detailnetzSha256": "024943885b861413858e41b8a1e785c29b7daa2222ea4e40b2ddbc36b08e9b2f",
+  "externalBridgeMaskSha256": [
+    "ea64821bc9c079cba132e9e73566312864e7672cf53e479ecc0a56da6f81adf9"
+  ],
+  "format": "berlin-street-corridor-audit-1",
+  "nativeBinarized": false,
+  "newAxisLengthM": {
+    "northeast": 5783.4261884765565,
+    "southwest": 5813.8517432185035
+  },
+  "runtimeDriveTested": false,
+  "seams": [
+    {
+      "blocks": [
+        "r0014-c0009",
+        "r0015-c0009"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 76.3491020835936,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 76.3491020835936,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 34.55827152245911,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 34.55827152245911,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0015-c0009",
+        "r0016-c0009"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 36.966853172983974,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 36.966853172983974,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 1.9035117955645546,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 1.9035117955645546,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 7.3098750746576115,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 7.3098750746576115,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0016-c0009",
+        "r0016-c0010"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 66.15848644264042,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 66.15848644264042,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 6.620936941355467,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 6.620936941355467,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 21.01703470107168,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 21.01703470107168,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0016-c0010",
+        "r0017-c0010"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 33.553301422449294,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 33.553301422449294,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0017-c0010",
+        "r0017-c0011"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 40.61622921656817,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 40.61622921656817,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0017-c0011",
+        "r0018-c0011"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 32.89572864084039,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 32.89572864084039,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0018-c0011",
+        "r0018-c0012"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 40.696031076833606,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 40.696031076833606,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    },
+    {
+      "blocks": [
+        "r0018-c0012",
+        "r0019-c0012"
+      ],
+      "coverage": {
+        "carriageway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 33.303370097186416,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 33.303370097186416,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "cycleway": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        },
+        "sidewalk": {
+          "additionalBoundaryM": 0.0,
+          "duplicateBoundaryM": 0.0,
+          "expectedSharedM": 0.0,
+          "maxHeightDifferenceM": 0.0,
+          "meshSharedM": 0.0,
+          "missingSharedM": 0.0,
+          "passed": true,
+          "recordedTinyFragmentM": 0.0,
+          "sourceSingleSidedM": 0.0,
+          "unexplainedMissingM": 0.0
+        }
+      }
+    }
+  ],
+  "detailnetzSource": {
+    "url": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ac_strassenabschnitte&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=376500%2C5809400%2C387400%2C5819650%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=12000",
+    "sourceFeatureCount": 6171,
+    "sourceTimestamp": "2026-12-03T04:56:44.495Z",
+    "selectedAxisFeatures": [
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299398",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377276.73127846,
+              5811088.57765607
+            ],
+            [
+              377251.59586179,
+              5811050.21307274
+            ],
+            [
+              377226.98961179,
+              5811019.78598941
+            ],
+            [
+              377203.97086179,
+              5810988.03598941
+            ],
+            [
+              377188.36044513,
+              5810965.01723941
+            ],
+            [
+              377176.45419513,
+              5810944.37973941
+            ],
+            [
+              377159.52086179,
+              5810911.04223941
+            ],
+            [
+              377148.14377846,
+              5810886.4359894
+            ],
+            [
+              377138.35419513,
+              5810860.77140607
+            ],
+            [
+              377132.00419513,
+              5810843.04432273
+            ],
+            [
+              377119.03961179,
+              5810799.65265608
+            ],
+            [
+              377109.25002846,
+              5810756.79015607
+            ],
+            [
+              377101.84169512,
+              5810716.83807273
+            ],
+            [
+              377070.94569252,
+              5810541.38932465
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299398,
+          "element_nr": "32450042_32450043.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32450042",
+          "endet_bei_vp": "32450043",
+          "laenge": 594.69,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "4E6BDF1128D4489D9CE1830E0B935BB9"
+        },
+        "bbox": [
+          377070.94569252,
+          5810541.38932465,
+          377276.73127846,
+          5811088.57765607
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299399",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377301.73440346,
+              5809594.47557275
+            ],
+            [
+              377297.36877846,
+              5809617.22973941
+            ],
+            [
+              377287.84377846,
+              5809649.24432275
+            ],
+            [
+              377274.87919513,
+              5809679.93598941
+            ],
+            [
+              377254.24169513,
+              5809720.68182275
+            ],
+            [
+              377237.83752846,
+              5809746.34640608
+            ],
+            [
+              377210.32086179,
+              5809778.62557274
+            ],
+            [
+              377175.66044513,
+              5809814.07973941
+            ],
+            [
+              377134.38544513,
+              5809856.14848941
+            ],
+            [
+              377111.36669513,
+              5809881.28390607
+            ],
+            [
+              377084.26199536,
+              5809916.12617998
+            ],
+            [
+              377062.68336179,
+              5809949.81098941
+            ],
+            [
+              377043.47914542,
+              5809990.59836518
+            ],
+            [
+              377028.81669513,
+              5810033.9484894
+            ],
+            [
+              377022.31786316,
+              5810071.49724167
+            ],
+            [
+              377018.49794513,
+              5810096.12557274
+            ],
+            [
+              377017.43961179,
+              5810120.4672394
+            ],
+            [
+              377018.49794513,
+              5810160.68390607
+            ],
+            [
+              377023.78961179,
+              5810201.95890607
+            ],
+            [
+              377034.57464377,
+              5810263.85602279
+            ],
+            [
+              377050.51252846,
+              5810353.8297394
+            ],
+            [
+              377066.12294513,
+              5810437.9672394
+            ],
+            [
+              377080.2685896,
+              5810516.07649551
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299399,
+          "element_nr": "32440035_32450044.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32440035",
+          "endet_bei_vp": "32450044",
+          "laenge": 1014.43,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "A9E9BF090CEC4DE5B456AE5DCB94C222"
+        },
+        "bbox": [
+          377017.43961179,
+          5809594.47557275,
+          377301.73440346,
+          5810516.07649551
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299400",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              382818.79961181,
+              5818008.98492691
+            ],
+            [
+              382710.00823681,
+              5817873.34892692
+            ],
+            [
+              382689.84169514,
+              5817850.60005191
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299400,
+          "element_nr": "37530035_37520034.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Westend",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "37530035",
+          "endet_bei_vp": "37520034",
+          "laenge": 204.28,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "865E7D88E4334E62BABDA9E786CFBA5E"
+        },
+        "bbox": [
+          382689.84169514,
+          5817850.60005191,
+          382818.79961181,
+          5818008.98492691
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299401",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              382689.84169514,
+              5817850.60005191
+            ],
+            [
+              382669.20419514,
+              5817824.80317691
+            ],
+            [
+              382621.57919514,
+              5817768.84380191
+            ],
+            [
+              382556.49169514,
+              5817690.26255191
+            ],
+            [
+              382456.08232014,
+              5817568.8188019
+            ],
+            [
+              382321.54169514,
+              5817399.75005191
+            ],
+            [
+              382198.90732014,
+              5817248.54067692
+            ],
+            [
+              382045.71357014,
+              5817059.23130191
+            ],
+            [
+              382010.78857014,
+              5817015.97192691
+            ],
+            [
+              381870.29482014,
+              5816842.93442691
+            ],
+            [
+              381775.83857014,
+              5816725.45942691
+            ],
+            [
+              381695.27294514,
+              5816626.24067691
+            ],
+            [
+              381620.32886628,
+              5816532.75825904
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299401,
+          "element_nr": "37520034_36510015.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Westend",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "37520034",
+          "endet_bei_vp": "36510015",
+          "laenge": 1697.27,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "26200A71F93845EEB743C1A11889BEC4"
+        },
+        "bbox": [
+          381620.32886628,
+          5816532.75825904,
+          382689.84169514,
+          5817850.60005191
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299402",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              381620.32886628,
+              5816532.75825904
+            ],
+            [
+              381556.28683832,
+              5816451.4589561
+            ],
+            [
+              381523.42607014,
+              5816415.50005191
+            ],
+            [
+              381363.08857014,
+              5816218.25317691
+            ],
+            [
+              381280.93544514,
+              5816115.46255191
+            ],
+            [
+              381203.94169514,
+              5816010.29067691
+            ],
+            [
+              381126.55107014,
+              5815905.51567691
+            ],
+            [
+              381064.63857014,
+              5815821.37817691
+            ],
+            [
+              381014.63232014,
+              5815752.71880191
+            ],
+            [
+              380802.70107014,
+              5815459.42817691
+            ],
+            [
+              380641.56982014,
+              5815235.59067691
+            ],
+            [
+              380574.10107014,
+              5815145.10317691
+            ],
+            [
+              380506.63232014,
+              5815058.9813019
+            ],
+            [
+              380442.73544514,
+              5814978.41567691
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299402,
+          "element_nr": "36510015_35490002.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Grunewald",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "36510015",
+          "endet_bei_vp": "35490002",
+          "laenge": 1950.74,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "6B9BD94BBB1E434C89E46FC70DB28DDA"
+        },
+        "bbox": [
+          380442.73544514,
+          5814978.41567691,
+          381620.32886628,
+          5816532.75825904
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299403",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377080.2685896,
+              5810516.07649551
+            ],
+            [
+              377089.93544513,
+              5810571.84640607
+            ],
+            [
+              377110.04377846,
+              5810686.67557273
+            ],
+            [
+              377123.53752846,
+              5810758.37765606
+            ],
+            [
+              377133.85627846,
+              5810805.20890606
+            ],
+            [
+              377145.49794513,
+              5810840.92765607
+            ],
+            [
+              377152.11252846,
+              5810860.50682274
+            ],
+            [
+              377164.71833244,
+              5810892.25470938
+            ],
+            [
+              377193.12294513,
+              5810945.17348941
+            ],
+            [
+              377220.63961179,
+              5810986.18390607
+            ],
+            [
+              377251.06669513,
+              5811025.34223941
+            ],
+            [
+              377305.57086179,
+              5811093.07557274
+            ],
+            [
+              377340.23127846,
+              5811135.14432274
+            ],
+            [
+              377396.58752846,
+              5811204.20057274
+            ],
+            [
+              377440.24377846,
+              5811257.91098941
+            ],
+            [
+              377463.52711179,
+              5811286.48598941
+            ],
+            [
+              377498.71669513,
+              5811326.70265607
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299403,
+          "element_nr": "32450044_32460012.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32450044",
+          "endet_bei_vp": "32460012",
+          "laenge": 935.62,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "5BFD5AFFA45C4C1B95FC49FB79A78E32"
+        },
+        "bbox": [
+          377080.2685896,
+          5810516.07649551,
+          377498.71669513,
+          5811326.70265607
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299404",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              380445.15705956,
+              5814955.84337463
+            ],
+            [
+              380524.49169514,
+              5815053.02817691
+            ],
+            [
+              380586.95853176,
+              5815138.96866855
+            ],
+            [
+              380709.22589676,
+              5815305.73418231
+            ],
+            [
+              380922.55732014,
+              5815600.71567691
+            ],
+            [
+              381015.82294514,
+              5815730.89067691
+            ],
+            [
+              381080.91044514,
+              5815819.79067691
+            ],
+            [
+              381222.19794514,
+              5816015.05317691
+            ],
+            [
+              381298.39794514,
+              5816115.85942691
+            ],
+            [
+              381380.55107014,
+              5816219.44380191
+            ],
+            [
+              381536.12607014,
+              5816410.34067691
+            ],
+            [
+              381630.18544514,
+              5816527.02192691
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299404,
+          "element_nr": "35490003_36510016.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Grunewald",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "35490003",
+          "endet_bei_vp": "36510016",
+          "laenge": 1968.57,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "9D21536AB2514696BBEE905B9BD1A68A"
+        },
+        "bbox": [
+          380445.15705956,
+          5814955.84337463,
+          381630.18544514,
+          5816527.02192691
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299406",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              382878.63484808,
+              5818059.10132993
+            ],
+            [
+              382894.96289931,
+              5818080.53989193
+            ],
+            [
+              382915.07123265,
+              5818105.93989193
+            ],
+            [
+              382931.73998265,
+              5818128.42947526
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299406,
+          "element_nr": "37530037_37530036.01",
+          "strassenschluessel": "99250",
+          "strassenname": "115 AD Funkturm Verb-Fb v A 115 n A 100 Süden",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Westend",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "37530037",
+          "endet_bei_vp": "37530036",
+          "laenge": 87.34,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "4147BD740BCA4F4FB733AD02C7B2B06C"
+        },
+        "bbox": [
+          382878.63484808,
+          5818059.10132993,
+          382931.73998265,
+          5818128.42947526
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299480",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377070.94569252,
+              5810541.38932465
+            ],
+            [
+              377054.74586179,
+              5810448.02140607
+            ],
+            [
+              377033.31461179,
+              5810326.0484894
+            ],
+            [
+              377019.12520259,
+              5810245.45054078
+            ],
+            [
+              377011.61877846,
+              5810206.19223941
+            ],
+            [
+              377007.91461179,
+              5810184.49640607
+            ],
+            [
+              377004.21044513,
+              5810149.30682273
+            ],
+            [
+              377004.21044513,
+              5810115.17557273
+            ],
+            [
+              377006.32711179,
+              5810086.60057273
+            ],
+            [
+              377011.35419513,
+              5810051.14640608
+            ],
+            [
+              377020.08544513,
+              5810016.75057274
+            ],
+            [
+              377033.84377846,
+              5809979.70890607
+            ],
+            [
+              377048.92502846,
+              5809947.69432273
+            ],
+            [
+              377069.29794513,
+              5809913.03390607
+            ],
+            [
+              377118.77502846,
+              5809853.23807273
+            ],
+            [
+              377163.22502846,
+              5809806.1422394
+            ],
+            [
+              377190.47711179,
+              5809776.77348941
+            ],
+            [
+              377211.37919513,
+              5809751.90265607
+            ],
+            [
+              377222.49169513,
+              5809736.82140607
+            ],
+            [
+              377235.98544513,
+              5809718.30057274
+            ],
+            [
+              377252.12502846,
+              5809689.72557274
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299480,
+          "element_nr": "32450043_32440030.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32450043",
+          "endet_bei_vp": "32440030",
+          "laenge": 936.38,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "2233520F64974BA0A58FFC981C727A98"
+        },
+        "bbox": [
+          377004.21044513,
+          5809689.72557274,
+          377252.12502846,
+          5810541.38932465
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299481",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377703.24909944,
+              5811604.78361674
+            ],
+            [
+              377661.70002846,
+              5811555.96411441
+            ],
+            [
+              377565.92086179,
+              5811437.95994775
+            ],
+            [
+              377490.77919513,
+              5811344.29744774
+            ],
+            [
+              377445.53544513,
+              5811290.71932274
+            ],
+            [
+              377418.81252846,
+              5811256.32348941
+            ],
+            [
+              377375.95002846,
+              5811204.72973941
+            ],
+            [
+              377318.53544513,
+              5811134.61515608
+            ],
+            [
+              377276.73127846,
+              5811088.57765607
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299481,
+          "element_nr": "32460013_32450042.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32460013",
+          "endet_bei_vp": "32450042",
+          "laenge": 669.73,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "AEB6B8200E8A43958A969E1FFCCA199E"
+        },
+        "bbox": [
+          377276.73127846,
+          5811088.57765607,
+          377703.24909944,
+          5811604.78361674
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299482",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              378774.66982013,
+              5812926.17505192
+            ],
+            [
+              378734.98232013,
+              5812876.96255192
+            ],
+            [
+              378621.07919513,
+              5812736.86567691
+            ],
+            [
+              378560.23796129,
+              5812662.73863207
+            ],
+            [
+              378329.47189433,
+              5812380.14023916
+            ],
+            [
+              378146.35944714,
+              5812153.03282329
+            ],
+            [
+              378075.50654547,
+              5812065.98414364
+            ],
+            [
+              377996.19268282,
+              5811965.19694918
+            ],
+            [
+              377899.42332608,
+              5811850.94225758
+            ],
+            [
+              377812.44897349,
+              5811741.70103081
+            ],
+            [
+              377703.24909944,
+              5811604.78361674
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299482,
+          "element_nr": "33470001_32460013.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "33470001",
+          "endet_bei_vp": "32460013",
+          "laenge": 1701.25,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "A9EE3FA14CCD4C9DB5A5667592B1EBCB"
+        },
+        "bbox": [
+          377703.24909944,
+          5811604.78361674,
+          378774.66982013,
+          5812926.17505192
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299483",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              380033.44374495,
+              5814474.6314549
+            ],
+            [
+              379968.84043109,
+              5814395.46425796
+            ],
+            [
+              379884.65235092,
+              5814290.77083013
+            ],
+            [
+              379764.64556046,
+              5814142.96079639
+            ],
+            [
+              379483.45837924,
+              5813801.32585916
+            ],
+            [
+              379444.19794513,
+              5813750.48442691
+            ],
+            [
+              379389.03232013,
+              5813681.82505191
+            ],
+            [
+              379278.70107013,
+              5813546.49067691
+            ],
+            [
+              379171.14794513,
+              5813412.74380191
+            ],
+            [
+              379045.33857013,
+              5813259.94692691
+            ],
+            [
+              378994.14169513,
+              5813195.25630191
+            ],
+            [
+              378774.66982013,
+              5812926.17505192
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299483,
+          "element_nr": "35490008_33470001.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "35490008",
+          "endet_bei_vp": "33470001",
+          "laenge": 1995.6,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "739E7FFDC0A34474A6FA0588EE8BD846"
+        },
+        "bbox": [
+          378774.66982013,
+          5812926.17505192,
+          380033.44374495,
+          5814474.6314549
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299484",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377498.71669513,
+              5811326.70265607
+            ],
+            [
+              377622.54169513,
+              5811481.35161441
+            ],
+            [
+              377715.83547469,
+              5811594.92772949
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299484,
+          "element_nr": "32460012_32460014.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32460012",
+          "endet_bei_vp": "32460014",
+          "laenge": 345.09,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "F3B4EA30E8E644EF9306FAFFBAF0054F"
+        },
+        "bbox": [
+          377498.71669513,
+          5811326.70265607,
+          377715.83547469,
+          5811594.92772949
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299485",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              377715.83547469,
+              5811594.92772949
+            ],
+            [
+              377756.28857013,
+              5811646.25317691
+            ],
+            [
+              377843.20419513,
+              5811753.40942691
+            ],
+            [
+              378084.90107013,
+              5812050.66880191
+            ],
+            [
+              378129.35107013,
+              5812105.43755191
+            ],
+            [
+              378330.96357013,
+              5812353.48442691
+            ],
+            [
+              378539.3151232,
+              5812609.3798487
+            ],
+            [
+              378572.52123435,
+              5812650.01711486
+            ],
+            [
+              378785.53618179,
+              5812912.81046445
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299485,
+          "element_nr": "32460014_33470002.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "32460014",
+          "endet_bei_vp": "33470002",
+          "laenge": 1697.38,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "44701BF1D5824E23996599EB7D169576"
+        },
+        "bbox": [
+          377715.83547469,
+          5811594.92772949,
+          378785.53618179,
+          5812912.81046445
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299486",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              378785.53618179,
+              5812912.81046445
+            ],
+            [
+              378940.56357013,
+              5813104.37192692
+            ],
+            [
+              379099.71044513,
+              5813299.63442691
+            ],
+            [
+              379273.14482013,
+              5813515.13755191
+            ],
+            [
+              379338.62919513,
+              5813594.51255191
+            ],
+            [
+              379468.40732013,
+              5813754.05630191
+            ],
+            [
+              379552.94169513,
+              5813856.05317691
+            ],
+            [
+              379703.35732013,
+              5814042.58442691
+            ],
+            [
+              379884.72919513,
+              5814266.02505191
+            ],
+            [
+              379974.54521117,
+              5814379.95650289
+            ],
+            [
+              380040.30419513,
+              5814456.52505191
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299486,
+          "element_nr": "33470002_35490007.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "33470002",
+          "endet_bei_vp": "35490007",
+          "laenge": 1989.41,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "1E0799DD31444F36A4FE8EEFBDB5A34A"
+        },
+        "bbox": [
+          378785.53618179,
+          5812912.81046445,
+          380040.30419513,
+          5814456.52505191
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299487",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              380040.30419513,
+              5814456.52505191
+            ],
+            [
+              380095.86669513,
+              5814525.58130191
+            ],
+            [
+              380162.93857013,
+              5814608.13130191
+            ],
+            [
+              380297.47919514,
+              5814774.42192691
+            ],
+            [
+              380445.15705956,
+              5814955.84337463
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299487,
+          "element_nr": "35490007_35490003.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Nikolassee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "35490007",
+          "endet_bei_vp": "35490003",
+          "laenge": 642.83,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "24C0FB09904542B28DE67EC57A743B87"
+        },
+        "bbox": [
+          380040.30419513,
+          5814456.52505191,
+          380445.15705956,
+          5814955.84337463
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299494",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              380442.73544514,
+              5814978.41567691
+            ],
+            [
+              380354.23232014,
+              5814868.48130191
+            ],
+            [
+              380264.93544513,
+              5814759.34067691
+            ],
+            [
+              380171.27294513,
+              5814645.04067691
+            ],
+            [
+              380092.69169513,
+              5814548.99692691
+            ],
+            [
+              380033.44374495,
+              5814474.6314549
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299494,
+          "element_nr": "35490002_35490008.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Grunewald",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "35490002",
+          "endet_bei_vp": "35490008",
+          "laenge": 649.1,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "421D71B71E18473CABE15A5F2AA4BF72"
+        },
+        "bbox": [
+          380033.44374495,
+          5814474.6314549,
+          380442.73544514,
+          5814978.41567691
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299542",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              382695.37567186,
+              5817835.99706757
+            ],
+            [
+              382746.26706598,
+              5817899.82947527
+            ],
+            [
+              382781.75989845,
+              5817943.0644178
+            ],
+            [
+              382841.12075922,
+              5818011.13024085
+            ],
+            [
+              382862.71464128,
+              5818037.24923297
+            ],
+            [
+              382878.63484808,
+              5818059.10132993
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299542,
+          "element_nr": "37520035_37530037.01",
+          "strassenschluessel": "99250",
+          "strassenname": "115 AD Funkturm Verb-Fb v A 115 n A 100 Süden",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Westend",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "37520035",
+          "endet_bei_vp": "37530037",
+          "laenge": 288.81,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "4A97760CEF0944CDAECA24B1D3A35A51"
+        },
+        "bbox": [
+          382695.37567186,
+          5817835.99706757,
+          382878.63484808,
+          5818059.10132993
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299550",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              382239.83488848,
+              5817277.09142261
+            ],
+            [
+              382261.18494514,
+              5817307.25701024
+            ],
+            [
+              382352.55086181,
+              5817421.2289269
+            ],
+            [
+              382526.33448681,
+              5817635.04401025
+            ],
+            [
+              382695.37567186,
+              5817835.99706757
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299550,
+          "element_nr": "37520036_37520035.01",
+          "strassenschluessel": "99250",
+          "strassenname": "115 AD Funkturm Verb-Fb v A 115 n A 100 Süden",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Westend",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "37520036",
+          "endet_bei_vp": "37520035",
+          "laenge": 721.16,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "9675197E6C7F4D36AF9E689934984971"
+        },
+        "bbox": [
+          382239.83488848,
+          5817277.09142261,
+          382695.37567186,
+          5817835.99706757
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.299552",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              381630.18544514,
+              5816527.02192691
+            ],
+            [
+              381709.95732014,
+              5816624.25630191
+            ],
+            [
+              381811.16044514,
+              5816747.68442691
+            ],
+            [
+              381924.66669514,
+              5816889.36880191
+            ],
+            [
+              382039.76044514,
+              5817028.67192691
+            ],
+            [
+              382213.98857014,
+              5817245.76255191
+            ],
+            [
+              382239.83488848,
+              5817277.09142261
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 299552,
+          "element_nr": "36510016_37520036.01",
+          "strassenschluessel": "05576",
+          "strassenname": "A 115 BAB Autobahnzubringer Magdebg/Leipz (Avus)",
+          "str_bez": "A115",
+          "strassenklasse1": "I",
+          "strassenklasse": "A",
+          "strassenklasse2": "AUBA",
+          "verkehrsrichtung": "R",
+          "bezirk": "Charlottenburg-Wilmersdorf",
+          "stadtteil": "Westend",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "36510016",
+          "endet_bei_vp": "37520036",
+          "laenge": 966.6,
+          "gueltig_von": "2019-04-26",
+          "okstra_id": "9470AC1C10244EF286C8FF016D0FF34D"
+        },
+        "bbox": [
+          381630.18544514,
+          5816527.02192691,
+          382239.83488848,
+          5817277.09142261
+        ]
+      }
+    ]
+  },
+  "structureSource": {
+    "sourceSha256": "1f45d1b713e62ca2b7977c780cf8dd672711e4baf6170b44fb1e53d49a9b7aad",
+    "sourceUrl": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ab_bauwerke&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=376500%2C5809400%2C387400%2C5819650%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=12000",
+    "sourceFeatureCount": 180,
+    "sourceTimestamp": "2026-12-03T05:00:45.072Z",
+    "wrpTerrainSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+    "gradeSeparatedCrossings": [
+      {
+        "name": "Spanische Allee",
+        "boundingCenterUtm": [
+          377131.036722655,
+          5810817.47407034
+        ],
+        "block": [
+          15,
+          9
+        ],
+        "detailnetzStructures": [
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44195",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    377088.73618107,
+                    5810810.05442424
+                  ],
+                  [
+                    377173.33726424,
+                    5810824.89371644
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44195,
+              "bauwerksart": "BR",
+              "bauwerksname": "Spanische Allee-Brücke",
+              "okstra_id": "39A82A511BB54654A70B4565FFC01F4D",
+              "bauwerksnummer": "07423-0010",
+              "sib_bauwerksnummer": "3545120 0"
+            },
+            "bbox": [
+              377088.73618107,
+              5810810.05442424,
+              377173.33726424,
+              5810824.89371644
+            ]
+          }
+        ],
+        "nativeTerrain": {
+          "northeast": {
+            "maxTerrainSlopePercent": 19.93789931481942,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  377131.873994,
+                  5810796.212386
+                ],
+                "heightMnhn": 33.950552
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  377134.100367,
+                  5810805.957813
+                ],
+                "heightMnhn": 34.57179
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  377137.199189,
+                  5810815.465563
+                ],
+                "heightMnhn": 35.470026
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  377140.298011,
+                  5810824.973312
+                ],
+                "heightMnhn": 35.703389
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  377143.396833,
+                  5810834.481062
+                ],
+                "heightMnhn": 34.176696
+              }
+            ]
+          },
+          "southwest": {
+            "maxTerrainSlopePercent": 4.022533991517463,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  377130.636647,
+                  5810838.467223
+                ],
+                "heightMnhn": 33.686744
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  377127.77389,
+                  5810828.88575
+                ],
+                "heightMnhn": 33.62068
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  377124.911133,
+                  5810819.304277
+                ],
+                "heightMnhn": 33.591242
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  377122.048376,
+                  5810809.722804
+                ],
+                "heightMnhn": 33.567883
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  377119.185618,
+                  5810800.141331
+                ],
+                "heightMnhn": 33.494026
+              }
+            ]
+          }
+        },
+        "exactNativeBridgeVerified": false,
+        "matchingAlkisBridgePolygons": [
+          {
+            "feature": {
+              "type": "Feature",
+              "id": "bauwerkeflaechen.DEBE06YYA0000WUF",
+              "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        377112.309,
+                        5810804.503
+                      ],
+                      [
+                        377113.489,
+                        5810804.666
+                      ],
+                      [
+                        377130.224,
+                        5810806.985
+                      ],
+                      [
+                        377144.248,
+                        5810809.116
+                      ],
+                      [
+                        377150.89,
+                        5810832.671
+                      ],
+                      [
+                        377118.011,
+                        5810827.976
+                      ],
+                      [
+                        377112.309,
+                        5810804.503
+                      ]
+                    ]
+                  ]
+                ]
+              },
+              "geometry_name": "geom",
+              "properties": {
+                "uuid": "DEBE06YYA0000WUF",
+                "bwf": "1800",
+                "bezbwf": "Brücke",
+                "nam": "Spanische-Allee-Brücke",
+                "art": null,
+                "bezart": null,
+                "spo": null,
+                "bezspo": null,
+                "atp": null,
+                "bezatp": null,
+                "bkt": null,
+                "bezbkt": null,
+                "bfk": null,
+                "bezbfk": null,
+                "des": "9998",
+                "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+                "bezeich": "AX_BauwerkImVerkehrsbereich"
+              },
+              "bbox": [
+                377112.309,
+                5810804.503,
+                377150.89,
+                5810832.671
+              ]
+            },
+            "overlapWithRegisteredAxesM": 33.146626,
+            "footprintAreaM2": 735.029694
+          }
+        ]
+      },
+      {
+        "name": "Havelchaussee",
+        "boundingCenterUtm": [
+          377702.09473672695,
+          5811598.286963501
+        ],
+        "block": [
+          16,
+          10
+        ],
+        "detailnetzStructures": [
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44647",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    377683.84430756,
+                    5811593.30300725
+                  ],
+                  [
+                    377704.26167423,
+                    5811618.15055725
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44647,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke vor der Havelchaussee, ÜBB 1",
+              "okstra_id": "8FFFBF69371C42419F4B1BB47B2A0B4B",
+              "bauwerksnummer": "10092",
+              "sib_bauwerksnummer": "3545064 1"
+            },
+            "bbox": [
+              377683.84430756,
+              5811593.30300725,
+              377704.26167423,
+              5811618.15055725
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44648",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    377688.75603256,
+                    5811588.10235725
+                  ],
+                  [
+                    377709.17339923,
+                    5811612.94990725
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44648,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke vor der Havelchaussee, ÜBB 2",
+              "okstra_id": "55EFECD1EB57494AA6A0AE39FD2E3189",
+              "bauwerksnummer": "10092",
+              "sib_bauwerksnummer": "3545064 2"
+            },
+            "bbox": [
+              377688.75603256,
+              5811588.10235725,
+              377709.17339923,
+              5811612.94990725
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44649",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    377693.57144923,
+                    5811584.63525725
+                  ],
+                  [
+                    377713.98881589,
+                    5811609.48280725
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44649,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke vor der Havelchaussee, ÜBB 3",
+              "okstra_id": "30485855500C45DAB285033322851814",
+              "bauwerksnummer": "10092",
+              "sib_bauwerksnummer": "3545064 3"
+            },
+            "bbox": [
+              377693.57144923,
+              5811584.63525725,
+              377713.98881589,
+              5811609.48280725
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44650",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    377701.37242423,
+                    5811577.41213225
+                  ],
+                  [
+                    377721.78979089,
+                    5811602.25968225
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44650,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke vor der Havelchaussee, ÜBB 4",
+              "okstra_id": "3DD32F7F53FC4E6791BC3F081914B0BB",
+              "bauwerksnummer": "10092",
+              "sib_bauwerksnummer": "3545064 4"
+            },
+            "bbox": [
+              377701.37242423,
+              5811577.41213225,
+              377721.78979089,
+              5811602.25968225
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44651",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    377701.37242423,
+                    5811577.41213225
+                  ],
+                  [
+                    377721.78979089,
+                    5811602.25968225
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44651,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke vor der Havelchaussee, ÜBB 5",
+              "okstra_id": "905546E978D34B458A6E3C1FDAE5A206",
+              "bauwerksnummer": "10092",
+              "sib_bauwerksnummer": "3545064 5"
+            },
+            "bbox": [
+              377701.37242423,
+              5811577.41213225,
+              377721.78979089,
+              5811602.25968225
+            ]
+          }
+        ],
+        "nativeTerrain": {
+          "northeast": {
+            "maxTerrainSlopePercent": 18.404179491226103,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  377699.252392,
+                  5811574.739437
+                ],
+                "heightMnhn": 45.702746
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  377705.59975,
+                  5811582.466729
+                ],
+                "heightMnhn": 44.577495
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  377711.947108,
+                  5811590.194021
+                ],
+                "heightMnhn": 44.213333
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  377718.233554,
+                  5811597.970327
+                ],
+                "heightMnhn": 45.706573
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  377724.423679,
+                  5811605.824138
+                ],
+                "heightMnhn": 45.319235
+              }
+            ]
+          },
+          "southwest": {
+            "maxTerrainSlopePercent": 16.901786989800627,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  377712.168341,
+                  5811615.966775
+                ],
+                "heightMnhn": 46.449853
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  377705.933028,
+                  5811608.14879
+                ],
+                "heightMnhn": 46.370248
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  377699.557647,
+                  5811600.446218
+                ],
+                "heightMnhn": 46.276155
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  377693.07641,
+                  5811592.830867
+                ],
+                "heightMnhn": 45.89494
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  377686.595173,
+                  5811585.215516
+                ],
+                "heightMnhn": 46.453772
+              }
+            ]
+          }
+        },
+        "exactNativeBridgeVerified": false,
+        "matchingAlkisBridgePolygons": [
+          {
+            "feature": {
+              "type": "Feature",
+              "id": "bauwerkeflaechen.DEBE06YYA00037I5",
+              "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        377691.9,
+                        5811607.145
+                      ],
+                      [
+                        377694.251,
+                        5811605.226
+                      ],
+                      [
+                        377714.092,
+                        5811589.023
+                      ],
+                      [
+                        377716.826,
+                        5811586.79
+                      ],
+                      [
+                        377721.4,
+                        5811592.276
+                      ],
+                      [
+                        377718.251,
+                        5811594.826
+                      ],
+                      [
+                        377698.658,
+                        5811610.701
+                      ],
+                      [
+                        377696.373,
+                        5811612.551
+                      ],
+                      [
+                        377691.9,
+                        5811607.145
+                      ]
+                    ]
+                  ]
+                ]
+              },
+              "geometry_name": "geom",
+              "properties": {
+                "uuid": "DEBE06YYA00037I5",
+                "bwf": "1800",
+                "bezbwf": "Brücke",
+                "nam": "",
+                "art": null,
+                "bezart": null,
+                "spo": null,
+                "bezspo": null,
+                "atp": null,
+                "bezatp": null,
+                "bkt": null,
+                "bezbkt": null,
+                "bfk": null,
+                "bezbfk": null,
+                "des": "9998",
+                "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+                "bezeich": "AX_BauwerkImVerkehrsbereich"
+              },
+              "bbox": [
+                377691.9,
+                5811586.79,
+                377721.4,
+                5811612.551
+              ]
+            },
+            "overlapWithRegisteredAxesM": 28.2751,
+            "footprintAreaM2": 227.903241
+          }
+        ]
+      },
+      {
+        "name": "Fischerhüttenweg",
+        "boundingCenterUtm": [
+          378839.18645514175,
+          5812993.097274608
+        ],
+        "block": [
+          17,
+          11
+        ],
+        "detailnetzStructures": [
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44642",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    378819.61191868,
+                    5812991.48053815
+                  ],
+                  [
+                    378837.1154291,
+                    5813013.25971523
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44642,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Fischerhüttenweg, ÜBB 1",
+              "okstra_id": "648FBA50D265479A96583436D890B6C6",
+              "bauwerksnummer": "10093",
+              "sib_bauwerksnummer": "3545065 1"
+            },
+            "bbox": [
+              378819.61191868,
+              5812991.48053815,
+              378837.1154291,
+              5813013.25971523
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44643",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    378824.68927285,
+                    5812987.20487148
+                  ],
+                  [
+                    378842.19278327,
+                    5813008.98404856
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44643,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Fischerhüttenweg, ÜBB 2",
+              "okstra_id": "FC1B527A285F41819D6549A17826DC9B",
+              "bauwerksnummer": "10093",
+              "sib_bauwerksnummer": "3545065 2"
+            },
+            "bbox": [
+              378824.68927285,
+              5812987.20487148,
+              378842.19278327,
+              5813008.98404856
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44644",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    378830.16747077,
+                    5812982.66197565
+                  ],
+                  [
+                    378847.67098118,
+                    5813004.44115273
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44644,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Fischerhüttenweg, ÜBB 3",
+              "okstra_id": "7F40E2FEBFEB4F0889E926EF16C84B31",
+              "bauwerksnummer": "10093",
+              "sib_bauwerksnummer": "3545065 3"
+            },
+            "bbox": [
+              378830.16747077,
+              5812982.66197565,
+              378847.67098118,
+              5813004.44115273
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44645",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    378836.98181452,
+                    5812976.6493194
+                  ],
+                  [
+                    378854.48532493,
+                    5812998.42849648
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44645,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Fischerhüttenweg, ÜBB 4",
+              "okstra_id": "62B2F76EFBE24BA5848857D8B211B671",
+              "bauwerksnummer": "10093",
+              "sib_bauwerksnummer": "3545065 4"
+            },
+            "bbox": [
+              378836.98181452,
+              5812976.6493194,
+              378854.48532493,
+              5812998.42849648
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44646",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    378840.72302285,
+                    5812973.04172565
+                  ],
+                  [
+                    378858.22653327,
+                    5812994.82090273
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44646,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Fischerhüttenweg, ÜBB 5",
+              "okstra_id": "573D4C9BD9AF45DD80FB6B58A9BB2DE3",
+              "bauwerksnummer": "10093",
+              "sib_bauwerksnummer": "3545065 5"
+            },
+            "bbox": [
+              378840.72302285,
+              5812973.04172565,
+              378858.22653327,
+              5812994.82090273
+            ]
+          }
+        ],
+        "nativeTerrain": {
+          "northeast": {
+            "maxTerrainSlopePercent": 33.52584907358391,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  378833.447581,
+                  5812972.012763
+                ],
+                "heightMnhn": 53.718773
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  378839.738431,
+                  5812979.786128
+                ],
+                "heightMnhn": 51.045469
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  378846.029282,
+                  5812987.559493
+                ],
+                "heightMnhn": 52.021071
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  378852.320132,
+                  5812995.332858
+                ],
+                "heightMnhn": 54.538857
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  378858.610982,
+                  5813003.106223
+                ],
+                "heightMnhn": 55.034249
+              }
+            ]
+          },
+          "southwest": {
+            "maxTerrainSlopePercent": 35.37695416038531,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  378845.86296,
+                  5813013.460673
+                ],
+                "heightMnhn": 55.386985
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  378839.542415,
+                  5813005.711434
+                ],
+                "heightMnhn": 54.894432
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  378833.22187,
+                  5812997.962194
+                ],
+                "heightMnhn": 52.342256
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  378826.901325,
+                  5812990.212955
+                ],
+                "heightMnhn": 51.301317
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  378820.58078,
+                  5812982.463715
+                ],
+                "heightMnhn": 54.203086
+              }
+            ]
+          }
+        },
+        "exactNativeBridgeVerified": false,
+        "matchingAlkisBridgePolygons": [
+          {
+            "feature": {
+              "type": "Feature",
+              "id": "bauwerkeflaechen.DEBE06YYA00037H2",
+              "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        378824.525,
+                        5813000.789
+                      ],
+                      [
+                        378827.366,
+                        5812998.464
+                      ],
+                      [
+                        378846.91,
+                        5812982.434
+                      ],
+                      [
+                        378849.405,
+                        5812980.39
+                      ],
+                      [
+                        378855.704,
+                        5812988.115
+                      ],
+                      [
+                        378853.188,
+                        5812990.194
+                      ],
+                      [
+                        378830.927,
+                        5813008.589
+                      ],
+                      [
+                        378824.525,
+                        5813000.789
+                      ]
+                    ]
+                  ]
+                ]
+              },
+              "geometry_name": "geom",
+              "properties": {
+                "uuid": "DEBE06YYA00037H2",
+                "bwf": "1800",
+                "bezbwf": "Brücke",
+                "nam": "",
+                "art": null,
+                "bezart": null,
+                "spo": null,
+                "bezspo": null,
+                "atp": null,
+                "bezatp": null,
+                "bkt": null,
+                "bezbkt": null,
+                "bfk": null,
+                "bezbfk": null,
+                "des": "9998",
+                "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+                "bezeich": "AX_BauwerkImVerkehrsbereich"
+              },
+              "bbox": [
+                378824.525,
+                5812980.39,
+                378855.704,
+                5813008.589
+              ]
+            },
+            "overlapWithRegisteredAxesM": 50.142937,
+            "footprintAreaM2": 322.482301
+          }
+        ]
+      },
+      {
+        "name": "Jagen 65/66–41/42",
+        "boundingCenterUtm": [
+          379554.8117471399,
+          5813874.3357858965
+        ],
+        "block": [
+          18,
+          12
+        ],
+        "detailnetzStructures": [
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44637",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    379535.40455964,
+                    5813872.03926871
+                  ],
+                  [
+                    379553.25917214,
+                    5813894.42222496
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44637,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Jagen 65/66-41/42, ÜBB 1",
+              "okstra_id": "59AF422D0AC344509A7407DC5D27DBEB",
+              "bauwerksnummer": "10094",
+              "sib_bauwerksnummer": "3545066 1"
+            },
+            "bbox": [
+              379535.40455964,
+              5813872.03926871,
+              379553.25917214,
+              5813894.42222496
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44638",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    379539.54475964,
+                    5813868.93411871
+                  ],
+                  [
+                    379557.39937214,
+                    5813891.31707496
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44638,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Jagen 65/66-41/42, ÜBB 2",
+              "okstra_id": "CA26266F2D8C4E5BAE0898DDBF3DBBCD",
+              "bauwerksnummer": "10094",
+              "sib_bauwerksnummer": "3545066 2"
+            },
+            "bbox": [
+              379539.54475964,
+              5813868.93411871,
+              379557.39937214,
+              5813891.31707496
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44640",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    379551.96535964,
+                    5813857.80733121
+                  ],
+                  [
+                    379569.81997214,
+                    5813880.19028746
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44640,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Jagen 65/66-41/42, ÜBB 4",
+              "okstra_id": "89F4C4A335744663B040F43226035908",
+              "bauwerksnummer": "10094",
+              "sib_bauwerksnummer": "3545066 4"
+            },
+            "bbox": [
+              379551.96535964,
+              5813857.80733121,
+              379569.81997214,
+              5813880.19028746
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44641",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    379556.62308464,
+                    5813853.79651246
+                  ],
+                  [
+                    379574.47769714,
+                    5813876.17946871
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44641,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke am Jagen 65/66-41/42, ÜBB 5",
+              "okstra_id": "82E042FA6FEB4B47B04621916791F8D4",
+              "bauwerksnummer": "10094",
+              "sib_bauwerksnummer": "3545066 5"
+            },
+            "bbox": [
+              379556.62308464,
+              5813853.79651246,
+              379574.47769714,
+              5813876.17946871
+            ]
+          }
+        ],
+        "nativeTerrain": {
+          "northeast": {
+            "maxTerrainSlopePercent": 25.79450080382273,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  379550.010027,
+                  5813852.515905
+                ],
+                "heightMnhn": 56.099201
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  379556.335004,
+                  5813860.261238
+                ],
+                "heightMnhn": 54.486477
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  379562.612205,
+                  5813868.04563
+                ],
+                "heightMnhn": 55.292908
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  379568.889406,
+                  5813875.830021
+                ],
+                "heightMnhn": 56.904138
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  379575.166606,
+                  5813883.614413
+                ],
+                "heightMnhn": 56.933027
+              }
+            ]
+          },
+          "southwest": {
+            "maxTerrainSlopePercent": 23.69495109236155,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  379560.808026,
+                  5813895.303621
+                ],
+                "heightMnhn": 57.912696
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  379554.453098,
+                  5813887.582552
+                ],
+                "heightMnhn": 57.677065
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  379548.098171,
+                  5813879.861484
+                ],
+                "heightMnhn": 56.129138
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  379541.743243,
+                  5813872.140416
+                ],
+                "heightMnhn": 56.227359
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  379535.388315,
+                  5813864.419348
+                ],
+                "heightMnhn": 56.861255
+              }
+            ]
+          }
+        },
+        "exactNativeBridgeVerified": false,
+        "matchingAlkisBridgePolygons": [
+          {
+            "feature": {
+              "type": "Feature",
+              "id": "bauwerkeflaechen.DEBE06YYA00037Gx",
+              "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        379565.977,
+                        5813860.961
+                      ],
+                      [
+                        379572.01,
+                        5813868.942
+                      ],
+                      [
+                        379547.108,
+                        5813889.268
+                      ],
+                      [
+                        379540.85,
+                        5813881.371
+                      ],
+                      [
+                        379565.977,
+                        5813860.961
+                      ]
+                    ]
+                  ]
+                ]
+              },
+              "geometry_name": "geom",
+              "properties": {
+                "uuid": "DEBE06YYA00037Gx",
+                "bwf": "1800",
+                "bezbwf": "Brücke",
+                "nam": "",
+                "art": null,
+                "bezart": null,
+                "spo": null,
+                "bezspo": null,
+                "atp": null,
+                "bezatp": null,
+                "bkt": null,
+                "bezbkt": null,
+                "bfk": null,
+                "bezbfk": null,
+                "des": "9998",
+                "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+                "bezeich": "AX_BauwerkImVerkehrsbereich"
+              },
+              "bbox": [
+                379540.85,
+                5813860.961,
+                379572.01,
+                5813889.268
+              ]
+            },
+            "overlapWithRegisteredAxesM": 40.156238,
+            "footprintAreaM2": 323.761659
+          }
+        ]
+      },
+      {
+        "name": "Hüttenweg",
+        "boundingCenterUtm": [
+          380226.96360931,
+          5814700.234052735
+        ],
+        "block": [
+          19,
+          12
+        ],
+        "detailnetzStructures": [
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44097",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    380236.48860931,
+                    5814726.29551107
+                  ],
+                  [
+                    380199.44694264,
+                    5814678.67051107
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44097,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke über den Hüttenweg, FR Zehlendorf",
+              "okstra_id": "96D21843058E4F23995B37762132F4E5",
+              "bauwerksnummer": "10115_1",
+              "sib_bauwerksnummer": "3545011 1"
+            },
+            "bbox": [
+              380199.44694264,
+              5814678.67051107,
+              380236.48860931,
+              5814726.29551107
+            ]
+          },
+          {
+            "type": "Feature",
+            "id": "b_bauwerke.44098",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    380254.48027598,
+                    5814721.7975944
+                  ],
+                  [
+                    380217.43860931,
+                    5814674.1725944
+                  ]
+                ]
+              ]
+            },
+            "geometry_name": "geom",
+            "properties": {
+              "dnbr__sdatenid": 44098,
+              "bauwerksart": "BR",
+              "bauwerksname": "Avusbrücke über den Hüttenweg, FR Charlottenburg",
+              "okstra_id": "7C3DECED547043FBBEC7EA0510F45123",
+              "bauwerksnummer": "10115_2",
+              "sib_bauwerksnummer": "3545011 2"
+            },
+            "bbox": [
+              380217.43860931,
+              5814674.1725944,
+              380254.48027598,
+              5814721.7975944
+            ]
+          }
+        ],
+        "nativeTerrain": {
+          "northeast": {
+            "maxTerrainSlopePercent": 45.05056644363492,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  380220.72533,
+                  5814679.555056
+                ],
+                "heightMnhn": 55.09729
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  380227.015177,
+                  5814687.329232
+                ],
+                "heightMnhn": 53.054155
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  380233.305024,
+                  5814695.103409
+                ],
+                "heightMnhn": 52.456058
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  380239.594871,
+                  5814702.877586
+                ],
+                "heightMnhn": 54.777092
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  380245.884718,
+                  5814710.651763
+                ],
+                "heightMnhn": 55.504447
+              }
+            ]
+          },
+          "southwest": {
+            "maxTerrainSlopePercent": 36.41638593041563,
+            "profile": [
+              {
+                "distanceM": -20,
+                "utm": [
+                  380233.380518,
+                  5814720.83297
+                ],
+                "heightMnhn": 58.028706
+              },
+              {
+                "distanceM": -10,
+                "utm": [
+                  380227.042292,
+                  5814713.098185
+                ],
+                "heightMnhn": 56.649276
+              },
+              {
+                "distanceM": 0,
+                "utm": [
+                  380220.704066,
+                  5814705.363401
+                ],
+                "heightMnhn": 53.510457
+              },
+              {
+                "distanceM": 10,
+                "utm": [
+                  380214.36584,
+                  5814697.628616
+                ],
+                "heightMnhn": 52.584376
+              },
+              {
+                "distanceM": 20,
+                "utm": [
+                  380208.027614,
+                  5814689.893832
+                ],
+                "heightMnhn": 55.583087
+              }
+            ]
+          }
+        },
+        "exactNativeBridgeVerified": false,
+        "matchingAlkisBridgePolygons": [
+          {
+            "feature": {
+              "type": "Feature",
+              "id": "bauwerkeflaechen.DEBE06YYA00037JM",
+              "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        380236.002,
+                        5814691.289
+                      ],
+                      [
+                        380248.477,
+                        5814707.194
+                      ],
+                      [
+                        380221.62,
+                        5814715.321
+                      ],
+                      [
+                        380208.826,
+                        5814699.579
+                      ],
+                      [
+                        380209.876,
+                        5814699.285
+                      ],
+                      [
+                        380236.002,
+                        5814691.289
+                      ]
+                    ]
+                  ]
+                ]
+              },
+              "geometry_name": "geom",
+              "properties": {
+                "uuid": "DEBE06YYA00037JM",
+                "bwf": "1800",
+                "bezbwf": "Brücke",
+                "nam": "",
+                "art": null,
+                "bezart": null,
+                "spo": null,
+                "bezspo": null,
+                "atp": null,
+                "bezatp": null,
+                "bkt": null,
+                "bezbkt": null,
+                "bfk": null,
+                "bezbfk": null,
+                "des": "9998",
+                "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+                "bezeich": "AX_BauwerkImVerkehrsbereich"
+              },
+              "bbox": [
+                380208.826,
+                5814691.289,
+                380248.477,
+                5814715.321
+              ]
+            },
+            "overlapWithRegisteredAxesM": 40.272198,
+            "footprintAreaM2": 530.848503
+          }
+        ]
+      }
+    ]
+  },
+  "alkisSource": {
+    "url": "https://gdi.berlin.de/services/wfs/alkis?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis%3Abauwerkeflaechen&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=377000%2C5810700%2C380350%2C5814780%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=8000",
+    "sourceFeatureCount": 907,
+    "sourceTimestamp": "2026-12-03T05:04:08.842Z",
+    "sha256": "a4f66c5719dc98fabc30f79d0391cc641b87277ae1c2e4b6d8414a8faee01b06"
+  },
+  "originalGeometryAuditSha256": "d8bed4713977d5611f19c2f7acb89e07dfb99e53ce5df7571d5542c5517e8c77",
+  "sourceMlodExporterSha256": "58f3d9252bf6d8e1fa152075653bb5c5000e4f7b8b25faa120366db401f07f2a",
+  "buildResources": {
+    "nice": 16,
+    "ioniceClass": "idle",
+    "meshWindows": 5,
+    "elapsedSecondsMeshBuild": 280.965,
+    "meshBuildRssKiB": 91940,
+    "elapsedSecondsMlodReadback": 2.523,
+    "mlodRssKiB": 11688
+  },
+  "existingStreetBatchTestsPassed": 5
+}
