@@ -120,3 +120,18 @@ python3 tools/dayz_terrain/dayz_assets/report_city_districts.py \
 ```
 
 In der Potsdamer Probe ordnet der Bericht alle 37 Gebäude dem Bezirk Mitte zu. Die 20 Innenraumkandidaten und 311 geplanten Lootpositionen stimmen mit dem Kachelmanifest überein. Der Bericht führt verbleibende Platzhalter, native Modellüberschneidungen, betretbare Innenräume und Windows-Sichtprüfung als eigene Abnahmepunkte.
+
+## Ein Obergeschoss für ausgewählte Gebäude erzeugen
+
+`add_upper_floors.py` nimmt eine bereits mit `--terrain-wrp` erzeugte und per SHA-256 geprüfte Kachel und eine Liste amtlicher Gebäude-IDs. Es sucht in geeigneten Gebäuden einen durchgehenden Zugang vom vorhandenen Fassadendurchgang zur Treppe. Der Treppenlauf muss mit zwei Podesten in das Erdgeschoss passen. Die Prüfschritte vergleichen ihn mit den einzelnen Dreiecken des Gelände- und Roadway-Stands. Der vermessene Dachraum muss über dem gesamten Obergeschoss mindestens 2,26 m lichte Höhe plus Deckenstärke erlauben.
+
+```bash
+python3 tools/dayz_terrain/dayz_assets/add_upper_floors.py \
+  --tile GeneratedBerlin/CityBuildings/LoD2_389_5818 \
+  --selection tools/dayz_terrain/dayz_assets/potsdamer-upper-floors.json \
+  --out GeneratedBerlin/PotsdamerUpperFloors
+```
+
+Die drei ausgewählten Potsdamer Gebäude bestehen diese Geometrieprüfungen und ergeben zehn Lootpunkt-Kandidaten im Obergeschoss. Das neue `geometry.json` enthält die Deckenöffnung, sichtbare Stufen, eine durchgehende geneigte Roadway, konvexe Kollisionskörper und Absturzsicherungen am Treppenloch. Die Platzierungsdatei übernimmt die ursprünglichen amtlichen Anker. Sie ergänzt die Obergeschoss-Punkte und entfernt Erdgeschoss-Punkte, die jetzt im Treppenbereich liegen.
+
+`upper-floor-review.json` hält die Prüfsummen beider Eingabe- und Ausgabedateien fest. Ausgewählte Gebäude ohne sichere Treppe, Dachhöhe oder erreichbaren Lootpunkt behalten ihre ursprüngliche Geometrie und erhalten einen Grund im Bericht. Die Ausgaben bilden einen separaten Kandidaten für den Blender- und DayZ-Export. Kollisionsprüfung, Begehung und KI-Zugang stehen für diese Obergeschosse im nativen Windows-Client aus.
