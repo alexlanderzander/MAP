@@ -1,0 +1,84 @@
+{
+  "batchSha256": "dc652b8634c976dd29194b111c0f37014ec258a9b8b266c26cc931690153a2db",
+  "compilerInputFileCount": 4453,
+  "compilerInputsSha256": "81af13b2c991c79dac4ca453535e1a9080660b4a6ca65ffff958e80331dc2309",
+  "compilerOutputEmpty": true,
+  "currentWorldCohortOverlaps": [],
+  "currentWorldSha256": "955edf23eb4d33c24b4bbc2bcf4a88eb27a199602e9dd962a48e2605a094382c",
+  "currentWorldSignedCityIndexes": [
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30"
+  ],
+  "currentWorldSignedCityModels": 3277,
+  "currentWorldSignedCityTiles": 14,
+  "distinctNativeReferences": 4449,
+  "executionDependenciesSha256": "8b4df1b4428ee79600c3d6a0383958198697e32f16de18577b3654f69c157b3b",
+  "expectedArchiveCount": 6,
+  "expectedNativePackageMembers": 4455,
+  "format": "berlin-wannsee-six-native-cohort-input-1",
+  "fullFloorUpgrades": 29,
+  "independentReflinkModelInodes": 4449,
+  "models": 4449,
+  "nativeCompilerWasRun": false,
+  "newCompiledGeometryPending": true,
+  "preflightWrapperPassed": true,
+  "sourceDependencyProofSha256": "3e85e1007334dee15b87a856a9ce7c95a032034345cc1b33d22809b7144d53fe",
+  "sourceTrancheSha256": "1ac73a5b7819c3c6b9fec4635793ee4b6c43213dbf4b57d896f1b498d202bfd2",
+  "stockPlanSha256": "d108644aacd541d15d7a5e5f5b79a12c5296a7baaaa248b57257ca34e85d6d66",
+  "stockRetirements": 694,
+  "tiles": {
+    "lod2_375_5809": {
+      "fullFloorUpgrades": 1,
+      "manifestSha256": "0e0e6561d34259d05f9fbdd7558d6b955c23b0e81118e6f71dd56b84459fc31a",
+      "models": 343,
+      "placementSha256": "5b36e8992f40fb9eb514de564c3c1830040d19c539601c7cc89e4a89ff0280e5"
+    },
+    "lod2_376_5809": {
+      "fullFloorUpgrades": 4,
+      "manifestSha256": "be5385a99719c46b9be9ce0405a8cbd1ab5706246a0520f4b6c9455c9c87ff86",
+      "models": 795,
+      "placementSha256": "f31108ee5ba2240939e7c0871e05e4013a04f8ae2812a9fb7af48dab904e2574"
+    },
+    "lod2_377_5809": {
+      "fullFloorUpgrades": 3,
+      "manifestSha256": "09cc7dcb208c4a721b6bb0dd2c82d8f449f16947f44a1ba738cbebaccdae5f40",
+      "models": 870,
+      "placementSha256": "30fb1f507a158a9f2c9668389f9ac87d53b3a92719b74b6e1d280463e181a8c2"
+    },
+    "lod2_378_5809": {
+      "fullFloorUpgrades": 2,
+      "manifestSha256": "eaa041776eae714646e85aa9f2b722825f3cc5d86848ee5df54a2821bb310d7e",
+      "models": 569,
+      "placementSha256": "8037b75edc3a1eb1488fbfc3ba14a3f58328ebf1eab7b62602fb8aa62e825de8"
+    },
+    "lod2_379_5809": {
+      "fullFloorUpgrades": 6,
+      "manifestSha256": "8595a02d4f23312197a9506bb5a740be49a056e9288311fe01caf9e858ab2c21",
+      "models": 814,
+      "placementSha256": "0f4b06b9f1bd3c2f4ca8cc516b2f8d44545ee4102ed7c52972cd9026a804130f"
+    },
+    "lod2_380_5809": {
+      "fullFloorUpgrades": 13,
+      "manifestSha256": "a52c50ab59b056eed6f950b672292a1e6baedcdd2fca0e6442baaa0d6ad0e4bc",
+      "models": 1058,
+      "placementSha256": "9356f6e53ea9275408dda067193417836da9ffc8c3928530f8587fc794f63efb"
+    }
+  },
+  "tilesBeyondWestQueue": [
+    "lod2_379_5809",
+    "lod2_380_5809"
+  ],
+  "transformTableSha256": "d629449e7bd3efe7984c0f031c3f518003af8473e48448263f5d333836edb8cf",
+  "verifiedTransformRows": 4449,
+  "westApprovedIdenticalModelOverlap": 2577,
+  "westOverlappingTiles": [
+    "lod2_375_5809",
+    "lod2_376_5809",
+    "lod2_377_5809",
+    "lod2_378_5809"
+  ],
+  "westSignedOverlapVerifiedAtCheck": false,
+  "westernInputManifestSha256": "35a7544c0b4f23f7b4467fbc309bdf1dfde26079bf645a6dba54315345dda1ab"
+}
