@@ -18,8 +18,12 @@ from assemble_staged_city_world import compiler_inputs
 from package_catalog import BuildError, checked_file, model_paths, read_json, require_new, write_json
 from stage_reviewed_city_world import RECEIPT, require, sha
 from stage_wannsee_water_world import WORLD
-from verify_city_wrp import IDENTITY, OBJECT, ORIGIN, objects, prefix_end
+from verify_city_wrp import OBJECT, ORIGIN, objects, prefix_end
 from verify_world_model_extents import FORMAT as EXTENT_FORMAT, bound_asset, pinned_models
+
+
+# city_import's unrotated matrix stores -0.0 on the up vector's north component.
+ROAD_MATRIX = (1.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 1.0)
 
 
 def reviewed_source(review, surveyed_world_sha):
@@ -156,7 +160,7 @@ def stage(base, surveyed, extents_path, review, importer, target):
                 stream.write(current[:-WRP_END_BYTES])
                 for offset, row in enumerate(roads, 1):
                     path = row["model"].replace("/", "\\").encode("ascii")
-                    stream.write(OBJECT.pack(*IDENTITY, *row["dayzXYZ"], last_id + offset, len(path), 0))
+                    stream.write(OBJECT.pack(*ROAD_MATRIX, *row["dayzXYZ"], last_id + offset, len(path), 0))
                     stream.write(path)
                 stream.write(current[-WRP_END_BYTES:])
         verify_append(original, output, [(row, None) for row in roads], recorded["editableObjectCount"])
