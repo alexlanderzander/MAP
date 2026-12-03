@@ -1,0 +1,180 @@
+{
+  "format": "berlin-390-5816-covered-collision-source-proof-1",
+  "tile": "LoD2_390_5816",
+  "cityGmlId": "DEBE02YY400000Hw",
+  "model": "berlin_debe02yy400000hw",
+  "indicesZeroBased": true,
+  "removedSourceComponent": 12,
+  "coverSourceComponent": 19,
+  "sourceTileStateSha256": "d18d11af3b33544124a193557ce5d903402370b4693049b20c20569cf2de0f61",
+  "candidateTileStateSha256": "142ab3d5d80194eb2811a88564c710407be33fecdaeb19184f4ccdd49745d6b8",
+  "sourceFilesSha256": {
+    "coverage.json": "950f89969ab3876f246914eff17a10fcf9818e383cd6ece2d36574ad9e13fa6f",
+    "identities.jsonl": "34f20e4d7a3ad807311889d9af80e913a5a8d1dcf105c1b23944829647df69ca",
+    "geometry.json": "5a543dac968215c23a2891935299b26de96a5a2899da441b2b5bbae00d5bd09b",
+    "placements.json": "7eef61bf1477bd640058e13f3f7a358be5c0d38d9f097c0b203a1c2b30fa1f76"
+  },
+  "candidateFilesSha256": {
+    "coverage.json": "950f89969ab3876f246914eff17a10fcf9818e383cd6ece2d36574ad9e13fa6f",
+    "identities.jsonl": "34f20e4d7a3ad807311889d9af80e913a5a8d1dcf105c1b23944829647df69ca",
+    "geometry.json": "7e7b656f3c492644124fa91463a5f03a1b3e8d7d3307ba7b841dbfe93ad231dc",
+    "placements.json": "7eef61bf1477bd640058e13f3f7a358be5c0d38d9f097c0b203a1c2b30fa1f76"
+  },
+  "checkpointBuildings": 1243,
+  "checkpointOtherRowsBytePreserved": 1242,
+  "closedCollisionUnionUnchanged": true,
+  "nativeSourceExporterSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "authoredDecimal": {
+    "removedPoints": [
+      [
+        "-4229/500",
+        "37103/2000"
+      ],
+      [
+        "-4229/500",
+        "37099/2000"
+      ],
+      [
+        "-4229/500",
+        "7419/400"
+      ]
+    ],
+    "coverPoints": [
+      [
+        "-82199/10000",
+        "93303/5000"
+      ],
+      [
+        "-4229/500",
+        "37103/2000"
+      ],
+      [
+        "-4229/500",
+        "7419/400"
+      ]
+    ],
+    "removedDeterminant": "0",
+    "heightInterval": [
+      "-1/2",
+      "15657/1000"
+    ],
+    "coverEdgeMinimumDeterminants": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "nativeFloat32": {
+    "removedPoints": [
+      [
+        "-1108607/131072",
+        "9726329/524288"
+      ],
+      [
+        "-1108607/131072",
+        "303915/16384"
+      ],
+      [
+        "-1108607/131072",
+        "1215529/65536"
+      ]
+    ],
+    "coverPoints": [
+      [
+        "-4309595/524288",
+        "9783529/524288"
+      ],
+      [
+        "-1108607/131072",
+        "9726329/524288"
+      ],
+      [
+        "-1108607/131072",
+        "1215529/65536"
+      ]
+    ],
+    "removedDeterminant": "0",
+    "heightInterval": [
+      "-1/2",
+      "8208777/524288"
+    ],
+    "coverEdgeMinimumDeterminants": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "focusedRust": {
+    "originalAudit": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [
+        {
+          "cityGmlId": "DEBE02YY400000Hw",
+          "error": "Collision component 12: Collision outline is nonconvex or has an ambiguous corner",
+          "name": "berlin_debe02yy400000hw"
+        }
+      ],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "f807bba6666de6e4fc780b20ca70b726f9b8c75a4a2382ee5db9575672eab2e6",
+      "valid": 0
+    },
+    "repairedAudit": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [
+        {
+          "cityGmlId": "DEBE02YY400000Hw",
+          "coveredDegenerateCollision": [
+            {
+              "coverSourceComponentIndex": 18,
+              "sourceComponentIndex": 1
+            }
+          ],
+          "name": "berlin_debe02yy400000hw",
+          "normalizedCollisionWinding": []
+        }
+      ],
+      "requested": 1,
+      "sourceGeometrySha256": "10baf54863e0eca4748e97d3f08b8591df2e56e4568a710719f789b975830b27",
+      "valid": 1
+    },
+    "authoredComponents": 41,
+    "nativeSourceComponents": 40,
+    "mlodSha256": "84ae650a2fcd17296ebfdbeb92dfb494241eb0af657dbe8b5bf7a8697c069fbb",
+    "repeatedExportByteIdentical": true,
+    "readbackLods": {
+      "Fire Geometry": {
+        "components": 40,
+        "faces": 320,
+        "vertices": 240
+      },
+      "Geometry": {
+        "components": 40,
+        "faces": 320,
+        "vertices": 240
+      },
+      "Resolution 1": {
+        "components": 0,
+        "faces": 552,
+        "vertices": 978
+      },
+      "Resolution 3": {
+        "components": 0,
+        "faces": 420,
+        "vertices": 978
+      },
+      "Roadway": {
+        "components": 0,
+        "faces": 13,
+        "vertices": 39
+      },
+      "View Geometry": {
+        "components": 40,
+        "faces": 320,
+        "vertices": 240
+      }
+    },
+    "nativeValidationPending": true
+  }
+}
