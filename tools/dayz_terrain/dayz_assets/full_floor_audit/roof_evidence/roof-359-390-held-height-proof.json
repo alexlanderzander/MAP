@@ -1,0 +1,73 @@
+{
+  "format": "berlin-new-roof-measured-plane-held-height-diagnosis-1",
+  "roofSampleProofSha256": "82675346a72e25e170a1468e20db4d9978e9999fd5d7a47cf4928ef7d7852c23",
+  "uniformCeilingHeightHolds": [
+    {
+      "id": "DEBE07AL15T000CE",
+      "tile": "LoD2_388_5813",
+      "flatCeilingBottomLocalM": 3.2797,
+      "lowestMeasuredRoofLocalM": 3.3570001125335693,
+      "uniformCeilingClearanceDeficitM": 0.07289988746643061,
+      "minimumLocalRoofMinusFloorM": 2.7723033716074656,
+      "witnessCorner": {
+        "xLocal": 3.384999990463257,
+        "northLocal": -11.835000038146973,
+        "roofHeightLocal": 3.3570001125335693,
+        "floorHeightLocal": 0.5846967409261037
+      },
+      "localHeightTargetM": 2.7304,
+      "roomAreaBelowLocalTargetM2": 0.0,
+      "roomAreaWithoutRetainedMeasuredProjectionM2": 0.0026521487664806307,
+      "localMethodOnlyInvestigated": true,
+      "holdRetained": true
+    },
+    {
+      "id": "DEBE01YYK0002LrZ",
+      "tile": "LoD2_388_5818",
+      "flatCeilingBottomLocalM": 5.0416,
+      "lowestMeasuredRoofLocalM": 3.7463569791307147,
+      "uniformCeilingClearanceDeficitM": 1.4454430208692859,
+      "minimumLocalRoofMinusFloorM": 1.7665936495999701,
+      "witnessCorner": {
+        "xLocal": 15.71786831827239,
+        "northLocal": 9.407748866369015,
+        "roofHeightLocal": 3.7463569791307147,
+        "floorHeightLocal": 1.9797633295307446
+      },
+      "localHeightTargetM": 2.7304,
+      "roomAreaBelowLocalTargetM2": 1.103298308396846,
+      "roomAreaWithoutRetainedMeasuredProjectionM2": 0.004919102034630786,
+      "localMethodOnlyInvestigated": true,
+      "holdRetained": true
+    },
+    {
+      "id": "DEBE01YYK0003zYn",
+      "tile": "LoD2_388_5822",
+      "flatCeilingBottomLocalM": 4.731,
+      "lowestMeasuredRoofLocalM": 2.258247843305453,
+      "uniformCeilingClearanceDeficitM": 2.6229521566945477,
+      "minimumLocalRoofMinusFloorM": 1.3531594536928584,
+      "witnessCorner": {
+        "xLocal": -8.564152303872,
+        "northLocal": -8.624112372040933,
+        "roofHeightLocal": 2.2582478433054485,
+        "floorHeightLocal": 0.9050883896125901
+      },
+      "localHeightTargetM": 2.7304,
+      "roomAreaBelowLocalTargetM2": 0.46282959071115237,
+      "roomAreaWithoutRetainedMeasuredProjectionM2": 0.015082017238517424,
+      "localMethodOnlyInvestigated": true,
+      "holdRetained": true
+    }
+  ],
+  "originalSurveySeamAreaHolds": [
+    {
+      "id": "DEBE07YY90000EFl",
+      "tile": "LoD2_388_5813",
+      "originalRoofGapM2": 0.061444287,
+      "largestOpenRoofGapRadiusM": 0.000489,
+      "originalRoofWithinOneMillimetre": true
+    }
+  ],
+  "replacementModelsWritten": 0
+}
