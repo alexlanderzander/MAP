@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the reflink-only recovery input for the combined AVUS native world."""
+"""Verify the reflink-only recovery input for a staged Berlin native world."""
 
 import argparse
 from collections import Counter
@@ -16,6 +16,8 @@ EXTERNAL_RESOURCES = (Path('project/DZ'), Path('project/riffy/berlinfull/data'))
 WORLD_PROOF = Path('dependency-artifacts/verified-world.json')
 WRP = Path('project/riffy/berlinfull/berlinfull.wrp')
 HASH = re.compile(r'[a-f0-9]{64}')
+HAVEL_24 = 'berlin-havel-24-signed-city-whole-world-compiler-ready-1'
+SIGNED_GROUPS = {'berlin-fischerhuettenweg-whole-world-compiler-ready-1': 7, HAVEL_24: 9}
 
 
 def require(condition, note):
@@ -85,16 +87,17 @@ def input_expectation(active, source_manifest_sha, seed_proof, stage_proof):
             'pinnedInputCount': 12279,
             'editableObjectCount': 299435,
             'terrainProofField': 'preservedTerrainAndMaterialPrefixSha256',
+            'signedGroupCount': 7,
         }
     ready = json.loads(stage_proof.read_bytes())
-    require(ready['format'] == 'berlin-fischerhuettenweg-whole-world-compiler-ready-1'
+    require(ready['format'] in SIGNED_GROUPS
             and ready['compilerInputsSha256'] == source_manifest_sha
             and ready['compilerSeedProofSha256'] == digest(seed_proof)
             and ready['stagedWorldProofSha256'] == digest(active / WORLD_PROOF)
-            and ready['emptyOutputVerified'] and not ready['nativeCompilerRun'],
-            'The recovery input does not match the verified Fischer whole-world snapshot')
+            and ready['emptyOutputVerified'] is True and ready['nativeCompilerRun'] is False,
+            'The recovery input does not match a verified whole-world snapshot')
     return {**ready, 'terrainProofField': 'terrainAndMaterialPrefixSha256',
-            'readyReceiptSha256': digest(stage_proof)}
+            'readyReceiptSha256': digest(stage_proof), 'signedGroupCount': SIGNED_GROUPS[ready['format']]}
 
 
 def finish(active, seed, trial, stage_proof=None):
@@ -115,14 +118,31 @@ def finish(active, seed, trial, stage_proof=None):
     world_proof = json.loads((clone / WORLD_PROOF).read_bytes())
     require(world_proof['editableWrpSha256'] == pins[WRP]
             and world_proof['editableObjectCount'] == expectation['editableObjectCount']
-            and len(world_proof['modelIndexSha256s']) == 7, 'Wrong editable world or signed city groups')
+            and len(world_proof['modelIndexSha256s']) == expectation['signedGroupCount'],
+            'Wrong editable world or signed city groups')
     prefix_sha = world_proof[expectation['terrainProofField']]
     if stage_proof is not None:
         require(expectation['editableWrpSha256'] == pins[WRP]
                 and expectation['stagedWorldProofSha256'] == pins[WORLD_PROOF]
                 and world_proof['modelIndexSha256s'] == expectation['worldModelIndexSha256s']
                 and prefix_sha == expectation['editableTerrainAndMaterialPrefixSha256'],
-                'Fischer recovery WRP, terrain or city index differs from the ready snapshot')
+                'Recovery WRP, terrain or city index differs from the ready snapshot')
+    havel = expectation.get('format') == HAVEL_24
+    if havel:
+        groups = world_proof['signedTileIndexes']
+        require(seed_manifest_sha == expectation['compilerSeedInputsSha256']
+                and [group['index']['sha256'] for group in groups] == world_proof['modelIndexSha256s'],
+                'Havel compiler seed or signed group order differs from the ready snapshot')
+        tiles = [tile for group in groups for tile in group['tiles']]
+        require(len(tiles) == len(set(tiles)) == expectation['signedTiles'] == 24,
+                'Expected exactly 24 distinct signed Havel city tiles')
+        for group in groups:
+            index_sha = group['index']['sha256']
+            require(HASH.fullmatch(index_sha), 'Invalid Havel city index checksum')
+            directory = Path('dependency-artifacts/by-index') / index_sha
+            require(pins.get(directory / 'city-model-index.json') == index_sha
+                    and pins.get(directory / 'proof.json') == group['signedShardProof']['sha256'],
+                    'Havel signed dependency files differ from the frozen group proof')
 
     # Check all cloned data at the temporary path; relative pin hashes stay exactly the same.
     validation = ''.join(f'{checksum}  {clone / path}\n' for path, checksum in pins.items())
@@ -162,6 +182,9 @@ def finish(active, seed, trial, stage_proof=None):
     }
     if stage_proof is not None:
         details['sourceWholeWorldReadyReceiptSha256'] = expectation['readyReceiptSha256']
+    if havel:
+        details['verifiedSignedCityGroups'] = len(groups)
+        details['verifiedSignedCityTiles'] = sorted(tiles)
     with (trial / 'recovery-ready-proof.json').open('x', encoding='utf-8') as proof:
         json.dump(details, proof, sort_keys=True, indent=2)
         proof.write('\n')
@@ -173,7 +196,7 @@ def main():
     for key in ('active', 'compiler_seed', 'trial'):
         parser.add_argument(key, type=lambda value: Path(value).resolve(strict=True))
     parser.add_argument('--stage-proof', type=lambda value: Path(value).resolve(strict=True),
-                        help='Bind the recovered Fischer clone to the exact whole-world ready receipt')
+                        help='Bind the recovered Fischer or Havel clone to its exact whole-world ready receipt')
     args = parser.parse_args()
     try:
         finish(args.active, args.compiler_seed, args.trial, args.stage_proof)
