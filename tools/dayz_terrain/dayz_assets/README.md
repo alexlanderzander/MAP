@@ -74,12 +74,25 @@ python3 tools/dayz_terrain/dayz_assets/extract_city.py \
 
 Ohne `--tile` werden die Kacheln im amtlichen ATOM-Katalog mit der `--bounds`-Fläche oder dem gesamten BerlinFull-Rahmen geschnitten. Mit `--feed` lässt sich ein bereits geprüfter Katalog verwenden. Der Cache kann ein gemeinsames Verzeichnis mit offiziellen `LoD2_*.zip`-Dateien sein. Standardmäßig meldet das Werkzeug fehlende Dateien. `--download` lädt fehlende Kacheln vom Amt. `--alkis` kann geprüfte offizielle EPSG:25833-Gebäudeumrisse per gleicher UUID ergänzen. `--roads` priorisiert Eingänge in der Nähe projizierter Straßenachsen. Beide GeoJSON-Quellen müssen die Projektion deklarieren. Für die geometrische Aufbereitung sind NumPy, Mapbox Earcut und Shapely ab 2.1 erforderlich.
 
+Für die erste Prüfung des gesamten Quellbestands genügt `--audit-only`. Der Modus liest die amtlichen Grundrisse aus jeweils einem Archiv und prüft eindeutige Gebäude-IDs. Es entstehen weder Meshes noch P3Ds. Der folgende Aufruf verarbeitet bis zu 20 neue Kacheln und lässt sich mit identischen Eingaben wiederholen.
+
+```bash
+python3 tools/dayz_terrain/dayz_assets/extract_city.py \
+  --feed RawData/LoD2/source.atom --cache RawData/LoD2 \
+  --out GeneratedBerlin/CitySourceAudit --audit-only --resume --max-tiles 20
+```
+
+`--resume` eignet sich auch für die Geometrieaufbereitung. Der Batchplan hält Katalog, Optionen, Quell- und Werkzeugversionen fest. Abgeschlossene Kacheln werden mitsamt den zugehörigen Quellarchiven per SHA-256 geprüft. Ein temporärer SQLite-Index hält den Speicherbedarf für stadtweite IDs begrenzt. Amtliche IDs behalten ihre Groß- und Kleinschreibung. Wo verschiedene IDs denselben DayZ-Modellnamen ergeben, erhält das später erfasste Modell ein stabiles Suffix. Nutze für einen zusammenhängenden Export einen gemeinsamen Batch für alle Kacheln des Ausschnitts.
+
+Der Export arbeitet in stabiler Kachelreihenfolge und beendet den Lauf am ersten fehlenden oder beschädigten Archiv. `nextTile` im Manifest nennt die Fortsetzungsstelle. Die Quell-ZIPs bleiben beim lokalen Lauf unverändert. Ein Batch lässt jeweils einen laufenden Export zu. Bei geänderten Eingaben oder Werkzeugversionen braucht der nächste Lauf ein neues Ausgabeverzeichnis.
+
 | Dateiname | Inhalt |
 |---|---|
-| `manifest.json` | Kachelliste, Quell-Hash und Abdeckung. Fehlende Archive und nicht exportierbare Gebäude werden erfasst. |
+| `manifest.json` | Kachelliste, Quell-Hash und Abdeckung. Fehlende Archive, nicht exportierbare Gebäude und der Fortschritt werden erfasst. |
 | `<Kachel>/geometry.json` | Gebäudehüllen, konvexe Kollisionskörper, Modellursprünge und geplante Innenräume für Blender. |
 | `<Kachel>/placements.json` | Modellpfad, DayZ X/Y/Z, amtliche Grundrissgeometrie in EPSG:25833 und optionale Lootpositionen. |
 | `<Kachel>/coverage.json` | Gründe für offene Quellfälle und für Gebäude, die zunächst nur eine Außenhülle erhalten. |
+| `batch-plan.json` und `<Kachel>/tile-state.json` | Auswahl- und Prüfdaten für die Fortsetzung. |
 
 Der Erdgeschossgenerator öffnet eine vorhandene Fassadenfläche, prüft den Zugang gegen die Umrisse benachbarter Gebäude und erzeugt eine Roadway-Fläche aus dem echten Grundriss. Außen- und Innenring bleiben erhalten. Die Aussicht auf freie Wege und die Platzierung des Loots gehören anschließend in den Engine-Test. Die stabilen `lootSlots[].id` lassen sich bei der Missionserstellung verwenden. `localXYZ` ist X ostwärts, Y nordwärts und Z aufwärts in Metern. `dayzXYZ` ist die daraus berechnete absolute Position in DayZ.
 
