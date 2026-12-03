@@ -53,11 +53,12 @@ python3 tools/dayz_terrain/dayz_assets/full_floor_audit/advance_entry_rooms.py \
 
 Verwende das Verzeichnis `tools/dayz_terrain/dayz_assets` im Python-Modulpfad. Weitere Aufrufe mit denselben Eingaben bestätigen die gespeicherten Kachelergebnisse und nehmen anschließend die nächsten Kacheln auf.
 
-## Editierbare Erdgeschosse aus 24 weiteren Kacheln
+## Editierbare Erdgeschosse aus dem Arbeitsfenster 172–358
 
-Der nächste feste Zwischenstand umfasst 867 geprüfte Grundrisse aus 24 Kacheln des Arbeitsfensters 172–358. Die Rust-Exportroutine erzeugte 867 editierbare P3D-Modelle. Die Rückleseprüfung verglich je Kachel die vollständigen amtlichen Gebäude-IDs, Modellpfade und die Prüfsumme jeder exportierten MLOD-Datei mit den angenommenen Geometrien. Die Rückleseprüfung fand keinen Exportfehler. Einbau, native Kompilierung und Spieltest dieser Serie stehen aus. [Quellenprüfung](cohorts/berlin-172-358-twenty-four-tile-entry-room-audit.json) · [Exportbeleg](cohorts/berlin-172-358-twenty-four-tile-editable-floor-proof.json)
+Alle 171 vorgesehenen Kacheln sind geprüft. Auf 153 Kacheln erzeugte der Rust-Export 2.245 editierbare P3D-Modelle für zuvor geprüfte vollständige Erdgeschosse. Die Rückleseprüfung verglich die amtlichen Gebäude-IDs, Modellpfade und Prüfsummen aller exportierten MLOD-Dateien. Die Dateien in der zuerst geprüften Gruppe von 24 Kacheln wurden exakt reproduziert. Einbau, native Kompilierung und Spieltest dieser Serie stehen aus. [Quellenprüfung](cohorts/berlin-172-358-all-171-tile-entry-room-audit.json) · [Exportbeleg](cohorts/berlin-172-358-all-171-tile-editable-floor-proof.json)
 
 ```bash
+PYTHONPATH=tools/dayz_terrain/dayz_assets \
 python3 tools/dayz_terrain/dayz_assets/full_floor_audit/export_audited_entry_rooms.py \
   --audit /data/berlin-entry-room-sweep \
   --progress /data/verified-progress.json \
