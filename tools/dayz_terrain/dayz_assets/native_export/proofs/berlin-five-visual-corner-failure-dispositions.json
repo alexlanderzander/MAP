@@ -1,0 +1,155 @@
+{
+  "format": "berlin-five-legacy-export-failure-dispositions-1",
+  "originalFailedTiles": 5,
+  "editableCoverageNowVerified": 5,
+  "existingFixtureSignedTiles": 4,
+  "officialBuildings": 2475,
+  "editablePhysicalModels": 2478,
+  "gameplayVerified": false,
+  "tiles": [
+    {
+      "tile": "LoD2_380_5819",
+      "sourceCheckpointSha256": "ee0b343d9e663ee642656e6a86c57a5360f722f41a3e375076699af94d92cc7d",
+      "officialBuildings": 308,
+      "originalFailure": {
+        "path": "work/berlin-native/staging/whole-city-mlod-alkis-v2-visual-corner/failures/LoD2_380_5819.json",
+        "sha256": "b9dc6b770635150a525bcd93634affd3611eee42a05d2e8d7fcfd950b95cb5ae"
+      },
+      "originalRejectedModels": [
+        {
+          "cityGmlId": "DEBE04AL5LX00002",
+          "error": "Visual surface 1: Degenerate source face",
+          "name": "berlin_debe04al5lx00002"
+        },
+        {
+          "cityGmlId": "DEBE04AL5LX00003",
+          "error": "Building collision exceeds the per-model selection capacity",
+          "name": "berlin_debe04al5lx00003"
+        }
+      ],
+      "recoveryMethod": "Exact nonoverlapping same-anchor native collision partitions for two official parents, plus six exact zero-area visual faces removed.",
+      "recoveryReadback": {
+        "path": "work/berlin-native/test-prep/berlin-split-recovery.sTZrN9/recovery-proof.json",
+        "sha256": "994ad52f078108def2a0f30fc7dc3eeee3c53382bc5d127dcaf7897226f899fb"
+      },
+      "editablePhysicalModels": 311,
+      "nativePackageProof": {
+        "path": "work/berlin-native/test-prep/berlin-split-recovery.sTZrN9/native-signed-shard/proof.json",
+        "sha256": "477921c8f9b3a9667028f98f66464abf1f78e8ae865223e7ddc9258ae76280df",
+        "modelCountInTile": 311,
+        "fixtureSignatureVerified": true,
+        "physicalReadbackSha256": "6340d15608639e7cb5ffa228cdba5f5ad23f0e9817e0c970988c87e9878fc7e5"
+      }
+    },
+    {
+      "tile": "LoD2_383_5824",
+      "sourceCheckpointSha256": "69700a8b95eeec525b70309646679d06d0487512e43d9b2e4e6ca3dfac46c631",
+      "officialBuildings": 4,
+      "originalFailure": {
+        "path": "work/berlin-native/staging/whole-city-mlod-alkis-v2-visual-corner/failures/LoD2_383_5824.json",
+        "sha256": "83f967ea15e1cd8a403cda5f1fe53e588e4a9a072d438304c5cf6445db863919"
+      },
+      "originalRejectedModels": [
+        {
+          "cityGmlId": "DEBE12YYJ0001w72",
+          "error": "Building collision exceeds the per-model selection capacity",
+          "name": "berlin_debe12yyj0001w72"
+        }
+      ],
+      "recoveryMethod": "Same 3-D collision volume at frozen altitude interval with exact union at source and native float32; 781 to 214 convex bodies.",
+      "recoveryReadback": {
+        "path": "work/berlin-native/test-prep/berlin-collision-compact.YBhhhQ/readback.json",
+        "sha256": "f86f9040bd44b4cb6321aa12e6a22924df7bd040078900a31b19edc9cbfba02d"
+      },
+      "editablePhysicalModels": 4,
+      "nativePackageProof": {
+        "path": "work/berlin-native/test-prep/berlin-collision-compact.YBhhhQ/native-signed-shards/proof.json",
+        "sha256": "c554ede4564f78514ee63be57d2fff7a27d0c6b82040fdb9eb4250b74d960640",
+        "modelCountInTile": 4,
+        "fixtureSignatureVerified": true,
+        "physicalReadbackSha256": "d2c30437f68f3db1d859b426ea6011539da3caf148d67a1f77196f9b86203f01"
+      }
+    },
+    {
+      "tile": "LoD2_384_5810",
+      "sourceCheckpointSha256": "7530167c8563f0f2a9d25cdb75a2157e5fac52db0d918dcf4f4278e21308cb3d",
+      "officialBuildings": 1107,
+      "originalFailure": {
+        "path": "work/berlin-native/staging/whole-city-mlod-alkis-v2-visual-corner/failures/LoD2_384_5810.json",
+        "sha256": "069234cb79203a0af26783c89d073c785d7a78bdf7a63af9c2344e222a6a3d1f"
+      },
+      "originalRejectedModels": [
+        {
+          "cityGmlId": "DEBE06YYB0000O9H",
+          "error": "Visual surface 2: Degenerate source face",
+          "name": "berlin_debe06yyb0000o9h"
+        }
+      ],
+      "recoveryMethod": "One exactly zero-area visual face omitted by the repaired writer.",
+      "recoveryReadback": {
+        "path": "work/berlin-native/test-prep/berlin-zero-visual-faces.mO7axZ/recovery-proof.json",
+        "sha256": "cc9e4adb861c046b392139690540b18a10c55a9a1ddd343701862d75eda96e10"
+      },
+      "editablePhysicalModels": 1107,
+      "nativePackageProof": {
+        "path": "work/berlin-native/test-prep/berlin-zero-visual-faces.mO7axZ/native-signed-shards/proof.json",
+        "sha256": "8fff2c1b711111776bb1b6f4f53e031c4714863e194d90d387b02308d0842f10",
+        "modelCountInTile": 1107,
+        "fixtureSignatureVerified": true,
+        "physicalReadbackSha256": "899f171e49ddc3348699e497d2a0766668e80ad7c527825d89210dad4d8500e9"
+      }
+    },
+    {
+      "tile": "LoD2_384_5818",
+      "sourceCheckpointSha256": "67a93b258d8becfb071937db757df558824f9ad975f8d8cc7e71744f177af347",
+      "officialBuildings": 713,
+      "originalFailure": {
+        "path": "work/berlin-native/staging/whole-city-mlod-alkis-v2-visual-corner/failures/LoD2_384_5818.json",
+        "sha256": "9a2b165e74b228a5f55abee04ce2e6cf4b8b4cd7811cef9b6c068ff89ce45fdd"
+      },
+      "originalRejectedModels": [
+        {
+          "cityGmlId": "DEBE04YY500001sr",
+          "error": "Visual surface 2: Degenerate source face",
+          "name": "berlin_debe04yy500001sr"
+        }
+      ],
+      "recoveryMethod": "One exactly zero-area visual face omitted by the repaired writer.",
+      "recoveryReadback": {
+        "path": "work/berlin-native/test-prep/berlin-zero-visual-faces.mO7axZ/recovery-proof.json",
+        "sha256": "cc9e4adb861c046b392139690540b18a10c55a9a1ddd343701862d75eda96e10"
+      },
+      "editablePhysicalModels": 713,
+      "nativePackageProof": {
+        "path": "work/berlin-native/test-prep/berlin-zero-visual-faces.mO7axZ/native-signed-shards/proof.json",
+        "sha256": "8fff2c1b711111776bb1b6f4f53e031c4714863e194d90d387b02308d0842f10",
+        "modelCountInTile": 713,
+        "fixtureSignatureVerified": true,
+        "physicalReadbackSha256": "d2e122023a3ef6be78cd7db43944f242d2051d23d17535e4eacaf622932c501f"
+      }
+    },
+    {
+      "tile": "LoD2_387_5819",
+      "sourceCheckpointSha256": "82283fdbf021308badd6353f2e0c265b390d02b178a21b4b6e4327b990cdb685",
+      "officialBuildings": 343,
+      "originalFailure": {
+        "path": "work/berlin-native/staging/whole-city-mlod-alkis-v2-visual-corner/failures/LoD2_387_5819.json",
+        "sha256": "ec4c23aca7cd7cc5fecfe3e92cf06e065ca8fa81cb1acf2502df98d0acf1952c"
+      },
+      "originalRejectedModels": [
+        {
+          "cityGmlId": "DEBE01YYK0002KkI",
+          "error": "Visual surface 1: Degenerate source face",
+          "name": "berlin_debe01yyk0002kki"
+        }
+      ],
+      "recoveryMethod": "Two exactly zero-area visual faces independently proven and omitted; measured visuals, Roadway and all collision LODs preserved.",
+      "recoveryReadback": {
+        "path": "work/berlin-native/test-prep/berlin-replay-five-city-export.q2QcH4/387-exact-readback.json",
+        "sha256": "af5ba17a3d078bcbdff36df0b9dc9e427909cc339a52971d6fa957dfa7777324"
+      },
+      "editablePhysicalModels": 343,
+      "nativePackageProof": null
+    }
+  ]
+}

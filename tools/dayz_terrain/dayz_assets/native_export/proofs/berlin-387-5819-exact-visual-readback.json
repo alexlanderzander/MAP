@@ -1,0 +1,73 @@
+{
+  "format": "berlin-exact-visual-omission-readback-1",
+  "tile": "LoD2_387_5819",
+  "sourceCheckpointSha256": "82283fdbf021308badd6353f2e0c265b390d02b178a21b4b6e4327b990cdb685",
+  "sourceGeometrySha256": "e97d00aadd775e9399823836dad7aa9307fad6352563c8abeaa4d17318210f5a",
+  "unchangedPlacementFileSha256": "a2acab28c9784dd4c75392a4e1e161146c91c0b4e67aab9e4fc169c2e10893c2",
+  "originalFailureSha256": "ec4c23aca7cd7cc5fecfe3e92cf06e065ca8fa81cb1acf2502df98d0acf1952c",
+  "sourceAuditSha256": "83fbd2494e7a1256442953bef00f9587d86fb337b828475c4babcad46f8c8e63",
+  "editableWriterSha256": "69b544d34448d858fe575efaa1af0f13bd0b6c4e006ba14aa05439eaa0e3424c",
+  "exportManifestSha256": "5e886f3f60045ac43cfa9ac7695cb2c513f9803ba67572ef5f818e775507cf15",
+  "verifiedEditableModelsAndPlacementRows": 343,
+  "recoveredModels": [
+    {
+      "cityGmlId": "DEBE01YYK0002KkI",
+      "dayzXYZ": [
+        19592.6505,
+        33.684,
+        23808.728
+      ],
+      "physicalModelSha256": "13dd9bd3c4a7ded5a7a69c881a125cf871b5089222b0dcaa1fba33532e8c091c",
+      "sourceFaceAndNativeF32AreaExactlyZero": [
+        {
+          "sourceSurfaceIndex": 1,
+          "sourceFaceIndex": 26,
+          "localSourceVertices": [
+            [
+              -31.0145,
+              -11.936,
+              32.367
+            ],
+            [
+              -20.4655,
+              -10.854,
+              32.367
+            ],
+            [
+              -9.9165,
+              -9.772,
+              32.367
+            ]
+          ]
+        },
+        {
+          "sourceSurfaceIndex": 2,
+          "sourceFaceIndex": 16,
+          "localSourceVertices": [
+            [
+              -31.0145,
+              -11.936,
+              0.0
+            ],
+            [
+              -9.9165,
+              -9.772,
+              0.0
+            ],
+            [
+              -20.4655,
+              -10.854,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "retainedVisualFacesWithExactWinding": 218,
+      "retainedMeasuredRoadwayFaces": 13,
+      "exactCollisionLods": 3,
+      "exactConvexPrismsPerCollisionLod": 54,
+      "exactCollisionFacesPerLod": 432
+    }
+  ],
+  "nativeCompilationOrRuntimeValidation": false
+}
