@@ -118,6 +118,8 @@ Mit dem exakten Gelände und den Eingangsräumen wurden im selben Ausschnitt **2
 
 `report_city_districts.py` liest aus den verifizierten Geometrie-Batches jeweils eine Kachel. Es ordnet jeden Grundriss dem ALKIS-Bezirk mit der größten Überdeckung zu. Der Bericht weist alle zwölf Bezirke, den bearbeiteten Kartenumfang, Grundrissquellen, X/Z-Abweichungen gegenüber den amtlichen Grundrissankern und den Anteil geplanter Innenräume aus. Kandidaten an Bezirksgrenzen werden einmal gezählt. Aufteilung, Treppen und fehlende Zugänge bleiben offene Innenraumfälle.
 
+Mit `--include-exterior-ledger` erhält jede reine Außenhülle einen eigenen Eintrag mit amtlicher ID, Kachel, Bezirkszuordnung, Grundrissfläche, DayZ-Position und dem konkreten Grund für den ausstehenden Innenraum. Der Einzelnachweis liest alle betroffenen Kachelbelege im selben Lauf.
+
 ```bash
 python3 tools/dayz_terrain/dayz_assets/report_city_districts.py \
   --batch GeneratedBerlin/CityBuildings \

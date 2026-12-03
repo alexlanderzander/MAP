@@ -157,7 +157,8 @@ def read_prefix(path, plan_sha, boundary_sha, manifest, states, results):
     return count, report['footprintsCrossingDistrictBoundaries'], report['footprintsOutsideBerlin']
 
 
-def district_report(batch, boundaries, *, sealed_prefix=False, through_sealed_tiles=None, after_report=None):
+def district_report(batch, boundaries, *, sealed_prefix=False, through_sealed_tiles=None,
+                    after_report=None, include_exterior_ledger=False):
     manifest_path = batch / "manifest.json"
     plan_bytes = (batch / "batch-plan.json").read_bytes()
     plan = json.loads(plan_bytes)
@@ -166,6 +167,8 @@ def district_report(batch, boundaries, *, sealed_prefix=False, through_sealed_ti
         raise ValueError(f"{batch}: expected a Berlin geometry batch plan")
     if (through_sealed_tiles is not None or after_report is not None) and not sealed_prefix:
         raise ValueError('A limited or incremental report requires sealed geometry checkpoints')
+    if include_exterior_ledger and after_report is not None:
+        raise ValueError('An exterior ledger needs a fresh read of every included tile')
     if through_sealed_tiles is not None and not 0 < through_sealed_tiles <= len(plan['tiles']):
         raise ValueError('The geometry checkpoint limit is outside the plan')
     manifest, states = sealed_manifest(batch, plan, through_sealed_tiles) if sealed_prefix else (read_json(manifest_path), {})
@@ -187,6 +190,7 @@ def district_report(batch, boundaries, *, sealed_prefix=False, through_sealed_ti
                 "terrainAdjustedInteriorCandidates": 0}
                for identifier, (name, _) in districts]
     cross_district = outside_district = 0
+    exterior_ledger = []
     plan_sha, boundary_sha = sha_bytes(plan_bytes).hexdigest(), sha256(boundaries)
     start = 0
     if after_report is not None:
@@ -207,12 +211,22 @@ def district_report(batch, boundaries, *, sealed_prefix=False, through_sealed_ti
                     area = footprint.intersection(district).area
                     if area > 0:
                         overlaps.append((area, int(index)))
-            if not overlaps:
+            if overlaps:
+                cross_district += int(len(overlaps) > 1)
+                _, index = max(overlaps, key=lambda match: (match[0], -match[1]))
+                record_candidate(results[index], building, footprint, origin)
+                district_id = results[index]["id"]
+            else:
                 outside_district += 1
-                continue
-            cross_district += int(len(overlaps) > 1)
-            _, index = max(overlaps, key=lambda match: (match[0], -match[1]))
-            record_candidate(results[index], building, footprint, origin)
+                district_id = None
+            interior = building["interior"]
+            if include_exterior_ledger and interior["status"] == "exterior_only":
+                exterior_ledger.append({
+                    "tile": tile["tile"], "cityGmlId": building["id"], "model": building["model"],
+                    "districtId": district_id, "footprintBasis": building["footprintBasis"],
+                    "footprintAreaM2": round(footprint.area, 4), "dayzXYZ": building["dayzXYZ"],
+                    "reason": interior["reason"],
+                })
     eligible = full = entry = 0
     for row in results:
         proposed = sum(row["interiors"].values())
@@ -248,6 +262,7 @@ def district_report(batch, boundaries, *, sealed_prefix=False, through_sealed_ti
                            "wholeGroundFloorCandidateFraction": round(full / eligible, 6) if eligible else None,
                            "wholeGroundFloorsShortOf90Percent": max(0, (9 * eligible + 9) // 10 - full)},
         "districts": results,
+        **({"exteriorLedger": exterior_ledger} if include_exterior_ledger else {}),
         "nativeValidationPending": ["interior_access", "loot", "remaining_placeholders", "native_model_overlaps",
                                     "final_placement_offsets", "Windows_visuals"],
     }
@@ -261,11 +276,14 @@ def main():
     parser.add_argument("--sealed-prefix", action="store_true", help="read completed tile receipts while the batch is running")
     parser.add_argument('--through-sealed-tiles', type=int, help='Use an exact completed geometry checkpoint')
     parser.add_argument('--after-report', type=Path, help='Reuse the counts from a verified earlier sealed district report')
+    parser.add_argument("--include-exterior-ledger", action="store_true",
+                        help="include each exterior-only building ID, district, footprint and reason")
     args = parser.parse_args()
     if args.out.exists() or args.out.is_symlink():
         parser.error("--out must be a new file")
     write_json(args.out, district_report(args.batch, args.districts, sealed_prefix=args.sealed_prefix,
-                                        through_sealed_tiles=args.through_sealed_tiles, after_report=args.after_report))
+                                        through_sealed_tiles=args.through_sealed_tiles, after_report=args.after_report,
+                                        include_exterior_ledger=args.include_exterior_ledger))
 
 
 if __name__ == "__main__":
