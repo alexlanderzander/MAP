@@ -144,7 +144,9 @@ impl Mesh {
             let c = self.points[quad[(i + 2) % 4]];
             dot(normal, cross(difference(b, a), difference(c, b))) > 1e-9
         });
-        (same_direction && plane && positive_corners).then_some(quad)
+        // A short edge can make the new face's normal less stable than the two
+        // source triangle normals. Keep both triangles if the writer rejects it.
+        (same_direction && plane && positive_corners && self.normal(&quad).is_ok()).then_some(quad)
     }
 
     pub fn coalesce_planar_pairs(&self) -> Self {
@@ -192,27 +194,34 @@ impl Mesh {
     }
 }
 
-pub fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<Mesh> {
+fn signed_side(a: [f32; 2], b: [f32; 2], point: [f32; 2]) -> f64 {
+    let [ax, ay] = a.map(f64::from);
+    let [bx, by] = b.map(f64::from);
+    let [x, y] = point.map(f64::from);
+    (bx - ax) * (y - ay) - (by - ay) * (x - ax)
+}
+
+fn outline_edges(outline: &[[f32; 2]]) -> impl Iterator<Item = ([f32; 2], [f32; 2])> + '_ {
+    let points = outline.iter().copied();
+    points.clone().zip(points.cycle().skip(1))
+}
+
+fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<Mesh> {
     let count = outline.len();
     ensure!(
         (3..=64).contains(&count) && bottom.is_finite() && top.is_finite() && top > bottom,
         "Collision needs a nonempty convex prism"
     );
-    for (i, &a) in outline.iter().enumerate() {
-        let b = outline[(i + 1) % count];
+    for (i, (a, b)) in outline_edges(outline).enumerate() {
         let c = outline[(i + 2) % count];
-        let [ax, ay] = a.map(f64::from);
-        let [bx, by] = b.map(f64::from);
-        let [cx, cy] = c.map(f64::from);
         ensure!(
-            (bx - ax) * (cy - by) - (by - ay) * (cx - bx) > 1e-10,
+            signed_side(a, b, c) > 1e-10,
             "Collision outline is nonconvex or wound backwards"
         );
         ensure!(
-            outline.iter().all(|other| {
-                let [x, y] = other.map(f64::from);
-                (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= -1e-10
-            }),
+            outline
+                .iter()
+                .all(|&point| signed_side(a, b, point) >= -1e-10),
             "Collision outline crosses a supporting edge"
         );
     }
@@ -229,6 +238,66 @@ pub fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<Mesh> {
         faces.extend([vec![i, j, count + j], vec![i, count + j, count + i]]);
     }
     Mesh::from_source(points, faces)
+}
+
+fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
+    let [a, b, c] = *outline else {
+        return None;
+    };
+    if a == b && b != c {
+        Some([a, c])
+    } else if a != b && (a == c || b == c) {
+        Some([a, b])
+    } else {
+        None
+    }
+}
+
+pub struct CollisionParts {
+    pub solids: Vec<Mesh>,
+    pub covered_collapses: Vec<[usize; 2]>,
+}
+
+pub fn collision_parts(outlines: &[Vec<[f32; 2]>], limits: &[[f32; 2]]) -> Result<CollisionParts> {
+    let mut solids = Vec::new();
+    let mut solid_indices = Vec::new();
+    let mut collapsed = Vec::new();
+    for (i, (outline, &[low, high])) in outlines.iter().zip(limits).enumerate() {
+        match collapsed_triangle(outline) {
+            Some(segment) if low.is_finite() && high.is_finite() && low < high => {
+                collapsed.push((i, segment));
+            }
+            _ => {
+                solids.push(
+                    prism(outline, [low, high])
+                        .with_context(|| format!("Collision component {i}"))?,
+                );
+                solid_indices.push(i);
+            }
+        }
+    }
+    let mut covered_collapses = Vec::new();
+    for (i, segment) in collapsed {
+        let [low, high] = limits[i];
+        // A convex prism containing both endpoints over the entire height
+        // also contains the whole zero-width collision component.
+        let cover = solid_indices
+            .iter()
+            .copied()
+            .find(|&j| {
+                let [cover_low, cover_high] = limits[j];
+                cover_low <= low
+                    && cover_high >= high
+                    && outline_edges(&outlines[j])
+                        .all(|(a, b)| segment.iter().all(|&p| signed_side(a, b, p) >= 0.))
+            })
+            .with_context(|| format!("Collapsed collision component {i} has no covering solid"))?;
+        covered_collapses.push([i, cover]);
+    }
+    Ok(CollisionParts {
+        solids,
+        covered_collapses,
+    })
 }
 
 fn property(name: &str, value: &str) -> Tagg {
@@ -385,5 +454,37 @@ mod tests {
         let solid = prism(&[[0., 0.], [2., 0.], [0., 2.]], [-0.5, 5.]).unwrap();
         assert_eq!(solid.points.len(), 6);
         assert_eq!(solid.faces.len(), 8);
+    }
+
+    #[test]
+    fn surveyed_wall_retains_triangles_when_the_merged_normal_is_unstable() {
+        let wall = Mesh::from_source(
+            vec![
+                [5.411, -14.375, 0.],
+                [5.423, -14.38, 0.],
+                [5.411, -14.375, 25.277],
+                [-0.759, -11.805, 25.277],
+            ],
+            vec![vec![0, 2, 3], vec![2, 0, 1]],
+        )
+        .unwrap();
+        assert!(wall.normal(&[0, 1, 2, 3]).is_err());
+        assert!(
+            wall.coplanar_quad(&wall.faces[0], &wall.faces[1], 0, 0)
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn collapsed_collision_requires_a_solid_covering_both_ends_and_full_height() {
+        let solid = vec![[0., 0.], [2., 0.], [0., 2.]];
+        let segment = vec![[0., 0.], [0., 0.], [2., 0.]];
+        let limits = [[0., 5.], [1., 4.]];
+        let parts = collision_parts(&[solid.clone(), segment.clone()], &limits).unwrap();
+        assert_eq!(parts.solids.len(), 1);
+        assert_eq!(parts.covered_collapses, [[1, 0]]);
+        assert!(collision_parts(&[solid.clone(), segment], &[[0., 5.], [1., 6.]]).is_err());
+        let outside = vec![[0., 0.], [0., 0.], [3., 0.]];
+        assert!(collision_parts(&[solid, outside], &limits).is_err());
     }
 }

@@ -132,7 +132,7 @@ impl Building {
         Ok(())
     }
 
-    fn build(&mut self) -> Result<P3D> {
+    fn build(&mut self) -> Result<(P3D, Vec<[usize; 2]>)> {
         let mut visual = LOD::new(1.);
         let mut far_source = LOD::new(3.);
         let mut exact_pairs = 0;
@@ -142,9 +142,15 @@ impl Building {
             .map(|mesh| mesh.raw.faces.len())
             .sum::<usize>()
             >= 32;
-        for surface in std::mem::take(&mut self.visual_surfaces) {
+        for (i, surface) in std::mem::take(&mut self.visual_surfaces)
+            .into_iter()
+            .enumerate()
+        {
             let material = texture(surface.color)?;
-            let mesh = surface.raw.mesh()?;
+            let mesh = surface
+                .raw
+                .mesh()
+                .with_context(|| format!("Visual surface {i}"))?;
             mesh.append(&mut visual, &material, false)?;
             if far_candidate {
                 let coarse = mesh.coalesce_planar_pairs();
@@ -175,12 +181,10 @@ impl Building {
                 .all(|[low, high]| *low >= range[0] - 0.00015 && *high <= range[1] + 0.00015),
             "Collision geometry exceeds the surveyed shell height"
         );
-        let components = self
-            .collision_components
-            .iter()
-            .zip(limits)
-            .map(|(outline, heights)| mesh::prism(outline, heights))
-            .collect::<Result<Vec<_>>>()?;
+        let mesh::CollisionParts {
+            solids: components,
+            covered_collapses,
+        } = mesh::collision_parts(&self.collision_components, &limits)?;
         let selection_weights: usize = components
             .iter()
             .map(|mesh| mesh.points.len() + mesh.faces.len())
@@ -205,15 +209,16 @@ impl Building {
             let mut lod = LOD::new(ROADWAY);
             roadway
                 .raw
-                .mesh()?
-                .append(&mut lod, ROADWAY_TEXTURE, true)?;
+                .mesh()
+                .and_then(|mesh| mesh.append(&mut lod, ROADWAY_TEXTURE, true))
+                .context("Roadway mesh")?;
             ensure!(!lod.faces.is_empty(), "Building Roadway is empty");
             p3d.lods.push(lod);
         }
         p3d.lods.push(mesh::collision(VIEW, &components)?);
         p3d.lods.push(mesh::collision(FIRE, &components)?);
         p3d.lods.iter_mut().for_each(mesh::flat_shading);
-        Ok(p3d)
+        Ok((p3d, covered_collapses))
     }
 }
 
@@ -382,12 +387,46 @@ fn file_sha(path: &Path) -> Result<String> {
     Ok(format!("{:x}", hash.finalize()))
 }
 
-fn output_stage(tile: Tile, source: &Path, out: &Path, mut only: BTreeSet<String>) -> Result<()> {
+fn selected_tile(source: &Path, only: &BTreeSet<String>) -> Result<Tile> {
+    let mut tile: Tile = serde_json::from_reader(BufReader::new(File::open(source)?))?;
     ensure!(
         tile.crs == "EPSG:25833" && tile.vertical_crs == "DHHN2016" && tile.axes == SOURCE_AXES,
         "The input lacks the surveyed Berlin model coordinate system"
     );
-    let scope_limited = !only.is_empty();
+    tile.buildings
+        .retain(|b| only.is_empty() || only.contains(&b.name));
+    let mut names = BTreeSet::new();
+    for building in &tile.buildings {
+        ensure!(
+            names.insert(building.name.clone()),
+            "Repeated model name {}",
+            building.name
+        );
+    }
+    let missing: Vec<_> = only.difference(&names).collect();
+    ensure!(
+        missing.is_empty(),
+        "Selected city models are absent: {missing:?}"
+    );
+    ensure!(
+        !tile.buildings.is_empty(),
+        "No city models in the selected tile"
+    );
+    Ok(tile)
+}
+
+fn collapsed_records(indices: &[[usize; 2]]) -> Vec<Value> {
+    indices
+        .iter()
+        .map(|&[source, cover]| {
+            json!({
+                "sourceComponentIndex": source, "coverSourceComponentIndex": cover
+            })
+        })
+        .collect()
+}
+
+fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
     let mut classes = BufWriter::new(File::create(out.join("cfgVehicles-city.hpp"))?);
     let mut templates = BufWriter::new(File::create(out.join("template-names.csv"))?);
     let mut positions = BufWriter::new(File::create(out.join("terrain-builder-pilot.txt"))?);
@@ -397,21 +436,12 @@ fn output_stage(tile: Tile, source: &Path, out: &Path, mut only: BTreeSet<String
     )?;
     write!(templates, "template,work_drive_model\r\n")?;
     fs::create_dir(out.join("models"))?;
-    let mut names = BTreeSet::new();
     let mut records = Vec::new();
     for mut building in tile.buildings {
-        if scope_limited && !only.remove(&building.name) {
-            continue;
-        }
         building
             .verify_identity()
             .with_context(|| building.name.clone())?;
-        ensure!(
-            names.insert(building.name.clone()),
-            "Repeated model name {}",
-            building.name
-        );
-        let p3d = building.build().with_context(|| building.name.clone())?;
+        let (p3d, collapses) = building.build().with_context(|| building.name.clone())?;
         let file = format!("models/{}.p3d", building.name);
         let path = out.join(&file);
         p3d.write(&mut File::create(&path)?)
@@ -438,13 +468,11 @@ fn output_stage(tile: Tile, source: &Path, out: &Path, mut only: BTreeSet<String
         records.push(json!({"name": building.name, "cityGmlId": building.city_gml_id, "className": building.class_name,
             "nativeModelPath": building.native_model_path, "dayzXYZ": building.dayz_xyz,
             "tile":building.tile, "originUtm":building.origin_utm, "file": file, "sha256": file_sha(&path)?,
-            "interior":building.interior,"collisionComponents":building.collision_components.len(),
+            "interior":building.interior,
+            "collisionComponents":building.collision_components.len() - collapses.len(),
+            "coveredDegenerateCollision":collapsed_records(&collapses),
             "lods": lod_statistics(&reread)}));
     }
-    ensure!(
-        only.is_empty() && !records.is_empty(),
-        "Selected city model is absent"
-    );
     classes.flush()?;
     templates.flush()?;
     positions.flush()?;
@@ -470,9 +498,9 @@ fn export(source: &Path, out: &Path, only: BTreeSet<String>) -> Result<()> {
     );
     let parent = out.parent().context("City model output needs a parent")?;
     let scratch = parent.join(format!(".city-mlod-export-{}", std::process::id()));
-    let tile = serde_json::from_reader(BufReader::new(File::open(source)?))?;
+    let tile = selected_tile(source, &only)?;
     fs::create_dir(&scratch)?;
-    let result = output_stage(tile, source, &scratch, only).and_then(|_| {
+    let result = output_stage(tile, source, &scratch).and_then(|_| {
         ensure!(
             !out.exists() && !out.is_symlink(),
             "City model output appeared during export"
@@ -486,16 +514,59 @@ fn export(source: &Path, out: &Path, only: BTreeSet<String>) -> Result<()> {
     result
 }
 
+fn audit(source: &Path, only: BTreeSet<String>) -> Result<()> {
+    let tile = selected_tile(source, &only)?;
+    let count = tile.buildings.len();
+    let mut invalid = Vec::new();
+    let mut repaired = Vec::new();
+    for mut building in tile.buildings {
+        let result = building.verify_identity().and_then(|_| building.build());
+        match result {
+            Ok((_, collapses)) if !collapses.is_empty() => repaired.push(json!({
+                "name": building.name, "cityGmlId": building.city_gml_id,
+                "coveredDegenerateCollision": collapsed_records(&collapses)
+            })),
+            Ok(_) => {}
+            Err(error) => invalid.push(json!({
+                "name": building.name, "cityGmlId": building.city_gml_id,
+                "error": format!("{error:#}")
+            })),
+        }
+    }
+    let mut stdout = BufWriter::new(std::io::stdout().lock());
+    serde_json::to_writer(
+        &mut stdout,
+        &json!({
+            "format": "berlin-city-direct-mlod-audit-1", "sourceGeometrySha256": file_sha(source)?,
+            "requested": count, "valid": count - invalid.len(), "invalid": invalid, "repaired": repaired
+        }),
+    )?;
+    writeln!(stdout)?;
+    stdout.flush()?;
+    ensure!(
+        invalid.is_empty(),
+        "{} city models failed the geometry audit",
+        invalid.len()
+    );
+    Ok(())
+}
+
+fn model_names(paths: &[PathBuf]) -> BTreeSet<String> {
+    paths
+        .iter()
+        .map(|path| path.to_string_lossy().into_owned())
+        .collect()
+}
+
 fn main() -> Result<()> {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
     match args.as_slice() {
-        [command, source, out, only @ ..] if command.as_os_str() == "export" => export(
-            source,
-            out,
-            only.iter()
-                .map(|path| path.to_string_lossy().into_owned())
-                .collect(),
-        ),
+        [command, source, out, only @ ..] if command.as_os_str() == "export" => {
+            export(source, out, model_names(only))
+        }
+        [command, source, only @ ..] if command.as_os_str() == "audit" => {
+            audit(source, model_names(only))
+        }
         [command, blender, direct] if command.as_os_str() == "compare" => {
             let reference = model(blender)?;
             let candidate = model(direct)?;
@@ -508,7 +579,7 @@ fn main() -> Result<()> {
             Ok(())
         }
         _ => bail!(
-            "Usage: berlin-city-mlod export GEOMETRY_JSON NEW_DIRECTORY [MODEL_NAME...] | compare BLENDER_MLOD DIRECT_MLOD"
+            "Usage: berlin-city-mlod export GEOMETRY_JSON NEW_DIRECTORY [MODEL_NAME...] | audit GEOMETRY_JSON [MODEL_NAME...] | compare BLENDER_MLOD DIRECT_MLOD"
         ),
     }
 }
