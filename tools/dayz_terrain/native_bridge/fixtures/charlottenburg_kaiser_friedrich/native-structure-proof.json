@@ -1,0 +1,70 @@
+{
+  "format": "riffy-charlottenburg-measured-native-structure-v1",
+  "artifact": {
+    "file": "berlin_charlottenburg_kaiser_friedrich_slab.p3d",
+    "nativeBytes": 16600,
+    "nativeVersion": 56,
+    "nativeSha256": "c9490e4dec0d59875c1308a255cde4113fb97dd9c172043ac3a8551d8438ec99",
+    "editableSha256": "a5bba8e6470eef50371d73f9db21326230687f33be130546335fb322af09d2dc"
+  },
+  "compiler": {
+    "unit": "riffy-charlottenburg-measured-structure-native.service",
+    "unitStatus": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "Result": "success",
+      "ExecMainStatus": "0"
+    },
+    "protonExit": 0,
+    "windowsBinarizeExit": 0,
+    "logSha256": "fe3096457496db09adb6d944edc40ea4d5493e2397eef474759b4f173c313a7f",
+    "inputManifestSha256": "a39100e5bd818ae7182ebd62107a99d54b3d9cb298f71de59ceaeb7ca5e074ef",
+    "outputManifestSha256": "d97f373f313b33d7c73b638c53365f7ed60ba32d8ff5db10e6c8e0d93ea8bc97",
+    "stagedEditableHashMatchedInputManifest": true,
+    "nativeHashMatchedOnlyOutput": true
+  },
+  "readback": {
+    "verifierBinarySha256": "700de987f170094b2d183952e439e34f209f423a77cb1fadce0b84e4b98dfcb8",
+    "exit": 0,
+    "sourceManifestSha256": "eef9f853e16c274a8065b3a7e77886a991876dadbe6e1fbf2fea3ec378512bcd",
+    "sourceReportSha256": "b5362508b34d5f61952a70255aa45abdae1fe04fc53cf6a302b1d7cf285b6f07",
+    "nativeReportSha256": "8f9c31e92019da464c014f3eaff1ae380cf6e48742745993c43ae0fe7acc0ebb",
+    "nativeReport": {
+      "mlodSha256": "a5bba8e6470eef50371d73f9db21326230687f33be130546335fb322af09d2dc",
+      "model": "berlin_charlottenburg_kaiser_friedrich_slab",
+      "modelCenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "odolSha256": "c9490e4dec0d59875c1308a255cde4113fb97dd9c172043ac3a8551d8438ec99",
+      "physicsLods": [
+        {
+          "closedConvexVolumeM3": 4104.167877996984,
+          "collisionComponents": 32,
+          "exactLocalF32Boundary": true,
+          "faces": 160,
+          "resolution": "Geometry"
+        },
+        {
+          "closedConvexVolumeM3": 4104.167877996984,
+          "collisionComponents": 32,
+          "exactLocalF32Boundary": true,
+          "faces": 160,
+          "resolution": "View Geometry"
+        },
+        {
+          "closedConvexVolumeM3": 4104.167877996984,
+          "collisionComponents": 32,
+          "exactLocalF32Boundary": true,
+          "faces": 160,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "roadway": false,
+      "status": "verified",
+      "verification": "bridge_structure_odol_exact_physics_v1"
+    }
+  },
+  "scope": "Native structure file only. No signing, WRP placement, lower road grade, navigation or in-game route was tested here."
+}
