@@ -17,7 +17,8 @@ exec > "$log" 2>&1
 
 expected=$(jq -er '
     select(.nativeCompilerRun == false)
-    | if .format == "berlin-fischerhuettenweg-whole-world-compiler-ready-1" and .emptyOutputVerified then
+    | if (.format == "berlin-fischerhuettenweg-whole-world-compiler-ready-1"
+          or .format == "berlin-havel-24-signed-city-whole-world-compiler-ready-1") and .emptyOutputVerified then
         .compilerInputsSha256
       elif .format == "berlin-reflink-native-recovery-input-1" and .freshOutputDirectoryEmpty
            and .sourceWholeWorldReadyReceiptSha256 then
@@ -37,6 +38,14 @@ for service in dayz-lan.service riffy-berlin-survival.service; do
         exit 1
     fi
 done
+direct='(binarize\.exe|DayZServer(_x64)?(\.exe)?|DayZ_x64\.exe|DayZ_BE\.exe)'
+if pgrep -u "$(id -u)" -ix "$direct" >/dev/null; then
+    printf 'A same-user Binarize or DayZ process is already running.\n' >&2
+    exit 1
+else
+    status=$?
+    (( status == 1 )) || exit "$status"
+fi
 
 status=0
 RIFFY_PROTON_HOST=1 bash "$native/binarize-linux.sh" "$stage" || status=$?
