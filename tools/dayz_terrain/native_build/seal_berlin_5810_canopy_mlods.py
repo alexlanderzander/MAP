@@ -23,7 +23,8 @@ def roof_geometry_readback(path, slabs):
     require(data[:4] == b'MLOD', f'Expected editable roof MLOD: {path.name}')
     cursor = 12
     lods = unpack_from('<I', data, 8)[0]
-    result = []
+    checked_lods = {1e13: 'Geometry', 6e15: 'View Geometry', 7e15: 'Fire Geometry'}
+    collision_groups = {}
     for _ in range(lods):
         code, _, _, npoints, nnormals, nfaces, _ = unpack_from('<4s6I', data, cursor)
         require(code == b'P3DM', f'Unsupported source LOD {path.name}')
@@ -61,17 +62,23 @@ def roof_geometry_readback(path, slabs):
         resolution = unpack_from('<f',data,cursor)[0]
         cursor += 4
         require(not isclose(resolution, 3e15, rel_tol=1e-7), 'A roof-only asset has a synthetic walking surface')
-        if isclose(resolution, 1e13, rel_tol=1e-7):
-            result = selections
+        for value, name in checked_lods.items():
+            if isclose(resolution, value, rel_tol=1e-7):
+                require(name not in collision_groups, f'Duplicate roof LOD: {name}')
+                collision_groups[name] = selections
+                break
     require(cursor == len(data), 'Unexpected bytes after the roof MLOD')
     expected=[]
     for slab in slabs:
         top = [tuple(f32(c) for c in p) for p in slab['top']]
         lower = [(e,n,f32(z-f32(slab['thickness']))) for e,n,z in top]
         expected.append(sorted(top+lower))
-    require(len(result)==2 and sorted(result)==sorted(expected), 'MLOD collision changes a measured roof vertex or its explicit thickness')
-    return {'closedCollisionPrisms':len(result), 'roofVertexCoordinatesExactInFloat32':True,
-            'modeledRoadwayAbsent':True, 'readbackLowestCollisionZ': min(p[2] for group in result for p in group)}
+    require(collision_groups.keys() == set(checked_lods.values())
+            and all(sorted(groups) == sorted(expected) for groups in collision_groups.values()),
+            'MLOD collision changes a measured roof vertex or its explicit thickness')
+    return {'closedCollisionPrisms':len(expected), 'roofVertexCoordinatesExactInFloat32':True,
+            'modeledRoadwayAbsent':True, 'readbackLowestCollisionZ': min(p[2] for group in expected for p in group),
+            'checkedCollisionLods':list(collision_groups)}
 
 
 def seal(args):

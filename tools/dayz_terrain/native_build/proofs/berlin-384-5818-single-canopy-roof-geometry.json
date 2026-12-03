@@ -1,0 +1,161 @@
+{
+  "allPlacementsAndFootprintsPreserved": true,
+  "blockedDoorOwnerOfficialId": "DEBE04YY50002cIz",
+  "canopyMetadataCorrectedPlacementFileSha256": "bcafa9ff1decf315d02a74d4fd44e94deb227890953fdcb92dbbbd5cc311ee00",
+  "canopyRepair": {
+    "falseGeneratedDoorRemoved": {
+      "clearHeightM": 2.18,
+      "inwardXY": [
+        0.8745680269760766,
+        -0.4849028420118532
+      ],
+      "localXYZ": [
+        -10.30099999998929,
+        9.384999999683352,
+        0.06
+      ],
+      "widthM": 1.35
+    },
+    "falseGeneratedLootSlotIdsRemoved": [
+      "berlin_debe04yy50002ciz_floor_0001",
+      "berlin_debe04yy50002ciz_floor_0002",
+      "berlin_debe04yy50002ciz_floor_0003",
+      "berlin_debe04yy50002ciz_floor_0004",
+      "berlin_debe04yy50002ciz_floor_0005",
+      "berlin_debe04yy50002ciz_floor_0006",
+      "berlin_debe04yy50002ciz_floor_0007",
+      "berlin_debe04yy50002ciz_floor_0008",
+      "berlin_debe04yy50002ciz_floor_0009",
+      "berlin_debe04yy50002ciz_floor_0010",
+      "berlin_debe04yy50002ciz_floor_0011",
+      "berlin_debe04yy50002ciz_floor_0012",
+      "berlin_debe04yy50002ciz_floor_0013",
+      "berlin_debe04yy50002ciz_floor_0014",
+      "berlin_debe04yy50002ciz_floor_0015",
+      "berlin_debe04yy50002ciz_floor_0016",
+      "berlin_debe04yy50002ciz_floor_0017",
+      "berlin_debe04yy50002ciz_floor_0018",
+      "berlin_debe04yy50002ciz_floor_0019",
+      "berlin_debe04yy50002ciz_floor_0020",
+      "berlin_debe04yy50002ciz_floor_0021",
+      "berlin_debe04yy50002ciz_floor_0022",
+      "berlin_debe04yy50002ciz_floor_0023",
+      "berlin_debe04yy50002ciz_floor_0024",
+      "berlin_debe04yy50002ciz_floor_0025",
+      "berlin_debe04yy50002ciz_floor_0026",
+      "berlin_debe04yy50002ciz_floor_0027",
+      "berlin_debe04yy50002ciz_floor_0028",
+      "berlin_debe04yy50002ciz_floor_0029",
+      "berlin_debe04yy50002ciz_floor_0030",
+      "berlin_debe04yy50002ciz_floor_0031",
+      "berlin_debe04yy50002ciz_floor_0032",
+      "berlin_debe04yy50002ciz_floor_0033",
+      "berlin_debe04yy50002ciz_floor_0034",
+      "berlin_debe04yy50002ciz_floor_0035",
+      "berlin_debe04yy50002ciz_floor_0036",
+      "berlin_debe04yy50002ciz_floor_0037",
+      "berlin_debe04yy50002ciz_floor_0038",
+      "berlin_debe04yy50002ciz_floor_0039",
+      "berlin_debe04yy50002ciz_floor_0040"
+    ],
+    "falseGeneratedRoadwayFacesRemoved": 26,
+    "maxSolidAltitudeMnhn": 52.676,
+    "measuredRoof": {
+      "polygonId": "UUID_fe9856c5-dfe4-4f94-9d87-3dff296a9e30",
+      "rings": [
+        [
+          [
+            384222.139,
+            5818855.242,
+            52.676
+          ],
+          [
+            384229.928,
+            5818869.291,
+            52.676
+          ],
+          [
+            384213.457,
+            5818878.424,
+            52.676
+          ],
+          [
+            384208.911,
+            5818880.944,
+            52.676
+          ],
+          [
+            384206.21,
+            5818882.442,
+            52.676
+          ],
+          [
+            384198.42,
+            5818868.392,
+            52.676
+          ],
+          [
+            384222.139,
+            5818855.242,
+            52.676
+          ]
+        ]
+      ]
+    },
+    "measuredSoffitPresent": false,
+    "measuredSupportsPresent": false,
+    "minClearanceFromPublishedGroundM": 17.694000000000003,
+    "minSolidAltitudeMnhn": 52.616,
+    "modelName": "berlin_debe04yy50002ciz",
+    "modeledVerticalThicknessM": 0.06,
+    "officialFunction": "51009_1610",
+    "officialId": "DEBE04YY50002cIz",
+    "originUtm": [
+      384214.174,
+      5818868.842,
+      34.922
+    ],
+    "roofPlanAreaM2": 435.67037800299147,
+    "roofTriangleCount": 4
+  },
+  "format": "berlin-5818-single-measured-canopy-roof-repair-1",
+  "nativeValidationPending": true,
+  "officialArchiveSha256": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+  "originalPlacementFileSha256": "61cc98c22a0ee645ed204955f5c647b3a24497631c85b42b4f2d2173a5e46139",
+  "originalSourceCheckpointSha256": "67a93b258d8becfb071937db757df558824f9ad975f8d8cc7e71744f177af347",
+  "originalSourceGeometrySha256": "f95b663053fd61f1cd1b5b8ab55cafe11420a9fc2b194b98dc259142e2923668",
+  "otherNorthernOverlapHoldsStillApply": true,
+  "preRepairBlockingSolidOfficialId": "DEBE04YY5000003t",
+  "preservedNorthernSharedRoofPair": [
+    "DEBE04YY50003DMT",
+    "DEBE04YY50003En7"
+  ],
+  "preservedOtherBuildingRecords": 712,
+  "preservedRealNeighborDoor": {
+    "blockedCentrelineM": 0.0,
+    "crossings": [
+      {
+        "blockedWidthM": 0.0,
+        "stationRelativeToThresholdM": -0.35
+      },
+      {
+        "blockedWidthM": 0.0,
+        "stationRelativeToThresholdM": 0.0
+      },
+      {
+        "blockedWidthM": 0.0,
+        "stationRelativeToThresholdM": 0.35
+      }
+    ],
+    "doorUtm": [
+      384215.396,
+      5818899.0084999995
+    ],
+    "doorWidthM": 1.35,
+    "maximumBlockedWidthM": 0.0,
+    "probeBodyHeightAboveThresholdM": 1.05
+  },
+  "priorBodyHeightOverlapReviewSha256": "44ec079e75ab55f40e4525731698de030cedf5f06da2711a87ff7e7ec2615416",
+  "repairedSourceGeometrySha256": "5bd845440134ff0e30e99037d890c75ef5d186e41c8e4e529cdaa98d89f3b583",
+  "tile": "LoD2_384_5818"
+}
