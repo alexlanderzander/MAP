@@ -1,0 +1,514 @@
+mod mesh;
+
+use anyhow::{Context, Result, bail, ensure};
+use dayzmake_core::p3d::{LOD, P3D};
+use mesh::{FIRE, GEOMETRY, Mesh, Position, ROADWAY, VIEW};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    env,
+    fs::{self, File},
+    io::{BufReader, BufWriter, Write},
+    path::{Path, PathBuf},
+};
+
+const ROADWAY_TEXTURE: &str = r"dz\surfaces\data\roadway\concrete_ext.paa";
+const SOURCE_AXES: &str = "x_east_y_north_z_up_metres";
+const ORIGIN: [f64; 2] = [368_000., 5_796_000.];
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Tile {
+    crs: String,
+    vertical_crs: String,
+    axes: String,
+    attribution: String,
+    license: String,
+    buildings: Vec<Building>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Building {
+    name: String,
+    tile: String,
+    city_gml_id: String,
+    class_name: String,
+    native_model_path: String,
+    origin_utm: [f64; 3],
+    #[serde(rename = "dayzXYZ")]
+    dayz_xyz: [f64; 3],
+    visual_surfaces: Vec<ColoredMesh>,
+    roadway: Option<Roadway>,
+    collision_bottom: f32,
+    collision_top: f32,
+    collision_components: Vec<Vec<[f32; 2]>>,
+    collision_limits: Option<Vec<[f32; 2]>>,
+    interior: Value,
+}
+
+#[derive(Deserialize)]
+struct RawMesh {
+    vertices: Vec<Position>,
+    faces: Vec<Vec<usize>>,
+}
+
+impl RawMesh {
+    fn mesh(self) -> Result<Mesh> {
+        Mesh::from_source(self.vertices, self.faces)
+    }
+}
+
+#[derive(Deserialize)]
+struct ColoredMesh {
+    color: [f32; 4],
+    #[serde(flatten)]
+    raw: RawMesh,
+}
+
+#[derive(Deserialize)]
+struct Roadway {
+    surface: String,
+    #[serde(flatten)]
+    raw: RawMesh,
+}
+
+fn texture(color: [f32; 4]) -> Result<String> {
+    ensure!(
+        color.iter().all(|c| (0. ..=1.).contains(c)),
+        "Invalid visual color"
+    );
+    let [r, g, b, a] = color;
+    Ok(format!(
+        "#(argb,8,8,3)color({r:.3},{g:.3},{b:.3},{a:.3},co)"
+    ))
+}
+
+impl Building {
+    fn verify_identity(&self) -> Result<()> {
+        let tile = self
+            .tile
+            .strip_prefix("LoD2_")
+            .context("Missing LoD2 tile identity")?;
+        let (east, north) = tile.split_once('_').context("Invalid LoD2 tile")?;
+        let portable = |value: &str| {
+            value
+                .bytes()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
+        };
+        ensure!(
+            east.len() == 3
+                && north.len() == 4
+                && east
+                    .bytes()
+                    .chain(north.bytes())
+                    .all(|c| c.is_ascii_digit())
+                && self.name.starts_with("berlin_")
+                && (8..=63).contains(&self.name.len())
+                && portable(&self.name),
+            "Unsafe city model identity"
+        );
+        ensure!(
+            self.class_name == format!("Land_{}", self.name)
+                && self.native_model_path
+                    == format!(
+                        r"riffy\berlinfull\models\city\lod2_{tile}\{}.p3d",
+                        self.name
+                    ),
+            "Native asset and class names differ from the city placement"
+        );
+        let [e, n, h] = self.origin_utm;
+        let [x, y, z] = self.dayz_xyz;
+        ensure!(
+            (0. ..49_152.).contains(&x)
+                && (0. ..49_152.).contains(&z)
+                && (e - ORIGIN[0] - x).abs() <= 0.00015
+                && (n - ORIGIN[1] - z).abs() <= 0.00015
+                && (h - y).abs() <= 0.00015,
+            "Model placement is outside its measured Berlin origin"
+        );
+        Ok(())
+    }
+
+    fn build(&mut self) -> Result<P3D> {
+        let mut visual = LOD::new(1.);
+        let mut far_source = LOD::new(3.);
+        let mut exact_pairs = 0;
+        let far_candidate = self
+            .visual_surfaces
+            .iter()
+            .map(|mesh| mesh.raw.faces.len())
+            .sum::<usize>()
+            >= 32;
+        for surface in std::mem::take(&mut self.visual_surfaces) {
+            let material = texture(surface.color)?;
+            let mesh = surface.raw.mesh()?;
+            mesh.append(&mut visual, &material, false)?;
+            if far_candidate {
+                let coarse = mesh.coalesce_planar_pairs();
+                exact_pairs += mesh.faces.len() - coarse.faces.len();
+                coarse.append(&mut far_source, &material, false)?;
+            }
+        }
+        ensure!(
+            !visual.faces.is_empty(),
+            "Missing visible building surfaces"
+        );
+        ensure!(
+            visual.faces.len() <= u16::MAX as usize && visual.points.len() <= u16::MAX as usize,
+            "Building exterior exceeds native LOD capacity"
+        );
+        let range = [self.collision_bottom, self.collision_top];
+        let limits = self
+            .collision_limits
+            .take()
+            .unwrap_or_else(|| vec![range; self.collision_components.len()]);
+        ensure!(
+            !limits.is_empty() && limits.len() == self.collision_components.len(),
+            "Collision limits do not match the convex component list"
+        );
+        ensure!(
+            limits
+                .iter()
+                .all(|[low, high]| *low >= range[0] - 0.00015 && *high <= range[1] + 0.00015),
+            "Collision geometry exceeds the surveyed shell height"
+        );
+        let components = self
+            .collision_components
+            .iter()
+            .zip(limits)
+            .map(|(outline, heights)| mesh::prism(outline, heights))
+            .collect::<Result<Vec<_>>>()?;
+        let selection_weights: usize = components
+            .iter()
+            .map(|mesh| mesh.points.len() + mesh.faces.len())
+            .sum();
+        ensure!(
+            selection_weights <= u16::MAX as usize
+                && selection_weights.saturating_mul(components.len()) <= 8 * 1024 * 1024,
+            "Building collision exceeds the per-model selection capacity"
+        );
+        let mut p3d = P3D::new(0x101);
+        let add_far = exact_pairs >= 8 && exact_pairs * 5 >= visual.faces.len();
+        p3d.lods.push(visual);
+        if add_far {
+            p3d.lods.push(far_source);
+        }
+        p3d.lods.push(mesh::collision(GEOMETRY, &components)?);
+        if let Some(roadway) = self.roadway.take() {
+            ensure!(
+                roadway.surface.eq_ignore_ascii_case(ROADWAY_TEXTURE),
+                "Unexpected native Roadway material"
+            );
+            let mut lod = LOD::new(ROADWAY);
+            roadway
+                .raw
+                .mesh()?
+                .append(&mut lod, ROADWAY_TEXTURE, true)?;
+            ensure!(!lod.faces.is_empty(), "Building Roadway is empty");
+            p3d.lods.push(lod);
+        }
+        p3d.lods.push(mesh::collision(VIEW, &components)?);
+        p3d.lods.push(mesh::collision(FIRE, &components)?);
+        p3d.lods.iter_mut().for_each(mesh::flat_shading);
+        Ok(p3d)
+    }
+}
+
+fn model(path: &Path) -> Result<P3D> {
+    P3D::read(&mut File::open(path)?).map_err(|error| anyhow::anyhow!("{error}"))
+}
+
+fn geometry_mass(lod: &LOD) -> Result<f64> {
+    let mass = lod
+        .taggs
+        .iter()
+        .find(|tag| tag.name == "#Mass#")
+        .context("Geometry mass is absent")?;
+    ensure!(
+        mass.data.len() == lod.points.len() * 4,
+        "Invalid Geometry mass data"
+    );
+    let total: f64 = mass
+        .data
+        .chunks_exact(4)
+        .map(|bytes| f64::from(f32::from_le_bytes(bytes.try_into().unwrap())))
+        .sum();
+    ensure!(
+        (total - 1000.).abs() < 0.1,
+        "Static geometry mass differs from the Blender fixture"
+    );
+    Ok(total)
+}
+
+fn component_faces(lod: &LOD) -> Result<BTreeMap<&str, Vec<mesh::FaceSignature>>> {
+    let mut result = BTreeMap::new();
+    for tag in lod
+        .taggs
+        .iter()
+        .filter(|tag| tag.name.starts_with("component"))
+    {
+        ensure!(
+            tag.data.len() == lod.points.len() + lod.faces.len(),
+            "Invalid selection weights"
+        );
+        let mut selected = Vec::new();
+        for face in &lod.faces {
+            if face
+                .vertices
+                .iter()
+                .all(|vertex| tag.data[vertex.point_index as usize] != 0)
+            {
+                selected.push(mesh::face_signature(lod, face)?);
+            }
+        }
+        selected.sort_unstable();
+        ensure!(
+            !selected.is_empty() && result.insert(tag.name.as_str(), selected).is_none(),
+            "Missing or duplicate collision component"
+        );
+    }
+    Ok(result)
+}
+
+fn check_core_lods(reference: &P3D, generated: &P3D) -> Result<()> {
+    let required = |r: f32| r != 3.;
+    ensure!(
+        reference
+            .lods
+            .iter()
+            .filter(|lod| required(lod.resolution))
+            .count()
+            == generated
+                .lods
+                .iter()
+                .filter(|lod| required(lod.resolution))
+                .count(),
+        "The number of core model LODs differs"
+    );
+    for old in reference.lods.iter().filter(|lod| required(lod.resolution)) {
+        let new = generated
+            .lods
+            .iter()
+            .find(|lod| lod.resolution == old.resolution)
+            .with_context(|| format!("Missing {} LOD", old.name()))?;
+        ensure!(
+            old.points.len() == new.points.len()
+                && mesh::signatures(old)? == mesh::signatures(new)?,
+            "{} differs in oriented faces, coordinates, or material",
+            old.name()
+        );
+        ensure!(
+            old.properties() == new.properties()
+                && mesh::sharp_signatures(old)? == mesh::sharp_signatures(new)?,
+            "{} property differences",
+            old.name()
+        );
+        let a = component_faces(old)?;
+        let b = component_faces(new)?;
+        if !a.is_empty() || !b.is_empty() {
+            ensure!(a == b, "{} grouped collision differs", old.name());
+        }
+        if old.resolution == GEOMETRY {
+            geometry_mass(old)?;
+            geometry_mass(new)?;
+        }
+    }
+    Ok(())
+}
+
+fn check_readback(original: &P3D, reread: &P3D) -> Result<()> {
+    ensure!(
+        original.version == reread.version && original.lods.len() == reread.lods.len(),
+        "MLOD readback lost a LOD"
+    );
+    for (source, output) in original.lods.iter().zip(&reread.lods) {
+        let points_match = source
+            .points
+            .iter()
+            .map(|p| (p.coords, p.flags))
+            .eq(output.points.iter().map(|p| (p.coords, p.flags)));
+        ensure!(
+            source.resolution == output.resolution
+                && source.taggs == output.taggs
+                && points_match
+                && source.face_normals == output.face_normals
+                && source.faces.len() == output.faces.len(),
+            "MLOD readback changed tags or coordinates"
+        );
+        for (face, loaded) in source.faces.iter().zip(&output.faces) {
+            ensure!(
+                face.texture == loaded.texture
+                    && face.material == loaded.material
+                    && face.flags == loaded.flags
+                    && face.vertices.len() == loaded.vertices.len()
+                    && face
+                        .vertices
+                        .iter()
+                        .zip(&loaded.vertices)
+                        .all(|(a, b)| a.point_index == b.point_index
+                            && a.normal_index == b.normal_index
+                            && a.uv == b.uv),
+                "MLOD readback changed face definition"
+            );
+        }
+        if output.resolution == GEOMETRY {
+            geometry_mass(output)?;
+        }
+    }
+    Ok(())
+}
+
+fn lod_statistics(p3d: &P3D) -> Value {
+    Value::Object(
+        p3d.lods
+            .iter()
+            .map(|lod| {
+                (
+                    lod.name(),
+                    json!({"vertices": lod.points.len(), "faces": lod.faces.len(),
+                                "components": lod.selections().len()}),
+                )
+            })
+            .collect(),
+    )
+}
+
+fn file_sha(path: &Path) -> Result<String> {
+    let mut hash = Sha256::new();
+    std::io::copy(&mut File::open(path)?, &mut hash)?;
+    Ok(format!("{:x}", hash.finalize()))
+}
+
+fn output_stage(tile: Tile, source: &Path, out: &Path, mut only: BTreeSet<String>) -> Result<()> {
+    ensure!(
+        tile.crs == "EPSG:25833" && tile.vertical_crs == "DHHN2016" && tile.axes == SOURCE_AXES,
+        "The input lacks the surveyed Berlin model coordinate system"
+    );
+    let scope_limited = !only.is_empty();
+    let mut classes = BufWriter::new(File::create(out.join("cfgVehicles-city.hpp"))?);
+    let mut templates = BufWriter::new(File::create(out.join("template-names.csv"))?);
+    let mut positions = BufWriter::new(File::create(out.join("terrain-builder-pilot.txt"))?);
+    writeln!(
+        classes,
+        "// Include inside CfgVehicles after declaring HouseNoDestruct."
+    )?;
+    write!(templates, "template,work_drive_model\r\n")?;
+    fs::create_dir(out.join("models"))?;
+    let mut names = BTreeSet::new();
+    let mut records = Vec::new();
+    for mut building in tile.buildings {
+        if scope_limited && !only.remove(&building.name) {
+            continue;
+        }
+        building
+            .verify_identity()
+            .with_context(|| building.name.clone())?;
+        ensure!(
+            names.insert(building.name.clone()),
+            "Repeated model name {}",
+            building.name
+        );
+        let p3d = building.build().with_context(|| building.name.clone())?;
+        let file = format!("models/{}.p3d", building.name);
+        let path = out.join(&file);
+        p3d.write(&mut File::create(&path)?)
+            .map_err(|error| anyhow::anyhow!("{error}"))?;
+        let reread = model(&path)?;
+        check_readback(&p3d, &reread)?;
+        writeln!(
+            classes,
+            "class {}: HouseNoDestruct\n{{\n    model = \"\\{}\";\n}};",
+            building.class_name, building.native_model_path
+        )?;
+        write!(
+            templates,
+            "{},P:\\{}\r\n",
+            building.name, building.native_model_path
+        )?;
+        let [x, y, z] = building.dayz_xyz;
+        writeln!(
+            positions,
+            "\"{}\";{:.4};{z:.4};0;0;0;1;{y:.4}",
+            building.name,
+            x + 200_000.
+        )?;
+        records.push(json!({"name": building.name, "cityGmlId": building.city_gml_id, "className": building.class_name,
+            "nativeModelPath": building.native_model_path, "dayzXYZ": building.dayz_xyz,
+            "tile":building.tile, "originUtm":building.origin_utm, "file": file, "sha256": file_sha(&path)?,
+            "interior":building.interior,"collisionComponents":building.collision_components.len(),
+            "lods": lod_statistics(&reread)}));
+    }
+    ensure!(
+        only.is_empty() && !records.is_empty(),
+        "Selected city model is absent"
+    );
+    classes.flush()?;
+    templates.flush()?;
+    positions.flush()?;
+    let mut manifest = BufWriter::new(File::create(out.join("manifest.json"))?);
+    serde_json::to_writer(
+        &mut manifest,
+        &json!({
+            "format": "berlin-city-direct-mlod-1", "status": "verified_editable_mlod_native_validation_pending",
+            "sourceGeometrySha256": file_sha(source)?, "world": "berlinfull", "crs": tile.crs,
+            "verticalCrs": tile.vertical_crs, "axes": tile.axes, "attribution": tile.attribution,
+            "license": tile.license, "buildings": records,
+        }),
+    )?;
+    writeln!(manifest)?;
+    manifest.flush()?;
+    Ok(())
+}
+
+fn export(source: &Path, out: &Path, only: BTreeSet<String>) -> Result<()> {
+    ensure!(
+        !out.exists() && !out.is_symlink(),
+        "Use a new city model output directory"
+    );
+    let parent = out.parent().context("City model output needs a parent")?;
+    let scratch = parent.join(format!(".city-mlod-export-{}", std::process::id()));
+    let tile = serde_json::from_reader(BufReader::new(File::open(source)?))?;
+    fs::create_dir(&scratch)?;
+    let result = output_stage(tile, source, &scratch, only).and_then(|_| {
+        ensure!(
+            !out.exists() && !out.is_symlink(),
+            "City model output appeared during export"
+        );
+        fs::rename(&scratch, out)?;
+        Ok(())
+    });
+    if result.is_err() {
+        fs::remove_dir_all(&scratch)?;
+    }
+    result
+}
+
+fn main() -> Result<()> {
+    let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
+    match args.as_slice() {
+        [command, source, out, only @ ..] if command.as_os_str() == "export" => export(
+            source,
+            out,
+            only.iter()
+                .map(|path| path.to_string_lossy().into_owned())
+                .collect(),
+        ),
+        [command, blender, direct] if command.as_os_str() == "compare" => {
+            let reference = model(blender)?;
+            let candidate = model(direct)?;
+            check_core_lods(&reference, &candidate)?;
+            println!(
+                "{}",
+                json!({"equalCoreMlodGeometry": true, "blender": lod_statistics(&reference),
+                "direct": lod_statistics(&candidate), "nativeValidationPending": true})
+            );
+            Ok(())
+        }
+        _ => bail!(
+            "Usage: berlin-city-mlod export GEOMETRY_JSON NEW_DIRECTORY [MODEL_NAME...] | compare BLENDER_MLOD DIRECT_MLOD"
+        ),
+    }
+}
