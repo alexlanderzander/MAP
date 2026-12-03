@@ -1,0 +1,153 @@
+{
+  "subject": "Berliner Dom front façade from the Lustgarten, Berlin-Mitte",
+  "officialLocation": "https://www.berlin.de/sehenswuerdigkeiten/3559744-3558930-berliner-dom.html",
+  "author": "studio kippenberger",
+  "commonsUploader": "80686",
+  "commonsFile": "https://commons.wikimedia.org/wiki/File:BERLIN_VIA_DRONE_by_STUDIO_K.webm",
+  "license": "CC BY-SA 3.0 Unported",
+  "recordedDate": "2014-06-13",
+  "attribution": "Studio kippenberger via Wikimedia Commons. The probe selected a continuous excerpt, omitted audio, extracted eight frames and calculated sparse points.",
+  "rendition": {
+    "source": "https://commons.wikimedia.org/wiki/File:BERLIN_VIA_DRONE_by_STUDIO_K.webm",
+    "rendition": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/50/BERLIN_VIA_DRONE_by_STUDIO_K.webm/BERLIN_VIA_DRONE_by_STUDIO_K.webm.480p.vp9.webm",
+    "author": "studio kippenberger",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sizeBytes": 28084876,
+    "sha256": "9de0b33684350db10d708415441f2e6ba50481d7cae9b5a9adbc0d0de2fe6cad"
+  },
+  "shotBoundarySeconds": [
+    6.526,
+    9.366
+  ],
+  "measuredSizePixels": [
+    854,
+    480
+  ],
+  "algorithm": {
+    "code": "probe_studio_k_dome.py",
+    "mode": "One camera. CPU SIFT and sequential matching with overlap 6. Bundle adjustment without geospatial controls."
+  },
+  "result": {
+    "seekSeconds": [
+      6.66,
+      7.02,
+      7.38,
+      7.74,
+      8.1,
+      8.46,
+      8.82,
+      9.18
+    ],
+    "videoSha256": "9de0b33684350db10d708415441f2e6ba50481d7cae9b5a9adbc0d0de2fe6cad",
+    "frameSha256": {
+      "01.jpg": "0fde306cd3ec378652c957ba6ac1d1d63597e70c76b91e83f3407b3d6da3ef8b",
+      "02.jpg": "1e16ade583951d3e07c501404b7b8dcb3b0c49eab8286cb774ddc5efec75d40f",
+      "03.jpg": "960eb5e320cbdc68bdf2f5694bf022f6babdb0ab3663273b8219c65a571037ab",
+      "04.jpg": "766d3a6bb646a8d63783025a078411a9c3468e48af618ede61efdc0a4048b128",
+      "05.jpg": "233eb23eca9682aa900ff7ec360d5ed7ec37ffc487c14b9e844d9f37dc2bcf53",
+      "06.jpg": "d2e045ade0bf3a999c748791fdf3cfaf690a332ac6d0f75f06cba64d3c7712d5",
+      "07.jpg": "e3137421e8d01417c2d3f681aaae14f1f74380eb4bb173c578e2624e246eae84",
+      "08.jpg": "e37f0a83868e7489845cfb56c67a51478493a555227aa457b710971ca3ace7ac"
+    },
+    "colmapVersion": "4.2.1",
+    "isGeoreferenced": false,
+    "reconstructions": [
+      {
+        "id": 0,
+        "registeredImages": 8,
+        "points3D": 3525,
+        "meanReprojectionErrorPixels": 0.33101778151835853,
+        "meanTrackLength": 5.787801418439717,
+        "registeredPhotoNames": [
+          "01.jpg",
+          "02.jpg",
+          "03.jpg",
+          "04.jpg",
+          "05.jpg",
+          "06.jpg",
+          "07.jpg",
+          "08.jpg"
+        ]
+      }
+    ]
+  },
+  "plySha256": "d00873a05bdd630f11c1dc3f99ba16faa1f5b45279d8569b6797b9a35ef4cc6e",
+  "readback": {
+    "binaryModel": {
+      "dimensions": [
+        854,
+        480
+      ],
+      "registeredImageCount": 8,
+      "lengthCounts": {
+        "2": 3,
+        "3": 573,
+        "4": 499,
+        "5": 505,
+        "6": 486,
+        "7": 542,
+        "8": 846,
+        "9": 50,
+        "10": 14,
+        "11": 2,
+        "13": 4,
+        "14": 1
+      },
+      "imageRows": [
+        {
+          "file": "01.jpg",
+          "observedPoints": 1989,
+          "longObservedTracks": 1434
+        },
+        {
+          "file": "02.jpg",
+          "observedPoints": 2409,
+          "longObservedTracks": 1700
+        },
+        {
+          "file": "03.jpg",
+          "observedPoints": 2668,
+          "longObservedTracks": 1849
+        },
+        {
+          "file": "04.jpg",
+          "observedPoints": 2748,
+          "longObservedTracks": 1848
+        },
+        {
+          "file": "05.jpg",
+          "observedPoints": 2770,
+          "longObservedTracks": 1879
+        },
+        {
+          "file": "06.jpg",
+          "observedPoints": 2746,
+          "longObservedTracks": 1879
+        },
+        {
+          "file": "07.jpg",
+          "observedPoints": 2596,
+          "longObservedTracks": 1820
+        },
+        {
+          "file": "08.jpg",
+          "observedPoints": 2476,
+          "longObservedTracks": 1747
+        }
+      ]
+    },
+    "triangulationDegrees": {
+      "meaning": "For each point, take the largest angle between any two observing camera rays. Summarize across all points.",
+      "minimum": 1.5258188896472875,
+      "p10": 2.3820563139484805,
+      "median": 4.199285554439691,
+      "p90": 8.044659498342533,
+      "maximum": 34.225863036057994
+    },
+    "verifiedImagePairCount": 17,
+    "smallestPairInlierCount": 1444,
+    "largestPairInlierCount": 3011,
+    "observation": "Point overlays on frames 1, 4 and 8 confirmed repeat tracks on the main dome, both front towers and the façade. The plaza and background also contribute sparse points."
+  },
+  "limits": "Monochrome front view with narrow baseline. No rear or roof-only capture, color texture, registration to Berlin coordinates, metric accuracy, dense mesh, collision or native asset is established."
+}
