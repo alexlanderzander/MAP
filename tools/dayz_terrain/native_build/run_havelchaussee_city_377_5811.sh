@@ -38,7 +38,13 @@ while true; do
   for runtime in dayz-lan.service riffy-berlin-survival.service; do
     if systemctl --user is-active --quiet "$runtime"; then pending=1; fi
   done
-  if (( ! pending )) && ! pgrep -u "$(id -u)" -ixq "$direct"; then break; fi
+  if pgrep -u "$(id -u)" -ix "$direct" > /dev/null; then
+    pending=1
+  else
+    status=$?
+    (( status == 1 )) || exit "$status"
+  fi
+  if (( ! pending )); then break; fi
   sleep 10
 done
 printf '%s\n' 'Dependent compilers terminal. No active same-user Binarize or DayZ.'
