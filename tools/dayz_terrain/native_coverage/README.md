@@ -31,6 +31,18 @@ python3 tools/dayz_terrain/native_coverage/audit_district_building_coverage.py \
   --out district-building-source-extent.json
 ```
 
+Das ergänzende `audit_district_footprint_gaps.py` fragt den geprüften ALKIS-Index innerhalb der Lücken zwischen Bezirksgrenze und LoD2-Kachelgrenzen ab. Der Bericht weist die amtlichen Grundriss-IDs je Bezirk und Kachel aus. Er prüft identische IDs in den direkt benachbarten LoD2-Kacheln und führt DGM1- und bDOM-Archive für die anschließende Höhenprüfung auf.
+
+```bash
+python3 tools/dayz_terrain/native_coverage/audit_district_footprint_gaps.py \
+  --districts RawData/alkis-bezirke-epsg25833.geojson \
+  --lod2-audit whole-city-footprint-audit/manifest.json \
+  --lod2-feed RawData/LoD2/source.atom \
+  --alkis-index whole-city-alkis-index \
+  --raster-source RawData/sources-dgm1-bdom.json \
+  --out district-footprint-gaps.json
+```
+
 ## Vermessener Wannsee-Pilot
 
 Die Wasserfläche verwendet das vorhandene DayZ-Modell `dz\water\ponds\lake_50x50.p3d`. Das geprüfte ODOL hat die Klasse `pond`, eine horizontale Roadway-Fläche und eine sichtbare Ausdehnung von 52 m. Der Mittelpunkt liegt bei DayZ **X 7776 / Z 14196**. Die Ebene liegt bei **29,41 m NHN**, dem Mittelwasser 2011–2020 am Pfaueninsel-Pegel. Der Modellumriss liegt vollständig in der OSM-Wasserfläche und im amtlichen Tiefenband `morphologie_gewaesser_pol.40618`. Dessen untere Tiefe von 6,5 m ergibt dort eine Geländeoberfläche von **22,91 m NHN**. [Geoportal Berlin · Gewässertiefen](https://daten.berlin.de/datensaetze/morphologie-berliner-gewasser-tiefenlinienkarte-gesamtbestand-wfs-c5807b0c) · [Berlin · Wasserstände](https://www.berlin.de/sen/uvk/_assets/umwelt/wasser-und-geologie/oberflaechengewaesser/berlin_hauptwerte_wasserstaende.pdf)
