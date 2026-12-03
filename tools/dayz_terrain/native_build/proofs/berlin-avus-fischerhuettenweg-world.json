@@ -1,0 +1,810 @@
+{
+  "format": "berlin-avus-fischerhuettenweg-editable-integration-evidence-1",
+  "editableWorld": {
+    "addedPlacements": {
+      "riffy/berlinfull/models/bridge/berlin_avus_fischerhuettenweg_bridge.p3d": {
+        "dayzXYZ": [
+          10840.115396832349,
+          55.0,
+          16994.490722913295
+        ],
+        "mlodSha256": "2681b1aec736fcdeab32cd05555bcd7e09874eab74d2352ed5eb1b82232466ae",
+        "storedDayzXYZ": [
+          10840.115234375,
+          55.0,
+          16994.490234375
+        ],
+        "wrpId": 33849597
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_forest_path.p3d": {
+        "dayzXYZ": [
+          10840.115396832349,
+          50.0,
+          16994.490722913295
+        ],
+        "mlodSha256": "13509b50bbda01deb26b772c7f6a17b9725b2d56a701cce465129c2e923c38ea",
+        "storedDayzXYZ": [
+          10840.115234375,
+          50.0,
+          16994.490234375
+        ],
+        "wrpId": 33849598
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_grade_ties.p3d": {
+        "dayzXYZ": [
+          10840.115396832349,
+          52.0,
+          16994.490722913295
+        ],
+        "mlodSha256": "a9b0e55af23be43aafdc0689dbb730f8cdb28d954ca38f5f55419c8f96474bca",
+        "storedDayzXYZ": [
+          10840.115234375,
+          52.0,
+          16994.490234375
+        ],
+        "wrpId": 33849600
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_rail_span.p3d": {
+        "dayzXYZ": [
+          10877.944408196374,
+          55.0,
+          16963.523100188002
+        ],
+        "mlodSha256": "a5955d551c11bff6b5f3490e082e4eeaaa746c36cc581c9b1267b7dbdb73f523",
+        "storedDayzXYZ": [
+          10877.9443359375,
+          55.0,
+          16963.5234375
+        ],
+        "wrpId": 33849599
+      }
+    },
+    "editableObjectCount": 294485,
+    "editableWrpSha256": "86feb26b24bd7c182c151f84e551e5b31ee81a0a460fb8db2e21f958e36622b7",
+    "editedObjectRecords": [
+      {
+        "newDayzY": 62.854148864746094,
+        "oldDayzY": 63.24588394165039,
+        "path": "dz/plants/tree/t_pinussylvestris_2f.p3d",
+        "terrainDeltaM": -0.39173444112159217,
+        "wrpId": 33739551
+      }
+    ],
+    "enginePlaytestPending": true,
+    "format": "berlin-avus-fischerhuettenweg-editable-world-1",
+    "matchingPriorRoadHeightGridSamples": 6889,
+    "modifiedRegularRoadModels": [
+      {
+        "excludedAreaM2": 1319.3236089339966,
+        "maxDrapeChangeM": 1.0003929906131717,
+        "model": "berlin_road_carriageway_0176_0112",
+        "residualAreaM2": 3.5018324618482786e-05,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 558.7127025349876,
+        "maxDrapeChangeM": 3.851883525989699,
+        "model": "berlin_road_carriageway_0176_0113",
+        "residualAreaM2": 1.0178909109044438e-05,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 815.8692514125897,
+        "maxDrapeChangeM": 4.217601945841203,
+        "model": "berlin_road_carriageway_0177_0112",
+        "residualAreaM2": 1.2408735522204038e-05,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 581.7565132331288,
+        "maxDrapeChangeM": 2.85945255838444,
+        "model": "berlin_road_carriageway_0177_0113",
+        "residualAreaM2": 8.867231748464077e-06,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 12.492266783058845,
+        "maxDrapeChangeM": 1.3038809512797798,
+        "model": "berlin_road_sidewalk_0176_0112",
+        "residualAreaM2": 2.729119006782496e-07,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 291.63553766849714,
+        "maxDrapeChangeM": 4.588594912028597,
+        "model": "berlin_road_sidewalk_0176_0113",
+        "residualAreaM2": 0.00014104911545515693,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 134.76146699597797,
+        "maxDrapeChangeM": 2.851829193626628,
+        "model": "berlin_road_sidewalk_0177_0112",
+        "residualAreaM2": 9.78588160818206e-05,
+        "retired": false
+      }
+    ],
+    "nativeWorldCompilePending": true,
+    "neighborSeams": [
+      {
+        "coverage": {
+          "carriageway": {
+            "additionalBoundaryM": 0.0,
+            "duplicateBoundaryM": 0.0,
+            "expectedSharedM": 40.61622921656817,
+            "maxHeightDifferenceM": 0.0,
+            "meshSharedM": 40.61622921656817,
+            "missingSharedM": 0.0,
+            "passed": true,
+            "recordedTinyFragmentM": 0.0,
+            "sourceSingleSidedM": 0.0,
+            "unexplainedMissingM": 0.0
+          },
+          "cycleway": {
+            "additionalBoundaryM": 0.0,
+            "duplicateBoundaryM": 0.0,
+            "expectedSharedM": 0.0,
+            "maxHeightDifferenceM": 0.0,
+            "meshSharedM": 0.0,
+            "missingSharedM": 0.0,
+            "passed": true,
+            "recordedTinyFragmentM": 0.0,
+            "sourceSingleSidedM": 0.0,
+            "unexplainedMissingM": 0.0
+          },
+          "sidewalk": {
+            "additionalBoundaryM": 0.0,
+            "duplicateBoundaryM": 0.0,
+            "expectedSharedM": 0.0,
+            "maxHeightDifferenceM": 0.0,
+            "meshSharedM": 0.0,
+            "missingSharedM": 0.0,
+            "passed": true,
+            "recordedTinyFragmentM": 0.0,
+            "sourceSingleSidedM": 0.0,
+            "unexplainedMissingM": 0.0
+          }
+        },
+        "otherBlock": "r0017-c0010"
+      },
+      {
+        "coverage": {
+          "carriageway": {
+            "additionalBoundaryM": 0.0,
+            "duplicateBoundaryM": 0.0,
+            "expectedSharedM": 32.89572864084039,
+            "maxHeightDifferenceM": 0.0,
+            "meshSharedM": 32.89572864084039,
+            "missingSharedM": 0.0,
+            "passed": true,
+            "recordedTinyFragmentM": 0.0,
+            "sourceSingleSidedM": 0.0,
+            "unexplainedMissingM": 0.0
+          },
+          "cycleway": {
+            "additionalBoundaryM": 0.0,
+            "duplicateBoundaryM": 0.0,
+            "expectedSharedM": 0.0,
+            "maxHeightDifferenceM": 0.0,
+            "meshSharedM": 0.0,
+            "missingSharedM": 0.0,
+            "passed": true,
+            "recordedTinyFragmentM": 0.0,
+            "sourceSingleSidedM": 0.0,
+            "unexplainedMissingM": 0.0
+          },
+          "sidewalk": {
+            "additionalBoundaryM": 0.0,
+            "duplicateBoundaryM": 0.0,
+            "expectedSharedM": 0.0,
+            "maxHeightDifferenceM": 0.0,
+            "meshSharedM": 0.0,
+            "missingSharedM": 0.0,
+            "passed": true,
+            "recordedTinyFragmentM": 0.0,
+            "sourceSingleSidedM": 0.0,
+            "unexplainedMissingM": 0.0
+          }
+        },
+        "otherBlock": "r0018-c0011"
+      }
+    ],
+    "patchedRoadBlock": "r0017-c0011",
+    "preservedHuettenwegTerrainCells": 37,
+    "preservedObjectCountExact": 294480,
+    "previousWorldProofSha256": "e86161bb1bc999252e06fc3d539b40f282d16641d05f2029647436f3032d07c6",
+    "removedOrdinaryRoadObjects": [],
+    "replacedRoadSourceMeshSha256": "03c106e1347b6609cdf177ca9429646d9ad95e9bc11ff9aff29b455e78a8178f",
+    "roadAssetHashes": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": "e3859cac070df27b7f8fbe061f1993d88a4f1a7a37981e75fc2005e39acb2b8f",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": "832508d7f52af65ed2719aaceab3dd6dceb7b6f62bcbaa5a766a103580ed5acb",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": "1048ef6dcbdcae726932d7d00c68532fb14926e0a6afff2bc10e785af75aebf3",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": "bfb0576084653083629a95c459ed149d62003fc946ddc6f808fd8fff2988110b",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": "c79deb7f1482bd4b5939c922b23ba25abd3a0162706842272913bdb0b81c10cb",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": "c4adaa0947228c7ee43ebe6e72db1bd82ea83e93fee9f6e15856e4be28a75a05",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": "de71dd1eebd7db270812a8f29ec90bac6f079a56c52efec9c3e05d580d2de482"
+    },
+    "roadReplacementPlacements": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": {
+        "storedDayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "wrpId": 33849511
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": {
+        "storedDayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "wrpId": 33849512
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": {
+        "storedDayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "wrpId": 33849514
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": {
+        "storedDayzXYZ": [
+          10896.0,
+          54.34299850463867,
+          17040.0
+        ],
+        "wrpId": 33849515
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": {
+        "storedDayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "wrpId": 33849522
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": {
+        "storedDayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "wrpId": 33849523
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": {
+        "storedDayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "wrpId": 33849524
+      }
+    },
+    "sourceWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+    "surveyedBridgeModels": [
+      "berlin_potsdamer_survey",
+      "berlin_wannsee_survey",
+      "berlin_avus_huettenweg_bridge",
+      "berlin_avus_huettenweg_below",
+      "berlin_avus_fischerhuettenweg_bridge",
+      "berlin_fischerhuettenweg_forest_path",
+      "berlin_fischerhuettenweg_rail_span",
+      "berlin_fischerhuettenweg_grade_ties"
+    ],
+    "surveyedRoadModels": 1807,
+    "terrain": {
+      "editedTerrainCells": 36,
+      "heightOnlyWrpSha256": "d80ab4446b2c06eed31da7d78f5ef2e369dec224c9fa963d081228cb55063bf8",
+      "originalTerrainAndMaterialsSha256": "4577cc0a8f21776791f3bfee940b55c814667a8ab4cee6f2f08777f957cbe904",
+      "originalWholeHeightGridSha256": "850ca7cf9fd708146200aa55623f88caba95f98325aff5d7d7d7f9f95e1637db",
+      "patchedTerrainAndMaterialsSha256": "4586c381ba8c2edd08873c40ab83508edc7bc64adfa48b67ce9e85746f07e6e7",
+      "terrainAndMaterialPrefixBytes": 69252618
+    },
+    "terrainPatchSha256": "07db061c9c387a6389b86c5b5f3a26444688fa7e254350fa7a0a87e2298326a7",
+    "tieGeometrySha256": "5684c5831457ac9459f9cbf9ea762e27b4f38b078eba966b6734f6a18664857b",
+    "world": "berlinfull",
+    "worldModelsSha256": "60548bb49416b5145138381cb43529380e2c9a9514b4708687d934fe933af926"
+  },
+  "placedMlodReadback": {
+    "actualMlodRoadwayJoins": [
+      {
+        "connection": "a115-northeast-outer-south",
+        "planarGapUpperBoundM": 0.0,
+        "utm": [
+          378803.14453681436,
+          5812931.786622812
+        ],
+        "verticalStepM": 2.0405517894062086e-05
+      },
+      {
+        "connection": "a115-northeast-inner-south",
+        "planarGapUpperBoundM": 0.0004816294273107023,
+        "utm": [
+          378813.2098972022,
+          5812944.224006792
+        ],
+        "verticalStepM": 4.209184591985604e-05
+      },
+      {
+        "connection": "a115-northeast-north",
+        "planarGapUpperBoundM": 0.0004812461380245918,
+        "utm": [
+          378876.11839962634,
+          5813021.957656667
+        ],
+        "verticalStepM": 0.01581544298638704
+      },
+      {
+        "connection": "a115-northeast-outer-south",
+        "planarGapUpperBoundM": 1.3705140391231527e-07,
+        "utm": [
+          378801.7841979416,
+          5812932.887521604
+        ],
+        "verticalStepM": 1.7124247328581532e-05
+      },
+      {
+        "connection": "a115-northeast-inner-south",
+        "planarGapUpperBoundM": 0.00048175389414803087,
+        "utm": [
+          378811.84955832944,
+          5812945.324905584
+        ],
+        "verticalStepM": 1.4889929843775462e-05
+      },
+      {
+        "connection": "a115-northeast-north",
+        "planarGapUpperBoundM": 0.0004811013106713787,
+        "utm": [
+          378874.7580607535,
+          5813023.058555459
+        ],
+        "verticalStepM": 0.017946838869896453
+      },
+      {
+        "connection": "a115-northeast-outer-south",
+        "planarGapUpperBoundM": 2.4203102646725627e-07,
+        "utm": [
+          378800.42385906883,
+          5812933.988420397
+        ],
+        "verticalStepM": 1.7147007319806562e-05
+      },
+      {
+        "connection": "a115-northeast-inner-south",
+        "planarGapUpperBoundM": 0.0004820865769086951,
+        "utm": [
+          378810.4892194567,
+          5812946.425804377
+        ],
+        "verticalStepM": 1.4946017671491063e-05
+      },
+      {
+        "connection": "a115-northeast-north",
+        "planarGapUpperBoundM": 0.00048095648331771804,
+        "utm": [
+          378873.39772188076,
+          5813024.159454252
+        ],
+        "verticalStepM": 0.020078234758813096
+      },
+      {
+        "connection": "a115-southwest-outer-south",
+        "planarGapUpperBoundM": 0.0,
+        "utm": [
+          378790.1093368935,
+          5812942.335785332
+        ],
+        "verticalStepM": 1.3226801215182604e-05
+      },
+      {
+        "connection": "a115-southwest-inner-south",
+        "planarGapUpperBoundM": 0.0004836179313195248,
+        "utm": [
+          378800.22228271933,
+          5812954.734659238
+        ],
+        "verticalStepM": 7.716396105195145e-06
+      },
+      {
+        "connection": "a115-southwest-north",
+        "planarGapUpperBoundM": 0.000481732895675764,
+        "utm": [
+          378863.42819413106,
+          5813032.227621147
+        ],
+        "verticalStepM": 0.0004355033475036407
+      },
+      {
+        "connection": "a115-southwest-outer-south",
+        "planarGapUpperBoundM": 3.3336582841488832e-09,
+        "utm": [
+          378788.7489980207,
+          5812943.436684125
+        ],
+        "verticalStepM": 1.3305012039666053e-05
+      },
+      {
+        "connection": "a115-southwest-inner-south",
+        "planarGapUpperBoundM": 0.00048324109417277643,
+        "utm": [
+          378798.86194384657,
+          5812955.83555803
+        ],
+        "verticalStepM": 4.458966920140028e-06
+      },
+      {
+        "connection": "a115-southwest-north",
+        "planarGapUpperBoundM": 0.0004819541059281004,
+        "utm": [
+          378862.0678552583,
+          5813033.328519939
+        ],
+        "verticalStepM": 0.0004610562414129049
+      },
+      {
+        "connection": "a115-southwest-outer-south",
+        "planarGapUpperBoundM": 0.0,
+        "utm": [
+          378787.3886591479,
+          5812944.537582917
+        ],
+        "verticalStepM": 1.6733646177158334e-05
+      },
+      {
+        "connection": "a115-southwest-inner-south",
+        "planarGapUpperBoundM": 0.000482969180048418,
+        "utm": [
+          378797.5016049738,
+          5812956.936456823
+        ],
+        "verticalStepM": 1.0398850626813783e-05
+      },
+      {
+        "connection": "a115-southwest-north",
+        "planarGapUpperBoundM": 0.00048217531618043524,
+        "utm": [
+          378860.70751638553,
+          5813034.429418732
+        ],
+        "verticalStepM": 0.0004866091357342839
+      },
+      {
+        "connection": "forest-outer-west",
+        "planarGapUpperBoundM": 0.00018661980002810478,
+        "utm": [
+          378799.26974798826,
+          5813026.700278491
+        ],
+        "verticalStepM": 1.0168461869852763e-05
+      },
+      {
+        "connection": "forest-inner-west",
+        "planarGapUpperBoundM": 0.0001880982962837993,
+        "utm": [
+          378805.42090044526,
+          5813021.585268867
+        ],
+        "verticalStepM": 0.0003017444530968305
+      },
+      {
+        "connection": "forest-inner-east",
+        "planarGapUpperBoundM": 0.00018697830078686964,
+        "utm": [
+          378925.36101900716,
+          5812921.833737091
+        ],
+        "verticalStepM": 3.1502815787121108e-06
+      },
+      {
+        "connection": "forest-outer-east",
+        "planarGapUpperBoundM": 0.0,
+        "utm": [
+          378933.0499595784,
+          5812915.439975061
+        ],
+        "verticalStepM": 2.5381014886249886e-05
+      },
+      {
+        "connection": "forest-outer-west",
+        "planarGapUpperBoundM": 0.00018630014343360844,
+        "utm": [
+          378800.1329058623,
+          5813027.738285468
+        ],
+        "verticalStepM": 9.668472806367845e-06
+      },
+      {
+        "connection": "forest-inner-west",
+        "planarGapUpperBoundM": 0.00018785819131216576,
+        "utm": [
+          378806.2840583193,
+          5813022.623275844
+        ],
+        "verticalStepM": 1.6787029508691376e-05
+      },
+      {
+        "connection": "forest-inner-east",
+        "planarGapUpperBoundM": 0.000186884813094968,
+        "utm": [
+          378926.2241768812,
+          5812922.871744068
+        ],
+        "verticalStepM": 3.355153687323309e-06
+      },
+      {
+        "connection": "forest-outer-east",
+        "planarGapUpperBoundM": 0.0,
+        "utm": [
+          378933.9131174524,
+          5812916.477982039
+        ],
+        "verticalStepM": 2.5543141987327544e-05
+      },
+      {
+        "connection": "forest-outer-west",
+        "planarGapUpperBoundM": 0.00018667028484668644,
+        "utm": [
+          378800.9960637364,
+          5813028.776292445
+        ],
+        "verticalStepM": 3.4806259940012296e-05
+      },
+      {
+        "connection": "forest-inner-west",
+        "planarGapUpperBoundM": 0.00018766048250147782,
+        "utm": [
+          378807.1472161934,
+          5813023.661282822
+        ],
+        "verticalStepM": 1.6800010534723242e-05
+      },
+      {
+        "connection": "forest-inner-east",
+        "planarGapUpperBoundM": 0.00018652682356864143,
+        "utm": [
+          378927.0873347553,
+          5812923.9097510455
+        ],
+        "verticalStepM": 3.9956104274097015e-06
+      },
+      {
+        "connection": "forest-outer-east",
+        "planarGapUpperBoundM": 0.0,
+        "utm": [
+          378934.7762753265,
+          5812917.515989016
+        ],
+        "verticalStepM": 4.125461124715457e-06
+      }
+    ],
+    "editableTerrainAndSlabSupport": {
+      "berlin_avus_fischerhuettenweg_bridge": {
+        "minimumRiseAboveTerrainM": 0.02504554060080011,
+        "testVertices": 5579
+      },
+      "berlin_fischerhuettenweg_forest_path": {
+        "minimumRiseAboveTerrainM": 0.024976132962699182,
+        "testVertices": 5738
+      },
+      "berlin_fischerhuettenweg_grade_ties": {
+        "highestSlabBottomRelativeToTerrainM": -0.08330048525978384,
+        "minimumRiseAboveTerrainM": 0.044916839525924956,
+        "testVertices": 1215
+      },
+      "berlin_fischerhuettenweg_rail_span": {
+        "minimumRiseAboveTerrainM": 5.007372072019805,
+        "testVertices": 313
+      }
+    },
+    "editableWrpSha256": "86feb26b24bd7c182c151f84e551e5b31ee81a0a460fb8db2e21f958e36622b7",
+    "format": "berlin-fischerhuettenweg-native-placed-readback-1",
+    "maximumPlanarGapUpperBoundM": 0.0004836179313195248,
+    "maximumRoadwayEndpointStepM": 0.020078234758813096,
+    "physicalRouteProfiles": [
+      {
+        "maximumLengthwiseGradePercent": 3.248384022533432,
+        "route": "a115-northeast",
+        "sampleCount": 201
+      },
+      {
+        "maximumLengthwiseGradePercent": 3.248384022533432,
+        "route": "a115-northeast",
+        "sampleCount": 201
+      },
+      {
+        "maximumLengthwiseGradePercent": 2.759787308413046,
+        "route": "a115-northeast",
+        "sampleCount": 201
+      },
+      {
+        "maximumLengthwiseGradePercent": 1.8789173412248041,
+        "route": "a115-southwest",
+        "sampleCount": 201
+      },
+      {
+        "maximumLengthwiseGradePercent": 1.878917341014278,
+        "route": "a115-southwest",
+        "sampleCount": 201
+      },
+      {
+        "maximumLengthwiseGradePercent": 1.3211847948794242,
+        "route": "a115-southwest",
+        "sampleCount": 201
+      },
+      {
+        "maximumLengthwiseGradePercent": 6.586606104503785,
+        "route": "forest-under-both-bridges",
+        "sampleCount": 313
+      },
+      {
+        "maximumLengthwiseGradePercent": 6.913827338063304,
+        "route": "forest-under-both-bridges",
+        "sampleCount": 313
+      },
+      {
+        "maximumLengthwiseGradePercent": 7.916772817422367,
+        "route": "forest-under-both-bridges",
+        "sampleCount": 313
+      }
+    ],
+    "railwayForestClearance": {
+      "groundPlanOverlapAcrossAllSolidFacesM2": 353.995974982145,
+      "minimumModelClearanceM": 4.341418025789068,
+      "testedIntersectionVertices": 890
+    },
+    "supportedTieProfiles": [
+      {
+        "maximumLengthwiseGradePercent": 15.62102878514178,
+        "route": "a115-northeast-south-tie",
+        "sampleCount": 33
+      },
+      {
+        "maximumLengthwiseGradePercent": 12.018682742433729,
+        "route": "a115-northeast-south-tie",
+        "sampleCount": 33
+      },
+      {
+        "maximumLengthwiseGradePercent": 12.00734768355701,
+        "route": "a115-northeast-south-tie",
+        "sampleCount": 33
+      },
+      {
+        "maximumLengthwiseGradePercent": 1.9424880877425172,
+        "route": "a115-southwest-south-tie",
+        "sampleCount": 33
+      },
+      {
+        "maximumLengthwiseGradePercent": 1.9424740683994715,
+        "route": "a115-southwest-south-tie",
+        "sampleCount": 33
+      },
+      {
+        "maximumLengthwiseGradePercent": 3.5601599107932382,
+        "route": "a115-southwest-south-tie",
+        "sampleCount": 33
+      },
+      {
+        "maximumLengthwiseGradePercent": 4.327252174335587,
+        "route": "forest-west-tie",
+        "sampleCount": 17
+      },
+      {
+        "maximumLengthwiseGradePercent": 2.9489584379909792,
+        "route": "forest-east-tie",
+        "sampleCount": 21
+      },
+      {
+        "maximumLengthwiseGradePercent": 5.313318379022197,
+        "route": "forest-west-tie",
+        "sampleCount": 17
+      },
+      {
+        "maximumLengthwiseGradePercent": 2.9489352719018385,
+        "route": "forest-east-tie",
+        "sampleCount": 21
+      },
+      {
+        "maximumLengthwiseGradePercent": 5.313318379022197,
+        "route": "forest-west-tie",
+        "sampleCount": 17
+      },
+      {
+        "maximumLengthwiseGradePercent": 2.1343651333616362,
+        "route": "forest-east-tie",
+        "sampleCount": 21
+      }
+    ],
+    "upperHighwayForestClearance": {
+      "groundPlanOverlapAcrossAllSolidFacesM2": 590.8977340663007,
+      "minimumModelClearanceM": 4.181986902728511,
+      "testedIntersectionVertices": 4524
+    },
+    "wrpProofSha256": "3bae90ac60fff70e1b1fe8ee662fbf6062cce810bf6d484da1b3fee415bbd1c6"
+  },
+  "supportTies": {
+    "bands": [
+      {
+        "innerStationM": -56.0,
+        "name": "a115-south",
+        "outerStationM": -72.0
+      },
+      {
+        "innerStationM": -44.0,
+        "name": "forest-west",
+        "outerStationM": -52.0
+      },
+      {
+        "innerStationM": 112.0,
+        "name": "forest-east",
+        "outerStationM": 122.0
+      }
+    ],
+    "connections": [
+      {
+        "connection": "a115-south",
+        "maximumGapAbovePatchedGroundM": 0.16111958760529888,
+        "roadwayFaces": 92,
+        "streetKind": "carriageway",
+        "supportDepthM": 0.2411195876052989,
+        "surveyedAreaM2": 309.8002457792983
+      },
+      {
+        "connection": "forest-west",
+        "maximumGapAbovePatchedGroundM": 0.43918065131320816,
+        "roadwayFaces": 71,
+        "streetKind": "carriageway",
+        "supportDepthM": 0.5191806513132081,
+        "surveyedAreaM2": 187.28321877617353
+      },
+      {
+        "connection": "forest-east",
+        "maximumGapAbovePatchedGroundM": 0.1698471170093896,
+        "roadwayFaces": 37,
+        "streetKind": "carriageway",
+        "supportDepthM": 0.2498471170093896,
+        "surveyedAreaM2": 43.96045166284422
+      }
+    ],
+    "crossingGeometrySha256": [
+      "209f4dac0771da3710b4d95b6ebd827c0a06d75bc95ac4254e4fa7b2f95fbec8",
+      "18f714ef6cdc985c64b21c9a965b67843e3e0c39867099d94eb72073ee30da30",
+      "54c0f5746e4987413d421f095936b40868ea1ec0bbacaccbd3a3fb5c89dd2146"
+    ],
+    "format": "berlin-fischerhuettenweg-road-ties-1",
+    "nativeBlock": [
+      17,
+      11
+    ],
+    "priorMeshSha256": "0161e8f8adf3de906f1497a8f28a3b96f103e132c072b7a1517c57fd30ae442c",
+    "terrainSha256": "d80ab4446b2c06eed31da7d78f5ef2e369dec224c9fa963d081228cb55063bf8",
+    "tiesGeometrySha256": "5684c5831457ac9459f9cbf9ea762e27b4f38b078eba966b6734f6a18664857b"
+  },
+  "a115NortheastSouthTieOriginalTerrain": [
+    {
+      "offsetM": -1.75,
+      "sampleCount": 33,
+      "maximumOriginalTerrainGradePercent": 15.31198370919194
+    },
+    {
+      "offsetM": 0.0,
+      "sampleCount": 33,
+      "maximumOriginalTerrainGradePercent": 11.668513978378677
+    },
+    {
+      "offsetM": 1.75,
+      "sampleCount": 33,
+      "maximumOriginalTerrainGradePercent": 11.668513978368729
+    }
+  ],
+  "toolsSha256": {
+    "prepare_fischerhuettenweg_ties.py": "45ed68068c873866870bf7feb2864de12ac94ae6ac55483a77c8334bde96ece4",
+    "compose_fischerhuettenweg_corridor.py": "d9bb15ba2ce5b6a379d3b96aaf0823b0d84d033fad08cecc710d432f0f270efe",
+    "verify_fischerhuettenweg_world.py": "3cdeb1295ef8c23b9ab20e6418d14b790702016ae598d590d994ac7611bdf0f0"
+  },
+  "nativeCompilerRun": false,
+  "engineRun": false,
+  "priorCandidateChanged": false
+}

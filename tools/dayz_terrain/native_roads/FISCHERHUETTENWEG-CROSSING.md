@@ -24,4 +24,50 @@ for layer in highway lower railway; do
 done
 ```
 
-Bereite beim Einbau die gewöhnlichen Straßenmodelle im betroffenen Block mit den Aussparungen der drei Quellmodelle neu vor und prüfe dabei die vier A115-Anschlüsse und die beiden Waldweganschlüsse. Die drei MLODs wurden mit dem Rust-Exporter zurückgelesen. Einbau, native Kompilierung und Spieltest stehen aus.
+Der Rust-Exporter hat alle drei unbinarisierten Modelle zurückgelesen. Die folgende Weltkopie verwendet genau diese Modelle.
+
+## Bearbeitbare AVUS-Kopie
+
+Die getrennte AVUS-Karte übernimmt die 36 Höhenänderungen am Fischerhüttenweg auf der geprüften Hüttenweg-Welt. Die dort bereits eingebauten 37 Höhenwerte bleiben exakt erhalten. Die drei neuen Kreuzungsmodelle und ein viertes Modell mit kurzen Anschlussstücken sind in der Kopie platziert. Das vierte Modell erhält das Niveau der vorhandenen Fahrbahn an der A115-Südzufahrt sowie an beiden Waldwegenden. Seine geschlossenen Kollisionskörper reichen bis in den Boden. Die Anschlussflächen stammen aus dem zuvor vermessenen Straßenbestand. [Einbau- und Modellbeleg](../native_build/proofs/berlin-avus-fischerhuettenweg-world.json)
+
+Sieben gewöhnliche Straßenmodelle wurden in `r0017-c0011` mit den nötigen Aussparungen neu erzeugt und verwenden ihre vorhandenen WRP-Positionen. Die Nachbarkanten schließen ohne gemessenen Höhenversatz an. Bei WRP-ID `33739551` wurde ausschließlich die Höhe der Kiefer an den abgesenkten Boden angepasst. Die übrigen 294.480 vorhandenen Objektplatzierungen blieben bytegleich. [Einbau- und Modellbeleg](../native_build/proofs/berlin-avus-fischerhuettenweg-world.json)
+
+Die Prüfung der tatsächlich gespeicherten WRP-Positionen und der MLOD-Kollisionsflächen bestätigt die lichte Höhe von 4,18 m unter der A115 und 4,34 m unter der Bahnbrücke. An 30 geprüften Punkten der Straßenanschlüsse beträgt der größte Höhenunterschied 2,01 cm. Am westlichen Waldwegende sind es höchstens 0,31 mm. Am südlichen Anschluss der A115 in Richtung Nordosten bleibt ein kurzer Abschnitt steil. Dort liegen die Spitzen bei 15,31 % im Ausgangsgelände und bei 15,62 % im eingebauten Anschluss. Die Binarisierung, der Fahrtest in DayZ und das Gleismodell stehen aus. [Einbau- und Modellbeleg](../native_build/proofs/berlin-avus-fischerhuettenweg-world.json)
+
+### Einbau reproduzieren
+
+`$HUETTENWEG_WORLD` bezeichnet den geprüften Ordner mit der bearbeitbaren AVUS-Welt. `$FISCHER_SOURCE` enthält die drei Quellmodelle aus dem vorherigen Abschnitt. `$FISCHER_SURVEY` ist der örtliche WFS-Datensatz und `$AVUS` der bereits geprüfte Acht-Block-Bau. Die Befehle erzeugen eine neue Welt und legen die zusätzlichen und ersetzten Quellmodelle unter `source-models/` ab.
+
+```bash
+ROAD=tools/dayz_terrain/native_roads
+BUILD=tools/dayz_terrain/native_build
+PATCH="$ROAD/proofs/berlin-avus-fischerhuettenweg-height-patch.json"
+SOURCE_PROOF="$ROAD/proofs/berlin-avus-fischerhuettenweg-crossing.json"
+
+python "$BUILD/compose_huettenweg_corridor.py" stage-ground \
+  --base "$HUETTENWEG_WORLD" --reference "$HUETTENWEG_WORLD/berlinfull.wrp" \
+  --terrain-patch "$PATCH" --output "$PATCHED_GROUND"
+
+python "$BUILD/prepare_fischerhuettenweg_ties.py" \
+  --base "$HUETTENWEG_WORLD/berlinfull.wrp" --patched-ground "$PATCHED_GROUND" \
+  --bridge-source "$FISCHER_SOURCE" --crossing-proof "$SOURCE_PROOF" --avus "$AVUS" --out "$TIES_SOURCE"
+export-bridge-mlod "$TIES_SOURCE/ties-geometry.json" "$TIES_MLOD"
+
+python "$ROAD/prepare_street_batch.py" \
+  --index "$STREET_INDEX" --plan "$BLOCK_PLAN" --water "$OFFICIAL_WATER_GEOJSON" \
+  --bridge "$POTSDAMER_BRIDGE_GEOMETRY" --bridge "$FISCHER_SOURCE/highway-geometry.json" \
+  --bridge "$FISCHER_SOURCE/lower-geometry.json" --bridge "$FISCHER_SOURCE/railway-geometry.json" \
+  --bridge "$TIES_SOURCE/ties-geometry.json" --terrain-wrp "$PATCHED_GROUND" \
+  --window 17 11 17 11 --out "$REMESHED"
+
+python "$BUILD/compose_fischerhuettenweg_corridor.py" \
+  --base "$HUETTENWEG_WORLD" --survey-terrain "$RASTER_REFERENCE" --patched-ground "$PATCHED_GROUND" \
+  --terrain-patch "$PATCH" --huettenweg-patch "$ROAD/proofs/berlin-avus-huettenweg-height-patch.json" \
+  --bridge-source "$FISCHER_SOURCE" --crossing-proof "$SOURCE_PROOF" \
+  --tie-source "$TIES_SOURCE" --tie-mlod "$TIES_MLOD" --avus "$AVUS" --remeshed "$REMESHED" \
+  --road-exporter "$EXPORT_ROAD_MLOD" --output "$FISCHER_WORLD"
+
+python "$BUILD/verify_fischerhuettenweg_world.py" \
+  --world "$FISCHER_WORLD" --base "$HUETTENWEG_WORLD" --avus "$AVUS" \
+  --survey "$FISCHER_SURVEY" --out "$FISCHER_WORLD_READBACK"
+```
