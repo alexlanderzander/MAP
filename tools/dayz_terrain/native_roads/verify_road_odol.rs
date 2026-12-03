@@ -214,17 +214,58 @@ fn exit_logged(log: &str, prefix: &str) -> Result<i32> {
     Ok(value.trim().parse()?)
 }
 
-fn read_report(source: &Path, build: &Path) -> Result<Value> {
+fn native_completion_marker(build: &Path) -> Result<Vec<u8>> {
+    let mut markers = Vec::new();
+    for entry in fs::read_dir(build)? {
+        let entry = entry?;
+        if entry
+            .file_name()
+            .to_string_lossy()
+            .starts_with("binarize-native.")
+        {
+            markers.push(entry);
+        }
+    }
+    let [marker] = markers.as_slice() else {
+        bail!("Expected exactly one independent Windows compiler completion marker");
+    };
+    ensure!(
+        marker.file_type()?.is_file(),
+        "Windows compiler completion marker must be a regular file"
+    );
+    let bytes = fs::read(marker.path())?;
+    ensure!(
+        bytes == b"0\r\n",
+        "Windows compiler completion marker must record exit 0"
+    );
+    Ok(bytes)
+}
+
+fn read_report(source: &Path, build: &Path, recover_proton_exit: bool) -> Result<Value> {
     let build = fs::canonicalize(build)?;
     let log = fs::read_to_string(build.join("binarize-direct.log"))?;
-    let proton_exit: i32 = fs::read_to_string(build.join("binarize-direct.exit"))?
-        .trim()
-        .parse()?;
+    let exit_file = fs::read_to_string(build.join("binarize-direct.exit"))?;
+    let proton_exit: i32 = exit_file.trim().parse()?;
     let windows_exit = exit_logged(&log, "Windows compiler exit: ")?;
+    let recovered = recover_proton_exit && exit_file == "247\n";
     ensure!(
-        proton_exit == 0 && windows_exit == 0 && exit_logged(&log, "Proton exit: ")? == proton_exit,
+        (proton_exit == 0 || recovered)
+            && windows_exit == 0
+            && exit_logged(&log, "Proton exit: ")? == proton_exit,
         "Road compiler did not succeed (Windows {windows_exit}, Proton {proton_exit})"
     );
+    let completion = if recovered {
+        let marker = native_completion_marker(&build)?;
+        Some(json!({
+            "protonExit": proton_exit,
+            "windowsCompilerExit": windows_exit,
+            "compilerLogSha256": sha(log.as_bytes()),
+            "exitFileSha256": sha(exit_file.as_bytes()),
+            "nativeCompletionMarkerSha256": sha(&marker),
+        }))
+    } else {
+        None
+    };
     let input_bytes = fs::read(build.join("inputs.sha256"))?;
     let output_bytes = fs::read(build.join("output.sha256"))?;
     let inputs = hashes(&input_bytes)?;
@@ -237,6 +278,14 @@ fn read_report(source: &Path, build: &Path) -> Result<Value> {
     );
 
     let manifest = fs::read(source.join("manifest.json"))?;
+    let manifest_sha = sha(&manifest);
+    if recovered {
+        ensure!(
+            inputs.get(&build.join("src/manifest.json")) == Some(&manifest_sha.as_str())
+                && fs::read(build.join("src/manifest.json"))? == manifest,
+            "Road cohort manifest differs from the pinned compiler input"
+        );
+    }
     let plan: Value = serde_json::from_slice(&manifest)?;
     ensure!(
         plan["format"] == "berlin-street-native-mlod-1"
@@ -254,8 +303,17 @@ fn read_report(source: &Path, build: &Path) -> Result<Value> {
     );
     let output_dir = build.join("output");
     let observed = fs::read_dir(&output_dir)?
-        .map(|entry| Ok(entry?.path()))
-        .collect::<io::Result<BTreeSet<_>>>()?;
+        .map(|entry| {
+            let entry = entry?;
+            if recovered {
+                ensure!(
+                    entry.file_type()?.is_file(),
+                    "Native road output must be a regular file"
+                );
+            }
+            Ok(entry.path())
+        })
+        .collect::<Result<BTreeSet<_>>>()?;
     ensure!(
         observed.iter().eq(outputs.keys()),
         "Native output directory differs from the compiler receipt"
@@ -312,23 +370,32 @@ fn read_report(source: &Path, build: &Path) -> Result<Value> {
         outputs.is_empty(),
         "Compiler output contains unverified roads"
     );
-    Ok(json!({
+    let mut report = json!({
         "format": "berlin-street-native-odol-1", "status": "verified_exact_native_road_models",
         "world": plan["world"], "terrainSha256": plan["terrainSha256"],
-        "sourceManifestSha256": sha(&manifest), "binarizeSha256": compiler_sha,
+        "sourceManifestSha256": manifest_sha, "binarizeSha256": compiler_sha,
         "compilerInputsSha256": sha(&input_bytes), "compilerOutputsSha256": sha(&output_bytes),
         "windowsCompilerExit": windows_exit, "protonExit": proton_exit,
         "roadwayTexture": ROADWAY_TEXTURE, "verifiedModelCount": reports.len(), "models": reports,
-    }))
+    });
+    if let Some(completion) = completion {
+        report["nativeCompletion"] = completion;
+    }
+    Ok(report)
 }
 
 fn main() -> Result<()> {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
-    let [source, build] = args.as_slice() else {
-        bail!("Usage: verify_road_odol MLOD_OUTPUT_DIRECTORY BINARIZE_BUILD_DIRECTORY");
+    let (source, build, recover_proton_exit) = match args.as_slice() {
+        [source, build] => (source, build, false),
+        [flag, source, build] if flag.as_os_str() == "--recover-proton-exit" => (source, build, true),
+        _ => bail!("Usage: verify_road_odol [--recover-proton-exit] MLOD_OUTPUT_DIRECTORY BINARIZE_BUILD_DIRECTORY"),
     };
     let mut output = io::BufWriter::new(io::stdout().lock());
-    serde_json::to_writer_pretty(&mut output, &read_report(source, build)?)?;
+    serde_json::to_writer_pretty(
+        &mut output,
+        &read_report(source, build, recover_proton_exit)?,
+    )?;
     writeln!(output)?;
     output.flush()?;
     Ok(())

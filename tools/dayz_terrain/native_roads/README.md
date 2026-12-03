@@ -39,6 +39,8 @@ rustc --edition 2021 -C opt-level=1 -L dependency="$native_deps" -L dependency="
 
 Im Potsdamer Prüfgebiet meldeten der Windows-Compiler und Proton jeweils Status 0. Die 92 nativen Modelle haben alle einen festen Modellmittelpunkt und ein leeres Geometry-LOD. Insgesamt stimmen 10.345 sichtbare und 10.345 begehbare Flächen exakt mit den MLODs überein. Der Prüfbericht hat die SHA-256 `114e35855a8d8938bea466f5629258cdeb7199fa32405cabb64e181d2df54106`.
 
+Für einen abgeschlossenen Straßen-Compilerlauf mit Proton-Status `247` verwende ausdrücklich `verify_road_odol --recover-proton-exit "$BUILD/src" "$BUILD"`. Der Prüfer verlangt den bestätigten Windows-Status 0, genau eine separate `binarize-native.*`-Statusdatei mit Windows-Exitcode 0 und das im Compiler-Eingangsledger verankerte Quellmanifest. Er prüft sämtliche Ausgabedateien, Prüfsummen und Modellflächen wie im normalen Lauf. Der resultierende Nachweis enthält den tatsächlichen Proton-Status und die Prüfsummen der Statusdateien. Ohne das Flag bleiben beide Statuscodes 0 erforderlich.
+
 Zum Spieltest gehören die Einordnung der Straßenmodelle in den zur WRP passenden Paketkatalog und der Abgleich der befahrbaren Flächen im Spiel. Prüfe dabei die Kachelstöße, den Übergang auf die Potsdamer Brücke und Straßen am Wasser.
 
 ## Klassische Straßenachsen
