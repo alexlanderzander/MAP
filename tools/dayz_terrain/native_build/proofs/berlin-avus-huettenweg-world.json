@@ -1,0 +1,5656 @@
+{
+  "format": "berlin-avus-huettenweg-editable-integration-evidence-1",
+  "editableWorld": {
+    "addedPlacementKinds": {
+      "bridge": 2,
+      "streets": 368
+    },
+    "addedPlacements": {
+      "riffy/berlinfull/models/bridge/berlin_avus_huettenweg_below.p3d": {
+        "dayzXYZ": [
+          12228.731791480503,
+          52.0,
+          18703.330257762223
+        ],
+        "mlodSha256": "99faa709bd5493bb7d2f8f5d88a10e26fb8c890b5dd9fcc58ce9b7af7808b845",
+        "storedDayzXYZ": [
+          12228.7314453125,
+          52.0,
+          18703.330078125
+        ],
+        "wrpId": 33849596
+      },
+      "riffy/berlinfull/models/bridge/berlin_avus_huettenweg_bridge.p3d": {
+        "dayzXYZ": [
+          12228.731791480503,
+          58.0,
+          18703.330257762223
+        ],
+        "mlodSha256": "da8464dcbef72af36398e6e26290a35d8ef4c61908654badf4b438668ec939cd",
+        "storedDayzXYZ": [
+          12228.7314453125,
+          58.0,
+          18703.330078125
+        ],
+        "wrpId": 33849595
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          37.9119987487793,
+          14448.0
+        ],
+        "mlodSha256": "b61dce244e046b60ac42e3e87d8f805245485763954d8dbf6f0e2ea70c279c9e",
+        "storedDayzXYZ": [
+          8880.0,
+          37.9119987487793,
+          14448.0
+        ],
+        "wrpId": 33849227
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          40.92499923706055,
+          14448.0
+        ],
+        "mlodSha256": "1de353b8998d6bafd7fd505755bcf4b6ad9f008610f0e55eb95bc6080dd9283e",
+        "storedDayzXYZ": [
+          8976.0,
+          40.92499923706055,
+          14448.0
+        ],
+        "wrpId": 33849228
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          35.63199996948242,
+          14448.0
+        ],
+        "mlodSha256": "459ec564e39baecbf51b74c07c57d7e3ed457034f99ee1d87718ee5bc530380b",
+        "storedDayzXYZ": [
+          9072.0,
+          35.63199996948242,
+          14448.0
+        ],
+        "wrpId": 33849229
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          40.422000885009766,
+          14448.0
+        ],
+        "mlodSha256": "e60ac7e5fb3fc8faaf96502cb61afbaf314d6a650310888803b8d82cf57a2cc9",
+        "storedDayzXYZ": [
+          9168.0,
+          40.422000885009766,
+          14448.0
+        ],
+        "wrpId": 33849230
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.4370002746582,
+          14448.0
+        ],
+        "mlodSha256": "ed8669d0225d28648036337792be6405d8aa90dc55da4f3c48a2e5259af824f2",
+        "storedDayzXYZ": [
+          9264.0,
+          40.4370002746582,
+          14448.0
+        ],
+        "wrpId": 33849231
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          39.37900161743164,
+          14448.0
+        ],
+        "mlodSha256": "ed342cc5954018e8b60768caf5c83138c16d0fc028f0a578e683da0822a33859",
+        "storedDayzXYZ": [
+          9360.0,
+          39.37900161743164,
+          14448.0
+        ],
+        "wrpId": 33849232
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          35.27000045776367,
+          14448.0
+        ],
+        "mlodSha256": "dfd33b12f96c7889862ca9fdc1edb2dddb896a6b4347a1a790bfd22a014b51f3",
+        "storedDayzXYZ": [
+          9456.0,
+          35.27000045776367,
+          14448.0
+        ],
+        "wrpId": 33849233
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0150_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          29.656999588012695,
+          14448.0
+        ],
+        "mlodSha256": "f88b979673390e19908ebfdd77de62850affc54c01498d2026a4035fc3aeff1a",
+        "storedDayzXYZ": [
+          9552.0,
+          29.656999588012695,
+          14448.0
+        ],
+        "wrpId": 33849234
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          34.4370002746582,
+          14544.0
+        ],
+        "mlodSha256": "8a1a8eea3d7d742b84c773120b95dc97f920b89c3e42530a0b554cf55d2d0c15",
+        "storedDayzXYZ": [
+          8688.0,
+          34.4370002746582,
+          14544.0
+        ],
+        "wrpId": 33849235
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          34.46099853515625,
+          14544.0
+        ],
+        "mlodSha256": "68f52d73e1c98fdf3e9c97faf7820010ed2e1bdd5cbae350695875df5b5af85a",
+        "storedDayzXYZ": [
+          8784.0,
+          34.46099853515625,
+          14544.0
+        ],
+        "wrpId": 33849236
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          38.21900177001953,
+          14544.0
+        ],
+        "mlodSha256": "220c13ba3cf5ebb71c26413f1360278d2ffedd72280a85721596a8a84ae30f23",
+        "storedDayzXYZ": [
+          8880.0,
+          38.21900177001953,
+          14544.0
+        ],
+        "wrpId": 33849237
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          32.44900131225586,
+          14544.0
+        ],
+        "mlodSha256": "1be3dfc8ae1b501f6d114620fc24fac84815f0e35de7135e77b7bd8741e382d9",
+        "storedDayzXYZ": [
+          9072.0,
+          32.44900131225586,
+          14544.0
+        ],
+        "wrpId": 33849238
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          41.020999908447266,
+          14544.0
+        ],
+        "mlodSha256": "1f5cc98478e2e1e6b18c939934cedff194b8ee165ba724b1f4971732a43dfc05",
+        "storedDayzXYZ": [
+          9168.0,
+          41.020999908447266,
+          14544.0
+        ],
+        "wrpId": 33849239
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.310001373291016,
+          14544.0
+        ],
+        "mlodSha256": "59ec2618d72a69692217773136c71282f7af2df89c027aba35be14c40abbb3b9",
+        "storedDayzXYZ": [
+          9264.0,
+          40.310001373291016,
+          14544.0
+        ],
+        "wrpId": 33849240
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          40.70600128173828,
+          14544.0
+        ],
+        "mlodSha256": "c232d5f0e8c9d03da28d9a72ae9cfa04e91a9257de80ba6c6020f0c003c67ac6",
+        "storedDayzXYZ": [
+          9360.0,
+          40.70600128173828,
+          14544.0
+        ],
+        "wrpId": 33849241
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0151_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          29.548999786376953,
+          14544.0
+        ],
+        "mlodSha256": "50c7a979ac17b062b45a85ba01b3357b222bf80982fe95f6f7e2032cd7409d5c",
+        "storedDayzXYZ": [
+          9552.0,
+          29.548999786376953,
+          14544.0
+        ],
+        "wrpId": 33849242
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          33.959999084472656,
+          14640.0
+        ],
+        "mlodSha256": "39450a47ff24e3343f409baf710c7b87c7c9c19170e29a4b0047dff41c238ed2",
+        "storedDayzXYZ": [
+          8688.0,
+          33.959999084472656,
+          14640.0
+        ],
+        "wrpId": 33849243
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          36.95899963378906,
+          14640.0
+        ],
+        "mlodSha256": "86e3019d0a8a841e0ca78fb6194a6e125c375b7607c03334b336972136d39655",
+        "storedDayzXYZ": [
+          8784.0,
+          36.95899963378906,
+          14640.0
+        ],
+        "wrpId": 33849244
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          33.358001708984375,
+          14640.0
+        ],
+        "mlodSha256": "da71bf56da8ffd9c95905e6a79c3a91ea4a8fe987cb59c25dca5a4c13b11b705",
+        "storedDayzXYZ": [
+          9072.0,
+          33.358001708984375,
+          14640.0
+        ],
+        "wrpId": 33849245
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.29800033569336,
+          14640.0
+        ],
+        "mlodSha256": "6c3792d316dce3f9620023968a1d419300c81e7d05bec3611a2bc94e50776d42",
+        "storedDayzXYZ": [
+          9168.0,
+          45.29800033569336,
+          14640.0
+        ],
+        "wrpId": 33849246
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.75699996948242,
+          14640.0
+        ],
+        "mlodSha256": "b0c353253965c4a0ed66554bc010aecfabf7cde4fcb1b274c53f408a0286e6ce",
+        "storedDayzXYZ": [
+          9264.0,
+          40.75699996948242,
+          14640.0
+        ],
+        "wrpId": 33849247
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          37.90800094604492,
+          14640.0
+        ],
+        "mlodSha256": "a35f2b401eb9758ba2a6bf7872046fdb76f92e04330751e01c8de7cec482636e",
+        "storedDayzXYZ": [
+          9360.0,
+          37.90800094604492,
+          14640.0
+        ],
+        "wrpId": 33849248
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          36.29100036621094,
+          14640.0
+        ],
+        "mlodSha256": "8c3497582ad387aa78a6650c06ae89a6ede1fd8d622fffb9fc0c2ade007ae559",
+        "storedDayzXYZ": [
+          9456.0,
+          36.29100036621094,
+          14640.0
+        ],
+        "wrpId": 33849249
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0152_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          33.50600051879883,
+          14640.0
+        ],
+        "mlodSha256": "02450c5d2a45bb3e1e11e8cd653cbafc064d3f483e8cc3c82af39b8e56d73bcb",
+        "storedDayzXYZ": [
+          9552.0,
+          33.50600051879883,
+          14640.0
+        ],
+        "wrpId": 33849250
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          39.319000244140625,
+          14736.0
+        ],
+        "mlodSha256": "b1f47b0e333ce9220d5fa1cf8003609edc12d7736ca788bfb8143cadb2d9bf9f",
+        "storedDayzXYZ": [
+          8688.0,
+          39.319000244140625,
+          14736.0
+        ],
+        "wrpId": 33849251
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          38.54499816894531,
+          14736.0
+        ],
+        "mlodSha256": "8cdf9e63e7c32fe1cd3a2e2e05287b5dbbc2b649a10ff78b575f3560c8243f6a",
+        "storedDayzXYZ": [
+          8784.0,
+          38.54499816894531,
+          14736.0
+        ],
+        "wrpId": 33849252
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          38.19900131225586,
+          14736.0
+        ],
+        "mlodSha256": "b58b2b1a18b9c37a4ef6eecd9e02cb3315af3e8ae6ce0f774ea98fff14d02c62",
+        "storedDayzXYZ": [
+          8880.0,
+          38.19900131225586,
+          14736.0
+        ],
+        "wrpId": 33849253
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          38.88100051879883,
+          14736.0
+        ],
+        "mlodSha256": "f9f49b51b1dd204e98f1bcf07d9c31f8661bad777b7513d6f5efb1f5a5fcaa7f",
+        "storedDayzXYZ": [
+          9072.0,
+          38.88100051879883,
+          14736.0
+        ],
+        "wrpId": 33849254
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.124000549316406,
+          14736.0
+        ],
+        "mlodSha256": "38154dcb9e241ed320f004a5dc5ac1265b3866c928ca96ac9cb9990888792411",
+        "storedDayzXYZ": [
+          9168.0,
+          45.124000549316406,
+          14736.0
+        ],
+        "wrpId": 33849255
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          41.79399871826172,
+          14736.0
+        ],
+        "mlodSha256": "f30e45d1810d6a53dfdba5496c3faff94775d5fdf3b0a455706c7ccdc87f9e87",
+        "storedDayzXYZ": [
+          9360.0,
+          41.79399871826172,
+          14736.0
+        ],
+        "wrpId": 33849256
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          41.95100021362305,
+          14736.0
+        ],
+        "mlodSha256": "c30edf7333c13b7a6f3a2f9f06e5f7d937d811e4cb35ecc84ae27df49f5fa1d4",
+        "storedDayzXYZ": [
+          9456.0,
+          41.95100021362305,
+          14736.0
+        ],
+        "wrpId": 33849257
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0153_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          32.777000427246094,
+          14736.0
+        ],
+        "mlodSha256": "5d684c345300648737953e67568a610893ab3d69ec4e60c52026e4492b9e83c5",
+        "storedDayzXYZ": [
+          9552.0,
+          32.777000427246094,
+          14736.0
+        ],
+        "wrpId": 33849258
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          42.529998779296875,
+          14832.0
+        ],
+        "mlodSha256": "d280ed501a57a1a8f1177bf6b1b90b74086a2ea5cd4b3f1e4d564708bf3f2739",
+        "storedDayzXYZ": [
+          8880.0,
+          42.529998779296875,
+          14832.0
+        ],
+        "wrpId": 33849259
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          43.444000244140625,
+          14832.0
+        ],
+        "mlodSha256": "250aea8df358dcdf3622c80a867e979cbbd5acef83ab0c93548c47095d7ecb27",
+        "storedDayzXYZ": [
+          8976.0,
+          43.444000244140625,
+          14832.0
+        ],
+        "wrpId": 33849260
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          41.26100158691406,
+          14832.0
+        ],
+        "mlodSha256": "612c488db1c0851c8200a4cc5a3b406b4d9130af9d34b2e9f15d3b476c970fca",
+        "storedDayzXYZ": [
+          9072.0,
+          41.26100158691406,
+          14832.0
+        ],
+        "wrpId": 33849261
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          40.34000015258789,
+          14832.0
+        ],
+        "mlodSha256": "af821ffa823881453545d26e53ee75ab050d5cf7fc55a78059254d386543db9e",
+        "storedDayzXYZ": [
+          9168.0,
+          40.34000015258789,
+          14832.0
+        ],
+        "wrpId": 33849262
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.869998931884766,
+          14832.0
+        ],
+        "mlodSha256": "339f4e61aac33f5c1bf03a80ebf988082527020af1cf63ed16c5a3f00c9d9c57",
+        "storedDayzXYZ": [
+          9264.0,
+          40.869998931884766,
+          14832.0
+        ],
+        "wrpId": 33849263
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          42.87799835205078,
+          14832.0
+        ],
+        "mlodSha256": "151cecc3ed3f174a0b1749aa1684338522bf109ab25b31d945ee7012631851e4",
+        "storedDayzXYZ": [
+          9360.0,
+          42.87799835205078,
+          14832.0
+        ],
+        "wrpId": 33849264
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          41.73600006103515,
+          14832.0
+        ],
+        "mlodSha256": "b4e37a8bdf0bccf212e696a99ac961f7ef8dc8c37897868f8471f927c644843e",
+        "storedDayzXYZ": [
+          9456.0,
+          41.736000061035156,
+          14832.0
+        ],
+        "wrpId": 33849265
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0154_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          37.87699890136719,
+          14832.0
+        ],
+        "mlodSha256": "08006ed9ecea2f4ca60603c3da5390e4805636e261862996a8319c1fc8005612",
+        "storedDayzXYZ": [
+          9552.0,
+          37.87699890136719,
+          14832.0
+        ],
+        "wrpId": 33849266
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          49.38199996948242,
+          14928.0
+        ],
+        "mlodSha256": "b2e72cf7964e1e0b5f497e02e0a2f236edcac228a79893c059c8cd3f5e5f7959",
+        "storedDayzXYZ": [
+          8688.0,
+          49.38199996948242,
+          14928.0
+        ],
+        "wrpId": 33849267
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          46.56399917602539,
+          14928.0
+        ],
+        "mlodSha256": "2c1be5022b318df2fb6e8531e9427a1b422d30adf0c6da5ec359e73172a81a41",
+        "storedDayzXYZ": [
+          8784.0,
+          46.56399917602539,
+          14928.0
+        ],
+        "wrpId": 33849268
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          45.6510009765625,
+          14928.0
+        ],
+        "mlodSha256": "17af6dac5386ea0bbfa7c165f081603cdac99e425e30607a05c1907de663aeee",
+        "storedDayzXYZ": [
+          8880.0,
+          45.6510009765625,
+          14928.0
+        ],
+        "wrpId": 33849269
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          44.43000030517578,
+          14928.0
+        ],
+        "mlodSha256": "5a05e8d4792e8f282bb38fb1966356e0dd859793c51d2102e706cfdd9743c143",
+        "storedDayzXYZ": [
+          8976.0,
+          44.43000030517578,
+          14928.0
+        ],
+        "wrpId": 33849270
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          44.016998291015625,
+          14928.0
+        ],
+        "mlodSha256": "5e2d9441be70c6463ef0f6bc18f687aac58d628cedeaa78283f482b40a7ef305",
+        "storedDayzXYZ": [
+          9072.0,
+          44.016998291015625,
+          14928.0
+        ],
+        "wrpId": 33849271
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          34.66400146484375,
+          14928.0
+        ],
+        "mlodSha256": "cc2bbc7acde4343a5c4f6d26899a1b97be4933108db905019004ee12826fd926",
+        "storedDayzXYZ": [
+          9168.0,
+          34.66400146484375,
+          14928.0
+        ],
+        "wrpId": 33849272
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.39799880981445,
+          14928.0
+        ],
+        "mlodSha256": "59a6dd111de448c60fc5019574a0d61ce6824653af9501b2d065b16fdb4bdfe2",
+        "storedDayzXYZ": [
+          9264.0,
+          45.39799880981445,
+          14928.0
+        ],
+        "wrpId": 33849273
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          42.54800033569336,
+          14928.0
+        ],
+        "mlodSha256": "1d4e3bb2d843cd4f47244160af0846cceedbb4ce598295be28060e8939df5077",
+        "storedDayzXYZ": [
+          9360.0,
+          42.54800033569336,
+          14928.0
+        ],
+        "wrpId": 33849274
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          39.59199905395508,
+          14928.0
+        ],
+        "mlodSha256": "3c2e6df4c98f3500481d34691278381a9d4273960a7c02f4a59f137db7b61e2b",
+        "storedDayzXYZ": [
+          9456.0,
+          39.59199905395508,
+          14928.0
+        ],
+        "wrpId": 33849275
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0155_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          40.87099838256836,
+          14928.0
+        ],
+        "mlodSha256": "67f8ee44288f53d69f45ccfc651529e1a5656dbd648b09e3268800d3bf33e27b",
+        "storedDayzXYZ": [
+          9552.0,
+          40.87099838256836,
+          14928.0
+        ],
+        "wrpId": 33849276
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          48.025001525878906,
+          15024.0
+        ],
+        "mlodSha256": "790704f504ecc9d8289722b0a4269a14c704c305cd534d5b792d1bde2c75d6be",
+        "storedDayzXYZ": [
+          8688.0,
+          48.025001525878906,
+          15024.0
+        ],
+        "wrpId": 33849277
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          44.862998962402344,
+          15024.0
+        ],
+        "mlodSha256": "7d6d16a79a50708662637827b7c1529265a3b9e10d109b0c782228ffd5c00200",
+        "storedDayzXYZ": [
+          9072.0,
+          44.862998962402344,
+          15024.0
+        ],
+        "wrpId": 33849278
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          44.91899871826172,
+          15024.0
+        ],
+        "mlodSha256": "2a648823b2f8776bf40d59cf49180727af308987b59ceff38668031526e25230",
+        "storedDayzXYZ": [
+          9168.0,
+          44.91899871826172,
+          15024.0
+        ],
+        "wrpId": 33849279
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          39.97800064086914,
+          15024.0
+        ],
+        "mlodSha256": "5f8d42eea75e000dd20b6f8a71b76d8b1f50c2e1e35588b8591286850bddb5f9",
+        "storedDayzXYZ": [
+          9264.0,
+          39.97800064086914,
+          15024.0
+        ],
+        "wrpId": 33849280
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          43.59199905395508,
+          15024.0
+        ],
+        "mlodSha256": "169f41db7069552fdb52e7333d743b7242f36cfdaad17582308b1896b182469c",
+        "storedDayzXYZ": [
+          9360.0,
+          43.59199905395508,
+          15024.0
+        ],
+        "wrpId": 33849281
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          42.319000244140625,
+          15024.0
+        ],
+        "mlodSha256": "5d1a64fce70db7626d101e8963effbfa4286ae36a9d1a563303a25018cad9f72",
+        "storedDayzXYZ": [
+          9456.0,
+          42.319000244140625,
+          15024.0
+        ],
+        "wrpId": 33849282
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0156_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          37.96599960327149,
+          15024.0
+        ],
+        "mlodSha256": "eb56ea005d49f7c9386d701b30cc1d6c98829c854c1b9dfab7212315470d2e19",
+        "storedDayzXYZ": [
+          9552.0,
+          37.965999603271484,
+          15024.0
+        ],
+        "wrpId": 33849283
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0157_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.53300094604492,
+          15120.0
+        ],
+        "mlodSha256": "5ef36f36ac96d81c5c51d45d068ec32f62c5d166bffc2147b99ce7b6ed8978f9",
+        "storedDayzXYZ": [
+          9168.0,
+          45.53300094604492,
+          15120.0
+        ],
+        "wrpId": 33849284
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0157_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.79199981689453,
+          15120.0
+        ],
+        "mlodSha256": "6d39d998c4d76802ca25601ed83833a36ef6e8e2a2feb3da5f6b707065b50f47",
+        "storedDayzXYZ": [
+          9264.0,
+          45.79199981689453,
+          15120.0
+        ],
+        "wrpId": 33849285
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0157_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          44.426998138427734,
+          15120.0
+        ],
+        "mlodSha256": "a048a25f108e7e94f93ecbdf52b31e11cba920310ea936d6260e78fcf4be772e",
+        "storedDayzXYZ": [
+          9360.0,
+          44.426998138427734,
+          15120.0
+        ],
+        "wrpId": 33849286
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0157_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          45.22600173950195,
+          15120.0
+        ],
+        "mlodSha256": "8508be064888b3d3b45beec3e3307ba70a092abf638497d49eaac847f8f6fa01",
+        "storedDayzXYZ": [
+          9456.0,
+          45.22600173950195,
+          15120.0
+        ],
+        "wrpId": 33849287
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0158_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.676998138427734,
+          15216.0
+        ],
+        "mlodSha256": "4957f57375c07f9a8d580d4e14ac0d96f62e8f0e96fb0a711618282bdfa46bb5",
+        "storedDayzXYZ": [
+          9264.0,
+          45.676998138427734,
+          15216.0
+        ],
+        "wrpId": 33849288
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0158_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          44.358001708984375,
+          15216.0
+        ],
+        "mlodSha256": "f6e9368ec463fbd2ea19478328ef92d325d0a744dc510e353f14e0f7209d2785",
+        "storedDayzXYZ": [
+          9360.0,
+          44.358001708984375,
+          15216.0
+        ],
+        "wrpId": 33849289
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0158_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          45.3489990234375,
+          15216.0
+        ],
+        "mlodSha256": "c2f6a21163a5dcf6142fe97a1939f71a26209de0b698741a2f91ae4a0c666ed3",
+        "storedDayzXYZ": [
+          9456.0,
+          45.3489990234375,
+          15216.0
+        ],
+        "wrpId": 33849290
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0159_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          43.93899917602539,
+          15312.0
+        ],
+        "mlodSha256": "435729d600ca52622b31456a485d1c715b3af8c7fc4b620d86e20fb5450d0046",
+        "storedDayzXYZ": [
+          9360.0,
+          43.93899917602539,
+          15312.0
+        ],
+        "wrpId": 33849291
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0159_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          43.887001037597656,
+          15312.0
+        ],
+        "mlodSha256": "605f426c1f2e3178b2137242672e6214aa96c8081479341f8f37f8b807893f21",
+        "storedDayzXYZ": [
+          9456.0,
+          43.887001037597656,
+          15312.0
+        ],
+        "wrpId": 33849292
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0159_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          42.619998931884766,
+          15312.0
+        ],
+        "mlodSha256": "ee87c0a81aab78b8b3f542f2a52a03d553af8cf64e1f0e97ff19b8ee5e42f1f8",
+        "storedDayzXYZ": [
+          9552.0,
+          42.619998931884766,
+          15312.0
+        ],
+        "wrpId": 33849293
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          44.79999923706055,
+          15408.0
+        ],
+        "mlodSha256": "4a9ae1b5a3ad9fef34d11a0310d8ce1aeb5cb8ca1e01e0f0e72f98392df0095d",
+        "storedDayzXYZ": [
+          9456.0,
+          44.79999923706055,
+          15408.0
+        ],
+        "wrpId": 33849389
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          45.15399932861328,
+          15408.0
+        ],
+        "mlodSha256": "eb7bff0c18237a1a5b7c36edbaebbee8557a92c988598915346955fbda40c2ba",
+        "storedDayzXYZ": [
+          9552.0,
+          45.15399932861328,
+          15408.0
+        ],
+        "wrpId": 33849390
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          41.1510009765625,
+          15408.0
+        ],
+        "mlodSha256": "a72c1cfc5e6206bb961cb0e718758890c4895a9cae4fa08548f89a1355c08f63",
+        "storedDayzXYZ": [
+          9648.0,
+          41.1510009765625,
+          15408.0
+        ],
+        "wrpId": 33849420
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          40.56700134277344,
+          15408.0
+        ],
+        "mlodSha256": "5d473e2aa08848083810a6984ebd34a702c4ae78262c4c7f6f95c8d55e39b062",
+        "storedDayzXYZ": [
+          10032.0,
+          40.56700134277344,
+          15408.0
+        ],
+        "wrpId": 33849421
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0105.p3d": {
+        "dayzXYZ": [
+          10128.0,
+          43.983001708984375,
+          15408.0
+        ],
+        "mlodSha256": "651938e7b0ae7ee54f54c2364d0e7b49e3c2af56623c09733a4f98a6ae7aa310",
+        "storedDayzXYZ": [
+          10128.0,
+          43.983001708984375,
+          15408.0
+        ],
+        "wrpId": 33849422
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          44.61800003051758,
+          15408.0
+        ],
+        "mlodSha256": "e4f1a54d211fb9d2acef7dfc64cfc4cc11afe1c3d6274e6f712b08acd9d11ee3",
+        "storedDayzXYZ": [
+          10224.0,
+          44.61800003051758,
+          15408.0
+        ],
+        "wrpId": 33849423
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0107.p3d": {
+        "dayzXYZ": [
+          10320.0,
+          45.0989990234375,
+          15408.0
+        ],
+        "mlodSha256": "ebfd642d71e00d08ae0c25984a081dc78eb0ed8b3092f8ab83974b32ce3c125c",
+        "storedDayzXYZ": [
+          10320.0,
+          45.0989990234375,
+          15408.0
+        ],
+        "wrpId": 33849424
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0108.p3d": {
+        "dayzXYZ": [
+          10416.0,
+          46.18000030517578,
+          15408.0
+        ],
+        "mlodSha256": "79e19ca5ab4cca5c6c363a10ff68feff5a7e616871b02ef2ae1e01185c06f499",
+        "storedDayzXYZ": [
+          10416.0,
+          46.18000030517578,
+          15408.0
+        ],
+        "wrpId": 33849425
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0160_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          46.73099899291992,
+          15408.0
+        ],
+        "mlodSha256": "bb478c5ed7a6d6f36ba1fbc102306979d63f8f3d2c5fb1ee37b6b6f4ab18c634",
+        "storedDayzXYZ": [
+          10512.0,
+          46.73099899291992,
+          15408.0
+        ],
+        "wrpId": 33849426
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          44.32099914550781,
+          15504.0
+        ],
+        "mlodSha256": "c0c062d6c769db258d14b2c6febfcb68a3b3ce75ad02c67ce7a733d881492643",
+        "storedDayzXYZ": [
+          9552.0,
+          44.32099914550781,
+          15504.0
+        ],
+        "wrpId": 33849391
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          45.13899993896485,
+          15504.0
+        ],
+        "mlodSha256": "bec993057c1e7befc30bb5273b0b8612ec0297c1dab7e29458570ebb16a96527",
+        "storedDayzXYZ": [
+          9648.0,
+          45.138999938964844,
+          15504.0
+        ],
+        "wrpId": 33849427
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0101.p3d": {
+        "dayzXYZ": [
+          9744.0,
+          41.35300064086914,
+          15504.0
+        ],
+        "mlodSha256": "444e45c552e36e6ac043858b36fb053b99cfa3e4fd9959e7c13b0694a16bf861",
+        "storedDayzXYZ": [
+          9744.0,
+          41.35300064086914,
+          15504.0
+        ],
+        "wrpId": 33849428
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          35.946998596191406,
+          15504.0
+        ],
+        "mlodSha256": "456e0059f6621e2ac4ea3ea7afa743cf849e2df472bb73c5546e2b707fb2491a",
+        "storedDayzXYZ": [
+          10224.0,
+          35.946998596191406,
+          15504.0
+        ],
+        "wrpId": 33849429
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          35.915000915527344,
+          15504.0
+        ],
+        "mlodSha256": "f0ee385b2b1a4e278c4431747470604e45437252e13974b31a8cb76cef02c383",
+        "storedDayzXYZ": [
+          10512.0,
+          35.915000915527344,
+          15504.0
+        ],
+        "wrpId": 33849430
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "mlodSha256": "4fb8e69490cd85fb0d243f528718c119d36850df7889389a589471d358eb9832",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849431
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d": {
+        "dayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "mlodSha256": "540bb1e40a41dc6f1cddd87ab3c0556f8f0ce2c9528359f9f4ad63408632e89c",
+        "storedDayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "wrpId": 33849432
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          45.69499969482422,
+          15696.0
+        ],
+        "mlodSha256": "4a1bcba1267e8caf1efeb887aabf7035275b5e00d786ee758e1a0fecfa174c58",
+        "storedDayzXYZ": [
+          9648.0,
+          45.69499969482422,
+          15696.0
+        ],
+        "wrpId": 33849433
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d": {
+        "dayzXYZ": [
+          9744.0,
+          44.599998474121094,
+          15696.0
+        ],
+        "mlodSha256": "92dd7ff4ddc165c6f2d222f28ca4a113d6977bf9d0e157cc9df5291281c49f4d",
+        "storedDayzXYZ": [
+          9744.0,
+          44.599998474121094,
+          15696.0
+        ],
+        "wrpId": 33849434
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0102.p3d": {
+        "dayzXYZ": [
+          9840.0,
+          46.93899917602539,
+          15696.0
+        ],
+        "mlodSha256": "ad0589c67038a08d8d066dfa3b076c0c3279291c7ed9e241096cd7ca1304c4e0",
+        "storedDayzXYZ": [
+          9840.0,
+          46.93899917602539,
+          15696.0
+        ],
+        "wrpId": 33849435
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0164_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          47.38600158691406,
+          15792.0
+        ],
+        "mlodSha256": "730572cb13e166cb86ae1245d562e8c2834f5dba41e739b5e93b1d190d86a2d5",
+        "storedDayzXYZ": [
+          9648.0,
+          47.38600158691406,
+          15792.0
+        ],
+        "wrpId": 33849436
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0164_0102.p3d": {
+        "dayzXYZ": [
+          9840.0,
+          44.83100128173828,
+          15792.0
+        ],
+        "mlodSha256": "eeba121f10f418d899680d8703051f3bad3baabf1ac90fd4d592b90efd2e2ae5",
+        "storedDayzXYZ": [
+          9840.0,
+          44.83100128173828,
+          15792.0
+        ],
+        "wrpId": 33849437
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0164_0103.p3d": {
+        "dayzXYZ": [
+          9936.0,
+          45.03799819946289,
+          15792.0
+        ],
+        "mlodSha256": "5cf717cb2b9e3a911e245f5ccf1bb897a605260e825322f3669829c0ee893a65",
+        "storedDayzXYZ": [
+          9936.0,
+          45.03799819946289,
+          15792.0
+        ],
+        "wrpId": 33849438
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0165_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          48.270999908447266,
+          15888.0
+        ],
+        "mlodSha256": "b0ed2174d0c18cf692c974400b0378a3abbea90519f2f612a6dbf0c1917516f1",
+        "storedDayzXYZ": [
+          9552.0,
+          48.270999908447266,
+          15888.0
+        ],
+        "wrpId": 33849392
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0165_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          46.71699905395508,
+          15888.0
+        ],
+        "mlodSha256": "89eb56a4e4fef07403de866e61fb6fd7dd5a337388a187e418b22af9c6c8733e",
+        "storedDayzXYZ": [
+          9648.0,
+          46.71699905395508,
+          15888.0
+        ],
+        "wrpId": 33849439
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0165_0102.p3d": {
+        "dayzXYZ": [
+          9840.0,
+          44.10599899291992,
+          15888.0
+        ],
+        "mlodSha256": "989d9295762f62fc5f56425785837cd292822696c192b4586981cabdf9c22163",
+        "storedDayzXYZ": [
+          9840.0,
+          44.10599899291992,
+          15888.0
+        ],
+        "wrpId": 33849440
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0165_0103.p3d": {
+        "dayzXYZ": [
+          9936.0,
+          44.27299880981445,
+          15888.0
+        ],
+        "mlodSha256": "9db6e6b40da42d6e3bf71d1c449e3ddcdcfa53f1260242f4d77d8f2e376725c1",
+        "storedDayzXYZ": [
+          9936.0,
+          44.27299880981445,
+          15888.0
+        ],
+        "wrpId": 33849441
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0165_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          41.7130012512207,
+          15888.0
+        ],
+        "mlodSha256": "4938c31e07b7d2f2b8c8538383b4376d0cc627b40dc73cb6cba013c57166d59e",
+        "storedDayzXYZ": [
+          10032.0,
+          41.7130012512207,
+          15888.0
+        ],
+        "wrpId": 33849442
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0166_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          50.86000061035156,
+          15984.0
+        ],
+        "mlodSha256": "4cf608cb1f4b0fb25f1c67e355e50e188c99fb9b9275ffb859b1692e5df415e2",
+        "storedDayzXYZ": [
+          9552.0,
+          50.86000061035156,
+          15984.0
+        ],
+        "wrpId": 33849393
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0166_0103.p3d": {
+        "dayzXYZ": [
+          9936.0,
+          44.42300033569336,
+          15984.0
+        ],
+        "mlodSha256": "473775f01e9f68473a2e06225aaa6f86f3bbedb5da6fc573373755d665d46d7c",
+        "storedDayzXYZ": [
+          9936.0,
+          44.42300033569336,
+          15984.0
+        ],
+        "wrpId": 33849443
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0166_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          43.60699844360352,
+          15984.0
+        ],
+        "mlodSha256": "56496af885c423f58e5d0724d2399678a3264f1a01eab803e8e1884cd94f8588",
+        "storedDayzXYZ": [
+          10032.0,
+          43.606998443603516,
+          15984.0
+        ],
+        "wrpId": 33849444
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0167_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          51.25899887084961,
+          16080.0
+        ],
+        "mlodSha256": "8015081e47be5bfc7f7620205890d089bb7db054c99181e8332d7c98fade0f8b",
+        "storedDayzXYZ": [
+          9552.0,
+          51.25899887084961,
+          16080.0
+        ],
+        "wrpId": 33849394
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0167_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          44.5629997253418,
+          16080.0
+        ],
+        "mlodSha256": "4ff93e61c3f8463f966282dcc21619c077edd4408908a990164c79199d408449",
+        "storedDayzXYZ": [
+          10032.0,
+          44.5629997253418,
+          16080.0
+        ],
+        "wrpId": 33849445
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0167_0105.p3d": {
+        "dayzXYZ": [
+          10128.0,
+          43.57699966430664,
+          16080.0
+        ],
+        "mlodSha256": "976f40c3bd792f5ef697fdd05b57f6326157fa4499184959e7d8c55f34575993",
+        "storedDayzXYZ": [
+          10128.0,
+          43.57699966430664,
+          16080.0
+        ],
+        "wrpId": 33849446
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0168_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          53.86800003051758,
+          16176.0
+        ],
+        "mlodSha256": "c60a757ea846e3b3b78423711b99c9730e0dc1e0141037b392a2befa80ed22d9",
+        "storedDayzXYZ": [
+          9456.0,
+          53.86800003051758,
+          16176.0
+        ],
+        "wrpId": 33849395
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0168_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          51.57099914550781,
+          16176.0
+        ],
+        "mlodSha256": "d31ef580b8804c6f13eb3888e37e5e5eeb381c7f0f990eff140aab7d93252742",
+        "storedDayzXYZ": [
+          9552.0,
+          51.57099914550781,
+          16176.0
+        ],
+        "wrpId": 33849396
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0168_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          44.959999084472656,
+          16176.0
+        ],
+        "mlodSha256": "197fa782ce01e191aa13ac286237316ac849b3df6d29d6be4aabb48fedde7661",
+        "storedDayzXYZ": [
+          10032.0,
+          44.959999084472656,
+          16176.0
+        ],
+        "wrpId": 33849447
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0168_0105.p3d": {
+        "dayzXYZ": [
+          10128.0,
+          45.375999450683594,
+          16176.0
+        ],
+        "mlodSha256": "dd9dc5d700e42c7380f2225f78d2d36fb3d11a36cfacf90bb0b49c9327d187c6",
+        "storedDayzXYZ": [
+          10128.0,
+          45.375999450683594,
+          16176.0
+        ],
+        "wrpId": 33849448
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0168_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          49.946998596191406,
+          16176.0
+        ],
+        "mlodSha256": "439073a57d8e9267655af0664c56c51320dba13f27ffb08b3133fc1dcae57a1d",
+        "storedDayzXYZ": [
+          10224.0,
+          49.946998596191406,
+          16176.0
+        ],
+        "wrpId": 33849449
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0169_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          53.12300109863281,
+          16272.0
+        ],
+        "mlodSha256": "b5a3a8745200ee51a3588afb138c4dcc42faa0f82f4e0f1e3a88e5e83eaeff64",
+        "storedDayzXYZ": [
+          9456.0,
+          53.12300109863281,
+          16272.0
+        ],
+        "wrpId": 33849397
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0169_0105.p3d": {
+        "dayzXYZ": [
+          10128.0,
+          45.89799880981445,
+          16272.0
+        ],
+        "mlodSha256": "316d328f5f23d03044f2ca026e0a5be8c73b8b9279c3edf38094f00d50646af1",
+        "storedDayzXYZ": [
+          10128.0,
+          45.89799880981445,
+          16272.0
+        ],
+        "wrpId": 33849450
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0169_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          45.52899932861328,
+          16272.0
+        ],
+        "mlodSha256": "065bccfd92df0a4cbc6ffb418621f4927bdf6d42ec4af0f7457184d919213f23",
+        "storedDayzXYZ": [
+          10224.0,
+          45.52899932861328,
+          16272.0
+        ],
+        "wrpId": 33849451
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0169_0107.p3d": {
+        "dayzXYZ": [
+          10320.0,
+          49.95100021362305,
+          16272.0
+        ],
+        "mlodSha256": "1728b2becfe1ef585ed4f407d0c7f2c729acb29aef4676931d6f39e6f3750327",
+        "storedDayzXYZ": [
+          10320.0,
+          49.95100021362305,
+          16272.0
+        ],
+        "wrpId": 33849452
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0170_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          45.55699920654297,
+          16368.0
+        ],
+        "mlodSha256": "00dfe4a609a8d9cdad2e902e08285eee5a6429690c8f16172a2947fac6ff09b2",
+        "storedDayzXYZ": [
+          10224.0,
+          45.55699920654297,
+          16368.0
+        ],
+        "wrpId": 33849483
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0170_0107.p3d": {
+        "dayzXYZ": [
+          10320.0,
+          46.90900039672851,
+          16368.0
+        ],
+        "mlodSha256": "b235e43befdb682af3ee27bfabf7f1fd59dda6a95905812a1eadb9fd421507ff",
+        "storedDayzXYZ": [
+          10320.0,
+          46.909000396728516,
+          16368.0
+        ],
+        "wrpId": 33849484
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0170_0108.p3d": {
+        "dayzXYZ": [
+          10416.0,
+          48.96799850463867,
+          16368.0
+        ],
+        "mlodSha256": "3d01b1e83a30e2c826e6eeea8bcde7d8f17ebe8e43353a2611780536c2b6be11",
+        "storedDayzXYZ": [
+          10416.0,
+          48.96799850463867,
+          16368.0
+        ],
+        "wrpId": 33849485
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0171_0107.p3d": {
+        "dayzXYZ": [
+          10320.0,
+          48.79899978637695,
+          16464.0
+        ],
+        "mlodSha256": "98a68b333342f607d023c4c3bee37122f3403ae9695097408ee893eed05abb10",
+        "storedDayzXYZ": [
+          10320.0,
+          48.79899978637695,
+          16464.0
+        ],
+        "wrpId": 33849486
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0171_0108.p3d": {
+        "dayzXYZ": [
+          10416.0,
+          48.06999969482422,
+          16464.0
+        ],
+        "mlodSha256": "8e8c43ceec9c0d5809ca7e262d54370da866802720c9bdff4343f5f503248d31",
+        "storedDayzXYZ": [
+          10416.0,
+          48.06999969482422,
+          16464.0
+        ],
+        "wrpId": 33849487
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0171_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          48.880001068115234,
+          16464.0
+        ],
+        "mlodSha256": "4bc167a6047cab3c1eb5c69e7213bcf52a6b938d46d4f9a4f14082bc9dccdb40",
+        "storedDayzXYZ": [
+          10512.0,
+          48.880001068115234,
+          16464.0
+        ],
+        "wrpId": 33849488
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0171_0118.p3d": {
+        "dayzXYZ": [
+          11376.0,
+          53.02399826049805,
+          16464.0
+        ],
+        "mlodSha256": "c00608413bb28ef8b2473de35dcacc68fdde00b8600e33516c03cdbb5efe6df9",
+        "storedDayzXYZ": [
+          11376.0,
+          53.02399826049805,
+          16464.0
+        ],
+        "wrpId": 33849493
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0171_0119.p3d": {
+        "dayzXYZ": [
+          11472.0,
+          46.5989990234375,
+          16464.0
+        ],
+        "mlodSha256": "ea0a2a5cc9b6a952d2c6b7644a3f400d3c840dd3db2c20cda1fab0fbac584cd2",
+        "storedDayzXYZ": [
+          11472.0,
+          46.5989990234375,
+          16464.0
+        ],
+        "wrpId": 33849494
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0172_0108.p3d": {
+        "dayzXYZ": [
+          10416.0,
+          49.90999984741211,
+          16560.0
+        ],
+        "mlodSha256": "209cb1dca14ca2a71118510b8cc1d7ac81ede013dc3e42dad6867cf0693219b8",
+        "storedDayzXYZ": [
+          10416.0,
+          49.90999984741211,
+          16560.0
+        ],
+        "wrpId": 33849489
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0172_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          49.744998931884766,
+          16560.0
+        ],
+        "mlodSha256": "a58fff934d499eb754c64aa977f954497370c5d334d51db22320e11d9805a4c9",
+        "storedDayzXYZ": [
+          10512.0,
+          49.744998931884766,
+          16560.0
+        ],
+        "wrpId": 33849490
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0172_0117.p3d": {
+        "dayzXYZ": [
+          11280.0,
+          53.875,
+          16560.0
+        ],
+        "mlodSha256": "7f60079449db07412a1a4f70cdd2b97345e23e6e571964c16aa85ffb0dce19ad",
+        "storedDayzXYZ": [
+          11280.0,
+          53.875,
+          16560.0
+        ],
+        "wrpId": 33849495
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0172_0118.p3d": {
+        "dayzXYZ": [
+          11376.0,
+          50.775001525878906,
+          16560.0
+        ],
+        "mlodSha256": "4aac355f4e857b7167525fbadefcb01438dbfdc5cabe6c531d641d587ca55ec8",
+        "storedDayzXYZ": [
+          11376.0,
+          50.775001525878906,
+          16560.0
+        ],
+        "wrpId": 33849496
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0172_0119.p3d": {
+        "dayzXYZ": [
+          11472.0,
+          45.891998291015625,
+          16560.0
+        ],
+        "mlodSha256": "ca17974e657ed4861f6c92d5aef70df1afdcdebf0cea0541157eff064890bcc7",
+        "storedDayzXYZ": [
+          11472.0,
+          45.891998291015625,
+          16560.0
+        ],
+        "wrpId": 33849497
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0173_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          50.7239990234375,
+          16656.0
+        ],
+        "mlodSha256": "4b33139378f46df798cf76437853c6c8c103744ec36a9c8e5d5b246da6983bcb",
+        "storedDayzXYZ": [
+          10512.0,
+          50.7239990234375,
+          16656.0
+        ],
+        "wrpId": 33849491
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0173_0110.p3d": {
+        "dayzXYZ": [
+          10608.0,
+          52.31999969482422,
+          16656.0
+        ],
+        "mlodSha256": "a78de923a4b8df628cb488a4eddcb42af5004b2f0aafbd37ad1fb83249fa8c47",
+        "storedDayzXYZ": [
+          10608.0,
+          52.31999969482422,
+          16656.0
+        ],
+        "wrpId": 33849498
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0173_0116.p3d": {
+        "dayzXYZ": [
+          11184.0,
+          54.81800079345703,
+          16656.0
+        ],
+        "mlodSha256": "5bc280c4935f0a46c7e440dd310d176229131cdc984b98107bf224334007a76a",
+        "storedDayzXYZ": [
+          11184.0,
+          54.81800079345703,
+          16656.0
+        ],
+        "wrpId": 33849499
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0173_0117.p3d": {
+        "dayzXYZ": [
+          11280.0,
+          53.15599822998047,
+          16656.0
+        ],
+        "mlodSha256": "c55e04f3f5dcb056b5488bc0f2d93eacb75c77bccf8e698478046c7270b9b9fd",
+        "storedDayzXYZ": [
+          11280.0,
+          53.15599822998047,
+          16656.0
+        ],
+        "wrpId": 33849500
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0174_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          52.64799880981445,
+          16752.0
+        ],
+        "mlodSha256": "5e84d26e764f4f73eb2851a75efa0cd91e257d220254bd959ab643a212117ddc",
+        "storedDayzXYZ": [
+          10512.0,
+          52.64799880981445,
+          16752.0
+        ],
+        "wrpId": 33849492
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0174_0110.p3d": {
+        "dayzXYZ": [
+          10608.0,
+          51.65599822998047,
+          16752.0
+        ],
+        "mlodSha256": "9e37fd8576bfe1878e53fe9e4c6a905ac35e82e85290b48faf0c4f638f6b9d66",
+        "storedDayzXYZ": [
+          10608.0,
+          51.65599822998047,
+          16752.0
+        ],
+        "wrpId": 33849501
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0174_0111.p3d": {
+        "dayzXYZ": [
+          10704.0,
+          53.500999450683594,
+          16752.0
+        ],
+        "mlodSha256": "1a564a15ba5dd3c6c2e4012af5db0da4dc66c67f432d870c84ec39199a91b9e1",
+        "storedDayzXYZ": [
+          10704.0,
+          53.500999450683594,
+          16752.0
+        ],
+        "wrpId": 33849502
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0174_0115.p3d": {
+        "dayzXYZ": [
+          11088.0,
+          52.612998962402344,
+          16752.0
+        ],
+        "mlodSha256": "9cea0c6441972e9986140409b5f00d0ae8c23f5d9177273f32b2d9de6bebf6cf",
+        "storedDayzXYZ": [
+          11088.0,
+          52.612998962402344,
+          16752.0
+        ],
+        "wrpId": 33849503
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0174_0116.p3d": {
+        "dayzXYZ": [
+          11184.0,
+          54.78900146484375,
+          16752.0
+        ],
+        "mlodSha256": "377eb605a5031e1cf5e574cf3e0703fb96ce84dc9ba7b057728f3bdfb4f3e9f6",
+        "storedDayzXYZ": [
+          11184.0,
+          54.78900146484375,
+          16752.0
+        ],
+        "wrpId": 33849504
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0175_0110.p3d": {
+        "dayzXYZ": [
+          10608.0,
+          52.93000030517578,
+          16848.0
+        ],
+        "mlodSha256": "b27bac46f03a4058dbabd2da8ec29b0cccd093c871eff5ff039bff140cd44190",
+        "storedDayzXYZ": [
+          10608.0,
+          52.93000030517578,
+          16848.0
+        ],
+        "wrpId": 33849505
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0175_0111.p3d": {
+        "dayzXYZ": [
+          10704.0,
+          53.91400146484375,
+          16848.0
+        ],
+        "mlodSha256": "8199278d5a35193194547c815b500cd347b9c6fdd3e42054aea295de767af6e3",
+        "storedDayzXYZ": [
+          10704.0,
+          53.91400146484375,
+          16848.0
+        ],
+        "wrpId": 33849506
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0175_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          51.11600112915039,
+          16848.0
+        ],
+        "mlodSha256": "9e8e0fd785d11ac243814d064ef17f9c78b171164eadecad7eed273af0cda5fa",
+        "storedDayzXYZ": [
+          10800.0,
+          51.11600112915039,
+          16848.0
+        ],
+        "wrpId": 33849507
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0175_0114.p3d": {
+        "dayzXYZ": [
+          10992.0,
+          52.50899887084961,
+          16848.0
+        ],
+        "mlodSha256": "60f5cf9ecfc35c2e54c4f0eeaf904c3c1a71b3417a90e1ab95ac2d62ffbf1f7a",
+        "storedDayzXYZ": [
+          10992.0,
+          52.50899887084961,
+          16848.0
+        ],
+        "wrpId": 33849508
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0175_0115.p3d": {
+        "dayzXYZ": [
+          11088.0,
+          52.67599868774414,
+          16848.0
+        ],
+        "mlodSha256": "e08e5e69605daf03a2d9393d42cbceb312408a4f23cf76cc35ab9b988869fcae",
+        "storedDayzXYZ": [
+          11088.0,
+          52.67599868774414,
+          16848.0
+        ],
+        "wrpId": 33849509
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0111.p3d": {
+        "dayzXYZ": [
+          10704.0,
+          52.650001525878906,
+          16944.0
+        ],
+        "mlodSha256": "20f338c0b7b901bba8bff92d0d3893cc476acfb4f03ce63cc227e0f84446a374",
+        "storedDayzXYZ": [
+          10704.0,
+          52.650001525878906,
+          16944.0
+        ],
+        "wrpId": 33849510
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "mlodSha256": "70c5892729a64b4122b1136db559d0937e4d9c80b36dc999c9b3aa4001f4acdf",
+        "storedDayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "wrpId": 33849511
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "mlodSha256": "af780b6d5701a71dda1398a9861c5db5325433b9e6db02637bc87e26657e9ee0",
+        "storedDayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "wrpId": 33849512
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0114.p3d": {
+        "dayzXYZ": [
+          10992.0,
+          53.01900100708008,
+          16944.0
+        ],
+        "mlodSha256": "94c20c94bc9c066b10f5c74392ac9f0092e482cef9c7d777c73d148fd0faee7a",
+        "storedDayzXYZ": [
+          10992.0,
+          53.01900100708008,
+          16944.0
+        ],
+        "wrpId": 33849513
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "mlodSha256": "c0c7e4bfaa6ea3ef346b83c579bc2d6ddb98995ecd8733a2441e06b71877d26e",
+        "storedDayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "wrpId": 33849514
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          54.34299850463867,
+          17040.0
+        ],
+        "mlodSha256": "4c8d2d02c5678596e44880adf7a0d096530a30eb492434ad59ba9ec075b1f875",
+        "storedDayzXYZ": [
+          10896.0,
+          54.34299850463867,
+          17040.0
+        ],
+        "wrpId": 33849515
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0178_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          53.64400100708008,
+          17136.0
+        ],
+        "mlodSha256": "780ce0934b01109f83bb190357ba23ff8d07cc676334a68c0527b7eb782e8dff",
+        "storedDayzXYZ": [
+          10896.0,
+          53.64400100708008,
+          17136.0
+        ],
+        "wrpId": 33849516
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0178_0114.p3d": {
+        "dayzXYZ": [
+          10992.0,
+          54.124000549316406,
+          17136.0
+        ],
+        "mlodSha256": "58fd69f11347120286b68c26eccf752a8094c177067b3bbed84eafe758f0e5f1",
+        "storedDayzXYZ": [
+          10992.0,
+          54.124000549316406,
+          17136.0
+        ],
+        "wrpId": 33849517
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0179_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          54.54999923706055,
+          17232.0
+        ],
+        "mlodSha256": "b7cc9563cbb82485718064d3766a84142df2d19962c15279fa1c6492a68e9002",
+        "storedDayzXYZ": [
+          10896.0,
+          54.54999923706055,
+          17232.0
+        ],
+        "wrpId": 33849518
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0179_0114.p3d": {
+        "dayzXYZ": [
+          10992.0,
+          55.150001525878906,
+          17232.0
+        ],
+        "mlodSha256": "a3c1fef8392596911c1bd4027571d9ca53c200c4350a02eca4f1869461c8580e",
+        "storedDayzXYZ": [
+          10992.0,
+          55.150001525878906,
+          17232.0
+        ],
+        "wrpId": 33849519
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0179_0115.p3d": {
+        "dayzXYZ": [
+          11088.0,
+          56.09299850463867,
+          17232.0
+        ],
+        "mlodSha256": "3974109db2af8f64b690122763af45e37029c4387f7b2eef7fcb7939ca726a03",
+        "storedDayzXYZ": [
+          11088.0,
+          56.09299850463867,
+          17232.0
+        ],
+        "wrpId": 33849520
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0180_0114.p3d": {
+        "dayzXYZ": [
+          10992.0,
+          52.582000732421875,
+          17328.0
+        ],
+        "mlodSha256": "5cf6fcf7632a14c00c654ee6991a0bc26fd7907a00a0d7e0e0423f6d6d5513ae",
+        "storedDayzXYZ": [
+          10992.0,
+          52.582000732421875,
+          17328.0
+        ],
+        "wrpId": 33849525
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0180_0115.p3d": {
+        "dayzXYZ": [
+          11088.0,
+          54.323001861572266,
+          17328.0
+        ],
+        "mlodSha256": "8c4c0790f219023387a7855c4e77dde04acfac43d6429b2fa0402572afc1dc20",
+        "storedDayzXYZ": [
+          11088.0,
+          54.323001861572266,
+          17328.0
+        ],
+        "wrpId": 33849526
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0180_0116.p3d": {
+        "dayzXYZ": [
+          11184.0,
+          54.457000732421875,
+          17328.0
+        ],
+        "mlodSha256": "7d9f354225a0d8c5d6dcbe386120624518fe6d9cfd45981878795d6ea085e88e",
+        "storedDayzXYZ": [
+          11184.0,
+          54.457000732421875,
+          17328.0
+        ],
+        "wrpId": 33849527
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0181_0115.p3d": {
+        "dayzXYZ": [
+          11088.0,
+          53.957000732421875,
+          17424.0
+        ],
+        "mlodSha256": "64d83a869c4d08f86eba634a2c64b3ba265319143df35166e476df1704fc6678",
+        "storedDayzXYZ": [
+          11088.0,
+          53.957000732421875,
+          17424.0
+        ],
+        "wrpId": 33849528
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0181_0116.p3d": {
+        "dayzXYZ": [
+          11184.0,
+          55.097999572753906,
+          17424.0
+        ],
+        "mlodSha256": "76311240952d91142956ea9a8c050d81fbcc3ceb079bcdd0453e9120f7c8c2c1",
+        "storedDayzXYZ": [
+          11184.0,
+          55.097999572753906,
+          17424.0
+        ],
+        "wrpId": 33849529
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0181_0117.p3d": {
+        "dayzXYZ": [
+          11280.0,
+          54.70800018310547,
+          17424.0
+        ],
+        "mlodSha256": "acf70bca95e9cc6eb4173a95d612d3123e46c90658883a2645bee83503e40b51",
+        "storedDayzXYZ": [
+          11280.0,
+          54.70800018310547,
+          17424.0
+        ],
+        "wrpId": 33849530
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0182_0116.p3d": {
+        "dayzXYZ": [
+          11184.0,
+          53.79499816894531,
+          17520.0
+        ],
+        "mlodSha256": "67cd8e1f6e3e9d45b60ab3792d7f5bfd7860121e85fa74f65a45a1a9ffab4d0e",
+        "storedDayzXYZ": [
+          11184.0,
+          53.79499816894531,
+          17520.0
+        ],
+        "wrpId": 33849531
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0182_0117.p3d": {
+        "dayzXYZ": [
+          11280.0,
+          55.87699890136719,
+          17520.0
+        ],
+        "mlodSha256": "60484b506b5ff86b9213c7770e57bc9c01fb14fe53282e91fd9fad958a46fc0d",
+        "storedDayzXYZ": [
+          11280.0,
+          55.87699890136719,
+          17520.0
+        ],
+        "wrpId": 33849532
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0183_0117.p3d": {
+        "dayzXYZ": [
+          11280.0,
+          55.9640007019043,
+          17616.0
+        ],
+        "mlodSha256": "000d90ebf824738c69f58cc83249a4d5de5feb8fdb6684912e308351fc8b2bfd",
+        "storedDayzXYZ": [
+          11280.0,
+          55.9640007019043,
+          17616.0
+        ],
+        "wrpId": 33849533
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0183_0118.p3d": {
+        "dayzXYZ": [
+          11376.0,
+          56.321998596191406,
+          17616.0
+        ],
+        "mlodSha256": "1a9683e7f62db2c74b1e3a3974da8168b9c20c4b6d7cbc677ae29824d093c2cb",
+        "storedDayzXYZ": [
+          11376.0,
+          56.321998596191406,
+          17616.0
+        ],
+        "wrpId": 33849534
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0184_0117.p3d": {
+        "dayzXYZ": [
+          11280.0,
+          56.87200164794922,
+          17712.0
+        ],
+        "mlodSha256": "cf5b15d56c8ba7d9a196ad55e56a6726079a9eed257215ab7de9762a95e2beb0",
+        "storedDayzXYZ": [
+          11280.0,
+          56.87200164794922,
+          17712.0
+        ],
+        "wrpId": 33849535
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0184_0118.p3d": {
+        "dayzXYZ": [
+          11376.0,
+          56.68000030517578,
+          17712.0
+        ],
+        "mlodSha256": "604f385e0a524abf3948c83784dbdb6429597fef9169309e4f718104712f5248",
+        "storedDayzXYZ": [
+          11376.0,
+          56.68000030517578,
+          17712.0
+        ],
+        "wrpId": 33849536
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0184_0119.p3d": {
+        "dayzXYZ": [
+          11472.0,
+          57.71500015258789,
+          17712.0
+        ],
+        "mlodSha256": "4db756c19936058c682d055ad91b21f1e16c9dc85011883a9bac7a9e67099852",
+        "storedDayzXYZ": [
+          11472.0,
+          57.71500015258789,
+          17712.0
+        ],
+        "wrpId": 33849537
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0185_0118.p3d": {
+        "dayzXYZ": [
+          11376.0,
+          56.84700012207031,
+          17808.0
+        ],
+        "mlodSha256": "055fe060d6ccdb93553133fdf41998f1ca1a0e3eaa59799315ab45a888d7a3ed",
+        "storedDayzXYZ": [
+          11376.0,
+          56.84700012207031,
+          17808.0
+        ],
+        "wrpId": 33849538
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0185_0119.p3d": {
+        "dayzXYZ": [
+          11472.0,
+          57.14899826049805,
+          17808.0
+        ],
+        "mlodSha256": "addc8901c59dbad20b88c4b1558f5d9ba0b3b03597dcf82645647a774df7234b",
+        "storedDayzXYZ": [
+          11472.0,
+          57.14899826049805,
+          17808.0
+        ],
+        "wrpId": 33849539
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0185_0120.p3d": {
+        "dayzXYZ": [
+          11568.0,
+          57.7869987487793,
+          17808.0
+        ],
+        "mlodSha256": "b3f49667bdd42a44e50f0876dac60d4e81f9e1d7f52a5baaaa8840bc1be0fd90",
+        "storedDayzXYZ": [
+          11568.0,
+          57.7869987487793,
+          17808.0
+        ],
+        "wrpId": 33849541
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0186_0119.p3d": {
+        "dayzXYZ": [
+          11472.0,
+          56.71799850463867,
+          17904.0
+        ],
+        "mlodSha256": "8ebce5a007d8c9dc8514e80b037f7ab1fdebcc4c64a55107db4651308ee7e4a7",
+        "storedDayzXYZ": [
+          11472.0,
+          56.71799850463867,
+          17904.0
+        ],
+        "wrpId": 33849540
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0186_0120.p3d": {
+        "dayzXYZ": [
+          11568.0,
+          57.94200134277344,
+          17904.0
+        ],
+        "mlodSha256": "a79bf561b8cdfd6d3d7c5f7381b565d8b44d458266602fdb3499a67846819acd",
+        "storedDayzXYZ": [
+          11568.0,
+          57.94200134277344,
+          17904.0
+        ],
+        "wrpId": 33849542
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0186_0121.p3d": {
+        "dayzXYZ": [
+          11664.0,
+          53.6150016784668,
+          17904.0
+        ],
+        "mlodSha256": "9ba04cb7b79d1511ddf3422e97b8bddf504755cd64fe651d91267d409ffb6e22",
+        "storedDayzXYZ": [
+          11664.0,
+          53.6150016784668,
+          17904.0
+        ],
+        "wrpId": 33849543
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0187_0120.p3d": {
+        "dayzXYZ": [
+          11568.0,
+          55.05400085449219,
+          18000.0
+        ],
+        "mlodSha256": "12eded6135205aef0008f3180a2cf94b22906473a7044bb557555ec9065cf4ba",
+        "storedDayzXYZ": [
+          11568.0,
+          55.05400085449219,
+          18000.0
+        ],
+        "wrpId": 33849544
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0187_0121.p3d": {
+        "dayzXYZ": [
+          11664.0,
+          57.10300064086914,
+          18000.0
+        ],
+        "mlodSha256": "03420f7358525646e61f691164d66f72bb5939043c7d59d24f8b3e8458a403ab",
+        "storedDayzXYZ": [
+          11664.0,
+          57.10300064086914,
+          18000.0
+        ],
+        "wrpId": 33849545
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0187_0122.p3d": {
+        "dayzXYZ": [
+          11760.0,
+          55.930999755859375,
+          18000.0
+        ],
+        "mlodSha256": "f3bdd8f9e5a4107d660373c8e29c9f7af378828359c0e789b886a9f6297eef59",
+        "storedDayzXYZ": [
+          11760.0,
+          55.930999755859375,
+          18000.0
+        ],
+        "wrpId": 33849546
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0188_0121.p3d": {
+        "dayzXYZ": [
+          11664.0,
+          56.21200180053711,
+          18096.0
+        ],
+        "mlodSha256": "ee76257949b244ade1a13a0b0e7ac8cb4210d74d97e433d96a9d102bacd11c87",
+        "storedDayzXYZ": [
+          11664.0,
+          56.21200180053711,
+          18096.0
+        ],
+        "wrpId": 33849547
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0188_0122.p3d": {
+        "dayzXYZ": [
+          11760.0,
+          56.597999572753906,
+          18096.0
+        ],
+        "mlodSha256": "be238eba8d0177413d4c32dbfe7a8895466c9b200885c41facb0c178ab2653d0",
+        "storedDayzXYZ": [
+          11760.0,
+          56.597999572753906,
+          18096.0
+        ],
+        "wrpId": 33849548
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0189_0121.p3d": {
+        "dayzXYZ": [
+          11664.0,
+          56.553001403808594,
+          18192.0
+        ],
+        "mlodSha256": "ddd34d800e832493a7d53d05a9fdb6ba9d4e637d74fd45e7d287b8f930c7daa1",
+        "storedDayzXYZ": [
+          11664.0,
+          56.553001403808594,
+          18192.0
+        ],
+        "wrpId": 33849549
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0189_0122.p3d": {
+        "dayzXYZ": [
+          11760.0,
+          56.59199905395508,
+          18192.0
+        ],
+        "mlodSha256": "61ed295a382e51f514d671300bc134fecf873d2382ad33a33b8491e9addbafdd",
+        "storedDayzXYZ": [
+          11760.0,
+          56.59199905395508,
+          18192.0
+        ],
+        "wrpId": 33849550
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0189_0123.p3d": {
+        "dayzXYZ": [
+          11856.0,
+          56.86600112915039,
+          18192.0
+        ],
+        "mlodSha256": "515657dad880fcf128e80db8c02c6c91cbeef21cbb0cbc02e6a606e8ce0e80a9",
+        "storedDayzXYZ": [
+          11856.0,
+          56.86600112915039,
+          18192.0
+        ],
+        "wrpId": 33849551
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0190_0122.p3d": {
+        "dayzXYZ": [
+          11760.0,
+          56.40399932861328,
+          18288.0
+        ],
+        "mlodSha256": "d03161e4c5f1c4c2e6a516c3091613e09c524febb7eb080060a68667112afe01",
+        "storedDayzXYZ": [
+          11760.0,
+          56.40399932861328,
+          18288.0
+        ],
+        "wrpId": 33849552
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0190_0123.p3d": {
+        "dayzXYZ": [
+          11856.0,
+          56.858001708984375,
+          18288.0
+        ],
+        "mlodSha256": "024624fdc3ddceb1804ac139a9108d40edb29d50c2f6ca004c26869ad05080f9",
+        "storedDayzXYZ": [
+          11856.0,
+          56.858001708984375,
+          18288.0
+        ],
+        "wrpId": 33849553
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0190_0124.p3d": {
+        "dayzXYZ": [
+          11952.0,
+          57.36899948120117,
+          18288.0
+        ],
+        "mlodSha256": "25e0bd315d9534300d5b18328561ce4f47c86955f2b9f0bbbc8caf35ad83fcdd",
+        "storedDayzXYZ": [
+          11952.0,
+          57.36899948120117,
+          18288.0
+        ],
+        "wrpId": 33849554
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0191_0123.p3d": {
+        "dayzXYZ": [
+          11856.0,
+          54.915000915527344,
+          18384.0
+        ],
+        "mlodSha256": "55fb28c364231e0b646e5201bb19ab0004712da4873255a35c3844bfd2dc09ff",
+        "storedDayzXYZ": [
+          11856.0,
+          54.915000915527344,
+          18384.0
+        ],
+        "wrpId": 33849555
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0191_0124.p3d": {
+        "dayzXYZ": [
+          11952.0,
+          56.23199844360352,
+          18384.0
+        ],
+        "mlodSha256": "30f601b965449db4ec40e96c807ca5364e18c3e5e11ce61002653cd89feeab2c",
+        "storedDayzXYZ": [
+          11952.0,
+          56.231998443603516,
+          18384.0
+        ],
+        "wrpId": 33849556
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0191_0125.p3d": {
+        "dayzXYZ": [
+          12048.0,
+          53.0369987487793,
+          18384.0
+        ],
+        "mlodSha256": "0e1978401ca27f292bfbfbdfe54ae7aafd41b1fae00dc085ab39c385d938e184",
+        "storedDayzXYZ": [
+          12048.0,
+          53.0369987487793,
+          18384.0
+        ],
+        "wrpId": 33849557
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0192_0124.p3d": {
+        "dayzXYZ": [
+          11952.0,
+          55.125,
+          18480.0
+        ],
+        "mlodSha256": "ddadce874052ac3f673be405f004a0eda6c2ae75ad14d167096e760ba6d12f16",
+        "storedDayzXYZ": [
+          11952.0,
+          55.125,
+          18480.0
+        ],
+        "wrpId": 33849558
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0192_0125.p3d": {
+        "dayzXYZ": [
+          12048.0,
+          56.90800094604492,
+          18480.0
+        ],
+        "mlodSha256": "74928cfdf4616970ec670cfb201ba9fe3402783330b4d373de0ba259aad0444c",
+        "storedDayzXYZ": [
+          12048.0,
+          56.90800094604492,
+          18480.0
+        ],
+        "wrpId": 33849559
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0192_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          53.145999908447266,
+          18480.0
+        ],
+        "mlodSha256": "5f2b52a0e63c4576edb3886d1ebae158b86b7251bec1e91f21fd34d004f7273a",
+        "storedDayzXYZ": [
+          12144.0,
+          53.145999908447266,
+          18480.0
+        ],
+        "wrpId": 33849560
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0193_0125.p3d": {
+        "dayzXYZ": [
+          12048.0,
+          54.665000915527344,
+          18576.0
+        ],
+        "mlodSha256": "36a8ec66852966677c9f8f0b9a767823e32905f938e0f37fbceed5d2b3aef9c5",
+        "storedDayzXYZ": [
+          12048.0,
+          54.665000915527344,
+          18576.0
+        ],
+        "wrpId": 33849561
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0193_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          56.89699935913086,
+          18576.0
+        ],
+        "mlodSha256": "106e5854c6e9d023e76c3eb055412ef02a02357bf634578f4333ea6953e83b60",
+        "storedDayzXYZ": [
+          12144.0,
+          56.89699935913086,
+          18576.0
+        ],
+        "wrpId": 33849586
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0193_0127.p3d": {
+        "dayzXYZ": [
+          12240.0,
+          53.28499984741211,
+          18576.0
+        ],
+        "mlodSha256": "17b1ee2103cb169747a39f1a1ab1ec6a54eee81004da369b1c66a656f32be602",
+        "storedDayzXYZ": [
+          12240.0,
+          53.28499984741211,
+          18576.0
+        ],
+        "wrpId": 33849562
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0193_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          52.349998474121094,
+          18576.0
+        ],
+        "mlodSha256": "a9ecc06ce8b5a11124fda8d5de26b47220d0d682d643f73dcbc5a5389594117f",
+        "storedDayzXYZ": [
+          12432.0,
+          52.349998474121094,
+          18576.0
+        ],
+        "wrpId": 33849563
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0194_0125.p3d": {
+        "dayzXYZ": [
+          12048.0,
+          54.25400161743164,
+          18672.0
+        ],
+        "mlodSha256": "5fc40c5dc5fe82be68ab81442f7ba98ee10c96053726b8fe335fc05088faa5a7",
+        "storedDayzXYZ": [
+          12048.0,
+          54.25400161743164,
+          18672.0
+        ],
+        "wrpId": 33849564
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0194_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          53.47700119018555,
+          18672.0
+        ],
+        "mlodSha256": "8c470009cda5eaf8cd2f6e99d22b0df11d5bd782c9a8473e1e4dfbb8403c65e0",
+        "storedDayzXYZ": [
+          12144.0,
+          53.47700119018555,
+          18672.0
+        ],
+        "wrpId": 33849587
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0194_0127.p3d": {
+        "dayzXYZ": [
+          12240.0,
+          54.67100143432617,
+          18672.0
+        ],
+        "mlodSha256": "e1826e8d81a2785d59ede91fe0b5855dcc22246dd09124df26273374c1c0270a",
+        "storedDayzXYZ": [
+          12240.0,
+          54.67100143432617,
+          18672.0
+        ],
+        "wrpId": 33849588
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0194_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          53.02000045776367,
+          18672.0
+        ],
+        "mlodSha256": "e3dcd85c3ea84739423794bf49d05524e73302215c4e327feb8f78437eb28b62",
+        "storedDayzXYZ": [
+          12336.0,
+          53.02000045776367,
+          18672.0
+        ],
+        "wrpId": 33849565
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0194_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          53.28799819946289,
+          18672.0
+        ],
+        "mlodSha256": "8c8dc0c40a8ea4df97148d08128773daf5d80d984757f7071e0e35ebc0e3b425",
+        "storedDayzXYZ": [
+          12432.0,
+          53.28799819946289,
+          18672.0
+        ],
+        "wrpId": 33849566
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0195_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          55.28400039672851,
+          18768.0
+        ],
+        "mlodSha256": "a8698b65542744d7b339dff25f117e1858b612d5aef7ff98473e2f02aa7a6ff3",
+        "storedDayzXYZ": [
+          12144.0,
+          55.284000396728516,
+          18768.0
+        ],
+        "wrpId": 33849589
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0195_0127.p3d": {
+        "dayzXYZ": [
+          12240.0,
+          54.099998474121094,
+          18768.0
+        ],
+        "mlodSha256": "fb5eb5a067d49cd870ae899dabb0ac0067109f71adb8bc1881325d68d4d21cb4",
+        "storedDayzXYZ": [
+          12240.0,
+          54.099998474121094,
+          18768.0
+        ],
+        "wrpId": 33849590
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0195_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          56.93899917602539,
+          18768.0
+        ],
+        "mlodSha256": "e224bd5285c4124ffb824eb5495b1a5ba55372b063648241dd083b7ba247e758",
+        "storedDayzXYZ": [
+          12336.0,
+          56.93899917602539,
+          18768.0
+        ],
+        "wrpId": 33849591
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0196_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          55.00699996948242,
+          18864.0
+        ],
+        "mlodSha256": "3ede2de91729512cd5a74c60831ed03c79b19fd346c5f2df2baf043b5239fd1c",
+        "storedDayzXYZ": [
+          12144.0,
+          55.00699996948242,
+          18864.0
+        ],
+        "wrpId": 33849567
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0196_0127.p3d": {
+        "dayzXYZ": [
+          12240.0,
+          55.14400100708008,
+          18864.0
+        ],
+        "mlodSha256": "fd2ef66e07abdf3402d665f471f087e797306203d0f3893d0cd26fd4f7dccb13",
+        "storedDayzXYZ": [
+          12240.0,
+          55.14400100708008,
+          18864.0
+        ],
+        "wrpId": 33849568
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0196_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          56.22600173950195,
+          18864.0
+        ],
+        "mlodSha256": "f8664d992386d149cd059701cb921263a94dcc9f0d540a41ae5010f9095d252c",
+        "storedDayzXYZ": [
+          12336.0,
+          56.22600173950195,
+          18864.0
+        ],
+        "wrpId": 33849569
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0196_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          55.57600021362305,
+          18864.0
+        ],
+        "mlodSha256": "39d2e657521830d2af939336b0b03b0e3c75f22a5e3afd3159f444adbff2c4e6",
+        "storedDayzXYZ": [
+          12432.0,
+          55.57600021362305,
+          18864.0
+        ],
+        "wrpId": 33849570
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0197_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          54.34299850463867,
+          18960.0
+        ],
+        "mlodSha256": "4ab022ed65743202381717e729ae4152b6bd552014c52c643db568f954824bc4",
+        "storedDayzXYZ": [
+          12144.0,
+          54.34299850463867,
+          18960.0
+        ],
+        "wrpId": 33849571
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0197_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          53.051998138427734,
+          18960.0
+        ],
+        "mlodSha256": "9e1b93c3c11cbcfd85466827e234a1aa430c1b27aae7e20e0ca231b586fe70b2",
+        "storedDayzXYZ": [
+          12336.0,
+          53.051998138427734,
+          18960.0
+        ],
+        "wrpId": 33849572
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0197_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          54.82500076293945,
+          18960.0
+        ],
+        "mlodSha256": "e8d14431ef093b997e35be025a34c2ad5021f22e4717fa34f0b2ed3f6eaf0ded",
+        "storedDayzXYZ": [
+          12432.0,
+          54.82500076293945,
+          18960.0
+        ],
+        "wrpId": 33849573
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0198_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          54.292999267578125,
+          19056.0
+        ],
+        "mlodSha256": "de96952573518f01be64a28a1bfe8808fee61a98939844ebe2fe4f7108186ccb",
+        "storedDayzXYZ": [
+          12144.0,
+          54.292999267578125,
+          19056.0
+        ],
+        "wrpId": 33849574
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0198_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          54.61800003051758,
+          19056.0
+        ],
+        "mlodSha256": "17e2178952d044da9a1fadd0e5f507bf045d106e55543ae6a590c2e2e6ecfe35",
+        "storedDayzXYZ": [
+          12432.0,
+          54.61800003051758,
+          19056.0
+        ],
+        "wrpId": 33849575
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0199_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          54.38899993896485,
+          19152.0
+        ],
+        "mlodSha256": "b9a1d4c183d4d778d622e439d0f19ab03e90a1e5f58eabcc7850f692de13252a",
+        "storedDayzXYZ": [
+          12144.0,
+          54.388999938964844,
+          19152.0
+        ],
+        "wrpId": 33849576
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0151_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          34.4370002746582,
+          14544.0
+        ],
+        "mlodSha256": "49c18cd1cc468fe17736ef2b617ad57594d4889ac967179999f6c38c358bcf7c",
+        "storedDayzXYZ": [
+          8688.0,
+          34.4370002746582,
+          14544.0
+        ],
+        "wrpId": 33849294
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0152_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          33.959999084472656,
+          14640.0
+        ],
+        "mlodSha256": "fc4c4b98ce258501c14721c2cb7670c6c0ecd112c614d4d3594c12b20f76325a",
+        "storedDayzXYZ": [
+          8688.0,
+          33.959999084472656,
+          14640.0
+        ],
+        "wrpId": 33849295
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0152_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          36.95899963378906,
+          14640.0
+        ],
+        "mlodSha256": "8a617d9c623af66f9db0d39a7b86c4ee8f043ecc8ff2169b5af4f6228048dd60",
+        "storedDayzXYZ": [
+          8784.0,
+          36.95899963378906,
+          14640.0
+        ],
+        "wrpId": 33849296
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0153_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          38.54499816894531,
+          14736.0
+        ],
+        "mlodSha256": "f710a0dc5e756494175e92582872497e8ba7badf0c3e18717c164e87269451cb",
+        "storedDayzXYZ": [
+          8784.0,
+          38.54499816894531,
+          14736.0
+        ],
+        "wrpId": 33849297
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0153_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          38.19900131225586,
+          14736.0
+        ],
+        "mlodSha256": "598ea477e1d266d0b4416e439373f521714fdce0dff5abffd1f04c1e30da2e5d",
+        "storedDayzXYZ": [
+          8880.0,
+          38.19900131225586,
+          14736.0
+        ],
+        "wrpId": 33849298
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0153_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.124000549316406,
+          14736.0
+        ],
+        "mlodSha256": "899e96a8bb9d0f371e417c8a4e651f4244e46880d6b4d837e5330a76f52945e3",
+        "storedDayzXYZ": [
+          9168.0,
+          45.124000549316406,
+          14736.0
+        ],
+        "wrpId": 33849299
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          45.0629997253418,
+          14832.0
+        ],
+        "mlodSha256": "cdaeda293cf44330542325ac1fc8bd3ab59ad121b7f121369cf8d7d9522771ef",
+        "storedDayzXYZ": [
+          8784.0,
+          45.0629997253418,
+          14832.0
+        ],
+        "wrpId": 33849300
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          42.529998779296875,
+          14832.0
+        ],
+        "mlodSha256": "28e92c1eac06dd360982aa63de7e9b2a0efb21284d585431424720313d711ff1",
+        "storedDayzXYZ": [
+          8880.0,
+          42.529998779296875,
+          14832.0
+        ],
+        "wrpId": 33849301
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          43.444000244140625,
+          14832.0
+        ],
+        "mlodSha256": "68baee960990953e44c161a9d54f6095eaf827e87489d93108d7a14f65622bbc",
+        "storedDayzXYZ": [
+          8976.0,
+          43.444000244140625,
+          14832.0
+        ],
+        "wrpId": 33849302
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          41.26100158691406,
+          14832.0
+        ],
+        "mlodSha256": "c3d9314e8d5ef7f7f823226f846b00fc4eec9810f0a4bde96eb70ec6cea8f063",
+        "storedDayzXYZ": [
+          9072.0,
+          41.26100158691406,
+          14832.0
+        ],
+        "wrpId": 33849303
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          40.34000015258789,
+          14832.0
+        ],
+        "mlodSha256": "01c336eb050bcc32bdf36235a20ac201b4369c77ff18df2ae5009ed807f84283",
+        "storedDayzXYZ": [
+          9168.0,
+          40.34000015258789,
+          14832.0
+        ],
+        "wrpId": 33849304
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.869998931884766,
+          14832.0
+        ],
+        "mlodSha256": "2ee3d4e030c0d17623abd1aa5351c870119b656377de6383aeef6f81b2877f28",
+        "storedDayzXYZ": [
+          9264.0,
+          40.869998931884766,
+          14832.0
+        ],
+        "wrpId": 33849305
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          42.87799835205078,
+          14832.0
+        ],
+        "mlodSha256": "1df1d3a3fa01327f3c551766784234db2d3c402619cd573e9633ff716bddeef7",
+        "storedDayzXYZ": [
+          9360.0,
+          42.87799835205078,
+          14832.0
+        ],
+        "wrpId": 33849306
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0154_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          37.87699890136719,
+          14832.0
+        ],
+        "mlodSha256": "17a124063136ff9892940160cf6b8f5185c413d190eebc16b53518300803632b",
+        "storedDayzXYZ": [
+          9552.0,
+          37.87699890136719,
+          14832.0
+        ],
+        "wrpId": 33849307
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          49.38199996948242,
+          14928.0
+        ],
+        "mlodSha256": "98e6cb2e1cb9d26c18b049c0d36efd51e1b0c96e7cdd23c8e8c6789eafe42796",
+        "storedDayzXYZ": [
+          8688.0,
+          49.38199996948242,
+          14928.0
+        ],
+        "wrpId": 33849308
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          46.56399917602539,
+          14928.0
+        ],
+        "mlodSha256": "4ed59f0add692ec9265b664368086f41a3f2fb99d66117452cddb3887ae61ef1",
+        "storedDayzXYZ": [
+          8784.0,
+          46.56399917602539,
+          14928.0
+        ],
+        "wrpId": 33849309
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          44.43000030517578,
+          14928.0
+        ],
+        "mlodSha256": "811fb7eaad1689328e37c6af46f194d1265d58cbccc7e59ce3e76892bbd17780",
+        "storedDayzXYZ": [
+          8976.0,
+          44.43000030517578,
+          14928.0
+        ],
+        "wrpId": 33849310
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          44.016998291015625,
+          14928.0
+        ],
+        "mlodSha256": "6b57c21ec783d52338cf08801c534e86b9b1011c492324f552a3b442a8c1b698",
+        "storedDayzXYZ": [
+          9072.0,
+          44.016998291015625,
+          14928.0
+        ],
+        "wrpId": 33849311
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          42.54800033569336,
+          14928.0
+        ],
+        "mlodSha256": "629bbad7f06980b85cd4b9dc6f6ddfdd4be8df6d61f71fec88910f6db0db3264",
+        "storedDayzXYZ": [
+          9360.0,
+          42.54800033569336,
+          14928.0
+        ],
+        "wrpId": 33849312
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          39.59199905395508,
+          14928.0
+        ],
+        "mlodSha256": "c62e2bf30c028b12962b6d7a4401790877d9eb750915bce1a50439d4a9022b76",
+        "storedDayzXYZ": [
+          9456.0,
+          39.59199905395508,
+          14928.0
+        ],
+        "wrpId": 33849313
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0155_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          40.87099838256836,
+          14928.0
+        ],
+        "mlodSha256": "ad5db4f7e7a6d0643db7e97cbf3034d2ee1589a47d5f99a9f08f979b99fbe0e3",
+        "storedDayzXYZ": [
+          9552.0,
+          40.87099838256836,
+          14928.0
+        ],
+        "wrpId": 33849314
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0156_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          48.025001525878906,
+          15024.0
+        ],
+        "mlodSha256": "30d8d31e201674a372731cc23d722e518b0d122b29c78b9d8c14a8964f14fdbe",
+        "storedDayzXYZ": [
+          8688.0,
+          48.025001525878906,
+          15024.0
+        ],
+        "wrpId": 33849315
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0156_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          44.862998962402344,
+          15024.0
+        ],
+        "mlodSha256": "cfbd2ac101cf0ed173442432d64c3a88bac2ad8220367b3f0448080e69a7ebca",
+        "storedDayzXYZ": [
+          9072.0,
+          44.862998962402344,
+          15024.0
+        ],
+        "wrpId": 33849316
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0156_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          44.91899871826172,
+          15024.0
+        ],
+        "mlodSha256": "98983a8a731ecc61bf6aa43084ec158533fab83684c19c55fd1adafa645bc009",
+        "storedDayzXYZ": [
+          9168.0,
+          44.91899871826172,
+          15024.0
+        ],
+        "wrpId": 33849317
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0156_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          42.319000244140625,
+          15024.0
+        ],
+        "mlodSha256": "d5b18e0e2e6db0396435a7d9e21c6f9ef47a5f80ff8e563c14b732ab6a3dfe6b",
+        "storedDayzXYZ": [
+          9456.0,
+          42.319000244140625,
+          15024.0
+        ],
+        "wrpId": 33849318
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0156_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          37.96599960327149,
+          15024.0
+        ],
+        "mlodSha256": "2c5f8d12b618e15c9698390b95e4f3b7273aac22285d8216e3c29aa7f7fa7ce9",
+        "storedDayzXYZ": [
+          9552.0,
+          37.965999603271484,
+          15024.0
+        ],
+        "wrpId": 33849319
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0157_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.53300094604492,
+          15120.0
+        ],
+        "mlodSha256": "842fe5ab5aa36924a3310236f05bbb4b03b603698120debe75bd43ddba90a6bf",
+        "storedDayzXYZ": [
+          9168.0,
+          45.53300094604492,
+          15120.0
+        ],
+        "wrpId": 33849320
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0157_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.79199981689453,
+          15120.0
+        ],
+        "mlodSha256": "f0baa9d4141311f840cb5e542e84080f5edce1676dbdf0ee6250674cfdb5e41f",
+        "storedDayzXYZ": [
+          9264.0,
+          45.79199981689453,
+          15120.0
+        ],
+        "wrpId": 33849321
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0158_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.676998138427734,
+          15216.0
+        ],
+        "mlodSha256": "f0160970506e459e9d82b1aff0b47c4702ba095a4794ff863277a699382208d3",
+        "storedDayzXYZ": [
+          9264.0,
+          45.676998138427734,
+          15216.0
+        ],
+        "wrpId": 33849322
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0158_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          44.358001708984375,
+          15216.0
+        ],
+        "mlodSha256": "ce8192feb5421a2d0737cc69610eddf3e57b77feae0a056442a8057ebacdec53",
+        "storedDayzXYZ": [
+          9360.0,
+          44.358001708984375,
+          15216.0
+        ],
+        "wrpId": 33849323
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0159_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          43.93899917602539,
+          15312.0
+        ],
+        "mlodSha256": "7dd8b8f51485b5fab695665314e39caacc47c6e3fde3cb604f9eb1e1883cab19",
+        "storedDayzXYZ": [
+          9360.0,
+          43.93899917602539,
+          15312.0
+        ],
+        "wrpId": 33849324
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0159_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          43.887001037597656,
+          15312.0
+        ],
+        "mlodSha256": "1f8843f78058545bfd030bc21054356cff552cb6eb861df71917cc4d80b466ac",
+        "storedDayzXYZ": [
+          9456.0,
+          43.887001037597656,
+          15312.0
+        ],
+        "wrpId": 33849325
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0160_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          44.79999923706055,
+          15408.0
+        ],
+        "mlodSha256": "b71dee77b640d634b7df701a54ec489e8010d88435399560bff4aa87e37ad3a2",
+        "storedDayzXYZ": [
+          9456.0,
+          44.79999923706055,
+          15408.0
+        ],
+        "wrpId": 33849398
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0160_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          45.15399932861328,
+          15408.0
+        ],
+        "mlodSha256": "cd1996d51569d7b915ce483ae5ebe7821b844de2827684ca8aabc5ce6855719a",
+        "storedDayzXYZ": [
+          9552.0,
+          45.15399932861328,
+          15408.0
+        ],
+        "wrpId": 33849399
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0160_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          44.61800003051758,
+          15408.0
+        ],
+        "mlodSha256": "aeec46133bacdd8942fdd6c69e972945ac621d645bdac121013119abe2c7f3ad",
+        "storedDayzXYZ": [
+          10224.0,
+          44.61800003051758,
+          15408.0
+        ],
+        "wrpId": 33849453
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0160_0107.p3d": {
+        "dayzXYZ": [
+          10320.0,
+          45.0989990234375,
+          15408.0
+        ],
+        "mlodSha256": "17485aed2e49e83f6ffd51d445532ea08265c7f34bfb5b7a1e5d76a49df70161",
+        "storedDayzXYZ": [
+          10320.0,
+          45.0989990234375,
+          15408.0
+        ],
+        "wrpId": 33849454
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0160_0108.p3d": {
+        "dayzXYZ": [
+          10416.0,
+          46.18000030517578,
+          15408.0
+        ],
+        "mlodSha256": "3897c72b3cc1f5b572181a904a7e689c5f422b7157bed54d846909c4c51d1f76",
+        "storedDayzXYZ": [
+          10416.0,
+          46.18000030517578,
+          15408.0
+        ],
+        "wrpId": 33849455
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0160_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          46.73099899291992,
+          15408.0
+        ],
+        "mlodSha256": "f7eda04fd142a4ccbb2a68c7d8a226446b585dfdde0158cff27acafd7de23510",
+        "storedDayzXYZ": [
+          10512.0,
+          46.73099899291992,
+          15408.0
+        ],
+        "wrpId": 33849456
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0161_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          44.32099914550781,
+          15504.0
+        ],
+        "mlodSha256": "ab8f0e3f29f5148d75b8f49c88f3579a19a20b192994f51066ef8a5a6dc34e71",
+        "storedDayzXYZ": [
+          9552.0,
+          44.32099914550781,
+          15504.0
+        ],
+        "wrpId": 33849400
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0161_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          35.915000915527344,
+          15504.0
+        ],
+        "mlodSha256": "de10e0687b63483e87fa8f87f204db17fc4a7d8885057e1491076ba9dbfc760e",
+        "storedDayzXYZ": [
+          10512.0,
+          35.915000915527344,
+          15504.0
+        ],
+        "wrpId": 33849457
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          45.542999267578125,
+          15600.0
+        ],
+        "mlodSha256": "30301264187bb7c5ad18cc5f8e8ca467a82def7cfe1fadf944380fbba767e908",
+        "storedDayzXYZ": [
+          9552.0,
+          45.542999267578125,
+          15600.0
+        ],
+        "wrpId": 33849401
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "mlodSha256": "7ec6fee8bda6db1ecfefb5c632027e398362bc74c3d96b877b472cf68dbedc7f",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849458
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0163_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          45.69499969482422,
+          15696.0
+        ],
+        "mlodSha256": "359e42959d869e9735f41394cf580f8777b3c05467ac790de56bd2909780f22c",
+        "storedDayzXYZ": [
+          9648.0,
+          45.69499969482422,
+          15696.0
+        ],
+        "wrpId": 33849459
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0163_0101.p3d": {
+        "dayzXYZ": [
+          9744.0,
+          44.599998474121094,
+          15696.0
+        ],
+        "mlodSha256": "b10c09926a7ed883e17aad9901210aa6e5be31be92744237de3f021d559f5351",
+        "storedDayzXYZ": [
+          9744.0,
+          44.599998474121094,
+          15696.0
+        ],
+        "wrpId": 33849460
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0164_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          49.63899993896485,
+          15792.0
+        ],
+        "mlodSha256": "3a2884a4b1bca9a0ff0f83bd99c84e1251575053e4ae4c96342dbe3059a80e06",
+        "storedDayzXYZ": [
+          9552.0,
+          49.638999938964844,
+          15792.0
+        ],
+        "wrpId": 33849402
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0164_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          47.38600158691406,
+          15792.0
+        ],
+        "mlodSha256": "d3d9e5ee9bc82b891668bcb0712f300b62d52f18991ee89e470084d1cea999c5",
+        "storedDayzXYZ": [
+          9648.0,
+          47.38600158691406,
+          15792.0
+        ],
+        "wrpId": 33849461
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0164_0101.p3d": {
+        "dayzXYZ": [
+          9744.0,
+          44.724998474121094,
+          15792.0
+        ],
+        "mlodSha256": "f5a6d6bc74dd604ede2ee02db203d3623c44518e9214790ff6bc37052ca5fdc8",
+        "storedDayzXYZ": [
+          9744.0,
+          44.724998474121094,
+          15792.0
+        ],
+        "wrpId": 33849462
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0164_0102.p3d": {
+        "dayzXYZ": [
+          9840.0,
+          44.83100128173828,
+          15792.0
+        ],
+        "mlodSha256": "9a54f9a0d4a567c49a6ca029fa55613c8a37a5e97ba3b49ade7dd576ea401c3e",
+        "storedDayzXYZ": [
+          9840.0,
+          44.83100128173828,
+          15792.0
+        ],
+        "wrpId": 33849463
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0165_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          48.270999908447266,
+          15888.0
+        ],
+        "mlodSha256": "694b4e1c7ef81744e15620a768c57ae33f3e3f16ecefd5f2760c7bd81226169f",
+        "storedDayzXYZ": [
+          9552.0,
+          48.270999908447266,
+          15888.0
+        ],
+        "wrpId": 33849403
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0165_0102.p3d": {
+        "dayzXYZ": [
+          9840.0,
+          44.10599899291992,
+          15888.0
+        ],
+        "mlodSha256": "6a1c024ea2e77c96b034cebe79bf33045b7c591db2faba2953fa48e70c03a986",
+        "storedDayzXYZ": [
+          9840.0,
+          44.10599899291992,
+          15888.0
+        ],
+        "wrpId": 33849464
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0165_0103.p3d": {
+        "dayzXYZ": [
+          9936.0,
+          44.27299880981445,
+          15888.0
+        ],
+        "mlodSha256": "8046c4dacf42ef4c2744024c730a3311da4db4ff5836ff41974636e604e69c13",
+        "storedDayzXYZ": [
+          9936.0,
+          44.27299880981445,
+          15888.0
+        ],
+        "wrpId": 33849465
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0166_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          50.86000061035156,
+          15984.0
+        ],
+        "mlodSha256": "816ccb7147a1e9972760c6b1326d3edccca08dc2fe6f17e26c5da49ecfcce6d4",
+        "storedDayzXYZ": [
+          9552.0,
+          50.86000061035156,
+          15984.0
+        ],
+        "wrpId": 33849404
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0166_0103.p3d": {
+        "dayzXYZ": [
+          9936.0,
+          44.42300033569336,
+          15984.0
+        ],
+        "mlodSha256": "a86fc35477118e4dc83d40dd2d058404f8f690090822a5446bb7d17b2f52e86d",
+        "storedDayzXYZ": [
+          9936.0,
+          44.42300033569336,
+          15984.0
+        ],
+        "wrpId": 33849466
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0166_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          43.60699844360352,
+          15984.0
+        ],
+        "mlodSha256": "f831f386cafdf493b95227e5f9c21fc63fdedb59acfbe67f3fe0d90d1b6564ce",
+        "storedDayzXYZ": [
+          10032.0,
+          43.606998443603516,
+          15984.0
+        ],
+        "wrpId": 33849467
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0167_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          51.25899887084961,
+          16080.0
+        ],
+        "mlodSha256": "e2abb3cc43a59d4650f21ba17910b134096827433b95f355e0dabfc7a0cd41a5",
+        "storedDayzXYZ": [
+          9552.0,
+          51.25899887084961,
+          16080.0
+        ],
+        "wrpId": 33849405
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0167_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          44.5629997253418,
+          16080.0
+        ],
+        "mlodSha256": "aee646a2d0e0908fc85388123432522fb2d8bfea1e346b9812eddf921dc5565f",
+        "storedDayzXYZ": [
+          10032.0,
+          44.5629997253418,
+          16080.0
+        ],
+        "wrpId": 33849468
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0168_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          53.86800003051758,
+          16176.0
+        ],
+        "mlodSha256": "3a47da234e2ceef33a276ade5259391c0d60a0bfeb4bfcef75974523f6096672",
+        "storedDayzXYZ": [
+          9456.0,
+          53.86800003051758,
+          16176.0
+        ],
+        "wrpId": 33849406
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0168_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          51.57099914550781,
+          16176.0
+        ],
+        "mlodSha256": "ab94df64afc5ae1624906286a81914504fcce6319630efdc3b40d98f4022b025",
+        "storedDayzXYZ": [
+          9552.0,
+          51.57099914550781,
+          16176.0
+        ],
+        "wrpId": 33849407
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0169_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          53.12300109863281,
+          16272.0
+        ],
+        "mlodSha256": "7724fba16e33a6126726ad676a68bc7a1c5a8adeaa58855b00aad8da029c025b",
+        "storedDayzXYZ": [
+          9456.0,
+          53.12300109863281,
+          16272.0
+        ],
+        "wrpId": 33849408
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0193_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          52.349998474121094,
+          18576.0
+        ],
+        "mlodSha256": "d13a08e8a3264074f8ae08bc7b9c95195063ccaa4dfef648832f49f05c56ecf9",
+        "storedDayzXYZ": [
+          12432.0,
+          52.349998474121094,
+          18576.0
+        ],
+        "wrpId": 33849577
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0194_0127.p3d": {
+        "dayzXYZ": [
+          12240.0,
+          54.67100143432617,
+          18672.0
+        ],
+        "mlodSha256": "034139dda14d5071c8f8c138c23d25db8d40e13fcea4f84a9ce518662bb13a39",
+        "storedDayzXYZ": [
+          12240.0,
+          54.67100143432617,
+          18672.0
+        ],
+        "wrpId": 33849592
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0194_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          53.02000045776367,
+          18672.0
+        ],
+        "mlodSha256": "735fbe2cd153e3f23018efb7f30662759ddb4984c58b3e52d2dd72ce5d4d7881",
+        "storedDayzXYZ": [
+          12336.0,
+          53.02000045776367,
+          18672.0
+        ],
+        "wrpId": 33849578
+      },
+      "riffy/berlinfull/models/streets/berlin_road_cycleway_0194_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          53.28799819946289,
+          18672.0
+        ],
+        "mlodSha256": "3a29fa372f0c76a3bff190d282f79dd7e4d11799125a35b11ce3ff2cb8df89be",
+        "storedDayzXYZ": [
+          12432.0,
+          53.28799819946289,
+          18672.0
+        ],
+        "wrpId": 33849579
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          37.9119987487793,
+          14448.0
+        ],
+        "mlodSha256": "a62a69f7410086cecfd9a5f83cb921222e8be94e1e3ac78386894310cb98ab4d",
+        "storedDayzXYZ": [
+          8880.0,
+          37.9119987487793,
+          14448.0
+        ],
+        "wrpId": 33849326
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          40.92499923706055,
+          14448.0
+        ],
+        "mlodSha256": "6dea7fac6acc2b8e2ff46efd6c7fc16836cd423a1d0ab9c188e6fb28beea9883",
+        "storedDayzXYZ": [
+          8976.0,
+          40.92499923706055,
+          14448.0
+        ],
+        "wrpId": 33849327
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          35.63199996948242,
+          14448.0
+        ],
+        "mlodSha256": "d4815420e40ed8a887d30d7312883aae6ae86014452361e86155f662180e9181",
+        "storedDayzXYZ": [
+          9072.0,
+          35.63199996948242,
+          14448.0
+        ],
+        "wrpId": 33849328
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          40.422000885009766,
+          14448.0
+        ],
+        "mlodSha256": "6082623471cdcf8160da79590c16e7a4f5b1f21ae8579f319fa14daab3bc441b",
+        "storedDayzXYZ": [
+          9168.0,
+          40.422000885009766,
+          14448.0
+        ],
+        "wrpId": 33849329
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.4370002746582,
+          14448.0
+        ],
+        "mlodSha256": "9c9e2dba3f329cda7b8ca2f1cbcb7c5c056803e763249081e4db97909439ae18",
+        "storedDayzXYZ": [
+          9264.0,
+          40.4370002746582,
+          14448.0
+        ],
+        "wrpId": 33849330
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          39.37900161743164,
+          14448.0
+        ],
+        "mlodSha256": "b285183b6254836fde141db74db5893f31f153e9d0c193768b1e39bd3383488b",
+        "storedDayzXYZ": [
+          9360.0,
+          39.37900161743164,
+          14448.0
+        ],
+        "wrpId": 33849331
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          35.27000045776367,
+          14448.0
+        ],
+        "mlodSha256": "89625bb70b62dd671cb7907f4cb107b3c82e8eb2afd435b26a031377e740bf0e",
+        "storedDayzXYZ": [
+          9456.0,
+          35.27000045776367,
+          14448.0
+        ],
+        "wrpId": 33849332
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0150_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          29.656999588012695,
+          14448.0
+        ],
+        "mlodSha256": "4c63a27429bd8494ff77129367c11a383209ab220808c6ae015da62434ffaca7",
+        "storedDayzXYZ": [
+          9552.0,
+          29.656999588012695,
+          14448.0
+        ],
+        "wrpId": 33849333
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          34.4370002746582,
+          14544.0
+        ],
+        "mlodSha256": "de126651f706be47a34fc51fb3da2cec455b5dbd3b812c20edf6d02d0579d659",
+        "storedDayzXYZ": [
+          8688.0,
+          34.4370002746582,
+          14544.0
+        ],
+        "wrpId": 33849334
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          34.46099853515625,
+          14544.0
+        ],
+        "mlodSha256": "1503805621f5b2ddb565f86d0674105a0de43d97db792f5e47386c76ad37246a",
+        "storedDayzXYZ": [
+          8784.0,
+          34.46099853515625,
+          14544.0
+        ],
+        "wrpId": 33849335
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          38.21900177001953,
+          14544.0
+        ],
+        "mlodSha256": "caee279cbd071ffca834b34165c0b5a1feca5ef95ba199db9bdd81e22b0d9ff3",
+        "storedDayzXYZ": [
+          8880.0,
+          38.21900177001953,
+          14544.0
+        ],
+        "wrpId": 33849336
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          32.44900131225586,
+          14544.0
+        ],
+        "mlodSha256": "d769dfb90fd1779072832a02a1879d940bfafacba4e7fb601e5e7d9a4da78ef2",
+        "storedDayzXYZ": [
+          9072.0,
+          32.44900131225586,
+          14544.0
+        ],
+        "wrpId": 33849337
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          41.020999908447266,
+          14544.0
+        ],
+        "mlodSha256": "f3774aef7affc563aa72f822c3bb2824a69c44c10645fa42707edc0133da7af6",
+        "storedDayzXYZ": [
+          9168.0,
+          41.020999908447266,
+          14544.0
+        ],
+        "wrpId": 33849338
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.310001373291016,
+          14544.0
+        ],
+        "mlodSha256": "b17a1039bfb53f08b2040cd4255650f3fa70e977e602619962d18621f2decc67",
+        "storedDayzXYZ": [
+          9264.0,
+          40.310001373291016,
+          14544.0
+        ],
+        "wrpId": 33849339
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          40.70600128173828,
+          14544.0
+        ],
+        "mlodSha256": "3b81544116f22c6b7df398047a8419fecd0622c679f6d3073e5abb708375a7b7",
+        "storedDayzXYZ": [
+          9360.0,
+          40.70600128173828,
+          14544.0
+        ],
+        "wrpId": 33849340
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0151_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          29.548999786376953,
+          14544.0
+        ],
+        "mlodSha256": "33fef4ba3f68a2c41b58ea398c9156f0ef3619eeb919fc1be44af39473a3bd19",
+        "storedDayzXYZ": [
+          9552.0,
+          29.548999786376953,
+          14544.0
+        ],
+        "wrpId": 33849341
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          33.959999084472656,
+          14640.0
+        ],
+        "mlodSha256": "51d7ac5d055c1f22172cf126505e7112e65d237662b1e7d7bd18c6415c5d8b40",
+        "storedDayzXYZ": [
+          8688.0,
+          33.959999084472656,
+          14640.0
+        ],
+        "wrpId": 33849342
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          36.95899963378906,
+          14640.0
+        ],
+        "mlodSha256": "4dcb665490ffbacd887eb94670793e53c80d51af244a2d7e06bfc8f47c9ff67d",
+        "storedDayzXYZ": [
+          8784.0,
+          36.95899963378906,
+          14640.0
+        ],
+        "wrpId": 33849343
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          33.358001708984375,
+          14640.0
+        ],
+        "mlodSha256": "0cefe01685e02a7b1aa732024b63c160cd73b08849d3aace4d6379abbc127e0b",
+        "storedDayzXYZ": [
+          9072.0,
+          33.358001708984375,
+          14640.0
+        ],
+        "wrpId": 33849344
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.29800033569336,
+          14640.0
+        ],
+        "mlodSha256": "ac27942c0a3e7bf7bf1d12d7c450aeb04808924bd25c815448e9b2771bb46bd8",
+        "storedDayzXYZ": [
+          9168.0,
+          45.29800033569336,
+          14640.0
+        ],
+        "wrpId": 33849345
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.75699996948242,
+          14640.0
+        ],
+        "mlodSha256": "311aeb49ac938492df78e695098aba9236163c7f6535a0d1378c81c167bebec4",
+        "storedDayzXYZ": [
+          9264.0,
+          40.75699996948242,
+          14640.0
+        ],
+        "wrpId": 33849346
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          37.90800094604492,
+          14640.0
+        ],
+        "mlodSha256": "65fe6997752f44baa68afd4df831a0605ddc769b866af0e54d8584a0b3053777",
+        "storedDayzXYZ": [
+          9360.0,
+          37.90800094604492,
+          14640.0
+        ],
+        "wrpId": 33849347
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          36.29100036621094,
+          14640.0
+        ],
+        "mlodSha256": "aade0b04f531d6ebab9bce32759d027e3ef133bc418028eb4b3d663a91eb5323",
+        "storedDayzXYZ": [
+          9456.0,
+          36.29100036621094,
+          14640.0
+        ],
+        "wrpId": 33849348
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0152_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          33.50600051879883,
+          14640.0
+        ],
+        "mlodSha256": "8bc557acfdae6c13305acf1e62d312fba6ea31b74a08ad72128eeefa0c96464a",
+        "storedDayzXYZ": [
+          9552.0,
+          33.50600051879883,
+          14640.0
+        ],
+        "wrpId": 33849349
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          39.319000244140625,
+          14736.0
+        ],
+        "mlodSha256": "a76107d2338ace649ce4a4511d2bcd8ce39fa9b8a1a67e52ca07c118a2c93277",
+        "storedDayzXYZ": [
+          8688.0,
+          39.319000244140625,
+          14736.0
+        ],
+        "wrpId": 33849350
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          38.54499816894531,
+          14736.0
+        ],
+        "mlodSha256": "6491650da7c7c3b2ea4723297ac563ca0d6ca486b890b23517cba2f63caef08e",
+        "storedDayzXYZ": [
+          8784.0,
+          38.54499816894531,
+          14736.0
+        ],
+        "wrpId": 33849351
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          38.19900131225586,
+          14736.0
+        ],
+        "mlodSha256": "063b4433ea43e2fb209bd70fd7b40174dd79f8de1594bb5d5f43b93bc575ebc0",
+        "storedDayzXYZ": [
+          8880.0,
+          38.19900131225586,
+          14736.0
+        ],
+        "wrpId": 33849352
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          41.43299865722656,
+          14736.0
+        ],
+        "mlodSha256": "b3c873416f7ba00e3091ba7b0965323164dda87238bc3f1e90f8d1ac3542d27e",
+        "storedDayzXYZ": [
+          8976.0,
+          41.43299865722656,
+          14736.0
+        ],
+        "wrpId": 33849353
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          38.88100051879883,
+          14736.0
+        ],
+        "mlodSha256": "9fb9ed8b68ecfdca47131b70729dc17d184e3922116b0b1c5cd94145b3e9876c",
+        "storedDayzXYZ": [
+          9072.0,
+          38.88100051879883,
+          14736.0
+        ],
+        "wrpId": 33849354
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.124000549316406,
+          14736.0
+        ],
+        "mlodSha256": "f27b6abcbd59c324428f85add996a200dbc302221b460951a6c7789368dc458c",
+        "storedDayzXYZ": [
+          9168.0,
+          45.124000549316406,
+          14736.0
+        ],
+        "wrpId": 33849355
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          41.79399871826172,
+          14736.0
+        ],
+        "mlodSha256": "32d0f581a8a714cbca15535ad0833eac8ae1d9e86f2416b54f68bcec2493f0a1",
+        "storedDayzXYZ": [
+          9360.0,
+          41.79399871826172,
+          14736.0
+        ],
+        "wrpId": 33849356
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          41.95100021362305,
+          14736.0
+        ],
+        "mlodSha256": "d5b4ad0b09a998c14dcd0f9637912e4dd5fb00238ecf9fb5221612334f627255",
+        "storedDayzXYZ": [
+          9456.0,
+          41.95100021362305,
+          14736.0
+        ],
+        "wrpId": 33849357
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0153_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          32.777000427246094,
+          14736.0
+        ],
+        "mlodSha256": "9ecb75b9eb921460da18d3649528495943b580da77f6e17b01caad139d1c4862",
+        "storedDayzXYZ": [
+          9552.0,
+          32.777000427246094,
+          14736.0
+        ],
+        "wrpId": 33849358
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          45.0629997253418,
+          14832.0
+        ],
+        "mlodSha256": "26fdef6f041a473279221cb8a86cee21ff8183a336d8a67c1e59fd4142c3f1c7",
+        "storedDayzXYZ": [
+          8784.0,
+          45.0629997253418,
+          14832.0
+        ],
+        "wrpId": 33849359
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          42.529998779296875,
+          14832.0
+        ],
+        "mlodSha256": "e7228892603b61669b36389fec76003ee2e7da84a8381bef2ee958c4de90e959",
+        "storedDayzXYZ": [
+          8880.0,
+          42.529998779296875,
+          14832.0
+        ],
+        "wrpId": 33849360
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          43.444000244140625,
+          14832.0
+        ],
+        "mlodSha256": "a2966be1fecb59ffa091bab7b89131bf21f822b1bd1fa9e3f0797cdc5c6d1720",
+        "storedDayzXYZ": [
+          8976.0,
+          43.444000244140625,
+          14832.0
+        ],
+        "wrpId": 33849361
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          41.26100158691406,
+          14832.0
+        ],
+        "mlodSha256": "29a26f87e9e3f5eb27e4836d8002c303d76261ad834fe12d0aeec2d11fd3eb23",
+        "storedDayzXYZ": [
+          9072.0,
+          41.26100158691406,
+          14832.0
+        ],
+        "wrpId": 33849362
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          40.34000015258789,
+          14832.0
+        ],
+        "mlodSha256": "224b37f147076107897e754310af72474f1bbe2ff95e03b60865ccb933808cc3",
+        "storedDayzXYZ": [
+          9168.0,
+          40.34000015258789,
+          14832.0
+        ],
+        "wrpId": 33849363
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          40.869998931884766,
+          14832.0
+        ],
+        "mlodSha256": "c20ad4bda4aabb2b83c98886c9a5736ea28279804f4448a91c01893d9e0d2c7f",
+        "storedDayzXYZ": [
+          9264.0,
+          40.869998931884766,
+          14832.0
+        ],
+        "wrpId": 33849364
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          42.87799835205078,
+          14832.0
+        ],
+        "mlodSha256": "745e3dfa86c93bd404d198f656516f89a4c2c493fe76e6934255b1a0d39cf8c8",
+        "storedDayzXYZ": [
+          9360.0,
+          42.87799835205078,
+          14832.0
+        ],
+        "wrpId": 33849365
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          41.73600006103515,
+          14832.0
+        ],
+        "mlodSha256": "82ef2ed34a16660c1b62781ecd8366ea91b658b3ec63dc93c5bd3d5014c47407",
+        "storedDayzXYZ": [
+          9456.0,
+          41.736000061035156,
+          14832.0
+        ],
+        "wrpId": 33849366
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0154_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          37.87699890136719,
+          14832.0
+        ],
+        "mlodSha256": "5de9e5145d1c2a278d6ae5b047072d1064cf6864fd5293a8dc6eaf2007c1de1d",
+        "storedDayzXYZ": [
+          9552.0,
+          37.87699890136719,
+          14832.0
+        ],
+        "wrpId": 33849367
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          49.38199996948242,
+          14928.0
+        ],
+        "mlodSha256": "0aa08db0eb0f00bfa6be97afe1cf746b3cef770f0e0395fb557ae5eccab5ec01",
+        "storedDayzXYZ": [
+          8688.0,
+          49.38199996948242,
+          14928.0
+        ],
+        "wrpId": 33849368
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0091.p3d": {
+        "dayzXYZ": [
+          8784.0,
+          46.56399917602539,
+          14928.0
+        ],
+        "mlodSha256": "4533e85a7ef6cf8add1b8e202bcbece94632c49beeb3cf1cc7f393cb4865c7c9",
+        "storedDayzXYZ": [
+          8784.0,
+          46.56399917602539,
+          14928.0
+        ],
+        "wrpId": 33849369
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0092.p3d": {
+        "dayzXYZ": [
+          8880.0,
+          45.6510009765625,
+          14928.0
+        ],
+        "mlodSha256": "2b3d630b64f6d846884a174da86e05911971b16ca36fa760de9e10b2b068da9d",
+        "storedDayzXYZ": [
+          8880.0,
+          45.6510009765625,
+          14928.0
+        ],
+        "wrpId": 33849370
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0093.p3d": {
+        "dayzXYZ": [
+          8976.0,
+          44.43000030517578,
+          14928.0
+        ],
+        "mlodSha256": "52f49cb431b2b3ca927eb3b933e5590c34c55480a79f4dfdcb25a8d32a9141d7",
+        "storedDayzXYZ": [
+          8976.0,
+          44.43000030517578,
+          14928.0
+        ],
+        "wrpId": 33849371
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          44.016998291015625,
+          14928.0
+        ],
+        "mlodSha256": "7a8f442899404468aed20ea8d7ad5c592faef4a6ecd22f955e6ffa7263d79200",
+        "storedDayzXYZ": [
+          9072.0,
+          44.016998291015625,
+          14928.0
+        ],
+        "wrpId": 33849372
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          42.54800033569336,
+          14928.0
+        ],
+        "mlodSha256": "b64a9fef138b61ecb478e723cfdc9e44d79e3b3d443e39e96db292f28dd72e28",
+        "storedDayzXYZ": [
+          9360.0,
+          42.54800033569336,
+          14928.0
+        ],
+        "wrpId": 33849373
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          39.59199905395508,
+          14928.0
+        ],
+        "mlodSha256": "772963fba2667437bf7799091e6a62a0844deed0394b723409a0df40bc6559bb",
+        "storedDayzXYZ": [
+          9456.0,
+          39.59199905395508,
+          14928.0
+        ],
+        "wrpId": 33849374
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0155_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          40.87099838256836,
+          14928.0
+        ],
+        "mlodSha256": "1d6ed29b2ac2f2674fcf00a6b867bdc242634ba5c61425c0881edd9357492072",
+        "storedDayzXYZ": [
+          9552.0,
+          40.87099838256836,
+          14928.0
+        ],
+        "wrpId": 33849375
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0156_0090.p3d": {
+        "dayzXYZ": [
+          8688.0,
+          48.025001525878906,
+          15024.0
+        ],
+        "mlodSha256": "ba353924f0748b62f4076ef075e3b6f1538dbee1ddcc33af86e08e8b11e98703",
+        "storedDayzXYZ": [
+          8688.0,
+          48.025001525878906,
+          15024.0
+        ],
+        "wrpId": 33849376
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0156_0094.p3d": {
+        "dayzXYZ": [
+          9072.0,
+          44.862998962402344,
+          15024.0
+        ],
+        "mlodSha256": "82dbbc6fd0356c96f5b9195e94b9c182e06f32fed9fa673a8ff9e1b27b22bae0",
+        "storedDayzXYZ": [
+          9072.0,
+          44.862998962402344,
+          15024.0
+        ],
+        "wrpId": 33849377
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0156_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          44.91899871826172,
+          15024.0
+        ],
+        "mlodSha256": "db558d4fb53c650809c4c9464ee5ec8c98ab05b8c5e7eca1023e33775aab67cd",
+        "storedDayzXYZ": [
+          9168.0,
+          44.91899871826172,
+          15024.0
+        ],
+        "wrpId": 33849378
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0156_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          39.97800064086914,
+          15024.0
+        ],
+        "mlodSha256": "9a501fca355be309396b0484e2e48905ac33282bb97aeab50a55f0128eb09c3a",
+        "storedDayzXYZ": [
+          9264.0,
+          39.97800064086914,
+          15024.0
+        ],
+        "wrpId": 33849379
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0156_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          42.319000244140625,
+          15024.0
+        ],
+        "mlodSha256": "32f58b985789dec6b6f53e8f7f113c50a20fb0fd9ca1e44b72ff72544fdfa9f5",
+        "storedDayzXYZ": [
+          9456.0,
+          42.319000244140625,
+          15024.0
+        ],
+        "wrpId": 33849380
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0156_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          37.96599960327149,
+          15024.0
+        ],
+        "mlodSha256": "249ed9e814a7b3e25728dd51bb4b5c50db94d7d649cf4a8e835f003f6ae78bd3",
+        "storedDayzXYZ": [
+          9552.0,
+          37.965999603271484,
+          15024.0
+        ],
+        "wrpId": 33849381
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0157_0095.p3d": {
+        "dayzXYZ": [
+          9168.0,
+          45.53300094604492,
+          15120.0
+        ],
+        "mlodSha256": "7e9057a2b9dd9062d7dd24bec7aecd166bc8171e19f913a9b1dff0befd2e0740",
+        "storedDayzXYZ": [
+          9168.0,
+          45.53300094604492,
+          15120.0
+        ],
+        "wrpId": 33849382
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0157_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.79199981689453,
+          15120.0
+        ],
+        "mlodSha256": "be8fd8f8b7f2ef6e5cfe47d8779a6c07d23f2fe5eaa83bff619151316f131529",
+        "storedDayzXYZ": [
+          9264.0,
+          45.79199981689453,
+          15120.0
+        ],
+        "wrpId": 33849383
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0157_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          45.22600173950195,
+          15120.0
+        ],
+        "mlodSha256": "7a428c823d73126979c8e3834af401b44f3726acfe73b835f4a9c4d4a3683800",
+        "storedDayzXYZ": [
+          9456.0,
+          45.22600173950195,
+          15120.0
+        ],
+        "wrpId": 33849384
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0158_0096.p3d": {
+        "dayzXYZ": [
+          9264.0,
+          45.676998138427734,
+          15216.0
+        ],
+        "mlodSha256": "c958581214ea30570334256616fccabfaec20ddc2338b6b5075e4c729d55e7cb",
+        "storedDayzXYZ": [
+          9264.0,
+          45.676998138427734,
+          15216.0
+        ],
+        "wrpId": 33849385
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0158_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          44.358001708984375,
+          15216.0
+        ],
+        "mlodSha256": "5f277458ed2411676b812b1cb57554dbce64d8381601db50164366dde9ddcbed",
+        "storedDayzXYZ": [
+          9360.0,
+          44.358001708984375,
+          15216.0
+        ],
+        "wrpId": 33849386
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0159_0097.p3d": {
+        "dayzXYZ": [
+          9360.0,
+          43.93899917602539,
+          15312.0
+        ],
+        "mlodSha256": "ad2e57b1388b71b95b0fc96378407482bf79b3be9691d733d9b0f28e8a5ba67a",
+        "storedDayzXYZ": [
+          9360.0,
+          43.93899917602539,
+          15312.0
+        ],
+        "wrpId": 33849387
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0159_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          43.887001037597656,
+          15312.0
+        ],
+        "mlodSha256": "2b010d84188c3a554d148d83da446971713e02f125d489904ed2578d16a0db4e",
+        "storedDayzXYZ": [
+          9456.0,
+          43.887001037597656,
+          15312.0
+        ],
+        "wrpId": 33849388
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          44.79999923706055,
+          15408.0
+        ],
+        "mlodSha256": "4e02d64fb9c14493659b01bd66cf494bd779b9fc7c74d54aa467e6b14db207b5",
+        "storedDayzXYZ": [
+          9456.0,
+          44.79999923706055,
+          15408.0
+        ],
+        "wrpId": 33849409
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          45.15399932861328,
+          15408.0
+        ],
+        "mlodSha256": "a7849d72976e766ae63d93a7011b5342850718d14bc5cf2428ab049fbc2073d0",
+        "storedDayzXYZ": [
+          9552.0,
+          45.15399932861328,
+          15408.0
+        ],
+        "wrpId": 33849410
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0104.p3d": {
+        "dayzXYZ": [
+          10032.0,
+          40.56700134277344,
+          15408.0
+        ],
+        "mlodSha256": "cc3351288116d8a26f3f68e9ec571e9ea46b1482594b3c8e3b0a8da723ad7539",
+        "storedDayzXYZ": [
+          10032.0,
+          40.56700134277344,
+          15408.0
+        ],
+        "wrpId": 33849469
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0105.p3d": {
+        "dayzXYZ": [
+          10128.0,
+          43.983001708984375,
+          15408.0
+        ],
+        "mlodSha256": "27102bddb93e40faaad1afe67f56e28f2a3bff92ef2f6925190b38fd911f8b34",
+        "storedDayzXYZ": [
+          10128.0,
+          43.983001708984375,
+          15408.0
+        ],
+        "wrpId": 33849470
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          44.61800003051758,
+          15408.0
+        ],
+        "mlodSha256": "2162e965c0b57366f7b94ff66bf9113c9b115869b87db999ada677f35018ba5f",
+        "storedDayzXYZ": [
+          10224.0,
+          44.61800003051758,
+          15408.0
+        ],
+        "wrpId": 33849471
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0107.p3d": {
+        "dayzXYZ": [
+          10320.0,
+          45.0989990234375,
+          15408.0
+        ],
+        "mlodSha256": "cc7f14b639d6fb0172b01d40f00422fc4400effd7967ed5d50fd6b7dcef397dd",
+        "storedDayzXYZ": [
+          10320.0,
+          45.0989990234375,
+          15408.0
+        ],
+        "wrpId": 33849472
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0108.p3d": {
+        "dayzXYZ": [
+          10416.0,
+          46.18000030517578,
+          15408.0
+        ],
+        "mlodSha256": "d6dd8a3fdfdf0033f52bdcb5f160e83e266d8de740938076e3808e8669889470",
+        "storedDayzXYZ": [
+          10416.0,
+          46.18000030517578,
+          15408.0
+        ],
+        "wrpId": 33849473
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0160_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          46.73099899291992,
+          15408.0
+        ],
+        "mlodSha256": "91805107ca275c6a96a3f86fcf063f47abe2279ddf32375774b0b1503c3e42e9",
+        "storedDayzXYZ": [
+          10512.0,
+          46.73099899291992,
+          15408.0
+        ],
+        "wrpId": 33849474
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0161_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          44.32099914550781,
+          15504.0
+        ],
+        "mlodSha256": "bbef103852da703d7ba534d9611b15c2eb7ce6fa37589ef42dcc43ffa3f70aaf",
+        "storedDayzXYZ": [
+          9552.0,
+          44.32099914550781,
+          15504.0
+        ],
+        "wrpId": 33849411
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0161_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          45.13899993896485,
+          15504.0
+        ],
+        "mlodSha256": "0e3a0d7003a4acc964d452f1d4c0180abb5403e28b7cbdcc701442621d9cf801",
+        "storedDayzXYZ": [
+          9648.0,
+          45.138999938964844,
+          15504.0
+        ],
+        "wrpId": 33849475
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0161_0106.p3d": {
+        "dayzXYZ": [
+          10224.0,
+          35.946998596191406,
+          15504.0
+        ],
+        "mlodSha256": "7106fb482410610949a2be22d73a1d014776c46bc7346af94bbe2a0e62e5b7ba",
+        "storedDayzXYZ": [
+          10224.0,
+          35.946998596191406,
+          15504.0
+        ],
+        "wrpId": 33849476
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0161_0109.p3d": {
+        "dayzXYZ": [
+          10512.0,
+          35.915000915527344,
+          15504.0
+        ],
+        "mlodSha256": "bb0680580b645d80d530d41ac9a6c5b4659ebf82e5978118adb5cf27ea7178a8",
+        "storedDayzXYZ": [
+          10512.0,
+          35.915000915527344,
+          15504.0
+        ],
+        "wrpId": 33849477
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          45.542999267578125,
+          15600.0
+        ],
+        "mlodSha256": "4c55af2c80e106f1941f00eae1a775bf410b2abe536dc7a02b0aace4b6282431",
+        "storedDayzXYZ": [
+          9552.0,
+          45.542999267578125,
+          15600.0
+        ],
+        "wrpId": 33849412
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "mlodSha256": "360dc32031d335068ca15a525c78caa8aead00a42d8aae2c963190a3c300bdea",
+        "storedDayzXYZ": [
+          9648.0,
+          44.98899841308594,
+          15600.0
+        ],
+        "wrpId": 33849478
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0101.p3d": {
+        "dayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "mlodSha256": "c4600f8600489a0dda90567565073223be82f9634ce7018141cc31caef8ddbda",
+        "storedDayzXYZ": [
+          9744.0,
+          43.766998291015625,
+          15600.0
+        ],
+        "wrpId": 33849479
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0163_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          45.69499969482422,
+          15696.0
+        ],
+        "mlodSha256": "d96c9e97e9f8a46aeabe1cd911e067288074fc3a9a799ced360cf88c9dafa86d",
+        "storedDayzXYZ": [
+          9648.0,
+          45.69499969482422,
+          15696.0
+        ],
+        "wrpId": 33849480
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0164_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          49.63899993896485,
+          15792.0
+        ],
+        "mlodSha256": "cb8390f147e2d9813b159f4b175dcace6f43b0714e521f5c22a07f4c35a91cc9",
+        "storedDayzXYZ": [
+          9552.0,
+          49.638999938964844,
+          15792.0
+        ],
+        "wrpId": 33849413
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0164_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          47.38600158691406,
+          15792.0
+        ],
+        "mlodSha256": "ad95474874eac5e9bd1e80921e30ffd2124d243daf2b435b6dc4d450ffda99d2",
+        "storedDayzXYZ": [
+          9648.0,
+          47.38600158691406,
+          15792.0
+        ],
+        "wrpId": 33849481
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0165_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          48.270999908447266,
+          15888.0
+        ],
+        "mlodSha256": "c0378f025795abc92def02476a72339904c2fc40bc22534467ff7bb1ee263aef",
+        "storedDayzXYZ": [
+          9552.0,
+          48.270999908447266,
+          15888.0
+        ],
+        "wrpId": 33849414
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0165_0100.p3d": {
+        "dayzXYZ": [
+          9648.0,
+          46.71699905395508,
+          15888.0
+        ],
+        "mlodSha256": "dc840793456812feb18eb4ce21135b568f8de3fcd227966d9141ed682adc7b02",
+        "storedDayzXYZ": [
+          9648.0,
+          46.71699905395508,
+          15888.0
+        ],
+        "wrpId": 33849482
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0166_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          50.86000061035156,
+          15984.0
+        ],
+        "mlodSha256": "50d2118610851a84be6e74d13c316924549502d2628305f3ba4613e20f9d5007",
+        "storedDayzXYZ": [
+          9552.0,
+          50.86000061035156,
+          15984.0
+        ],
+        "wrpId": 33849415
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0167_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          51.25899887084961,
+          16080.0
+        ],
+        "mlodSha256": "4146182c2bb98b0433c1e61971a25d221392c719fd98bebfc168bfe642b28ee7",
+        "storedDayzXYZ": [
+          9552.0,
+          51.25899887084961,
+          16080.0
+        ],
+        "wrpId": 33849416
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0168_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          53.86800003051758,
+          16176.0
+        ],
+        "mlodSha256": "96fc7757f0ea5b3beb4bb45f9d1a15fd040217d4239f44e8f9106dc4779b746c",
+        "storedDayzXYZ": [
+          9456.0,
+          53.86800003051758,
+          16176.0
+        ],
+        "wrpId": 33849417
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0168_0099.p3d": {
+        "dayzXYZ": [
+          9552.0,
+          51.57099914550781,
+          16176.0
+        ],
+        "mlodSha256": "c1404ae14b3f930635962e5bcd4d28204c32835419f4c7b7df0210ce2bfc1f29",
+        "storedDayzXYZ": [
+          9552.0,
+          51.57099914550781,
+          16176.0
+        ],
+        "wrpId": 33849418
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0169_0098.p3d": {
+        "dayzXYZ": [
+          9456.0,
+          53.12300109863281,
+          16272.0
+        ],
+        "mlodSha256": "b26c4fd5d4a6d438d365491605e3c2aedd4077364459b604496df6504d2815a5",
+        "storedDayzXYZ": [
+          9456.0,
+          53.12300109863281,
+          16272.0
+        ],
+        "wrpId": 33849419
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0174_0110.p3d": {
+        "dayzXYZ": [
+          10608.0,
+          51.65599822998047,
+          16752.0
+        ],
+        "mlodSha256": "4ba485c22a7b352f456a9aa404bd3071f0ef3461ce7e44125b069f5f4e3b8f28",
+        "storedDayzXYZ": [
+          10608.0,
+          51.65599822998047,
+          16752.0
+        ],
+        "wrpId": 33849521
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "mlodSha256": "958b717b24409321a71f1c10d6a36c3d730e411afce48439f7e3f1e2947e8eb8",
+        "storedDayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "wrpId": 33849522
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "mlodSha256": "7e4d8dee9d748f665c415ff3e005352d088aa5c1c55f6a3d396a940e4c999e39",
+        "storedDayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "wrpId": 33849523
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "mlodSha256": "358783eeab0ea53436a982022199a84edba40126d6a71a4f4598ef4b8bd42145",
+        "storedDayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "wrpId": 33849524
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0193_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          52.349998474121094,
+          18576.0
+        ],
+        "mlodSha256": "de9318af7dadaf51c0013308152148a7e6840b80cbb9ccee0bfc08f560d160a8",
+        "storedDayzXYZ": [
+          12432.0,
+          52.349998474121094,
+          18576.0
+        ],
+        "wrpId": 33849580
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0194_0126.p3d": {
+        "dayzXYZ": [
+          12144.0,
+          53.47700119018555,
+          18672.0
+        ],
+        "mlodSha256": "685cc9d24f0b3132692f1ab8fd2f8502235ec1ec3ea3d7613e4c9b704bbde40c",
+        "storedDayzXYZ": [
+          12144.0,
+          53.47700119018555,
+          18672.0
+        ],
+        "wrpId": 33849593
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0194_0127.p3d": {
+        "dayzXYZ": [
+          12240.0,
+          54.67100143432617,
+          18672.0
+        ],
+        "mlodSha256": "6fbc1d764b330056e9c91b9aeee404b45d14d8e42ae437f95dc2c482830d56ef",
+        "storedDayzXYZ": [
+          12240.0,
+          54.67100143432617,
+          18672.0
+        ],
+        "wrpId": 33849594
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0194_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          53.02000045776367,
+          18672.0
+        ],
+        "mlodSha256": "a28547a6456f4d3eb45413699552b1d58040b860ff61f35108bbeaa62d0a2b49",
+        "storedDayzXYZ": [
+          12336.0,
+          53.02000045776367,
+          18672.0
+        ],
+        "wrpId": 33849581
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0194_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          53.28799819946289,
+          18672.0
+        ],
+        "mlodSha256": "536bcd3a9d98649aabb45900bb7ea34f09e1c3cebf0d5e31474cd6dc6578e230",
+        "storedDayzXYZ": [
+          12432.0,
+          53.28799819946289,
+          18672.0
+        ],
+        "wrpId": 33849582
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0195_0128.p3d": {
+        "dayzXYZ": [
+          12336.0,
+          56.93899917602539,
+          18768.0
+        ],
+        "mlodSha256": "b793d6fe4a09c5e63a323b1c3504efdac2ffd713c63226aa977cdbe53ae2aa32",
+        "storedDayzXYZ": [
+          12336.0,
+          56.93899917602539,
+          18768.0
+        ],
+        "wrpId": 33849583
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0195_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          53.06399917602539,
+          18768.0
+        ],
+        "mlodSha256": "d591e51c23b6985cf435d1d46f15f0f7c1363163abebdb8aefe7f4df7652489d",
+        "storedDayzXYZ": [
+          12432.0,
+          53.06399917602539,
+          18768.0
+        ],
+        "wrpId": 33849584
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0196_0129.p3d": {
+        "dayzXYZ": [
+          12432.0,
+          55.57600021362305,
+          18864.0
+        ],
+        "mlodSha256": "60aa8a3235640e79436ead82179a151d939af2b65b322a930ba151881adc7a9d",
+        "storedDayzXYZ": [
+          12432.0,
+          55.57600021362305,
+          18864.0
+        ],
+        "wrpId": 33849585
+      }
+    },
+    "editableObjectCount": 294481,
+    "editableWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+    "enginePlaytestPending": true,
+    "format": "berlin-avus-huettenweg-editable-world-1",
+    "modifiedRegularRoadModels": [
+      {
+        "excludedAreaM2": 159.23349054000568,
+        "maxDrapeChangeM": 0.0,
+        "model": "berlin_road_carriageway_0193_0126",
+        "residualAreaM2": 4.035325345843639e-06,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 528.9656840334976,
+        "maxDrapeChangeM": 0.214578733114557,
+        "model": "berlin_road_carriageway_0194_0126",
+        "residualAreaM2": 5.8068795151239144e-05,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 2243.560313746282,
+        "maxDrapeChangeM": 5.0484029468968785,
+        "model": "berlin_road_carriageway_0194_0127",
+        "residualAreaM2": 0.00013389357270489273,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 1.810466849574108,
+        "maxDrapeChangeM": 0.0,
+        "model": "berlin_road_carriageway_0195_0126",
+        "residualAreaM2": 5.834402975842936e-07,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 1292.7376910731355,
+        "maxDrapeChangeM": 4.790254768009056,
+        "model": "berlin_road_carriageway_0195_0127",
+        "residualAreaM2": 6.711550337881641e-05,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 426.8887140989339,
+        "maxDrapeChangeM": 0.15431884928186435,
+        "model": "berlin_road_carriageway_0195_0128",
+        "residualAreaM2": 5.764745092735542e-06,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 28.41264858197092,
+        "maxDrapeChangeM": 0.6409192152937635,
+        "model": "berlin_road_cycleway_0194_0127",
+        "residualAreaM2": 9.022159523202403e-07,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 0.0,
+        "maxDrapeChangeM": 0.05461876500353213,
+        "model": "berlin_road_sidewalk_0194_0126",
+        "residualAreaM2": 1.2461096050853104e-08,
+        "retired": false
+      },
+      {
+        "excludedAreaM2": 170.4116382901478,
+        "maxDrapeChangeM": 5.008363339364301,
+        "model": "berlin_road_sidewalk_0194_0127",
+        "residualAreaM2": 8.566651981703533e-05,
+        "retired": false
+      }
+    ],
+    "nativeWorldCompilePending": true,
+    "neighborSeam": {
+      "carriageway": {
+        "additionalBoundaryM": 0.0,
+        "duplicateBoundaryM": 0.0,
+        "expectedSharedM": 33.303370097186416,
+        "maxHeightDifferenceM": 0.0,
+        "meshSharedM": 33.303370097186416,
+        "missingSharedM": 0.0,
+        "passed": true,
+        "recordedTinyFragmentM": 0.0,
+        "sourceSingleSidedM": 0.0,
+        "unexplainedMissingM": 0.0
+      },
+      "cycleway": {
+        "additionalBoundaryM": 0.0,
+        "duplicateBoundaryM": 0.0,
+        "expectedSharedM": 0.0,
+        "maxHeightDifferenceM": 0.0,
+        "meshSharedM": 0.0,
+        "missingSharedM": 0.0,
+        "passed": true,
+        "recordedTinyFragmentM": 0.0,
+        "sourceSingleSidedM": 0.0,
+        "unexplainedMissingM": 0.0
+      },
+      "sidewalk": {
+        "additionalBoundaryM": 0.0,
+        "duplicateBoundaryM": 0.0,
+        "expectedSharedM": 0.0,
+        "maxHeightDifferenceM": 0.0,
+        "meshSharedM": 0.0,
+        "missingSharedM": 0.0,
+        "passed": true,
+        "recordedTinyFragmentM": 0.0,
+        "sourceSingleSidedM": 0.0,
+        "unexplainedMissingM": 0.0
+      }
+    },
+    "patchedRoadBlock": "r0019-c0012",
+    "preservedObjectCountExact": 294111,
+    "previousWorldProofSha256": "99aced2560b9f4c6d6e771ceceeca2a25435751160dfdf269f07531316cae0e7",
+    "replacedRoadSourceMeshSha256": "3e0fff1e553a52250d45dcf5483307bd02220798cc7d7f0adcea90917c9e4a1f",
+    "sourceWrpSha256": "955edf23eb4d33c24b4bbc2bcf4a88eb27a199602e9dd962a48e2605a094382c",
+    "surveyedBridgeModels": [
+      "berlin_potsdamer_survey",
+      "berlin_wannsee_survey",
+      "berlin_avus_huettenweg_bridge",
+      "berlin_avus_huettenweg_below"
+    ],
+    "surveyedRoadModels": 1807,
+    "terrain": {
+      "editedTerrainCells": 37,
+      "heightOnlyWrpSha256": "a7ccd07fd8e04d85e9759283d01f7988beb149dc5ad333f065823c942957908a",
+      "originalTerrainAndMaterialsSha256": "3b2f3cdfe933613d93fd3613de044efe3a01d1592da1d379fe859f532809e3b4",
+      "originalWholeHeightGridSha256": "ac8054aaa784b44127e8d1dd0caad9cfde5a98cabdf5416fbe562f0ed45a162f",
+      "patchedTerrainAndMaterialsSha256": "4577cc0a8f21776791f3bfee940b55c814667a8ab4cee6f2f08777f957cbe904",
+      "terrainAndMaterialPrefixBytes": 69252618
+    },
+    "terrainPatchSha256": "00866463b6bf806884451fbe4106a5b2079afd792425eeddad8072d8a31a85e4",
+    "world": "berlinfull",
+    "worldModelsSha256": "778c756a947b2c88465840c1c0c551af84b1b73ef9a3025497cae665e5f8b627"
+  },
+  "readback": {
+    "format": "berlin-avus-huettenweg-junction-readback-1",
+    "maximumRoadwayEndpointStepM": 0.029734820325181488,
+    "ordinaryRoadOverlapWithCrossingM2": 0.0,
+    "ordinaryRoadOverlapWithOfficialWaterM2": 0,
+    "slipRampNativeTerrainAudit": [
+      {
+        "largestTerrainCutOnAxisM": 1.4847810180819536,
+        "maximumGradeAtUtm": [
+          380209.50375008077,
+          5814728.826712509
+        ],
+        "maximumOriginalTerrainGradePercent": 17.203845659484074,
+        "maximumPatchedTerrainGradePercent": 19.40630253206166,
+        "officialAxisId": 299701,
+        "ordinaryRoadProbes": 87
+      },
+      {
+        "largestTerrainCutOnAxisM": 0.09659022028502307,
+        "maximumGradeAtUtm": [
+          380243.6431644741,
+          5814683.322659643
+        ],
+        "maximumOriginalTerrainGradePercent": 29.282566503540153,
+        "maximumPatchedTerrainGradePercent": 29.770756313212843,
+        "officialAxisId": 299702,
+        "ordinaryRoadProbes": 70
+      },
+      {
+        "largestTerrainCutOnAxisM": 0.13104700229055055,
+        "maximumGradeAtUtm": [
+          380181.4986955615,
+          5814694.868679485
+        ],
+        "maximumOriginalTerrainGradePercent": 21.42184850994937,
+        "maximumPatchedTerrainGradePercent": 20.164922153456644,
+        "officialAxisId": 299703,
+        "ordinaryRoadProbes": 33
+      },
+      {
+        "largestTerrainCutOnAxisM": 0.59911205807758,
+        "maximumGradeAtUtm": [
+          380288.77693895757,
+          5814739.124382969
+        ],
+        "maximumOriginalTerrainGradePercent": 22.567775514024646,
+        "maximumPatchedTerrainGradePercent": 22.567775514024646,
+        "officialAxisId": 299704,
+        "ordinaryRoadProbes": 74
+      }
+    ],
+    "surveyedWheelSeamReadback": [
+      {
+        "lane": "A115 northeast",
+        "longitudinalStationM": -108.0,
+        "newLayerYnhnM": 57.08586917691789,
+        "remeshedRoadYnhnM": 57.08586922160061,
+        "roadwayStepM": 4.468272152280406e-08,
+        "utm": [
+          380169.1430370441,
+          5814612.620222251
+        ],
+        "wheelOffsetM": -2.0
+      },
+      {
+        "lane": "A115 northeast",
+        "longitudinalStationM": -108.0,
+        "newLayerYnhnM": 57.33224620683687,
+        "remeshedRoadYnhnM": 57.332246508706774,
+        "roadwayStepM": 3.018699032963923e-07,
+        "utm": [
+          380167.5882016956,
+          5814613.878191662
+        ],
+        "wheelOffsetM": 0.0
+      },
+      {
+        "lane": "A115 northeast",
+        "longitudinalStationM": -108.0,
+        "newLayerYnhnM": 57.39678546138355,
+        "remeshedRoadYnhnM": 57.39678561487818,
+        "roadwayStepM": 1.534946321157804e-07,
+        "utm": [
+          380166.033366347,
+          5814615.136161072
+        ],
+        "wheelOffsetM": 2.0
+      },
+      {
+        "lane": "A115 northeast",
+        "longitudinalStationM": 120.0,
+        "newLayerYnhnM": 57.33911062471862,
+        "remeshedRoadYnhnM": 57.33911031835984,
+        "roadwayStepM": 3.063587783458388e-07,
+        "utm": [
+          380312.6012641278,
+          5814789.831229728
+        ],
+        "wheelOffsetM": -2.0
+      },
+      {
+        "lane": "A115 northeast",
+        "longitudinalStationM": 120.0,
+        "newLayerYnhnM": 57.469032316137415,
+        "remeshedRoadYnhnM": 57.46903205446941,
+        "roadwayStepM": 2.616680063738386e-07,
+        "utm": [
+          380311.04642877926,
+          5814791.089199139
+        ],
+        "wheelOffsetM": 0.0
+      },
+      {
+        "lane": "A115 northeast",
+        "longitudinalStationM": 120.0,
+        "newLayerYnhnM": 57.51992706610103,
+        "remeshedRoadYnhnM": 57.51992693443637,
+        "roadwayStepM": 1.3166466317215963e-07,
+        "utm": [
+          380309.4915934307,
+          5814792.34716855
+        ],
+        "wheelOffsetM": 2.0
+      },
+      {
+        "lane": "A115 southwest",
+        "longitudinalStationM": -66.0,
+        "newLayerYnhnM": 58.00099568182023,
+        "remeshedRoadYnhnM": 57.990397302298064,
+        "roadwayStepM": 0.010598379522164691,
+        "utm": [
+          380182.62438787293,
+          5814655.737889404
+        ],
+        "wheelOffsetM": -2.0
+      },
+      {
+        "lane": "A115 southwest",
+        "longitudinalStationM": -66.0,
+        "newLayerYnhnM": 58.02985916407764,
+        "remeshedRoadYnhnM": 58.024303714569264,
+        "roadwayStepM": 0.005555449508378274,
+        "utm": [
+          380181.06955252436,
+          5814656.9958588155
+        ],
+        "wheelOffsetM": 0.0
+      },
+      {
+        "lane": "A115 southwest",
+        "longitudinalStationM": -66.0,
+        "newLayerYnhnM": 58.01909111936286,
+        "remeshedRoadYnhnM": 58.01738777149933,
+        "roadwayStepM": 0.001703347863532656,
+        "utm": [
+          380179.5147171758,
+          5814658.253828227
+        ],
+        "wheelOffsetM": 2.0
+      },
+      {
+        "lane": "A115 southwest",
+        "longitudinalStationM": 84.0,
+        "newLayerYnhnM": 57.79542267025731,
+        "remeshedRoadYnhnM": 57.771259211555616,
+        "roadwayStepM": 0.02416345870169323,
+        "utm": [
+          380277.68923746893,
+          5814771.770321597
+        ],
+        "wheelOffsetM": -2.0
+      },
+      {
+        "lane": "A115 southwest",
+        "longitudinalStationM": 84.0,
+        "newLayerYnhnM": 57.77460362845296,
+        "remeshedRoadYnhnM": 57.772681410585285,
+        "roadwayStepM": 0.0019222178676727708,
+        "utm": [
+          380276.13440212037,
+          5814773.028291008
+        ],
+        "wheelOffsetM": 0.0
+      },
+      {
+        "lane": "A115 southwest",
+        "longitudinalStationM": 84.0,
+        "newLayerYnhnM": 57.6652441963667,
+        "remeshedRoadYnhnM": 57.66524458445191,
+        "roadwayStepM": 3.8808521196642687e-07,
+        "utm": [
+          380274.57956677186,
+          5814774.2862604195
+        ],
+        "wheelOffsetM": 2.0
+      },
+      {
+        "lane": "Hüttenweg",
+        "longitudinalStationM": -46.0,
+        "newLayerYnhnM": 52.68427515850035,
+        "remeshedRoadYnhnM": 52.65454033817517,
+        "roadwayStepM": 0.029734820325181488,
+        "utm": [
+          380184.49333077966,
+          5814716.166333359
+        ],
+        "wheelOffsetM": -2.0
+      },
+      {
+        "lane": "Hüttenweg",
+        "longitudinalStationM": -46.0,
+        "newLayerYnhnM": 52.69495912329287,
+        "remeshedRoadYnhnM": 52.679875792016695,
+        "roadwayStepM": 0.01508333127617334,
+        "utm": [
+          380185.15037202946,
+          5814718.055326952
+        ],
+        "wheelOffsetM": 0.0
+      },
+      {
+        "lane": "Hüttenweg",
+        "longitudinalStationM": -46.0,
+        "newLayerYnhnM": 52.70564308809338,
+        "remeshedRoadYnhnM": 52.70521124587345,
+        "roadwayStepM": 0.0004318422199318661,
+        "utm": [
+          380185.80741327925,
+          5814719.9443205455
+        ],
+        "wheelOffsetM": 2.0
+      },
+      {
+        "lane": "Hüttenweg",
+        "longitudinalStationM": 34.0,
+        "newLayerYnhnM": 52.11984901116402,
+        "remeshedRoadYnhnM": 52.107459577412534,
+        "roadwayStepM": 0.012389433751486933,
+        "utm": [
+          380259.99048988515,
+          5814689.7047525495
+        ],
+        "wheelOffsetM": -2.0
+      },
+      {
+        "lane": "Hüttenweg",
+        "longitudinalStationM": 34.0,
+        "newLayerYnhnM": 52.20514774611247,
+        "remeshedRoadYnhnM": 52.191231199465385,
+        "roadwayStepM": 0.013916546647088524,
+        "utm": [
+          380260.64753113495,
+          5814691.593746142
+        ],
+        "wheelOffsetM": 0.0
+      },
+      {
+        "lane": "Hüttenweg",
+        "longitudinalStationM": 34.0,
+        "newLayerYnhnM": 52.290446481099394,
+        "remeshedRoadYnhnM": 52.27500282154632,
+        "roadwayStepM": 0.015443659553071143,
+        "utm": [
+          380261.30457238475,
+          5814693.482739736
+        ],
+        "wheelOffsetM": 2.0
+      }
+    ],
+    "unmodifiedOriginalObjectsWithinPatchInfluence": [],
+    "worldProofSha256": "e86161bb1bc999252e06fc3d539b40f282d16641d05f2029647436f3032d07c6",
+    "worldSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4"
+  },
+  "pendingGradeSeparatedCrossings": [
+    {
+      "name": "Spanische Allee",
+      "block": [
+        15,
+        9
+      ],
+      "alkisFootprintIds": [
+        "bauwerkeflaechen.DEBE06YYA0000WUF"
+      ],
+      "peakBaselineTerrainGradePercent": 19.93789931481942,
+      "task": "Separate measured decks and underpasses, match terrain and road approaches, and verify clearance on the final model set."
+    },
+    {
+      "name": "Havelchaussee",
+      "block": [
+        16,
+        10
+      ],
+      "alkisFootprintIds": [
+        "bauwerkeflaechen.DEBE06YYA00037I5"
+      ],
+      "peakBaselineTerrainGradePercent": 18.404179491226103,
+      "task": "Separate measured decks and underpasses, match terrain and road approaches, and verify clearance on the final model set."
+    },
+    {
+      "name": "Fischerhüttenweg",
+      "block": [
+        17,
+        11
+      ],
+      "alkisFootprintIds": [
+        "bauwerkeflaechen.DEBE06YYA00037H2"
+      ],
+      "peakBaselineTerrainGradePercent": 35.37695416038531,
+      "task": "Separate measured decks and underpasses, match terrain and road approaches, and verify clearance on the final model set."
+    },
+    {
+      "name": "Jagen 65/66–41/42",
+      "block": [
+        18,
+        12
+      ],
+      "alkisFootprintIds": [
+        "bauwerkeflaechen.DEBE06YYA00037Gx"
+      ],
+      "peakBaselineTerrainGradePercent": 25.79450080382273,
+      "task": "Separate measured decks and underpasses, match terrain and road approaches, and verify clearance on the final model set."
+    }
+  ],
+  "maxPlacementAxisErrorM": [
+    0.0003461680025793612,
+    7.105427357601002e-15,
+    0.00017963722348213196
+  ],
+  "reproducedHeightOnlyWrpByteForByte": true,
+  "nativeCompilerRun": false,
+  "engineRun": false,
+  "activeWorldChanged": false,
+  "composeSourceSha256": "8f7ba2aafe3edc8d012a3bbf83f2c70391a4613a2fd61dd33dd42c34772d5bd6",
+  "junctionReadbackSourceSha256": "6f483e403a55a02043b763b10e072fc4f6dd2200e1fcce9390ea5f33d3cfd836"
+}

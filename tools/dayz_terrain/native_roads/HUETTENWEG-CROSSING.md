@@ -10,7 +10,48 @@ Die Modellprüfung misst mindestens 4,52 m freien Raum zwischen unterer Straße 
 
 Die drei Prüfspuren je Fahrtrichtung und auf dem Hüttenweg schließen an die Höhe der vorhandenen Straßenmodelle an. In den korrigierten Abschnitten werden maximal 7,23 % Längsgefälle gemessen. Der Kandidat enthält 37 gezielte Änderungen an Geländestützpunkten. Ihre alten Höhen und Bytepositionen sind an das bearbeitbare Ausgangs-WRP gebunden. Der Höhenpatch ist im Kandidaten abgelegt und im bestehenden WRP noch nicht eingetragen. [Höhenpatch](proofs/berlin-avus-huettenweg-height-patch.json)
 
-Beim Einbau müssen obere und untere Fahrbahn gemeinsam mit dem Höhenpatch übernommen werden. Die vorhandenen bodengebundenen Straßenmodelle sind in den beiden Projektionsflächen auszusparen. Die angrenzenden Modelle behalten die Höhen an den dokumentierten Anschlüssen. Beide Modelle liegen unter `riffy/berlinfull/models/bridge/` und haben eigene vertikale Anker. Der Rust-Exporter hat beide unbinarisierten Modelle zurückgelesen. Der Einbau in die signierte Welt und der Spieltest stehen aus. [Prüfsummen und Anker](proofs/berlin-avus-huettenweg-crossing.json)
+Beim Einbau müssen obere und untere Fahrbahn gemeinsam mit dem Höhenpatch übernommen werden. Beide Modelle liegen unter `riffy/berlinfull/models/bridge/` und haben eigene vertikale Anker. Der Rust-Exporter hat beide unbinarisierten Modelle zurückgelesen. [Prüfsummen und Anker](proofs/berlin-avus-huettenweg-crossing.json)
+
+## Bearbeitbare Berlin-Welt mit AVUS
+
+Eine separate bearbeitbare Karte übernimmt alle 294.111 vorhandenen Objektplatzierungen bytegleich. Sie ergänzt 368 AVUS-Straßenmodelle und die beiden Modelle am Hüttenweg. Das Ausgangs-WRP für den Höhenpatch und die wiederhergestellte Berlin-Karte hatten vor dem Einbau identische Gelände- und Materialdaten. Der Einbau änderte exakt die 37 freigegebenen Höhenwerte. [Welt- und Einbauprotokoll](../native_build/proofs/berlin-avus-huettenweg-world.json)
+
+In Block `r0019-c0012` wurden neun gewöhnliche Straßenmodelle neu aufgebaut. Bei acht Modellen waren die Flächen für die beiden Kreuzungsebenen auszusparen. Ein zusätzlicher Gehweg folgte der geänderten Geländeform. Die Übergänge der neun Prüfspuren zu den tatsächlich eingebauten Quellmodellen haben an 18 Endpunkten höchstens 2,98 cm Höhenunterschied. Die Nachbarkante zu `r0018-c0012` schließt über 33,30 m Fahrbahn ohne messbaren Höhenversatz an. Die Straßenflächen überschneiden weder die neue Kreuzung noch amtlich erfasstes Wasser. [Unabhängige Prüfung der eingebauten Modelle](../native_build/proofs/berlin-avus-huettenweg-world.json)
+
+Die vier Anschlussrampen am Hüttenweg folgen weiterhin dem Gelände. Auf den geprüften Rampenachsen wurden Spitzen zwischen 19,4 % und 29,8 % gemessen. Entlang der AVUS stehen vier weitere höhengetrennte Kreuzungen aus. Für Spanische Allee, Havelchaussee, Fischerhüttenweg und den Jagen-Übergang liegen amtliche Umrisse und Höhenstichproben vor. Dort fehlen die getrennten Fahrbahnebenen und die Korrektur der Geländeanschlüsse. Die neue Welt ist ein bearbeitbarer Kandidat mit MLOD-Quellmodellen. Binarisierung, Signatur und der Fahrtest in DayZ stehen aus. [Rampen und verbleibende Übergänge](../native_build/proofs/berlin-avus-huettenweg-world.json)
+
+### Bearbeitbare Welt reproduzieren
+
+`$RECOVERED_WORLD` bezeichnet den Ordner mit dem bisherigen `berlinfull.wrp` und seinem Prüfbeleg. `$RASTER_REFERENCE` ist das bearbeitbare WRP, aus dem die Höhenproben des Brückenmodells stammen. `$BRIDGE_MODELS` enthält die beiden zurückgelesenen MLODs und ihre Geometrie-JSONs. `$AVUS` enthält den vorherigen Acht-Block-Bau. Erzeuge die Höhenkopie und baue die Straßenmodelle für genau einen Block neu. Füge sie anschließend mit dem übrigen Straßenbestand zur Welt zusammen.
+
+```bash
+ROAD=tools/dayz_terrain/native_roads
+BUILD=tools/dayz_terrain/native_build
+PATCH="$ROAD/proofs/berlin-avus-huettenweg-height-patch.json"
+
+python "$BUILD/compose_huettenweg_corridor.py" stage-ground \
+  --base "$RECOVERED_WORLD" --reference "$RASTER_REFERENCE" \
+  --terrain-patch "$PATCH" --output "$PATCHED_GROUND"
+
+python "$ROAD/prepare_street_batch.py" \
+  --index "$STREET_INDEX" --plan "$BLOCK_PLAN" --water "$OFFICIAL_WATER_GEOJSON" \
+  --bridge "$POTSDAMER_BRIDGE_GEOMETRY" --bridge "$BRIDGE_MODELS/upper-bridge-geometry.json" \
+  --bridge "$BRIDGE_MODELS/lower-underpass-geometry.json" --terrain-wrp "$PATCHED_GROUND" \
+  --window 19 12 19 12 --out "$REMESHED"
+
+python "$BUILD/compose_huettenweg_corridor.py" compose \
+  --base "$RECOVERED_WORLD" --reference "$RASTER_REFERENCE" --patched-ground "$PATCHED_GROUND" \
+  --terrain-patch "$PATCH" --bridge-source "$BRIDGE_MODELS" \
+  --bridge-proof "$ROAD/proofs/berlin-avus-huettenweg-crossing.json" \
+  --avus "$AVUS" --avus-proof "$ROAD/proofs/berlin-avus-road-corridor.json" \
+  --remeshed "$REMESHED" --road-exporter "$EXPORT_ROAD_MLOD" --output "$EDITABLE_CANDIDATE"
+
+python "$BUILD/verify_huettenweg_junction.py" \
+  --world "$EDITABLE_CANDIDATE" --base "$RECOVERED_WORLD/berlinfull.wrp" --avus "$AVUS" \
+  --bridge-source "$BRIDGE_MODELS" --water "$OFFICIAL_WATER_GEOJSON" --out "$JUNCTION_READBACK"
+```
+
+Der Ordner `source-models` enthält die hinzugekommenen Modelle am jeweiligen virtuellen DayZ-Pfad. Für die spätere Binarisierung benötigt die Kopie zusätzlich die Modellpakete der bisherigen Berlin-Karte. Der Weltbeleg enthält die Prüfsummen aller neu platzierten MLODs und ihre in das WRP geschriebenen Koordinaten.
 
 ## Reproduktion
 
