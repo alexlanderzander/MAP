@@ -1,0 +1,118 @@
+{
+  "changedModels": [
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedPrisms": 41,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50003dmt_4a1d75b32399aacb.p3d",
+      "newSha256": "138ae6fa52a72a41b06bdf944833719fd588bd8eba9684168a63887db9e9c3c8",
+      "officialId": "DEBE04YY50003DMT",
+      "oldSha256": "89d2dc5376dcf97007f8e7f93499f0dc9102d3910dbdd4483e749275340a998a",
+      "sharedRoofPrisms": 0,
+      "unchangedRoadwayLodSha256": "a7fee3dd048e9ac7365b2cff7ae6c2fd8913328008c648ad5d4aa65617e71d97"
+    },
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedPrisms": 71,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50003en7.p3d",
+      "newSha256": "6c9e3c4914686f27256327c76665cffef6831953ce79b2fda00717907ba1cf9a",
+      "officialId": "DEBE04YY50003En7",
+      "oldSha256": "eee754971bc2417c811cdba41a7150df410c521683681ad14402a8d55e9cbc96",
+      "sharedRoofPrisms": 2,
+      "unchangedRoadwayLodSha256": "35b4488b02cb634856961e431aea9f8fab52f27aa113cfb51145d22159681b17"
+    }
+  ],
+  "clearanceReviewSha256": "47664816a75bc98251080a7fe2c1f3838c2e446816d35410db5f3380c35a52f3",
+  "format": "berlin-5818-shared-roof-verified-editable-1",
+  "models": 713,
+  "nativeValidationPending": true,
+  "otherNorthernOverlapHoldsStillApply": true,
+  "physicalReview": {
+    "connectingPortalUnverified": true,
+    "existingEn7RoadwayBodyHeightAfter": {
+      "modeledRoadwayTouchesAmbiguousSurveySideM": 0.7204049750321776,
+      "modeledRoadwayUnderSharedRoofM2": 2.313402480539388,
+      "obstructedAtBodyHeightM2": 0.043236842827481865
+    },
+    "existingEn7RoadwayBodyHeightBefore": {
+      "modeledRoadwayTouchesAmbiguousSurveySideM": 0.7204049750321776,
+      "modeledRoadwayUnderSharedRoofM2": 2.313402480539388,
+      "obstructedAtBodyHeightM2": 2.313402480499331
+    },
+    "exteriorDoorProbes": {
+      "DEBE04YY50003DMT": {
+        "blockedCentrelineM": 0.0,
+        "crossings": [
+          {
+            "blockedWidthM": 0.0,
+            "stationRelativeToThresholdM": -0.35
+          },
+          {
+            "blockedWidthM": 0.0,
+            "stationRelativeToThresholdM": 0.0
+          },
+          {
+            "blockedWidthM": 0.0,
+            "stationRelativeToThresholdM": 0.35
+          }
+        ],
+        "doorUtm": [
+          384213.3512,
+          5818014.8837
+        ],
+        "doorWidthM": 1.35,
+        "maximumBlockedWidthM": 0.0,
+        "probeBodyHeightAboveThresholdM": 1.05
+      },
+      "DEBE04YY50003En7": {
+        "blockedCentrelineM": 0.0,
+        "crossings": [
+          {
+            "blockedWidthM": 0.0,
+            "stationRelativeToThresholdM": -0.35
+          },
+          {
+            "blockedWidthM": 0.0,
+            "stationRelativeToThresholdM": 0.0
+          },
+          {
+            "blockedWidthM": 0.0,
+            "stationRelativeToThresholdM": 0.35
+          }
+        ],
+        "doorUtm": [
+          384217.7108,
+          5818055.1022
+        ],
+        "doorWidthM": 1.35,
+        "maximumBlockedWidthM": 0.0,
+        "probeBodyHeightAboveThresholdM": 1.05
+      }
+    },
+    "priorCollisionPlanM2": 74.79410800960156,
+    "priorMaximumSharedColumnM": 24.169000000000004,
+    "remainingCollisionDisposition": "seam_or_disjoint_prisms",
+    "repairedCollisionPlanM2": 1.8472835801510855e-06,
+    "reviewedPairs": 383,
+    "unrelatedMaterialPairsExact": 44
+  },
+  "sealedMlodManifestSha256": "7e1b34cb1743015ad34b5b9ceeeae6644c4c86fac3cc1450ce9d396e402aa4b0",
+  "sealedMlodTileStateSha256": "98d8ec50602c7c922455acf389e1adf39b48fc175aa526e81d52e866abf313b2",
+  "sharedCollisionOwner": "DEBE04YY50003En7",
+  "sourceGeometryProofSha256": "6a331e70866ef342f94fcccfe24e10605ef6bd6fd8859c231be183e887378915",
+  "tile": "LoD2_384_5818",
+  "unchangedImportPlanSha256": "e9793404a1a15c78839e419fd7792aa71e70de747f2f5076264c6818ab674242",
+  "unchangedLootCandidatesSha256": "2851293472831723aff44ed43ee9a2e3cee5c1b817a54b41239b00e2c46227d2",
+  "unchangedMlods": 711,
+  "unchangedModelsTsvSha256": "ee0335f692f4f1d0f44689e900af35cab58fb9a988a2b1012995c51c17c22138",
+  "unchangedPlacementFileSha256": "e8227fb73b3072129fe7fa4c5141bd7aa5239c6c5801ae38bf691a8dd9423307",
+  "unchangedPlacements": 713,
+  "unchangedProxyRetirements": 252
+}

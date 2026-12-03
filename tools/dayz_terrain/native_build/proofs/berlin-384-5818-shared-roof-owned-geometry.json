@@ -1,0 +1,604 @@
+{
+  "format": "berlin-5818-shared-roof-single-collision-owner-1",
+  "knownInteriorJoinUnverified": true,
+  "models": {
+    "DEBE04YY50003DMT": {
+      "clippedFallbackComponents": [
+        {
+          "componentIndex": 2,
+          "discardedSubmicrometreSliversM2": 6.125160721106837e-09,
+          "nativePlanSymmetricDifferenceM2": 1.213665586424653e-06,
+          "preservedIntervalMnhn": [
+            36.889,
+            61.05800000000001
+          ],
+          "removedPlanM2": 14.462373123787916,
+          "replacementTriangles": 1,
+          "reusedPlanM2": 2.249104876212089
+        },
+        {
+          "componentIndex": 4,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 7.471922261802144e-06,
+          "preservedIntervalMnhn": [
+            36.889,
+            61.05800000000001
+          ],
+          "removedPlanM2": 42.46911025402507,
+          "replacementTriangles": 4,
+          "reusedPlanM2": 44.80042574597495
+        },
+        {
+          "componentIndex": 13,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 2.876123201354966e-06,
+          "preservedIntervalMnhn": [
+            36.889,
+            61.05800000000001
+          ],
+          "removedPlanM2": 17.86262462144261,
+          "replacementTriangles": 2,
+          "reusedPlanM2": 6.110701878557366
+        }
+      ],
+      "polygonId": "UUID_e8dfb83c-ff39-4510-916b-5c0d12cdf63b",
+      "preservedUnrelatedOrIntentionalComponents": 34,
+      "roofOwner": false,
+      "sourceTriangleIndices": [
+        38,
+        39
+      ]
+    },
+    "DEBE04YY50003En7": {
+      "clippedFallbackComponents": [
+        {
+          "componentIndex": 18,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 3.988096035208597e-20,
+          "preservedIntervalMnhn": [
+            34.434,
+            64.027
+          ],
+          "removedPlanM2": 33.4621535,
+          "replacementTriangles": 0,
+          "reusedPlanM2": 3.988096035208597e-20
+        },
+        {
+          "componentIndex": 46,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 4.90345526400434e-07,
+          "preservedIntervalMnhn": [
+            34.434,
+            64.027
+          ],
+          "removedPlanM2": 0.38013343148855877,
+          "replacementTriangles": 1,
+          "reusedPlanM2": 0.028792873511439075
+        },
+        {
+          "componentIndex": 49,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 2.795550457790341e-10,
+          "preservedIntervalMnhn": [
+            34.434,
+            64.027
+          ],
+          "removedPlanM2": 0.9823695997204596,
+          "replacementTriangles": 0,
+          "reusedPlanM2": 2.7955481127686014e-10
+        },
+        {
+          "componentIndex": 51,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 6.4327151745763784e-06,
+          "preservedIntervalMnhn": [
+            34.434,
+            64.027
+          ],
+          "removedPlanM2": 12.866108587149416,
+          "replacementTriangles": 1,
+          "reusedPlanM2": 23.797601537850586
+        },
+        {
+          "componentIndex": 52,
+          "discardedSubmicrometreSliversM2": 0.0,
+          "nativePlanSymmetricDifferenceM2": 1.914198143528764e-20,
+          "preservedIntervalMnhn": [
+            34.434,
+            64.027
+          ],
+          "removedPlanM2": 1.8618756749999954,
+          "replacementTriangles": 0,
+          "reusedPlanM2": 1.914198143528764e-20
+        },
+        {
+          "componentIndex": 54,
+          "discardedSubmicrometreSliversM2": 2.390639242122461e-09,
+          "nativePlanSymmetricDifferenceM2": 2.3906396862116708e-09,
+          "preservedIntervalMnhn": [
+            34.434,
+            64.027
+          ],
+          "removedPlanM2": 22.92806179760937,
+          "replacementTriangles": 0,
+          "reusedPlanM2": 2.3906395405477345e-09
+        }
+      ],
+      "polygonId": "UUID_1db0a379-17aa-44ce-b5fd-dadf0380d863",
+      "preservedUnrelatedOrIntentionalComponents": 57,
+      "roofOwner": true,
+      "sourceTriangleIndices": [
+        97,
+        98
+      ]
+    }
+  },
+  "nativeValidationPending": true,
+  "officialArchiveSha256": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+  "preservedOtherBuildingRecords": 711,
+  "repairedGeometrySha256": "3aa5a14ba660c6dfb99156aac3c3d9906ce6a965aae5144e95c3b9e39bc89cc4",
+  "roofModeledThicknessM": 0.06,
+  "sharedCollisionOwner": "DEBE04YY50003En7",
+  "sharedPlanM2": 74.7941079992556,
+  "sharedRoofMnhn": 40.614,
+  "sourceClearanceReviewSha256": "cf41ccf1084ef1d8eb0bbd386a3d926d8f4e4e8979829355cae9a3d110157081",
+  "sourceGeometryProofSha256": "8f0643181da480ce05777aef3899a26c15d071fad6a954415bd342a7a7effbc5",
+  "sourceGeometrySha256": "5ddf56ea392e2d907e9142ea4860a2b40f2aefae184115a02bb93f16a141bb4f",
+  "sourcePlacementFileSha256": "e8227fb73b3072129fe7fa4c5141bd7aa5239c6c5801ae38bf691a8dd9423307",
+  "surveyedParts": {
+    "DEBE04YY50003DMT": {
+      "GroundSurface": [
+        {
+          "polygonId": "UUID_f1cd5d95-d5d1-4409-b1bc-059e57e83920",
+          "rings": [
+            [
+              [
+                384210.24,
+                5818046.34,
+                37.389
+              ],
+              [
+                384201.168,
+                5818047.152,
+                37.389
+              ],
+              [
+                384201.998,
+                5818055.346,
+                37.389
+              ],
+              [
+                384211.066,
+                5818054.486,
+                37.389
+              ],
+              [
+                384210.24,
+                5818046.34,
+                37.389
+              ]
+            ]
+          ]
+        }
+      ],
+      "RoofSurface": [
+        {
+          "polygonId": "UUID_e8dfb83c-ff39-4510-916b-5c0d12cdf63b",
+          "rings": [
+            [
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.614
+              ],
+              [
+                384201.168,
+                5818047.152,
+                40.614
+              ],
+              [
+                384210.24,
+                5818046.34,
+                40.614
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ]
+            ]
+          ]
+        }
+      ],
+      "WallSurface": [
+        {
+          "polygonId": "UUID_33644949-dd55-424c-baf7-c65ffb207b8b",
+          "rings": [
+            [
+              [
+                384201.998,
+                5818055.346,
+                40.614
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ],
+              [
+                384211.066,
+                5818054.486,
+                37.389
+              ],
+              [
+                384201.998,
+                5818055.346,
+                37.389
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.614
+              ]
+            ]
+          ]
+        }
+      ],
+      "closureSurfaces": [
+        "UUID_70e91f21-e529-4185-a3e5-6a0c4642197d",
+        "UUID_bbb6c88e-b658-4997-9dad-17bb8b4c6f72",
+        "UUID_2eb793ee-2e3a-4e13-b5ec-07df53521bcd"
+      ],
+      "function": [
+        "31001_2020"
+      ],
+      "partId": "DEBE3DHQkRq3l6y4"
+    },
+    "DEBE04YY50003En7": {
+      "GroundSurface": [
+        {
+          "polygonId": "UUID_d85390f8-36fa-44aa-b9a8-1f805ce9a6af",
+          "rings": [
+            [
+              [
+                384210.24,
+                5818046.34,
+                34.934
+              ],
+              [
+                384201.168,
+                5818047.152,
+                34.934
+              ],
+              [
+                384201.998,
+                5818055.346,
+                34.934
+              ],
+              [
+                384211.066,
+                5818054.486,
+                34.934
+              ],
+              [
+                384210.24,
+                5818046.34,
+                34.934
+              ]
+            ]
+          ]
+        }
+      ],
+      "RoofSurface": [
+        {
+          "polygonId": "UUID_1db0a379-17aa-44ce-b5fd-dadf0380d863",
+          "rings": [
+            [
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.614
+              ],
+              [
+                384201.168,
+                5818047.152,
+                40.614
+              ],
+              [
+                384210.24,
+                5818046.34,
+                40.614
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ]
+            ]
+          ]
+        }
+      ],
+      "WallSurface": [
+        {
+          "polygonId": "UUID_e779ccf6-1c4a-4fc3-9e1f-1f3f456aaf70",
+          "rings": [
+            [
+              [
+                384211.066,
+                5818054.486,
+                40.362
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.362
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.614
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.362
+              ]
+            ]
+          ]
+        },
+        {
+          "polygonId": "UUID_75fddcd3-29a7-42ab-9319-ce522d37a3a5",
+          "rings": [
+            [
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ],
+              [
+                384210.24,
+                5818046.34,
+                40.614
+              ],
+              [
+                384210.24,
+                5818046.34,
+                34.934
+              ],
+              [
+                384211.066,
+                5818054.486,
+                34.934
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.362
+              ],
+              [
+                384211.066,
+                5818054.486,
+                40.614
+              ]
+            ]
+          ]
+        },
+        {
+          "polygonId": "UUID_3bb8865e-2fe2-4470-815c-00d7b99d8044",
+          "rings": [
+            [
+              [
+                384201.168,
+                5818047.152,
+                40.614
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.614
+              ],
+              [
+                384201.998,
+                5818055.346,
+                40.362
+              ],
+              [
+                384201.998,
+                5818055.346,
+                34.934
+              ],
+              [
+                384201.168,
+                5818047.152,
+                34.934
+              ],
+              [
+                384201.168,
+                5818047.152,
+                40.614
+              ]
+            ]
+          ]
+        },
+        {
+          "polygonId": "UUID_68851a3f-b089-4808-a444-449bc4ef757e",
+          "rings": [
+            [
+              [
+                384210.24,
+                5818046.34,
+                40.614
+              ],
+              [
+                384201.168,
+                5818047.152,
+                40.614
+              ],
+              [
+                384201.168,
+                5818047.152,
+                34.934
+              ],
+              [
+                384210.24,
+                5818046.34,
+                34.934
+              ],
+              [
+                384210.24,
+                5818046.34,
+                40.614
+              ]
+            ]
+          ]
+        }
+      ],
+      "closureSurfaces": [
+        "UUID_9a9a9648-6ce9-453c-ab07-bbeeae11c6ab"
+      ],
+      "function": [
+        "31001_2010"
+      ],
+      "partId": "DEBE3DZSAUbUCrdT"
+    }
+  },
+  "surveyedSideOwnership": [
+    {
+      "collisionPlanM2": 0.491254556485496,
+      "discardedSubmicrometreSliversM2": 0.0,
+      "edgeUtm": [
+        [
+          384210.24,
+          5818046.34
+        ],
+        [
+          384211.066,
+          5818054.486
+        ]
+      ],
+      "maximumMnhn": 40.614,
+      "minimumMnhn": 34.934,
+      "nativePlanSymmetricDifferenceM2": 5.1615105351717675e-06,
+      "sourceWalls": [
+        {
+          "buildingId": "DEBE04YY50003En7",
+          "intervalMnhn": [
+            34.934,
+            40.614
+          ],
+          "polygonId": "UUID_75fddcd3-29a7-42ab-9319-ce522d37a3a5"
+        }
+      ],
+      "triangleCount": 2
+    },
+    {
+      "collisionPlanM2": 0.49413474785330225,
+      "discardedSubmicrometreSliversM2": 0.0,
+      "edgeUtm": [
+        [
+          384201.168,
+          5818047.152
+        ],
+        [
+          384201.998,
+          5818055.346
+        ]
+      ],
+      "maximumMnhn": 40.614,
+      "minimumMnhn": 34.934,
+      "nativePlanSymmetricDifferenceM2": 1.8271543971052094e-06,
+      "sourceWalls": [
+        {
+          "buildingId": "DEBE04YY50003En7",
+          "intervalMnhn": [
+            34.934,
+            40.614
+          ],
+          "polygonId": "UUID_3bb8865e-2fe2-4470-815c-00d7b99d8044"
+        }
+      ],
+      "triangleCount": 2
+    },
+    {
+      "collisionPlanM2": 0.5393169291374242,
+      "discardedSubmicrometreSliversM2": 0.0,
+      "edgeUtm": [
+        [
+          384201.168,
+          5818047.152
+        ],
+        [
+          384210.24,
+          5818046.34
+        ]
+      ],
+      "maximumMnhn": 40.614,
+      "minimumMnhn": 34.934,
+      "nativePlanSymmetricDifferenceM2": 1.1417221441061149e-05,
+      "sourceWalls": [
+        {
+          "buildingId": "DEBE04YY50003En7",
+          "intervalMnhn": [
+            34.934,
+            40.614
+          ],
+          "polygonId": "UUID_68851a3f-b089-4808-a444-449bc4ef757e"
+        }
+      ],
+      "triangleCount": 3
+    },
+    {
+      "collisionPlanM2": 0.5393325383122662,
+      "discardedSubmicrometreSliversM2": 0.0,
+      "edgeUtm": [
+        [
+          384201.998,
+          5818055.346
+        ],
+        [
+          384211.066,
+          5818054.486
+        ]
+      ],
+      "maximumMnhn": 40.614,
+      "minimumMnhn": 37.389,
+      "nativePlanSymmetricDifferenceM2": 4.261535603751039e-06,
+      "sourceWalls": [
+        {
+          "buildingId": "DEBE04YY50003En7",
+          "intervalMnhn": [
+            40.362,
+            40.614
+          ],
+          "polygonId": "UUID_e779ccf6-1c4a-4fc3-9e1f-1f3f456aaf70"
+        },
+        {
+          "buildingId": "DEBE04YY50003DMT",
+          "intervalMnhn": [
+            37.389,
+            40.614
+          ],
+          "polygonId": "UUID_33644949-dd55-424c-baf7-c65ffb207b8b"
+        }
+      ],
+      "triangleCount": 3
+    }
+  ],
+  "tile": "LoD2_384_5818",
+  "wallModeledInwardThicknessM": 0.06
+}
