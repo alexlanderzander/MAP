@@ -40,7 +40,7 @@ def triangle(points):
     return Triangle(tuple(points), Polygon(points))
 
 
-def sample_grid(path, bounds):
+def sample_grid(path, bounds, *, world_bytes=WORLD_BYTES, slice_sha=GRID_SLICE_SHA, world_sha=OLD_WORLD_SHA):
     west, south, east, north = bounds
     col0 = math.floor((west - ORIGIN[0]) / STEP) - 1
     row0 = math.floor((south - ORIGIN[1]) / STEP) - 1
@@ -52,9 +52,9 @@ def sample_grid(path, bounds):
     with path.open("rb") as file:
         fd = file.fileno()
         header = os.pread(fd, 24, 0)
-        if (os.fstat(fd).st_size != WORLD_BYTES
+        if (os.fstat(fd).st_size != world_bytes
                 or struct.unpack("<4s4If", header) != (b"1WZD", 1024, 1024, 4096, 4096, 48.0)):
-            raise ValueError("Expected the sealed Havel-25 editable terrain format and byte length")
+            raise ValueError("Expected the sealed Berlin editable terrain format and byte length")
         stamp.update(header)
         for row in range(row0, row1 + 1):
             values = os.pread(fd, width * 4, 24 + 4 * (row * 4096 + col0))
@@ -63,8 +63,8 @@ def sample_grid(path, bounds):
                 if not math.isfinite(y):
                     raise ValueError("Invalid native elevation in the sampled window")
                 heights[(ORIGIN[0] + column * STEP, ORIGIN[1] + row * STEP)] = y
-    if stamp.hexdigest() != GRID_SLICE_SHA:
-        raise ValueError("The sampled height bytes differ from the pinned Havel-25 window")
+    if stamp.hexdigest() != slice_sha:
+        raise ValueError("The sampled height bytes differ from the pinned Berlin terrain window")
     native = []
     cells = []
     for row in range(row0, row1):
@@ -74,7 +74,7 @@ def sample_grid(path, bounds):
             native.extend((triangle((p, q, r)), triangle((q, s, r))))
             cells.append((column, row, box(*p, *s)))
     sample = {
-        "previouslyVerifiedFullWrpSha256": OLD_WORLD_SHA,
+        "previouslyVerifiedFullWrpSha256": world_sha,
         "sampleSha256": stamp.hexdigest(),
         "inclusiveBoundsColumnsRows": [col0, row0, col1, row1],
         "heightSamples": len(heights),

@@ -28,11 +28,11 @@ die Modellsohle.
 
 Der gesamte amtlich abgegrenzte Spree-Prüfausschnitt umfasst 11.318,19 m².
 Davon fallen **2.545,22 m²** in die jetzige Modellsohle. Das zusätzliche
-Weststück liegt außerhalb dieses ursprünglichen Prüfausschnitts. Für
-die übrigen **8.772,97 m²** fehlt weiterhin ein durchgehendes Bettmodell
-einschließlich der Querung an der Eisenbahnbrücke. Der zusammengeführte
-Abschnitt bleibt bis zu den anschließenden Geländelösungen eine
-Offline-Quelle. [Quellen und die beiden Verlängerungen](MONBIJOU-CONTINUATION.md)
+Weststück liegt außerhalb dieses ursprünglichen Prüfausschnitts. Zum
+ursprünglichen Bauzeitpunkt fehlten im amtlichen Prüfausschnitt noch
+**8.772,97 m²** für ein durchgehendes Bettmodell. Der anschließend geprüfte
+östliche Bereich reicht bis vor die Eisenbahnbrücke.
+[Quellen und die beiden Verlängerungen](MONBIJOU-CONTINUATION.md)
 
 ```bash
 python3 tools/dayz_terrain/native_water/prepare_monbijou_connected_opening.py \
@@ -45,3 +45,28 @@ python3 tools/dayz_terrain/native_water/prepare_monbijou_connected_opening.py \
   --manifest "$spree_source/surface-manifest.json" \
   --out "$new_opening_source"
 ```
+
+## Östlicher Anschluss bis vor die Eisenbahnbrücke
+
+Der zusätzliche Abschnitt reicht von DayZ X 23148 bis 23184. Die 36 Meter
+umfassen **1.506,82 m²** modelliertes Flussbett und **509,18 m²** wiederhergestellte
+Trockenfläche auf den ursprünglichen Höhen von Havel‑26. Die 14 Rasterzellen
+sind vollständig gefüllt und enthalten 184 geschlossene Kollisionskörper.
+Der alte Anschluss behält alle sechs Kantensegmente ohne Höhenversatz.
+Der durchgehende modellierte Bereich ab 1,50 m Wassertiefe umfasst
+614,89 m². Die höchste Verschiebung durch Float32-Rundung beträgt 1,32 mm.
+Der neue Abschnitt endet 10,36 m vor der amtlichen Brückengeometrie. Im
+amtlichen Prüfausschnitt bleiben rund 7.266 m² einschließlich der Brückenquerung
+für weitere Bettmodelle offen. Der native Einbau und ein Schwimmtest stehen aus.
+[Geometrie und Rasterbeleg](../../../DataSources/monbijou-east-bridge-approach.json)
+
+```bash
+python3 tools/dayz_terrain/native_water/continue_monbijou_approach.py \
+  --opening DataSources/monbijou-connected-terrain-opening-fixture.json \
+  --chart-site "$spree_ienc_site_json" --chart-cell "$spree_ienc_cell" \
+  --manifest "$spree_source/surface-manifest.json" \
+  --terrain "$havel26_editable_wrp" --out "$new_east_approach_source"
+```
+
+Zwei Wiederholungen mit der versiegelten Geländeprobe lieferten identische
+Bytes. Eine Kopie mit einer veränderten Rasterhöhe wurde vor Ausgabe abgewiesen.
