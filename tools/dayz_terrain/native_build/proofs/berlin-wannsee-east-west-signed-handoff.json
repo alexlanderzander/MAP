@@ -1,0 +1,59 @@
+{
+  "eastModelPathClassAndIdentityOverlap": [],
+  "eastNativeCompilePending": true,
+  "eastSubsetProofSha256": "f29f4821170eec88a556b01cbe5ccc24e57000158c97c91f3060e42036464c3e",
+  "format": "berlin-wannsee-east-two-west-signed-handoff-1",
+  "pendingEastTiles": [
+    "lod2_379_5809",
+    "lod2_380_5809"
+  ],
+  "plannedCombinedUniqueModels": 5666,
+  "plannedCombinedUniqueTiles": 7,
+  "sixTileFallbackProofSha256": "92df19fd6c3494bfd04429db16502bcd817b22748204e0f85e3f60f3ea52409a",
+  "westernRetainedTiles": {
+    "lod2_374_5809": {
+      "archive": "berlin_city_lod2_374_5809.pbo",
+      "archiveSha256": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+      "models": 1217,
+      "physicsReadbackSha256": "af271cada623dc7614865497a3b50b1f948d570d5d4e5fe2cd61236815fec0c0",
+      "signatureSha256": "f6ebee8b85ea048c60052755f0238375ed43a348810bd2908d3acde5c4522e40"
+    },
+    "lod2_375_5809": {
+      "archive": "berlin_city_lod2_375_5809.pbo",
+      "archiveSha256": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+      "models": 343,
+      "physicsReadbackSha256": "2d5bd788496c8b316461abdafee6d63fc6ed9bc2c9e8f882401d8166d572a234",
+      "signatureSha256": "3001997f900cfe1f7d5996d01d68e18b42157f19e2ed1ac8de511bd20c8d8673"
+    },
+    "lod2_376_5809": {
+      "archive": "berlin_city_lod2_376_5809.pbo",
+      "archiveSha256": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+      "models": 795,
+      "physicsReadbackSha256": "d74733014ac23c1735ee8434641cccd786708844bf84b61a15a6e62a668d69f0",
+      "signatureSha256": "bb4e0df04bcb024eef294bfdba864a795290919191de6aca46b851d3b8d8ee18"
+    },
+    "lod2_377_5809": {
+      "archive": "berlin_city_lod2_377_5809.pbo",
+      "archiveSha256": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+      "models": 870,
+      "physicsReadbackSha256": "6656799085fa8030dade018eeac7da950eea57f4c27625e5eedbde5d308d0b14",
+      "signatureSha256": "91e6ef849f599ba376b04720c533eb93dec5e41db1832736cc31c7e509b14bf2"
+    },
+    "lod2_378_5809": {
+      "archive": "berlin_city_lod2_378_5809.pbo",
+      "archiveSha256": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+      "models": 569,
+      "physicsReadbackSha256": "9e121b0469babd80c9fc53fc354b5e861c98810c4cdbd3bf15e69e1e2e04070e",
+      "signatureSha256": "96b7bc2f3773432e0c990186b7b8ad5eeb20eb2755815e36e5e60a266d691c9f"
+    }
+  },
+  "westernSignedModelIndexSha256": "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+  "westernSignedProofSha256": "529f12c99d80b039ab1b86075a10f87ebb27adf3f4300f6359e1c5044ef2f7bc",
+  "westernSignedTilesReplacingExactFallbackInputs": [
+    "lod2_375_5809",
+    "lod2_376_5809",
+    "lod2_377_5809",
+    "lod2_378_5809"
+  ],
+  "westernVerifiedEquivalentMlodInputs": 2577
+}
