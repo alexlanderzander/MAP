@@ -1,0 +1,148 @@
+{
+  "artifactStage": "staging/berlin-havel-25-offline-acceptance.7CxhS3/accepted",
+  "engineTestResultsPending": true,
+  "format": "berlin-havel-25-offline-package-and-loot-result-1",
+  "gameServerRun": false,
+  "isolatedLootProofSha256": "1550a35b469a3111a27fd273819727a1440fb792575fe059d06fb27a3f6c87ef",
+  "nativeCompilerLaunchedByAcceptanceTool": false,
+  "packageAcceptanceProofSha256": "05ee37133fee741ad36c13b468fa9594ef1a2058cf8a0edffed6cb282d3591d6",
+  "packageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+  "previousUnchangedPackageProofSha256": "46eb6cf20686cb5c70c4ab11a1f3773532de41155ee455fc24ff7b706dee35c3",
+  "published": false,
+  "retainedPredecessorCityArchiveHashes": {
+    "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+    "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+    "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+    "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+    "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+    "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+    "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+    "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+    "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+    "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+    "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+    "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+    "berlin_city_lod2_374_5809.pbo": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+    "berlin_city_lod2_375_5809.pbo": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+    "berlin_city_lod2_376_5809.pbo": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+    "berlin_city_lod2_377_5809.pbo": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+    "berlin_city_lod2_377_5811.pbo": "35574893aa9eafe2ef93a5719ad7c1015ab0c5956d78cadde1fb80a9e299ec11",
+    "berlin_city_lod2_378_5809.pbo": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+    "berlin_city_lod2_379_5809.pbo": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+    "berlin_city_lod2_379_5819.pbo": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+    "berlin_city_lod2_380_5809.pbo": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4",
+    "berlin_city_lod2_380_5819.pbo": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+    "berlin_city_lod2_383_5824.pbo": "a87e185dd880dfd044397234e8904d373764b8fe43da829b67db3086b222f694",
+    "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31"
+  },
+  "verifiedIsolatedLootDiagnostics": {
+    "bakedWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+    "batches": {
+      "placements-0001": {
+        "buildings": 1024,
+        "planSha256": "d2a156a717236b367047ee79c6f48c3410d3ca4f021348e65ba37dde47733cfe",
+        "points": 9824,
+        "stagedSignedContentSha256": "f0c07ed3f1d6aa1c8d4057143d77ce9cdb87f5a035bf8889f9decf9df55dfbdc"
+      },
+      "placements-0002": {
+        "buildings": 1024,
+        "planSha256": "507fdd857665323bfee6f6359aaa379419673769d08029c337e0d8969b68cea1",
+        "points": 9154,
+        "stagedSignedContentSha256": "322a7cf3c3715347fbb8b026f438cb21d85c929668f83e9b958ab510c0809e1b"
+      },
+      "placements-0003": {
+        "buildings": 1024,
+        "planSha256": "3c7d4d1c5be7146b4c3e247eccbfb3b1009b1c081917f5a2f7528e67ccf3ef62",
+        "points": 9725,
+        "stagedSignedContentSha256": "21e6d6a4e76fc17ed650b35dcda985e6bd305e593650a17ab46ad2d9a7bf2c6d"
+      },
+      "placements-0004": {
+        "buildings": 1024,
+        "planSha256": "828e9b09b3de4f5cab3c173a98b218908b7784fa351c6efc15e7c187d1d21f9c",
+        "points": 9315,
+        "stagedSignedContentSha256": "9fece4c8a5b054b6f00d06b374944bc947e6dbc505ec09b195ef1ec0d842c2ff"
+      },
+      "placements-0005": {
+        "buildings": 1024,
+        "planSha256": "1f0f9671b39b03602a36dea6b05a1301cf4edb1b8b445acb03575f6e3f90db3c",
+        "points": 9685,
+        "stagedSignedContentSha256": "9589d8331af0f411eeb1911232a8323ec727a9edeb29ecbf80cbbbe81eb4438c"
+      },
+      "placements-0006": {
+        "buildings": 996,
+        "planSha256": "862070b002ceb58fd16ac14529c299a7d2bdde4b657814f8a61a400af6859e26",
+        "points": 12271,
+        "stagedSignedContentSha256": "39aed03ee3fd3dea2d106d4f9220bbe302a69cd55fe8199fb3b0ad96eeb43681"
+      },
+      "placements-0007": {
+        "buildings": 89,
+        "planSha256": "3f2e28ef9332703e2d856407c10d8140d5fc5e5e6d83030935f9a145074369cc",
+        "points": 988,
+        "stagedSignedContentSha256": "14b223d4172e9ce94ebb8c0b65aef1ea1ed908a01c6c9e028dcffed2025eaa50"
+      }
+    },
+    "buildings": 6205,
+    "editableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+    "floorPoints": 60962,
+    "format": "berlin-havel-25-loot-diagnostics-offline-stage-1",
+    "nativeGameServerRun": false,
+    "packageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+    "riffyDiagnosticScriptSha256": {
+      "BerlinSurveyLootBatch.c": "fcb663e03cc61991013f983d0fc466e62133d850603c26dcbe466447b542d68c",
+      "prepare-loot-survey-set.py": "f3ec33e9dd9bc019e85a1f2bb349dbed3f77e74929f9bb3f0014aaba1554d984",
+      "stage-baked-pond.sh": "4515a8ca79e44c3e7e8386924f83d85f3c13a1595c27372a1748c2fd3bd7283f",
+      "stage-survey-structures.sh": "62073b9760e15df6ababc2761f04ebace1c99844e3556986442b1eae91a20ab2"
+    },
+    "sourceExtensionProofSha256": "5962084daf49d00144451713c10021072a439a32a557884ecbdefefe7bbc3365",
+    "terrainPboSha256": "3d8369f8fe997035a68079d23fff49a4d4c5beee20be45887be955318ba269e3"
+  },
+  "verifiedPackage": {
+    "archives_sha256": {
+      "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+      "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+      "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+      "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+      "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+      "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+      "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+      "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+      "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+      "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+      "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+      "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+      "berlin_city_lod2_374_5809.pbo": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+      "berlin_city_lod2_375_5809.pbo": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+      "berlin_city_lod2_376_5809.pbo": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+      "berlin_city_lod2_377_5809.pbo": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+      "berlin_city_lod2_377_5811.pbo": "35574893aa9eafe2ef93a5719ad7c1015ab0c5956d78cadde1fb80a9e299ec11",
+      "berlin_city_lod2_378_5809.pbo": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+      "berlin_city_lod2_379_5809.pbo": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+      "berlin_city_lod2_379_5819.pbo": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+      "berlin_city_lod2_380_5809.pbo": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4",
+      "berlin_city_lod2_380_5819.pbo": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+      "berlin_city_lod2_383_5824.pbo": "a87e185dd880dfd044397234e8904d373764b8fe43da829b67db3086b222f694",
+      "berlin_city_lod2_384_5810.pbo": "f98f1869c2aa4a490b2c0e807fee8f9171e4bdc21c0aba0d34cdcb395f34aca3",
+      "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31",
+      "berlinfull.pbo": "3d8369f8fe997035a68079d23fff49a4d4c5beee20be45887be955318ba269e3"
+    },
+    "catalog_sha256": "00fda2b7eb5c820b07a683186fcc4808fd13be3b1f5c974a06115803bd3e51ea",
+    "native_model_count": 12291,
+    "wrp_sha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b"
+  },
+  "verifiedPackageAcceptance": {
+    "format": "berlin-havel-25-offline-package-acceptance-1",
+    "gameServerRun": false,
+    "independentReserveNative": null,
+    "nativeCompilerLaunchedByThisTool": false,
+    "packageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+    "primaryNative": {
+      "bakedWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+      "build": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-havel-25-ready.BrKvXm/compile-input",
+      "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 300368 object IDs/transforms and 12298 indexed model paths match the source WRP",
+      "protonExit": 0,
+      "windowsCompilerExit": 0
+    },
+    "readyProofSha256": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa",
+    "signedArchiveCount": 26
+  }
+}
