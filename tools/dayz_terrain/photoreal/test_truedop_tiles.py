@@ -6,7 +6,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from truedop_metadata import GEO_TIFF_UUID, inspect_header
-from truedop_tiles import archive_record, digest, pixel_window, select_windows
+from truedop_tiles import archive_members, archive_record, digest, pixel_window, select_windows
 
 
 NAME = "dop20rgbi_33_380_5828_2_be_2025.jp2"
@@ -53,6 +53,21 @@ def jp2_header(shift=0):
 
 
 class TrueDopTests(unittest.TestCase):
+    def test_archive_preserves_an_official_wrapper_path(self):
+        with TemporaryDirectory() as work:
+            path = Path(work) / "Südost.zip"
+            name = "dop20rgbi_33_380_5828_2_be_2026.jp2"
+            with ZipFile(path, "w") as archive:
+                archive.writestr("Südost/", b"")
+                archive.writestr(f"Südost/{name}", jp2_header().ljust(65536, b"\0"))
+            members = archive_members(path, 2026)
+            self.assertEqual([member["name"] for member in members], [f"Südost/{name}"])
+            self.assertEqual(members[0]["boundsUtm"], [380000, 5828000, 382000, 5830000])
+            with ZipFile(path, "a") as archive:
+                archive.writestr(name, jp2_header().ljust(65536, b"\0"))
+            with self.assertRaisesRegex(ValueError, "duplicate sheet"):
+                archive_members(path, 2026)
+
     def test_exact_affine_and_pixel_center_agreement(self):
         record = inspect_header(NAME, jp2_header())
         self.assertEqual(record["boundsUtm"], [380000, 5828000, 382000, 5830000])

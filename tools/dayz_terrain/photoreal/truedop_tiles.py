@@ -85,13 +85,19 @@ def source_inventory(source):
 def archive_members(path, year=None):
     records = []
     seen = set()
+    wrapper = f"{path.stem}/"
     with ZipFile(path) as archive:
         for info in archive.infolist():
-            if info.is_dir() or info.filename in seen or info.file_size < HEADER_LIMIT or info.file_size > 200_000_000:
-                raise ValueError(f"{path}: invalid or duplicate sheet {info.filename}")
-            seen.add(info.filename)
+            name = info.filename.removeprefix(wrapper)
+            if name in seen:
+                raise ValueError(f"{path}: duplicate sheet {info.filename}")
+            seen.add(name)
+            if info.is_dir() and info.filename == wrapper:
+                continue
+            if info.is_dir() or info.file_size < HEADER_LIMIT or info.file_size > 200_000_000:
+                raise ValueError(f"{path}: invalid sheet {info.filename}")
             with archive.open(info) as file:
-                proof = inspect_header(info.filename, file.read(HEADER_LIMIT), year)
+                proof = inspect_header(name, file.read(HEADER_LIMIT), year)
             records.append({**proof, "name": info.filename, "size": info.file_size,
                             "compressedSize": info.compress_size, "crc32": f"{info.CRC:08x}"})
     if not records:
@@ -242,7 +248,7 @@ def decode_window(archive, member, window, scratch, decoder):
             sha.update(chunk)
             target.write(chunk)
     with source.open("rb") as file:
-        reread = inspect_header(info.filename, file.read(HEADER_LIMIT))
+        reread = inspect_header(Path(info.filename).name, file.read(HEADER_LIMIT))
     if any(member[key] != value for key, value in reread.items()):
         raise ValueError(f"{info.filename}: embedded georeference has changed")
     subprocess.run([decoder, "-i", str(source), "-o", str(scratch / "crop.pgx"),

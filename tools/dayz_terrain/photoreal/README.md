@@ -108,7 +108,20 @@ Der Helfer benötigt libvips mit dem Programm `vips`, NumPy und pyproj. Er prüf
 
 Gib den erzeugten Ordner an `build_berlin.py stage --textures <Ordner>` weiter. Die Prüfsummen und Bildköpfe werden vom vorhandenen Staging-Helfer übernommen und geprüft. `photoreal.json` enthält die Herkunft, den Pixelversatz und eine Messung des RGB-Übergangs. Das kleine Vergleichsbild zeigt Grundtextur, harten Austausch und Überblendung. [Import und Layer-Generierung](../native_build/README.md#terrain-builder-import)
 
-Die Potsdamer Probe wurde mit dem 8K-Paar aus dem Terrain-Builder-Projekt geprüft. Beim Rücklesen stimmten alle 67.104.544 Pixel außerhalb des Ausschnitts bytegenau mit dem Original überein. Das native Staging akzeptierte Textur, Maske und Manifest. Für die 16K-Probe wird das entsprechende originale Textur- und Maskenpaar benötigt. Die Prüfung in Terrain Builder und DayZ steht aus.
+Für mehrere Gebiete wiederhole `--ortho` im selben Aufruf. Jeder Ordner liefert sein eigenes geprüftes Rechteck. Die Rechtecke müssen disjunkt sein. `--bounds` ist die Koordinatenprüfung für einen einzelnen Ausschnitt. Bei einem Stapel prüft der Helfer die Koordinaten aus jedem Quellbeleg und erzeugt eine nummerierte Vergleichsdatei je Ausschnitt. Das Grundbild wird zeilenweise in einem Durchlauf dekodiert und als neues PNG geschrieben. Der Bildspeicher für Quellfarben und Prüfvergleiche wächst mit den ausgewählten Ausschnitten.
+
+```bash
+VIPS_CONCURRENCY=1 python3 tools/dayz_terrain/photoreal/merge_truedop_atlas.py \
+  --base "$TERRAIN_WORKDRIVE" --profile "$TERRAIN_WORKDRIVE/manifest.json" \
+  --ortho GeneratedBerlin/Potsdamer-TrueDOP \
+  --ortho GeneratedBerlin/Wannsee-TrueDOP \
+  --ortho GeneratedBerlin/Rixdorf-TrueDOP \
+  --out GeneratedBerlin/Textures-TrueDOP-Batch
+```
+
+Die neun vorliegenden 2026-Archive enthalten 283 Blätter mit übereinstimmenden GeoJP2- und GMLJP2-Koordinaten. Der Blattschnitt umfasst laut ALKIS-Bezirksgrenzen alle 890,67 km² Berliner Bezirksfläche. Kein Blatt deklariert einen NoData-Wert. Die tatsächliche RGBI-Belegung wird erst beim Extrahieren eines jeweiligen Ausschnitts geprüft. Die 52 Blätter in `Südost.zip` liegen unter dem gleichnamigen ZIP-Ordner.
+
+Im 8K-Importtest wurden der Potsdamer Bereich, Strandbad Wannsee und Neukölln-Rixdorf in einem Durchlauf übernommen. Die Rückleseprüfung bestätigte 67.102.496 bytegleiche Pixel außerhalb der drei Ausschnitte und 6.368 erneut berechnete Pixel darin. Das native Staging akzeptierte Textur, Maske und Manifest. Für die 16K-Probe wird das entsprechende originale Textur- und Maskenpaar benötigt. Die Prüfung in Terrain Builder und DayZ steht aus.
 
 ## Datenquellen
 
