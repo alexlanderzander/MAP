@@ -1,0 +1,79 @@
+{
+  "acceptanceScriptSha256": "24fc170740cfc98f8988afd466a1aeedab8bff348ecd177b61c409b827a1d601",
+  "configurationSha256": "a95292ca8d2f81a3c7c43ec7bb8faa31b057fca2fa06739b477b1032187bcdae",
+  "configurationStage": "staging/berlin-havel-24-offline-acceptance.hBXUgZ/inputs.json",
+  "expectedSignedArchives": 25,
+  "failedNativeStatusAndMissingCompiledReserveTestPassed": true,
+  "format": "berlin-havel-24-offline-package-loot-preflight-proof-1",
+  "gameServerRun": false,
+  "lootRuntimeStageStarted": false,
+  "nativeCompilerLaunchedByThisTool": false,
+  "nativeLootIdsAgainstPriorSixActualDiagnosticPlansChecked": true,
+  "packageAndLootStateAtVerification": "Parked until a separately authenticated native reserve has compiled",
+  "packageCreationStarted": false,
+  "primaryNative": {
+    "editableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "nativeOutputBytes": 108569729,
+    "nativeOutputSha256": "061cfd18b7379e96af1e39752b525ec326922ec3467e5b9888b6c28f8bdb7684",
+    "nativeRunLogSha256": "20f883efcbc02bd029c6bcfe0c8c06460a8486dce697f7af3d0cc3f981e83b88",
+    "outputShaReceipt": "ff62e4f9535d5c4a5d79e6f70bfb327f3ca2542d9146e959fcf1e758f94a4923",
+    "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 299514 object IDs/transforms and 11191 indexed model paths match the source WRP",
+    "protonExit": 247,
+    "windowsCompilerExit": 0
+  },
+  "primaryReadyProofSha256": "23259d2efa192e6d30183e2202a9f339785f90eefd8081bc23a84f065cae92fd",
+  "queuedLocalJob": "riffy-havel-24-offline-package-loot.service",
+  "reservedInputsReadyProofSha256": "aba131fb46e8a8ad321a68aae2ed7ea0568f7a9e5c286c764dd02cd88651c61f",
+  "riffyDiagnosticScriptSha256": {
+    "BerlinSurveyLootBatch.c": "fcb663e03cc61991013f983d0fc466e62133d850603c26dcbe466447b542d68c",
+    "prepare-loot-survey-set.py": "f3ec33e9dd9bc019e85a1f2bb349dbed3f77e74929f9bb3f0014aaba1554d984",
+    "stage-baked-pond.sh": "4515a8ca79e44c3e7e8386924f83d85f3c13a1595c27372a1748c2fd3bd7283f",
+    "stage-survey-structures.sh": "62073b9760e15df6ababc2761f04ebace1c99844e3556986442b1eae91a20ab2"
+  },
+  "riffyDiagnosticsUnmodifiedInRiffyRepo": true,
+  "separateCompiledReservePending": true,
+  "signedCityTiles": 24,
+  "verifiedLootSourceExtensionProofSha256": "7c0cf3bfd1b318a7a84f12440bbb0495cb2f0e59e994af685e9ed9f223fc53df",
+  "verifiedLootSources": {
+    "batches": [
+      {
+        "buildings": 1024,
+        "floorPoints": 9824,
+        "placements": "placements-0001.json",
+        "sha256": "ea83f978a8c10a92b31e1d0fb63f00da16e8707006f9a12a517599fcc456076a"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9154,
+        "placements": "placements-0002.json",
+        "sha256": "22bd2c5f582f8142fd9033714eea5bebfb64aa0be481827a526450bcac83260e"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9725,
+        "placements": "placements-0003.json",
+        "sha256": "070fdc4230c60cbf5ee7e679fb71ce2130f91ecd27dceb1d507d7cf648c34db3"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9315,
+        "placements": "placements-0004.json",
+        "sha256": "58b38ef9d9a2d748fd292c8cd8c6d0fda6413525e249fc6af02f4a56ddd97c93"
+      },
+      {
+        "buildings": 1024,
+        "floorPoints": 9685,
+        "placements": "placements-0005.json",
+        "sha256": "baf035b33de05dfb5357e6f1080efdb32eab784e63f5d3fee59a01d8c25e5dfb"
+      },
+      {
+        "buildings": 287,
+        "floorPoints": 3839,
+        "placements": "placements-0006.json",
+        "sha256": "7b4fd87cb318a785d83604a1e32e82837f62be36b15e7eb1f7a2a708715d7690"
+      }
+    ],
+    "buildings": 5407,
+    "floorPoints": 51542
+  }
+}
