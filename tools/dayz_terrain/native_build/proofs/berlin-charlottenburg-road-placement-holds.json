@@ -1,0 +1,113 @@
+{
+  "blockedFromPlacementModelPaths": [
+    "riffy/berlinfull/models/streets/berlin_road_sidewalk_0231_0176.p3d",
+    "riffy/berlinfull/models/streets/berlin_road_sidewalk_0236_0167.p3d",
+    "riffy/berlinfull/models/streets/berlin_road_sidewalk_0236_0173.p3d",
+    "riffy/berlinfull/models/streets/berlin_road_sidewalk_0237_0168.p3d",
+    "riffy/berlinfull/models/streets/berlin_road_sidewalk_0237_0169.p3d",
+    "riffy/berlinfull/models/streets/berlin_road_sidewalk_0238_0174.p3d"
+  ],
+  "compilerIncludesExactSourceAssets": true,
+  "format": "berlin-charlottenburg-road-placement-holds-1",
+  "placementApproval": "pending_full_Wrp_and_grade_checks",
+  "placementApprovedModelPaths": [],
+  "sourceHolds": {
+    "deferredIndoorRoadwayDuplicate": [
+      "cl_gehweg.607573"
+    ],
+    "railUnderpass": {
+      "lanesPendingAbsolutePavementHeights": {
+        "cm_fahrbahn.17137": 644.5066693540722,
+        "cm_fahrbahn.19933": 643.1414656468846
+      },
+      "proofSha256": "b42bdbcc7da5ca5a0070d44fb36ceb6285056c6a1ef4ef5c931d6909818cdbd9",
+      "retainingWallsPendingLowerGrade": [
+        "DEBEATKB100008S5",
+        "DEBEATKB100008SM"
+      ],
+      "structure": "b_bauwerke.18505"
+    },
+    "sidewalkModelIdsWithPositiveAreaInHeldFeature": [
+      "berlin_road_sidewalk_0231_0176",
+      "berlin_road_sidewalk_0236_0167",
+      "berlin_road_sidewalk_0236_0173",
+      "berlin_road_sidewalk_0237_0168",
+      "berlin_road_sidewalk_0237_0169",
+      "berlin_road_sidewalk_0238_0174"
+    ],
+    "sidewalks": [
+      {
+        "buildings": [
+          "DEBE04YY50000FYy"
+        ],
+        "networkDecision": "requires_surveyed_reconnection",
+        "roadFeature": "cl_gehweg.144889",
+        "state": "hold_for_clearance_or_mesh"
+      },
+      {
+        "buildings": [
+          "DEBE04YY50000HZa",
+          "DEBE04YY50000LOt"
+        ],
+        "networkDecision": null,
+        "roadFeature": "cl_gehweg.148462",
+        "state": "hold_for_level_or_structure"
+      },
+      {
+        "buildings": [
+          "DEBE04YY50002bq6",
+          "DEBE04YY50002crX"
+        ],
+        "networkDecision": null,
+        "roadFeature": "cl_gehweg.178992",
+        "state": "hold_for_level_or_structure"
+      },
+      {
+        "buildings": [
+          "DEBE04YY500005Eb",
+          "DEBE04YY50002cy3"
+        ],
+        "networkDecision": null,
+        "roadFeature": "cl_gehweg.256555",
+        "state": "hold_for_level_or_structure"
+      },
+      {
+        "buildings": [
+          "DEBE04YY50000LOt"
+        ],
+        "networkDecision": null,
+        "roadFeature": "cl_gehweg.547170",
+        "state": "hold_for_level_or_structure"
+      },
+      {
+        "buildings": [
+          "DEBE04YY50000L9X"
+        ],
+        "networkDecision": "requires_surveyed_reconnection",
+        "roadFeature": "cl_gehweg.605252",
+        "state": "hold_for_clearance_or_mesh"
+      },
+      {
+        "buildings": [
+          "DEBE04YY50000CXO"
+        ],
+        "networkDecision": "verified_source_retirement_on_existing_indoor_roadway",
+        "roadFeature": "cl_gehweg.607573",
+        "state": "hold_for_clearance_or_mesh"
+      }
+    ],
+    "sybelstrasseStructuralHold": "cm_fahrbahn.7639"
+  },
+  "sourceReadbackSha256": "c7d8fa14c7adb12c6c95b22bb5a73ffa8c4eeff6236c6342add6b52ad0b761c6",
+  "terrainSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "withheldCarriagewayPhysicalReadback": {
+    "charlottenburgLowerRoad": {
+      "physicalRoadwayOverlapAfter2mmBoundaryInsetM2": 0.0,
+      "physicalRoadwayOverlapM2": 0.024335810623590037
+    },
+    "sybelstrasse15": {
+      "physicalRoadwayOverlapAfter2mmBoundaryInsetM2": 0.0,
+      "physicalRoadwayOverlapM2": 0.0028011321335199833
+    }
+  }
+}

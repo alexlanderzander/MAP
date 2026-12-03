@@ -1,0 +1,27 @@
+{
+  "binarizeRan": false,
+  "binarizeSha256": "bb0f8bdb468fc09fbf7f03bbf71f4145ec85d8ec1e93150ee4544095f989c41f",
+  "blockCounts": {
+    "r0022-c0016": 24,
+    "r0022-c0017": 55,
+    "r0023-c0016": 86,
+    "r0023-c0017": 173,
+    "r0024-c0016": 10,
+    "r0024-c0017": 18
+  },
+  "editableModels": 366,
+  "exactMlodBytesInBothCopies": true,
+  "format": "berlin-charlottenburg-road-compiler-input-1",
+  "inputLedgerSha256": "6a0b7090e80f20e87ce63a49b98e038001dfbb22830c728dd05fff322671d0ae",
+  "nativePackageBuilt": false,
+  "nativeWorldModified": false,
+  "outputEmpty": true,
+  "pinnedFiles": 745,
+  "placementHoldManifestSha256": "ad627232e641241ee0ba2ff1c17aa2eac6c33069cb3495b180c26ce5339ba3eb",
+  "privateProtonRegistrySha256": "3a4078b17476ce165a91a6632773ab77680d5a9faf8f3ee5c43ede710dc1e56c",
+  "roadOdolVerifierSha256": "abbab2b253867edc6021360c3692086b2221c0d975d1e0d2e0af0085c46697d2",
+  "roadwayTriangles": 107749,
+  "sourceReadbackSha256": "c7d8fa14c7adb12c6c95b22bb5a73ffa8c4eeff6236c6342add6b52ad0b761c6",
+  "stagedSourceManifestSha256": "46501c1ccb0f342304738b8ec875131ae128fe6fe60cb01c99d949dbe533354c",
+  "terrainSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b"
+}
