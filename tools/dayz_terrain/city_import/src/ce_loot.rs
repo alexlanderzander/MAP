@@ -1,4 +1,5 @@
 pub(crate) mod batch;
+pub(crate) mod batch_sources;
 
 use crate::{fetch::sha, loot, read_json, world, write_json, WORLD_SIZE};
 use anyhow::{anyhow, ensure, Context, Result};
@@ -339,12 +340,7 @@ fn read_placement(path: &Path) -> Result<loot::ProposedLoot> {
     Ok(proposal)
 }
 
-fn add_survey(
-    building: loot::ProposedBuilding,
-    indexed: Option<&BTreeMap<String, IndexedModel>>,
-    surveys: &mut BTreeMap<String, Surveyed>,
-    building_ids: &mut BTreeSet<String>,
-) -> Result<()> {
+fn validate_survey_placement(building: &loot::ProposedBuilding, point_limit: usize) -> Result<String> {
     let path = canonical(&building.model);
     ensure!(
         loot::valid_key(&building.id)
@@ -352,10 +348,21 @@ fn add_survey(
             && path.starts_with("riffy/berlinfull/models/city/")
             && path.rsplit('/').next() == Some(format!("{}.p3d", building.name).as_str())
             && bounded_position(building.position.map(|f| f as f32))
-            && building.interior.slots.len() <= 128,
+            && building.interior.slots.len() <= point_limit,
         "Invalid native building placement {}",
         building.id
     );
+    Ok(path)
+}
+
+fn add_survey(
+    building: loot::ProposedBuilding,
+    indexed: Option<&BTreeMap<String, IndexedModel>>,
+    surveys: &mut BTreeMap<String, Surveyed>,
+    building_ids: &mut BTreeSet<String>,
+    point_limit: usize,
+) -> Result<()> {
+    let path = validate_survey_placement(&building, point_limit)?;
     ensure!(
         building_ids.insert(building.id.clone()),
         "Repeated surveyed building {}",
@@ -398,7 +405,7 @@ fn surveyed_inputs(
             .into_iter()
             .filter(|b| !b.interior.slots.is_empty())
         {
-            add_survey(building, indexed, &mut surveys, &mut building_ids)?;
+            add_survey(building, indexed, &mut surveys, &mut building_ids, 128)?;
         }
     }
     ensure!(

@@ -45,13 +45,13 @@ struct Catalog {
     anchors: Vec<Anchor>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 pub(crate) struct ProposedLoot {
     pub world: String,
     pub buildings: Vec<ProposedBuilding>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 pub(crate) struct ProposedBuilding {
     pub id: String,
     pub name: String,
@@ -62,7 +62,7 @@ pub(crate) struct ProposedBuilding {
     pub interior: ProposedInterior,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 pub(crate) struct ProposedInterior {
     #[serde(rename = "lootSlots", default)]
     pub slots: Vec<ProposedSlot>,

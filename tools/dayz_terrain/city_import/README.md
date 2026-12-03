@@ -95,6 +95,12 @@ Der zugehörige Stager ist `stage-survey-structures.sh --batch` im Riffy-Repo. N
 
 Für größere Gebäudegruppen enthält der gleiche Eingabeplan `nativeBatches`. Jeder Eintrag enthält seine eigenen `probePlacements`, die zu erzeugende Datei `plan` und die spätere Ergebnisdatei `results`. Die Planpfade stehen im gemeinsamen neuen Ausgabeordner. Der Importer liest die gepinnte WRP und die Modellarchive einmal pro Aufruf und weist wiederholte Gebäude oder Punkte über alle Kacheln gemeinsam ab. Alle Enginesichtungen müssen zu demselben signierten Kartenstand gehören.
 
+`loot-source-batches` verteilt mehrere `placements.json` auf diese Gruppen, bevor das native Paket verfügbar ist. Der Beleg `placement-batches.json` enthält die SHA-256 der Eingaben und Ausgaben sowie die Gebäude- und Punktzahl je Gruppe. Ein Gebäude bleibt vollständig in einer Gruppe. Ein Gebäude mit mehr als 128 Punkten benutzt dasselbe Gesamtlimit von 12.288 Punkten je Diagnose-Lauf. Die Quelle allein bestätigt noch keine nutzbare Bodenauflage, und der nachfolgende `loot-probe-plan` prüft weiterhin die signierten Archive und WRP-Transformationen.
+
+```bash
+./target/release/riffy-berlin-city loot-source-batches loot-quellgruppen placements-west.json placements-ost.json
+```
+
 ```json
 {
   "nativeBatches": [

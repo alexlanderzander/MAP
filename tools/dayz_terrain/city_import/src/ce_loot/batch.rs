@@ -1,8 +1,8 @@
 use super::*;
 use serde::Serialize;
 
-const MAX_BUILDINGS: usize = 1_024;
-const MAX_POINTS: usize = 12_288;
+pub(super) const MAX_BUILDINGS: usize = 1_024;
+pub(super) const MAX_POINTS: usize = 12_288;
 const FORMAT: &str = "berlin-native-loot-batch-1";
 
 #[derive(Deserialize)]
@@ -142,7 +142,7 @@ fn requests(
                         );
                     }
                     let model = canonical(&building.model);
-                    add_survey(building, Some(&indexed), &mut surveys, &mut building_ids)?;
+                    add_survey(building, Some(&indexed), &mut surveys, &mut building_ids, MAX_POINTS)?;
                     group_by_model.insert(model, group_index);
                     ensure!(
                         surveys.len() - first_building <= MAX_BUILDINGS

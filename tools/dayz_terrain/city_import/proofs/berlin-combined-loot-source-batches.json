@@ -1,0 +1,60 @@
+{
+  "batchManifestSha256": "fe1f6e52547484dbc80267f105f4c7ed8946c18f6d34f6cee5505191d5009a5b",
+  "batches": [
+    {
+      "buildings": 1024,
+      "floorPoints": 9824,
+      "placements": "placements-0001.json",
+      "sha256": "ea83f978a8c10a92b31e1d0fb63f00da16e8707006f9a12a517599fcc456076a"
+    },
+    {
+      "buildings": 1024,
+      "floorPoints": 9154,
+      "placements": "placements-0002.json",
+      "sha256": "22bd2c5f582f8142fd9033714eea5bebfb64aa0be481827a526450bcac83260e"
+    },
+    {
+      "buildings": 1024,
+      "floorPoints": 9725,
+      "placements": "placements-0003.json",
+      "sha256": "070fdc4230c60cbf5ee7e679fb71ce2130f91ecd27dceb1d507d7cf648c34db3"
+    },
+    {
+      "buildings": 1024,
+      "floorPoints": 9315,
+      "placements": "placements-0004.json",
+      "sha256": "58b38ef9d9a2d748fd292c8cd8c6d0fda6413525e249fc6af02f4a56ddd97c93"
+    },
+    {
+      "buildings": 1024,
+      "floorPoints": 9685,
+      "placements": "placements-0005.json",
+      "sha256": "baf035b33de05dfb5357e6f1080efdb32eab784e63f5d3fee59a01d8c25e5dfb"
+    },
+    {
+      "buildings": 208,
+      "floorPoints": 2921,
+      "placements": "placements-0006.json",
+      "sha256": "d958dca8b928ad19a67ff68f6f7e2cc39ac6c5dabd4fe657ffad140d6f53c257"
+    }
+  ],
+  "buildingCount": 5328,
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "exactSignedCityModelCount": 9221,
+  "floorPointCount": 50624,
+  "format": "berlin-combined-loot-source-batch-proof-1",
+  "largeBuildingsWithoutTruncation": 8,
+  "largestBuildingFloorPointCount": 267,
+  "maxSourceCoordinateDifferenceM": 0.0,
+  "scope": "derived source proposals only; native floor and engine measurements pending",
+  "signedModelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+    "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+  ],
+  "unchangedPreviousSignedProbePlans": 3
+}

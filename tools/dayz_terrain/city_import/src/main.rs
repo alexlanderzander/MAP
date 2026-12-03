@@ -129,6 +129,10 @@ fn main() -> Result<()> {
         [cmd, input, output] if cmd == "loot-probe-plan" => {
             ce_loot::batch::prepare(Path::new(input), Path::new(output))
         }
+        [cmd, output, first, rest @ ..] if cmd == "loot-source-batches" => {
+            let sources = std::iter::once(first).chain(rest).map(Path::new);
+            ce_loot::batch_sources::split(sources, Path::new(output))
+        }
         [cmd, input, output] if cmd == "loot-from-batch-probe" => {
             ce_loot::batch::export_points(Path::new(input), Path::new(output))
         }
@@ -163,6 +167,7 @@ fn main() -> Result<()> {
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_PLAN_DIRECTORY_OR_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
             "riffy-berlin-city loot-from-probe PLACEMENTS.json DAYZ_SCRIPT.log SIGNED_TERRAIN.pbo NEW_LOOT_POINTS.tsv\n",
             "riffy-berlin-city loot-probe-plan INPUT.json NEW_BATCH_PLAN.json\n",
+            "riffy-berlin-city loot-source-batches NEW_DIRECTORY PLACEMENTS.json [PLACEMENTS.json ...]\n",
             "riffy-berlin-city loot-from-batch-probe INPUT.json NEW_LOOT_POINTS.tsv\n",
             "riffy-berlin-city ce-loot-plan INPUT.json NEW_DIRECTORY\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
