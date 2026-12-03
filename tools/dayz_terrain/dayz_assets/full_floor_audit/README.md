@@ -1,0 +1,37 @@
+# Existing-entrance ground-floor audit
+
+The frozen 171-tile baseline has 53,253 whole ground floors out of 60,240 eligible buildings, with 1,695 partial entry rooms. The baseline is 88.4014% and is 963 whole ground floors short of 90%. The largest exterior-only reasons are insufficient roof clearance (1,752), an unavailable matching facade or approach (1,196), entrance steps (915), disconnected source parts (457) and ground grade requiring steps (448).
+
+The census validates each frozen source receipt and the matching 171-tile checkpoint set. Of the 1,695 partial rooms, 1,499 have one connected buffered floor above the existing 650 m² localization threshold. A clear connected core begins behind the accepted doorway in 1,486 cases across 115 tiles. Spandau contributes 1,150, Steglitz-Zehlendorf 268, Charlottenburg-Wilmersdorf 48 and Reinickendorf 20. The other eight districts are outside this cohort.
+
+The audit reuses each accepted doorway and collision lintel. It covers the full connected buffered room with an authored Roadway that follows the exact native terrain triangles. The ceiling stays at least 2.58 m above the supported floor and below every relevant measured roof plane. Roadway grade stays at or below 0.28. The measured roof, shell, footprint and placement stay fixed. A separate write/read check verifies each accepted geometry and checks that loot locations sit on the new floor. A failed geometry leaves the existing partial room intact.
+
+The pilot fits 17 of 40 sample buildings from 28 frozen tiles. The completed sweep verifies 731 replacements across the 115 affected tiles. That raises the offline whole-floor count to 53,984 of 60,240 (89.615%, 232 below the 90% target). `whole-floor-proof.json` pins the source checkpoint set, per-tile audit receipts, accepted IDs and accepted replacement geometry by SHA-256. The audit verifies the source geometry. Native MLOD export, signed ODOL and client traversal are still open.
+
+## Replay
+
+Run from the shared workspace. The proof uses the checked-in Python modules alongside the existing geospatial environment and the same frozen source plan. The Python virtual environment already includes Shapely.
+
+```bash
+p="$PWD/work/berlin-native"
+checkout="$p/test-prep/wholeroom-expansion-audit.ghjQMN/MAP"
+assets="$checkout/tools/dayz_terrain/dayz_assets"
+script="$assets/full_floor_audit"
+batch="$p/staging/whole-city-geometry-alkis-v2"
+terrain="$p/staging/potsdamer-native-composition/berlinfull.wrp"
+boundaries="$p/survival-input/coverage-boundaries/berlin-districts-epsg25833.geojson"
+python="$p/survival-input/.geo-venv/bin/python"
+run="$p/test-prep/wholeroom-expansion-replay"
+mkdir -p "$run"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$assets"
+"$python" "$script/census.py" "$batch" "$assets/proofs/berlin-171-tile-districts.json" \
+  "$run/entry-room-census.json" "$boundaries"
+"$python" "$script/expand.py" "$batch" "$terrain" "$run/entry-room-census.json" "$run/sample"
+"$python" "$script/verify_expanded.py" "$batch" "$terrain" "$run/sample"
+systemd-run --user --wait --pipe --unit=riffy-berlin-full-room-sweep-replay \
+  -p CPUQuota=45% -p MemoryHigh=420M -p MemoryMax=550M -p Nice=14 -p IOWeight=16 \
+  env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$assets" "$python" "$script/sweep.py" \
+  "$batch" "$terrain" "$run/entry-room-census.json" "$run/sample" "$run/sweep"
+```
+
+Running the last command again resumes the same plan from the sealed tile directories. `--max-new-tiles 3` limits a window to three additional tiles. The original run is stored alongside this checkout in `entry-room-census.json`, `sample-first/`, and `sweep/`.
