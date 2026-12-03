@@ -46,43 +46,42 @@ struct Catalog {
 }
 
 #[derive(Deserialize)]
-struct ProposedLoot {
-    world: String,
-    buildings: Vec<ProposedBuilding>,
+pub(crate) struct ProposedLoot {
+    pub world: String,
+    pub buildings: Vec<ProposedBuilding>,
 }
 
 #[derive(Deserialize)]
-struct ProposedBuilding {
-    id: String,
-    name: String,
-    interior: ProposedInterior,
+pub(crate) struct ProposedBuilding {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub model: String,
+    #[serde(rename = "dayzXYZ", default)]
+    pub position: [f64; 3],
+    pub interior: ProposedInterior,
 }
 
 #[derive(Deserialize)]
-struct ProposedInterior {
+pub(crate) struct ProposedInterior {
     #[serde(rename = "lootSlots", default)]
-    slots: Vec<ProposedSlot>,
+    pub slots: Vec<ProposedSlot>,
 }
 
 #[derive(Deserialize)]
-struct ProposedSlot {
-    id: String,
+pub(crate) struct ProposedSlot {
+    pub id: String,
     #[serde(rename = "dayzXYZ")]
-    position: [f64; 3],
+    pub position: [f64; 3],
 }
 
-pub fn from_native_probe(
-    placement: &Path,
+pub type VerifiedPoints = BTreeMap<String, (String, f64, f64, f64)>;
+
+pub(crate) fn checked_points(
+    proposal: &ProposedLoot,
     log: &Path,
-    terrain: &Path,
-    output: &Path,
-) -> Result<()> {
-    ensure!(
-        terrain.extension().is_some_and(|ext| ext == "pbo"),
-        "Pass the checked terrain PBO"
-    );
-    let terrain_sha = sha(terrain)?;
-    let proposal: ProposedLoot = crate::read_json(placement)?;
+    terrain_sha: &str,
+) -> Result<VerifiedPoints> {
     ensure!(
         proposal.world == "berlinfull",
         "Expected BerlinFull loot candidates"
@@ -105,7 +104,7 @@ pub fn from_native_probe(
                 .split_whitespace()
                 .find_map(|field| field.strip_prefix("terrain_sha256="));
             ensure!(
-                expected == Some(terrain_sha.as_str()),
+                expected == Some(terrain_sha),
                 "Native probe uses a different signed terrain"
             );
             matched_terrain = true;
@@ -162,7 +161,7 @@ pub fn from_native_probe(
         "The native geometry probe did not pass"
     );
     let mut points = BTreeMap::new();
-    for building in proposal.buildings {
+    for building in &proposal.buildings {
         if building.interior.slots.is_empty() {
             continue;
         }
@@ -171,7 +170,7 @@ pub fn from_native_probe(
             "The native probe did not load {}",
             building.name
         );
-        for slot in building.interior.slots {
+        for slot in &building.interior.slots {
             let [x, y, z] = slot.position;
             let found = evidence
                 .get(&slot.id)
@@ -190,13 +189,29 @@ pub fn from_native_probe(
             );
             ensure!(
                 points
-                    .insert(slot.id, (building.id.clone(), x, y, z))
+                    .insert(slot.id.clone(), (building.id.clone(), x, y, z))
                     .is_none(),
                 "Repeated proposed loot point"
             );
         }
     }
     ensure!(!points.is_empty(), "No validated native loot anchors");
+    Ok(points)
+}
+
+pub fn from_native_probe(
+    placement: &Path,
+    log: &Path,
+    terrain: &Path,
+    output: &Path,
+) -> Result<()> {
+    ensure!(
+        terrain.extension().is_some_and(|ext| ext == "pbo"),
+        "Pass the checked terrain PBO"
+    );
+    let terrain_sha = sha(terrain)?;
+    let proposal = crate::read_json(placement)?;
+    let points = checked_points(&proposal, log, &terrain_sha)?;
     let file = OpenOptions::new()
         .create_new(true)
         .write(true)
@@ -214,7 +229,7 @@ pub fn from_native_probe(
     Ok(())
 }
 
-fn valid_key(key: &str) -> bool {
+pub(crate) fn valid_key(key: &str) -> bool {
     !key.is_empty()
         && key.len() <= 64
         && key
@@ -222,12 +237,39 @@ fn valid_key(key: &str) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct CeReceipt {
+    version: u8,
+    terrain_sha256: String,
+    files: BTreeMap<String, String>,
+}
+
+fn read_exclusions(path: &Path, terrain_sha: &str) -> Result<String> {
+    if !path.is_dir() {
+        return Ok(fs::read_to_string(path)?);
+    }
+    let receipt: CeReceipt = crate::read_json(&path.join("ce-plan.json"))?;
+    ensure!(
+        receipt.version == 1 && receipt.terrain_sha256 == terrain_sha,
+        "Native CE selection belongs to a different terrain"
+    );
+    for name in ["mapgrouppos.xml", "mapgroupproto.xml", "ce-building-ids.txt"] {
+        ensure!(
+            receipt.files.get(name) == Some(&sha(&path.join(name))?),
+            "The native CE selection changed: {name}"
+        );
+    }
+    Ok(fs::read_to_string(path.join("ce-building-ids.txt"))?)
+}
+
 pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Result<()> {
     ensure!(
         terrain.extension().is_some_and(|ext| ext == "pbo"),
         "Pass the packaged Berlin terrain PBO"
     );
-    let exclusions = fs::read_to_string(ce)?;
+    let terrain_sha256 = sha(terrain)?;
+    let exclusions = read_exclusions(ce, &terrain_sha256)?;
     let mut ce = HashSet::new();
     for line in exclusions
         .lines()
@@ -290,7 +332,7 @@ pub fn export(placements: &Path, ce: &Path, terrain: &Path, output: &Path) -> Re
     );
     let catalog = Catalog {
         version: 1,
-        terrain_sha256: sha(terrain)?,
+        terrain_sha256,
         anchors: by_point.into_values().collect(),
     };
     write_json(output, &catalog)?;

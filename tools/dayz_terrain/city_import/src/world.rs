@@ -149,7 +149,7 @@ pub struct Placement {
 }
 
 pub struct Bounds3d {
-    center: [f64; 3],
+    pub(crate) center: [f64; 3],
     height: f64,
     pub corners: [[f64; 2]; 4],
 }
@@ -179,10 +179,13 @@ pub fn model_info(root: &Path, path: &str) -> Result<Bounds3d> {
         .with_context(|| path.display().to_string())?
         .take(512)
         .read_to_end(&mut header)?;
+    model_bounds(&header).with_context(|| path.display().to_string())
+}
+
+pub(crate) fn model_bounds(header: &[u8]) -> Result<Bounds3d> {
     ensure!(
         header.starts_with(b"ODOL\x38\0\0\0"),
-        "Expected compiled ODOL v56 for {}",
-        path.display()
+        "Expected compiled ODOL v56"
     );
     let lods = word(&header, 8)? as usize;
     ensure!((1..=64).contains(&lods), "Unexpected ODOL resolution count");
@@ -425,19 +428,25 @@ pub fn model_catalog(source: &Path, output: &Path) -> Result<()> {
 
 pub fn check_bake(source: &Path, compiled: &Path) -> Result<()> {
     let terrain = Terrain::read(source)?;
+    let world = fs::read(compiled)?;
+    let count = check_baked_world(&terrain, &world, false)?;
+    println!("{count} native object IDs and positions match the source WRP");
+    Ok(())
+}
+
+pub fn check_baked_world(terrain: &Terrain, world: &[u8], check_basis: bool) -> Result<usize> {
     let mut objects = HashMap::new();
     let mut control = None;
     terrain.placements(|id, _, raw| {
-        let pos: [u8; 12] = raw[36..48].try_into()?;
+        let matrix: [u8; 48] = raw[..48].try_into()?;
         ensure!(
-            objects.insert(id, pos).is_none(),
+            objects.insert(id, matrix).is_none(),
             "Repeated source object {id}"
         );
-        control = Some((id, pos));
+        control = Some((id, <[u8; 12]>::try_from(&matrix[36..48])?));
         Ok(())
     })?;
     let (control_id, control_position) = control.context("No source records to verify")?;
-    let world = fs::read(compiled)?;
     ensure!(world.starts_with(b"OPRW"), "Expected the native OPRW build");
     const SIZE: usize = 64;
     let signature = control_id.to_le_bytes();
@@ -451,7 +460,7 @@ pub fn check_bake(source: &Path, compiled: &Path) -> Result<()> {
         let id = word(record, 0)?;
         if !objects
             .get(&id)
-            .is_some_and(|position| position == &record[44..56])
+            .is_some_and(|matrix| matrix[36..48] == record[44..56])
         {
             break;
         }
@@ -466,16 +475,16 @@ pub fn check_bake(source: &Path, compiled: &Path) -> Result<()> {
         ensure!(
             objects
                 .remove(&id)
-                .is_some_and(|position| position == record[44..56]),
-            "Compiled placement does not match source position or has a repeated ID: {id}"
+                .is_some_and(|matrix| matrix[36..48] == record[44..56]
+                    && (!check_basis || matrix[..36] == record[8..44])),
+            "Compiled placement does not match source geometry or has a repeated ID: {id}"
         );
     }
     ensure!(
         objects.is_empty(),
         "Some placements are missing from the OPRW"
     );
-    println!("{count} native object IDs and positions match the source WRP");
-    Ok(())
+    Ok(count)
 }
 
 #[cfg(test)]

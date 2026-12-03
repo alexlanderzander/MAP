@@ -50,13 +50,36 @@ Für den gleichen WRP können mehrere Listen im Feld `placements` des Plans komb
 
 ## Loot-Katalog erzeugen
 
-Der Hilfslauf für Gebäude speichert mögliche Lootpunkte als `loot-candidates.tsv`. Prüfe Boden, Türen und Item-Positionen in der nativen Engine. Die geprüfte Liste geht in `loot` ein. Die zweite Eingabe enthält die amtlichen IDs der Gebäude, die bereits von der nativen Central Economy versorgt werden. Der Katalog wird an den SHA-256 des tatsächlich signierten Gelände-PBO gebunden.
+Der Hilfslauf für Gebäude speichert mögliche Lootpunkte als `loot-candidates.tsv`. Prüfe Boden, Türen und Item-Positionen in der nativen Engine. Die geprüfte Liste geht in `loot` ein. Der Katalog wird an den SHA-256 des tatsächlich signierten Gelände-PBO gebunden.
 
 ```bash
 ./target/release/riffy-berlin-city loot-from-probe placements.json script_native.log berlinfull.pbo gepruefte-punkte.tsv
-./target/release/riffy-berlin-city loot gepruefte-punkte.tsv ce-gebaeude-ids.txt berlinfull.pbo berlin-city-loot.json
+./target/release/riffy-berlin-city ce-loot-plan ce-eingaben.json ce-auswahl
+./target/release/riffy-berlin-city loot gepruefte-punkte.tsv ce-auswahl berlinfull.pbo berlin-city-loot.json
 ```
 
 Der erste Befehl überprüft für das Potsdamer Prüfprofil die Gelände-Prüfsumme, Hausklasse, stabile Loot-ID und eine gemessene Bodenauflage fünf Zentimeter unter dem Item. Er schreibt Testgegenstände der Klasse `BandageDressing`. Im Prüfpaket bestanden alle 17 Innenbodenpositionen. Mit denselben Punkten verarbeitete der Rust-Relay acht simulierte Beobachter, maximal vier Aktionen pro Durchgang und eine Wiederholung nach Neustart.
+
+Die CE-Auswahl verarbeitet einen bereits zusammengeführten Bestand von Standardgebäuden und geprüfte Berliner Gebäude. Die Eingabepfade können relativ zur Eingabedatei angegeben werden.
+
+```json
+{
+  "version": 1,
+  "groupLimit": 12000,
+  "terrainPbo": "native/berlinfull.pbo",
+  "sourceWrp": "source/berlinfull.wrp",
+  "stockMission": "stock-mission",
+  "modelPbos": [{"path":"native/berlin_city.pbo","sha256":"SHA-256 des geprüften Modellarchivs"}],
+  "probes": [{"placements":"proof/placements.json","scriptLog":"proof/script_native.log"}]
+}
+```
+
+Die OPRW im Gelände-PBO muss mit der Quell-WRP in Objekt-IDs, Positionen und Transformationen übereinstimmen. Standardgruppen brauchen einen Stock-Prototyp mit Lootpunkten und dieselbe Klasse, Position und Drehung in der WRP. Für ein Berliner Modell werden alle gewählten Bodenpunkte mit dem Native-Probe-Log abgeglichen. Der Modell-PBO muss der im Input festgehaltenen Version entsprechen. Der gebaute Mittelpunkt muss zur Platzierung und zum ODOL passen. Die Berliner Gruppen unterstützen zunächst die unverändert orientierten, unskalierten Platzierungen des Stadt-Exports. Die Auswahl nimmt aus 500-m-Zellen reihum geprüfte Gruppen auf und bevorzugt geprüfte Berliner Modelle innerhalb einer Zelle.
+
+Der Ordner enthält die zusammengehörigen Dateien `mapgrouppos.xml`, `mapgroupproto.xml`, `ce-building-ids.txt` und `ce-plan.json`. Setze beide XML-Dateien gemeinsam im zugehörigen Terrain-Profil ein. Übergib für den zusätzlichen Loot den gesamten Ordner. Der Katalogprüfer kontrolliert den Gelände-Hash und die Hashes beider XML-Dateien und der ID-Liste. Er überspringt nur die im CE-Plan ausgewählten Berliner Gebäude. Die frühere Übergabe einer einzelnen ID-Datei wird weiter unterstützt. Wenn der Katalog keine weiteren Lootpunkte enthält, läuft die Mission ohne die optionale Loot-Datei.
+
+Die Offline-Prüfung mit dem Potsdamer Native-Testpaket bestätigte 288.498 WRP-Objekttransformationen und 12.000 passende Standardgruppen. Die Auswahl enthielt 11.999 Standardgruppen und das Gebäude `DEBE01YYK0002LSg` in insgesamt 3.310 belegten Zellen. Alle 17 CE-Offsets dieses Gebäudes ergaben nach Rückrechnung die geprüften Weltkoordinaten. Mit dem 12.000er-Limit übersprang der Rust-Katalog alle 17 Punkte korrekt. Bei einem zweiten Test mit fünf geografisch verteilten Standardgruppen gingen dieselben 17 Punkte in den ergänzenden Katalog ein. Der 12.000er-Export war bei Wiederholung byteidentisch. Eine geänderte Ausschlussliste wurde abgewiesen.
+
+Das historische Prüflog hält den Gelände-Hash fest. Der Modell-PBO des archivierten Prüflaufs wird zusätzlich aus der damaligen Testinstallation übernommen und im Plan per Hash festgeschrieben. Ein neues Gelände oder eine überarbeitete Modellgeometrie erfordert neue Native-Probe-Daten. Die Prüfung der neu erzeugten CE-Prototypen im DayZ-Mehrspielerbetrieb steht aus.
 
 Die Aktivierung und der isolierte Mehrspielertest stehen in der Loot-Dokumentation des Riffy-Repos. Rohdaten, private Signaturschlüssel, Spielstände und generierte Binärdateien liegen außerhalb des Quellverlaufs.
