@@ -1,0 +1,80 @@
+{
+  "acceptedPreviousReadyProofSha256": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa",
+  "changedGroupNativePhysics": {
+    "lod2_384_5810": {
+      "facesByPhysicsLod": {
+        "Fire Geometry": 256664,
+        "Geometry": 256664,
+        "Roadway": 17326,
+        "View Geometry": 256664
+      },
+      "modelsByPhysicsLod": {
+        "Fire Geometry": 1107,
+        "Geometry": 1107,
+        "Roadway": 798,
+        "View Geometry": 1107
+      },
+      "nativePhysicsReadbackSha256": "0c747db8f2df8668a3f070ce2179da41aa377c5c1e8962bf3eb8ddd0e00e7fd4",
+      "verifiedModels": 1107
+    },
+    "lod2_384_5818": {
+      "facesByPhysicsLod": {
+        "Fire Geometry": 305336,
+        "Geometry": 305336,
+        "Roadway": 21708,
+        "View Geometry": 305336
+      },
+      "modelsByPhysicsLod": {
+        "Fire Geometry": 713,
+        "Geometry": 713,
+        "Roadway": 603,
+        "View Geometry": 713
+      },
+      "nativePhysicsReadbackSha256": "282fcc25656836b299c00d428ed87096d6d8db2fdcf2b611b8517f58f479d50a",
+      "verifiedModels": 713
+    }
+  },
+  "changedPredecessorPins": [
+    "dependency-artifacts/verified-world.json",
+    "project/riffy/berlinfull/berlinfull.wrp",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06al32y00012.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000apk.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000ekf.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000esm.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000jg7.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000m4g.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000p4e.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000qbb.p3d",
+    "project/riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000wwh_42181aa8c0d0970b.p3d",
+    "world-models.txt"
+  ],
+  "compilerInputsSha256": "74ab8ca5ed9317f667c95041e8aa932569aba68347eee9fa68cbffcb8af6a35e",
+  "diagnosticOnly": true,
+  "editableObjects": 300829,
+  "editableTerrainAndMaterialsSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+  "editableWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "emptyCompilerOutputVerified": true,
+  "format": "berlin-havel26-nine-floors-diagnostic-compiler-input-1",
+  "includedNewCharlottenburgModels": 713,
+  "inheritedNativeP3dPinCount": 12290,
+  "inheritedNativeP3dPinsSha256": "71d33ac4d0708b0f6d02a11abe407b6956c75d9cc9dbfa5494cbf302e44e35a8",
+  "inheritedNonCityP3dPinCount": 1865,
+  "inheritedNonCityP3dPinsSha256": "57572331df365c25d4ae09d752a8a4f67f17987a6b0cdbd58cc5869216bc4105",
+  "nativeCompilerRun": false,
+  "nativeGameRun": false,
+  "nativeWorldBrushOutputVerified": false,
+  "newPins": 724,
+  "packageAcceptanceProofSha256": "05ee37133fee741ad36c13b468fa9594ef1a2058cf8a0edffed6cb282d3591d6",
+  "packageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+  "pins": 14235,
+  "releaseApproval": false,
+  "requiredModelListSha256": "748681aaf043656fdb80b8f976d7308773563d40fd29086453aead3ef15dd6a2",
+  "retainedPredecessorPinsExact": 13499,
+  "retiredOldFloorDependencyPins": 5,
+  "signedTiles": 26,
+  "stageDirectory": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-havel26-nine-floors-combined.eamwtV/compile-input",
+  "stagedWorldProofSha256": "0847146b082a058477a5c41fa7c0577c4136c0556909cf67671af64e51dec446",
+  "updatedHavelFloorModels": 9,
+  "verifiedCombinedCandidateProofSha256": "378ffd41e3b6a9199b5899e5377e214910f835ab4872660d5b1e89ded480d477",
+  "verifiedSignedCityModels": 11147
+}

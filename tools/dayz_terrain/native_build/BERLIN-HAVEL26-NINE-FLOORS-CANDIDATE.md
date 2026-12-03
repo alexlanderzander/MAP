@@ -25,3 +25,21 @@ nice -n 16 ionice -c3 "$p/survival-input/.geo-venv/bin/python" -B "$code/seal_ha
   --dayzmake "$p/dayzmake-3.2.1/binary/dayzmake-v3.2.1-debian-trixie-x86_64/dayzmake" \
   --output "$out"
 ```
+
+## Isolierte Compiler-Eingabe prüfen
+
+Die Compiler-Vorbereitung übernimmt die saubere Proton-Vorlage der Havel-Welt, die unverknüpfte Arbeitskopie der editierbaren WRP und genau die 11 signierten Indexgruppen. Der zusätzliche Prüflauf vergleicht alle Pins mit der angenommenen Havel-25-Eingabe. Er erlaubt den Charlottenburger Zuwachs, die neun belegten Havel-ODOL-Änderungen und die zugehörigen Eingabe- und Abhängigkeitsbelege. Der Hash des Terrain- und Materialpräfixes sowie die Inventare der nativen Kollisions-LODs bleiben nachvollziehbar. Der Hash der kompilierten WRP entsteht beim nativen Lauf. Der Rücklesetest vergleicht danach Gelände, Materialzellen und Objekttransformationen mit der editierbaren Quelle. [Beleg der isolierten Compiler-Eingabe](proofs/berlin-havel26-nine-floor-native-stage.json)
+
+```bash
+seed="$p/staging/berlin-havelchaussee-native.GqbLZ9/world-base/compiler-seed"
+importer="$p/test-prep/berlin-ce-multi-build.GVI9bF/release-cache/release/riffy-berlin-city"
+stage="$out-compile-input"
+parent="$p/test-prep/berlin-havel-25-ready.BrKvXm"
+accepted="$p/staging/berlin-havel-25-offline-acceptance.7CxhS3/accepted"
+mapfile -t roots < <(jq -r '.signedTileIndexes[].index.path | sub("/shard/city-model-index.json$";"")' "$out/verified-world.json")
+nice -n 19 ionice -c3 bash "$code/stage_city_world.sh" "$seed" "$out" "${roots[0]}" "$importer" "$stage" "${roots[@]:1}"
+nice -n 19 ionice -c3 "$p/survival-input/.geo-venv/bin/python" -B "$code/verify_havel26_nine_floor_stage.py" \
+  --previous "$parent/compile-input" --previous-ready "$parent/whole-world-ready.json" \
+  --previous-package-acceptance "$accepted/package-acceptance-proof.json" \
+  --source "$out" --stage "$stage" --output "$out-compiler-stage-diagnostic-receipt.json"
+```
