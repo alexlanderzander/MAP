@@ -2,6 +2,17 @@
 
 Der Helfer bereitet den Terrain-Builder-Import vor und erstellt nach dem WRP-Export mit den offiziellen DayZ Tools den signierten Mod `@BerlinFull`. Er benötigt Python 3.8 oder neuer. Für den WRP-Export und die Binarisierung brauchst du DayZ und DayZ Tools in Steam auf Windows. Richte im DayZ Tools Launcher das Arbeitslaufwerk `P:` ein und extrahiere die Spieldaten darauf. [DayZ Terrain Sample](https://community.bistudio.com/wiki/DayZ:Terrain_sample) · [DayZ Modding Basics](https://community.bistudio.com/wiki/DayZ:Modding_Basics)
 
+## Compiler-Eingaben nach dem Modellexport vorbereiten
+
+Der Stager liest den vollständigen Geometrieplan und den dazugehörigen MLOD-Bericht. Er prüft für jede Kachel die Modellzahl, Dateiformate und Prüfsummen. Eine fehlende oder fehlerhafte Kachel hält die Vorbereitung an. Bei einer vollständig exportierten Stadtfläche schreibt er standardmäßig Gruppen von bis zu acht Kacheln für den vorhandenen Compiler- und Signierablauf. `--reflink` nutzt Copy-on-Write auf demselben Dateisystem.
+
+```bash
+python3 tools/dayz_terrain/native_build/stage_city_plan.py \
+  "$GEOMETRY/batch-plan.json" "$MLOD_ROOT" "$COMPILER_SEED" "$COMPILER_INPUT" --reflink
+```
+
+`compiler-batches.json` ist der Fertigbeleg für die Eingaben. Jede Gruppe mit Modellen enthält eine eigene `batch.json` und eine `inputs.sha256` mit den Pfaden der bereitgestellten Dateien. Die Vorbereitung läuft ohne Proton. Die Kompilierung einer vorbereiteten Gruppe erfolgt anschließend über `binarize-linux.sh --city-batch "$COMPILER_INPUT/batch-01"`. Für eine Nutzung im Spiel folgen ODOL-Prüfung, Weltintegration und Signierung.
+
 ## Terrain-Builder-Import
 
 Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.

@@ -21,7 +21,7 @@ def reflink_file(source, destination):
     return destination
 
 
-def stage(mlod_root, seed, output, tile_names, *, reflink=False):
+def stage(mlod_root, seed, output, tile_names, *, reflink=False, published_at=None):
     require_new(output)
     tiles = sorted(set(tile_names))
     if len(tiles) != len(tile_names) or any(not CITY_TILE.fullmatch(tile.lower()) for tile in tiles):
@@ -82,7 +82,7 @@ def stage(mlod_root, seed, output, tile_names, *, reflink=False):
         write_json(work / "batch.json", {"build": ".", "tiles": batch, "emptyTiles": empty_tiles})
         with (work / "inputs.sha256").open("x", encoding="utf-8") as receipt:
             for path, sha in sorted(files.items()):
-                receipt.write(f"{sha}  {output / path}\n")
+                receipt.write(f"{sha}  {(published_at or output) / path}\n")
         require_new(output)
         work.rename(output)
     return len(model_names), len(batch), len(empty_tiles)
