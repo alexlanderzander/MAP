@@ -1,0 +1,177 @@
+{
+  "format": "berlin-havel-city-composition-preflight-1",
+  "tile": "LoD2_383_5824",
+  "nativeShardIndexSha256": "b6289bba869cbd54f63271d08afdc7e98bb042caa26fd3e491e4df8240cebb6f",
+  "nativeShardProofSha256": "c554ede4564f78514ee63be57d2fff7a27d0c6b82040fdb9eb4250b74d960640",
+  "sourceOriginalPlacementSha256": "12ac032dc7faa47831b289f0de01d68001e1e494fbfcaa96163b985d6b8fd44c",
+  "baseHavelWrpSha256": "2cb50b0e6fd5e729b20adc884ee1b237cdc325d806dec621e035aaccabb19378",
+  "baseHavelProofSha256": "817f49a84e52b0a96d1ff1f983187bcad32bbe75fc2e8b67f481e313f92730d8",
+  "sourceGeometryTerrainWrpSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+  "havelTerrainMaterialPrefixBytes": 69252618,
+  "havelTerrainMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+  "matchedInheritedLocalTerrainGridVertices": 980,
+  "localTerrainVerticesChanged": 0,
+  "baseObjects": 299441,
+  "baseSignedShards": 22,
+  "baseIndexedCityModelPaths": 9221,
+  "activeCityIdOrModelPathCollisions": [],
+  "plannedProxyRemovals": [
+    {
+      "id": 33581766,
+      "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+      "overlapM2": 278.60673464980306
+    },
+    {
+      "id": 33582823,
+      "model": "dz/structures/residential/houseblocks/houseblock_3f1.p3d",
+      "overlapM2": 148.80358226587023
+    },
+    {
+      "id": 33583095,
+      "model": "dz/structures/residential/houseblocks/houseblock_2f1.p3d",
+      "overlapM2": 290.2505239845816
+    }
+  ],
+  "otherRetainedAnchorsInNewFootprints": [],
+  "otherRetainedAnchorsInDoorApproaches": [],
+  "doorChecks": {
+    "DEBE12YYJ0001tUN": {
+      "portalCentreUtm": [
+        383061.62379999994,
+        5824010.5871
+      ],
+      "sillM": 32.614000000000004,
+      "approachSampleUtm": [
+        383062.18179585313,
+        5824010.366553796
+      ],
+      "approachTerrainM": 32.55217051217509,
+      "sillToApproachDeltaM": 0.06182948782491593,
+      "widthM": 1.35,
+      "clearHeightM": 2.18,
+      "retainedStockBoxOverlaps": []
+    },
+    "DEBE12YYJ0002CiU": {
+      "portalCentreUtm": [
+        383055.1618,
+        5824958.7384
+      ],
+      "sillM": 32.2948,
+      "approachSampleUtm": [
+        383055.52318677475,
+        5824959.217356782
+      ],
+      "approachTerrainM": 32.22982669803152,
+      "sillToApproachDeltaM": 0.06497330196847884,
+      "widthM": 1.35,
+      "clearHeightM": 2.18,
+      "retainedStockBoxOverlaps": []
+    },
+    "DEBE12YYJ0003UWu": {
+      "portalCentreUtm": [
+        383474.4605,
+        5824030.455
+      ],
+      "sillM": 34.684000000000005,
+      "approachSampleUtm": [
+        383473.86725478456,
+        5824030.36522186
+      ],
+      "approachTerrainM": 34.53286755205246,
+      "sillToApproachDeltaM": 0.1511324479475462,
+      "widthM": 1.35,
+      "clearHeightM": 2.18,
+      "retainedStockBoxOverlaps": []
+    }
+  },
+  "surveyedAnchors": [
+    {
+      "id": "DEBE12YYJ0001tUN",
+      "dayzXYZ": [
+        15057.943,
+        32.554,
+        28013.215
+      ],
+      "terrainAtAnchorM": 32.450514440539784,
+      "predictedStoredCentreDayzXYZ": [
+        15057.943359375,
+        32.55400085449219,
+        28013.21484375
+      ],
+      "predictedSurveyedAnchorAxisErrorM": [
+        0.00035937500069849193,
+        8.544921854536369e-07,
+        0.00015625000014551915
+      ]
+    },
+    {
+      "id": "DEBE12YYJ0001w72",
+      "dayzXYZ": [
+        16166.692,
+        31.961,
+        28076.436
+      ],
+      "terrainAtAnchorM": 34.05519673028999,
+      "predictedStoredCentreDayzXYZ": [
+        16166.6923828125,
+        31.961000442504883,
+        28076.435546875
+      ],
+      "predictedSurveyedAnchorAxisErrorM": [
+        0.00038281250090221874,
+        4.425048842904289e-07,
+        0.0004531250015133992
+      ]
+    },
+    {
+      "id": "DEBE12YYJ0002CiU",
+      "dayzXYZ": [
+        15054.2685,
+        32.207,
+        28955.6895
+      ],
+      "terrainAtAnchorM": 32.28017708492392,
+      "predictedStoredCentreDayzXYZ": [
+        15054.2685546875,
+        32.207000732421875,
+        28955.689453125
+      ],
+      "predictedSurveyedAnchorAxisErrorM": [
+        5.468749986903276e-05,
+        7.324218742610356e-07,
+        4.6875000407453626e-05
+      ]
+    },
+    {
+      "id": "DEBE12YYJ0003UWu",
+      "dayzXYZ": [
+        15526.4295,
+        34.624,
+        28037.3725
+      ],
+      "terrainAtAnchorM": 34.59040574249332,
+      "predictedStoredCentreDayzXYZ": [
+        15526.4296875,
+        34.624000549316406,
+        28037.373046875
+      ],
+      "predictedSurveyedAnchorAxisErrorM": [
+        0.0001874999998108251,
+        5.493164039194198e-07,
+        0.0005468749986903276
+      ]
+    }
+  ],
+  "modelPlanSha256": "8449af758a8040c3797103ff0c58b7ac27550118bdeb9d62c9fceb41dcaa8a2f",
+  "modelPlanFilesSha256": {
+    "import-plan.json": "8449af758a8040c3797103ff0c58b7ac27550118bdeb9d62c9fceb41dcaa8a2f",
+    "loot-candidates.tsv": "de76bc1189ba608ec87a7e5459aa79c194481434690911bd3e5463bb0fbf0ac8",
+    "models.tsv": "f126f9a80defc8d9e7ed7f229bb2ce062470cf121f3dc255f9b759a6f6de323b",
+    "review.json": "b458d8f7c41c298d2d54c07c1fb9f0ebf09ae4b17ed40410d5d55174158b1f2f"
+  },
+  "modelPlanImporterSha256": "a92e70fc800872ed2d8ac156a00475325775f6b91047c9b3f34bf01029b8dbb3",
+  "proposedNextObjectCountWithNoAdditionalLayers": 299442,
+  "proposedFirstNewObjectId": 33855549,
+  "sourceWorldModified": false,
+  "nativeWorldCompilePending": true
+}

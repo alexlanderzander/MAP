@@ -1,0 +1,156 @@
+{
+  "format": "berlin-recovered-city-tile-native-signing-1",
+  "tile": "LoD2_383_5824",
+  "compiler": {
+    "unit": "riffy-berlin-383-5824-native-compile.service",
+    "mode": "city-batch, isolated Proton host transport",
+    "gateUnit": "riffy-havelchaussee-native-assets.service",
+    "gateObservation": "predecessor inactive, DayZ inactive, no competing compiler",
+    "nativeCompilerExit": 0,
+    "protonExit": 0,
+    "sourceInputsManifestSha256": "1cc47fc9e80dcf40e158e299a374b122d7681b0e2e93015d1e8b38f5bfec6075",
+    "compilerBatchSha256": "f5db89a856a388d1c60a0e88b2902733790dbea56f368e743b380313036c937b",
+    "compilerOutputListSha256": "955afeb1cb042486ba5fa49ceb7603108402b635112f936d0f991c94128d5a90",
+    "compilerLogSha256": "361f9b423302060c0b9ce3ab341cfb4480956f7d40b9dfe2f884d196bcfe7d1e",
+    "nativeLauncherSha256": "409d35160e9052a5cf436039b8d0c1900fc199a99660735ce844da798580e5e8",
+    "queueLogSha256": "835ef01312f1046829fc2681855ab0f6bfb0243902dabd78b988764b79c6dc99",
+    "queueEvents": [
+      "Queued at 2026-12-03T08:16:49+01:00 behind riffy-havelchaussee-native-assets.service",
+      "Native lane idle at 2026-12-03T08:21:52+01:00 (predecessor=inactive, dayz=inactive).",
+      "Compiler phase completed at 2026-12-03T08:23:18+01:00."
+    ]
+  },
+  "signing": {
+    "unit": "riffy-berlin-383-5824-native-sign.service",
+    "physicalVerifierSha256": "997e1c6673ea3e542804fa14c23e0108679fe0c911799039d0c0275b671a348d",
+    "signingToolSha256": "5b36a637aaa3c464879b4e1d10e793e0868303dfba1673c68c1a56b9e8e0739c",
+    "signingImplementationSha256": "0af2034dd3736ba8a04b2a5bd3b2e75b06159db10a6c976ce615abb64184c02c",
+    "signingQueueLogSha256": "72ae5037c3f897f72b9ab968e43191ec723fd38e8bdf6c2ef416ebc31e76c8a8",
+    "publicKey": "berlintilefixture.bikey",
+    "publicKeySha256": "8cb6143b87840e0b9d1a5cf76d3be7af1329d6007c54793b67cdbd478a766903",
+    "matchesPriorWestSignedShards": true,
+    "archive": "berlin_city_lod2_383_5824.pbo",
+    "archiveSha256": "a87e185dd880dfd044397234e8904d373764b8fe43da829b67db3086b222f694",
+    "archiveBytes": 410639,
+    "signatureSha256": "cd6853525236202bead0e86467055e2b95e4f73667edaf3c4f9099e446a58ab2",
+    "exactPackedMembers": 5,
+    "physicalProofSha256": "d2c30437f68f3db1d859b426ea6011539da3caf148d67a1f77196f9b86203f01",
+    "packageProofSha256": "c554ede4564f78514ee63be57d2fff7a27d0c6b82040fdb9eb4250b74d960640",
+    "cityModelIndexSha256": "b6289bba869cbd54f63271d08afdc7e98bb042caa26fd3e491e4df8240cebb6f"
+  },
+  "verifiedNativeModels": [
+    {
+      "mlodSha256": "ec157307df816356feaec482894cb20f7151705f88930ef1f21d928da92607db",
+      "model": "berlin_debe12yyj0001tun",
+      "odolSha256": "647e67976af82371d5c2a77f0b162f9845e92a2ef46a008c98f06fca3636014e",
+      "physicsLods": [
+        {
+          "collisionComponents": 20,
+          "faces": 160,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 0,
+          "faces": 8,
+          "resolution": "Roadway"
+        },
+        {
+          "collisionComponents": 20,
+          "faces": 160,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 20,
+          "faces": 160,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "status": "verified",
+      "verification": "city_odol_exact_physics_v1"
+    },
+    {
+      "mlodSha256": "b0815ae923fe7da63de97fc8f42229291f60005a821e5503447f5d3f545539a4",
+      "model": "berlin_debe12yyj0001w72",
+      "odolSha256": "bfe2c930ccc15333f470b58c39d7307dce175a55228c9b7d87bbceb4dbf02ed6",
+      "physicsLods": [
+        {
+          "collisionComponents": 214,
+          "faces": 3980,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 214,
+          "faces": 3980,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 214,
+          "faces": 3980,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "status": "verified",
+      "verification": "city_odol_exact_physics_v1"
+    },
+    {
+      "mlodSha256": "a3f922d379d189993e985e77743e693c2b63a743943fbcad8c6b7c9011c3266a",
+      "model": "berlin_debe12yyj0002ciu_ae35a738b8ca9e90",
+      "odolSha256": "ef1710eb435b553d81b2ea55c8431d386b5aa94de6c3e7f8fced8e89d2f2e5c0",
+      "physicsLods": [
+        {
+          "collisionComponents": 14,
+          "faces": 112,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 0,
+          "faces": 4,
+          "resolution": "Roadway"
+        },
+        {
+          "collisionComponents": 14,
+          "faces": 112,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 14,
+          "faces": 112,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "status": "verified",
+      "verification": "city_odol_exact_physics_v1"
+    },
+    {
+      "mlodSha256": "d6eb9adb038ec8a33f8f0e164a3f191bd32dc0c81efc6cbea4c0dcb2f56746e5",
+      "model": "berlin_debe12yyj0003uwu_f06ca779ea352139",
+      "odolSha256": "5c2d78ede3f71c93a8ed141c3eb2c80bbc7838f20f03daa7a23a0acd3abbeb98",
+      "physicsLods": [
+        {
+          "collisionComponents": 14,
+          "faces": 112,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 0,
+          "faces": 50,
+          "resolution": "Roadway"
+        },
+        {
+          "collisionComponents": 14,
+          "faces": 112,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 14,
+          "faces": 112,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "status": "verified",
+      "verification": "city_odol_exact_physics_v1"
+    }
+  ],
+  "published": false,
+  "includedInPlayableWorld": false
+}
