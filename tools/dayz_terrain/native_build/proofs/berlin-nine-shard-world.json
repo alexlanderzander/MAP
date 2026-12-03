@@ -1,0 +1,46 @@
+{
+  "buildingObjectsTotal": 1393,
+  "cityModelIndexSha256s": [
+    "07c57a4166526703b2a2c9c2360a84d359a8cfa4266ca5d98c0758f420372be5",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30"
+  ],
+  "distinctNativeModelPaths": 1533,
+  "editableWrpSha256": "853b29ed7c88647d73266e3e7db2dec24bb6de8fe54ea379700f70b873471da0",
+  "format": "berlin-nine-shard-world-1",
+  "matchedNativeObjects": 289602,
+  "maxNewBuildingPlacementErrorM": 0.0009687499987194315,
+  "newlyAddedBuildingObjects": 854,
+  "preservedTerrainAndMaterialPrefixSha256": "3b2f3cdfe933613d93fd3613de044efe3a01d1592da1d379fe859f532809e3b4",
+  "priorRun": {
+    "protonExit": 247,
+    "windowsCompilerExit": 0,
+    "wrpSha256": "458dd90128b9e543c196b096f2de8b57cf5a69e673c8e56be4b9c39f2217886d"
+  },
+  "removedStockProxyObjects": 155,
+  "retainedObjectsExact": 288748,
+  "retainedSurveyedRoadModels": 92,
+  "scope": "locally signed native world with the pre-revision Potsdamer passage models",
+  "verifiedRun": {
+    "archiveAudit": {
+      "archives_sha256": {
+        "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+        "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+        "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+        "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+        "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+        "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+        "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+        "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+        "berlin_city_lod2_389_5818.pbo": "3f7da60bc02529f517ae6dbf7828f35f68733599f839d3ce15955e9bcf9a0c76",
+        "berlinfull.pbo": "70b76e2b786bf719e1e00ada42478dc624d6535a714074a3e09c2499b2c536d5"
+      },
+      "catalog_sha256": "7f48c59b429f55d6e664b844daacb33cf96c482343ec8160db36363acd348a6a",
+      "native_model_count": 1526,
+      "wrp_sha256": "ae67a54c04c7094e3a384783868f2d54a0e33eab223de0fe2fb88b6559aeb1fd"
+    },
+    "compilerInputsSha256": "a753d8604b40090cd3ab6c0fa140e581556c4ce875f1bf706a371661f0dec9a0",
+    "compilerOutputsSha256": "4e389179eda2b2e5e395122ff95a937e06ad01df6c4b7198a1d3b598fb96e227",
+    "protonExit": 0,
+    "windowsCompilerExit": 0
+  }
+}
