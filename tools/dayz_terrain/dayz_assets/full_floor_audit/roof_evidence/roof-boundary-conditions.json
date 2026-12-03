@@ -1,0 +1,26 @@
+{
+  "micrometreSeam": {
+    "underlyingRoofGapM": 0.0003,
+    "rightRoofHeightM": 5,
+    "accepted": true,
+    "method": "preserved_survey_seam",
+    "authoredCeilingContainsOriginalGapMiddle": false,
+    "authoredCeilingOutsideMeasuredAreaM2": 0.0
+  },
+  "openRegion": {
+    "underlyingRoofGapM": 0.08,
+    "rightRoofHeightM": 5,
+    "accepted": false,
+    "method": "surveyed_overhead_gap_too_wide",
+    "authoredCeilingContainsOriginalGapMiddle": false,
+    "authoredCeilingOutsideMeasuredAreaM2": 0.0
+  },
+  "lowWing": {
+    "underlyingRoofGapM": 0.0003,
+    "rightRoofHeightM": 3.1,
+    "accepted": false,
+    "method": "measured_roof_below_ceiling",
+    "authoredCeilingContainsOriginalGapMiddle": false,
+    "authoredCeilingOutsideMeasuredAreaM2": 0.0
+  }
+}
