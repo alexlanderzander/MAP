@@ -1,0 +1,20 @@
+{
+  "archivesSha256": {
+    "berlin_city_lod2_389_5818.pbo": "3f7da60bc02529f517ae6dbf7828f35f68733599f839d3ce15955e9bcf9a0c76",
+    "berlinfull.pbo": "17dd6626250d0839470e6cd6073ba2d30559159db26a2e152f1b9723f16c4570"
+  },
+  "catalogSha256": "89e13905e72abedf25d3fb224583ab3ff4fa4974432489c53ee0f41d18c2c694",
+  "changedTerrainMembers": ["berlinfull.wrp"],
+  "compiledWrpSha256": "3babdacb158545ae7cb0643b6460fd37ff0f2bae176f89024461827c4fe6e6cd",
+  "editableWrpSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+  "format": "berlin-potsdamer-local-package-proof-1",
+  "independentIndexedPlacementReportSha256": "66e21c198aa40c3199c024cc4a90ab04b8ef3d75211d11986d302f60313a2cf0",
+  "matchedObjectTransformsAndModelPaths": 288811,
+  "newIndexedBuildingModels": 539,
+  "oprwVersion": 32,
+  "packedCustomModels": 580,
+  "protonExit": 0,
+  "status": "locally_signed_and_verified_game_test_pending",
+  "verifiedNativeModelPaths": 587,
+  "windowsCompilerExit": 0
+}

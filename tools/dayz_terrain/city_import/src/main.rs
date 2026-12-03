@@ -133,7 +133,10 @@ fn main() -> Result<()> {
             world::compose(Path::new(source), Path::new(plan), Path::new(models), Path::new(output))
         }
         [cmd, source, compiled] if cmd == "check-bake" => {
-            world::check_bake(Path::new(source), Path::new(compiled))
+            world::check_bake(Path::new(source), Path::new(compiled), false)
+        }
+        [cmd, source, compiled, flag] if cmd == "check-bake" && flag == "--full" => {
+            world::check_bake(Path::new(source), Path::new(compiled), true)
         }
         [cmd, source, output] if cmd == "world-models" => {
             world::model_catalog(Path::new(source), Path::new(output))
@@ -152,7 +155,7 @@ fn main() -> Result<()> {
             "riffy-berlin-city loot-from-probe PLACEMENTS.json DAYZ_SCRIPT.log SIGNED_TERRAIN.pbo NEW_LOOT_POINTS.tsv\n",
             "riffy-berlin-city ce-loot-plan INPUT.json NEW_DIRECTORY\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
-            "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp\n",
+            "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp [--full]\n",
             "riffy-berlin-city world-models SOURCE.wrp NEW_MODEL_PATHS.txt",
         )),
     }

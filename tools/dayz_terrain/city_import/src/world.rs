@@ -426,21 +426,86 @@ pub fn model_catalog(source: &Path, output: &Path) -> Result<()> {
     Ok(())
 }
 
-pub fn check_bake(source: &Path, compiled: &Path) -> Result<()> {
+pub fn check_bake(source: &Path, compiled: &Path, full: bool) -> Result<()> {
     let terrain = Terrain::read(source)?;
     let world = fs::read(compiled)?;
-    let count = check_baked_world(&terrain, &world, false)?;
-    println!("{count} native object IDs and positions match the source WRP");
+    let (count, models) = compare_baked_world(&terrain, &world, full, full)?;
+    if full {
+        println!("{count} native object IDs, complete transforms and indexed model paths match the source WRP ({models} distinct model paths)");
+    } else {
+        println!("{count} native object IDs and positions match the source WRP");
+    }
     Ok(())
 }
 
 pub fn check_baked_world(terrain: &Terrain, world: &[u8], check_basis: bool) -> Result<usize> {
+    Ok(compare_baked_world(terrain, world, check_basis, false)?.0)
+}
+
+fn canonical_model(path: &str) -> String {
+    path.to_ascii_lowercase().replace('\\', "/")
+}
+
+fn parse_model_table(mut bytes: &[u8], models: &HashMap<String, usize>) -> Option<Vec<usize>> {
+    let mut list = Vec::new();
+    let mut seen = HashSet::new();
+    for _ in 0..models.len() {
+        let length = bytes.iter().take(1024).position(|&b| b == 0)?;
+        let path = canonical_model(std::str::from_utf8(&bytes[..length]).ok()?);
+        let &id = models.get(&path)?;
+        if !seen.insert(id) {
+            return None;
+        }
+        list.push(id);
+        bytes = &bytes[length + 1..];
+    }
+    Some(list)
+}
+
+fn native_model_table(
+    world: &[u8],
+    before_objects: usize,
+    models: &HashMap<String, usize>,
+) -> Result<Vec<usize>> {
+    // The audited DayZ OPRW v32 has a counted, NUL-terminated model table.
+    // Locate the exact source path set rather than guessing a fixed terrain-layer offset.
+    ensure!(
+        word(world, 4)? == 32,
+        "Expected the verified DayZ OPRW v32 model table"
+    );
+    let count = u32::try_from(models.len())?.to_le_bytes();
+    let data = &world[..before_objects];
+    let mut tables = data.windows(4).enumerate().filter_map(|(offset, word)| {
+        (word == count)
+            .then(|| parse_model_table(&data[offset + 4..], models))
+            .flatten()
+    });
+    let table = tables
+        .next()
+        .context("Compiled model table differs from source model paths")?;
+    ensure!(tables.next().is_none(), "Ambiguous compiled model table");
+    Ok(table)
+}
+
+fn compare_baked_world(
+    terrain: &Terrain,
+    world: &[u8],
+    check_basis: bool,
+    check_models: bool,
+) -> Result<(usize, usize)> {
     let mut objects = HashMap::new();
+    let mut source_models = HashMap::new();
     let mut control = None;
-    terrain.placements(|id, _, raw| {
+    terrain.placements(|id, model, raw| {
         let matrix: [u8; 48] = raw[..48].try_into()?;
+        let model_id = if check_models {
+            let next = source_models.len();
+            *source_models.entry(canonical_model(model)).or_insert(next)
+        } else {
+            0
+        };
         ensure!(
-            objects.insert(id, matrix).is_none(),
+            objects.insert(id, (matrix, model_id)).is_none(),
             "Repeated source object {id}"
         );
         control = Some((id, <[u8; 12]>::try_from(&matrix[36..48])?));
@@ -460,7 +525,7 @@ pub fn check_baked_world(terrain: &Terrain, world: &[u8], check_basis: bool) -> 
         let id = word(record, 0)?;
         if !objects
             .get(&id)
-            .is_some_and(|matrix| matrix[36..48] == record[44..56])
+            .is_some_and(|(matrix, _)| matrix[36..48] == record[44..56])
         {
             break;
         }
@@ -470,21 +535,33 @@ pub fn check_baked_world(terrain: &Terrain, world: &[u8], check_basis: bool) -> 
     let records = world
         .get(start..start + SIZE * count)
         .context("Truncated compiled placement table")?;
+    let models = if check_models {
+        Some(native_model_table(world, start, &source_models)?)
+    } else {
+        None
+    };
     for record in records.chunks_exact(SIZE) {
         let id = word(record, 0)?;
+        let (matrix, model) = objects
+            .remove(&id)
+            .with_context(|| format!("Unknown or repeated native ID {id}"))?;
         ensure!(
-            objects
-                .remove(&id)
-                .is_some_and(|matrix| matrix[36..48] == record[44..56]
-                    && (!check_basis || matrix[..36] == record[8..44])),
-            "Compiled placement does not match source geometry or has a repeated ID: {id}"
+            matrix[36..48] == record[44..56] && (!check_basis || matrix[..36] == record[8..44]),
+            "Compiled placement differs from source geometry: {id}"
         );
+        if let Some(paths) = &models {
+            let native_index = word(record, 4)? as usize;
+            ensure!(
+                paths.get(native_index) == Some(&model),
+                "Compiled model path differs for object {id} (model index {native_index})"
+            );
+        }
     }
     ensure!(
         objects.is_empty(),
         "Some placements are missing from the OPRW"
     );
-    Ok(count)
+    Ok((count, source_models.len()))
 }
 
 #[cfg(test)]

@@ -2,11 +2,11 @@
 
 Der Paketkatalog entsteht aus den kompilierten Dateien und der Modellliste der finalen WRP-Quelldatei. Jedes PBO erhält einen eigenen nativen Pfad. Der Katalog hält für jede Datei den virtuellen Pfad, die Größe und den SHA-256 fest. Die Prüfung gleicht die Dateien in allen PBOs exakt ab und kontrolliert die Signaturen. Mehrere Pakete dürfen keine Datei unter demselben virtuellen Pfad ausliefern.
 
-Lass den Rust-Import nach der Binarisierung die nativen Objekt-IDs und Positionen mit der Quelle vergleichen. Exportiere danach die eigenen Modellpfade der Quelle.
+Lass den Rust-Import nach der Binarisierung die nativen Objekt-IDs, Transformationsmatrizen und Modellpfade mit der Quelle vergleichen. `--full` gleicht die Modellindizes über die Modellpfadtabelle der geprüften DayZ-Version OPRW 32 ab. Exportiere danach die eigenen Modellpfade der Quelle. [Bohemia-Wiki · WRP-Modellindizes älterer Formate](https://community.bohemia.net/wiki/Wrp_File_Format_-_OPRWv17_to_24)
 
 ```bash
 city=tools/dayz_terrain/city_import/target/release/riffy-berlin-city
-"$city" check-bake /data/Berlin/Stadtquelle.wrp /data/Berlin/compiled/terrain/berlinfull.wrp
+"$city" check-bake /data/Berlin/Stadtquelle.wrp /data/Berlin/compiled/terrain/berlinfull.wrp --full
 "$city" world-models /data/Berlin/Stadtquelle.wrp /data/Berlin/world-models.txt
 ```
 
@@ -66,6 +66,12 @@ Der Kachelbau gleicht MLOD-Exporte, Eingabe-Hashliste, erfolgreichen Compilersta
 Für `lod2_389_5818` am Potsdamer Platz wurden zwei vorhandene native ODOL-v56-Modelle und ihre binäre Konfiguration als einzelnes PBO mit einem lokalen Testschlüssel signiert. Präfix, Signatur und alle drei Dateiinhalte wurden gegen den Index geprüft. Der PBO-SHA-256 lautet `c3ba7b69b7c1511d80ff8ef520066dc420c53f740ed3cdc95bd697cc835640ec`. Der Versuch deckt Verpackung und Prüfkette ab. Die vollständige Kachel benötigt den nativen Compilerlauf für ihre übrigen Modelle und die zugehörige WRP. Danach folgen die DayZ-Prüfung mit CE und Navigation und der Windows-Spieltest.
 
 Der nachfolgende vollständige Compilerlauf für `lod2_389_5818` meldete sowohl unter Windows als auch in Proton den Status 0. Die unabhängige Kollisionsprüfung bestand für 539 Modelle. Bei 315 davon stimmte auch die vorhandene Roadway-Ebene mit dem Quellmodell überein. Das separate Kachel-PBO und seine Testsignatur wurden geprüft. Alle 540 Einträge einschließlich der binären Konfiguration passen zum verwendeten Modellindex. Der Archiv-SHA-256 lautet `3f7da60bc02529f517ae6dbf7828f35f68733599f839d3ce15955e9bcf9a0c76`. Der Nachweis gilt für dieses Kachelpaket. [Prüfsummen und Dateizahlen](proofs/potsdamer-city-tile.json)
+
+### Lokales Testpaket mit der vollständigen Potsdamer Kachel
+
+Für die WRP mit 539 platzierten Gebäuden meldeten Proton und der Windows-Compiler jeweils Status 0. Die Rust-Prüfung und das unabhängige Auslesen der OPRW bestätigten bei allen 288.811 Objekten dieselbe ID, dieselbe vollständige Transformationsmatrix und denselben Modellpfad. Die Modellpfadtabelle hat 587 Einträge. Darunter sind alle 539 neuen Häuser. Ein Gegenversuch mit unveränderter Platzierung und getauschtem Modellindex scheiterte am erwarteten Objekt.
+
+Der Paketkatalog verifizierte das lokale Paar aus `berlinfull.pbo` und dem bereits signierten `berlin_city_lod2_389_5818.pbo`. Die Kachel samt Testsignatur wurde bytegleich übernommen. Im Terrain-PBO wurde genau das WRP ersetzt. Die früheren binären Konfigurationen und übrigen Assets wurden wiederverwendet. `DZ_Data` und `DZ_Water` aus der Geländekonfiguration sowie `DZ_Structures` aus dem Gebäudepaket wurden in den installierten Originalpaketen gefunden. Beide PBOs sind mit dem öffentlichen Testschlüssel im lokalen Paket prüfbar. Die Prüfung umfasst 580 eigene Modelle. DayZ-Spieltest, Navigation und CE folgen mit genau diesem Kartenstand. [Prüfsummen des lokalen Pakets](proofs/potsdamer-compiled-world.json)
 
 ## Kompilierte Kollisionsflächen prüfen
 
