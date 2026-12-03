@@ -1,0 +1,47 @@
+{
+  "archives_sha256": {
+    "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+    "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+    "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+    "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+    "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+    "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+    "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+    "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+    "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+    "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+    "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+    "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+    "berlin_city_lod2_374_5809.pbo": "b794984e7f7671dca755c94a2a8fe4665a3ad4e629c01e299ef1fcb0f79bc5f6",
+    "berlin_city_lod2_375_5809.pbo": "9d45cfbe4ca3b3a2314a71ae140d1991d87c9b6b1192abd1fa42356d3ffc8c5e",
+    "berlin_city_lod2_376_5809.pbo": "033d39381b4a579354e1bbc7766182e0f0b5036bcf46224476ec9e90146b88d9",
+    "berlin_city_lod2_377_5809.pbo": "408e1e05926b7ac005737d1e3f10e2e6718dfd53c977563d44c8976356d8174d",
+    "berlin_city_lod2_378_5809.pbo": "4d6e835c6d886cd3522bace34f81b75ad9b5cbb7167b98fd3852079f165d4943",
+    "berlin_city_lod2_379_5809.pbo": "6637087365a589e20232ed88333b77a20ccf958d63113024216dffb1dd7131f1",
+    "berlin_city_lod2_379_5819.pbo": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+    "berlin_city_lod2_380_5809.pbo": "512a7b30f37e21310f7d676b209ab2c44097ddb67f3144d121d135b4ea4fe1c4",
+    "berlin_city_lod2_380_5819.pbo": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+    "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31",
+    "berlinfull.pbo": "4b003b9b1e1dfd5923be5292f5df0bb63391f2bf5a0e663ed0b7544832cf8fd3"
+  },
+  "catalog_sha256": "61962504803f8c78f305004fa75558dea5a7d539b33f6223a422628896786577",
+  "compilerInputFileCount": 12279,
+  "compilerInputPinsSha256": "6a8f3c5dc39076e5214ecccfabfa9fa576a35748dbb4a42fb9ef5e76810d0e6f",
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "format": "berlin-wannsee-avus-combined-diagnostic-package-1",
+  "nativeReadbackLogSha256": "40dedc3f0f305f6a6596b382ee1c20994ad8754e7e5de7b3c2f09310a6bbc4b6",
+  "native_compiler_recovery": {
+    "confirmed_alternate_physical_readback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 299435 object IDs/transforms and 11079 indexed model paths match the source WRP",
+    "diagnostic_only": true,
+    "proton_exit": 247,
+    "windows_compiler_exit": 0,
+    "wrp_sha256_by_attempt": [
+      "b0ef296d0c8fc18a19cebede8b030bd233cdeaaf638d08ab8890361843907b2e",
+      "deb39843867f0b881faeb1c1df8382c43ea3098c56b2ed5832c6de73e4fe008a"
+    ]
+  },
+  "native_model_count": 11072,
+  "packageProofSha256": "a3d8f416fc3af0691860fc419f842bace398ef7b5b335640768ddc4a15899e15",
+  "scope": "Isolated signed diagnostic package. Both Windows compiler runs and layout readbacks completed. DayZ boot and multiplayer verification remain pending.",
+  "wrp_sha256": "b0ef296d0c8fc18a19cebede8b030bd233cdeaaf638d08ab8890361843907b2e"
+}
