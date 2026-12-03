@@ -1,0 +1,1021 @@
+{
+  "format": "berlin-wannsee-bridge-evidence-1",
+  "structure": {
+    "detailnetz": [
+      {
+        "type": "Feature",
+        "id": "b_bauwerke.43439",
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [
+                375613.48741368,
+                5809420.70780425
+              ],
+              [
+                375691.37841559,
+                5809409.82747298
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnbr__sdatenid": 43439,
+          "bauwerksart": "BR",
+          "bauwerksname": "Wannseebrücke",
+          "okstra_id": "5D126CB3E0E443B7B40F8238B1B5CDF0",
+          "bauwerksnummer": "07466-0010",
+          "sib_bauwerksnummer": "-"
+        },
+        "bbox": [
+          375613.48741368,
+          5809409.82747298,
+          375691.37841559,
+          5809420.70780425
+        ]
+      }
+    ],
+    "roadAxes": [
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.8466",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              375362.31100434,
+              5809387.05613237
+            ],
+            [
+              375378.97975434,
+              5809390.03269486
+            ],
+            [
+              375428.78756684,
+              5809397.17644486
+            ],
+            [
+              375561.93912934,
+              5809417.81394487
+            ],
+            [
+              375588.72819184,
+              5809420.19519487
+            ],
+            [
+              375607.23138164,
+              5809420.51692709
+            ],
+            [
+              375630.79694184,
+              5809419.00456987
+            ],
+            [
+              375651.48083808,
+              5809416.27741365
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 8466,
+          "element_nr": "30440002_30440011.01",
+          "strassenschluessel": "02510",
+          "strassenname": "Königstraße",
+          "str_bez": "B1",
+          "strassenklasse1": "II",
+          "strassenklasse": "B",
+          "strassenklasse2": "STRA",
+          "verkehrsrichtung": "B",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Wannsee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "30440002",
+          "endet_bei_vp": "30440011",
+          "laenge": 291.87,
+          "gueltig_von": "2010-01-01",
+          "okstra_id": "39A711DBAE714332A144D8ACC8380684"
+        },
+        "bbox": [
+          375362.31100434,
+          5809387.05613237,
+          375651.48083808,
+          5809420.51692709
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "c_strassenabschnitte.8467",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              375651.48083808,
+              5809416.27741365
+            ],
+            [
+              375674.5169772,
+              5809414.41996991
+            ],
+            [
+              375709.06541191,
+              5809407.8818869
+            ],
+            [
+              375737.49017101,
+              5809400.71524696
+            ],
+            [
+              375767.38808767,
+              5809390.66108029
+            ],
+            [
+              375788.29017101,
+              5809382.19441362
+            ],
+            [
+              375807.07558767,
+              5809372.40483029
+            ],
+            [
+              375854.70058767,
+              5809346.74024696
+            ],
+            [
+              375896.24017101,
+              5809321.60483029
+            ],
+            [
+              375914.49642101,
+              5809310.22774696
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "dnez__sdatenid": 8467,
+          "element_nr": "30440011_30440012.01",
+          "strassenschluessel": "02510",
+          "strassenname": "Königstraße",
+          "str_bez": "B1",
+          "strassenklasse1": "II",
+          "strassenklasse": "B",
+          "strassenklasse2": "STRA",
+          "verkehrsrichtung": "B",
+          "bezirk": "Steglitz-Zehlendorf",
+          "stadtteil": "Wannsee",
+          "verkehrsebene": 0,
+          "beginnt_bei_vp": "30440011",
+          "endet_bei_vp": "30440012",
+          "laenge": 287.03,
+          "gueltig_von": "2010-01-01",
+          "okstra_id": "C9CF952D7F1A4B298B4AD28E31EF00F7"
+        },
+        "bbox": [
+          375651.48083808,
+          5809310.22774696,
+          375914.49642101,
+          5809416.27741365
+        ]
+      }
+    ],
+    "deck": [
+      {
+        "type": "Feature",
+        "id": "bauwerkeflaechen.DEBE06YYD00002mJ",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  375680.312,
+                  5809398.28
+                ],
+                [
+                  375683.656,
+                  5809427.446
+                ],
+                [
+                  375627.964,
+                  5809433.815
+                ],
+                [
+                  375624.641,
+                  5809404.707
+                ],
+                [
+                  375680.312,
+                  5809398.28
+                ]
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "uuid": "DEBE06YYD00002mJ",
+          "bwf": "1800",
+          "bezbwf": "Brücke",
+          "nam": "brücke Wannsee-",
+          "art": null,
+          "bezart": null,
+          "spo": null,
+          "bezspo": null,
+          "atp": null,
+          "bezatp": null,
+          "bkt": null,
+          "bezbkt": null,
+          "bfk": null,
+          "bezbfk": null,
+          "des": "9998",
+          "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+          "bezeich": "AX_BauwerkImVerkehrsbereich"
+        },
+        "bbox": [
+          375624.641,
+          5809398.28,
+          375683.656,
+          5809433.815
+        ]
+      }
+    ],
+    "abutments": [
+      {
+        "type": "Feature",
+        "id": "bauwerkelinien.92474",
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [
+                375624.641,
+                5809404.707
+              ],
+              [
+                375627.964,
+                5809433.815
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "objectid": 92474,
+          "bwf": "1845",
+          "bezbwf": "Widerlager",
+          "nam": "",
+          "art": null,
+          "bezart": null,
+          "fkt": null,
+          "bezfkt": null,
+          "bkt": null,
+          "bezbkt": null,
+          "bfk": null,
+          "bezbfk": null,
+          "des": "9998",
+          "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+          "bezeich": "AX_BauwerkImVerkehrsbereich",
+          "uuid": "DEBE06YYD0001DBU"
+        },
+        "bbox": [
+          375624.641,
+          5809404.707,
+          375627.964,
+          5809433.815
+        ]
+      },
+      {
+        "type": "Feature",
+        "id": "bauwerkelinien.92813",
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [
+                375680.312,
+                5809398.28
+              ],
+              [
+                375683.656,
+                5809427.446
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {
+          "objectid": 92813,
+          "bwf": "1845",
+          "bezbwf": "Widerlager",
+          "nam": "",
+          "art": null,
+          "bezart": null,
+          "fkt": null,
+          "bezfkt": null,
+          "bkt": null,
+          "bezbkt": null,
+          "bfk": null,
+          "bezbfk": null,
+          "des": "9998",
+          "bezdes": "Nach Quellenlage nicht zu spezifizieren",
+          "bezeich": "AX_BauwerkImVerkehrsbereich",
+          "uuid": "DEBE06YYD0001DB4"
+        },
+        "bbox": [
+          375680.312,
+          5809398.28,
+          375683.656,
+          5809427.446
+        ]
+      }
+    ],
+    "federalStructureId": "6602",
+    "wsvKm": 3.84,
+    "wsvComponentCount": 2
+  },
+  "sourceReceipts": {
+    "bauwerkeflaechen": {
+      "sha256": "336772aa45607638cfca831bdf8e6205cd56a06553bab23fdd38c7fabd885bd5",
+      "count": 21,
+      "sourceReturnedAt": "2026-12-03T04:27:23.724Z",
+      "url": "https://gdi.berlin.de/services/wfs/alkis?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis%3Abauwerkeflaechen&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "bauwerkelinien": {
+      "sha256": "766669d7ab7341f39806179f5a8fa899941073262de8a73028408eb7035b1fd4",
+      "count": 32,
+      "sourceReturnedAt": "2026-12-03T04:27:23.740Z",
+      "url": "https://gdi.berlin.de/services/wfs/alkis?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis%3Abauwerkelinien&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "b_bauwerke": {
+      "sha256": "015c3edc927b610b9e78c3704be847c20d687499d2adbb7a49fb325e32e79131",
+      "count": 1,
+      "sourceReturnedAt": "2026-12-03T04:27:23.724Z",
+      "url": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ab_bauwerke&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "c_strassenabschnitte": {
+      "sha256": "9f175322e80f29690e0f5eb795c523f468c7475633e0edb99d1b19806fa3d676",
+      "count": 6,
+      "sourceReturnedAt": "2026-12-03T04:27:23.919Z",
+      "url": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz%3Ac_strassenabschnitte&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "cm_fahrbahn": {
+      "sha256": "ac8c04e86d7fb925893533a4c72ceb027cad74d62b383d910496b81ff27cdf1c",
+      "count": 7,
+      "sourceReturnedAt": "2026-12-03T04:27:23.935Z",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Acm_fahrbahn&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "ch_radweg": {
+      "sha256": "e3721a113cb34c6aae7b7694a076445c603def7d4400e6700b4591a1f28efe23",
+      "count": 11,
+      "sourceReturnedAt": "2026-12-03T04:27:23.950Z",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Ach_radweg&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "cl_gehweg": {
+      "sha256": "87db92a76654fd456203b008b61d6d40dac349bccbabc198aca09f63e94bb1f5",
+      "count": 49,
+      "sourceReturnedAt": "2026-12-03T04:27:24.091Z",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Acl_gehweg&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    },
+    "bd_bordstein": {
+      "sha256": "3ac1afc99f3af86c0f32805b7e201458ae7230e181ceabb6e9983535d123ce74",
+      "count": 13,
+      "sourceReturnedAt": "2026-12-03T04:27:24.122Z",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Abd_bordstein&srsName=EPSG%3A25833&outputFormat=application%2Fjson&bbox=375490%2C5809230%2C375850%2C5809560%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&count=1500"
+    }
+  },
+  "survey": {
+    "abutmentIds": [
+      "bauwerkelinien.92474",
+      "bauwerkelinien.92813"
+    ],
+    "alkisFootprintAreaM2": 1643.7195985204721,
+    "approachAreaDryM2": 1537.3430971136802,
+    "approachProof": [
+      {
+        "maxSourceGradePercent": 1.7747466716561917,
+        "offsetM": -3.5,
+        "profileLengthM": 108.23072068099086,
+        "terrainApproachEndStepsM": [
+          1.1283572121101315e-07,
+          2.802339480467708e-07
+        ]
+      },
+      {
+        "maxSourceGradePercent": 3.610984626453041,
+        "offsetM": 0.0,
+        "profileLengthM": 108.23072068099086,
+        "terrainApproachEndStepsM": [
+          1.7132107643647032e-07,
+          3.870940759043151e-07
+        ]
+      },
+      {
+        "maxSourceGradePercent": 5.144590538831116,
+        "offsetM": 3.5,
+        "profileLengthM": 108.23072068099086,
+        "terrainApproachEndStepsM": [
+          2.2226515739021124e-07,
+          3.2154201790035586e-07
+        ]
+      }
+    ],
+    "approachRoadwayFaces": 500,
+    "approachWaterOverlapM2": 1.485044992156257e-11,
+    "approximatedParts": [
+      "six girder offsets and cross-sections",
+      "pier sections and bank offsets",
+      "railing section and spacing",
+      "outer soffit and the exact joint between the two structures",
+      "support shells below dry approach ribbons"
+    ],
+    "assumedGirderOffsetsM": [
+      -12.0,
+      -7.2,
+      -2.4,
+      2.4,
+      7.2,
+      12.0
+    ],
+    "bdomFit": {
+      "maximumAbsoluteResidualM": 0.09904312415086025,
+      "p95AbsoluteResidualM": 0.06725925045647613,
+      "samplesRejected": 11,
+      "samplesUsed": 1389
+    },
+    "bdomPlaneNhn": [
+      36.44541213026079,
+      -0.006759046751598363,
+      0.013943844439665763
+    ],
+    "bdomSha256": "058afd188fe9503314bba4b161a01745e08ada072480f2741bd5d0e7e4cf1b62",
+    "bridgeRoadwayFaces": 306,
+    "deckFootprintId": "bauwerkeflaechen.DEBE06YYD00002mJ",
+    "dgm1Sha256": "32a168935109b6bb89e96e00d45261416f8e4b764c12d71fa8f05499c2b4c7c9",
+    "format": "berlin-wannsee-bridge-survey-candidate-1",
+    "model": "berlin_wannsee_survey",
+    "nativeBinarized": false,
+    "navigationReferenceWaterNhnM": 29.42,
+    "navigationSoffitNhnM": [
+      35.21,
+      35.43,
+      35.34
+    ],
+    "navigationStationsM": [
+      -6.1445237257774155,
+      0.35547627422258454,
+      6.8554762742225845
+    ],
+    "navigationWidthM": 13.0,
+    "officialRoadAxisAcrossDeckM": 56.08985216654892,
+    "originUtm": [
+      375654.1528167851,
+      5809416.061527125,
+      36.44541213026079
+    ],
+    "pierRowsStationM": [
+      -15.388384862827413,
+      15.391261637159507
+    ],
+    "runtimeDriveTested": false,
+    "streetAxisIds": [
+      "c_strassenabschnitte.8466",
+      "c_strassenabschnitte.8467"
+    ],
+    "terrainSha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+    "waterMaskSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+    "world": "berlinfull"
+  },
+  "independent": {
+    "baseline": {
+      "alkisDeckAreaM2": 1643.719598506184,
+      "alkisDeckCenterUtm": [
+        375654.1528167851,
+        5809416.061527125
+      ],
+      "detailnetzDeckSpanM": 56.08985216656339,
+      "detailnetzDeckChainageM": [
+        266.50599558844743,
+        322.5958477550108
+      ],
+      "waterCutsChainageM": [
+        [
+          281.12108631724266,
+          308.69266135085996
+        ]
+      ],
+      "carriagewayMeshChainageM": [
+        [
+          209.72357278896598,
+          281.12108631724266
+        ],
+        [
+          308.69266135085996,
+          380.6857727705021
+        ]
+      ],
+      "roadMeshGapsOnDeckM": [
+        [
+          281.12108631724266,
+          308.69266135085996
+        ]
+      ],
+      "waterMaskSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+      "surveyedRoadFootprints": [
+        {
+          "layer": "cm_fahrbahn",
+          "ckt": [
+            [
+              266.50599558844743,
+              322.5958477550108
+            ]
+          ],
+          "areaOnAlkisDeck": 839.9520187220725
+        },
+        {
+          "layer": "ch_radweg",
+          "ckt": [],
+          "areaOnAlkisDeck": 188.5959065186423
+        },
+        {
+          "layer": "cl_gehweg",
+          "ckt": [],
+          "areaOnAlkisDeck": 610.6097797318552
+        }
+      ],
+      "worldAnchors": [
+        {
+          "wrp": "staging/potsdamer-539-wrp.Uilv8K/berlinfull.wrp",
+          "sha256": "c2a5eae048a60936a5d4adf58c2bc923eb5b0ea3fe9f7fb5405ea5aee097e6ab",
+          "bridgeLikeAnchorsWithin500M": [],
+          "anchorsWithin55M": [],
+          "roadAxisTerrain": [
+            {
+              "utm": [
+                375616.32665724563,
+                5809419.933223345
+              ],
+              "chainageM": 256.50599558844743,
+              "wrpGroundM": 32.920832911232004,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375626.3061274685,
+                5809419.292775009
+              ],
+              "chainageM": 266.50599558844743,
+              "wrpGroundM": 30.876604375643197,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375633.2865735627,
+                5809418.676313793
+              ],
+              "chainageM": 273.5172271092679,
+              "wrpGroundM": 30.148043747743134,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375640.23764590966,
+                5809417.759820113
+              ],
+              "chainageM": 280.52845863008827,
+              "wrpGroundM": 29.706246158498875,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375647.18871825666,
+                5809416.843326433
+              ],
+              "chainageM": 287.5396901509087,
+              "wrpGroundM": 29.512941609111085,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375654.1541268538,
+                5809416.0618617525
+              ],
+              "chainageM": 294.55092167172916,
+              "wrpGroundM": 29.670308786405407,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375661.1426772344,
+                5809415.498362849
+              ],
+              "chainageM": 301.56215319254954,
+              "wrpGroundM": 30.216295380068136,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375668.1312276151,
+                5809414.934863944
+              ],
+              "chainageM": 308.57338471337,
+              "wrpGroundM": 30.92249524002259,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375675.11118765303,
+                5809414.307519164
+              ],
+              "chainageM": 315.5846162341904,
+              "wrpGroundM": 32.51539517892835,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375682.0001461894,
+                5809413.003825287
+              ],
+              "chainageM": 322.5958477550108,
+              "wrpGroundM": 33.96549827393027,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375691.8257503161,
+                5809411.1443889355
+              ],
+              "chainageM": 332.5958477550108,
+              "wrpGroundM": 36.12363269661834,
+              "inWetSurvey": false
+            }
+          ]
+        },
+        {
+          "wrp": "staging/berlin-wannsee-roads-trees-candidate/combined-with-unified-trees/berlinfull.wrp",
+          "sha256": "ca8a0ad7abb9c65010299bcdc8b9e30ba43815b5959da038c256ea0bd5bdb793",
+          "bridgeLikeAnchorsWithin500M": [],
+          "anchorsWithin55M": [
+            {
+              "id": 33846053,
+              "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0139_0079.p3d",
+              "utm": [
+                375632.0,
+                5809392.0,
+                29.73900032043457
+              ],
+              "anchorInDeck": false,
+              "distanceM": 32.70633545785904
+            },
+            {
+              "id": 33846094,
+              "model": "riffy/berlinfull/models/streets/berlin_road_cycleway_0139_0079.p3d",
+              "utm": [
+                375632.0,
+                5809392.0,
+                29.73900032043457
+              ],
+              "anchorInDeck": false,
+              "distanceM": 32.70633545785904
+            },
+            {
+              "id": 33846174,
+              "model": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0139_0079.p3d",
+              "utm": [
+                375632.0,
+                5809392.0,
+                29.73900032043457
+              ],
+              "anchorInDeck": false,
+              "distanceM": 32.70633545785904
+            },
+            {
+              "id": 33846375,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375704.556640625,
+                5809425.5185546875,
+                43.04790115356445
+              ],
+              "anchorInDeck": false,
+              "distanceM": 51.283338697961284
+            },
+            {
+              "id": 33846376,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375708.94091796875,
+                5809417.3251953125,
+                43.89311981201172
+              ],
+              "anchorInDeck": false,
+              "distanceM": 54.80267227608378
+            },
+            {
+              "id": 33846724,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375704.9130859375,
+                5809425.28125,
+                43.07205581665039
+              ],
+              "anchorInDeck": false,
+              "distanceM": 51.590776446221135
+            },
+            {
+              "id": 33846725,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375702.5869140625,
+                5809428.40625,
+                42.734500885009766
+              ],
+              "anchorInDeck": false,
+              "distanceM": 49.98253656976299
+            },
+            {
+              "id": 33846733,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375690.78125,
+                5809445.7490234375,
+                39.488059997558594
+              ],
+              "anchorInDeck": false,
+              "distanceM": 47.14859019214749
+            },
+            {
+              "id": 33846734,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375687.58056640625,
+                5809440.5986328125,
+                39.78084182739258
+              ],
+              "anchorInDeck": false,
+              "distanceM": 41.46666131090982
+            },
+            {
+              "id": 33846735,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375685.03759765625,
+                5809391.298828125,
+                42.308902740478516
+              ],
+              "anchorInDeck": false,
+              "distanceM": 39.586120689005874
+            },
+            {
+              "id": 33846736,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375689.7353515625,
+                5809381.4462890625,
+                39.79813766479492
+              ],
+              "anchorInDeck": false,
+              "distanceM": 49.64203347246894
+            },
+            {
+              "id": 33846737,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375680.388671875,
+                5809375.951171875,
+                38.471256256103516
+              ],
+              "anchorInDeck": false,
+              "distanceM": 47.928704244411335
+            },
+            {
+              "id": 33846782,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375699.2041015625,
+                5809393.337890625,
+                43.572811126708984
+              ],
+              "anchorInDeck": false,
+              "distanceM": 50.45772404559428
+            },
+            {
+              "id": 33846837,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375608.1689453125,
+                5809386.0087890625,
+                38.0459098815918
+              ],
+              "anchorInDeck": false,
+              "distanceM": 54.93344610196432
+            },
+            {
+              "id": 33846838,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375611.73291015625,
+                5809384.263671875,
+                37.339134216308594
+              ],
+              "anchorInDeck": false,
+              "distanceM": 53.01464021262969
+            },
+            {
+              "id": 33846839,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375612.263671875,
+                5809396.4140625,
+                40.2088623046875
+              ],
+              "anchorInDeck": false,
+              "distanceM": 46.267951407792346
+            },
+            {
+              "id": 33846840,
+              "model": "dz/plants/tree/t_betulapendula_2f.p3d",
+              "utm": [
+                375609.5185546875,
+                5809400.2392578125,
+                41.50099563598633
+              ],
+              "anchorInDeck": false,
+              "distanceM": 47.35569194068809
+            }
+          ],
+          "roadAxisTerrain": [
+            {
+              "utm": [
+                375616.32665724563,
+                5809419.933223345
+              ],
+              "chainageM": 256.50599558844743,
+              "wrpGroundM": 32.920832911232004,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375626.3061274685,
+                5809419.292775009
+              ],
+              "chainageM": 266.50599558844743,
+              "wrpGroundM": 30.876604375643197,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375633.2865735627,
+                5809418.676313793
+              ],
+              "chainageM": 273.5172271092679,
+              "wrpGroundM": 30.148043747743134,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375640.23764590966,
+                5809417.759820113
+              ],
+              "chainageM": 280.52845863008827,
+              "wrpGroundM": 29.706246158498875,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375647.18871825666,
+                5809416.843326433
+              ],
+              "chainageM": 287.5396901509087,
+              "wrpGroundM": 29.512941609111085,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375654.1541268538,
+                5809416.0618617525
+              ],
+              "chainageM": 294.55092167172916,
+              "wrpGroundM": 29.670308786405407,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375661.1426772344,
+                5809415.498362849
+              ],
+              "chainageM": 301.56215319254954,
+              "wrpGroundM": 30.216295380068136,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375668.1312276151,
+                5809414.934863944
+              ],
+              "chainageM": 308.57338471337,
+              "wrpGroundM": 30.92249524002259,
+              "inWetSurvey": true
+            },
+            {
+              "utm": [
+                375675.11118765303,
+                5809414.307519164
+              ],
+              "chainageM": 315.5846162341904,
+              "wrpGroundM": 32.51539517892835,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375682.0001461894,
+                5809413.003825287
+              ],
+              "chainageM": 322.5958477550108,
+              "wrpGroundM": 33.96549827393027,
+              "inWetSurvey": false
+            },
+            {
+              "utm": [
+                375691.8257503161,
+                5809411.1443889355
+              ],
+              "chainageM": 332.5958477550108,
+              "wrpGroundM": 36.12363269661834,
+              "inWetSurvey": false
+            }
+          ]
+        }
+      ],
+      "sumRoadMeshGapAlongDeckM": 27.571575033617307
+    },
+    "navigationSupportReadback": {
+      "probeCount": 713,
+      "maximumSoffitDeficitM": -1.1709216352073781e-07,
+      "minAuthoringSoffitM": 35.2100001206514
+    },
+    "roadwayAndVisualUnchangedFromInitialExport": true,
+    "modelSha256": "0f03fd33630eb6c704f6b657e1b42d6c6752539e56d41712001e93a5981a805e"
+  },
+  "publishedMeasurements": {
+    "wsaNavigation2021": "https://www.binnenvaartkennis.nl/wp-content/uploads/2022/01/durchfahrt_breiten_bruecken_2021_03_16berlijn.pdf#page=6",
+    "wsvInventory": "https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/SchrAnfr/S19-23418.pdf#page=8",
+    "bundestagStructureNumber": "https://dserver.bundestag.de/btd/18/058/1805878.pdf#page=14",
+    "elwisCrossingLocation": "https://www.elwis.de/DE/dynamisch/Nfb/NfbDetailview:elwis_nfb_search:2026/0891",
+    "repairContractor": "https://www.matthaei.de/projekte/2016/betoninstandsetzung-wannseebr%C3%BCcke"
+  },
+  "historicalPhotographs": [
+    {
+      "date": "2008-08-01",
+      "by": "Biberbaer",
+      "view": "from Kleiner to Großer Wannsee",
+      "url": "https://commons.wikimedia.org/wiki/File:Wannseebr%C3%BCcke_01.JPG"
+    },
+    {
+      "date": "2013-09-05",
+      "by": "Fridolin freudenfett (Peter Kuley)",
+      "view": "concrete girder underside and one photographed bank row",
+      "url": "https://commons.wikimedia.org/wiki/File:Wannsee_K%C3%B6nigsstra%C3%9Fe_Wannseebr%C3%BCcke.JPG"
+    }
+  ],
+  "meshSourceSha256": "ea64821bc9c079cba132e9e73566312864e7672cf53e479ecc0a56da6f81adf9",
+  "replayMatchesGeometryAndSurveyProof": true,
+  "roadMaskBoundsUtm": [
+    375592.5937217851,
+    5809394.549780125,
+    375703.5343527851,
+    5809435.415900124
+  ],
+  "roadMaskNativeBlocks": [
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      8
+    ]
+  ],
+  "mlod": {
+    "sha256": "0f03fd33630eb6c704f6b657e1b42d6c6752539e56d41712001e93a5981a805e",
+    "byteCount": 15717964,
+    "dayzXYZ": [
+      7654.152816785092,
+      36.44541213026079,
+      13416.061527124606
+    ],
+    "collisionComponents": 634,
+    "lods": [
+      "Resolution 1",
+      "Geometry",
+      "Roadway",
+      "View Geometry",
+      "Fire Geometry"
+    ],
+    "exactSourceMeshVerified": true
+  },
+  "nativeBinarized": false,
+  "runtimeDriveTested": false
+}
