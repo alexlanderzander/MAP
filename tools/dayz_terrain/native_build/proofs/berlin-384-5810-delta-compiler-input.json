@@ -1,0 +1,13 @@
+{
+  "format": "berlin-city-model-repair-compiler-input-1",
+  "fullInputsSha256": "acc381b1c065a2938c7e662174fa50c6937eaae364fa21dfe1d3b38de2475a91",
+  "previousInputsSha256": "0d401ca3fe22c3d08deedfdb12247a304ab99a6a15f04cac05a6f73d255a7a1c",
+  "previousOutputsSha256": "7f28916a7600efe1305732c052269e36971be1f670ce9f89575fc050c7302e31",
+  "recompiledModels": {
+    "berlin_debe06yyb0004u7u_77a3919005a51249.p3d": "36be6640921aefc32275aa9d7a197fb517e1bce2fcb99f357746e0c213792dfa",
+    "berlin_debe06yyb0004ufz.p3d": "88df2a3a7faf676312a544e64d09ccb33a45ca1c74783644653c1015d7ae6b55"
+  },
+  "repairInputsSha256": "2d5389c5d9baefe5b264e5ffea2cec076f94b367dc5f89a8fb4673998fa2f5cc",
+  "reusedModels": 1105,
+  "tile": "lod2_384_5810"
+}

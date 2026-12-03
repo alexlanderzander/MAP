@@ -116,14 +116,14 @@ def read_compiler_receipt(build, shared):
     return CompilerReceipt(inputs, outputs, digest(inputs_receipt), digest(outputs_receipt), inputs[tool])
 
 
-def stage_tile(tile, source, compiled, receipt, export_paths, work, dayzmake):
+def stage_tile(tile, source, native_files, receipt, export_paths, work, dayzmake):
     prefix = f"{CITY}/{tile}"
     inputs, outputs = receipt.inputs, receipt.outputs
     models, exports = export_models(tile, prefix, export_paths)
     names = {f"{name}.p3d" for name in models}
     if {file.name for file in source.iterdir()} != names:
         raise BuildError(f"{tile} source differs from the static export (including model.cfg or config.cpp)")
-    if {file.name for file in compiled.iterdir()} != names or set(outputs) != {compiled / name for name in names}:
+    if native_files.keys() != names or set(outputs) != set(native_files.values()):
         raise BuildError(f"{tile} output differs from the exported model set")
 
     package = {"archive": f"berlin_city_{tile}.pbo", "prefix": prefix, "source": f"city/{tile}"}
@@ -133,7 +133,7 @@ def stage_tile(tile, source, compiled, receipt, export_paths, work, dayzmake):
     for name in sorted(models):
         building = models[name]
         filename = f"{name}.p3d"
-        mlod, odol = source / filename, compiled / filename
+        mlod, odol = source / filename, native_files[filename]
         if inputs.get(mlod) != building["sha256"]:
             raise BuildError(f"Exported MLOD was changed or omitted from the native input receipt: {mlod}")
         check_magic(mlod, b"MLOD")
@@ -156,6 +156,66 @@ def stage_tile(tile, source, compiled, receipt, export_paths, work, dayzmake):
         "tile": tile, "package": package, "models": files, "exports": exports,
         "inputsManifestSha256": receipt.input_sha, "outputsManifestSha256": receipt.output_sha,
         "binarizeSha256": receipt.tool_sha, "configSourceSha256": digest(cpp), "configSha256": digest(config_bin),
+    }
+
+
+def compiler_assets(build, inputs):
+    assets = {path.relative_to(build): value for path, value in inputs.items()
+              if path.is_relative_to(build / "Binarize")}
+    present = {path.relative_to(build) for path in (build / "Binarize").rglob("*") if path.is_file()}
+    if assets.keys() != present or Path("Binarize/binarize.exe") not in assets:
+        raise BuildError(f"Compiler files differ from their exact inputs: {build}")
+    return assets
+
+
+def city_tile_sources(build, tile, inputs):
+    source = build / "project" / CITY / tile
+    models = {path.name: sha for path, sha in inputs.items() if path.parent == source}
+    if not models or models.keys() != {path.name for path in source.iterdir()}:
+        raise BuildError(f"Inexact city tile input directory: {source}")
+    for path in source.iterdir():
+        if not path.name.endswith(".p3d") or not NAME.fullmatch(path.stem):
+            raise BuildError(f"Unexpected city tile file: {path}")
+        check_magic(path, b"MLOD")
+    return models
+
+
+def changed_city_models(full, previous, tile):
+    full_inputs = observations(full / "inputs.sha256")
+    previous_receipt = read_compiler_receipt(previous, shared=True)
+    if compiler_assets(full, full_inputs) != compiler_assets(previous, previous_receipt.inputs):
+        raise BuildError("Compiler resources changed between city model builds")
+    full_models = city_tile_sources(full, tile, full_inputs)
+    previous_models = city_tile_sources(previous, tile, previous_receipt.inputs)
+    if full_models.keys() != previous_models.keys():
+        raise BuildError("The city model repair must preserve the exact tile model identity set")
+    previous_output = previous / "output" / tile
+    native_files = {path.name: path for path in previous_output.iterdir()}
+    if native_files.keys() != full_models.keys() or not set(native_files.values()) <= previous_receipt.outputs.keys():
+        raise BuildError("Previous native city tile output is incomplete")
+    changed = {name: sha for name, sha in full_models.items() if sha != previous_models[name]}
+    if not 0 < len(changed) < len(full_models):
+        raise BuildError("A partial city repair requires changed and unchanged source models")
+    return full_inputs, previous_receipt, native_files, changed
+
+
+def city_repair_receipt(full, previous, patch, tile):
+    full_inputs, original, native_files, changed = changed_city_models(full, previous, tile)
+    repair = shared_compiler_receipts(patch, {tile})[tile]
+    if (compiler_assets(full, full_inputs) != compiler_assets(patch, repair.inputs)
+            or city_tile_sources(patch, tile, repair.inputs) != changed):
+        raise BuildError("The native repair inputs differ from the actual source changes")
+    repaired_files = {path.name: path for path in (patch / "output" / tile).iterdir()}
+    if repaired_files.keys() != changed.keys() or set(repaired_files.values()) != repair.outputs.keys():
+        raise BuildError("The native repair output does not match the changed model set")
+    native_files.update(repaired_files)
+    combined_outputs = {path: repair.outputs[path] if name in changed else original.outputs[path]
+                        for name, path in native_files.items()}
+    return native_files, CompilerReceipt(full_inputs, combined_outputs, digest(full / "inputs.sha256"),
+                                         repair.output_sha, repair.tool_sha), {
+        "baselineInputsSha256": original.input_sha, "baselineOutputsSha256": original.output_sha,
+        "repairInputsSha256": repair.input_sha, "repairOutputsSha256": repair.output_sha,
+        "reusedModels": len(native_files) - len(changed), "recompiledModels": sorted(changed),
     }
 
 
@@ -187,7 +247,8 @@ def stage_batch(batch, output, dayzmake, max_tiles):
         tile = row["tile"]
         if not CITY_TILE.fullmatch(tile) or tile in ordered or not row["exports"]:
             raise BuildError(f"Invalid or duplicate tile in {batch}: {tile}")
-        if ("build" in row) == (shared is not None):
+        if (("build" in row) == (shared is not None)
+                or ("repair" in row and (shared is not None or not isinstance(row["repair"], dict)))):
             raise BuildError(f"Use one batch compiler directory or one per tile: {tile}")
         ordered[tile] = row
     if not 0 < len(ordered) <= max_tiles:
@@ -200,14 +261,25 @@ def stage_batch(batch, output, dayzmake, max_tiles):
         work.mkdir()
         tiles = []
         for tile, row in sorted(ordered.items()):
+            lineage = None
             if shared is not None:
                 build, compiled, receipt = shared, shared / "output" / tile, receipts[tile]
+            elif "repair" in row:
+                build = resolve(batch.parent, row["build"])
+                previous = resolve(batch.parent, row["repair"]["previous"])
+                patch = resolve(batch.parent, row["repair"]["compiled"])
+                native_files, receipt, lineage = city_repair_receipt(build, previous, patch, tile)
             else:
                 build = resolve(batch.parent, row["build"])
                 compiled, receipt = build / "output", read_compiler_receipt(build, shared=False)
+            if lineage is None:
+                native_files = {path.name: path for path in compiled.iterdir()}
             source = build / "project" / CITY / tile
             exports = [resolve(batch.parent, path) for path in row["exports"]]
-            tiles.append(stage_tile(tile, source, compiled, receipt, exports, work, dayzmake))
+            entry = stage_tile(tile, source, native_files, receipt, exports, work, dayzmake)
+            if lineage is not None:
+                entry["nativeRepair"] = lineage
+            tiles.append(entry)
         write_json(work / "city-packages.json", {"packages": [tile["package"] for tile in tiles]})
         write_json(work / "city-model-index.json", {"format": CITY_MODEL_INDEX_FORMAT, "tiles": tiles})
         require_new(output)

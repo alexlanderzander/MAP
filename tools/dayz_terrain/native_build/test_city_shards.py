@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from city_shards import CITY, ODOL, digest, stage_batch
+from city_shards import CITY, ODOL, city_repair_receipt, digest, stage_batch
 from package_catalog import BuildError, read_json, write_json
 
 
@@ -135,6 +135,44 @@ class CityShardsTest(unittest.TestCase):
         with self.assertRaisesRegex(BuildError, "output differs from the exported model set"):
             stage_batch(self.batch, self.stage, self.tool, 2)
         self.assertFalse(self.stage.exists())
+
+    def test_partial_city_repair_uses_the_two_real_receipt_sets(self):
+        tile = "lod2_389_5818"
+        unchanged = "berlin_untouched.p3d"
+        repaired = "berlin_repaired.p3d"
+        previous, full, repair = (self.root / name for name in ("previous", "full", "repair"))
+        for root, pictures in (
+            (previous, {unchanged: b"same", repaired: b"old"}),
+            (full, {unchanged: b"same", repaired: b"new"}),
+            (repair, {repaired: b"new"}),
+        ):
+            source = root / "project" / CITY / tile
+            native = root / "output" / tile
+            compiler = root / "Binarize/binarize.exe"
+            for directory in (source, native, compiler.parent):
+                directory.mkdir(parents=True)
+            compiler.write_bytes(b"compiler fixture")
+            for name, contents in pictures.items():
+                (source / name).write_bytes(b"MLOD" + contents)
+                (native / name).write_bytes(ODOL + contents)
+            for label, files in (("inputs", [compiler, *source.iterdir()]), ("output", native.iterdir())):
+                (root / f"{label}.sha256").write_text("".join(f"{digest(path)}  {path}\n" for path in files))
+            (root / "binarize-direct.exit").write_bytes(b"0\n")
+            (root / "binarize-direct.log").write_text("Proton exit: 0\nWindows compiler exit: 0\n")
+
+        native_files, receipt, lineage = city_repair_receipt(full, previous, repair, tile)
+        self.assertEqual(native_files[unchanged], previous / "output" / tile / unchanged)
+        self.assertEqual(native_files[repaired], repair / "output" / tile / repaired)
+        self.assertEqual(receipt.outputs, {path: digest(path) for path in native_files.values()})
+        self.assertEqual(lineage["recompiledModels"], [repaired])
+        self.assertEqual(lineage["reusedModels"], 1)
+
+        changed_input = repair / "project" / CITY / tile / repaired
+        changed_input.write_bytes(b"MLOD different repair")
+        repair_tool = repair / "Binarize/binarize.exe"
+        (repair / "inputs.sha256").write_text("".join(f"{digest(path)}  {path}\n" for path in (repair_tool, changed_input)))
+        with self.assertRaisesRegex(BuildError, "differ from the actual source changes"):
+            city_repair_receipt(full, previous, repair, tile)
 
 
 if __name__ == "__main__":

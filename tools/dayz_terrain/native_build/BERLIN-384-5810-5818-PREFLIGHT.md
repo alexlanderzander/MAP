@@ -12,6 +12,19 @@ Die erneute Prüfung aller 95 südlichen Grundrisspaare findet an den beiden Üb
 
 Der vorbereitete Compilerordner enthält 1.107 Modelle und einen leeren Ausgabeordner. Die Eingabeprüfsummen wurden einzeln gelesen und mit der vorherigen nativen Baustufe verglichen. Genau die beiden Überdachungsdateien unterscheiden sich. Der isolierte Proton-Prefix hat eigene Laufwerksziele. Der Quellenbau ist bereit für einen getrennten Aufruf von `binarize-linux.sh --city-batch`. [Compilerbereiter Quellstand](proofs/berlin-384-5810-roof-repair-compiler-input.json)
 
+`stage_city_repair.py` bereitet nur die geänderten MLODs in eigenen Compilerordnern vor. Die Prüfungen vergleichen Modellidentitäten und sämtliche Compilerdateien mit dem vorigen Lauf. Nach der Kompilierung prüft `sign_staged_city_shards.py` jeden der 1.107 ODOL-Körper erneut gegen seine aktuelle Modellquelle. Der Index nennt die tatsächlichen Nachweise beider Läufe und die zwei neu kompilierten Modelle.
+
+```bash
+python "$NATIVE/stage_city_repair.py" --full "$FULL_CORRECTED_STAGE" \
+  --previous "$VERIFIED_TWO_TILE_BUILD" --tile lod2_384_5810 --output "$PATCH_STAGE"
+RIFFY_PROTON_HOST=1 bash "$NATIVE/binarize-linux.sh" --city-batch "$PATCH_STAGE"
+python "$NATIVE/sign_staged_city_shards.py" "$PATCH_STAGE/batch.json" "$SIGNED_TILE" \
+  --dayzmake "$DAYZMAKE" --verifier "$ODOL_READER" \
+  --private-key "$LOCAL_FIXTURE_PRIVATE_KEY" --public-key "$LOCAL_FIXTURE_PUBLIC_KEY"
+```
+
+Die beiden Konflikte mit geplanten Gehwegen lassen sich an den amtlichen Gebäudegrundrissen beschneiden. Die beschnittenen Flächen verlieren 5,238 m² und 6,516 m² und berühren keine Fahrbahn. Die Prüfungen mit 0,25 bis 0,60 m Abstand zur Begrenzung erhalten jeweils alle verbundenen Gehwegteile. Auf den Dreiecken des aktuellen Spielgeländes entstehen 91 beziehungsweise 172 Oberflächendreiecke ohne Überstand über den Gebäudegrundriss. Der Beleg erfasst eine Offline-Geometrieprobe. Für den künftigen Straßenimport sind die beiden beschnittenen Geometrien separat abgelegt. [Gehwegprüfung](proofs/berlin-384-5810-sidewalk-trim.json) · [Geprüfte Formen](proofs/berlin-384-5810-sidewalk-trim-epsg25833.geojson)
+
 ## Nördliche Gebäudehüllen
 
 Die 74,79 m² gemeinsame Fläche der gewöhnlichen Gebäude entstammt genau zwei amtlichen Gebäudeteilen. Die gemeinsame Dachfläche hat exakt denselben Grundriss und liegt auf beiden Teilflächen bei 40,614 m NHN. Die unterliegenden vermessenen Böden liegen auf 37,389 m beziehungsweise 34,934 m. Der lokale gemeinsame Höhenbereich beträgt somit höchstens 3,225 m. Die bisherigen Kollisionskörper verwenden gebäudeweite Höhen bis zu den oberen Gebäudeteilen und erzeugen dort 24,169 m Überlagerung. Ein nächster Aufbau kann diese Teilkörper am gemessenen Dach begrenzen und die gemeinsamen Kollisionsflächen zusammenführen. Beide amtlichen Gebäudeidentitäten bleiben dabei relevant. [Teilflächen und Dachhöhen](proofs/berlin-384-5818-explicit-shared-roof.json)
