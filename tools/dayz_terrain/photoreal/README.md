@@ -88,6 +88,8 @@ Die Vorschau benötigt Pillow, NumPy und Shapely. Sie prüft Basiskarte, Ausschn
 
 Für einen reinen Bezirksbericht rufe `truedop_atlas.py` nur mit `--index`, `--districts` und einer neuen JSON-Datei unter `--out` auf. Die erste Stichprobe mit Mitte und Nordwest enthält 59 geprüfte Blätter. Ihre Umrisse decken 206,04 km² oder 23,13 Prozent der amtlichen Berliner Bezirksfläche ab. Der wiederholte Indexlauf verwendete beide Quittungen und brauchte rund 4 Sekunden.
 
+Die Messung der vier lokal vollständigen Archive Mitte, Nordwest, Ost und Südost erfasste anschließend 132 geprüfte Blätter und 417,62 km² Bezirksfläche (46,89 Prozent). 473,04 km² lagen außerhalb dieser Blattumrisse. Nord, Nordost, Süd, Südwest und West befanden sich noch im Download. Die erste Prüfung der rund 9,35 GB dauerte in der begrenzten Ausführung auf der Festplatte 10:31 min bei 180 MiB Spitzenbedarf des Jobs.
+
 Der Reinickendorf-Ausschnitt wurde auf der Vorschau bei Spalte 1984 und Zeile 2824 eingesetzt. Die unabhängige Rückleseprüfung bestätigte 1.024 exakt gemittelte Bildpixel und 67.107.840 unveränderte Pixel außerhalb des Ausschnitts. Der Farbwechsel an den Rändern zur WMS-Grundtextur ist im direkten Vergleich sichtbar. Die mittlere absolute RGB-Abweichung an den vier Kanten liegt zwischen 23,70 und 38,41 von 255 Stufen. Die Prüfung in DayZ und ein durchgängiger Farbübergang stehen aus.
 
 ## Datenquellen
