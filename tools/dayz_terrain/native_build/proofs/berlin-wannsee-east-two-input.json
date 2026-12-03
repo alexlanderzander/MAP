@@ -1,0 +1,35 @@
+{
+  "baseWorldSha256": "955edf23eb4d33c24b4bbc2bcf4a88eb27a199602e9dd962a48e2605a094382c",
+  "compiledSupportFiles": 4,
+  "compilerBatchSha256": "1a1ad738221a893f462dce11f17af2923c18589196a33d0e02dd46edce55775c",
+  "compilerInputFiles": 1876,
+  "compilerInputsSha256": "272d6d3d7c7429fcb6db937dd799d3a0ee90973f443c0d93caf1f99a148d8e45",
+  "compilerOutputEmpty": true,
+  "disjointFromPinnedWestQueueInputs": true,
+  "expectedNativePackageMembers": 1874,
+  "format": "berlin-wannsee-east-two-subset-input-1",
+  "fullFloorUpgrades": 19,
+  "fullSixTileStockRetirements": 694,
+  "models": 1872,
+  "nativeCompilerWasRun": false,
+  "sixFallbackProofSha256": "92df19fd6c3494bfd04429db16502bcd817b22748204e0f85e3f60f3ea52409a",
+  "sourceAndCompilerModelInodesIndependent": true,
+  "stagedFilesAreExactSubsetOfSixTileFallback": true,
+  "tiles": {
+    "lod2_379_5809": {
+      "fullFloorUpgrades": 6,
+      "manifestSha256": "8595a02d4f23312197a9506bb5a740be49a056e9288311fe01caf9e858ab2c21",
+      "mlodLedgerSha256": "0c536fa8d9a39fca55b732f0a8c4f03154952168f113056daceb5f0f0f9085e1",
+      "models": 814,
+      "placementSha256": "0f4b06b9f1bd3c2f4ca8cc516b2f8d44545ee4102ed7c52972cd9026a804130f"
+    },
+    "lod2_380_5809": {
+      "fullFloorUpgrades": 13,
+      "manifestSha256": "a52c50ab59b056eed6f950b672292a1e6baedcdd2fca0e6442baaa0d6ad0e4bc",
+      "mlodLedgerSha256": "cbcc0af61f63f5b454dc2a0cde0cbce8151edec1a6f9b970a2dc89e54ba24004",
+      "models": 1058,
+      "placementSha256": "9356f6e53ea9275408dda067193417836da9ffc8c3928530f8587fc794f63efb"
+    }
+  },
+  "westInputProofSha256": "19d2c234243cfa6ff0bd28614b8b8b4907f397f0836458e7f50df7e437493f9a"
+}
