@@ -1,0 +1,19 @@
+{
+  "additionalRoadModels": 707,
+  "additionalRoadwayTrianglesVerified": 123809,
+  "customModelReferences": 4446,
+  "editableObjects": 293885,
+  "editableWorldProofSha256": "f55f9ba235e53a8278ee031d87bd8a84dd529ccb73dab5fc9cd7f838bc8d36bb",
+  "editableWrpSha256": "953d57285fb40e162eae4b346de08949f382c60e8a51a6414ee746587a30f356",
+  "format": "berlin-wannsee-zehlendorf-source-1",
+  "previousEditableWrpSha256": "ca8a0ad7abb9c65010299bcdc8b9e30ba43815b5959da038c256ea0bd5bdb793",
+  "retainedCityArchives": 13,
+  "roadCompilerInputSha256": "205b300637d87afd50348b811f92d7dbe712ff9a17749043e831797fe3092319",
+  "roadCompilerOutputSha256": "bace18035118c970d2643baa69bc1368f069b7774c556715aea11624bdd27226",
+  "roadNativeProofSha256": "a742baf3de48eb19789892e0539f7a89a02c5b82e9e47365a4d0070f65f6ab29",
+  "roadSourceJoinProofSha256": "5fa24cc07ac979c8e1371e3888b4892943b539e778594ba931174042013a4281",
+  "scope": "native road geometry and editable whole world composition; world compile and runtime acceptance pending",
+  "surveyedRoadModelsInWorld": 1439,
+  "surveyedTreePlacements": 1579,
+  "worldModelsSha256": "fb35dac03fb147a5543dd4628fbac2c4d6ad1ebf6e4e91dce77f51b7ebfefa42"
+}
