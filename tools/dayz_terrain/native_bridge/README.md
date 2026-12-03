@@ -37,3 +37,17 @@ blender --background --factory-startup --threads 1 --python-exit-code 1 \
 Mit `--dayzmake /path/to/dayzmake` erzeugt der Export eigene prozedurale Stein-, Asphaltgrit- und Metall-Texturen als PNG und DXT1-PAA. Er packt die PNGs in die Blender-Datei und weist den sichtbaren Flächen metrische UVs zu. Für DayZ gehören die erzeugten PAAs mit dem P3D in `P:\riffy\berlinfull\models\bridge`. Der Export ohne diese Option verwendet prozedurale Vollfarben im P3D. [Arma 3 Object Builder](https://github.com/MrClock8163/Arma3ObjectBuilder/commit/9f2b8bc2320688a4c817be3650278c5f9122ce0d) · [dayzmake](https://github.com/bzed/dayzmake/tree/v3.2.1)
 
 Der Export liest das MLOD wieder ein und prüft LODs, Achsen, Koordinaten, Flächenorientierung, Kollisionsgruppen und die Texturreferenzen. Plane den anschließenden Buldozer- und DayZDiag-Test mit den Rampenübergängen, Geländerkollisionen und Fußschritten auf dem Brückendeck ein. [DayZ · Buldozer](https://community.bistudio.com/wiki/DayZ:Buldozer_for_Terrain_Builder) · [DayZ · Diag-Menü](https://community.bistudio.com/wiki/DayZ:Diag_Menu)
+
+## Fahrbahnmessung der George-C.-Marshall-Brücke
+
+`verify_marshall_pavement.py` rekonstruiert die gemessene Fahrbahnreferenz für den ALKIS-Umriss `DEBE01YYK0002KjJ`, die Straßenachse `299250` und `cm_fahrbahn.53560`. Das Skript benötigt NumPy und Shapely 2. Die drei benötigten Dateien liegen im lokalen Verzeichnis `central-marshall-bridge-source` des Berliner 2026-Teststands. Der Dateihash jeder Eingabe ist im Skript hinterlegt. Der Geodatensatz bestätigt ETRS89/UTM 33N und Höhen nach DHHN2016. [Berliner Laserscandaten](https://daten.berlin.de/datensaetze/airborne-laserscanning-als-primare-3d-laserscan-daten-f4a8997d)
+
+```bash
+python3 tools/dayz_terrain/native_bridge/verify_marshall_pavement.py \
+  --points /path/to/central-marshall-bridge-source/als-verification/point-subset.npz \
+  --geometry /path/to/central-marshall-bridge-source/verification-kit/bridge-horizontal-candidate.geojson \
+  --metadata /path/to/central-marshall-bridge-source/als-verification/las-archive-feed-metadata.xml \
+  --out /path/to/new/Marshall-Pavement
+```
+
+Eine Messzelle von 0,75&nbsp;m wird nur verwendet, wenn die Medianhöhen von mindestens zwei Befliegungsstreifen innerhalb von 10&nbsp;cm übereinstimmen. Die Prüfung hält für jede Fahrbahnseite abwechselnd ganze Ein-Meter-Stationen zurück und vergleicht deren Messwerte mit dem berechneten Profil. Sie misst damit die Profilgüte an wiederholt beobachteten Punkten. Die Ausgaben enthalten die Messzellen, die Prüfwerte beider Fahrbahnseiten und ein nach oben offenes Diagnosemodell der gemessenen Oberfläche. Für eine DayZ-Überquerung fehlen die vollständigen Geländeanschlüsse und die geschlossene Kollisionsgeometrie.
