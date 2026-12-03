@@ -1,0 +1,167 @@
+{
+  "cohorts": [
+    {
+      "candidateTiles": 171,
+      "checkpointRange": [
+        172,
+        358
+      ],
+      "editableExportProofSha256": "3e0c50ab27151acc3fa9416b26b03d9afd4713891bdf2b0bbff69d2e4a550de1",
+      "sourceAuditSha256": "0080334d3455285c2a5cfa32a79ae95553e0f39db4fb1fa7d52ca29de5feed90",
+      "verifiedEditableModels": 2245
+    },
+    {
+      "candidateTiles": 32,
+      "checkpointRange": [
+        359,
+        390
+      ],
+      "editableExportProofSha256": "3ccb9a35e17b040ed0c2fdb8bfe15d124c2b9d43a434a71cb3718477a275d5d4",
+      "sourceAuditSha256": "df036237b8cb40cb66d36aefbe61aee1b61bf3e583f9218b142046d56786b395",
+      "verifiedEditableModels": 586
+    }
+  ],
+  "districtReportSha256": "0783ad0b8be205e6d067e1c8310632bea065638f2656840de9ed78d8dc507535",
+  "districts": [
+    {
+      "baselineWholeFloorCandidates": 6125,
+      "eligibleFootprints": 7653,
+      "id": "01",
+      "name": "Mitte",
+      "shortOf90PercentOnThisSourceScope": 428,
+      "sourceWholeFloorCandidateFraction": 0.844113,
+      "verifiedReplacementSources": 335,
+      "wholeFloorCandidatesAfterSourceReplacements": 6460
+    },
+    {
+      "baselineWholeFloorCandidates": 0,
+      "eligibleFootprints": 0,
+      "id": "02",
+      "name": "Friedrichshain-Kreuzberg",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "baselineWholeFloorCandidates": 0,
+      "eligibleFootprints": 0,
+      "id": "03",
+      "name": "Pankow",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "baselineWholeFloorCandidates": 17440,
+      "eligibleFootprints": 22437,
+      "id": "04",
+      "name": "Charlottenburg-Wilmersdorf",
+      "shortOf90PercentOnThisSourceScope": 1925,
+      "sourceWholeFloorCandidateFraction": 0.814235,
+      "verifiedReplacementSources": 829,
+      "wholeFloorCandidatesAfterSourceReplacements": 18269
+    },
+    {
+      "baselineWholeFloorCandidates": 40732,
+      "eligibleFootprints": 46173,
+      "id": "05",
+      "name": "Spandau",
+      "shortOf90PercentOnThisSourceScope": 674,
+      "sourceWholeFloorCandidateFraction": 0.885409,
+      "verifiedReplacementSources": 150,
+      "wholeFloorCandidatesAfterSourceReplacements": 40882
+    },
+    {
+      "baselineWholeFloorCandidates": 45439,
+      "eligibleFootprints": 50998,
+      "id": "06",
+      "name": "Steglitz-Zehlendorf",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.901447,
+      "verifiedReplacementSources": 533,
+      "wholeFloorCandidatesAfterSourceReplacements": 45972
+    },
+    {
+      "baselineWholeFloorCandidates": 6912,
+      "eligibleFootprints": 8509,
+      "id": "07",
+      "name": "Tempelhof-Schöneberg",
+      "shortOf90PercentOnThisSourceScope": 390,
+      "sourceWholeFloorCandidateFraction": 0.854272,
+      "verifiedReplacementSources": 357,
+      "wholeFloorCandidatesAfterSourceReplacements": 7269
+    },
+    {
+      "baselineWholeFloorCandidates": 0,
+      "eligibleFootprints": 0,
+      "id": "08",
+      "name": "Neukölln",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "baselineWholeFloorCandidates": 0,
+      "eligibleFootprints": 0,
+      "id": "09",
+      "name": "Treptow-Köpenick",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "baselineWholeFloorCandidates": 0,
+      "eligibleFootprints": 0,
+      "id": "10",
+      "name": "Marzahn-Hellersdorf",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "baselineWholeFloorCandidates": 0,
+      "eligibleFootprints": 0,
+      "id": "11",
+      "name": "Lichtenberg",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": null,
+      "verifiedReplacementSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "baselineWholeFloorCandidates": 37394,
+      "eligibleFootprints": 42125,
+      "id": "12",
+      "name": "Reinickendorf",
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.902576,
+      "verifiedReplacementSources": 627,
+      "wholeFloorCandidatesAfterSourceReplacements": 38021
+    }
+  ],
+  "eligibleFootprints": 177895,
+  "existingWholeFloorCandidates": 154042,
+  "format": "berlin-390-tile-verified-source-floor-coverage-1",
+  "runtimeCoverageVerified": false,
+  "scope": {
+    "catalogSha256": "5bb46b6c391f2a0cb725d16e2bbf3ac71484bcdfc1a9b50659cebb4e170f4138",
+    "completedTiles": 390,
+    "expectedTiles": 925,
+    "requestedBounds": [
+      368000,
+      5796000,
+      417152,
+      5845152
+    ],
+    "wholeCityCatalogProcessed": false
+  },
+  "shortOf90PercentOnThisSourceScope": 3233,
+  "sourceWholeFloorCandidateFraction": 0.881829,
+  "verifiedReplacementSources": 2831,
+  "wholeFloorCandidatesAfterSourceReplacements": 156873
+}
