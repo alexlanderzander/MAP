@@ -1,0 +1,64 @@
+{
+  "format": "berlin-5818-explicit-shared-roof-conflict-1",
+  "groundPartSurfaceIds": [
+    "UUID_f1cd5d95-d5d1-4409-b1bc-059e57e83920",
+    "UUID_d85390f8-36fa-44aa-b9a8-1f805ce9a6af"
+  ],
+  "groundRoofMaskDisagreementM2": 0.0,
+  "materialNorthCanopies": {
+    "fullDoorWidthBlocked": {
+      "id": "DEBE04YY50002cIz",
+      "modeledFalseDoorWidthM": 1.35,
+      "officialParentParts": 0,
+      "roofLevelMnhn": 52.676
+    },
+    "largestCanopy": {
+      "id": "DEBE04YY50002bcD",
+      "neighbor": "DEBE04YY50000PXE",
+      "officialPartCount": 3,
+      "roofRangeMnhn": [
+        37.0,
+        50.203
+      ],
+      "samePublishedGroundLevelAsNeighborMnhn": 33.82
+    }
+  },
+  "maxPhysicalThicknessAtCommonSurveyedRoofM": 3.2249999999999943,
+  "measuredShellSourceSha256": "9f1f0063660737fd130f00e262349be5ab103278bd626fa00e4de960196d45c3",
+  "ordinaryBuildings": [
+    "DEBE04YY50003DMT",
+    "DEBE04YY50003En7"
+  ],
+  "ordinaryCityGmlParts": [
+    "DEBE3DHQkRq3l6y4",
+    "DEBE3DZSAUbUCrdT"
+  ],
+  "ordinaryGroundIntersectionM2": 74.7941079992556,
+  "ordinaryGroundLevelsMnhn": [
+    [
+      37.389,
+      37.389
+    ],
+    [
+      34.934,
+      34.934
+    ]
+  ],
+  "ordinaryRoofIntersectionM2": 74.7941079992556,
+  "ordinarySharedRoofLevelsMnhn": [
+    [
+      40.614,
+      40.614
+    ],
+    [
+      40.614,
+      40.614
+    ]
+  ],
+  "originalCityGmlArchiveSha256": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+  "remainingHeldNoWorldComposition": true,
+  "roofPartSurfaceIds": [
+    "UUID_e8dfb83c-ff39-4510-916b-5c0d12cdf63b",
+    "UUID_1db0a379-17aa-44ce-b5fd-dadf0380d863"
+  ]
+}

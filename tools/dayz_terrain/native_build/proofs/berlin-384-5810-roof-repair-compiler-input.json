@@ -1,0 +1,21 @@
+{
+  "batchManifestSha256": "78a4530e628ef5e3e7cb0381a6fb81e3bfe87a69f0535bdfb47af37b7876210b",
+  "byteExactNonCanopySourcePins": 1105,
+  "canopySourceSealSha256": "4dec4c090eb1301320efe7e306a9d640aa9f2122aa564ca6c5d005484aa84b6e",
+  "changedModelPins": {
+    "berlin_debe06yyb0004u7u_77a3919005a51249.p3d": {
+      "corrected": "36be6640921aefc32275aa9d7a197fb517e1bce2fcb99f357746e0c213792dfa",
+      "previous": "f9b5a4efa0759d15559b545b8a9d851f45a3ec30229dc735819f40a0f335df14"
+    },
+    "berlin_debe06yyb0004ufz.p3d": {
+      "corrected": "88df2a3a7faf676312a544e64d09ccb33a45ca1c74783644653c1015d7ae6b55",
+      "previous": "d0f4cd55f4ba13e18a385a49259b512f400f22c1cd09a5ecd4a11e513442c6ff"
+    }
+  },
+  "compilerInputsSha256": "acc381b1c065a2938c7e662174fa50c6937eaae364fa21dfe1d3b38de2475a91",
+  "compilerOutputEmpty": true,
+  "format": "berlin-384-5810-roof-repair-compiler-input-1",
+  "models": 1107,
+  "nativeCompilerRun": false,
+  "tile": "lod2_384_5810"
+}
