@@ -170,61 +170,9 @@ fn placements(root: &Path) -> Result<Vec<std::path::PathBuf>> {
 pub fn prepare(geometry: &Path, source: &Path, stock_root: &Path, output: &Path) -> Result<()> {
     let terrain = Terrain::read(source)?;
     let inputs = placements(geometry)?;
+    type Proxy = (u32, [Point; 4]);
     let mut indexed = HashMap::<_, Vec<usize>>::new();
-    let mut shapes = Vec::new();
-    let mut new_ids = HashSet::new();
-    let mut names = HashSet::new();
-    let mut prepared = Vec::new();
-    fs::create_dir(output)?;
-    let mut loot = csv::WriterBuilder::new()
-        .delimiter(b'\t')
-        .from_path(output.join("loot-candidates.tsv"))?;
-    let mut loot_count = 0;
-    for file in inputs {
-        let data: Models = read_json(&file)?;
-        ensure!(
-            data.world == "berlinfull" && data.crs == crate::CRS,
-            "Invalid city placement CRS"
-        );
-        for building in data.buildings {
-            ensure!(
-                new_ids.insert(building.id.clone()) && names.insert(building.name.clone()),
-                "Duplicate city building {}",
-                building.id
-            );
-            for polygon in polygons(building.footprint_utm)? {
-                for key in keys(&polygon[0]) {
-                    indexed.entry(key).or_default().push(shapes.len());
-                }
-                shapes.push(polygon);
-            }
-            let [x, y, z] = building.dayz_xyz;
-            prepared.push(Placement {
-                id: building.id.clone(),
-                model: building.model.replace('\\', "/"),
-                x,
-                y,
-                z,
-                yaw: 0.0,
-                scale: 1.0,
-                height: None,
-            });
-            for slot in building.interior.loot_slots.iter().take(1) {
-                let [x, y, z] = slot.dayz_xyz;
-                loot.serialize(Loot {
-                    id: &slot.id,
-                    building_id: &building.id,
-                    x,
-                    y,
-                    z,
-                    item: "BandageDressing",
-                })?;
-                loot_count += 1;
-            }
-        }
-    }
-    ensure!(!prepared.is_empty(), "No city buildings for this plan");
-    let mut removals = BTreeSet::new();
+    let mut proxies = Vec::<Proxy>::new();
     let mut stock = HashMap::new();
     terrain.placements(|id, path, raw| {
         let canonical = path.to_ascii_lowercase().replace('\\', "/");
@@ -232,13 +180,6 @@ pub fn prepare(geometry: &Path, source: &Path, stock_root: &Path, output: &Path)
             .rsplit('/')
             .next()
             .context("Missing WRP model name")?;
-        if model
-            .strip_suffix(".p3d")
-            .is_some_and(|stem| names.contains(stem))
-        {
-            removals.insert(id);
-            return Ok(());
-        }
         if !canonical.starts_with("dz/") || !OLD_STOCK.contains(&model) {
             return Ok(());
         }
@@ -256,21 +197,87 @@ pub fn prepare(geometry: &Path, source: &Path, stock_root: &Path, output: &Path)
         let quad = stock[&canonical]
             .corners
             .map(|[u, v]| [anchor[0] + a * u + b * v, anchor[1] + c * u + d * v]);
-        if keys(&quad)
-            .filter_map(|key| indexed.get(&key))
-            .flatten()
-            .any(|index| intersects(&shapes[*index], &quad))
+        for key in keys(&quad) {
+            indexed.entry(key).or_default().push(proxies.len());
+        }
+        proxies.push((id, quad));
+        Ok(())
+    })?;
+    let mut new_ids = HashSet::new();
+    let mut names = HashSet::new();
+    let mut removals = BTreeSet::new();
+    fs::create_dir(output)?;
+    let mut table = csv::WriterBuilder::new()
+        .delimiter(b'\t')
+        .from_writer(File::create(output.join("models.tsv"))?);
+    let mut loot = csv::WriterBuilder::new()
+        .delimiter(b'\t')
+        .from_path(output.join("loot-candidates.tsv"))?;
+    let mut loot_count = 0;
+    for file in inputs {
+        let data: Models = read_json(&file)?;
+        ensure!(
+            data.world == "berlinfull" && data.crs == crate::CRS,
+            "Invalid city placement CRS"
+        );
+        for building in data.buildings {
+            ensure!(
+                new_ids.insert(building.id.clone()) && names.insert(building.name.clone()),
+                "Duplicate city building {}",
+                building.id
+            );
+            for polygon in polygons(building.footprint_utm)? {
+                for index in keys(&polygon[0])
+                    .filter_map(|key| indexed.get(&key))
+                    .flatten()
+                {
+                    let (id, quad) = &proxies[*index];
+                    if !removals.contains(id) && intersects(&polygon, quad) {
+                        removals.insert(*id);
+                    }
+                }
+            }
+            let [x, y, z] = building.dayz_xyz;
+            table.serialize(Placement {
+                id: building.id.clone(),
+                model: building.model.replace('\\', "/"),
+                x,
+                y,
+                z,
+                yaw: 0.0,
+                scale: 1.0,
+                height: None,
+            })?;
+            for slot in building.interior.loot_slots.iter().take(1) {
+                let [x, y, z] = slot.dayz_xyz;
+                loot.serialize(Loot {
+                    id: &slot.id,
+                    building_id: &building.id,
+                    x,
+                    y,
+                    z,
+                    item: "BandageDressing",
+                })?;
+                loot_count += 1;
+            }
+        }
+    }
+    let building_count = new_ids.len();
+    ensure!(building_count > 0, "No city buildings for this plan");
+    terrain.placements(|id, path, _| {
+        let model = path
+            .rsplit(['/', '\\'])
+            .next()
+            .context("Missing WRP model name")?;
+        let model = model.to_ascii_lowercase();
+        if model
+            .strip_suffix(".p3d")
+            .is_some_and(|stem| names.contains(stem))
         {
             removals.insert(id);
         }
         Ok(())
     })?;
-    let mut table = csv::WriterBuilder::new()
-        .delimiter(b'\t')
-        .from_writer(File::create(output.join("models.tsv"))?);
-    for row in &prepared {
-        table.serialize(row)?;
-    }
     table.flush()?;
     loot.flush()?;
     write_json(
@@ -282,13 +289,13 @@ pub fn prepare(geometry: &Path, source: &Path, stock_root: &Path, output: &Path)
     write_json(
         &output.join("review.json"),
         &serde_json::json!({
-            "newBuildings": prepared.len(), "removedConflicts": removals.len(),
+            "newBuildings": building_count, "removedConflicts": removals.len(),
             "lootCandidateBuildings": loot_count, "nativeLootTest": "pending"
         }),
     )?;
     println!(
         "{} official buildings, {} removed proxy overlaps, {} unverified loot candidates",
-        prepared.len(),
+        building_count,
         removals.len(),
         loot_count
     );

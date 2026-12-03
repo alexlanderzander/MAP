@@ -27,6 +27,6 @@ verify_survey_odol /tmp/potsdamer-survey/bridge/models/berlin_potsdamer_survey.p
   /path/to/build/output/berlin_potsdamer_survey.p3d /tmp/potsdamer-survey/survey-profile.json
 ```
 
-Bei einem Startproblem vor Wine kann der isolierte Präfix mit `RIFFY_PROTON_HOST=1` direkt über Proton gestartet werden. Der Rust-Prüfer liest das ODOL und kontrolliert die Kollisions-LODs, die 78 aufwärts orientierten Betonflächen und alle 16 Höhenproben.
+Bei einem Startproblem vor Wine kann der isolierte Präfix mit `RIFFY_PROTON_HOST=1` direkt über Proton gestartet werden. Auf dem Testrechner hat dieser Aufruf das Modell als ODOL v56 kompiliert. Der Rust-Prüfer hat den Mittelpunkt `0 0 0`, je 900 Flächen in Geometry, View Geometry und Fire Geometry, 78 aufwärts orientierte Betonflächen mit 1.150,860 m² Grundfläche und alle 16 Höhenproben innerhalb von 2 cm bestätigt.
 
 Der Runtime-Ursprung liegt in DayZ bei `21255.784 37.230 22573.264`. Lege das native ODOL unter `models/bridge/berlin_potsdamer_survey.p3d` im signierten Paket mit dem Präfix `riffy\berlinfull` ab. Referenziere das erzeugte Brückenpaket bei `package-native.py` mit `--extra-bridge`. Verwende die aktuelle `BerlinEnvironmentObjects.c` beim Zusammenstellen der Testmission und ersetze ihre Datei `berlin_potsdamer_original_bridge.json` durch `bridge-runtime-placements.json`. Prüfe beide Fahrbahnen, die sechs äußeren Deckproben, die Uferanschlüsse und die Kollision unter dem Deck. Verwende für die Windows-Prüfung dasselbe signierte Paket und dieselbe Mission.

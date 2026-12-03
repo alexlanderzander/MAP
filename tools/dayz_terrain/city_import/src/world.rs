@@ -331,6 +331,43 @@ pub fn compose(source: &Path, plan: &Path, models: &Path, output: &Path) -> Resu
     result
 }
 
+pub fn model_catalog(source: &Path, output: &Path) -> Result<()> {
+    let terrain = Terrain::read(source)?;
+    let mut models = BTreeSet::new();
+    terrain.placements(|_, path, _| {
+        let canonical = path.to_ascii_lowercase().replace('\\', "/");
+        if canonical.starts_with("riffy/berlinfull/models/") {
+            ensure!(
+                canonical.ends_with(".p3d")
+                    && canonical.split('/').all(|segment| {
+                        !segment.is_empty()
+                            && !matches!(segment, "." | "..")
+                            && segment
+                                .bytes()
+                                .all(|byte| byte.is_ascii_alphanumeric() || b"-_.".contains(&byte))
+                    }),
+                "Unsafe custom model path {path:?}",
+            );
+            models.insert(canonical);
+        }
+        Ok(())
+    })?;
+    let file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(output)?;
+    let mut writer = BufWriter::new(file);
+    for model in &models {
+        writeln!(writer, "{model}")?;
+    }
+    writer.flush()?;
+    println!(
+        "{} distinct custom model paths in the source WRP",
+        models.len()
+    );
+    Ok(())
+}
+
 pub fn check_bake(source: &Path, compiled: &Path) -> Result<()> {
     let terrain = Terrain::read(source)?;
     let mut objects = HashMap::new();

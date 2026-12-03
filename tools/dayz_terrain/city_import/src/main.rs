@@ -117,6 +117,9 @@ fn main() -> Result<()> {
         [cmd, source, compiled] if cmd == "check-bake" => {
             world::check_bake(Path::new(source), Path::new(compiled))
         }
+        [cmd, source, output] if cmd == "world-models" => {
+            world::model_catalog(Path::new(source), Path::new(output))
+        }
         _ => bail!(concat!(
             "riffy-berlin-city inventory CACHE [--only SOURCE] [--bounds W S E N]\n",
             "riffy-berlin-city fetch CACHE [--only SOURCE] [--bounds W S E N]\n",
@@ -127,7 +130,8 @@ fn main() -> Result<()> {
             "riffy-berlin-city model-plan GEOMETRY_ROOT SOURCE.wrp STOCK_MODEL_ROOT NEW_DIRECTORY\n",
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_BUILDING_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
-            "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp",
+            "riffy-berlin-city check-bake SOURCE.wrp COMPILED.wrp\n",
+            "riffy-berlin-city world-models SOURCE.wrp NEW_MODEL_PATHS.txt",
         )),
     }
 }
