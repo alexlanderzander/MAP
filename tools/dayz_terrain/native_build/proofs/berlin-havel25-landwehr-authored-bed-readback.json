@@ -1,0 +1,70 @@
+{
+  "format": "berlin-old-authored-potsdamer-bed-readback-1",
+  "terrainSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "historicalPatchCsvSha256": "d70c68b74bf53cfbf9eb7cd1ecd398fb38302956d16ac40673a6d2734d9b8a37",
+  "surfaceManifestSha256": "131dc83c11b20791edfe5af2d622298f09fdf6adb5e83ecc7b79500262fa49e4",
+  "scope": "Read-only exact Float32 target comparison. In the counterfactual, only the seven original source values rounded to millimeters are substituted in memory.",
+  "authoredNodes": [
+    {
+      "x": 21240.0,
+      "z": 22584.0,
+      "sourceM": 36.334,
+      "targetM": 27.705,
+      "currentM": 27.704999923706055
+    },
+    {
+      "x": 21240.0,
+      "z": 22572.0,
+      "sourceM": 36.323,
+      "targetM": 27.53,
+      "currentM": 27.530000686645508
+    },
+    {
+      "x": 21252.0,
+      "z": 22572.0,
+      "sourceM": 37.164,
+      "targetM": 27.53,
+      "currentM": 27.530000686645508
+    },
+    {
+      "x": 21264.0,
+      "z": 22572.0,
+      "sourceM": 37.038,
+      "targetM": 27.53,
+      "currentM": 27.530000686645508
+    },
+    {
+      "x": 21276.0,
+      "z": 22572.0,
+      "sourceM": 35.979,
+      "targetM": 27.53,
+      "currentM": 27.530000686645508
+    },
+    {
+      "x": 21276.0,
+      "z": 22560.0,
+      "sourceM": 34.356,
+      "targetM": 27.53,
+      "currentM": 27.530000686645508
+    },
+    {
+      "x": 21288.0,
+      "z": 22560.0,
+      "sourceM": 33.58,
+      "targetM": 27.53,
+      "currentM": 27.530000686645508
+    }
+  ],
+  "existing": {
+    "positiveColumnM2": 1040.3292441295569,
+    "atLeast5CmM2": 1030.9638804838805,
+    "atLeast150CmM2": 745.8301628504217,
+    "terrainOccludedM2": 6096.3892846180015
+  },
+  "counterfactualWithoutAuthoredNodes": {
+    "positiveColumnM2": 0.0,
+    "atLeast5CmM2": 0.0,
+    "atLeast150CmM2": 0.0,
+    "terrainOccludedM2": 7136.718528747559
+  }
+}

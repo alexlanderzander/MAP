@@ -83,6 +83,15 @@ Der Abgleich misst das unveränderte Havel-25-Terrain. Der separate
 Wannsee-Test auf Windows bleibt erforderlich. [Prüfbeleg mit
 Quellprüfsummen](../native_build/proofs/berlin-havel25-river-terrain-coverage.json)
 
+
+Alle sieben Höhenkorrekturen des früher modellierten Brücken-Prüfbetts
+sind in Havel-25 bereits vorhanden. Setzt man im Abgleich nur diese sieben
+Stützpunkte probeweise auf die dokumentierten, millimetergenau gerundeten
+Ausgangshöhen zurück, bleibt im gesamten Landwehrkanal-Ausschnitt kein
+positiver Wasserkörper übrig. Die örtlich vorhandene Tiefe stammt also vom
+modellierten Prüfstück. [Abgleich der sieben
+Stützpunkte](../native_build/proofs/berlin-havel25-landwehr-authored-bed-readback.json)
+
 ```bash
 python3 tools/dayz_terrain/native_water/audit_reach_terrain.py \
   --terrain "$havel25_editable_wrp" \
