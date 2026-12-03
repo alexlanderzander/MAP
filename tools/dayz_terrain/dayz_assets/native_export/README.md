@@ -22,3 +22,26 @@ Beim Potsdamer Gebäude `DEBE01YYK0002LSg` stimmten alle fünf LODs mit dem Blen
 Die vollständige Kachel `LoD2_389_5818` mit Quellen-SHA-256 `3fc17b5c63adb99821698187d7c12699824f6c9caeb6a76c2d62450e1d07c96e` bestand mit 539 von 539 MLOD-Quellmodellen. Alle 539 Modellprüfsummen, 539 Klassendefinitionen, 539 Templates und 539 Positionen wurden unabhängig verifiziert. Die Modelle enthalten 315 Roadway-LODs und 339 Fern-LODs. Zwei Nullflächenprismen in `DEBE02YY40000Bme` waren vollständig abgedeckt (Quellindizes 28 durch 26 sowie 50 durch 11). Der Audit lief zwei Sekunden und der Export zehn Sekunden bei 50 Prozent eines CPU-Kerns und 159 MiB Spitzenbedarf des gesamten Jobs. Ein getrennter Negativtest bestätigte die gleichzeitige Meldung einer umgekehrten Roadway-Fläche und eines unbedeckten Nullflächenprismas.
 
 Die Werkzeuge für Binarize und die Prüfung von Kollision, Begehbarkeit und Darstellung in DayZ laufen anschließend für die direkt geschriebenen Modelle. [Gebäudequellen und Blender-Export](../README.md)
+
+## Fertige Geometriekacheln fortlaufend exportieren
+
+```bash
+tools=tools/dayz_terrain/dayz_assets/native_export
+cargo build --manifest-path "$tools/Cargo.toml" --release --locked -j1 \
+  --bin berlin-city-mlod --bin berlin-city-mlod-batch
+bin="$tools/target/release"
+"$bin/berlin-city-mlod-batch" PATH_ZUR_GEOMETRIE NEUES_AUSGABEVERZEICHNIS \
+  "$bin/berlin-city-mlod" --max-tiles 8
+```
+
+Der Batch liest die Reihenfolge aus `batch-plan.json` und verarbeitet ausschließlich fertig geschriebene Kacheln mit `tile-state.json`. Er endet bei der ersten noch fehlenden Kachel. Der Geometrieexport kann parallel weitere Kacheln fertigstellen. Das Zielverzeichnis liegt außerhalb des Geometrieverzeichnisses. Dieselbe Befehlszeile setzt einen Lauf fort. `--max-tiles` begrenzt neue oder erneut versuchte Kacheln pro Aufruf. Bereits exportierte Kacheln werden bei der Fortsetzung vollständig nachgeprüft. Ein Dateilock erlaubt einen Schreiber pro Ausgabe.
+
+`mlod-batch-plan.json` bindet Geometrieplan, WRP und Rust-Exporter an die Ausgabe. `LoD2_xxx_yyyy/mlod-tile-state.json` enthält die SHA-256-Werte des Quellarchivs, des Quellcheckpoints, aller vier Geometriedateien und sämtlicher exportierter Dateien. Modellnamen, Positionen, Klassen, Pfade und Innenraumdaten müssen im Rust-Manifest exakt mit der Eingabe übereinstimmen. Ein gültiger leerer Geometrieexport erhält einen explizit leeren Kachelnachweis.
+
+Bei einem Fehler bleibt die Kachel ohne neues MLOD-Ergebnis. `failures/` enthält die Ursache und bei einem Exportfehler den vollständigen Modell-Audit des Rust-Exporters. Der Rückgabewert meldet fehlgeschlagene Kacheln auch dann, wenn andere Kacheln erfolgreich waren. Ein neuer Geometrieplan oder geänderter Exporter braucht eine neue Ausgabe. `mlod-source-report.json` zählt die verifizierten Modelle und Kacheln und nennt die erste noch ausstehende Kachel. Eine gesperrte oder geänderte Ausgabe darf nicht für die Paketierung verwendet werden.
+
+Auf dem 8-GB-Host läuft ein Batch mit einem Exporter-Prozess nacheinander. Ein systemd-Limit von 45 Prozent eines CPU-Kerns und 600 MiB RAM begrenzt den zusätzlichen Bedarf, solange der Geometrieexport parallel läuft. Dieses Verfahren erzeugt editierbare P3D-Quellen. ODOL-Kompilierung, WRP-Platzierung und Spielprüfung bleiben nachgelagerte Schritte.
+
+Im ersten Ausschnitt der Geometrie mit amtlichem ALKIS-Index lieferten sieben von acht Kacheln 726 MLODs. Davon haben 401 einen Roadway-LOD und 317 einen vereinfachten Fern-LOD. Eine unabhängige Prüfung verglich alle Modell- und Dateiprüfsummen, Klassen, Templates und Positionen mit den Eingaben. Ein weiterer Lauf prüfte und übernahm die vorhandenen Ergebnisse. Bei einer Testkopie wurden paralleles Schreiben und eine veränderte P3D-Datei erkannt. Der höchste gemessene Speicherbedarf des Exportlaufs lag bei 61 MiB.
+
+`LoD2_372_5805` blieb vollständig offen. Der Audit bestätigte 127 gültige Modelle und meldete im Gebäude `DEBE06YYD00000ye` einen im Uhrzeigersinn angelegten Kollisionskörper. Die fehlgeschlagene Kachel hat einen eigenen Fehlernachweis und wurde bei der Zählung der 726 MLODs ausgeschlossen.
