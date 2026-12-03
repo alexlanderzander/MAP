@@ -18,6 +18,19 @@ Der geprüfte OSM-Stand vom 1. Dezember 2026 enthält **257.463 Wege** der erfas
 
 Die Netzstatistik verwendet gemeinsame OSM-Knoten und berücksichtigt Fußgängerzugang und Straßenklassen. Brücken, Tunnel und andere Ebenen laufen zunächst getrennt, damit ein Schnittpunkt in der Kartenansicht keine Spielverbindung vortäuscht. Die größte bodennahe OSM-Komponente enthält 44 der 97 ausgewählten örtlichen Prüfwege. Straßen und Wald im brandenburgischen Teil des quadratischen Terrainrahmens sind mit dem verwendeten Berliner OSM-Auszug nur soweit abgedeckt, wie dessen Daten reichen. Native Wegfindung, Querungen und Kollisionen werden im Spiel geprüft.
 
+## Gebäudedaten pro Bezirk
+
+`audit_district_building_coverage.py` prüft die amtlichen Bezirksgrenzen gegen den Terrainrahmen und verschneidet sie mit den bearbeiteten LoD2-Kachelgrenzen. Der Bericht hält die ALKIS-Grundrisszählung, die räumliche Reichweite der LoD2-Quellprüfung und die des Geometrieexports fest. Eine Fläche außerhalb der Kachelgrenzen belegt keine fehlenden Gebäude. Kompilierte P3Ds, unabhängig geprüfte begehbare Gebäude und Spieltests werden durch separate Prüfnachweise belegt.
+
+```bash
+python3 tools/dayz_terrain/native_coverage/audit_district_building_coverage.py \
+  --districts RawData/alkis-bezirke-epsg25833.geojson \
+  --district-source-coverage district-coverage-rebased.json \
+  --lod2-audit whole-city-footprint-audit/manifest.json \
+  --lod2-geometry central-city-geometry/manifest.json \
+  --out district-building-source-extent.json
+```
+
 ## Vermessener Wannsee-Pilot
 
 Die Wasserfläche verwendet das vorhandene DayZ-Modell `dz\water\ponds\lake_50x50.p3d`. Das geprüfte ODOL hat die Klasse `pond`, eine horizontale Roadway-Fläche und eine sichtbare Ausdehnung von 52 m. Der Mittelpunkt liegt bei DayZ **X 7776 / Z 14196**. Die Ebene liegt bei **29,41 m NHN**, dem Mittelwasser 2011–2020 am Pfaueninsel-Pegel. Der Modellumriss liegt vollständig in der OSM-Wasserfläche und im amtlichen Tiefenband `morphologie_gewaesser_pol.40618`. Dessen untere Tiefe von 6,5 m ergibt dort eine Geländeoberfläche von **22,91 m NHN**. [Geoportal Berlin · Gewässertiefen](https://daten.berlin.de/datensaetze/morphologie-berliner-gewasser-tiefenlinienkarte-gesamtbestand-wfs-c5807b0c) · [Berlin · Wasserstände](https://www.berlin.de/sen/uvk/_assets/umwelt/wasser-und-geologie/oberflaechengewaesser/berlin_hauptwerte_wasserstaende.pdf)
