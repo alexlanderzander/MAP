@@ -1,0 +1,52 @@
+{
+  "added_city_archive": "berlin_city_lod2_380_5819.pbo",
+  "changed_material_cell_rejected": true,
+  "direct_compiler_attempt": {
+    "physical_readback_passed": true,
+    "proton_exit": 247,
+    "wrp_sha256": "cbcee10d31f1dd1d281dc3a39f9ede447e2df75ce8be5d99fd895ce441899127"
+  },
+  "editable_source_sha256": "955edf23eb4d33c24b4bbc2bcf4a88eb27a199602e9dd962a48e2605a094382c",
+  "format": "berlin-wannsee-signed-diagnostic-1",
+  "indexed_model_paths": 4765,
+  "native_elevation_samples": 16777216,
+  "native_material_cells": 1048576,
+  "native_material_names": 731,
+  "native_object_count": 294111,
+  "package_proof_sha256": "d851e91627b9fba6b0c39fe23120246c9e6f86d234a862eee816ca68059258fd",
+  "previous_signed_world_readback_objects": 291159,
+  "retained_signed_archives": 13,
+  "scope": "isolated diagnostic package; no server or Workshop deployment",
+  "signed_package": {
+    "archives_sha256": {
+      "berlin_city_lod2_371_5809.pbo": "c58813c5393aeedc3ed890d21b193ed60e6d1dfe0484217c27deef6061e464fb",
+      "berlin_city_lod2_371_5812.pbo": "c843a20644cce8abca8cd1fe7ff64fbdc3e3aa4765cbe18fb2177dc0ef6a2da7",
+      "berlin_city_lod2_371_5813.pbo": "0c9384b32a84a83f19b854c076eea3fb4b55a22e302021326295f5c065e12fa2",
+      "berlin_city_lod2_371_5814.pbo": "cb559c583ac3d6f534e35602f242c22e5e821be2c58fa5c8b581ad60f5956adb",
+      "berlin_city_lod2_372_5805.pbo": "98c7a77b03e14a2bf52c2abbf4b0a5d48489f4358f76157b879c54946b0b76fc",
+      "berlin_city_lod2_372_5806.pbo": "5ab42fdfbd520bee7de8ad3fb6f5074da3378802a4b4e9f052815ddd1a9deafe",
+      "berlin_city_lod2_372_5807.pbo": "59e2d1479681f8c84fca02d59f8024d3beafea3fbaf54bf38878489a1bbdac27",
+      "berlin_city_lod2_372_5808.pbo": "b7c02e0a4f4b7a58779e9916aee5d9c6a7e8de82b89c478708de27620066e024",
+      "berlin_city_lod2_372_5809.pbo": "e81105e53b1088bd6086e4b24a04a1bc7b5edbea30dafb52423c77def7d8cb1f",
+      "berlin_city_lod2_372_5810.pbo": "79cbc0213aea5ed6107ff19cac5d2db1b8c9847964ea64923c6285c3ebca560d",
+      "berlin_city_lod2_372_5811.pbo": "f913dea85020ff36aae1ce0fd8a1de7e489ad2fa9957c7806dfc749c0dc3fa9b",
+      "berlin_city_lod2_372_5812.pbo": "a2534fe2d106ac8d83d213e771fd9fbf1d54a4f10c3262a790e7e52403287a64",
+      "berlin_city_lod2_380_5819.pbo": "0e48c69f24e2226426cccd77e801685e911fa55151b3b3d13b6049e27201aa0d",
+      "berlin_city_lod2_389_5818.pbo": "26f45766e60a17370e6abca118c1dfa72792974ef55fa20ece22fde0ff5a0d31",
+      "berlinfull.pbo": "6371f130cab302c8d34a39dba324a1829de05853a3f6144fa01cd93d2ccfbbe3"
+    },
+    "catalog_sha256": "28409a7c68ddf4e01e5eb6705e06878a23bc23abf7ac153c992c9f340b2c5251",
+    "native_compiler_recovery": {
+      "confirmed_alternate_physical_readback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 294111 object IDs/transforms and 4765 indexed model paths match the source WRP",
+      "diagnostic_only": true,
+      "proton_exit": 247,
+      "windows_compiler_exit": 0,
+      "wrp_sha256_by_attempt": [
+        "41de31974351219942ec6d63c40ccd2fe1d9db1bdf30e66fc1ddba82d5e08faf",
+        "0dda0690073d24814189abb1e23b8ad803ef318e9b05bed4af8f5853b82c1872"
+      ]
+    },
+    "native_model_count": 4758,
+    "wrp_sha256": "41de31974351219942ec6d63c40ccd2fe1d9db1bdf30e66fc1ddba82d5e08faf"
+  }
+}
