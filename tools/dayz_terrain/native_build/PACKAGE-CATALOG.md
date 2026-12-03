@@ -67,7 +67,7 @@ Für `lod2_389_5818` am Potsdamer Platz wurden zwei vorhandene native ODOL-v56-M
 
 ## Kompilierte Kollisionsflächen prüfen
 
-`verify_city_odol.rs` vergleicht bei statischen Gebäuden die vier LODs Geometry, View Geometry, Fire Geometry und Roadway nach der Binarisierung. Es prüft die exakten lokalen Positionen und gerichteten Flächen, die Zuordnung zu den benannten Kollisionskörpern sowie den Betonbelag in Roadway. Zusätzlich prüft es Modellklasse, Kollisionsmasse und `autocenter=0` in den drei Kollisions-LODs. Jeder Eintrag im Ergebnis enthält die SHA-256-Werte von MLOD und ODOL, mit denen er sich dem Paketkatalog zuordnen lässt.
+`verify_city_odol.rs` verlangt bei statischen Gebäuden Geometry, View Geometry und Fire Geometry jeweils einmal in Quelle und kompiliertem Modell. Bei einem Gebäude ohne begehbaren Innenraum kann Roadway in beiden Dateien fehlen. Sobald die Quelle Roadway enthält, muss der Compiler diese Ebene samt Betonbelag und gerichteten Flächen erhalten. Zusätzlich prüft das Werkzeug Modellklasse, Kollisionsmasse und `autocenter=0` sowie die exakten lokalen Positionen und die Zuordnung der gerichteten Flächen zu den benannten Kollisionskörpern. Erfolgreich geprüfte Modelle erhalten die SHA-256-Werte von MLOD und ODOL für den Abgleich mit dem Paketkatalog.
 
 Die beiden nativen Potsdamer Häuser belegen eine einheitliche Umkehr der Eckreihenfolge von MLOD zu ODOL. Der Vergleich berücksichtigt diese Umkehr, zyklische Eckreihenfolgen und geänderte Indizes. Er vergleicht alle übrigen Koordinaten bitgenau und behandelt `+0` und `-0` gleich. Ein Millimeterraster hätte sechs unterschiedliche Kollisionspunkte im kleineren Modell zusammengelegt. Jeder Kollisions-LOD umfasst beim ersten Haus 35 Kollisionskörper und insgesamt 280 Flächen, beim zweiten 101 Körper und insgesamt 900 Flächen. Die Roadway-LODs enthalten 25 beziehungsweise 54 Flächen. Objekte und Geländehöhen in der WRP sowie die Kollisionsreaktion im Spiel werden separat geprüft.
 
@@ -83,6 +83,8 @@ rustc --edition 2021 -C opt-level=1 \
   /data/Berlin/native/lod2_389_5818/output > /data/Berlin/lod2_389_5818-physics.jsonl
 ```
 
-Werte die JSONL-Datei nach erfolgreichem Werkzeugabschluss aus. Bei einem Fehler nennt das Werkzeug Modell und LOD sowie die fehlerhafte Kollisionskomponente oder die Abweichung im Roadway. Der Vergleich validiert lokale Modelldaten.
+Die JSONL-Datei enthält pro Modell `status: "verified"` oder `status: "failed"`. Bei einer Abweichung meldet das Werkzeug die Ursache und prüft die übrigen Modelle. Es endet mit einem Fehlerstatus, sobald mindestens ein Modell fehlgeschlagen ist. Die Prüfung deckt lokale Modelldaten ab. Der Paketbau verlangt außerdem einen erfolgreichen Compilerlauf.
 
 Im Gegenversuch verschob ein geänderter MLOD-Kontrollpunkt im kleineren Potsdamer Haus die Geometrie um 0,1 mm. Auch mit aktualisierter Quellprüfsumme lehnte das Werkzeug den Vergleich ab und zeigte `Geometry`, `component01` und die abweichenden Punkte oder Flächen an.
+
+Der vollständige Prüfstand `lod2_389_5818` vom 3. Dezember 2026 lieferte 539 gültige Modellberichte. Alle SHA-256-Werte stimmen mit den Modelllisten des Exports und des Compilerlaufs überein. Je 539 Modelle enthalten Geometry, View Geometry und Fire Geometry. Bei 315 Modellen ist Roadway auf beiden Seiten vorhanden und bei 224 auf beiden Seiten abwesend. Das JSONL-Protokoll hat die SHA-256 `7ae52adbb2920542243f48ded4050a00d4edfaddca5a9697039d0c5668978611`. Der Compilerlauf lieferte über Proton den Status 247 und bleibt für die Paketierung gesperrt. Die unabhängige Modellprüfung endete mit Status 0.

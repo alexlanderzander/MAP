@@ -8,17 +8,22 @@ use forest_core::odol;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs,
     io::{self, BufWriter, Cursor, Write},
-    path::PathBuf,
+    path::{Path, PathBuf},
 };
 
 const GEOMETRY: f32 = 1e13;
 const ROADWAY: f32 = 3e15;
 const VIEW: f32 = 6e15;
 const FIRE: f32 = 7e15;
-const PHYSICS: [f32; 4] = [GEOMETRY, ROADWAY, VIEW, FIRE];
+const PHYSICS: [(f32, &str); 4] = [
+    (GEOMETRY, "Geometry"),
+    (ROADWAY, "Roadway"),
+    (VIEW, "View Geometry"),
+    (FIRE, "Fire Geometry"),
+];
 const CONCRETE: &str = r"dz\surfaces\data\roadway\concrete_ext.paa";
 type Point = [u32; 3];
 type Face = Vec<Point>;
@@ -254,6 +259,25 @@ fn verify_lod(authored: &LOD, compiled: &odol::Lod) -> Result<(usize, usize)> {
     Ok((face_count, expected.len()))
 }
 
+fn check_lod_count(
+    (resolution, name): (f32, &str),
+    authored: usize,
+    native: usize,
+) -> Result<bool> {
+    if resolution == ROADWAY {
+        ensure!(
+            authored == native && authored <= 1,
+            "{name} presence differs or is duplicated ({authored} authored / {native} native)"
+        );
+        return Ok(authored == 1);
+    }
+    ensure!(
+        authored == 1 && native == 1,
+        "Expected one {name} LOD ({authored} authored / {native} native)"
+    );
+    Ok(true)
+}
+
 fn verify(source: &P3D, bytes: &[u8]) -> Result<Vec<Value>> {
     let metadata = Odol::read(&mut Cursor::new(bytes))?;
     ensure!(
@@ -262,28 +286,32 @@ fn verify(source: &P3D, bytes: &[u8]) -> Result<Vec<Value>> {
             && (metadata.mass - 1000.).abs() < 0.1,
         "Expected an ODOL v56 house with verified collision mass"
     );
-    let native = odol::read(bytes, |_, r| PHYSICS.contains(&r))?;
-    ensure!(
-        native.len() == PHYSICS.len()
-            && source
-                .lods
-                .iter()
-                .filter(|lod| PHYSICS.contains(&lod.resolution))
-                .count()
-                == PHYSICS.len(),
-        "Expected all four authored and compiled physics LODs"
-    );
+    let native = odol::read(bytes, |_, r| {
+        PHYSICS.iter().any(|&(resolution, _)| resolution == r)
+    })?;
     let mut report = Vec::new();
-    for resolution in PHYSICS {
+    for lod @ (resolution, name) in PHYSICS {
+        let authored_count = source
+            .lods
+            .iter()
+            .filter(|lod| lod.resolution == resolution)
+            .count();
+        let native_count = native
+            .iter()
+            .filter(|lod| lod.resolution == resolution)
+            .count();
+        if !check_lod_count(lod, authored_count, native_count)? {
+            continue;
+        }
         let authored = source
             .lods
             .iter()
             .find(|lod| lod.resolution == resolution)
-            .with_context(|| format!("Missing authored LOD {resolution}"))?;
+            .with_context(|| format!("Missing authored {name}"))?;
         let compiled = native
             .iter()
             .find(|lod| lod.resolution == resolution)
-            .with_context(|| format!("Missing compiled {}", authored.name()))?;
+            .with_context(|| format!("Missing compiled {name}"))?;
         if resolution != ROADWAY {
             let properties = &metadata
                 .lods
@@ -306,6 +334,30 @@ fn verify(source: &P3D, bytes: &[u8]) -> Result<Vec<Value>> {
     Ok(report)
 }
 
+fn model_report(row: &Value, name: &str, root: &Path, output: &Path) -> Result<Value> {
+    let source_file = root.join("models").join(format!("{name}.p3d"));
+    let source = fs::read(&source_file)
+        .with_context(|| format!("Reading authored model {}", source_file.display()))?;
+    let source_sha = format!("{:x}", Sha256::digest(&source));
+    ensure!(
+        row["sha256"] == source_sha,
+        "Source model diverges from its manifest"
+    );
+    let source = P3D::read(&mut Cursor::new(source)).context("Decoding authored MLOD")?;
+    let target = output.join(format!("{name}.p3d"));
+    let compiled =
+        fs::read(&target).with_context(|| format!("Reading native model {}", target.display()))?;
+    let lods = verify(&source, &compiled)?;
+    Ok(json!({
+        "model": name,
+        "mlodSha256": source_sha,
+        "odolSha256": format!("{:x}", Sha256::digest(&compiled)),
+        "verification": "city_odol_exact_physics_v1",
+        "status": "verified",
+        "physicsLods": lods,
+    }))
+}
+
 fn main() -> Result<()> {
     let paths = std::env::args_os()
         .skip(1)
@@ -326,7 +378,7 @@ fn main() -> Result<()> {
         .as_array()
         .context("City manifest has no models")?;
     ensure!(!models.is_empty(), "City manifest is empty");
-    let mut log = BufWriter::new(io::stdout().lock());
+    let mut seen = BTreeSet::new();
     for row in models {
         let name = row["name"].as_str().context("Missing model name")?;
         ensure!(
@@ -336,29 +388,31 @@ fn main() -> Result<()> {
                     .all(|b| { b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' }),
             "Invalid city model name"
         );
-        let source_file = root.join("models").join(format!("{name}.p3d"));
-        let source = fs::read(&source_file)?;
-        let source_sha = format!("{:x}", Sha256::digest(&source));
-        ensure!(
-            row["sha256"] == source_sha,
-            "Source model diverges from its manifest: {name}"
-        );
-        let source = P3D::read(&mut Cursor::new(source))?;
-        let compiled = fs::read(output.join(format!("{name}.p3d")))?;
-        let lods = verify(&source, &compiled).with_context(|| format!("Verifying {name}"))?;
-        serde_json::to_writer(
-            &mut log,
-            &json!({
-                "model": name,
-                "mlodSha256": source_sha,
-                "odolSha256": format!("{:x}", Sha256::digest(&compiled)),
-                "verification": "city_odol_exact_physics_v1",
-                "physicsLods": lods,
-            }),
-        )?;
+        ensure!(seen.insert(name), "Repeated city model name: {name}");
+    }
+
+    let mut log = BufWriter::new(io::stdout().lock());
+    let mut failed = 0;
+    for row in models {
+        let name = row["name"].as_str().context("Missing model name")?;
+        let report = match model_report(row, name, root, output) {
+            Ok(report) => report,
+            Err(error) => {
+                failed += 1;
+                let message = format!("{error:#}");
+                eprintln!("{name}: {message}");
+                json!({"model": name, "status": "failed", "error": message})
+            }
+        };
+        serde_json::to_writer(&mut log, &report)?;
         writeln!(log)?;
     }
     log.flush()?;
+    ensure!(
+        failed == 0,
+        "{failed} of {} city models failed verification",
+        models.len()
+    );
     Ok(())
 }
 
@@ -370,6 +424,25 @@ mod tests {
         Surface {
             points: points.iter().map(|&xyz| point(xyz).unwrap()).collect(),
             faces: faces.iter().map(|indices| indices.to_vec()).collect(),
+        }
+    }
+
+    #[test]
+    fn roadway_is_optional_only_when_both_files_agree() {
+        let roadway = (ROADWAY, "Roadway");
+        assert!(!check_lod_count(roadway, 0, 0).unwrap());
+        assert!(check_lod_count(roadway, 1, 1).unwrap());
+        assert!(check_lod_count(roadway, 1, 0).is_err());
+        assert!(check_lod_count(roadway, 0, 1).is_err());
+        assert!(check_lod_count(roadway, 2, 2).is_err());
+        for lod in PHYSICS
+            .into_iter()
+            .filter(|(resolution, _)| *resolution != ROADWAY)
+        {
+            assert!(check_lod_count(lod, 1, 1).unwrap());
+            assert!(check_lod_count(lod, 0, 0).is_err());
+            assert!(check_lod_count(lod, 0, 1).is_err());
+            assert!(check_lod_count(lod, 2, 2).is_err());
         }
     }
 
