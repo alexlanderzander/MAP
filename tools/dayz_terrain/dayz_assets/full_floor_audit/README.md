@@ -66,6 +66,12 @@ python3 tools/dayz_terrain/dayz_assets/full_floor_audit/export_audited_entry_roo
   --output /data/verified-editable-floor-models
 ```
 
+## Bezirksstand bei 358 von 925 Quellkacheln
+
+Der Bezirksbericht liest mit `--after-report` nur neue Platzierungen. Er prüft die alte Checkpoint-Prüfsumme, Bezirksgrenzen und den Geländestand vor der Übernahme. `--through-sealed-tiles` fixiert den letzten einbezogenen Checkpoint. Eine Wiederholung an fünf amtlichen Kacheln erzeugte mit und ohne Fortsetzung dieselbe Datei. Ein alter Bericht mit geänderter Checkpoint-Prüfsumme wurde vor der Ausgabe abgewiesen. [Bezirksbericht für 358 Kacheln](../proofs/berlin-358-tile-districts.json)
+
+Der Bericht erfasst zwölf Bezirke und weist fehlende Bezirksabdeckung separat aus. In diesem Ausschnitt liegen 159.634 geeignete Grundrisse. Die 138.725 bisherigen Erdgeschosskandidaten und die 2.245 geprüften Ersatzgrundrisse ergeben 140.970 Kandidaten beziehungsweise 88,31 Prozent im Ausschnitt. Für 90 Prozent fehlen in diesem Stand noch 2.701 Erdgeschosse. Die Quellzahlen sind von der später im Spiel bestätigten Abdeckung getrennt. [Abgleich der vollständigen Erdgeschosse pro Bezirk](../proofs/berlin-358-tile-verified-source-floors.json)
+
 ## Collision-component probe
 
 `collision-probe-proof.json` records a 15-case diagnostic from the 229 buildings that exceeded the 160-component limit. The sample selects three stable ID ranks from each original component band. The probe preserves the exact union on native `f32` coordinates, the height bands, the lintel and the existing cap. It merges adjacent outlines only when their original union is convex and still uses source vertices. The measured exterior and the floor/roof acceptance checks are unchanged.
