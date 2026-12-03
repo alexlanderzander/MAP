@@ -104,3 +104,20 @@ python "$BUILD/verify_fischerhuettenweg_world.py" \
   --world "$CHARLOTTENBURG_FISCHER_WORLD" --base "$HUETTENWEG_WORLD" --avus "$AVUS" \
   --survey "$FISCHER_SURVEY" --out "$CHARLOTTENBURG_FISCHER_READBACK"
 ```
+
+### Übernahme der nativen Modelle
+
+Die Fischerhüttenweg-Kopie wurde mit der aktualisierten Charlottenburg-Compilerbasis wiederholt. Beide WRP-Dateien und die lokalen Geländebelege sind jeweils bytegleich. Die vier Zehlendorfer Fahrbahnmodelle verwenden in der neueren Basis die korrigierten ODOL-Prüfsummen. Ihre WRP-Datensätze und die Prüfsummen aller 21 korrigierten Gehwege bleiben erhalten. Die unabhängige Rückleseprüfung der 30 Anschlüsse liefert dieselben Messwerte. [Quellen- und Compilerbasisbeleg](../native_build/proofs/berlin-fischerhuettenweg-charlottenburg-with-carriageways.json)
+
+`$FISCHER_WORLD_WITH_CARRIAGEWAYS` zeigt auf diese Weltkopie mit `placed-readback.json`. `$PREDECESSOR_WITH_CARRIAGEWAYS` zeigt auf den oben geprüften Charlottenburg-Compilerbasisordner mit den vier verbesserten Zehlendorfer Fahrbahnkanten. Der erste Befehl erzeugt den bindenden Quellbeleg vor der Binarisierung. `$NATIVE_FISCHER_ASSETS` enthält anschließend die durch `stage_avus_native.py verify` nachgewiesenen ODOLs. Der zweite Befehl erstellt eine neue Compilerbasis mit vier zusätzlichen Modellen und sieben ersetzten Straßenmodellen. Die bisherigen Nativeingaben bleiben erhalten.
+
+```bash
+python "$BUILD/stage_fischerhuettenweg_world_base.py" prepare \
+  --world "$FISCHER_WORLD_WITH_CARRIAGEWAYS" --predecessor "$PREDECESSOR_WITH_CARRIAGEWAYS" \
+  --compiler-input "$FISCHER_COMPILER_INPUTS" --output "$WORLD_SOURCE_PROOF"
+
+python "$BUILD/stage_fischerhuettenweg_world_base.py" bind \
+  --world "$FISCHER_WORLD_WITH_CARRIAGEWAYS" --predecessor "$PREDECESSOR_WITH_CARRIAGEWAYS" \
+  --compiler-input "$FISCHER_COMPILER_INPUTS" --source-proof "$WORLD_SOURCE_PROOF" \
+  --native "$NATIVE_FISCHER_ASSETS" --output "$FISCHER_NATIVE_WORLD_BASE"
+```
