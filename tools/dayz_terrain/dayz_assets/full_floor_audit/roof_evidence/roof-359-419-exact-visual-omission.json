@@ -1,0 +1,73 @@
+{
+  "format": "berlin-audited-roof-exact-visual-omission-1",
+  "tile": "LoD2_387_5819",
+  "completeRoofProgressSha256": "129de4370dab634606f9974d938f9295a94b8e1ac304ed78fd365641da73e493",
+  "roofReceiptSha256": "bf414a2775dd5f82361dfefe320581dd7b0e97095a03c557da29254bb511f78b",
+  "oldRustAuditSha256": "5e431e278de5804a0fa0a1513909978b93d5a22bcfd7112ddc103b5090bf20f5",
+  "newRustAuditSha256": "a415ef7d4d7a11fe85c3e6e897b757a64293cbb8defe1d60361499fed113955a",
+  "sourceGeometrySha256": "70c6f78f866c8bb4c15df734fa4588a0ca6c5e9ee6828484d568cd35fd1e5461",
+  "writerSha256": "69b544d34448d858fe575efaa1af0f13bd0b6c4e006ba14aa05439eaa0e3424c",
+  "exportManifestSha256": "d582f913ebccff196ac7fdd32043d399be255c3bc23860bfa7cf487b4b9391ff",
+  "exactWholeFloorModel": {
+    "cityGmlId": "DEBE01YYK0002KkI",
+    "dayzXYZ": [
+      19592.6505,
+      33.684,
+      23808.728
+    ],
+    "physicalModelSha256": "dd8527a49f7eca00881671bbda9cf12b1089de190d29d816d221407e3a79c55c",
+    "sourceFaceAndNativeF32AreaExactlyZero": [
+      {
+        "sourceSurfaceIndex": 1,
+        "sourceFaceIndex": 26,
+        "localSourceVertices": [
+          [
+            -31.0145,
+            -11.936,
+            32.367
+          ],
+          [
+            -20.4655,
+            -10.854,
+            32.367
+          ],
+          [
+            -9.9165,
+            -9.772,
+            32.367
+          ]
+        ]
+      },
+      {
+        "sourceSurfaceIndex": 2,
+        "sourceFaceIndex": 16,
+        "localSourceVertices": [
+          [
+            -31.0145,
+            -11.936,
+            0.0
+          ],
+          [
+            -9.9165,
+            -9.772,
+            0.0
+          ],
+          [
+            -20.4655,
+            -10.854,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "retainedVisualFacesWithExactWinding": 401,
+    "retainedMeasuredRoadwayFaces": 100,
+    "exactCollisionLods": 3,
+    "exactConvexPrismsPerCollisionLod": 76,
+    "exactCollisionFacesPerLod": 1040
+  },
+  "district": "01",
+  "roomAreaM2": 1096.1,
+  "lootSlotsInVerifiedSource": 110,
+  "runtimeCoverageVerified": false
+}

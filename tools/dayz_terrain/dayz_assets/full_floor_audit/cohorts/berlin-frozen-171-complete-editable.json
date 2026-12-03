@@ -1,0 +1,1897 @@
+{
+  "format": "berlin-frozen-171-floor-export-1",
+  "planSha256": "a3dae0c44eaca9f13b34a86d6e9f8a2624385564ad3abd5e76360be7a39132f7",
+  "tilesPlanned": 99,
+  "tilesProcessed": 99,
+  "complete": true,
+  "sourceApprovedBuildings": 981,
+  "verifiedEditableFloors": 962,
+  "officialInfrastructureExcluded": 19,
+  "runtimeCoverageVerified": false,
+  "tiles": [
+    {
+      "tile": "LoD2_371_5812",
+      "receiptSha256": "1d12e0b8395390c5cb779da445f3ec95c145c6ab806f4f40b2e193aa58de7173",
+      "verifiedEditableIds": [
+        "DEBE05YYR00004yh",
+        "DEBE05YYR00007ff",
+        "DEBE05YYR00009hM",
+        "DEBE05YYR0000A9j",
+        "DEBE05YYR0000KzA",
+        "DEBE05YYR0000NRp"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYR0002QDr",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE05YYR0002SE4",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_371_5813",
+      "receiptSha256": "e933ecc7081e92d4e42f3680c7b1a7d18d439298d128d2939eb142738835c542",
+      "verifiedEditableIds": [
+        "DEBE05YYR00002tk"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5808",
+      "receiptSha256": "069e257a3e115361f46f2544140193dd2bbee6a36ee5520ae23e62158c977ed5",
+      "verifiedEditableIds": [
+        "DEBE06YYD00000iz",
+        "DEBE06YYD00003NE",
+        "DEBE06YYD00006Dp",
+        "DEBE06YYD00006Sc",
+        "DEBE06YYD0000701",
+        "DEBE06YYD000087W"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5809",
+      "receiptSha256": "d11e20d8d3b64388ff48b2b044850cc1105eb4b7ac59de9d26cf1c72bd80a394",
+      "verifiedEditableIds": [
+        "DEBE06YYD00006cT"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5812",
+      "receiptSha256": "565be76a661821e6be009dfc99130f8d208a2a3a3b5e41aef864212e78506776",
+      "verifiedEditableIds": [
+        "DEBE05YYR00002HS",
+        "DEBE05YYR00002Pp",
+        "DEBE05YYR000057Z",
+        "DEBE05YYR00008Xr",
+        "DEBE05YYR000097y",
+        "DEBE05YYR0000AWO",
+        "DEBE05YYR0000DYM",
+        "DEBE05YYR0000JBg",
+        "DEBE05YYR0000KzL",
+        "DEBE05YYR0000Llb",
+        "DEBE05YYR0000MQ7",
+        "DEBE05YYR0000P4V"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5814",
+      "receiptSha256": "d0bb45c9fba54c9cb9e2328e758519060af51e3d7d87128f14264136e5c95b13",
+      "verifiedEditableIds": [
+        "DEBE05YYR00004si"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5815",
+      "receiptSha256": "c9179608951c1fdc7e6d06deacbbbf253d9212c162de30a98cabb40a43869aa4",
+      "verifiedEditableIds": [
+        "DEBE05YYR00001mV",
+        "DEBE05YYR00002my",
+        "DEBE05YYR00007On",
+        "DEBE05YYR00007U9",
+        "DEBE05YYR0000Om3"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5821",
+      "receiptSha256": "ee036047aeb6ae9819a44b98114c4a465b134a870aa9c45c72707c37392c9117",
+      "verifiedEditableIds": [
+        "DEBE05YYY00002ao",
+        "DEBE05YYY00008bE",
+        "DEBE05YYY0000ANx",
+        "DEBE05YYY0000D8D",
+        "DEBE05YYY0000ITP",
+        "DEBE05YYY0000Jp5",
+        "DEBE05YYY0000Jxw"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_372_5822",
+      "receiptSha256": "d6750aaa22f52abca73841db124b0d8d360ce9162cc5ffc86298888fa6fcf072",
+      "verifiedEditableIds": [
+        "DEBE05AL1p800000",
+        "DEBE05YYY000081q",
+        "DEBE05YYY0000Fue",
+        "DEBE05YYY0000KmR"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5806",
+      "receiptSha256": "cd007462e4693931b46e57fb4dad47ec391f7190a398d2fc72c7f2ed0968c15f",
+      "verifiedEditableIds": [
+        "DEBE06YYD00001ET"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5809",
+      "receiptSha256": "a9eccbeebe4e11cfc7894ba1bb5c108d6dd18968b9d1723914bc770a476f05a9",
+      "verifiedEditableIds": [
+        "DEBE06YYD00001Xu"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5812",
+      "receiptSha256": "393e95452f652a97140c2137afa4736d83c3bbb7fa24d31c4b25fd106de4f995",
+      "verifiedEditableIds": [
+        "DEBE05YYR0000Lvu"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5813",
+      "receiptSha256": "321bd5d9930b24774cef2e2b5c06ba2f4459ebb79a223f7a898180ec64fb7bba",
+      "verifiedEditableIds": [
+        "DEBE05YYR0000Bx3",
+        "DEBE05YYR0000CNm",
+        "DEBE05YYR0000Ixo",
+        "DEBE05YYR0000NJm"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5814",
+      "receiptSha256": "ba5588362683561d74368cda088859e6d651f1ca5f521ff06a10f0cc0b90388b",
+      "verifiedEditableIds": [
+        "DEBE05YYR00002rQ",
+        "DEBE05YYR00004YL",
+        "DEBE05YYR00004bN",
+        "DEBE05YYR00005YN",
+        "DEBE05YYR00007Q8",
+        "DEBE05YYR00007XG",
+        "DEBE05YYR00008KE",
+        "DEBE05YYR00009ds",
+        "DEBE05YYR0000BSF",
+        "DEBE05YYR0000CrJ",
+        "DEBE05YYR0000EEI",
+        "DEBE05YYR0000GES",
+        "DEBE05YYR0000GuA",
+        "DEBE05YYR0000LpB"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5815",
+      "receiptSha256": "52614546269574c08212482849e67c82e0c54a13f640054930f1c5e22ed8d9d9",
+      "verifiedEditableIds": [
+        "DEBE05YYR00002TV",
+        "DEBE05YYR00004U0",
+        "DEBE05YYR0000KNZ",
+        "DEBE05YYR0000Ktv"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5821",
+      "receiptSha256": "c888cb3a6431289244633f9d709df6637fb3313c94ba2995d92da42425169674",
+      "verifiedEditableIds": [
+        "DEBE05YYY00007p0",
+        "DEBE05YYY0000ATm",
+        "DEBE05YYY0000BOA",
+        "DEBE05YYY0000CYW",
+        "DEBE05YYY0000D3k",
+        "DEBE05YYY0000GW8",
+        "DEBE05YYY0000Ngu",
+        "DEBE05YYY0000RHK",
+        "DEBE05YYY0000RHh",
+        "DEBE05YYY0000Vbi"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5822",
+      "receiptSha256": "75c0a2de24a8c42608d9d38fbd93f819f8d5ddb3fce631a6f14c367f019da712",
+      "verifiedEditableIds": [
+        "DEBE00YYlS00008L",
+        "DEBE05AL4mp0000F",
+        "DEBE05YYY00003D8",
+        "DEBE05YYY00004pY",
+        "DEBE05YYY00004vx",
+        "DEBE05YYY00006IB",
+        "DEBE05YYY00006yZ",
+        "DEBE05YYY00008s9",
+        "DEBE05YYY0000A2d",
+        "DEBE05YYY0000BHl",
+        "DEBE05YYY0000C1x",
+        "DEBE05YYY0000CZj",
+        "DEBE05YYY0000DP3",
+        "DEBE05YYY0000EAi",
+        "DEBE05YYY0000EUn",
+        "DEBE05YYY0000F0c",
+        "DEBE05YYY0000KRc",
+        "DEBE05YYY0000Nwr",
+        "DEBE05YYY0000Sk3",
+        "DEBE05YYY0000THX",
+        "DEBE05YYY0000Tyn",
+        "DEBE05YYY0000Ua0",
+        "DEBE05YYY0000UtQ"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYY0002vEM",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_373_5823",
+      "receiptSha256": "2a88c87b35d9ca5231dc086cee7078d540b6052c38470a5ec894392e9db6e030",
+      "verifiedEditableIds": [
+        "DEBE05YYY00002nq"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5809",
+      "receiptSha256": "63ff87a84df8da687e6fcc898d4e75d152424b5e26990a70a0ddd77af58c0a70",
+      "verifiedEditableIds": [
+        "DEBE06YYD00002TJ",
+        "DEBE06YYD0000602",
+        "DEBE06YYD00008Hq"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5810",
+      "receiptSha256": "ec4f456c6b3edb8635b6bc3807cc43b804bcd95614c36dd748402de26a1b2005",
+      "verifiedEditableIds": [
+        "DEBE06YYD00000jv",
+        "DEBE06YYD000013V",
+        "DEBE06YYD00001nL",
+        "DEBE06YYD00003Vp",
+        "DEBE06YYD00004Jr",
+        "DEBE06YYD00004ll",
+        "DEBE06YYD00005Oq",
+        "DEBE06YYD0001CLd"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5813",
+      "receiptSha256": "5b45fa3204c749484f69d2d71f248f6fcc8f8cd755d41df8c2f3d382786bdb89",
+      "verifiedEditableIds": [
+        "DEBE00YYYP00007x",
+        "DEBE05YYR00005lT",
+        "DEBE05YYR0000B67",
+        "DEBE05YYR0000E7t"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5814",
+      "receiptSha256": "4f1df1800aee0b96722a2b530868b6f157a54bc44eadb56402577f153e921362",
+      "verifiedEditableIds": [
+        "DEBE05AL37Y00001",
+        "DEBE05YYR00004AK",
+        "DEBE05YYR00004NZ",
+        "DEBE05YYR00004yC",
+        "DEBE05YYR0000511",
+        "DEBE05YYR00005NJ",
+        "DEBE05YYR00009EJ",
+        "DEBE05YYR0000ACy",
+        "DEBE05YYR0000FGz",
+        "DEBE05YYR0000Fjf",
+        "DEBE05YYR0000GNw",
+        "DEBE05YYR0000IAl",
+        "DEBE05YYR0000Ij2",
+        "DEBE05YYR0000Isd",
+        "DEBE05YYR0000P3s",
+        "DEBE05YYR0000P74",
+        "DEBE05YYR0000PlT"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5815",
+      "receiptSha256": "0e718f8791a629ad09bd246610dd7a1b7c6887a6a3cef57675b22bc186cc523f",
+      "verifiedEditableIds": [
+        "DEBE05YYR00002dt",
+        "DEBE05YYR0000BzH",
+        "DEBE05YYR0000C8p",
+        "DEBE05YYR0000INP"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5820",
+      "receiptSha256": "10473e5fd1f6c86abc0d53492f1ddc4e381923c6fe68d222cf70174d35771d32",
+      "verifiedEditableIds": [
+        "DEBE05YYY0000AAV"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5821",
+      "receiptSha256": "a04a86b37175643e785203d1f7ca49e5e5443d0d4881abe501795d09e2ef5338",
+      "verifiedEditableIds": [
+        "DEBE05YYY00005qs",
+        "DEBE05YYY0000AVD",
+        "DEBE05YYY0000Byw",
+        "DEBE05YYY0000Hkh",
+        "DEBE05YYY0000PH7",
+        "DEBE05YYY0000RwU",
+        "DEBE05YYY0000UwG"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5822",
+      "receiptSha256": "e29f7402e8f9d5763b6ee2c959d6d2e77eb15a54450f230dfd3a2a410f1912a7",
+      "verifiedEditableIds": [
+        "DEBE05YYY00002ML",
+        "DEBE05YYY000055u",
+        "DEBE05YYY00005Hn",
+        "DEBE05YYY0000CWB",
+        "DEBE05YYY0000VCw"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5823",
+      "receiptSha256": "a7f4314c26be61e561cd661821061ac529381245b71919b7e2f4994e0107466c",
+      "verifiedEditableIds": [
+        "DEBE05AL3Vu0000M",
+        "DEBE05YYQ0000bUt",
+        "DEBE05YYQ0000bVl",
+        "DEBE05YYQ0003ZRT"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5824",
+      "receiptSha256": "30c0f2a42a019fddb70f4ccf084df84f598c59ede6382a4520f3823723fb480e",
+      "verifiedEditableIds": [
+        "DEBE00YY2bx000Bu",
+        "DEBE05YYQ0000207",
+        "DEBE05YYQ0000ZnI",
+        "DEBE05YYQ0000dcV"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_374_5825",
+      "receiptSha256": "c89260d2f45b089cb3a09edba8462905045a04c62dc90f0ea8ad0fb87dea9fbf",
+      "verifiedEditableIds": [
+        "DEBE05YYQ00001sX",
+        "DEBE05YYQ00003xJ",
+        "DEBE05YYQ00004fQ",
+        "DEBE05YYQ00006zS",
+        "DEBE05YYQ000078B",
+        "DEBE05YYQ00009mO",
+        "DEBE05YYQ0000AJt",
+        "DEBE05YYQ0000Cek",
+        "DEBE05YYQ0000F1h",
+        "DEBE05YYQ0000FNp",
+        "DEBE05YYQ0000HZt",
+        "DEBE05YYQ0000KRe",
+        "DEBE05YYQ0000MhD",
+        "DEBE05YYQ0000NOY",
+        "DEBE05YYQ0000QF1",
+        "DEBE05YYQ0000RuK",
+        "DEBE05YYQ0000Y7S",
+        "DEBE05YYQ0000ZvE",
+        "DEBE05YYQ0000a4K",
+        "DEBE05YYQ0000aFM",
+        "DEBE05YYQ0000ant",
+        "DEBE05YYQ0000bK2"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5808",
+      "receiptSha256": "87632547eaf98903aff8019c303672fd5ed9a7a756d2e5883ee11f47213a8493",
+      "verifiedEditableIds": [
+        "DEBE06YYA00005tS"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5809",
+      "receiptSha256": "4f2e65343c4231f990bf629c47f16d444de29208e136e8004ae8f77564bb0991",
+      "verifiedEditableIds": [
+        "DEBE06YYD00001tx",
+        "DEBE06YYD00003V1"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5812",
+      "receiptSha256": "dd0f0752463bec4b116c42d6de884b9e2d6aa57395adf19554e3a6e5839016b9",
+      "verifiedEditableIds": [
+        "DEBE06YYA0000CZi"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5813",
+      "receiptSha256": "eb68cfaec122f8ae5af2ee08aec29c4403cafea40efe5a7e612867b2f04a6cab",
+      "verifiedEditableIds": [
+        "DEBE05YYR00004GM"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5814",
+      "receiptSha256": "d75fab04ca1b2c6480bdbd448c7f94b65b28ae85b38e710177eeacef3dd529db",
+      "verifiedEditableIds": [
+        "DEBE05YYR00003fc",
+        "DEBE05YYR00004bL",
+        "DEBE05YYR00009Ni",
+        "DEBE05YYR0000APk",
+        "DEBE05YYR0000K3K",
+        "DEBE05YYR0000KK6"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5816",
+      "receiptSha256": "a5e88ebcbc5b98211c4bd9ce8d6d388c127c767e69b75c494cb291b706aa3818",
+      "verifiedEditableIds": [
+        "DEBE05YYR00007EF",
+        "DEBE05YYR0000PL9"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5819",
+      "receiptSha256": "122f798d968bb372df6d714aa3c207eaebc18398107287033e043ece3914b908",
+      "verifiedEditableIds": [
+        "DEBE05YYQ0000ODM",
+        "DEBE05YYY00005iz"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5820",
+      "receiptSha256": "032aaf51d5b6e875e590b5eeea4cce906ed5e1f55b205d2d4bc59a2574e6bc4b",
+      "verifiedEditableIds": [
+        "DEBE05YYY00001tm",
+        "DEBE05YYY00003A5",
+        "DEBE05YYY00003il",
+        "DEBE05YYY0000BKm",
+        "DEBE05YYY0000Cak",
+        "DEBE05YYY0000Cg7",
+        "DEBE05YYY0000Ftr",
+        "DEBE05YYY0000IuT",
+        "DEBE05YYY0000NiE",
+        "DEBE05YYY0000Nnj",
+        "DEBE05YYY0000OlH",
+        "DEBE05YYY0000QB6",
+        "DEBE05YYY0002sHw"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5821",
+      "receiptSha256": "bf1e4abf32cb1bea0f682e8cec11ce809057d96af93de5533c78efd353c083af",
+      "verifiedEditableIds": [
+        "DEBE00YYti00003v",
+        "DEBE05YYY00003fy",
+        "DEBE05YYY00003qE",
+        "DEBE05YYY0000796",
+        "DEBE05YYY00008fY",
+        "DEBE05YYY0000966",
+        "DEBE05YYY0000BOT",
+        "DEBE05YYY0000CkW",
+        "DEBE05YYY0000DE4",
+        "DEBE05YYY0000FP2",
+        "DEBE05YYY0000QHm",
+        "DEBE05YYY0000QMv",
+        "DEBE05YYY0000SQ7",
+        "DEBE05YYY0000SXI",
+        "DEBE05YYY0000V7m",
+        "DEBE05YYY0002sHj"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5822",
+      "receiptSha256": "a5bb2f3cc4c1defc829794eb7adeb3dc5dc23c718c66674ba8a4a1f05efd043b",
+      "verifiedEditableIds": [
+        "DEBE05AL4Oj0000q",
+        "DEBE05ALrs00000l",
+        "DEBE05YYY00002sR",
+        "DEBE05YYY000037Q",
+        "DEBE05YYY00004mp",
+        "DEBE05YYY000052e",
+        "DEBE05YYY0000Btf",
+        "DEBE05YYY0000C2d",
+        "DEBE05YYY0000DTm",
+        "DEBE05YYY0000G8Z",
+        "DEBE05YYY0000GVL",
+        "DEBE05YYY0000GnO",
+        "DEBE05YYY0000H5r",
+        "DEBE05YYY0000L2p",
+        "DEBE05YYY0000LIX",
+        "DEBE05YYY0000LNf",
+        "DEBE05YYY0000Nsl",
+        "DEBE05YYY0000R9N",
+        "DEBE05YYY0000S9O"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYY0002ve9",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5823",
+      "receiptSha256": "975785b309ad14a9f8fb852288daf1a1dbcc42a15d86e47b26bcde794bef15ff",
+      "verifiedEditableIds": [
+        "DEBE00YY20K0003W",
+        "DEBE00YY23l0006a",
+        "DEBE05AL3l20000U",
+        "DEBE05YYQ00002Y6",
+        "DEBE05YYQ00004Tf",
+        "DEBE05YYQ00009jX",
+        "DEBE05YYQ0000GBU",
+        "DEBE05YYQ0000LZZ"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5824",
+      "receiptSha256": "6c0b5ad52b78d9ab265cfd37b218230e28b7b8dde79344836383dbffef54ec03",
+      "verifiedEditableIds": [
+        "DEBE05AL1zo00004",
+        "DEBE05YYQ00005JV",
+        "DEBE05YYQ00005Nz",
+        "DEBE05YYQ00009O5",
+        "DEBE05YYQ0000CEL",
+        "DEBE05YYQ0000Fk3",
+        "DEBE05YYQ0000VWz"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_375_5825",
+      "receiptSha256": "5294e28cfe9b035c7f54b33b54f02f4ba0b9b40f5c54a4e6400c1e078cdbbeaf",
+      "verifiedEditableIds": [
+        "DEBE05AL38V00006",
+        "DEBE05YYQ00003tb",
+        "DEBE05YYQ0000D7n",
+        "DEBE05YYQ0000OUx"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5809",
+      "receiptSha256": "1c1737ec95c9950968a90a534cb871dd68c64f98fe69ee97a35be4792253051c",
+      "verifiedEditableIds": [
+        "DEBE06YYA000080c",
+        "DEBE06YYA0000ERU",
+        "DEBE06YYA0000XQC",
+        "DEBE06YYD00001ZR",
+        "DEBE06YYD00002TN"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5810",
+      "receiptSha256": "b02e3732b71c6c3d472a143c902601545f07a21dd912a5c79cff3a6d31cf83ae",
+      "verifiedEditableIds": [
+        "DEBE06YYA000064C",
+        "DEBE06YYA0000Ayz",
+        "DEBE06YYA0000VC1"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5814",
+      "receiptSha256": "54f49e0f8c1db117824527f7b1ec6508baf90a6461f815104706bdb60ebddf9b",
+      "verifiedEditableIds": [
+        "DEBE05YYR00003Xi"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5815",
+      "receiptSha256": "dcf9e62beda9d23a516e66e616e25b191bc334039f4e55ad15d74b6b33bbe453",
+      "verifiedEditableIds": [
+        "DEBE05YYR00003VA"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5816",
+      "receiptSha256": "06e16a2ba6c0df982467a02f2158df31b5dd67e94f12af778de4d4b86a22437a",
+      "verifiedEditableIds": [
+        "DEBE05YYR00002KC",
+        "DEBE05YYR00004fA",
+        "DEBE05YYR0000D6o"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5817",
+      "receiptSha256": "c78df44103c112e325340233b35c338cd4ef4d2133e6923c00281631dc140487",
+      "verifiedEditableIds": [
+        "DEBE05YYR00004hl",
+        "DEBE05YYR00005xM"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5818",
+      "receiptSha256": "768289e3483d322c6dfb8925bbdb0c95419c00a929afd57da498be11f8b19755",
+      "verifiedEditableIds": [
+        "DEBE05YYR00001ey"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5819",
+      "receiptSha256": "626e8575ea3af1845feecbf3012081259a6951c1372969d6b0f670bfd3c54b75",
+      "verifiedEditableIds": [
+        "DEBE05AL17I0000c",
+        "DEBE05YYQ000026D",
+        "DEBE05YYQ00007yE",
+        "DEBE05YYQ0000Va0",
+        "DEBE05YYQ0000c75"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5820",
+      "receiptSha256": "6dc6a3c84fe6ce8bd5f0077d1dd50c5ca4dbda1485c7d5cbb14c3937680511b6",
+      "verifiedEditableIds": [
+        "DEBE05ALYn00002Q",
+        "DEBE05YYQ000036E",
+        "DEBE05YYQ00003Ik",
+        "DEBE05YYQ00003SI",
+        "DEBE05YYQ00004yA",
+        "DEBE05YYQ000059q",
+        "DEBE05YYQ00006fc",
+        "DEBE05YYQ00007hq",
+        "DEBE05YYQ00009Kg",
+        "DEBE05YYQ0000BNG",
+        "DEBE05YYQ0000Bx3",
+        "DEBE05YYQ0000DQZ",
+        "DEBE05YYQ0000G6g",
+        "DEBE05YYQ0000HSe",
+        "DEBE05YYQ0000ID6",
+        "DEBE05YYQ0000J8K",
+        "DEBE05YYQ0000JUA",
+        "DEBE05YYQ0000Kem",
+        "DEBE05YYQ0000Mn6",
+        "DEBE05YYQ0000NX8",
+        "DEBE05YYQ0000QDl",
+        "DEBE05YYQ0000UCA",
+        "DEBE05YYQ0000UN8",
+        "DEBE05YYQ0000WFQ",
+        "DEBE05YYQ0000Y8Y",
+        "DEBE05YYQ0000YjJ",
+        "DEBE05YYQ0000aID",
+        "DEBE05YYQ0000aSv",
+        "DEBE05YYQ0000bJp",
+        "DEBE05YYQ0000bqz",
+        "DEBE05YYQ0000dOa",
+        "DEBE05YYQ0000dUw",
+        "DEBE05YYY00002po"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003enh",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5821",
+      "receiptSha256": "3ad5ac82b9222876cb1a91cde66300b4f2d66f31bf859ea52c328a1fc571d9b4",
+      "verifiedEditableIds": [
+        "DEBE00YY2pN0000D",
+        "DEBE00YY2pN0000K",
+        "DEBE05AL4t90001E",
+        "DEBE05AL4t90001X",
+        "DEBE05AL4t90002Y",
+        "DEBE05YYQ00007TC",
+        "DEBE05YYQ0000A0j",
+        "DEBE05YYQ0000Ivh",
+        "DEBE05YYQ0000MqS",
+        "DEBE05YYQ0000Slt",
+        "DEBE05YYQ0000aSj",
+        "DEBE05YYY00001s0",
+        "DEBE05YYY00002MD",
+        "DEBE05YYY000056z",
+        "DEBE05YYY000087V",
+        "DEBE05YYY00009Cu",
+        "DEBE05YYY0000A3u",
+        "DEBE05YYY0000BiV",
+        "DEBE05YYY0000Ehs",
+        "DEBE05YYY0000GcL",
+        "DEBE05YYY0000Hs8",
+        "DEBE05YYY0000HxL",
+        "DEBE05YYY0000KdI",
+        "DEBE05YYY0000LfK",
+        "DEBE05YYY0000LmN",
+        "DEBE05YYY0000MMw",
+        "DEBE05YYY0000MxN",
+        "DEBE05YYY0000NI8",
+        "DEBE05YYY0000NoJ",
+        "DEBE05YYY0000QBQ",
+        "DEBE05YYY0000QDJ",
+        "DEBE05YYY0000RIJ",
+        "DEBE05YYY0000RTp",
+        "DEBE05YYY0000SaN",
+        "DEBE05YYY0000Unf"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003cVP",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5822",
+      "receiptSha256": "6269fa6ba9282892ec227f415915a86c5daf41ae73c4ac25849b14ecce89503b",
+      "verifiedEditableIds": [
+        "DEBE00YY2Fh000TH",
+        "DEBE05AL20P0001Y",
+        "DEBE05AL3kD0002L",
+        "DEBE05AL3kD0002d",
+        "DEBE05AL3kD00034",
+        "DEBE05AL3kD0003B",
+        "DEBE05AL44h0000N",
+        "DEBE05YYQ00004Sm",
+        "DEBE05YYY00002Iz",
+        "DEBE05YYY00002NP",
+        "DEBE05YYY00002S5",
+        "DEBE05YYY00002f2",
+        "DEBE05YYY00006iv",
+        "DEBE05YYY00007I2",
+        "DEBE05YYY00009YB",
+        "DEBE05YYY0000BHu",
+        "DEBE05YYY0000D1x",
+        "DEBE05YYY0000DcM",
+        "DEBE05YYY0000G37",
+        "DEBE05YYY0000H8w",
+        "DEBE05YYY0000K33",
+        "DEBE05YYY0000P7G",
+        "DEBE05YYY0000PGF",
+        "DEBE05YYY0000SMc"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYY0002vhC",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE05YYY0002wbP",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_376_5823",
+      "receiptSha256": "49ee1f7ed645cd8ce3e7ccb20211004ed49e9ec38eec2c36f4e251018e41d85f",
+      "verifiedEditableIds": [
+        "DEBE00YY2GI000VK",
+        "DEBE00YYi900004V",
+        "DEBE05YYQ00005GL",
+        "DEBE05YYQ00005qg",
+        "DEBE05YYQ00006Tc",
+        "DEBE05YYQ000078y",
+        "DEBE05YYQ00007oe",
+        "DEBE05YYQ00008O2",
+        "DEBE05YYQ0000CGp",
+        "DEBE05YYQ0000DiF",
+        "DEBE05YYQ0000Ixg",
+        "DEBE05YYQ0000JiO",
+        "DEBE05YYQ0000PTv",
+        "DEBE05YYQ0000Rex",
+        "DEBE05YYQ0000aJT",
+        "DEBE05YYQ0000bII"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003dyx",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5808",
+      "receiptSha256": "8ba4fea02afb39e4e3a265e0245b76d4613090637cb7a70684b52417ddfd1d5a",
+      "verifiedEditableIds": [
+        "DEBE06YYA0000AAS"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE06YYA000368j",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5809",
+      "receiptSha256": "cabd6ed3298993f49e9f0b9f354ea7bab653c90476c727d8468d053db448e8a1",
+      "verifiedEditableIds": [
+        "DEBE06YYA000023N",
+        "DEBE06YYA0000Ext",
+        "DEBE06YYA0000Jka",
+        "DEBE06YYA0000SsD",
+        "DEBE06YYA0000Vqf"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5810",
+      "receiptSha256": "df7c12add3d61178fe7c05170b0c981a8a4f9ebea195e87da30848760a810aaa",
+      "verifiedEditableIds": [
+        "DEBE06AL4B30001S",
+        "DEBE06YYA0000FJp",
+        "DEBE06YYA0000HoB",
+        "DEBE06YYA0000Jtw",
+        "DEBE06YYA0000WwR"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5814",
+      "receiptSha256": "0f125ac8a135cec38828803d19ec4fcdd409a25ebd7c0dcd8ad005185668e595",
+      "verifiedEditableIds": [
+        "DEBE06YYA0000JQh"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5818",
+      "receiptSha256": "017efb9e902724aa611c4878c762102d05a670a44882b26db288f58b393919a0",
+      "verifiedEditableIds": [
+        "DEBE05YYR0000KXy"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5819",
+      "receiptSha256": "e49944ace632cb689587fbbc06edbd624d2c23dabb53bd01ea6c0193878fe075",
+      "verifiedEditableIds": [
+        "DEBE05YYQ0000KdY",
+        "DEBE05YYQ0000aS4",
+        "DEBE05YYQ0000dbi",
+        "DEBE05YYR00001a3",
+        "DEBE05YYR00004Us",
+        "DEBE05YYR00004eZ",
+        "DEBE05YYR0000Lxy"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5820",
+      "receiptSha256": "b7ed76ad76bb8ec10831a8be5dbc98d6f49ce9e0ff3034bc2617801e8c01bccf",
+      "verifiedEditableIds": [
+        "DEBE00YYpV00004Y",
+        "DEBE05YYQ000048v",
+        "DEBE05YYQ00004G4",
+        "DEBE05YYQ00005es",
+        "DEBE05YYQ00006Cu",
+        "DEBE05YYQ00006Kw",
+        "DEBE05YYQ0000Cxp",
+        "DEBE05YYQ0000DSj",
+        "DEBE05YYQ0000DwV",
+        "DEBE05YYQ0000ErV",
+        "DEBE05YYQ0000FV1",
+        "DEBE05YYQ0000Glt",
+        "DEBE05YYQ0000IjZ",
+        "DEBE05YYQ0000KRA",
+        "DEBE05YYQ0000Kzy",
+        "DEBE05YYQ0000LY6",
+        "DEBE05YYQ0000NbY",
+        "DEBE05YYQ0000PyT",
+        "DEBE05YYQ0000RdZ",
+        "DEBE05YYQ0000TBD",
+        "DEBE05YYQ0000ZU3",
+        "DEBE05YYQ0000b6l",
+        "DEBE05YYQ0000cia"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5821",
+      "receiptSha256": "40b04dcc7a744c1735cddddf9b2c889bcc7ab588567fdc4ed3b00aaea3151675",
+      "verifiedEditableIds": [
+        "DEBE05AL1Nk0002E",
+        "DEBE05AL2zA0000i",
+        "DEBE05YYQ00003it",
+        "DEBE05YYQ00006AC",
+        "DEBE05YYQ00007Gb",
+        "DEBE05YYQ00007Ii",
+        "DEBE05YYQ00008L7",
+        "DEBE05YYQ0000A2r",
+        "DEBE05YYQ0000JpJ",
+        "DEBE05YYQ0000K3x",
+        "DEBE05YYQ0000Kge",
+        "DEBE05YYQ0000PWR",
+        "DEBE05YYQ0000Smd",
+        "DEBE05YYQ0000TJT",
+        "DEBE05YYQ0000VMT",
+        "DEBE05YYQ0000Ywt",
+        "DEBE05YYQ0000Zpv",
+        "DEBE05YYY00003tt",
+        "DEBE05YYY00005NW",
+        "DEBE05YYY00006Xq",
+        "DEBE05YYY000071n",
+        "DEBE05YYY00007xj",
+        "DEBE05YYY0000AW0",
+        "DEBE05YYY0000AXV",
+        "DEBE05YYY0000Azl",
+        "DEBE05YYY0000Bd9",
+        "DEBE05YYY0000Ce6",
+        "DEBE05YYY0000FB6",
+        "DEBE05YYY0000G3b",
+        "DEBE05YYY0000HZH",
+        "DEBE05YYY0000M9p",
+        "DEBE05YYY0000TEB"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE00YYw10000DL",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5822",
+      "receiptSha256": "a85c079821edd2c30a453934a46e6678de3b489d5f8bc82b9d761ae9efadb9a7",
+      "verifiedEditableIds": [
+        "DEBE00YY11h000Qz",
+        "DEBE05ALY500007V",
+        "DEBE05YYQ000039f",
+        "DEBE05YYQ00004Pp",
+        "DEBE05YYQ00006Ls",
+        "DEBE05YYQ00006em",
+        "DEBE05YYQ00006p2",
+        "DEBE05YYQ0000BKX",
+        "DEBE05YYQ0000Bz9",
+        "DEBE05YYQ0000DDC",
+        "DEBE05YYQ0000Far",
+        "DEBE05YYQ0000G9e",
+        "DEBE05YYQ0000HTf",
+        "DEBE05YYQ0000IzF",
+        "DEBE05YYQ0000JuF",
+        "DEBE05YYQ0000KJY",
+        "DEBE05YYQ0000KlD",
+        "DEBE05YYQ0000KzX",
+        "DEBE05YYQ0000RQL",
+        "DEBE05YYQ0000TcA",
+        "DEBE05YYQ0000UI1",
+        "DEBE05YYQ0000VET",
+        "DEBE05YYQ0000WKk",
+        "DEBE05YYQ0000alq",
+        "DEBE05YYY0000Ohr"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5823",
+      "receiptSha256": "3c255698bdade35ea479a138848409fa95f0245b8f77b4f2fcfb245f6db6e6c9",
+      "verifiedEditableIds": [
+        "DEBE05AL1900000q",
+        "DEBE05AL1Co0000w",
+        "DEBE05AL3jQ0003f",
+        "DEBE05AL5S60000f",
+        "DEBE05AL5ZI00001",
+        "DEBE05YYQ00001y5",
+        "DEBE05YYQ0000286",
+        "DEBE05YYQ00002lK",
+        "DEBE05YYQ00003nO",
+        "DEBE05YYQ00003xh",
+        "DEBE05YYQ0000ACo",
+        "DEBE05YYQ0000AHY",
+        "DEBE05YYQ0000NqF",
+        "DEBE05YYQ0000PYk",
+        "DEBE05YYQ0000S2f"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5824",
+      "receiptSha256": "5019d8a23e985b3bb75cb955f1c358d761d857f3e43a0cfcaf931156134367c6",
+      "verifiedEditableIds": [
+        "DEBE00YY2GI0000I",
+        "DEBE05YYQ00001gL",
+        "DEBE05YYQ00003tB",
+        "DEBE05YYQ00006GR",
+        "DEBE05YYQ00007QV",
+        "DEBE05YYQ0000Li2",
+        "DEBE05YYQ0003cbA",
+        "DEBE05YYQ0003ceV",
+        "DEBE05YYQ0003fVQ",
+        "DEBE05YYQ0003faK",
+        "DEBE05YYQ0003ffZ",
+        "DEBE05YYQ0003gRQ",
+        "DEBE05YYQ0003gah",
+        "DEBE05YYQ0003grk"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003emb",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5825",
+      "receiptSha256": "3148966d33f6d424a960a5b2e7f9af0f30209902d51394570e2b2b1f28c233bc",
+      "verifiedEditableIds": [
+        "DEBE05AL1c70000y",
+        "DEBE05YYQ00000HS",
+        "DEBE05YYQ00001bg",
+        "DEBE05YYQ00006cb",
+        "DEBE05YYQ00007aS",
+        "DEBE05YYQ00007ft",
+        "DEBE05YYQ000099l",
+        "DEBE05YYQ0000BIH",
+        "DEBE05YYQ0000BaX",
+        "DEBE05YYQ0000GWj",
+        "DEBE05YYQ0000HA2",
+        "DEBE05YYQ0000IY3",
+        "DEBE05YYQ0000KPu",
+        "DEBE05YYQ0000KX9",
+        "DEBE05YYQ0000N1L",
+        "DEBE05YYQ0000TS9",
+        "DEBE05YYQ0000U0L",
+        "DEBE05YYQ0000dmC"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_377_5826",
+      "receiptSha256": "47682d491f79a0f6db4ebd080693c02cd7bb531831a8c5a1af4ecd99a1598155",
+      "verifiedEditableIds": [
+        "DEBE05YYQ0000EHV"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5809",
+      "receiptSha256": "0dda1c913e35673ca528b22663aef5a16a26e04c0a1ed0218cbd22407a1cef35",
+      "verifiedEditableIds": [
+        "DEBE06YYA00001cD",
+        "DEBE06YYA0000Ay6",
+        "DEBE06YYA0000DBS",
+        "DEBE06YYA0000KAT",
+        "DEBE06YYA0000SxK"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5810",
+      "receiptSha256": "7d0a5ed02127ce433d3ed6940f56b6f116ea10f8bbb263e9971eb814d46098a5",
+      "verifiedEditableIds": [
+        "DEBE00YY2SC0000H",
+        "DEBE06YYA00002IK",
+        "DEBE06YYA0000598",
+        "DEBE06YYA000098z",
+        "DEBE06YYA0000DVP",
+        "DEBE06YYA0000EEy",
+        "DEBE06YYA0000EnI",
+        "DEBE06YYA0000HYr",
+        "DEBE06YYA0000NLR",
+        "DEBE06YYA0000NeG",
+        "DEBE06YYA0000V7W"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE06YYA00036nW",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5811",
+      "receiptSha256": "6f4315ae9cb058c56f4190a10c4faae0bbc21f48e4008bf33c510d607df5830c",
+      "verifiedEditableIds": [
+        "DEBE00YYYO0000BY",
+        "DEBE00YYaO00007i",
+        "DEBE00YYaO00008d",
+        "DEBE06AL2no0000J",
+        "DEBE06YYA00001qW",
+        "DEBE06YYA00002EL",
+        "DEBE06YYA00002QY",
+        "DEBE06YYA0000F3z",
+        "DEBE06YYA0000KXk",
+        "DEBE06YYA0000UP8"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5820",
+      "receiptSha256": "0026683817a3c81efd182581272bcf666255e6e4a1b5d81d6694501261ffaa66",
+      "verifiedEditableIds": [
+        "DEBE05AL4B300007",
+        "DEBE05YYQ0000454",
+        "DEBE05YYQ00004jC",
+        "DEBE05YYQ00005ll",
+        "DEBE05YYQ0000APW",
+        "DEBE05YYQ0000C0t",
+        "DEBE05YYQ0000Cn0",
+        "DEBE05YYQ0000Htx",
+        "DEBE05YYQ0000K6u",
+        "DEBE05YYQ0000TCX",
+        "DEBE05YYR0000ABh"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003f1Y",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        },
+        {
+          "id": "DEBE05YYQ0003gyY",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5821",
+      "receiptSha256": "2ffa3adf20eef5f5e3d00325bdc1d8b0b89c0aab5b17ace1cce906d2cf3ea87e",
+      "verifiedEditableIds": [
+        "DEBE05AL30j0000s",
+        "DEBE05AL4Dy0000b",
+        "DEBE05YYQ00001fa",
+        "DEBE05YYQ00002K6",
+        "DEBE05YYQ000063F",
+        "DEBE05YYQ0000682",
+        "DEBE05YYQ00007RI",
+        "DEBE05YYQ0000ACV",
+        "DEBE05YYQ0000ATs",
+        "DEBE05YYQ0000BOU",
+        "DEBE05YYQ0000BPr",
+        "DEBE05YYQ0000Boo",
+        "DEBE05YYQ0000FZj",
+        "DEBE05YYQ0000H96",
+        "DEBE05YYQ0000IUK",
+        "DEBE05YYQ0000Iqi",
+        "DEBE05YYQ0000JYX",
+        "DEBE05YYQ0000K8z",
+        "DEBE05YYQ0000MTx",
+        "DEBE05YYQ0000NWz",
+        "DEBE05YYQ0000Oc3",
+        "DEBE05YYQ0000Q36",
+        "DEBE05YYQ0000Rq3",
+        "DEBE05YYQ0000Tbw",
+        "DEBE05YYQ0000WZd",
+        "DEBE05YYQ0000YoQ",
+        "DEBE05YYQ0000Zos",
+        "DEBE05YYQ0000a91",
+        "DEBE05YYQ0000dEi"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003fLH",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5822",
+      "receiptSha256": "2ab80f4d232ac03725f0a2aef66b82c90ff0bab2e8b0ef9c9a01ab72c328e171",
+      "verifiedEditableIds": [
+        "DEBE05AL2vM00036",
+        "DEBE05YYQ00004AO",
+        "DEBE05YYQ00006KY",
+        "DEBE05YYQ00007Wk",
+        "DEBE05YYQ00008ZP",
+        "DEBE05YYQ00008dH",
+        "DEBE05YYQ00009zH",
+        "DEBE05YYQ0000A3x",
+        "DEBE05YYQ0000B67",
+        "DEBE05YYQ0000Bci",
+        "DEBE05YYQ0000GYJ",
+        "DEBE05YYQ0000HIS",
+        "DEBE05YYQ0000IET",
+        "DEBE05YYQ0000Iov",
+        "DEBE05YYQ0000Jzs",
+        "DEBE05YYQ0000K7g",
+        "DEBE05YYQ0000N1n",
+        "DEBE05YYQ0000OMO",
+        "DEBE05YYQ0000S4u",
+        "DEBE05YYQ0000Sak",
+        "DEBE05YYQ0000T6R",
+        "DEBE05YYQ0000UEI",
+        "DEBE05YYQ0000Vo3",
+        "DEBE05YYQ0000WJV",
+        "DEBE05YYQ0000YkC",
+        "DEBE05YYQ0000Zi3",
+        "DEBE05YYQ0000dZy",
+        "DEBE05YYY0000CL6"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5823",
+      "receiptSha256": "866c36ea0fa10b1d1e12678e9529fc7e79df21f038fd0b50ca4d993eb13998b9",
+      "verifiedEditableIds": [
+        "DEBE05AL2TE0001B",
+        "DEBE05YYQ00002Ds",
+        "DEBE05YYQ00002SX",
+        "DEBE05YYQ00002jT",
+        "DEBE05YYQ00003g8",
+        "DEBE05YYQ00004rw",
+        "DEBE05YYQ00005Tu",
+        "DEBE05YYQ00005db",
+        "DEBE05YYQ00006m9",
+        "DEBE05YYQ00006t2",
+        "DEBE05YYQ00008KG",
+        "DEBE05YYQ00009Pd",
+        "DEBE05YYQ00009Wz",
+        "DEBE05YYQ00009XW",
+        "DEBE05YYQ0000BDi",
+        "DEBE05YYQ0000C3S",
+        "DEBE05YYQ0000CAJ",
+        "DEBE05YYQ0000CKJ",
+        "DEBE05YYQ0000Dse",
+        "DEBE05YYQ0000EA9",
+        "DEBE05YYQ0000FgU",
+        "DEBE05YYQ0000FiC",
+        "DEBE05YYQ0000GCO",
+        "DEBE05YYQ0000IEj",
+        "DEBE05YYQ0000IZZ",
+        "DEBE05YYQ0000IkJ",
+        "DEBE05YYQ0000J9H",
+        "DEBE05YYQ0000KQw",
+        "DEBE05YYQ0000KV8",
+        "DEBE05YYQ0000KaT",
+        "DEBE05YYQ0000Kuo",
+        "DEBE05YYQ0000MU1",
+        "DEBE05YYQ0000MbF",
+        "DEBE05YYQ0000O5s",
+        "DEBE05YYQ0000Q7o",
+        "DEBE05YYQ0000Qqf",
+        "DEBE05YYQ0000Rii",
+        "DEBE05YYQ0000Tjs",
+        "DEBE05YYQ0000Xgw",
+        "DEBE05YYQ0000YI5",
+        "DEBE05YYQ0000ZB7",
+        "DEBE05YYQ0000Zom",
+        "DEBE05YYQ0000ah3",
+        "DEBE05YYQ0000bcL",
+        "DEBE05YYQ0000ct0",
+        "DEBE05YYQ0000djq"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5824",
+      "receiptSha256": "ed9878f4aa5fc687e0dd402ba708bbddc607456260a8db2b18cbbcd96ef644b0",
+      "verifiedEditableIds": [
+        "DEBE00YYvK00007E",
+        "DEBE05AL2SV000B9",
+        "DEBE05AL2SV000CS",
+        "DEBE05YYQ00001nf",
+        "DEBE05YYQ00002ib",
+        "DEBE05YYQ00003Xr",
+        "DEBE05YYQ000056N",
+        "DEBE05YYQ00005WJ",
+        "DEBE05YYQ000064t",
+        "DEBE05YYQ00006OK",
+        "DEBE05YYQ00009Or",
+        "DEBE05YYQ00009j8",
+        "DEBE05YYQ0000AnC",
+        "DEBE05YYQ0000BWw",
+        "DEBE05YYQ0000BwU",
+        "DEBE05YYQ0000D80",
+        "DEBE05YYQ0000Esg",
+        "DEBE05YYQ0000FW2",
+        "DEBE05YYQ0000KK4",
+        "DEBE05YYQ0000M6M",
+        "DEBE05YYQ0000MHp",
+        "DEBE05YYQ0000P8e",
+        "DEBE05YYQ0000QOG",
+        "DEBE05YYQ0000QTl",
+        "DEBE05YYQ0000QcQ",
+        "DEBE05YYQ0000TGK",
+        "DEBE05YYQ0000U3z",
+        "DEBE05YYQ0000WU9",
+        "DEBE05YYQ0000Xor",
+        "DEBE05YYQ0000YM8",
+        "DEBE05YYQ0000Yac",
+        "DEBE05YYQ0000aK0",
+        "DEBE05YYQ0000cWo"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5825",
+      "receiptSha256": "c9e1c82e0785da7da996a06b6b93a0a81ca6f5236cb71a1644686e81497fde14",
+      "verifiedEditableIds": [
+        "DEBE00YY12j00011",
+        "DEBE00YY2rm0009h",
+        "DEBE00YY2rm0009k",
+        "DEBE00YY2rm000B5",
+        "DEBE00YY2rm000BZ",
+        "DEBE00YY2rm000Bs",
+        "DEBE05AL3TF0008j",
+        "DEBE05AL3TF000Bd",
+        "DEBE05AL3TF000KY",
+        "DEBE05AL3TF000Lh",
+        "DEBE05YYQ00001eN",
+        "DEBE05YYQ00003MB",
+        "DEBE05YYQ00004Fx",
+        "DEBE05YYQ00007LV",
+        "DEBE05YYQ00008YH",
+        "DEBE05YYQ00008ve",
+        "DEBE05YYQ0000Co5",
+        "DEBE05YYQ0000JaN",
+        "DEBE05YYQ0000Jnc",
+        "DEBE05YYQ0000Lhy",
+        "DEBE05YYQ0000P0B",
+        "DEBE05YYQ0000PfB",
+        "DEBE05YYQ0000S1D",
+        "DEBE05YYQ0000ZJs",
+        "DEBE05YYQ0000ZiD"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_378_5826",
+      "receiptSha256": "bf5399ca2f0d6925574e0485a8b5047bda514f83baa3c9d4307753fb73d51de9",
+      "verifiedEditableIds": [
+        "DEBE05YYQ0000C9y",
+        "DEBE05YYQ0000GhM"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5809",
+      "receiptSha256": "c9b3d11459443b0fe2312f96dd8412daad5259a35f6ef1a93b9ea224f6fbb477",
+      "verifiedEditableIds": [
+        "DEBE06YYA00002kM",
+        "DEBE06YYA0000Aat",
+        "DEBE06YYA0000Aw8",
+        "DEBE06YYA0000Dln",
+        "DEBE06YYA0000QXz",
+        "DEBE06YYA0000Qf1",
+        "DEBE06YYA0000TdE"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5810",
+      "receiptSha256": "5005f648adfb55ad927f4b19fab2a801c35b237db6ede7f5fcd042e882d9b278",
+      "verifiedEditableIds": [
+        "DEBE06YYA00001HV",
+        "DEBE06YYA00002fH",
+        "DEBE06YYA00002ie",
+        "DEBE06YYA00004XS",
+        "DEBE06YYA00007Pf",
+        "DEBE06YYA0000E3Q",
+        "DEBE06YYA0000L9e",
+        "DEBE06YYA0000Lx1",
+        "DEBE06YYA0000MMg",
+        "DEBE06YYA0000MsW",
+        "DEBE06YYA0000MxO",
+        "DEBE06YYA0000S0H",
+        "DEBE06YYA0000SII",
+        "DEBE06YYA0000UnV",
+        "DEBE06YYA0000Ye5"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5811",
+      "receiptSha256": "f2a54aca3ddeeed2afcb27e649470d7fe048fe4568610df2cd190e1ebaf6c6aa",
+      "verifiedEditableIds": [
+        "DEBE06YYA0000P7p"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5818",
+      "receiptSha256": "e439e102d924bafe501140fcded51430611e8ab5f4d89ab01e7c4fea642732eb",
+      "verifiedEditableIds": [
+        "DEBE04YY500008Qo",
+        "DEBE04YY500009N2",
+        "DEBE04YY50002Xuf",
+        "DEBE04YY50003QF8"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5819",
+      "receiptSha256": "a9fb3927533b43da96362ff86371e59ba8d129a8be5fd4a30ce5307f3a74f8e8",
+      "verifiedEditableIds": [
+        "DEBE04YY5000052C",
+        "DEBE04YY500007DI",
+        "DEBE04YY50000AcX",
+        "DEBE04YY50000Axb",
+        "DEBE04YY50000BJE",
+        "DEBE04YY50000FGr",
+        "DEBE04YY50000HmA",
+        "DEBE04YY50000IHW",
+        "DEBE04YY50000Jmm",
+        "DEBE04YY50000PfC",
+        "DEBE04YY50000Qjk",
+        "DEBE04YY50000RuF"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5820",
+      "receiptSha256": "738b07a86bda2e5a31aef8ed50691b3ce7887cc25aa3d73590ae1a965ea92be2",
+      "verifiedEditableIds": [
+        "DEBE04YY500004VK"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5821",
+      "receiptSha256": "d24c223cb30327753479f9d61a05b23f66a071042f145184d8d61a55ea6e8615",
+      "verifiedEditableIds": [
+        "DEBE05AL1Gp0000S",
+        "DEBE05AL1Gv00000",
+        "DEBE05AL1Gv0000C",
+        "DEBE05AL2uT00008",
+        "DEBE05YYQ00003we",
+        "DEBE05YYQ00006DX",
+        "DEBE05YYQ0000CGE",
+        "DEBE05YYQ0000Ehj",
+        "DEBE05YYQ0000HDr",
+        "DEBE05YYQ0000NpX",
+        "DEBE05YYQ0000VLd",
+        "DEBE05YYQ0000Zzv",
+        "DEBE05YYQ0000aWQ",
+        "DEBE05YYQ0000blR",
+        "DEBE05YYQ0000d7z",
+        "DEBE05YYR00003q2",
+        "DEBE05YYR0000GXq",
+        "DEBE05YYR0000JKn",
+        "DEBE05YYR0000NeN",
+        "DEBE05YYR0000Oqe"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003eKy",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5822",
+      "receiptSha256": "bd870066fc448b77bb7f1b07f3a7464c1582156534ba1f0c9b90bf4b829a6dd1",
+      "verifiedEditableIds": [
+        "DEBE00YY1zS000D5",
+        "DEBE00YYfY00008J",
+        "DEBE05AL5Yu00000",
+        "DEBE05YYQ00002jz",
+        "DEBE05YYQ00006ft",
+        "DEBE05YYQ00007mP",
+        "DEBE05YYQ0000Imk",
+        "DEBE05YYQ0000M9t",
+        "DEBE05YYQ0000OqK",
+        "DEBE05YYY00002Rj",
+        "DEBE05YYY00003GO",
+        "DEBE05YYY00003tk",
+        "DEBE05YYY00004zS",
+        "DEBE05YYY00005cy",
+        "DEBE05YYY00009aK",
+        "DEBE05YYY0000BAu",
+        "DEBE05YYY0000DA8",
+        "DEBE05YYY0000DHr",
+        "DEBE05YYY0000G3m",
+        "DEBE05YYY0000Ip0",
+        "DEBE05YYY0000JnJ",
+        "DEBE05YYY0000KDU",
+        "DEBE05YYY0000LCt",
+        "DEBE05YYY0000MPO",
+        "DEBE05YYY0000NAx",
+        "DEBE05YYY0000OLv",
+        "DEBE05YYY0000QsC"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE00YY1xX0007D",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5823",
+      "receiptSha256": "517eeba1bef2d027f7ba5a3741248377cad06fd01d0b62be77232944b8f95f17",
+      "verifiedEditableIds": [
+        "DEBE00YYuz0000FX",
+        "DEBE05AL1b70006F",
+        "DEBE05YYY00001gu",
+        "DEBE05YYY00002na",
+        "DEBE05YYY00005pc",
+        "DEBE05YYY00006Vt",
+        "DEBE05YYY00006pd",
+        "DEBE05YYY00007vz",
+        "DEBE05YYY00008bY",
+        "DEBE05YYY0000Eha",
+        "DEBE05YYY0000GtZ",
+        "DEBE05YYY0000HyI",
+        "DEBE05YYY0000JCd",
+        "DEBE05YYY0000KNS",
+        "DEBE05YYY0000LW6",
+        "DEBE05YYY0000PBw",
+        "DEBE05YYY0000Phu",
+        "DEBE05YYY0000T6r"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5824",
+      "receiptSha256": "7209cea3970107a8c22c5b4894c4ea8515fcb0fa8a42e6f7df2ecf65ab4e94ae",
+      "verifiedEditableIds": [
+        "DEBE05AL10g0000j",
+        "DEBE05AL1b70003u",
+        "DEBE05AL1jY0003e",
+        "DEBE05AL25m00017",
+        "DEBE05AL25m0001c",
+        "DEBE05AL2xZ00000",
+        "DEBE05AL3nS0001o",
+        "DEBE05AL3nS0003H",
+        "DEBE05AL3nS000Ej",
+        "DEBE05AL3nS000I8",
+        "DEBE05AL4y70000J",
+        "DEBE05AL5Qh0004i",
+        "DEBE05AL5Qh0006D",
+        "DEBE05AL5Qh0007x",
+        "DEBE05YYQ000025U",
+        "DEBE05YYQ00006O5",
+        "DEBE05YYQ000074C",
+        "DEBE05YYQ00008Tw",
+        "DEBE05YYQ000094v",
+        "DEBE05YYQ0000E4T",
+        "DEBE05YYQ0000FHL",
+        "DEBE05YYQ0000GTe",
+        "DEBE05YYQ0000LvK",
+        "DEBE05YYQ0000PWV",
+        "DEBE05YYQ0000Uwf",
+        "DEBE05YYQ0000VXf",
+        "DEBE05YYQ0000ZLE",
+        "DEBE05YYQ0000aSZ",
+        "DEBE05YYQ0000ai5",
+        "DEBE05YYQ0000chU",
+        "DEBE05YYY0000Jgi"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5825",
+      "receiptSha256": "5c214538782bb92e8eeb13aee04e59d09a9cdf1f3de7b7d10ca7d39c19ddb3b4",
+      "verifiedEditableIds": [
+        "DEBE05AL1rO00018",
+        "DEBE05AL1rO0001d",
+        "DEBE05YYQ00001vo",
+        "DEBE05YYQ00008uE",
+        "DEBE05YYQ0000AoP",
+        "DEBE05YYQ0000BNk",
+        "DEBE05YYQ0000C1m",
+        "DEBE05YYQ0000CyS",
+        "DEBE05YYQ0000HYW",
+        "DEBE05YYQ0000JNG",
+        "DEBE05YYQ0000MeQ",
+        "DEBE05YYQ0000OWa",
+        "DEBE05YYQ0000Ouz",
+        "DEBE05YYQ0000QJr",
+        "DEBE05YYQ0000QZj",
+        "DEBE05YYQ0000Qlc",
+        "DEBE05YYQ0000Zez",
+        "DEBE05YYQ0000ar8",
+        "DEBE05YYQ0000cTN"
+      ],
+      "officialInfrastructureExcluded": [
+        {
+          "id": "DEBE05YYQ0003g3s",
+          "officialFunctionCodes": [
+            "51009_1610"
+          ]
+        }
+      ],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5826",
+      "receiptSha256": "2c0ce45d97e0115185be797774cb7c5532d76645387a3926b9a5402dba94abb4",
+      "verifiedEditableIds": [
+        "DEBE05YYQ00004HG",
+        "DEBE05YYQ00005Vg",
+        "DEBE12YYJ00026Mj"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5827",
+      "receiptSha256": "6ae0821f7734508196605b3bb6280979465b9bf650517104f2c56461b12f00ad",
+      "verifiedEditableIds": [
+        "DEBE12YYJ0001vJD"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5830",
+      "receiptSha256": "5ac0b398e844079c345f17ff8d37c43a9d7b624f9aa12df2d697e22d3cf44ecd",
+      "verifiedEditableIds": [
+        "DEBE12YYJ0001v7T",
+        "DEBE12YYJ0001zJA",
+        "DEBE12YYJ0002D2X"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_379_5831",
+      "receiptSha256": "8d3cd4c64a48cc10f97e1ea2fdac808c94df4f6acae037ea5781fe0f94b273ff",
+      "verifiedEditableIds": [
+        "DEBE12YYJ0002D4k",
+        "DEBE12YYJ0002Gk2"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5807",
+      "receiptSha256": "2974384a55ee4c23f558a882117e4dc6e0d6cef06d061f0e8d774b955334b53e",
+      "verifiedEditableIds": [
+        "DEBE06YYA0000SKq"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5809",
+      "receiptSha256": "db8970d5b823c98a8d5acb9e707abf7be53f84983a7e986157c33829ce3c38ef",
+      "verifiedEditableIds": [
+        "DEBE06AL1XQ0000n",
+        "DEBE06AL5aW00023",
+        "DEBE06YYA00003pO",
+        "DEBE06YYA00006Gt",
+        "DEBE06YYA0000AXp",
+        "DEBE06YYA0000BNb",
+        "DEBE06YYA0000IXk",
+        "DEBE06YYA0000Isd",
+        "DEBE06YYA0000MWM",
+        "DEBE06YYA0000MWy",
+        "DEBE06YYA0000Mor",
+        "DEBE06YYA0000R4L",
+        "DEBE06YYA0000Uw1",
+        "DEBE06YYA0000VDN"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5810",
+      "receiptSha256": "143e39630351c62f8ab646bf6f46864648240e2e9f65e57ccc84729c74a3c709",
+      "verifiedEditableIds": [
+        "DEBE06AL1QE0001m",
+        "DEBE06ALzl00000P",
+        "DEBE06ALzl00000Y",
+        "DEBE06YYA00001VG",
+        "DEBE06YYA0000359",
+        "DEBE06YYA0000496",
+        "DEBE06YYA00007OE",
+        "DEBE06YYA00008xn",
+        "DEBE06YYA0000D2h",
+        "DEBE06YYA0000IAk",
+        "DEBE06YYA0000L14",
+        "DEBE06YYA0000OMd",
+        "DEBE06YYA0000QYC",
+        "DEBE06YYA0000R2D",
+        "DEBE06YYA0000Rg1",
+        "DEBE06YYA0000SgL",
+        "DEBE06YYA0000XVA"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5811",
+      "receiptSha256": "3c29608892344ba88477d80f7a78b5ceb3a74affbeb139064e10e9c4f46dae60",
+      "verifiedEditableIds": [
+        "DEBE06YYA00003fd",
+        "DEBE06YYA00005Db",
+        "DEBE06YYA00005pG",
+        "DEBE06YYA00005zl",
+        "DEBE06YYA000062u",
+        "DEBE06YYA00008SI",
+        "DEBE06YYA00009Ip",
+        "DEBE06YYA0000BbX",
+        "DEBE06YYA0000Cov",
+        "DEBE06YYA0000DMb",
+        "DEBE06YYA0000DcC",
+        "DEBE06YYA0000Dyv",
+        "DEBE06YYA0000FUm",
+        "DEBE06YYA0000H85",
+        "DEBE06YYA0000Hso",
+        "DEBE06YYA0000IlJ",
+        "DEBE06YYA0000Les",
+        "DEBE06YYA0000SwS"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5812",
+      "receiptSha256": "ad59d512276d15cc8f4637565ae0bc0a8541136a612c21f047e355b4b3d01d91",
+      "verifiedEditableIds": [
+        "DEBE06YYA00006VT",
+        "DEBE06YYA0000C8x",
+        "DEBE06YYA0000Ddz",
+        "DEBE06YYA0000KBQ",
+        "DEBE06YYA0000UVa"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5817",
+      "receiptSha256": "353299e79a3af0d43ecc0fae8f53c3836e499568ad5ad0c9de77bc0922c4f925",
+      "verifiedEditableIds": [
+        "DEBE04YY500039hM",
+        "DEBE04YY50003R0E"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    },
+    {
+      "tile": "LoD2_380_5818",
+      "receiptSha256": "8763a94ad4c1e7e92418dc401fc75430262e46024feb8a3cb0c1abe4be89f2f0",
+      "verifiedEditableIds": [
+        "DEBE04YY50000EBZ"
+      ],
+      "officialInfrastructureExcluded": [],
+      "exportError": null
+    }
+  ]
+}

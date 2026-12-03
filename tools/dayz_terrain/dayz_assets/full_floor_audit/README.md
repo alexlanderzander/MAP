@@ -10,7 +10,7 @@ The pilot fits 17 of 40 sample buildings from 28 frozen tiles. The completed swe
 
 ## P3D-Export für die ersten 171 Kacheln
 
-Der Export bindet 981 ältere Geometriefreigaben aus 99 Kacheln an dieselben 171 Quellprüfsummen. Dabei sind 731 vorhandene Eingänge, drei exakt zusammengeführte Kollisionsmodelle und 247 Aufbereitungen anhand vermessener Dachflächen. Vor dem Export prüft das Skript die amtlichen Funktionscodes im originalen CityGML-Archiv erneut. Die erste Kachel `LoD2_371_5812` lieferte sechs editierbare P3Ds. Zwei als Infrastruktur erfasste Gebäude mit Code `51009_1610` wurden ausgeschlossen. Eine veränderte Kopie einer P3D scheiterte beim erneuten Einlesen. Der Nachweis erfasst die erste Kachel. [Exportbeleg](cohorts/berlin-frozen-171-first-editable-tile.json)
+Der Export bindet 981 ältere Geometriefreigaben aus 99 Kacheln an dieselben 171 Quellprüfsummen. Dabei sind 731 vorhandene Eingänge, drei exakt zusammengeführte Kollisionsmodelle und 247 Aufbereitungen anhand vermessener Dachflächen. Vor dem Export prüft das Skript die amtlichen Funktionscodes im originalen CityGML-Archiv erneut. Der abgeschlossene Export enthält 962 geprüfte P3Ds und 19 amtlich klassifizierte Infrastrukturausschlüsse. Eine veränderte Kopie einer P3D scheiterte beim erneuten Einlesen. [Erste Kachel und Testbeleg](cohorts/berlin-frozen-171-first-editable-tile.json) · [Vollständiger Exportbeleg](cohorts/berlin-frozen-171-complete-editable.json)
 
 ```bash
 root="$PWD/work/berlin-native"
