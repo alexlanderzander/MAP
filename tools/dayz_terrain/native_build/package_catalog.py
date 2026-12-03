@@ -412,13 +412,19 @@ def verify_release(catalog, release, tool):
             "archives_sha256": observed, "native_model_count": models}
 
 
-def pack(catalog, root, private, public, mod, output, tool, *, reuse=None):
-    if (output.name != "@BerlinFull" or private.suffix != ".biprivatekey"
-            or public.suffix != ".bikey" or private.stem != public.stem):
-        raise BuildError("Expected @BerlinFull output and the matching DayZ keypair")
+def checked_signing_keys(private, public):
+    if private.suffix != ".biprivatekey" or public.suffix != ".bikey" or private.stem != public.stem:
+        raise BuildError("Expected the matching DayZ keypair")
     checked_file(private)
+    checked_file(public)
     if os.name == "posix" and stat.S_IMODE(private.stat().st_mode) & 0o077:
         raise BuildError("Signing key can be read outside its owner account")
+
+
+def pack(catalog, root, private, public, mod, output, tool, *, reuse=None):
+    if output.name != "@BerlinFull":
+        raise BuildError("Expected @BerlinFull output")
+    checked_signing_keys(private, public)
     require_new(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="berlin-build-", dir=output.parent) as temp:

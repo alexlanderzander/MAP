@@ -72,6 +72,14 @@ bash "$native/binarize-linux.sh" --city-batch "$BUILD"
 python3 "$native/city_shards.py" "$BUILD/batch.json" "$SHARDS" --dayzmake "$DAYZMAKE"
 ```
 
+Für die Übernahme in die WRP fasst `sign_staged_city_shards.py` das Staging, die Kollisionsprüfung, die Signatur und den PBO-Inhaltsvergleich zusammen. Der erzeugte Ordner enthält die kompilierten Kacheln, signierten Archive, Modellindizes und Prüfberichte.
+
+```bash
+python3 "$native/sign_staged_city_shards.py" "$BUILD/batch.json" "$SIGNED_SHARDS" \
+  --dayzmake "$DAYZMAKE" --verifier "$ODOL_VERIFIER" \
+  --private-key "$PRIVATE_KEY" --public-key "$PUBLIC_KEY"
+```
+
 Der erste gemeinsame Compilerlauf verarbeitete acht Kacheln mit 854 Modellen, 500 Roadway-Ebenen und drei exakten Kollisions-LODs pro Modell. Der Rücklesetest bestätigte die Kollisionsflächen. Die acht PBOs wurden lokal signiert und anhand von 862 nativen Dateien einschließlich Konfigurationen verifiziert. [Compiler- und Paketprüfsummen](proofs/berlin-first-eight-native-shards.json)
 
 Für `lod2_389_5818` am Potsdamer Platz wurden zwei vorhandene native ODOL-v56-Modelle und ihre binäre Konfiguration als einzelnes PBO mit einem lokalen Testschlüssel signiert. Präfix, Signatur und alle drei Dateiinhalte wurden gegen den Index geprüft. Der PBO-SHA-256 lautet `c3ba7b69b7c1511d80ff8ef520066dc420c53f740ed3cdc95bd697cc835640ec`. Der Versuch deckt Verpackung und Prüfkette ab. Die vollständige Kachel benötigt den nativen Compilerlauf für ihre übrigen Modelle und die zugehörige WRP. Danach folgen die DayZ-Prüfung mit CE und Navigation und der Windows-Spieltest.
