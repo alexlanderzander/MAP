@@ -1,0 +1,36 @@
+{
+  "boundsUtm": [
+    368000.0,
+    5796000.0,
+    417152.0,
+    5845152.0
+  ],
+  "format": "berlin-street-source-seal-1",
+  "horizontalCrs": "EPSG:25833",
+  "scope": "downloaded street survey inputs across the full 1:1 DayZ world frame",
+  "sourceCounts": {
+    "road_carriageways": {
+      "features": 63175,
+      "license": "https://www.govdata.de/dl-de/zero-2-0",
+      "pages": 22,
+      "receiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung:cm_fahrbahn&srsName=EPSG:25833&outputFormat=application/json&bbox=368000,5796000,417152,5845152,urn:ogc:def:crs:EPSG::25833"
+    },
+    "road_cycleways": {
+      "features": 27433,
+      "license": "https://www.govdata.de/dl-de/zero-2-0",
+      "pages": 10,
+      "receiptSha256": "896517e962b3a2d7b52e95b6484281d34a3100c4c8b0388b33be4496029a6501",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung:ch_radweg&srsName=EPSG:25833&outputFormat=application/json&bbox=368000,5796000,417152,5845152,urn:ogc:def:crs:EPSG::25833"
+    },
+    "road_sidewalks": {
+      "features": 713598,
+      "license": "https://www.govdata.de/dl-de/zero-2-0",
+      "pages": 238,
+      "receiptSha256": "a2cf88f7895565ee0d05eac14925abadcf5f25c082e4bae4d3faefbac2295988",
+      "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung:cl_gehweg&srsName=EPSG:25833&outputFormat=application/json&bbox=368000,5796000,417152,5845152,urn:ogc:def:crs:EPSG::25833"
+    }
+  },
+  "totalFeatures": 804206,
+  "verificationLogSha256": "856c3ec9d2284584bfeacdb7c4f9385b36c35426e23bf5efeea6046cbfe76074"
+}

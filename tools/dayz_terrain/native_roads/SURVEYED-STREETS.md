@@ -2,7 +2,7 @@
 
 Die Straßenbefahrung 2014/2015 liefert amtlich erfasste Umrisse von Fahrbahnen, Radwegen und Gehwegen. Diese Polygone ergänzen die Achsen aus dem Detailnetz. Das historische Aufnahmedatum bleibt bei der Auswertung sichtbar. Spätere Änderungen müssen mit der aktuellen Achse und neueren Luftbildern abgeglichen werden. [Geoportal Berlin · Straßenbefahrung](https://daten.berlin.de/datensaetze/strassenbefahrung-2014-wfs-a6b235f6)
 
-Der Rust-Import lädt die drei Ebenen als `road_carriageways`, `road_cycleways` und `road_sidewalks` mit EPSG:25833, Quellen-URL, Lizenz und Prüfsumme jeder Seite. Die stadtweite WFS-Zählung meldete 63.175 Fahrbahnen, 27.433 Radwege und 713.598 Gehwege. Die erste modellierte Fläche deckt einen zusammenhängenden Ausschnitt um die Potsdamer Brücke ab.
+Der Rust-Import lädt die drei Ebenen als `road_carriageways`, `road_cycleways` und `road_sidewalks` mit EPSG:25833, Quellen-URL, Lizenz und Prüfsumme jeder Seite. Die geprüften Daten über den gesamten Kartenrahmen enthalten 63.175 Fahrbahn-, 27.433 Radweg- und 713.598 Gehwegobjekte aus 270 WFS-Seiten. Die erste modellierte Fläche deckt einen zusammenhängenden Ausschnitt um die Potsdamer Brücke ab. [Prüfsummen der stadtweiten Quelldaten](proofs/berlin-street-source-seal.json)
 
 ```bash
 riffy-berlin-city fetch /data/streets --only road_carriageways --only road_cycleways --only road_sidewalks --bounds 388850 5818350 389550 5818800
