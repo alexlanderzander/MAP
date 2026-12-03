@@ -7,7 +7,7 @@ import unittest
 import shapely
 from shapely.geometry import MultiPolygon, Point, Polygon, box
 
-from prepare_surface import FRAME, GRID, ORIGIN, clipped_tiles, digest, stage_for
+from prepare_surface import FRAME, GRID, ORIGIN, clipped_tiles, digest, reviewed_fixture_stage, stage_for
 
 
 def world(x, z):
@@ -78,6 +78,19 @@ class PrepareWaterTest(unittest.TestCase):
             path.write_text(path.read_text() + "\n")
             with self.assertRaisesRegex(ValueError, "differs from"):
                 stage_for(index, outline, path, "6306415")
+
+    def test_scoped_fixture_pins_the_water_input_and_reach_identity(self):
+        fixture_path = Path(__file__).resolve().parents[3] / "DataSources/potsdamer-landwehrkanal-fixture.json"
+        fixture = json.loads(fixture_path.read_text())
+        sources = {key: fixture["sourceSha256"][key] for key in ("activationIndex", "hydrology")}
+        outline = {"officialId": fixture["officialId"], "overlappingOsmBodyIds": ["16093960"]}
+        stage = reviewed_fixture_stage(fixture_path, outline, sources)
+        self.assertEqual(stage["stageM"], 32.03)
+        self.assertEqual(stage["dayzBounds"], [21110, 22510, 21420, 22660])
+        with self.assertRaisesRegex(ValueError, "different activation index or shoreline"):
+            reviewed_fixture_stage(fixture_path, outline, {**sources, "hydrology": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            reviewed_fixture_stage(fixture_path, {**outline, "overlappingOsmBodyIds": ["6529251"]}, sources)
 
 
 if __name__ == "__main__":

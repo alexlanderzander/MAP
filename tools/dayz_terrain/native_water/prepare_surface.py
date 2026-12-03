@@ -90,6 +90,19 @@ def stage_for(index, outline, gauges, gauge_body):
             "status": outline["status"]}
 
 
+def reviewed_fixture_stage(path, outline, sources):
+    fixture = json.loads(path.read_text(encoding="utf-8"))
+    if (fixture["format"] != "berlin-water-source-fixture-1" or fixture["world"] != "berlinfull"
+            or fixture["verticalDatum"] != "m NHN" or fixture["officialId"] != outline["officialId"]
+            or fixture["osmBodyId"] not in outline["overlappingOsmBodyIds"]):
+        raise ValueError("Reviewed fixture does not match the official shoreline and OSM reach")
+    if any(fixture["sourceSha256"][name] != sha for name, sha in sources.items()):
+        raise ValueError("Reviewed fixture uses a different activation index or shoreline")
+    return {"source": "reviewed_historical_gauge_fixture", "fixtureSha256": digest(path),
+            "osmBodyId": fixture["osmBodyId"], "dayzBounds": fixture["dayzBounds"],
+            "stageM": fixture["stageM"], "station": fixture["station"]}
+
+
 def polygons(geometry):
     if geometry.is_empty:
         return
@@ -215,7 +228,11 @@ def prepare(options):
     if index["world"] != "berlinfull" or index["crs"] != CRS:
         raise ValueError("The activation index does not use BerlinFull's projected frame")
     outline = named(index["officialWetOutlines"], "officialId", options.official_id)
-    stage = stage_for(index, outline, options.gauges, options.gauge_body)
+    sources = {"hydrology": digest(options.source), "activationIndex": digest(options.activation)}
+    if options.reviewed_fixture:
+        stage = reviewed_fixture_stage(options.reviewed_fixture, outline, sources)
+    else:
+        stage = stage_for(index, outline, options.gauges, options.gauge_body)
     level = stage["stageM"]
     if not math.isfinite(level):
         raise ValueError("Invalid water level")
@@ -238,8 +255,7 @@ def prepare(options):
         "version": 1, "world": "berlinfull", "crs": "EPSG:25833", "verticalDatum": "m NHN",
         "originUtm": list(ORIGIN), "dayzBounds": options.bounds, "reachName": options.name,
         "authoritativeOutline": outline, "stage": stage, "tileWidthMeters": size,
-        "sourceSha256": {"hydrology": digest(options.source), "activationIndex": digest(options.activation),
-                         "bathymetry": digest(options.bathymetry)},
+        "sourceSha256": {**sources, "bathymetry": digest(options.bathymetry)},
         "sourcePolygonCount": len(list(polygons(shore))),
         "sourceDryHoleCount": sum(len(part.interiors) for part in polygons(shore)),
         "stockPondWindowsGate": "not_validated_by_this_export", "nativeStatus": "source_fixture_only",
@@ -282,14 +298,19 @@ def prepare(options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("source", "activation", "gauges", "bathymetry", "out"):
+    for name in ("source", "activation", "bathymetry", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--official-id", required=True)
-    parser.add_argument("--gauge-body")
+    parser.add_argument("--gauges", type=Path)
+    method = parser.add_mutually_exclusive_group()
+    method.add_argument("--gauge-body")
+    method.add_argument("--reviewed-fixture", type=Path, help="use a vetted standalone source fixture")
     parser.add_argument("--name", required=True)
     parser.add_argument("--bounds", type=float, nargs=4, required=True, metavar=("XMIN", "ZMIN", "XMAX", "ZMAX"))
     parser.add_argument("--tile-m", type=int, default=TILE_SIZE)
     args = parser.parse_args()
+    if args.gauge_body and not args.gauges:
+        parser.error("--gauge-body requires --gauges")
     try:
         prepare(args)
     except (ValueError, KeyError, OSError, sqlite3.Error, subprocess.SubprocessError) as error:

@@ -40,3 +40,25 @@ Die separate Abfrage am Wannsee-Prüfpunkt findet das amtliche Tiefenband `morph
 Die lokale DayZ-Datei `dz\water\ponds\lake_50x50.p3d` hat die vier nativen LODs Resolution, Geometry, Memory und Roadway. Geometry ist ohne Kollisionsflächen und trägt die Klasse `pond`. Roadway verwendet `water_ext.paa`. Die Ansicht referenziert die DayZ-Normalmap und `water_lake.rvmat`. Die erzeugten MLOD-Dateien übernehmen dieses Muster und werden nach dem Schreiben erneut eingelesen. Die Native-LOD-Prüfung nach der späteren Binarisierung muss zeigen, welche Wasserbereiche die Engine tatsächlich anhand ihrer Flächen erkennt.
 
 Die erste Windows-Abnahme bleibt der separate fest eingebaute Stock-Teich. Danach kann ein eigener Prüfbuild die neuen Quellen binarisieren und die sichtbare Oberfläche, das Schwimmen, das trockene Loch innerhalb des Modellrechtecks und beide Seiten der Kachelfugen messen. [Wannsee-Prüfbau](STATIC-POND.md)
+
+## Landwehrkanal an der Potsdamer Brücke
+
+Für den Abschnitt an der Potsdamer Brücke liegt der Modellwasserspiegel auf **32,03 m NHN**. Das Land Berlin gibt für den Pegel Zoo (5866301, Kanalkilometer 1,90) dieses Mittelwasser für den Zeitraum vom 1. November 2010 bis zum 31. Oktober 2020 an. In derselben Stauhaltung liegen das Oberwasser der Unterschleuse (OP, 586620) und das Unterwasser der Oberschleuse (UP, 586610). Die gespeicherten WSV-Kennwerte dieser beiden Pegel ergeben durch Addition von Mittelwasser und Pegelnullpunkt 32,018 m beziehungsweise 32,031 m NHN. Auf den Außenseiten der Schleusen ergeben sich dagegen 30,738 m und 32,331 m NHN. Diese Pegel begrenzen die Übertragung des Zoo-Mittelwerts auf die Stauhaltung. [Berliner Mittelwasserwerte](https://wasserportal.berlin.de/download/Berlin_Hauptwerte_Wasserstaende.pdf#page=1) · [Unterschleuse OP](https://pegelonline.wsv.de/gast/stammdaten?pegelnr=586620) · [Oberschleuse UP](https://pegelonline.wsv.de/gast/stammdaten?pegelnr=586610) · [Schleusenregister](https://www.elwis.de/DE/dynamisch/Schleuseninformationen/anzeigen?schleusenid=267%2C268)
+
+Der eigene Prüfbereich umfasst DayZ X 21110–21420 / Z 22510–22660. Der Schnitt mit dem amtlichen Umriss `e_gew_gewaesser_fl.140` beträgt 7.136,565 m² und umfasst 882,848 m² des vermessenen Brückengrundrisses. Der lokale OSM-Kanalabschnitt 16093960 überschneidet 6.902,195 m² der amtlichen Fläche und dient zur Zuordnung der Stauhaltung. Die Ufer im Prüfmodell folgen vollständig der amtlichen Kontur. Die nächstgelegene Fläche aus dem Berliner Schleusenlayer liegt rund zwei Kilometer vom Fenster entfernt. [Berliner Gewässerverzeichnis](https://daten.berlin.de/datensaetze/gewasserverzeichnis-wfs-353f1716) · [Quellplan und Prüfsummen](../../../DataSources/potsdamer-landwehrkanal-fixture.json)
+
+```bash
+water=tools/dayz_terrain/native_water
+inputs=/pfad/zum/survival-input
+python3 "$water/prepare_surface.py" \
+  --source "$inputs/city-water-hydrology-with-gauges/berlin-official-hydrology-epsg25833.geojson" \
+  --activation "$inputs/city-water-activation/water-activation-index.json" \
+  --reviewed-fixture DataSources/potsdamer-landwehrkanal-fixture.json \
+  --bathymetry "$inputs/berlin-bathymetry-epsg25833.gpkg" \
+  --official-id e_gew_gewaesser_fl.140 --name landwehr_potsdamer \
+  --bounds 21110 22510 21420 22660 --out /data/potsdamer-water
+```
+
+Der Geometrieexport erstellt sieben MLOD-Quellmodelle mit 105 Dreiecken. Sieben gemeinsame Wasserkanten stimmen punktgenau überein. Das native Raster verändert 0,620 m² innerhalb des 7,8125-mm-Prüfstreifens am Ufer. Im vorhandenen Berliner Tiefenband-Datensatz beträgt die gemessene Deckung im Ausschnitt 0 m². Der Prüfstand enthält die Oberfläche mit ihrem Mittelwasser und belässt den vorhandenen Gewässergrund.
+
+Der Quellplan gilt ausschließlich für diesen Bereich. Der stadtweite Index führt den gesamten Landwehrkanal weiterhin als Gewässer mit mehreren Pegelständen. Die vorbereitete Wasserfläche wird erst nach der Windows-Abnahme des Wannsee-Teichs in einen eigenen DayZ-Prüfbau übernommen.

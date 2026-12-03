@@ -1,0 +1,35 @@
+{
+  "format": "berlin-water-source-fixture-1",
+  "world": "berlinfull",
+  "verticalDatum": "m NHN",
+  "station": "Zoo 5866301",
+  "stageM": 32.03,
+  "period": ["2010-11-01", "2020-10-31"],
+  "officialId": "e_gew_gewaesser_fl.140",
+  "osmBodyId": "16093960",
+  "dayzBounds": [21110, 22510, 21420, 22660],
+  "utmBounds": [389110, 5818510, 389420, 5818660],
+  "shoreSource": "https://daten.berlin.de/datensaetze/gewasserverzeichnis-wfs-353f1716",
+  "bridgeSurvey": "potsdamer-bridge-survey.json",
+  "sourceSha256": {
+    "activationIndex": "1e45ac23205d084152d702129ea2d84d6c3b9a2235911bee89d73a6d4ee8ad3c",
+    "hydrology": "b7c67257698ebf66a1224b825b4045dbcbe2156929cb718237aa4d54a48dffcc",
+    "bridgeSurvey": "14c1ed28fda66b0152e1262ce0f5b397b912502251f44fdc4e7544c147993671",
+    "osmWaterAreas": "8107a830dcbdfba036656d3fc6c826e7063da1a0a240a28cb72f6e47e4c95da6",
+    "berlinPegelPdf": "5e55c8b120ae59914d8bc91f42417a1a587feb0ae488e6c5fb3d36101fa7a6e1",
+    "wsvHistoricMeanStage": "3d8442c722cb2ea86e402ae17135ce26b103332a22ef1bb0325a20f405eeb",
+    "officialLocks": "5476a173620a6bc8685b1c474c72bb1afe0ea41419278c0649da4f61a8417350"
+  },
+  "observedOverlapM2": {
+    "bridgeFootprintWithWater": 882.848,
+    "osmBodyWithWater": 6902.195,
+    "officialWetSurface": 7136.565
+  },
+  "references": [
+    {"station": "Zoo 5866301", "stageM": 32.03, "side": "inside_pool", "url": "https://wasserportal.berlin.de/download/Berlin_Hauptwerte_Wasserstaende.pdf#page=1"},
+    {"station": "Berlin-Unterschleuse OP 586620", "stageM": 32.018, "side": "inside_pool", "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=586620"},
+    {"station": "Berlin-Oberschleuse UP 586610", "stageM": 32.031, "side": "inside_pool", "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=586610"},
+    {"station": "Berlin-Unterschleuse UP 586630", "stageM": 30.738, "side": "outside_pool", "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=586630"},
+    {"station": "Berlin-Oberschleuse OP 586600", "stageM": 32.331, "side": "outside_pool", "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=586600"}
+  ]
+}
