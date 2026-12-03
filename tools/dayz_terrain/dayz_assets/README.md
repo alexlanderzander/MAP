@@ -86,6 +86,8 @@ python3 tools/dayz_terrain/dayz_assets/extract_city.py \
 
 Der Export arbeitet in stabiler Kachelreihenfolge und beendet den Lauf am ersten fehlenden oder beschädigten Archiv. `nextTile` im Manifest nennt die Fortsetzungsstelle. Die Quell-ZIPs bleiben beim lokalen Lauf unverändert. Ein Batch lässt jeweils einen laufenden Export zu. Bei geänderten Eingaben oder Werkzeugversionen braucht der nächste Lauf ein neues Ausgabeverzeichnis.
 
+Für die vollständige Quellenprüfung führe denselben Aufruf ohne `--max-tiles` fort. Am Ende stimmen `completedTiles` und `expectedTiles` überein. `sourceIssues` nennt die Eingabegeometrien, die geprüft oder über ALKIS ergänzt werden müssen.
+
 | Dateiname | Inhalt |
 |---|---|
 | `manifest.json` | Kachelliste, Quell-Hash und Abdeckung. Fehlende Archive, nicht exportierbare Gebäude und der Fortschritt werden erfasst. |
@@ -105,3 +107,16 @@ Im georeferenzierten Terrain müssen Eingänge und Erdgeschoss gegen die tatsäc
 Für die Potsdamer Probe wurden aus dem amtlichen Archiv 37 Gebäude im oben gezeigten Bereich exportiert. Zehn erhielten eine geplante Öffnung, Kollisionswände und eine Roadway-Fläche mit insgesamt 265 Lootpositionen. Das Gebäude `DEBE01YYK0002lsg` wurde in Blender als editierbares P3D mit neun Roadway-Dreiecken sowie Geometry-, View- und Fire-LODs exportiert und wieder eingelesen. Beim Abgleich am Eingang lag der Geländestand dort rund 1,13 m über dem vorgesehenen Boden. Der Kandidat `DEBE01YYK0002l26` weist an den geprüften Eingangspunkten einen Höhenunterschied zwischen −0,022 und +0,001 m auf. Im Spiel stehen Bodenauflage, Durchgang sowie Loot und KI-Wegfindung zur Prüfung an.
 
 Mit dem exakten Gelände und den Eingangsräumen wurden im selben Ausschnitt **20 von 37** amtlichen Gebäudegeometrien als Innenraumkandidaten ausgegeben. Davon entfallen elf auf das volle Erdgeschoss und neun auf einen lokalen Eingangsraum. Es gibt 311 geprüfte Quellpositionen für Loot. Bei 14 Gebäuden ist die Grundfläche für diese Fußgängeröffnung zu klein, bei einem ist die vorhandene Fassade 1,625 m hoch und zwei benötigen eine Aufteilung der Kollisionskörper. Unter den 22 von Größe und Höhe grundsätzlich geeigneten Gebäuden liegen somit 20 Innenraumvorschläge vor.
+
+## Gebäudekandidaten pro Bezirk prüfen
+
+`report_city_districts.py` liest aus den verifizierten Geometrie-Batches jeweils eine Kachel. Es ordnet jeden Grundriss dem ALKIS-Bezirk mit der größten Überdeckung zu. Der Bericht weist alle zwölf Bezirke, den bearbeiteten Kartenumfang, Grundrissquellen, X/Z-Abweichungen gegenüber den amtlichen Grundrissankern und den Anteil geplanter Innenräume aus. Kandidaten an Bezirksgrenzen werden einmal gezählt. Aufteilung, Treppen und fehlende Zugänge bleiben offene Innenraumfälle.
+
+```bash
+python3 tools/dayz_terrain/dayz_assets/report_city_districts.py \
+  --batch GeneratedBerlin/CityBuildings \
+  --districts GeneratedBerlin/NativeCoverage/boundaries/berlin-districts-epsg25833.geojson \
+  --out GeneratedBerlin/CityDistrictCandidates.json
+```
+
+In der Potsdamer Probe ordnet der Bericht alle 37 Gebäude dem Bezirk Mitte zu. Die 20 Innenraumkandidaten und 311 geplanten Lootpositionen stimmen mit dem Kachelmanifest überein. Der Bericht führt verbleibende Platzhalter, native Modellüberschneidungen, betretbare Innenräume und Windows-Sichtprüfung als eigene Abnahmepunkte.

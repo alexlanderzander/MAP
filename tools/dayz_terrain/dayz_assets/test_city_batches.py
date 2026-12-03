@@ -89,6 +89,22 @@ class TileBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "existing batch plan differs"):
             self.run_batch(resume=True, audit_only=False)
 
+    def test_pinned_atom_catalog_resumes_completed_tiles(self):
+        self.write_zip(SECOND, structure("DEBE0002", 5819500))
+        feed = self.base / "source.atom"
+        urls = [
+            f'<link href="https://gdi.berlin.de/data/a_lod2/atom/{tile}.zip"/>'
+            for tile in (SECOND, FIRST)
+        ]
+        feed.write_text('<feed xmlns="http://www.w3.org/2005/Atom">' + "".join(urls) + "</feed>")
+        status, first = self.run_batch(tile=[], feed=feed, max_tiles=1)
+        self.assertEqual(status, 0)
+        self.assertEqual((first["completedTiles"], first["nextTile"]), (1, SECOND))
+        status, resumed = self.run_batch(tile=[], feed=feed, resume=True)
+        self.assertEqual(status, 0)
+        self.assertEqual(resumed["completedTiles"], 2)
+        self.assertTrue(resumed["sourceComplete"])
+
     def test_resume_rejects_changed_source_or_output(self):
         status, _ = self.run_batch(max_tiles=1)
         self.assertEqual(status, 0)

@@ -119,7 +119,8 @@ def restore_tile(folder, requested, archive, identities, audit):
         raise ValueError(f"{folder}: expected a real completed tile directory")
     state = json.loads((folder / "tile-state.json").read_text(encoding="utf-8"))
     record = state["tile"]
-    if (record["tile"], record["sourceUrl"], tuple(record["bounds"])) != requested:
+    tile, url, bounds = requested
+    if (record["tile"], record["sourceUrl"], tuple(record["bounds"])) != (tile, url, tuple(bounds)):
         raise ValueError(f"{folder}: existing tile belongs to a different plan entry")
     if sha256(archive) != record["sourceSha256"]:
         raise ValueError(f"{archive}: source changed after export; start a new batch")
