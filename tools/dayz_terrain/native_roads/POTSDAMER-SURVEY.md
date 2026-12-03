@@ -17,4 +17,16 @@ python -B -m unittest discover -s tools/dayz_terrain/native_roads -p test_potsda
 
 Der optionale Befehl `capture /tmp/potsdamer-survey-snapshot.json` liest die Geoportal-Dienste erneut. Prüfe neue Messstände und ihre Prüfsummen vor dem Ersetzen des vorhandenen Schnappschusses.
 
-Der Runtime-Ursprung liegt in DayZ bei `21255.784 37.230 22573.264`. Verwende nach Binarize das neue Modell `riffy\berlinfull\models\bridge\berlin_potsdamer_survey.p3d` aus dem erzeugten Brückenpaket. Ersetze in der Testmission den früheren Potsdamer-Pilot durch die neue Platzierungsdatei. Prüfe dabei die Platzierung am Ursprung, das Vorzeichen der Roadway-Normalen im ODOL, beide Fahrbahnen, die sechs äußeren Deckproben und die Übergänge zu den Ufern. Verwende für die Windows-Prüfung dasselbe signierte Paket und dieselbe Mission.
+## Natives Modell und Testmission
+
+Lege das Quellmodell im isolierten Binarize-Projekt unter `project/riffy/berlinfull/models/bridge/berlin_potsdamer_survey.p3d` ab. Verwende den üblichen vorbereiteten Proton-Präfix, ein leeres `output` und `inputs.sha256` für Quellmodell und Binarize. Führe diesen einzelnen Modellbau getrennt vom Start von DayZ aus.
+
+```bash
+bash tools/dayz_terrain/native_build/binarize-linux.sh --bridge /path/to/build berlin_potsdamer_survey.p3d
+verify_survey_odol /tmp/potsdamer-survey/bridge/models/berlin_potsdamer_survey.p3d \
+  /path/to/build/output/berlin_potsdamer_survey.p3d /tmp/potsdamer-survey/survey-profile.json
+```
+
+Bei einem Startproblem vor Wine kann der isolierte Präfix mit `RIFFY_PROTON_HOST=1` direkt über Proton gestartet werden. Der Rust-Prüfer liest das ODOL und kontrolliert die Kollisions-LODs, die 78 aufwärts orientierten Betonflächen und alle 16 Höhenproben.
+
+Der Runtime-Ursprung liegt in DayZ bei `21255.784 37.230 22573.264`. Lege das native ODOL unter `models/bridge/berlin_potsdamer_survey.p3d` im signierten Paket mit dem Präfix `riffy\berlinfull` ab. Referenziere das erzeugte Brückenpaket bei `package-native.py` mit `--extra-bridge`. Verwende die aktuelle `BerlinEnvironmentObjects.c` beim Zusammenstellen der Testmission und ersetze ihre Datei `berlin_potsdamer_original_bridge.json` durch `bridge-runtime-placements.json`. Prüfe beide Fahrbahnen, die sechs äußeren Deckproben, die Uferanschlüsse und die Kollision unter dem Deck. Verwende für die Windows-Prüfung dasselbe signierte Paket und dieselbe Mission.
