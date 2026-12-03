@@ -1,0 +1,87 @@
+{
+  "format": "riffy-berlin-monbijou-continuation-proof-1",
+  "scope": "One unplaced source strip. No WRP read or write, terrain opening, native tooling, signing or game execution.",
+  "contributingMeshIdentities": {
+    "donor": "berlin_water_spree_monbijou_0253_0240",
+    "partner": "berlin_water_spree_monbijou_0253_0241",
+    "neighborMeshSha256": "41596b0304c91634eb1ae99cdfc6b5168209e434505916e66c664b1b6628dbc1",
+    "knownEastBoundaryCandidates": [
+      {
+        "id": "berlin_water_spree_monbijou_0253_0240",
+        "sharedBoundaryM": 39.6640625
+      },
+      {
+        "id": "berlin_water_spree_monbijou_0253_0241",
+        "sharedBoundaryM": 39.6640625
+      }
+    ],
+    "knownWestBoundaryCandidates": [
+      {
+        "id": "berlin_water_spree_monbijou_0253_0240",
+        "sharedBoundaryM": 40.4609375
+      }
+    ]
+  },
+  "oldEastBoundary": {
+    "x": 23136.0,
+    "matchedLengthM": 39.6640625,
+    "matchedSegments": 7
+  },
+  "eastCorridor": {
+    "spanM": 12.0,
+    "bedAreaM2": 475.9398515280336,
+    "modeledCoreAreaM2": 111.88591128587723,
+    "distanceToChartedBridgeM": 42.56353157449456,
+    "proposedNativeGridCells": [
+      [
+        1928,
+        2025
+      ],
+      [
+        1928,
+        2026
+      ],
+      [
+        1928,
+        2027
+      ],
+      [
+        1928,
+        2028
+      ],
+      [
+        1928,
+        2029
+      ]
+    ],
+    "openEastTerminalX": 23148.0,
+    "openEastTerminalM": 39.6592460880056
+  },
+  "westLimit": {
+    "openWestTerminalX": 23085.0,
+    "openWestTerminalM": 40.4609375,
+    "nextAlignedGridBoundaryX": 23076.0,
+    "minimumWestSpanM": 9.0,
+    "knownOfficialNeighborLengthBeyondWindowM": 0.0,
+    "meaning": "The manifest stops inside the donor tile. The 9 m figure is terrain alignment only. Exact continuation requires the official shoreline beyond the old reach window."
+  },
+  "readback": {
+    "modeledTriangleCount": 14,
+    "minimumTriangleAreaM2": 3.1640625,
+    "exact2DBoundary": true,
+    "outsideOfficialFootprintM2": 0.0,
+    "authoredSeamMaxHeightErrorM": 0.0,
+    "authoredSeamExactEdges": 7,
+    "sharedVertexFloat32OwnerSplitCount": 0,
+    "originalDryTerrainInProposedCellMaskM2": 244.0601484719664,
+    "depthRangeMRelativeToStage": [
+      0.0,
+      2.0
+    ]
+  },
+  "sourcePath": "DataSources/monbijou-east-bed-continuation.json",
+  "sourceSha256": "7cb2e6467c9b42ccb8ed5a6832fa61e23b11a0add0eb7c809392ed290b262a53",
+  "chartSubsetSha256": "54eefa40657ec06ada5132bbd8431d55e5493f7c95d1707fb2b6c77b8d49a468",
+  "repeatByteIdentical": true,
+  "unitTestsPassed": 13
+}

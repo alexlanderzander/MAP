@@ -1,0 +1,206 @@
+{
+  "format": "riffy-berlin-monbijou-east-continuation-1",
+  "scope": "One modeled strip of river bed. The new east end and the initial west end remain held for a further continuation. No terrain cuts or engine installation.",
+  "sourceOpeningSha256": "1c9dc164a77dec87d489f2d1ad2e035d07701eb91991461e948366e67809aca4",
+  "sourceChartSubsetSha256": "54eefa40657ec06ada5132bbd8431d55e5493f7c95d1707fb2b6c77b8d49a468",
+  "sourceSurfaceManifestSha256": "87361bc91e2dfd1421d6ca1dd981d20ce8a814cc04888227fd20ce6dd017cb4a",
+  "neighborMeshSha256": "41596b0304c91634eb1ae99cdfc6b5168209e434505916e66c664b1b6628dbc1",
+  "chartSourceAttribution": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes, IENC Spree-Oder-Wasserstraße, 2025-09-01. The depth area and chart axis were projected and clipped for DayZ modeling.",
+  "donorTile": "berlin_water_spree_monbijou_0253_0240",
+  "neighborTile": "berlin_water_spree_monbijou_0253_0241",
+  "stageMNHN": 30.791,
+  "widthAlongDayzXMeter": 12.0,
+  "stripAreaM2": 475.9398515280336,
+  "chartCoreAreaM2": 111.88591128587723,
+  "distanceToChartedBridgeM": 42.56353157449456,
+  "oldSeamAtDayzX": 23136.0,
+  "oldSeamMatchedLengthM": 39.6640625,
+  "oldSeamSegmentsPreserved": 7,
+  "oldSeamMaxHeightErrorM": 0.0,
+  "nextEastSeamAtDayzX": 23148.0,
+  "nextEastSeamLengthM": 39.6592460880056,
+  "eastPartnerInventory": [
+    {
+      "id": "berlin_water_spree_monbijou_0253_0240",
+      "sharedBoundaryM": 39.6640625
+    },
+    {
+      "id": "berlin_water_spree_monbijou_0253_0241",
+      "sharedBoundaryM": 39.6640625
+    }
+  ],
+  "westPartnerInventory": [
+    {
+      "id": "berlin_water_spree_monbijou_0253_0240",
+      "sharedBoundaryM": 40.4609375
+    }
+  ],
+  "westUnmatchedLengthM": 40.4609375,
+  "westMinimumNextAlignedStripWidthM": 9.0,
+  "candidateRasterCells": [
+    [
+      1928,
+      2025
+    ],
+    [
+      1928,
+      2026
+    ],
+    [
+      1928,
+      2027
+    ],
+    [
+      1928,
+      2028
+    ],
+    [
+      1928,
+      2029
+    ]
+  ],
+  "verticesEnhn": [
+    [
+      391136.0,
+      30.791,
+      5820308.86328125
+    ],
+    [
+      391136.0,
+      30.305308913477635,
+      5820312.0
+    ],
+    [
+      391136.0,
+      28.791,
+      5820321.7797989175
+    ],
+    [
+      391136.0,
+      28.791,
+      5820324.0
+    ],
+    [
+      391136.0,
+      28.791,
+      5820331.103624858
+    ],
+    [
+      391136.0,
+      29.353035598987468,
+      5820336.0
+    ],
+    [
+      391136.0,
+      30.73046828994802,
+      5820348.0
+    ],
+    [
+      391136.0,
+      30.791,
+      5820348.52734375
+    ],
+    [
+      391142.0,
+      28.812203360869162,
+      5820320.155848978
+    ],
+    [
+      391142.0,
+      28.791000000026038,
+      5820329.479674919
+    ],
+    [
+      391148.0,
+      30.791,
+      5820306.164663739
+    ],
+    [
+      391148.0,
+      28.791,
+      5820318.531899038
+    ],
+    [
+      391148.0,
+      28.791,
+      5820327.855724978
+    ],
+    [
+      391148.0,
+      30.791,
+      5820345.823909827
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      10,
+      1
+    ],
+    [
+      1,
+      8,
+      2
+    ],
+    [
+      1,
+      10,
+      11
+    ],
+    [
+      1,
+      11,
+      8
+    ],
+    [
+      2,
+      8,
+      3
+    ],
+    [
+      3,
+      8,
+      9
+    ],
+    [
+      3,
+      9,
+      4
+    ],
+    [
+      4,
+      9,
+      5
+    ],
+    [
+      5,
+      9,
+      13
+    ],
+    [
+      5,
+      13,
+      6
+    ],
+    [
+      6,
+      13,
+      7
+    ],
+    [
+      8,
+      11,
+      12
+    ],
+    [
+      8,
+      12,
+      9
+    ],
+    [
+      9,
+      12,
+      13
+    ]
+  ]
+}
