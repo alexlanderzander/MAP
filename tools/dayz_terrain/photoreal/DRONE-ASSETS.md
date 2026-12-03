@@ -62,3 +62,7 @@ python tools/dayz_terrain/photoreal/check_drone_camera_positions.py \
 ```
 
 Die Prüfung verwendet `exiv2`, NumPy, PyCOLMAP und pyproj. Stimmen die Prüfsummen der Originale mit der Quellenliste überein, liest sie die Bildpositionen aus den Dateien. Die optionalen Dachmerkmale müssen aus demselben lokalen Koordinatensystem stammen wie das ausgerichtete Modell. In dieser Probe blieben die Videokameras beim kombinierten Abgleich fixiert, wodurch beide lokalen Koordinatensysteme übereinstimmen.
+
+## Texturprobe auf einer einzelnen Dachfläche
+
+Eine der amtlich erfassten Dachflächen wurde mit zwei vorhandenen Schrägfotos abgeglichen. In einem dritten Kontrollfoto lagen die vorhergesagten Dachfenster 2,88 bis 4,07 Pixel neben ihren Bildmerkmalen. Am First waren es 11,08 Pixel. Die gemessenen Abweichungen zur amtlichen Dachkontur erreichten rund einen halben Meter. Die Probe bleibt als Vergleichsansicht erhalten. Für einen späteren Textur-Export eignen sich gut sichtbare Teilflächen mit eindeutig erkennbaren Bezugspunkten. [Dachprobe und Kontrollbild](fixtures/jagdschloss-grunewald/ROOF-PLANE-PILOT.md)
