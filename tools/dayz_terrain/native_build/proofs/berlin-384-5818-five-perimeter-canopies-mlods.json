@@ -1,0 +1,363 @@
+{
+  "changedModels": [
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedCollisionPrisms": 9,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002bjn.p3d",
+      "modeledRoadwayAbsent": true,
+      "newSha256": "446a438fcb3c0314de3dc95dbe6c8f01a8eaa34c4d903f87a3ee7d5f29c79270",
+      "officialId": "DEBE04YY50002bjn",
+      "oldSha256": "6b78e950ad2d4483219b7fbf7e046cd6f47555b92fd077e55c225f77cb364dbe",
+      "readbackLowestCollisionZ": 5.513000011444092,
+      "roofVertexCoordinatesExactInFloat32": true,
+      "verifiedVisualTriangles": 9
+    },
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedCollisionPrisms": 26,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002bw1.p3d",
+      "modeledRoadwayAbsent": true,
+      "newSha256": "38840905f38fb891375fecfd5c829b68232de834060f8f184e9610c99da63d96",
+      "officialId": "DEBE04YY50002bw1",
+      "oldSha256": "1d6da294670d517f07eabdcf94c0ae814405ccf510ae5f6ef715dc0806af8484",
+      "readbackLowestCollisionZ": 3.0490000247955322,
+      "roofVertexCoordinatesExactInFloat32": true,
+      "verifiedVisualTriangles": 26
+    },
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedCollisionPrisms": 2,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002c6d.p3d",
+      "modeledRoadwayAbsent": true,
+      "newSha256": "2a9661f23c9d06f588b3b8ef88736cfe63967ac4cbe6329a19bfd67dae64e768",
+      "officialId": "DEBE04YY50002c6D",
+      "oldSha256": "f4ec591771943c87382c5b8db4a9b3f8ba04292614761f87b960d3679a22202f",
+      "readbackLowestCollisionZ": 5.873000144958496,
+      "roofVertexCoordinatesExactInFloat32": true,
+      "verifiedVisualTriangles": 2
+    },
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedCollisionPrisms": 2,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002cez_79935714e08b54d8.p3d",
+      "modeledRoadwayAbsent": true,
+      "newSha256": "62a209afb8b9fe774dde76d536e896913bc966a0cc5422653da5465588513a27",
+      "officialId": "DEBE04YY50002cEz",
+      "oldSha256": "fe38e3ad3229cdf767cd0813fd757675706afca51f80de126d12d6876f2af53f",
+      "readbackLowestCollisionZ": 2.940000057220459,
+      "roofVertexCoordinatesExactInFloat32": true,
+      "verifiedVisualTriangles": 2
+    },
+    {
+      "checkedCollisionLods": [
+        "Geometry",
+        "View Geometry",
+        "Fire Geometry"
+      ],
+      "closedCollisionPrisms": 19,
+      "modelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debe04yy50002cke_423e00e41de758dc.p3d",
+      "modeledRoadwayAbsent": true,
+      "newSha256": "77cc9009ea3c2c8f769386eab49c5e40d18ec8205ce266974645bfa9ef604780",
+      "officialId": "DEBE04YY50002ckE",
+      "oldSha256": "5acb5eacf6b8578f56d6ccb820116db1b4f19116e3e58ebf0b01571f35676a22",
+      "readbackLowestCollisionZ": 5.702000141143799,
+      "roofVertexCoordinatesExactInFloat32": true,
+      "verifiedVisualTriangles": 19
+    }
+  ],
+  "clearance": {
+    "pairsReviewed": 383,
+    "resolvedSelectedConflicts": [
+      {
+        "aboveHeadroomM": 0.31559999999999633,
+        "adjacentDoor": {
+          "blockedCentrelineM": 0.0,
+          "crossings": [
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": -0.35
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.0
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.35
+            }
+          ],
+          "doorUtm": [
+            384755.808,
+            5818120.4252
+          ],
+          "doorWidthM": 1.35,
+          "maximumBlockedWidthM": 0.0,
+          "probeBodyHeightAboveThresholdM": 1.05
+        },
+        "canopyId": "DEBE04YY50002cEz",
+        "currentDisposition": "measured_roof_overlap_above_modeled_walkable_floor_headroom",
+        "currentLowestCollisionMnhn": 37.602,
+        "currentMaximumContactThicknessM": 0.060000000000002274,
+        "currentOverlapPlanM2": 9.882100498968024,
+        "modeledFloorHeadroomMnhn": 37.2864,
+        "neighborId": "DEBE04YY500005RO",
+        "priorLowestCollisionMnhn": 34.162,
+        "priorModeledFloorHeadroomMnhn": 37.2864,
+        "priorOverlapPlanM2": 9.882100498968024
+      },
+      {
+        "aboveHeadroomM": 3.3529999999999944,
+        "adjacentDoor": null,
+        "canopyId": "DEBE04YY50002c6D",
+        "currentDisposition": "measured_roof_overlap_above_modeled_walkable_floor_headroom",
+        "currentLowestCollisionMnhn": 45.988,
+        "currentMaximumContactThicknessM": 0.060000000000002274,
+        "currentOverlapPlanM2": 32.76031899519455,
+        "modeledFloorHeadroomMnhn": 42.32,
+        "neighborId": "DEBE04YY5000063f",
+        "priorLowestCollisionMnhn": 43.035000000000004,
+        "priorModeledFloorHeadroomMnhn": 42.635000000000005,
+        "priorOverlapPlanM2": 32.76031899752141
+      },
+      {
+        "aboveHeadroomM": 0.7036999991009836,
+        "adjacentDoor": {
+          "blockedCentrelineM": 0.0,
+          "crossings": [
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": -0.35
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.0
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.35
+            }
+          ],
+          "doorUtm": [
+            384302.3131,
+            5818863.647700001
+          ],
+          "doorWidthM": 1.35,
+          "maximumBlockedWidthM": 0.0,
+          "probeBodyHeightAboveThresholdM": 1.05
+        },
+        "canopyId": "DEBE04YY50002bw1",
+        "currentDisposition": "measured_roof_overlap_above_modeled_walkable_floor_headroom",
+        "currentLowestCollisionMnhn": 37.569999999100986,
+        "currentMaximumContactThicknessM": 0.060000000000002274,
+        "currentOverlapPlanM2": 9.344293506181094,
+        "modeledFloorHeadroomMnhn": 36.8613,
+        "neighborId": "DEBE04YY500008jE",
+        "priorLowestCollisionMnhn": 34.021,
+        "priorModeledFloorHeadroomMnhn": 36.8663,
+        "priorOverlapPlanM2": 9.34429350702578
+      },
+      {
+        "aboveHeadroomM": null,
+        "adjacentDoor": {
+          "blockedCentrelineM": 0.0,
+          "crossings": [
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": -0.35
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.0
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.35
+            }
+          ],
+          "doorUtm": [
+            384729.00419999997,
+            5818865.5773
+          ],
+          "doorWidthM": 1.35,
+          "maximumBlockedWidthM": 0.0,
+          "probeBodyHeightAboveThresholdM": 1.05
+        },
+        "canopyId": "DEBE04YY50002bjn",
+        "currentDisposition": "seam_or_disjoint_prisms",
+        "currentLowestCollisionMnhn": null,
+        "currentMaximumContactThicknessM": 0.0,
+        "currentOverlapPlanM2": 0.0,
+        "modeledFloorHeadroomMnhn": 36.967499999999994,
+        "neighborId": "DEBE04YY50000GEv",
+        "priorLowestCollisionMnhn": 34.19,
+        "priorModeledFloorHeadroomMnhn": 36.967499999999994,
+        "priorOverlapPlanM2": 2.457355901857202
+      },
+      {
+        "aboveHeadroomM": null,
+        "adjacentDoor": null,
+        "canopyId": "DEBE04YY50002ckE",
+        "currentDisposition": "seam_or_disjoint_prisms",
+        "currentLowestCollisionMnhn": null,
+        "currentMaximumContactThicknessM": 0.0,
+        "currentOverlapPlanM2": 0.0,
+        "modeledFloorHeadroomMnhn": 43.198,
+        "neighborId": "DEBE04YY50000MQK",
+        "priorLowestCollisionMnhn": 40.518,
+        "priorModeledFloorHeadroomMnhn": 43.239000000000004,
+        "priorOverlapPlanM2": 73.01460750445028
+      },
+      {
+        "aboveHeadroomM": null,
+        "adjacentDoor": {
+          "blockedCentrelineM": 0.0,
+          "crossings": [
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": -0.35
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.0
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.35
+            }
+          ],
+          "doorUtm": [
+            384744.04980000004,
+            5818861.8192
+          ],
+          "doorWidthM": 1.35,
+          "maximumBlockedWidthM": 0.0,
+          "probeBodyHeightAboveThresholdM": 1.05
+        },
+        "canopyId": "DEBE04YY50002bjn",
+        "currentDisposition": "seam_or_disjoint_prisms",
+        "currentLowestCollisionMnhn": null,
+        "currentMaximumContactThicknessM": 0.0,
+        "currentOverlapPlanM2": 0.0,
+        "modeledFloorHeadroomMnhn": 36.988,
+        "neighborId": "DEBE04YY50000Qii",
+        "priorLowestCollisionMnhn": 34.203,
+        "priorModeledFloorHeadroomMnhn": 36.988,
+        "priorOverlapPlanM2": 23.744135447248887
+      }
+    ],
+    "unchangedDeferredConflict": {
+      "actualOverlappingCollisionPlanM2": 20.90506649766238,
+      "doorCollisionProbes": {
+        "DEBE04YY500008nb": null,
+        "DEBE04YY50002cIE": {
+          "blockedCentrelineM": 0.0,
+          "crossings": [
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": -0.35
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.0
+            },
+            {
+              "blockedWidthM": 0.0,
+              "stationRelativeToThresholdM": 0.35
+            }
+          ],
+          "doorUtm": [
+            384814.0391,
+            5818485.9539
+          ],
+          "doorWidthM": 1.35,
+          "maximumBlockedWidthM": 0.0,
+          "probeBodyHeightAboveThresholdM": 1.05
+        }
+      },
+      "first": "DEBE04YY500008nb",
+      "intersectingPrismPairs": 4,
+      "largestIntersections": [
+        {
+          "areaM2": 7.495682458981452,
+          "lowestIntersectionMnhn": 39.643,
+          "maximumOverlapHeightM": 6.284999999999997,
+          "representativeUtm": [
+            384777.1306587943,
+            5818470.5165
+          ]
+        },
+        {
+          "areaM2": 7.008348726248731,
+          "lowestIntersectionMnhn": 39.643,
+          "maximumOverlapHeightM": 6.284999999999997,
+          "representativeUtm": [
+            384778.15260216204,
+            5818473.4459999995
+          ]
+        },
+        {
+          "areaM2": 3.445524272224719,
+          "lowestIntersectionMnhn": 39.643,
+          "maximumOverlapHeightM": 6.284999999999997,
+          "representativeUtm": [
+            384775.2864690189,
+            5818470.344043244
+          ]
+        }
+      ],
+      "lowestPhysicalIntersectionMnhn": 39.643,
+      "maskAboveModeledFloorHeadroomMnhn": 42.598,
+      "maximumLocalSharedCollisionHeightM": 6.284999999999997,
+      "minimumBoundingStripWidthM": 3.100464011061135,
+      "nearestDoorBuildingId": 617,
+      "nearestDoorDistanceM": 18.655086833574234,
+      "observedClass": "survey_part_or_duplicate_check",
+      "overlapM2": 20.905066501127834,
+      "resolvedClass": "material_solid_collision_review",
+      "second": "DEBE04YY50002cIE"
+    },
+    "unrelatedReportedPairsPreserved": 39
+  },
+  "effectivePlacementFileSha256": "9b451e456eeef581b4bc9b73496e9cc70c283e4bf63752d226c87651927fb3ba",
+  "format": "berlin-5818-five-perimeter-roofs-editable-proof-1",
+  "models": 713,
+  "nativeValidationPending": true,
+  "otherNorthernOverlapHoldsStillApply": true,
+  "placement": {
+    "currentLootCandidateBuildings": 604,
+    "importPlanSha256": "e9793404a1a15c78839e419fd7792aa71e70de747f2f5076264c6818ab674242",
+    "modelsTsvSha256": "ee0335f692f4f1d0f44689e900af35cab58fb9a988a2b1012995c51c17c22138",
+    "priorLootCandidateBuildings": 608,
+    "removedProvisionalRepresentatives": [
+      "berlin_debe04yy50002bjn_floor_0001",
+      "berlin_debe04yy50002bw1_floor_0001",
+      "berlin_debe04yy50002c6d_floor_0001",
+      "berlin_debe04yy50002cke_423e00e41de758dc_floor_0001"
+    ],
+    "removedSourceLootSlots": 50,
+    "unchangedPlacements": 713,
+    "unchangedProxyRetirements": 252
+  },
+  "sealedMlodManifestSha256": "0bf4f9e89e8ed912d34b9df363b6d37f43a5338785029e3064386bc324104961",
+  "sealedMlodTileStateSha256": "351780c09fe8a0c537920c6a1f07f1b0a3c639343aa0584eb749b3472a950637",
+  "sourceClearanceReviewSha256": "0e5f5edc79025c33b87fe29a09c0b35c8d4a90f5bec74b91ec8c63f5df95e260",
+  "sourceGeometryProofSha256": "c29064220882cfe67786004994f8ad5272f613571c3098c06de068f3e5eaa0f7",
+  "tile": "LoD2_384_5818",
+  "unchangedMlods": 708
+}

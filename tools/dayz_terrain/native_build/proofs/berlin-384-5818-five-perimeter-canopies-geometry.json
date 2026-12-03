@@ -1,0 +1,339 @@
+{
+  "canopies": {
+    "DEBE04YY50002bjn": {
+      "datumMnhn": 34.602,
+      "excludedGroundClosureWallIds": [
+        "UUID_d0c3077e-c646-45a7-bc07-19e4b9c5e17d",
+        "UUID_11a46f5d-5670-4a5a-aff7-eda7906c2b56",
+        "UUID_bfd4574b-3666-4693-a4b7-a78a539650e1",
+        "UUID_7f6b55c1-f404-468d-a066-a617db782249",
+        "UUID_031db356-11de-49c2-9516-393867a09c3f",
+        "UUID_c99fdbf1-2e59-474e-aad3-f0c3cfe49abf",
+        "UUID_444c327b-4851-4707-b262-a724c8e9500a",
+        "UUID_c74e368b-3e00-4983-baa3-e067190aa954",
+        "UUID_41dd5047-3738-4c3a-a748-7daba230908a",
+        "UUID_f58cad94-e8b1-4f74-a1db-a353bdb6053e",
+        "UUID_a2c998e2-c6f5-43c0-b359-6e13d4ba5779"
+      ],
+      "groundClosurePolygonId": "UUID_a57b6525-4d2c-488d-9dd7-96d9ab57336a",
+      "maxRoofMnhn": 40.175,
+      "measuredPillarsPresent": false,
+      "minimumRoofCollisionMnhn": 40.114999999999995,
+      "name": "berlin_debe04yy50002bjn",
+      "removedArtificialDoor": {
+        "clearHeightM": 2.18,
+        "inwardXY": [
+          -0.03491462310626239,
+          -0.9993902986788232
+        ],
+        "localXYZ": [
+          5.089400000008755,
+          7.552299999911338,
+          0.06
+        ],
+        "widthM": 1.35
+      },
+      "removedArtificialRoadwayFaces": 25,
+      "removedSourceLootSlotIds": [
+        "berlin_debe04yy50002bjn_floor_0001",
+        "berlin_debe04yy50002bjn_floor_0002",
+        "berlin_debe04yy50002bjn_floor_0003",
+        "berlin_debe04yy50002bjn_floor_0004",
+        "berlin_debe04yy50002bjn_floor_0005",
+        "berlin_debe04yy50002bjn_floor_0006",
+        "berlin_debe04yy50002bjn_floor_0007",
+        "berlin_debe04yy50002bjn_floor_0008",
+        "berlin_debe04yy50002bjn_floor_0009",
+        "berlin_debe04yy50002bjn_floor_0010",
+        "berlin_debe04yy50002bjn_floor_0011",
+        "berlin_debe04yy50002bjn_floor_0012",
+        "berlin_debe04yy50002bjn_floor_0013",
+        "berlin_debe04yy50002bjn_floor_0014",
+        "berlin_debe04yy50002bjn_floor_0015",
+        "berlin_debe04yy50002bjn_floor_0016",
+        "berlin_debe04yy50002bjn_floor_0017",
+        "berlin_debe04yy50002bjn_floor_0018",
+        "berlin_debe04yy50002bjn_floor_0019",
+        "berlin_debe04yy50002bjn_floor_0020",
+        "berlin_debe04yy50002bjn_floor_0021",
+        "berlin_debe04yy50002bjn_floor_0022",
+        "berlin_debe04yy50002bjn_floor_0023",
+        "berlin_debe04yy50002bjn_floor_0024",
+        "berlin_debe04yy50002bjn_floor_0025",
+        "berlin_debe04yy50002bjn_floor_0026",
+        "berlin_debe04yy50002bjn_floor_0027"
+      ],
+      "roofModeledThicknessM": 0.06,
+      "roofPlanM2": 329.68586750000003,
+      "roofPolygonIds": [
+        "UUID_84b0a446-ac58-4d39-9c03-d2383ab7502b"
+      ],
+      "roofTriangleCount": 9
+    },
+    "DEBE04YY50002bw1": {
+      "datumMnhn": 34.521,
+      "excludedGroundClosureWallIds": [
+        "UUID_2c3e44d9-0358-4336-afa3-c85d9e072d93",
+        "UUID_4bd50789-9dbb-431b-8e13-f1ce548a66dc",
+        "UUID_ff1c7754-d80b-4089-a45e-525a7d310bf5",
+        "UUID_78c0d532-3e8d-420b-b908-f7736f0f8696",
+        "UUID_cfee657d-5f0d-4c30-ae77-fb3233c804ef",
+        "UUID_e49898d8-c3ba-4a11-94a4-c4387939ce74",
+        "UUID_0c86f274-965f-438c-9ae0-d212da34693f",
+        "UUID_d3d11c5f-480e-47aa-b123-1a1a431d3733",
+        "UUID_a66b1074-1a81-404d-b691-ff477d016d21",
+        "UUID_2d37b2c6-4873-4de8-9303-dcb7047757cb",
+        "UUID_2805aff0-cc40-4b07-9f2d-134fae5b3348",
+        "UUID_ebc7f7fc-7f8e-4e03-a745-71882559e703"
+      ],
+      "groundClosurePolygonId": "UUID_bdaa5926-6c4c-49c1-ac08-261ee3eb1836",
+      "maxRoofMnhn": 43.06,
+      "measuredPillarsPresent": false,
+      "minimumRoofCollisionMnhn": 37.57,
+      "name": "berlin_debe04yy50002bw1",
+      "removedArtificialDoor": {
+        "clearHeightM": 2.18,
+        "inwardXY": [
+          -0.9303368212201063,
+          0.366706148137808
+        ],
+        "localXYZ": [
+          6.799800000037067,
+          -1.9152000004425647,
+          0.1124
+        ],
+        "widthM": 1.35
+      },
+      "removedArtificialRoadwayFaces": 16,
+      "removedSourceLootSlotIds": [
+        "berlin_debe04yy50002bw1_floor_0001",
+        "berlin_debe04yy50002bw1_floor_0002",
+        "berlin_debe04yy50002bw1_floor_0003"
+      ],
+      "roofModeledThicknessM": 0.06,
+      "roofPlanM2": 63.051033,
+      "roofPolygonIds": [
+        "UUID_ea305e73-ff82-4811-90c8-6a40141fcf70",
+        "UUID_3450a6a6-3eba-4005-a999-e2ff3b53ef65",
+        "UUID_15d8be47-3e23-406f-b583-89628d9b3bb5",
+        "UUID_e76b6485-a11f-4817-bc9d-10d449818e43",
+        "UUID_274f67cb-ca95-4faa-a6fa-5eecc72cd2b2",
+        "UUID_b6499979-6310-40c3-9b82-1425001b8a36",
+        "UUID_ccaf11fd-8ba1-427f-b3f2-864cf9b2ff15",
+        "UUID_6379dab1-7285-4b0b-bed5-a9d9f3d72161",
+        "UUID_c412471d-e6f5-4f23-b743-e8d24aa80e7a",
+        "UUID_50d1f27a-6f4b-4479-af3e-baecf59e478d",
+        "UUID_237a7839-6e6d-4e43-aaaa-9bc5cb41a6d6",
+        "UUID_09baddfb-5733-4caa-8a2f-0898246a0c13",
+        "UUID_a541794a-36d7-4b50-b577-c4065aebd6c0",
+        "UUID_3df705d1-e875-43bc-91ad-f03e5de40c9b",
+        "UUID_54c12d9f-4bc0-40e9-a212-dffbcc53e3b1",
+        "UUID_9cbca06d-64c7-41da-8469-964c288e3cf7"
+      ],
+      "roofTriangleCount": 26
+    },
+    "DEBE04YY50002c6D": {
+      "datumMnhn": 40.115,
+      "excludedGroundClosureWallIds": [
+        "UUID_d0478dda-5482-4166-ac83-8cb9e9a97a70",
+        "UUID_033ad923-0068-40ba-b8ee-d3b3d8d945ad",
+        "UUID_96dbc7af-a0c9-4c05-b8a8-0ae6b03889ca",
+        "UUID_b83909d3-9cab-4d89-92aa-52002496876a"
+      ],
+      "groundClosurePolygonId": "UUID_3e5abe25-bbba-457e-a363-046825a695ee",
+      "maxRoofMnhn": 46.048,
+      "measuredPillarsPresent": false,
+      "minimumRoofCollisionMnhn": 45.988,
+      "name": "berlin_debe04yy50002c6d",
+      "removedArtificialDoor": {
+        "clearHeightM": 2.18,
+        "inwardXY": [
+          -0.32016629386677825,
+          0.947361358865566
+        ],
+        "localXYZ": [
+          4.985600000037811,
+          -3.3440999999642376,
+          0.312
+        ],
+        "widthM": 1.35
+      },
+      "removedArtificialRoadwayFaces": 12,
+      "removedSourceLootSlotIds": [
+        "berlin_debe04yy50002c6d_floor_0001",
+        "berlin_debe04yy50002c6d_floor_0002",
+        "berlin_debe04yy50002c6d_floor_0003",
+        "berlin_debe04yy50002c6d_floor_0004",
+        "berlin_debe04yy50002c6d_floor_0005",
+        "berlin_debe04yy50002c6d_floor_0006",
+        "berlin_debe04yy50002c6d_floor_0007",
+        "berlin_debe04yy50002c6d_floor_0008",
+        "berlin_debe04yy50002c6d_floor_0009",
+        "berlin_debe04yy50002c6d_floor_0010",
+        "berlin_debe04yy50002c6d_floor_0011",
+        "berlin_debe04yy50002c6d_floor_0012",
+        "berlin_debe04yy50002c6d_floor_0013",
+        "berlin_debe04yy50002c6d_floor_0014",
+        "berlin_debe04yy50002c6d_floor_0015"
+      ],
+      "roofModeledThicknessM": 0.06,
+      "roofPlanM2": 176.03466149999997,
+      "roofPolygonIds": [
+        "UUID_2ab9ba7c-e5ef-4d42-8eb2-66aa380bae32"
+      ],
+      "roofTriangleCount": 2
+    },
+    "DEBE04YY50002cEz": {
+      "datumMnhn": 34.662,
+      "excludedGroundClosureWallIds": [
+        "UUID_170976e7-3e93-40c5-b3ae-8fb289d4b9c2",
+        "UUID_7b1151a1-fce5-415b-948d-12aeece08519",
+        "UUID_4459c543-8c33-40c5-a73a-2557ee4506c2",
+        "UUID_d3da76ed-c330-4950-92b1-d779e53dff4a"
+      ],
+      "groundClosurePolygonId": "UUID_801414ea-1263-4252-b685-26262f9e3078",
+      "maxRoofMnhn": 37.662,
+      "measuredPillarsPresent": false,
+      "minimumRoofCollisionMnhn": 37.602,
+      "name": "berlin_debe04yy50002cez_79935714e08b54d8",
+      "removedArtificialDoor": null,
+      "removedArtificialRoadwayFaces": 0,
+      "removedSourceLootSlotIds": [],
+      "roofModeledThicknessM": 0.06,
+      "roofPlanM2": 9.8821005,
+      "roofPolygonIds": [
+        "UUID_f38042a7-72c3-4939-b4ed-454f8964bd46"
+      ],
+      "roofTriangleCount": 2
+    },
+    "DEBE04YY50002ckE": {
+      "datumMnhn": 40.029,
+      "excludedGroundClosureWallIds": [
+        "UUID_7cfc1cf1-458c-4fc9-a6d9-35f65bb1d5e6",
+        "UUID_da8a637c-cabf-4045-ac93-910b18c6a5ce",
+        "UUID_db697739-e81f-4ffc-88f9-f96815cca782",
+        "UUID_a04680b6-041d-420f-b83a-faee3516d8e7",
+        "UUID_f030ed4f-7fd7-4475-b807-d6878ba7f512",
+        "UUID_601cc8bd-1464-437a-a780-b3f2862f137c",
+        "UUID_592f98b3-a236-4d64-a3e5-326e26fa877b",
+        "UUID_0271cfcf-1394-49c6-a5c1-967cfc1311a6",
+        "UUID_aee2fb7c-4d12-45eb-9ee5-d87ccc8fb5e5",
+        "UUID_561134b0-dd36-4dd0-912c-060a552ac386",
+        "UUID_dfedbde5-0205-41cc-b53b-4326146c797a",
+        "UUID_3d128e27-9e72-4af2-bd5b-28d85c7616fb",
+        "UUID_25e8495d-47a6-4ce4-bcc6-313635304f05",
+        "UUID_9015e945-6645-437a-b5ad-d54b69d32338",
+        "UUID_ea4216a4-5133-4496-b84e-a56aa4511ffa",
+        "UUID_73cbe85a-a054-46a4-a074-4a6940247964",
+        "UUID_6ebe7671-5a9e-4082-82fb-8146a7a24877",
+        "UUID_4faddd06-f535-4c7e-8ccc-a9f2dd7cb385",
+        "UUID_9178db71-837c-4120-8306-bb6b796a3f6b",
+        "UUID_2d7fe7be-811a-4671-846b-a9dae5631cf8",
+        "UUID_edbfffe0-b22d-40ec-a15e-a396f83899a6"
+      ],
+      "groundClosurePolygonId": "UUID_371186ef-a049-4535-b163-05827ca02016",
+      "maxRoofMnhn": 45.791000000000004,
+      "measuredPillarsPresent": false,
+      "minimumRoofCollisionMnhn": 45.731,
+      "name": "berlin_debe04yy50002cke_423e00e41de758dc",
+      "removedArtificialDoor": {
+        "clearHeightM": 2.18,
+        "inwardXY": [
+          -0.2695521639431781,
+          0.9629857895698929
+        ],
+        "localXYZ": [
+          27.707099999987985,
+          3.8925999998115,
+          0.89
+        ],
+        "widthM": 1.35
+      },
+      "removedArtificialRoadwayFaces": 15,
+      "removedSourceLootSlotIds": [
+        "berlin_debe04yy50002cke_423e00e41de758dc_floor_0001",
+        "berlin_debe04yy50002cke_423e00e41de758dc_floor_0002",
+        "berlin_debe04yy50002cke_423e00e41de758dc_floor_0003",
+        "berlin_debe04yy50002cke_423e00e41de758dc_floor_0004",
+        "berlin_debe04yy50002cke_423e00e41de758dc_floor_0005"
+      ],
+      "roofModeledThicknessM": 0.06,
+      "roofPlanM2": 885.3460895000001,
+      "roofPolygonIds": [
+        "UUID_883c0998-ae1d-4372-9a88-658ac69a1055"
+      ],
+      "roofTriangleCount": 19
+    }
+  },
+  "deferredElevatedRoofInterface": {
+    "officialId": "DEBE04YY50002cIE",
+    "surveyedSurfaces": [
+      {
+        "polygonId": "UUID_6196533e-f681-417f-aa39-ac523da5913b",
+        "rings": [
+          [
+            [
+              384816.158,
+              5818479.712,
+              45.322
+            ],
+            [
+              384813.131,
+              5818488.629,
+              45.274
+            ],
+            [
+              384814.661,
+              5818484.121,
+              46.145
+            ],
+            [
+              384816.158,
+              5818479.712,
+              45.322
+            ]
+          ]
+        ]
+      },
+      {
+        "polygonId": "UUID_b38b7402-7642-4d7d-9693-ed708bcf4951",
+        "rings": [
+          [
+            [
+              384733.19,
+              5818461.606,
+              45.283
+            ],
+            [
+              384736.222,
+              5818452.796,
+              45.33
+            ],
+            [
+              384734.723,
+              5818457.152,
+              46.145
+            ],
+            [
+              384733.19,
+              5818461.606,
+              45.283
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "effectivePlacementFileSha256": "9b451e456eeef581b4bc9b73496e9cc70c283e4bf63752d226c87651927fb3ba",
+  "format": "berlin-5818-perimeter-only-surveyed-canopies-1",
+  "modeledThicknessM": 0.06,
+  "nativeValidationPending": true,
+  "noChangesToOtherBuildingGeometry": 708,
+  "officialArchiveSha256": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+  "priorCollisionReviewSha256": "47664816a75bc98251080a7fe2c1f3838c2e446816d35410db5f3380c35a52f3",
+  "priorPlacementFileSha256": "e8227fb73b3072129fe7fa4c5141bd7aa5239c6c5801ae38bf691a8dd9423307",
+  "repairedGeometrySha256": "fef906ce97a67008ed8e081a9c7617b756f4b37db643c0ae9c1dc2097319a5e8",
+  "sourceGeometryPredecessorProofSha256": "6a331e70866ef342f94fcccfe24e10605ef6bd6fd8859c231be183e887378915",
+  "sourceGeometrySha256": "3aa5a14ba660c6dfb99156aac3c3d9906ce6a965aae5144e95c3b9e39bc89cc4",
+  "tile": "LoD2_384_5818"
+}
