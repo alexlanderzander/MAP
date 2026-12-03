@@ -6,6 +6,7 @@ The full floor keeps its established entrance, exact native-terrain support and 
 
 The source pilot accepted 18 of 24, including Berlin CityGML ID `DEBE00YY1zS000D5` with a 15,915.517 m² whole floor. Five had insufficient measured headroom and the 7.449 m² source gap was rejected. The existing Rust MLOD reader accepted all 18 source geometries without repairs. The complete result includes the exact 171-tile denominator and the audited set of disjoint replacement IDs. Signed addons and Windows traversal remain separate validation steps.
 The geometry boundary checks leave a 0.3 mm modeled seam empty, reject an 8 cm unexplained opening and reject a low wing even when its seam is only 0.3 mm.
+The completed sweep accepts 247 of 348 cases across 83 verified original tile archives. All 247 pass the Rust source reader without repairs. It holds 98 lower roofs and three cases with larger gaps in the original survey. These 247 additions combine with the prior 734 offline approvals to reach 54,234 of 60,240 eligible buildings, or 90.02988% within the frozen 171-tile scope. The sorted accepted IDs and all source model digests are recorded in `roof-sweep-proof.json`.
 
 ## Replay
 

@@ -1,0 +1,1211 @@
+{
+  "format": 1,
+  "source": {
+    "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+    "source171CheckpointsSha256": "0ec22eac9baa1234159c87d1765776f5ca8db5fc23bfe8f2703c011e4548f3ed",
+    "districtProofSha256": "897aa84514f26f874c87575228dbf5b028ccc6b932038b84354799680cd2a159"
+  },
+  "sourceFullFloorSweepSha256": "bb26419073767f1ccb21f7665513f3a0f961782728847c6e4a5a18f37f207aab",
+  "roofPlanSha256": "7017c34a3dcdf9a8ec3fe1866c0ef8ee880f8d28888ee8f7d7cbfe3089fa23bf",
+  "roofProgressSha256": "e2792e03cd857be762eb63b0525f579b8514d48b01f1cda1e35d4f09c9cf6e4b",
+  "sourceMlodReaderSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "algorithmSha256": {
+    "measure_roofs.py": "a01887c5b74de29a09d9a1f1ea38e08be4242f58c8eb41040fd13474c230179f",
+    "roof_overhead.py": "975bc0b3c806a2584572ea1bdaf7d5028d02c1cf1ff4ff942687ed01286b191c",
+    "roof_probe.py": "8dcbbc3c927de73fd5065be9d06b730eea27b33b38f683d93e0da4e7e2c5729f",
+    "sweep_roofs.py": "68641155934170cc5c6a56756653fe89ba206fe72640fd42f5ed343600262c19",
+    "expand.py": "8b9659af1bbd9affb0247553a69ae65c85e539b8f5d8766ad6d1c345765686f7",
+    "sweep.py": "ad8ba05f8f3fce118676e5f9dcc8da368b9ef5d977a6cacba472893852c50b1e",
+    "exact_collision_probe.py": "5383164eb88e845a726c2c6798c5281b610a15aef7148427719ff0ceeed6ad6f"
+  },
+  "originalWholeGroundFloors": 53253,
+  "eligibleFootprints": 60240,
+  "priorVerifiedReplacements": 734,
+  "roofCasesAudited": 348,
+  "sourceGeometryApproved": 247,
+  "nativeSourceAuditApproved": 247,
+  "nativeSourceAuditRejectedIds": [],
+  "exactRoofMethods": {
+    "preserved_survey_seam": 247
+  },
+  "verifiedByDistrict": {
+    "05": 191,
+    "06": 49,
+    "04": 6,
+    "12": 1
+  },
+  "outcomes": {
+    "measured_roof_below_ceiling": 98,
+    "expanded_full_ground_floor": 247,
+    "original_raw_survey_gap_too_large": 3
+  },
+  "potentialWholeGroundFloorsAfterCheckedReplacements": 54234,
+  "potentialFractionAfterCheckedReplacements": 0.9002988047808765,
+  "exactTarget90Percent": 54216,
+  "differenceFrom90Percent": 18,
+  "lootSlots": 35604,
+  "maxUnroofedCeilingAreaM2": 0.03370756383083062,
+  "maxTerrainSupportErrorM": 5.6752433974516237e-05,
+  "examples": [
+    {
+      "id": "DEBE00YY1zS000D5",
+      "tile": "LoD2_379_5822",
+      "district": "05",
+      "name": "berlin_debe00yy1zs000d5",
+      "footprintArea": 16084.26032,
+      "roomArea": 15915.51746,
+      "solidity": 0.746827,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        11758.5965,
+        32.1,
+        26536.202
+      ],
+      "door": {
+        "localXYZ": [
+          -19.99279999996652,
+          -58.4668999992311,
+          0.8803
+        ],
+        "inwardXY": [
+          0.4660154386194273,
+          0.8847765881669466
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "06ff93760351bccc4c98117ac78e4f6b871aefdeb9681c19507a371c4c976196",
+      "candidateComponents": 109,
+      "roomAreaM2": 15915.517,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.126318,
+      "roadwayFaces": 392,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 15915.517460616,
+      "frozenMeshOriginalFilterGapM2": 0.013008,
+      "frozenMeshAllPositiveGapM2": 0.013008,
+      "originalRoofGapM2": 0.013007993,
+      "originalRoomGapFraction": 8.173e-07,
+      "largestOpenRoofGapRadiusM": 0.000214,
+      "originalRoofWithinOneMillimetre": true,
+      "officialRoofCoverageInsideFrozenGapM2": 3.4e-08,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "lod2MultiSurface": 0.013007993
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 12,
+        "lod2MultiSurface": 24,
+        "GroundSurface": 12
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 71,
+        "lod2MultiSurface": 109,
+        "ClosureSurface": 38
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "a79a6b903f8da7166477f7c1627e068ef08119c1a6f01acfd8b718a49fa813c9",
+      "sourceRoofProjectionGapAreaM2": 0.013002971068999614,
+      "retainedUpperWallProjectionM2": 0.0,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.03370756383083062,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 2.1847,
+      "ceilingBottomM": 4.3103,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 1729,
+      "surveyedMeshSha256": "5064c2c12a25531cb608ca91bbfa0332e7155a48915f015ec60471085b58b316",
+      "retainedLintelSha256": "0914e6fa9a1f9a2d68d47252c6085dbe1c5f9d8690a44e62a92c0800cbb317b4",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.9662500228864204e-05
+    },
+    {
+      "id": "DEBE05YYY00004zS",
+      "tile": "LoD2_379_5822",
+      "district": "05",
+      "name": "berlin_debe05yyy00004zs_1e01c798c0d33562",
+      "footprintArea": 8601.15914,
+      "roomArea": 8483.16501,
+      "solidity": 0.854963,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        11650.833,
+        32.468,
+        26747.9175
+      ],
+      "door": {
+        "localXYZ": [
+          4.070500000007451,
+          71.17559999944642,
+          0.5368
+        ],
+        "inwardXY": [
+          -0.005606980699719336,
+          -0.9999842807601692
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "06ff93760351bccc4c98117ac78e4f6b871aefdeb9681c19507a371c4c976196",
+      "candidateComponents": 111,
+      "roomAreaM2": 8483.165,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.194159,
+      "roadwayFaces": 313,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 8483.165010856,
+      "frozenMeshOriginalFilterGapM2": 0.005325534,
+      "frozenMeshAllPositiveGapM2": 0.005325534,
+      "originalRoofGapM2": 0.005325534,
+      "originalRoomGapFraction": 6.278e-07,
+      "largestOpenRoofGapRadiusM": 0.000229,
+      "originalRoofWithinOneMillimetre": true,
+      "officialRoofCoverageInsideFrozenGapM2": 0.0,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.005325534,
+        "lod2MultiSurface": 0.005325534
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 9,
+        "lod2MultiSurface": 19,
+        "GroundSurface": 9,
+        "WallSurface": 1
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 69,
+        "lod2MultiSurface": 93,
+        "ClosureSurface": 24
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "a79a6b903f8da7166477f7c1627e068ef08119c1a6f01acfd8b718a49fa813c9",
+      "sourceRoofProjectionGapAreaM2": 0.005312425548286682,
+      "retainedUpperWallProjectionM2": 0.005312425548286634,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.012058182552209473,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.668536,
+      "ceilingBottomM": 3.5029,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 939,
+      "surveyedMeshSha256": "f031e0f87b7feec2e02abb24220d8fbfb68bf4705b952e394ab6bce1532235ee",
+      "retainedLintelSha256": "eb07daf6216ae35f0b33d9efff509365a08e92b7e43a4aad9bdf20631a51a211",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 5.164146537028902e-05
+    },
+    {
+      "id": "DEBE05YYQ0000HSe",
+      "tile": "LoD2_376_5820",
+      "district": "05",
+      "name": "berlin_debe05yyq0000hse",
+      "footprintArea": 7985.4326,
+      "roomArea": 7882.14814,
+      "solidity": 0.878564,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        8935.089,
+        31.29,
+        24554.8735
+      ],
+      "door": {
+        "localXYZ": [
+          -23.153799999970943,
+          -57.95749999973923,
+          2.5565
+        ],
+        "inwardXY": [
+          -0.6281484282156193,
+          0.7780935368773134
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "8b0b26ef0d6d000659829d35afce4064bb3d1d6e8f662fbece6dc0f614ca1f93",
+      "candidateComponents": 85,
+      "roomAreaM2": 7882.148,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.165489,
+      "roadwayFaces": 234,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 7882.148135647,
+      "frozenMeshOriginalFilterGapM2": 0.004315225,
+      "frozenMeshAllPositiveGapM2": 0.004315225,
+      "originalRoofGapM2": 0.004315228,
+      "originalRoomGapFraction": 5.475e-07,
+      "largestOpenRoofGapRadiusM": 0.000138,
+      "originalRoofWithinOneMillimetre": true,
+      "officialRoofCoverageInsideFrozenGapM2": 3e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.004315228,
+        "lod2MultiSurface": 0.004315228
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 10,
+        "lod2MultiSurface": 21,
+        "GroundSurface": 10,
+        "WallSurface": 1
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 52,
+        "lod2MultiSurface": 76,
+        "ClosureSurface": 24
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "14857a719516202f3896e72314ba6e7d88b91a1af765c606cbc6e8b328c7ab52",
+      "sourceRoofProjectionGapAreaM2": 0.004304767086992849,
+      "retainedUpperWallProjectionM2": 0.0043047670869929,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.010671230240404839,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.9157,
+      "ceilingBottomM": 5.5093,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 836,
+      "surveyedMeshSha256": "500ee16f0ce904fa9fcefda5dc9569d13280957567cf76cdbb0af2d34c690a60",
+      "retainedLintelSha256": "4e55f90b6955987fbc72229705126f867e026b2f3369ec44ec3e23a36bd9a966",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.988606789302352e-05
+    }
+  ],
+  "perTileMlodAudit": {
+    "LoD2_378_5823": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 16,
+      "sourceGeometrySha256": "b29ef0dc925e79834e1c71350be4cbdc72cae0367872a7036f1ddeb83cc1cfbe",
+      "valid": 16,
+      "acceptedIds": [
+        "DEBE05YYQ00002Ds",
+        "DEBE05YYQ00002jT",
+        "DEBE05YYQ00005Tu",
+        "DEBE05YYQ00005db",
+        "DEBE05YYQ00006m9",
+        "DEBE05YYQ00006t2",
+        "DEBE05YYQ00009Wz",
+        "DEBE05YYQ0000BDi",
+        "DEBE05YYQ0000Dse",
+        "DEBE05YYQ0000GCO",
+        "DEBE05YYQ0000O5s",
+        "DEBE05YYQ0000Xgw",
+        "DEBE05YYQ0000Zom",
+        "DEBE05YYQ0000bcL",
+        "DEBE05YYQ0000ct0",
+        "DEBE05YYQ0000djq"
+      ]
+    },
+    "LoD2_378_5825": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 14,
+      "sourceGeometrySha256": "b92059b37cb1422f977f9ac3eea39f9ecf2783ad0fedeb086ad76832297fb888",
+      "valid": 14,
+      "acceptedIds": [
+        "DEBE00YY2rm0009h",
+        "DEBE00YY2rm0009k",
+        "DEBE00YY2rm000B5",
+        "DEBE00YY2rm000BZ",
+        "DEBE00YY2rm000Bs",
+        "DEBE05AL3TF0008j",
+        "DEBE05AL3TF000Bd",
+        "DEBE05AL3TF000KY",
+        "DEBE05AL3TF000Lh",
+        "DEBE05YYQ00003MB",
+        "DEBE05YYQ00004Fx",
+        "DEBE05YYQ00007LV",
+        "DEBE05YYQ00008YH",
+        "DEBE05YYQ0000JaN"
+      ]
+    },
+    "LoD2_378_5824": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 14,
+      "sourceGeometrySha256": "0637aefab3fa2d40901e8995ce9371757b7cb26db84bd7081fb3df73d6ec09c2",
+      "valid": 14,
+      "acceptedIds": [
+        "DEBE05AL2SV000CS",
+        "DEBE05YYQ00002ib",
+        "DEBE05YYQ000056N",
+        "DEBE05YYQ00006OK",
+        "DEBE05YYQ00009j8",
+        "DEBE05YYQ0000BwU",
+        "DEBE05YYQ0000D80",
+        "DEBE05YYQ0000Esg",
+        "DEBE05YYQ0000TGK",
+        "DEBE05YYQ0000WU9",
+        "DEBE05YYQ0000Xor",
+        "DEBE05YYQ0000YM8",
+        "DEBE05YYQ0000Yac",
+        "DEBE05YYQ0000aK0"
+      ]
+    },
+    "LoD2_379_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 8,
+      "sourceGeometrySha256": "2fba7e5a170ea3b5208ac570ff89815d67a471922bb27a661c1078b2d2a29ab6",
+      "valid": 8,
+      "acceptedIds": [
+        "DEBE00YY1zS000D5",
+        "DEBE05YYQ0000OqK",
+        "DEBE05YYY00002Rj",
+        "DEBE05YYY00004zS",
+        "DEBE05YYY00005cy",
+        "DEBE05YYY0000BAu",
+        "DEBE05YYY0000Ip0",
+        "DEBE05YYY0000OLv"
+      ]
+    },
+    "LoD2_377_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 10,
+      "sourceGeometrySha256": "9cc19da880a305e9947c4d76ba0f253f37beec4ac24a614996672db132d3dc30",
+      "valid": 10,
+      "acceptedIds": [
+        "DEBE05AL2zA0000i",
+        "DEBE05YYQ00003it",
+        "DEBE05YYQ00007Ii",
+        "DEBE05YYQ00008L7",
+        "DEBE05YYQ0000JpJ",
+        "DEBE05YYQ0000Kge",
+        "DEBE05YYQ0000VMT",
+        "DEBE05YYY0000AW0",
+        "DEBE05YYY0000Ce6",
+        "DEBE05YYY0000G3b"
+      ]
+    },
+    "LoD2_377_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 9,
+      "sourceGeometrySha256": "1e7dd53b7ec6e6d0d6e6cf86a7a8b98b9ed71613c501f600efb149bd8a60a0cf",
+      "valid": 9,
+      "acceptedIds": [
+        "DEBE05YYQ00004Pp",
+        "DEBE05YYQ0000BKX",
+        "DEBE05YYQ0000Bz9",
+        "DEBE05YYQ0000JuF",
+        "DEBE05YYQ0000KlD",
+        "DEBE05YYQ0000RQL",
+        "DEBE05YYQ0000TcA",
+        "DEBE05YYQ0000WKk",
+        "DEBE05YYQ0000alq"
+      ]
+    },
+    "LoD2_378_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 8,
+      "sourceGeometrySha256": "ccb6aba2fe3ade673cb65b03b4965bdb5cf9129348c05cede6404c50646aaa17",
+      "valid": 8,
+      "acceptedIds": [
+        "DEBE05YYQ00004AO",
+        "DEBE05YYQ00009zH",
+        "DEBE05YYQ0000B67",
+        "DEBE05YYQ0000Bci",
+        "DEBE05YYQ0000Jzs",
+        "DEBE05YYQ0000WJV",
+        "DEBE05YYQ0000YkC",
+        "DEBE05YYQ0000Zi3"
+      ]
+    },
+    "LoD2_380_5811": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 10,
+      "sourceGeometrySha256": "d0826419c2d7f77c1c8ea25b5331bed94782126a371ccb6e818a32beaa9bfdd9",
+      "valid": 10,
+      "acceptedIds": [
+        "DEBE06YYA00003fd",
+        "DEBE06YYA00005pG",
+        "DEBE06YYA00005zl",
+        "DEBE06YYA000062u",
+        "DEBE06YYA00008SI",
+        "DEBE06YYA00009Ip",
+        "DEBE06YYA0000Cov",
+        "DEBE06YYA0000Dyv",
+        "DEBE06YYA0000FUm",
+        "DEBE06YYA0000IlJ"
+      ]
+    },
+    "LoD2_376_5820": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 8,
+      "sourceGeometrySha256": "b0dbdc6878b1fb5af9fcfbca58e2b427a0e5d0c936850279606f931001b60ded",
+      "valid": 8,
+      "acceptedIds": [
+        "DEBE05YYQ000036E",
+        "DEBE05YYQ000059q",
+        "DEBE05YYQ00006fc",
+        "DEBE05YYQ0000Bx3",
+        "DEBE05YYQ0000HSe",
+        "DEBE05YYQ0000NX8",
+        "DEBE05YYQ0000Y8Y",
+        "DEBE05YYQ0000bqz"
+      ]
+    },
+    "LoD2_378_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 9,
+      "sourceGeometrySha256": "ec62f364c00ba8f909ff7111868a6db2161c5f3de1a7ef8a14c7c646cb6e38d4",
+      "valid": 9,
+      "acceptedIds": [
+        "DEBE05AL4Dy0000b",
+        "DEBE05YYQ00001fa",
+        "DEBE05YYQ0000H96",
+        "DEBE05YYQ0000JYX",
+        "DEBE05YYQ0000MTx",
+        "DEBE05YYQ0000Q36",
+        "DEBE05YYQ0000Tbw",
+        "DEBE05YYQ0000WZd",
+        "DEBE05YYQ0000Zos"
+      ]
+    },
+    "LoD2_379_5824": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 7,
+      "sourceGeometrySha256": "aee911b6a70b4d2635e0b300e640d6aa6c48beade664a341c381a3e11a8c6b50",
+      "valid": 7,
+      "acceptedIds": [
+        "DEBE05AL1jY0003e",
+        "DEBE05AL3nS0003H",
+        "DEBE05AL3nS000Ej",
+        "DEBE05AL5Qh0004i",
+        "DEBE05AL5Qh0007x",
+        "DEBE05YYQ00006O5",
+        "DEBE05YYQ00008Tw"
+      ]
+    },
+    "LoD2_377_5819": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 6,
+      "sourceGeometrySha256": "8271bb5c9c7b8f033f0f181ee51287546912d735b5146484e731c2c051fffe48",
+      "valid": 6,
+      "acceptedIds": [
+        "DEBE05YYQ0000KdY",
+        "DEBE05YYQ0000aS4",
+        "DEBE05YYQ0000dbi",
+        "DEBE05YYR00001a3",
+        "DEBE05YYR00004Us",
+        "DEBE05YYR00004eZ"
+      ]
+    },
+    "LoD2_379_5823": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 4,
+      "sourceGeometrySha256": "dd634be07240e6b9db4f13a967004917fc4c8e5348ebbc8ac09ffbe23dabab9d",
+      "valid": 4,
+      "acceptedIds": [
+        "DEBE05YYY00005pc",
+        "DEBE05YYY00006pd",
+        "DEBE05YYY0000Eha",
+        "DEBE05YYY0000KNS"
+      ]
+    },
+    "LoD2_375_5820": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "2d6138b53c6b66b6e720e86dda4fe72193a70b72e08f377b9d1aeb6d0191812a",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE05YYY00001tm",
+        "DEBE05YYY00003il",
+        "DEBE05YYY0000Cak",
+        "DEBE05YYY0000Cg7",
+        "DEBE05YYY0000Ftr"
+      ]
+    },
+    "LoD2_376_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "90486d63242f831f7a22c82b8250f7dfadfa50351a814d818b935a239180df3e",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE05AL20P0001Y",
+        "DEBE05AL3kD0002d",
+        "DEBE05AL3kD0003B",
+        "DEBE05YYQ00004Sm",
+        "DEBE05YYY0000SMc"
+      ]
+    },
+    "LoD2_377_5820": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "0bfd71e2f2ce8858e28b7d1ad9becb2462aa29dad2b8fa9343f42e4507159aa2",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE00YYpV00004Y",
+        "DEBE05YYQ00006Cu",
+        "DEBE05YYQ0000ZU3"
+      ]
+    },
+    "LoD2_380_5810": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "c52c70998080242a6293a51764dda26450f0601f15d7cb5d110bf7adce90d9bf",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE06AL1QE0001m",
+        "DEBE06YYA00008xn",
+        "DEBE06YYA0000D2h",
+        "DEBE06YYA0000QYC",
+        "DEBE06YYA0000SgL"
+      ]
+    },
+    "LoD2_379_5819": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "78a23121838750ebafd7909d8f2a4f54fd234bbc52349eca59db3e32e52c585e",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE04YY5000052C",
+        "DEBE04YY500007DI",
+        "DEBE04YY50000AcX",
+        "DEBE04YY50000BJE",
+        "DEBE04YY50000Jmm"
+      ]
+    },
+    "LoD2_373_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "537a810fff4a2a967c896cdbce07bcf35b84669f92ca30b4cac5dfd2794d8845",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE05YYY0000ATm",
+        "DEBE05YYY0000Ngu",
+        "DEBE05YYY0000Vbi"
+      ]
+    },
+    "LoD2_374_5810": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "ee8251911504d99f2686bfe800a6f51942b26d69543b0a4f7b120db30fc08672",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE06YYD00000jv",
+        "DEBE06YYD000013V",
+        "DEBE06YYD00001nL",
+        "DEBE06YYD00003Vp",
+        "DEBE06YYD0001CLd"
+      ]
+    },
+    "LoD2_374_5814": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "34905591ab79eb0c16d3aca73755c696e30b65c5bb85ee970ccc3296ef918174",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE05AL37Y00001",
+        "DEBE05YYR00005NJ",
+        "DEBE05YYR0000Fjf",
+        "DEBE05YYR0000IAl",
+        "DEBE05YYR0000Ij2"
+      ]
+    },
+    "LoD2_375_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "8f144cc2547bcad78b827523b1e4b00463f0f0735fe394253bec32a587b75313",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE05YYY00003fy",
+        "DEBE05YYY00003qE",
+        "DEBE05YYY0000796",
+        "DEBE05YYY0000FP2",
+        "DEBE05YYY0002sHj"
+      ]
+    },
+    "LoD2_376_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "8ab23b4f71eeb2884d05b0d0686fde3c4bee9a48cc28d0ad1a5f85635dfe4ab9",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE05YYY00002MD",
+        "DEBE05YYY0000HxL",
+        "DEBE05YYY0000QBQ"
+      ]
+    },
+    "LoD2_377_5823": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "fd9b058afcf362aacfde2a86ffac5e63a208ccd9fca73110d6279db3694ff158",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE05AL1900000q",
+        "DEBE05YYQ00003nO",
+        "DEBE05YYQ0000ACo",
+        "DEBE05YYQ0000AHY",
+        "DEBE05YYQ0000S2f"
+      ]
+    },
+    "LoD2_378_5811": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 5,
+      "sourceGeometrySha256": "09ca0d8100c71b6488e5741ba9cd0024c1d84b5b0668d6e8d97a5e9a5bf0f338",
+      "valid": 5,
+      "acceptedIds": [
+        "DEBE00YYaO00007i",
+        "DEBE00YYaO00008d",
+        "DEBE06YYA00002QY",
+        "DEBE06YYA0000KXk",
+        "DEBE06YYA0000UP8"
+      ]
+    },
+    "LoD2_379_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "b4100af2541b41e1f587e7e318f5b8926369c820176497ca817460e966ab3027",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE05AL1Gv00000",
+        "DEBE05YYQ0000Zzv",
+        "DEBE05YYQ0000blR"
+      ]
+    },
+    "LoD2_372_5812": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "ee804678784a81c6dc470e5732e1491e32e45e1520244942fb5e7563f01fef9c",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYR0000DYM",
+        "DEBE05YYR0000P4V"
+      ]
+    },
+    "LoD2_373_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "2f4c0997cab7df0edfed9c54b34069af3f9e2057684f8b0f958baaa83aaf6606",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05AL4mp0000F",
+        "DEBE05YYY0000DP3"
+      ]
+    },
+    "LoD2_377_5825": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "dfff1f04eca7fbc0998737089fa4e6238215f2519d7c1d9075fac70da9fe2133",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE05YYQ00000HS",
+        "DEBE05YYQ0000BaX",
+        "DEBE05YYQ0000KX9"
+      ]
+    },
+    "LoD2_378_5810": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "00cda9d79496f6a940304255077da614728dc7af35b81c256da0c6d0846fd3dc",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE06YYA00002IK",
+        "DEBE06YYA000098z",
+        "DEBE06YYA0000EnI"
+      ]
+    },
+    "LoD2_379_5810": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "01e32c70255fe508fbe9b8b5644925a44990c15cceb3ff73873821a85be6345b",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE06YYA00007Pf",
+        "DEBE06YYA0000MMg",
+        "DEBE06YYA0000SII"
+      ]
+    },
+    "LoD2_374_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "321f1e108db30a63acef11ce0553d1e0746e81ff84bbb2fdffeb81f370098412",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE06YYD00002TJ",
+        "DEBE06YYD0000602",
+        "DEBE06YYD00008Hq"
+      ]
+    },
+    "LoD2_374_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "01828b04c97c8c2a63db8c09186b6617821213355652124761360dbba7660f20",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYY00005Hn",
+        "DEBE05YYY0000CWB"
+      ]
+    },
+    "LoD2_375_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "012f827ad127d325bfded6bc02581bfe8722025d455e55e4951f72a54745b9ba",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE06YYD00003V1"
+      ]
+    },
+    "LoD2_375_5823": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "8906014da0e8853da8a0b621a9d00f01f22b8f4403c48347808a28631ea7243b",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYQ00009jX",
+        "DEBE05YYQ0000LZZ"
+      ]
+    },
+    "LoD2_375_5825": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "7ed1add2bcc5b3a10d4097821d03bae02a8cc5a3709ee0c1203625b764927434",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYQ0000D7n"
+      ]
+    },
+    "LoD2_376_5823": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "1f6f100401a2830b2fd1eb2f5301c5c567a6371ddf8dae256714b5ac068e270d",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYQ00005GL",
+        "DEBE05YYQ00007oe"
+      ]
+    },
+    "LoD2_377_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "3719b16ba145f0d287131ecdae2bec309bc1f3ae6f4504ebb0550e8468839c85",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE06YYA000023N",
+        "DEBE06YYA0000Vqf"
+      ]
+    },
+    "LoD2_377_5824": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "2a615208f9233b5538faeaf3ee1defbe6e5540b18ee81ab85f8f22a601dbb2b7",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYQ00003tB"
+      ]
+    },
+    "LoD2_378_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 3,
+      "sourceGeometrySha256": "30a97eb97a77ba79612024cacbe6c17c5773dcb63fd59334d3aba2ddc4c39b74",
+      "valid": 3,
+      "acceptedIds": [
+        "DEBE06YYA00001cD",
+        "DEBE06YYA0000Ay6",
+        "DEBE06YYA0000KAT"
+      ]
+    },
+    "LoD2_379_5826": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "1b0122593d453c69712526f0ae7ee16f911513f5a75f08b45657004b5141ad0d",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYQ00004HG",
+        "DEBE05YYQ00005Vg"
+      ]
+    },
+    "LoD2_372_5808": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "2644a61b6aeed82ee3f7f54d97820a8a1e22b1f5022e433de5d4864443033435",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE06YYD00006Dp",
+        "DEBE06YYD000087W"
+      ]
+    },
+    "LoD2_374_5813": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "ec077bded6383351329fc26c7625386dae6cceef601f888a2f938c68bb162cf2",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE00YYYP00007x",
+        "DEBE05YYR0000B67"
+      ]
+    },
+    "LoD2_374_5815": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "b18df88a0e6bb44ef9bc91d18054fd05ee3515a5c3ef1e2ae5b1fd46c29b9dc8",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYR00002dt",
+        "DEBE05YYR0000INP"
+      ]
+    },
+    "LoD2_374_5820": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "6224ea2fb6496b564e7c21d9f97230b6971739fe2b8e8e52f6789c6492971453",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYY0000AAV"
+      ]
+    },
+    "LoD2_374_5823": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "10288ceb16c151e5c479f01a450935b3bd34c529e3d09c3fc73d7322e1d221e8",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05AL3Vu0000M"
+      ]
+    },
+    "LoD2_376_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "621e97f5e7d2bed22ce8dbd4f372e6081931038933a4269d5db9e2f43c697355",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE06YYD00002TN"
+      ]
+    },
+    "LoD2_376_5816": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "7d4c05f43a259cb57ab2b0a26c4b0e5fb9929596e4f15bb08c0282a121e5741d",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYR00002KC",
+        "DEBE05YYR00004fA"
+      ]
+    },
+    "LoD2_376_5818": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "6c696fde0258771165f4f7c895e20a48f87ca4a9401c830da45e244b2b09c8c6",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR00001ey"
+      ]
+    },
+    "LoD2_378_5820": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "c0c37ca75896a9c1df7346f1c9f8368fbc31f9482e8bfe321bfd1c99f6c7f8e6",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYQ0000K6u",
+        "DEBE05YYQ0000TCX"
+      ]
+    },
+    "LoD2_379_5825": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "8beff57bd08cd3c81bc922d8aefaab4fe19efcad55f42fcb4783ff2446f5db39",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE05YYQ0000BNk",
+        "DEBE05YYQ0000OWa"
+      ]
+    },
+    "LoD2_380_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "d7661434f8c94c3db5821b8bbd74898a6518dcd39ed9978a0086880936a8c21a",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE06YYA0000Isd"
+      ]
+    },
+    "LoD2_380_5812": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "cdf3a4d28c5aa776db4a4b449d64da6286878ed99f8a4eb14e3cf3a53b7481cf",
+      "valid": 2,
+      "acceptedIds": [
+        "DEBE06YYA0000Ddz",
+        "DEBE06YYA0000UVa"
+      ]
+    },
+    "LoD2_371_5813": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "16ac8463e945c4d87d2aeaf3e75c382fff2332dc47942632654a19f73080b15f",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR00002tk"
+      ]
+    },
+    "LoD2_372_5815": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "10e47a66c430d567478b255338c3719e2d8a0cfff9b9f02e89de6a7160f0519e",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR00002my"
+      ]
+    },
+    "LoD2_372_5821": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "e6bb19bacfe00fc702e80a1c6191e6a6621d168194cc23566ce433dadeab0f36",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYY0000ITP"
+      ]
+    },
+    "LoD2_373_5813": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "e128ac2cd73b8d48bd9d2c2eeef43b3edbf34dfde3c37d9514e3ab34751fd51b",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR0000NJm"
+      ]
+    },
+    "LoD2_373_5814": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "e1c02668754473bd30502d6503448cde8a6d5c118088081456333fc1ed08c6b1",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR00007XG"
+      ]
+    },
+    "LoD2_374_5824": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "a510a3d8c2b30d63fa4f048ac0285ac7623ea9578cbb95ed9ea453707d94c3d8",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYQ0000207"
+      ]
+    },
+    "LoD2_375_5812": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "1222f861e707cae8a0fb0e9a364c45551fa90c4e24e6fd65ef450a5c6964d8bc",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE06YYA0000CZi"
+      ]
+    },
+    "LoD2_375_5814": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "53a1fb06730acf953ba90961a12fa67190d7e3e0c081c30fa8ba27953af5d62c",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR00004bL"
+      ]
+    },
+    "LoD2_375_5816": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "212d1c172cef59af51c39e78216cca64f84817433a5493109d12c673b170c2e5",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYR00007EF"
+      ]
+    },
+    "LoD2_375_5822": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "aed5082468322a555211042ac6961d96804a39f54300b3d20958038325d45816",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYY0000GVL"
+      ]
+    },
+    "LoD2_375_5824": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "54744febc22aa8b77d9551cbef53366b89028112dd59fa905cc0a1c68801160a",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYQ0000CEL"
+      ]
+    },
+    "LoD2_376_5819": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "0788d8f36a502d54262d4f48f20e1212ea123cb02d7c8e0eed65090c8ea0249e",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE05YYQ00007yE"
+      ]
+    },
+    "LoD2_377_5814": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "749d79d0c0f7778b3b290109802f832aafad2af064907d878405aa07d7dffd9a",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE06YYA0000JQh"
+      ]
+    },
+    "LoD2_379_5809": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "841e02c28cead9f5957155837e4b1a3abcb495cec3e4d68aefbe4ae95eccbcfd",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE06YYA0000Aw8"
+      ]
+    },
+    "LoD2_379_5818": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "6d210ca8a911776015a97cf30a7a228eb5640df6c449c92c2feec349f6d44bd0",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE04YY50002Xuf"
+      ]
+    },
+    "LoD2_379_5830": {
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "5364282e15d413c576441d268023936af63458da8df420b395270e756cdc74d3",
+      "valid": 1,
+      "acceptedIds": [
+        "DEBE12YYJ0001v7T"
+      ]
+    }
+  },
+  "open": [
+    "PBO and signed ODOL compilation",
+    "Windows DayZ runtime and traversal"
+  ]
+}
