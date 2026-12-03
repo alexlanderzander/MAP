@@ -1,0 +1,195 @@
+{
+  "format": "riffy-berlin-monbijou-grid-feasibility-1",
+  "sourceBedSha256": "dd1cbbeaf15ccace3b5c7e49818423537588d9f7b40dea6dd0cf2b58984f93e5",
+  "existingTerrainSample": {
+    "previouslyVerifiedFullWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+    "sampleSha256": "d4b4a174673455562bccfd65b032177130a532ad0f6b8806e61adc7597e7d54d",
+    "inclusiveBoundsColumnsRows": [
+      1922,
+      2024,
+      1929,
+      2031
+    ],
+    "heightSamples": 64,
+    "bytesRead": 280
+  },
+  "areaM2": 2069.279136657715,
+  "stageMNHN": 30.791,
+  "fullWrpRehashedThisRun": false,
+  "windowsOrEngineTest": false,
+  "terrainWritten": false,
+  "cutComparisons": {
+    "current": {
+      "loweredGridNodes": 0,
+      "affectedOutsideFootprintM2": 0.0,
+      "affectedMappedDryM2": 0.0,
+      "affectedAdjacentMappedWaterM2": 0.0,
+      "affectedBeyondMappedWindowM2": 0.0,
+      "terrainAboveDesignByOver1CmM2": 2069.279136664961,
+      "terrainBelowDesignByOver1CmM2": 0.0,
+      "terrainWithin1CmOfDesignM2": 0.0,
+      "potentialTerrainColumnAtLeast150CmM2": 0.0,
+      "authored150CmAreaClearOfTerrainTo1CmM2": 0.0
+    },
+    "naiveNativeSamples": {
+      "loweredGridNodes": 17,
+      "affectedOutsideFootprintM2": 1602.7208633422852,
+      "affectedMappedDryM2": 762.2810118142515,
+      "affectedAdjacentMappedWaterM2": 475.9398515280336,
+      "affectedBeyondMappedWindowM2": 364.5,
+      "terrainAboveDesignByOver1CmM2": 1569.0051131241562,
+      "terrainBelowDesignByOver1CmM2": 186.45324782861508,
+      "terrainWithin1CmOfDesignM2": 313.8207757121895,
+      "potentialTerrainColumnAtLeast150CmM2": 774.3237015991419,
+      "authored150CmAreaClearOfTerrainTo1CmM2": 38.026902654664056
+    },
+    "bankSafeNativeSamples": {
+      "loweredGridNodes": 4,
+      "affectedOutsideFootprintM2": 0.0,
+      "affectedMappedDryM2": 0.0,
+      "affectedAdjacentMappedWaterM2": 0.0,
+      "affectedBeyondMappedWindowM2": 0.0,
+      "terrainAboveDesignByOver1CmM2": 2067.397221662864,
+      "terrainBelowDesignByOver1CmM2": 0.0,
+      "terrainWithin1CmOfDesignM2": 1.8819150020967754,
+      "potentialTerrainColumnAtLeast150CmM2": 249.67282583177425,
+      "authored150CmAreaClearOfTerrainTo1CmM2": 1.881915001849171
+    },
+    "maxTwoMeterBankSafeCut": {
+      "loweredGridNodes": 4,
+      "affectedOutsideFootprintM2": 0.0,
+      "affectedMappedDryM2": 0.0,
+      "affectedAdjacentMappedWaterM2": 0.0,
+      "affectedBeyondMappedWindowM2": 0.0,
+      "terrainAboveDesignByOver1CmM2": 1977.673027930538,
+      "terrainBelowDesignByOver1CmM2": 18.10876222419015,
+      "terrainWithin1CmOfDesignM2": 73.49734651023269,
+      "potentialTerrainColumnAtLeast150CmM2": 275.31929052343946,
+      "authored150CmAreaClearOfTerrainTo1CmM2": 91.41215937921268
+    }
+  },
+  "exactMeshAgainstUnmodifiedBoundary": {
+    "mappedBank": {
+      "boundaryLengthM": 104.57143670769696,
+      "sampledBoundaryLengthM": 104.57143670769699,
+      "oldTerrainHigherByOver1CmM": 104.57143670769699,
+      "oldTerrainLowerByOver1CmM": 0.0,
+      "minimumOldMinusDesignM": 0.021690767149756596,
+      "maximumOldMinusDesignM": 1.5971763632636566
+    },
+    "continuationInsideMappedWater": {
+      "boundaryLengthM": 39.6640625,
+      "sampledBoundaryLengthM": 39.6640625,
+      "oldTerrainHigherByOver1CmM": 39.6640625,
+      "oldTerrainLowerByOver1CmM": 0.0,
+      "minimumOldMinusDesignM": 0.22740491158266707,
+      "maximumOldMinusDesignM": 1.8947145110503847
+    },
+    "surveyWindowEdge": {
+      "boundaryLengthM": 40.4609375,
+      "sampledBoundaryLengthM": 40.4609375,
+      "oldTerrainHigherByOver1CmM": 40.4609375,
+      "oldTerrainLowerByOver1CmM": 0.0,
+      "minimumOldMinusDesignM": 0.20841908816496613,
+      "maximumOldMinusDesignM": 1.841319728285125
+    }
+  },
+  "terrainHoleCandidate": {
+    "gridColumnsRows": [
+      [
+        1926,
+        2025
+      ],
+      [
+        1927,
+        2025
+      ],
+      [
+        1923,
+        2026
+      ],
+      [
+        1924,
+        2026
+      ],
+      [
+        1925,
+        2026
+      ],
+      [
+        1926,
+        2026
+      ],
+      [
+        1927,
+        2026
+      ],
+      [
+        1923,
+        2027
+      ],
+      [
+        1924,
+        2027
+      ],
+      [
+        1925,
+        2027
+      ],
+      [
+        1926,
+        2027
+      ],
+      [
+        1927,
+        2027
+      ],
+      [
+        1923,
+        2028
+      ],
+      [
+        1924,
+        2028
+      ],
+      [
+        1925,
+        2028
+      ],
+      [
+        1926,
+        2028
+      ],
+      [
+        1927,
+        2028
+      ],
+      [
+        1923,
+        2029
+      ],
+      [
+        1924,
+        2029
+      ],
+      [
+        1925,
+        2029
+      ],
+      [
+        1926,
+        2029
+      ],
+      [
+        1927,
+        2029
+      ]
+    ],
+    "nCells": 22,
+    "nCompleteWetCells": 9,
+    "requiresOriginalTerrainReproductionM2": 1098.7208633422852,
+    "mappedDryToReproduceM2": 666.7208633422852,
+    "adjacentMappedWaterToReproduceM2": 0.0,
+    "unclassifiedOutsideWindowToReproduceM2": 432.0
+  }
+}

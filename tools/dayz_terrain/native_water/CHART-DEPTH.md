@@ -46,3 +46,44 @@ python3 tools/dayz_terrain/native_water/design_monbijou_bed.py \
 Datenquelle Wasserstraßen- und Schifffahrtsverwaltung des Bundes, IENC
 vom 1. September 2025. Geometrie wurde projiziert und als Referenz für
 einen interpolierten DayZ-Entwurf verwendet. [GeoNutzV](https://www.gesetze-im-internet.de/geonutzv/BJNR054700013.html)
+
+## Einpassung in das bestehende Havel-25-Gelände
+
+Der lokale Abgleich liest 280 Byte aus der zuvor geprüften WRP, davon 64
+Höhenwerte. Die Modellsohle wird mit den tatsächlich im 12‑Meter‑Raster
+gebildeten Geländedreiecken geschnitten. Jeder Geländepunkt, dessen
+Dreiecke über die Modellfläche hinausreichen, muss bei einem schonenden
+Rasterschnitt unverändert bleiben. Eine affine Dreiecksfläche, die auf
+einem flächigen Teil unverändert bleiben muss, bleibt auf dem ganzen
+Dreieck unverändert.
+
+| Geprüfter Rasterschnitt | Geänderte Höhenpunkte | Betroffene kartierte Trockenfläche | Modellfläche ab 1,50 m Tiefe mit höchstens 1 cm Geländeüberstand |
+|---|---:|---:|---:|
+| Unverändertes Gelände | 0 | 0 m² | 0 m² |
+| Alle Punkte auf der Modellfläche absenken | 17 | 762,28 m² | 38,03 m² |
+| Nur Punkte mit vollständigem Dreiecksbereich im Modellbett absenken | 4 | 0 m² | 1,88 m² |
+| Dieselben vier Punkte bis zur Entwurfsgrenze von 2 m absenken | 4 | 0 m² | 91,41 m² |
+
+Die letzte Zeile ist eine Obergrenze für den frei werdenden Teil des
+Modellbetts bei unverändertem Gelände außerhalb der Kachel und maximal
+2 m Entwurfstiefe. Das Quellmodell enthält insgesamt 880,88 m² mit
+mindestens 1,50 m Tiefe. Am gesamten 39,66 m langen Anschluss an das
+benachbarte kartierte Wasser liegt das bestehende Gelände **0,23 bis
+1,89 m über** der neuen Sohle.
+
+Ein späterer lokaler Geländeausschnitt müsste 22 Rasterzellen ersetzen.
+Darin liegen 666,72 m² kartierte Trockenfläche, deren vorhandene
+Dreiecke wiederherzustellen wären, und 432 m² jenseits des
+Wasserausschnitts, deren Uferzuordnung zunächst geklärt werden muss.
+Für einen durchgehenden Übergang muss das entworfene Bett über die
+Kachelgrenze fortgesetzt oder an der Naht an das existente Profil
+angeschlossen werden. Der Offline-Abgleich ändert die Weltdatei nicht.
+[Raster- und Nahtprüfung](../native_build/proofs/berlin-monbijou-native-grid-feasibility.json)
+
+```bash
+python3 tools/dayz_terrain/native_water/audit_monbijou_grid.py \
+  --terrain "$havel25_editable_wrp" \
+  --bed DataSources/monbijou-interpolated-bed-fixture.json \
+  --manifest "$spree_source/surface-manifest.json" \
+  --out "$new_report"
+```
