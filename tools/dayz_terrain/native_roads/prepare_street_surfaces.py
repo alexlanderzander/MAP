@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import math
+from mmap import ACCESS_READ, mmap
 from pathlib import Path
 import sqlite3
 import sys
@@ -23,6 +24,9 @@ from street_index import FRAME, LAYERS, TILE, StreetIndex, block_bounds
 
 OFFSET = 0.045
 MIN_FACE_AREA = 0.00006
+SYBELSTRASSE_REVIEW_SHA256 = "da76f0a006a15ef4f0e6fded3240b2ddd1ef87390574a60c844ce1e6f7d2279d"
+SYBELSTRASSE_REVIEW_BASE = "berlin-5818-sybelstrasse-15"
+SYBELSTRASSE_REVIEW_TOLERANCE = 0.000001
 
 
 def json_file(path):
@@ -100,6 +104,89 @@ def reviewed_sidewalk_trims(directory, terrain_sha, index_sha):
     if trims.keys() != accepted.keys() or len(trims) != proof["verifiedFeatureCount"]:
         raise ValueError("The sidewalk changes do not match the complete verified feature set")
     return trims, digest(proof_path)
+
+
+def reviewed_sybelstrasse_trim(proofs, terrain_path, terrain_sha, index):
+    review_path = proofs / f"{SYBELSTRASSE_REVIEW_BASE}-carriageway-review.json"
+    if digest(review_path) != SYBELSTRASSE_REVIEW_SHA256:
+        raise ValueError("The exact reviewed Sybelstraße 15 evidence is required")
+    review = json_file(review_path)
+    source_world = review["sourceFilesSha256"]["wrp"]
+    held_path = proofs / "berlin-havel-two-signed-city-editable-world.json"
+    ready_path = proofs / "berlin-havel-25-additive-compiler-ready.json"
+    ready_sha = digest(ready_path)
+    if (digest(held_path) != "85602d5de54337585a1ea8ce1390bcde68f6e79ad2b3d962cb32ab90e8ad0cd3"
+            or ready_sha != "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa"):
+        raise ValueError("The exact Havel terrain-equivalence receipts are required for Sybelstraße 15")
+    held = json_file(held_path)["newTerrainBinding"]
+    ready = json_file(ready_path)
+    prefix_sha = held["terrainAndMaterialPrefixSha256"]
+    if (held["editableWrpSha256"] != source_world
+            or not held["terrainAndMaterialsByteIdenticalToHavelSource"]
+            or ready["authenticatedPreviousEditableWrpSha256"] != source_world
+            or ready["editableTerrainAndMaterialPrefixSha256"] != prefix_sha
+            or terrain_sha not in {source_world, ready["editableWrpSha256"]}):
+        raise ValueError("Sybelstraße 15 requires a verified Havel WRP with the exact same terrain")
+    # Use the same parsed prefix as the sealed Havel terrain-equivalence receipts.
+    sys.path.insert(0, str(HERE.parent / "native_build"))
+    from verify_city_wrp import prefix_end
+    with terrain_path.open("rb") as file, mmap(file.fileno(), 0, access=ACCESS_READ) as wrp:
+        with memoryview(wrp)[:prefix_end(wrp)] as prefix:
+            if hashlib.sha256(prefix).hexdigest() != prefix_sha:
+                raise ValueError("Sybelstraße 15 terrain and material prefix differs")
+
+    feature_id = review["carriagewayFeature"]
+    building_id = review["buildingId"]
+    cell = review["wholeCellIndependentRoadIndexCoverage"]
+    if index.metadata["sources"]["road_carriageways"]["receiptSha256"] != cell["roadSourceReceiptSha256"]:
+        raise ValueError("Sybelstraße 15 requires the reviewed carriageway source")
+    shapes = []
+    for suffix, hash_field in (
+        ("occupied-carriageway-mask", "roadExclusionMaskSha256"),
+        ("review-carriageway", "clippedCarriagewayCandidateSha256"),
+    ):
+        path = proofs / f"{SYBELSTRASSE_REVIEW_BASE}-{suffix}.geojson"
+        if digest(path) != review[hash_field]:
+            raise ValueError(f"Sybelstraße 15 reviewed geometry changed: {path.name}")
+        source = json_file(path)
+        features = source["features"]
+        if (source["crs"]["properties"]["name"] != CRS_URN or len(features) != 1
+                or features[0]["id"] != feature_id or features[0]["properties"]["roadFeatureId"] != feature_id
+                or features[0]["properties"]["buildingId"] != building_id):
+            raise ValueError("Sybelstraße 15 mask must identify exactly one reviewed carriageway and building")
+        geometry = shape(features[0]["geometry"])
+        if not geometry.is_valid or geometry.is_empty or geometry.geom_type != "Polygon" or geometry.has_z:
+            raise ValueError("Invalid reviewed Sybelstraße 15 surface")
+        shapes.append(geometry)
+    mask, remainder = shapes
+    bounds = cell["nativeCellBoundsUtm"]
+    tolerance = SYBELSTRASSE_REVIEW_TOLERANCE
+    if not box(*bounds).covers(mask) or abs(mask.area - review["exactConfirmedTrimM2"]) > tolerance:
+        raise ValueError("Sybelstraße 15 mask differs from its single reviewed native cell")
+    carriageways = dict(index.features("road_carriageways", bounds))
+    if sorted(carriageways) != cell["allCarriagewayFeatures"]:
+        raise ValueError("The Sybelstraße 15 native cell no longer has the reviewed carriageways")
+    occupied = [
+        (source, key) for _, source in LAYERS for key, polygon in index.features(source, bounds)
+        if polygon.intersection(mask).area > tolerance
+    ]
+    if occupied != [("road_carriageways", feature_id)]:
+        raise ValueError("Another surveyed surface occupies the Sybelstraße 15 exclusion")
+    original = carriageways[feature_id]
+    if (mask.difference(original).area > tolerance
+            or original.difference(mask).symmetric_difference(remainder).area > tolerance):
+        raise ValueError("The reviewed Sybelstraße 15 replacement differs from the exact indexed feature")
+    return feature_id, mask, remainder, {
+        "roadFeature": feature_id,
+        "buildingId": building_id,
+        "reviewSha256": SYBELSTRASSE_REVIEW_SHA256,
+        "maskSha256": review["roadExclusionMaskSha256"],
+        "replacementSha256": review["clippedCarriagewayCandidateSha256"],
+        "terrainAndMaterialPrefixSha256": prefix_sha,
+        "sourceReviewTerrainSha256": source_world,
+        "approvedSuccessorProofSha256": ready_sha,
+        "reviewedCarriagewaySourceReceiptSha256": cell["roadSourceReceiptSha256"],
+    }
 
 
 def surface_layers(sources, features_for, scope, wet, bridge):
@@ -234,10 +321,25 @@ def prepare_window(args, index=None):
         trims, proof_sha = reviewed_sidewalk_trims(review, terrain_sha, index.receipt_sha256)
         provenance["sidewalkCohort"] = {"proofSha256": proof_sha, "appliedStreetFeatureIds": applied}
 
+    sybelstrasse = None
+    if getattr(args, "sybelstrasse_15_mask", False):
+        if index is None:
+            raise ValueError("The Sybelstraße 15 mask requires the exact indexed street source")
+        key, mask, replacement, mask_provenance = reviewed_sybelstrasse_trim(
+            HERE.parent / "native_build" / "proofs", args.terrain_wrp, terrain_sha, index
+        )
+        applied_area = mask.intersection(scope).area
+        mask_provenance["appliedAreaInWindowM2"] = applied_area
+        provenance["sybelstrasse15CarriagewayMask"] = mask_provenance
+        if applied_area > 0.:
+            sybelstrasse = key, replacement
+
     def features_for(source):
         if index is not None:
             for key, polygon in index.features(source, bounds):
-                if source == "road_sidewalks" and key in trims:
+                if source == "road_carriageways" and sybelstrasse is not None and key == sybelstrasse[0]:
+                    yield key, sybelstrasse[1]
+                elif source == "road_sidewalks" and key in trims:
                     replacement, expected_area = trims[key]
                     if abs(polygon.area - expected_area) > .00001 or replacement.difference(polygon).area > .00001:
                         raise ValueError(f"Reviewed sidewalk grows beyond its original survey: {key}")
@@ -319,6 +421,8 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--bridge", type=Path, action="append", default=[])
     parser.add_argument("--sidewalk-cohort", type=Path, help="Use the reviewed sidewalk trims in this surveyed window")
+    parser.add_argument("--sybelstrasse-15-mask", action="store_true",
+                        help="Apply the recorded correction to the surveyed Sybelstraße 15 carriageway")
     window = parser.add_mutually_exclusive_group()
     window.add_argument("--bounds", type=float, nargs=4)
     window.add_argument("--native-block", type=int, nargs=2, metavar=("ROW", "COLUMN"))

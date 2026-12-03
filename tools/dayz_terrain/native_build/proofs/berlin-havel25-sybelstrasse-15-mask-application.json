@@ -1,0 +1,68 @@
+{
+  "format": "riffy-berlin-sybelstrasse-carriageway-application-v1",
+  "option": "--sybelstrasse-15-mask",
+  "generatorSha256": "2ae89c33abb18fffc7b442571f41b0b612716120ab3e0ef9b239a0b9ffb7dbed",
+  "witnessJsonSha256": {
+    "baseline": "1bded8a28b59c87971926538cc926edae69190809a20ce5518f188cd45352634",
+    "masked-final": "fcd8ebcb013fc28eb88b5eafbf8909ce857aface8159acd07c484eb7e6064b38",
+    "masked-authority-base": "71a7d7a8277f07542957803aecd68fa28b1cbd30a265637a3ace3d59a2d39d55",
+    "neighbour-baseline": "4ffe1b934287abcbcf2d4ecb83f15dba3d3dd503595d1b39f264ad5a8bb93ff0",
+    "neighbour-masked": "47a8816dcf449b419905e44742d5c6291ad7e1e03de93f684911f97b872fad67"
+  },
+  "reviewAndSources": {
+    "appliedAreaInWindowM2": 6.990133589676272,
+    "approvedSuccessorProofSha256": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa",
+    "buildingId": "DEBE04YY50000LOt",
+    "maskSha256": "efcf39b29e2cf5db117edf2d94a233e20afa51e43f8f2288a85df9b5f834e0ae",
+    "replacementSha256": "94e5ad87f9ded1287f47600e6225ec56d2672684f5cc9d7c8eca96f454fc96ff",
+    "reviewSha256": "da76f0a006a15ef4f0e6fded3240b2ddd1ef87390574a60c844ce1e6f7d2279d",
+    "reviewedCarriagewaySourceReceiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+    "roadFeature": "cm_fahrbahn.7639",
+    "sourceReviewTerrainSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad"
+  },
+  "havel25EditableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "originalEditableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+  "wholeMeshOutputsMatchAcrossBothAllowedWorldsExceptSourceWrpHash": true,
+  "affectedWindowUtm": [
+    384896.0,
+    5818176.0,
+    384992.0,
+    5818272.0
+  ],
+  "adjacentWindowUtm": [
+    384800.0,
+    5818176.0,
+    384896.0,
+    5818272.0
+  ],
+  "adjacentWindowPayloadIdenticalExceptMaskProvenance": true,
+  "onlyChangedTile": "berlin_road_carriageway_0231_0176",
+  "unchangedLayerPayloads": [
+    "cycleway",
+    "sidewalk"
+  ],
+  "totalSurfaceTrianglesBeforeAfter": [
+    574,
+    576
+  ],
+  "affectedCarriagewayTrianglesBeforeAfter": [
+    280,
+    282
+  ],
+  "affectedCarriagewayProjectedAreaM2BeforeAfter": [
+    1933.9278025505132,
+    1926.9376689640276
+  ],
+  "coveredMaskAreaBefore": 6.9901335896760735,
+  "remainingMaskAreaAfterM2": 0.0,
+  "unexpectedChangeOutsideMaskM2": 3.4470514352516295e-09,
+  "exactTrimReadbackM2": 6.990133586485626,
+  "afterMaxTerrainOffsetErrorM": 6.42881997636735e-11,
+  "roadAxisAndPedestrianTunnelSeparateAndUnchanged": true,
+  "distanceMaskToSeparatePedestrianTunnelAxisM": 9.078875942970704,
+  "waterInputSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+  "streetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "wrongTerrainResult": "Survey road surfaces: Sybelstra\u00dfe 15 requires a verified Havel WRP with the exact same terrain",
+  "scope": "Source geometry only, no WRP changes, no native compile, no game run."
+}
