@@ -1,0 +1,115 @@
+{
+  "format": "riffy-charlottenburg-lower-road-source-hold-application-v1",
+  "generatorSha256": "850c8367437712a40f56d467366353d1b86adb31bb3e2a41cc46cf597aac2347",
+  "sourceReadbackSha256": {
+    "baseline": "c17eeaf9772690defc165fa95d9fb7acf284d28dc797fa70b1da149fe152c6aa",
+    "held": "aa368ae682af31cda0840e85f7e7468ceeb0e9aeb549fd42d7d075edfa7dd52b",
+    "combined-baseline": "977e9145e90712d3148234f383377a12052f4674b01817d5c47ba0887e8f5750",
+    "combined-held": "8de53f5a37bc3045d01cb0eee72276c9c060859b4be6d0a90cad0c79e29e7d31"
+  },
+  "underpassHoldOnBoth96mCells": {
+    "consideredWindowUtm": [
+      384800.0,
+      5818464.0,
+      384896.0,
+      5818656.0
+    ],
+    "changedModels": [
+      "berlin_road_carriageway_0234_0175",
+      "berlin_road_carriageway_0235_0175"
+    ],
+    "maxTileOffsetErrorM": 2.358487433129497e-10,
+    "reconstructedTrimM2": 1287.6481349957317,
+    "remainingInHoldM2": 2.87059307921278e-09,
+    "changeOutsideMaskM2": 4.058281889224779e-09,
+    "trianglesBeforeAfter": [
+      1694,
+      1641
+    ],
+    "portalApproachCoveredM2BeforeAfter": [
+      536.4113302663363,
+      536.4113302692108
+    ],
+    "unchangedLayerPayloads": [
+      "cycleway",
+      "sidewalk"
+    ],
+    "sameTileAnchorAndModelName": true
+  },
+  "combinedWithSybelstrasse15Hold": {
+    "consideredWindowUtm": [
+      384800.0,
+      5818176.0,
+      384992.0,
+      5818656.0
+    ],
+    "changedModels": [
+      "berlin_road_carriageway_0231_0176",
+      "berlin_road_carriageway_0234_0175",
+      "berlin_road_carriageway_0235_0175"
+    ],
+    "maxTileOffsetErrorM": 2.358487433129497e-10,
+    "reconstructedTrimM2": 1294.6382685822464,
+    "remainingInHoldM2": 2.8705933012573848e-09,
+    "changeOutsideMaskM2": 6.902917539035021e-09,
+    "trianglesBeforeAfter": [
+      7521,
+      7470
+    ],
+    "portalApproachCoveredM2BeforeAfter": [
+      536.4113302663363,
+      536.4113302692108
+    ],
+    "unchangedLayerPayloads": [
+      "cycleway",
+      "sidewalk"
+    ],
+    "sameTileAnchorAndModelName": true
+  },
+  "holdProvenance": {
+    "appliedFeatureAreaM2": {
+      "cm_fahrbahn.17137": 644.5066693540724,
+      "cm_fahrbahn.19933": 643.1414656468849
+    },
+    "maskSha256": "944a2a2113bf5a58ac73e78ebc705edc9a4a19f19b842a049f9cf7bf2f55ff73",
+    "proofSha256": "b42bdbcc7da5ca5a0070d44fb36ceb6285056c6a1ef4ef5c931d6909818cdbd9",
+    "roadCarriagewaySourceReceiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+    "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+    "tunnelStructureId": "b_bauwerke.18505"
+  },
+  "sybelstrasse15MaskProvenance": {
+    "appliedAreaInWindowM2": 6.990133589676272,
+    "approvedSuccessorProofSha256": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa",
+    "buildingId": "DEBE04YY50000LOt",
+    "maskSha256": "efcf39b29e2cf5db117edf2d94a233e20afa51e43f8f2288a85df9b5f834e0ae",
+    "replacementSha256": "94e5ad87f9ded1287f47600e6225ec56d2672684f5cc9d7c8eca96f454fc96ff",
+    "reviewSha256": "da76f0a006a15ef4f0e6fded3240b2ddd1ef87390574a60c844ce1e6f7d2279d",
+    "reviewedCarriagewaySourceReceiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+    "roadFeature": "cm_fahrbahn.7639",
+    "sourceReviewTerrainSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+    "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad"
+  },
+  "streetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "waterInputSha256": "6499e71ba7800d02b697df0f0be1ea02ec35228646e42856731e7121a9e590a4",
+  "terrainSourceSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "surveyedWaterAndExplicitBridgeKeepHigherPriority": true,
+  "originalCarriagewayClaimReservedAgainstLowerPriorityClasses": true,
+  "syntheticOverlapRegressionPassed": true,
+  "unrelatedEditableTerrainRejectedBeforeOutput": "Survey road surfaces: The Charlottenburg lower-road hold requires the exact reviewed Havel-25 WRP",
+  "scope": "Source geometry only, no WRP placement, native build or game launch.",
+  "targetedUnitTestCountPassed": 8,
+  "directSourceReadbackSha256": "ea6de394c6a6a4334557ccd026c28055be039cf364b43e06d5e009200cf36574",
+  "fullyHeldInteriorControl": {
+    "boundsUtm": [
+      384849.7000226143,
+      5818522.37125,
+      384849.9000226143,
+      5818522.571249999
+    ],
+    "beforeCarriagewayAreaM2": 0.03999999984167516,
+    "sourceStatus": "no_dry_surveyed_surface",
+    "outputTriangleCount": 0,
+    "baselineMeshSha256": "35811761599eca4001711c48c208b2e560153fb33b4ebc459e9007db4cf0214a",
+    "heldMeshSha256": "2c89642726f7d04ea6e290b5d8d6cb5b4446332f305e249b1a173b1a8f441881"
+  }
+}

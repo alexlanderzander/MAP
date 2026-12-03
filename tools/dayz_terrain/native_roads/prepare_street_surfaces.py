@@ -27,6 +27,9 @@ MIN_FACE_AREA = 0.00006
 SYBELSTRASSE_REVIEW_SHA256 = "da76f0a006a15ef4f0e6fded3240b2ddd1ef87390574a60c844ce1e6f7d2279d"
 SYBELSTRASSE_REVIEW_BASE = "berlin-5818-sybelstrasse-15"
 SYBELSTRASSE_REVIEW_TOLERANCE = 0.000001
+CHARLOTTENBURG_HOLD_PROOF_SHA256 = "b42bdbcc7da5ca5a0070d44fb36ceb6285056c6a1ef4ef5c931d6909818cdbd9"
+CHARLOTTENBURG_CARRIAGEWAY_RECEIPT_SHA256 = "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730"
+CHARLOTTENBURG_CARRIAGEWAYS = frozenset(("cm_fahrbahn.17137", "cm_fahrbahn.19933"))
 
 
 def json_file(path):
@@ -189,25 +192,82 @@ def reviewed_sybelstrasse_trim(proofs, terrain_path, terrain_sha, index):
     }
 
 
-def surface_layers(sources, features_for, scope, wet, bridge):
+def reviewed_charlottenburg_hold(proofs, terrain_sha, index):
+    proof_path = proofs / "berlin-5818-charlottenburg-havel25-underpass-hold.json"
+    if digest(proof_path) != CHARLOTTENBURG_HOLD_PROOF_SHA256:
+        raise ValueError("The exact Charlottenburg lower-road hold evidence is required")
+    proof = json_file(proof_path)
+    if (terrain_sha != proof["sourceProofs"]["havel25EditableWrpSha256"]
+            or not proof["sourceHoldOnly"] or proof["lowerRoadMeshGenerated"]):
+        raise ValueError("The Charlottenburg lower-road hold requires the exact reviewed Havel-25 WRP")
+    receipt = index.metadata["sources"]["road_carriageways"]["receiptSha256"]
+    if receipt != CHARLOTTENBURG_CARRIAGEWAY_RECEIPT_SHA256:
+        raise ValueError("The Charlottenburg hold requires the reviewed carriageway data")
+    mask_path = proofs / "berlin-5818-charlottenburg-lower-road-hold.geojson"
+    mask_sha = digest(mask_path)
+    if mask_sha != proof["sourceOnlyRoadHoldMaskSha256"]:
+        raise ValueError("The Charlottenburg lower-road polygons differ from their proof")
+    mask = json_file(mask_path)
+    if mask["crs"]["properties"]["name"] != CRS_URN:
+        raise ValueError("The Charlottenburg hold must use EPSG:25833")
+
+    holds = {}
+    for feature in mask["features"]:
+        key, properties = feature["id"], feature["properties"]
+        region = shape(feature["geometry"])
+        if (key not in CHARLOTTENBURG_CARRIAGEWAYS or key in holds
+                or properties["roadFeatureId"] != key
+                or properties["tunnelStructureId"] != proof["officialTunnelId"]
+                or region.geom_type != "Polygon" or region.has_z or not region.is_valid or region.is_empty
+                or abs(region.area - proof["laneHoldAreasM2"][key]) > .000001):
+            raise ValueError(f"Invalid Charlottenburg lower-road hold for {key}")
+        holds[key] = region
+    if holds.keys() != CHARLOTTENBURG_CARRIAGEWAYS:
+        raise ValueError("The Charlottenburg hold must name both surveyed lower carriageways exactly once")
+    window = shapely.union_all(list(holds.values())).bounds
+    originals = dict(index.features("road_carriageways", window))
+    for key, region in holds.items():
+        if key not in originals or region.difference(originals[key]).area > .000001:
+            raise ValueError(f"The Charlottenburg hold leaves its indexed road feature: {key}")
+    return holds, {
+        "proofSha256": CHARLOTTENBURG_HOLD_PROOF_SHA256,
+        "maskSha256": mask_sha,
+        "tunnelStructureId": proof["officialTunnelId"],
+        "roadCarriagewaySourceReceiptSha256": receipt,
+        "terrainAndMaterialPrefixSha256": proof["sourceProofs"]["havel25TerrainPrefixSha256"],
+    }
+
+
+def surface_layers(sources, features_for, scope, wet, bridge, *, carriageway_holds=None):
     claimed = shapely.union(wet, bridge)
     for kind, source_name in LAYERS:
         features = []
         horizontal = []
+        mask_by_feature = carriageway_holds if kind == "carriageway" else None
+        planned = []
         for key, geometry in features_for(source_name):
             features.append(key)
             horizontal.append(geometry)
+            if mask_by_feature:
+                mask = mask_by_feature.get(key)
+                planned.append(geometry.difference(mask) if mask is not None else geometry)
         footprint = clip_polygons(horizontal, scope)
         usable = shapely.difference(footprint, claimed)
+        if mask_by_feature:
+            surface = clip_polygons(planned, scope).difference(claimed)
+        else:
+            surface = usable
+        # The source still owns the surveyed carriageway projection, even where
+        # its terrain drape is held. A cycleway or sidewalk must not fill it.
         claimed = shapely.union(claimed, usable)
-        yield kind, usable, {
+        yield kind, surface, {
             "sourceFeaturesInWindow": len(features),
             "sourceIds": sorted(features),
             "sourceLicense": sources[source_name]["license"],
             "surveyedSurfaceAreaM2": footprint.area,
             "waterIntersectionM2": footprint.intersection(wet).area,
             "bridgeIntersectionM2": footprint.intersection(bridge).area,
-            "drySurfacePlannedM2": usable.area,
+            "drySurfacePlannedM2": surface.area,
         }
 
 
@@ -334,6 +394,19 @@ def prepare_window(args, index=None):
         if applied_area > 0.:
             sybelstrasse = key, replacement
 
+    carriageway_holds = None
+    if getattr(args, "charlottenburg_lower_road_hold", False):
+        if index is None:
+            raise ValueError("The Charlottenburg lower-road hold requires the exact indexed street source")
+        holds, hold_provenance = reviewed_charlottenburg_hold(
+            HERE.parent / "native_build" / "proofs", terrain_sha, index
+        )
+        carriageway_holds = {key: mask for key, mask in holds.items() if mask.intersection(scope).area > 0.}
+        hold_provenance["appliedFeatureAreaM2"] = {
+            key: mask.intersection(scope).area for key, mask in carriageway_holds.items()
+        }
+        provenance["charlottenburgLowerRoadHold"] = hold_provenance
+
     def features_for(source):
         if index is not None:
             for key, polygon in index.features(source, bounds):
@@ -355,7 +428,8 @@ def prepare_window(args, index=None):
                       bridgeSourceSha256=[digest(path) for path in args.bridge])
     with NativeGround(args.terrain_wrp, FRAME) as ground:
         result, _ = mesh_window(bounds, scope, sources, features_for, wet, bridge, ground, provenance,
-                                allow_empty=bool(args.native_block))
+                                allow_empty=bool(args.native_block or carriageway_holds),
+                                carriageway_holds=carriageway_holds)
     if args.out.exists():
         raise FileExistsError(args.out)
     with TemporaryDirectory(prefix=".survey-streets-", dir=args.out.parent) as temp:
@@ -378,7 +452,7 @@ def write_mesh(path, result):
 
 
 def mesh_window(bounds, scope, sources, features_for, wet, bridge, ground, provenance, *, allow_empty=False,
-                capture_boundaries=False):
+                capture_boundaries=False, carriageway_holds=None):
     result = {
         "format": "berlin-terrain-street-meshes-1",
         "world": "berlinfull",
@@ -393,7 +467,8 @@ def mesh_window(bounds, scope, sources, features_for, wet, bridge, ground, prove
         "tiles": [],
     }
     boundary_sources = {}
-    for kind, geometry, details in surface_layers(sources, features_for, scope, wet, bridge):
+    for kind, geometry, details in surface_layers(sources, features_for, scope, wet, bridge,
+                                                   carriageway_holds=carriageway_holds):
         omitted_faces = [] if capture_boundaries else None
         meshes, omitted = tessellate(geometry, ground, kind, omitted_faces)
         coverage = sum(tile["meshedAreaM2"] for tile in meshes)
@@ -423,6 +498,8 @@ def main():
     parser.add_argument("--sidewalk-cohort", type=Path, help="Use the reviewed sidewalk trims in this surveyed window")
     parser.add_argument("--sybelstrasse-15-mask", action="store_true",
                         help="Apply the recorded correction to the surveyed Sybelstraße 15 carriageway")
+    parser.add_argument("--charlottenburg-lower-road-hold", action="store_true",
+                        help="Withhold the two reviewed ground-draped carriageways beneath Charlottenburg station")
     window = parser.add_mutually_exclusive_group()
     window.add_argument("--bounds", type=float, nargs=4)
     window.add_argument("--native-block", type=int, nargs=2, metavar=("ROW", "COLUMN"))
