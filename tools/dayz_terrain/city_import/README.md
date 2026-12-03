@@ -17,8 +17,11 @@ Ohne Auswahl berücksichtigt der Abruf die bisherigen Standardquellen im vorhand
 
 `fetch-city.sh` lädt die zusätzlichen WFS-Ebenen, TrueDOP 2026 und ALS nacheinander. Bestehende Standardaufrufe und der alte `TrueDOP`-Bestand bleiben verwendbar. Die neun TrueDOP-Archive belegen rund 20 GB, die neun vollständigen ALS-Archive rund 447 GB. Bei einem Abbruch führt derselbe Aufruf die Regionaldownloads mit denselben Quellversionen fort. Halte Archivcache und Scratch-Ausgabe getrennt. Prüfe den freien Platz für noch fehlende Archive und den nativen Build vor dem Start. [Berliner Laserscan-AToM](https://gdi.berlin.de/data/a_als/atom/0.atom) · [TrueDOP 2026](https://gdi.berlin.de/data/truedop_2026/atom/0.atom)
 
+Nach einem Abbruch in der Rasterphase setzt `--rasters-only` beim TrueDOP- oder ALS-Cache an. Verwende diese Option, sobald der WFS-Lauf ein vollständiges Quellmanifest geschrieben hat. Ein Hintergrundjob kann denselben Aufruf zeitversetzt wiederholen. Die Teildatei ist an die vom Anbieter bestätigte Länge und starke ETag gebunden.
+
 ```bash
 bash tools/dayz_terrain/city_import/fetch-city.sh "$IMPORTER" "$CACHE"
+bash tools/dayz_terrain/city_import/fetch-city.sh "$IMPORTER" "$CACHE" --rasters-only
 "$IMPORTER" als-batch "$ALS_MANIFEST" "$SSD/als-evidence" "$NEW_ALS_REPORT" \
   --bounds 388000 5816000 394000 5821000
 "$IMPORTER" district-coverage "$EXISTING_VECTOR_MANIFEST" "$ALKIS_INDEX" \

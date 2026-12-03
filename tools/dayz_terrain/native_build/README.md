@@ -13,6 +13,17 @@ python3 tools/dayz_terrain/native_build/stage_city_plan.py \
 
 `compiler-batches.json` ist der Fertigbeleg für die Eingaben. Jede Gruppe mit Modellen enthält eine eigene `batch.json` und eine `inputs.sha256` mit den Pfaden der bereitgestellten Dateien. Die Vorbereitung läuft ohne Proton. Die Kompilierung einer vorbereiteten Gruppe erfolgt anschließend über `binarize-linux.sh --city-batch "$COMPILER_INPUT/batch-01"`. Für eine Nutzung im Spiel folgen ODOL-Prüfung, Weltintegration und Signierung.
 
+Für eine animierte Gebäudetür übernimmt `stage_city_door.py` das geprüfte MLOD und die beiden Konfigurationen aus dem Tür-Quellbeleg. Mit `--baseline` verwendet der Stager das im Quellbeleg festgeschriebene ursprüngliche Modell ohne Animation. Beide Projekte erhalten jeweils einen eigenen Compiler-Präfix und einen Beleg für ihre Eingabedateien.
+
+```bash
+native=tools/dayz_terrain/native_build
+python3 "$native/stage_city_door.py" "$DOOR_SOURCE" "$COMPILER_SEED" "$DOOR_BUILD" --reflink
+python3 "$native/stage_city_door.py" "$DOOR_SOURCE" "$COMPILER_SEED" "$BASE_BUILD" \
+  --reflink --baseline "$BASE_MLOD_MANIFEST"
+bash "$native/binarize-linux.sh" --city-model "$BASE_BUILD" lod2_389_5818 berlin_debe01yyk0002lw7.p3d
+bash "$native/binarize-linux.sh" --city-model "$DOOR_BUILD" lod2_389_5818 berlin_debe01yyk0002lw7.p3d
+```
+
 ## Terrain-Builder-Import
 
 Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.

@@ -294,7 +294,27 @@ fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
     } else if a != b && (a == c || b == c) {
         Some([a, b])
     } else {
-        None
+        // Survey rounding can put three distinct corners on a common axis.
+        // Select the segment extremes using exact coordinates; do not infer a
+        // collapse from a small area or a nearly collinear turn.
+        let varying_axis = if a[0] == b[0] && b[0] == c[0] {
+            1
+        } else if a[1] == b[1] && b[1] == c[1] {
+            0
+        } else {
+            return None;
+        };
+        let mut points = [a, b, c];
+        if !points
+            .iter()
+            .flatten()
+            .all(|coordinate| coordinate.is_finite())
+        {
+            return None;
+        }
+        points.sort_by(|left, right| left[varying_axis].total_cmp(&right[varying_axis]));
+        let [start, _, end] = points;
+        (start != end).then_some([start, end])
     }
 }
 
@@ -585,5 +605,34 @@ mod tests {
         assert!(collision_parts(&[solid.clone(), segment], &[[0., 5.], [1., 6.]]).is_err());
         let outside = vec![[0., 0.], [0., 0.], [3., 0.]];
         assert!(collision_parts(&[solid, outside], &limits).is_err());
+    }
+
+    #[test]
+    fn distinct_axis_collinear_corners_require_full_segment_coverage() {
+        let upper = [-8.458, 18.5515];
+        let middle = [-8.458, 18.5495];
+        let lower = [-8.458, 18.5475];
+        let neighbor = [-2.856, 26.2285];
+        let cover = vec![upper, lower, neighbor];
+        let collapsed = vec![upper, middle, lower];
+        let limits = [[-0.5, 15.657]; 2];
+        assert_eq!(collapsed_triangle(&collapsed), Some([lower, upper]));
+        let parts = collision_parts(&[collapsed.clone(), cover], &limits).unwrap();
+        assert_eq!(parts.solids.len(), 1);
+        assert_eq!(parts.changes.covered_collapses, [[0, 1]]);
+
+        let partial_cover = vec![upper, middle, neighbor];
+        assert!(collision_parts(&[collapsed, partial_cover], &limits).is_err());
+        assert_eq!(
+            collapsed_triangle(&[[3., 1.], [1., 1.], [2., 1.]]),
+            Some([[1., 1.], [3., 1.]])
+        );
+        assert_eq!(
+            collapsed_triangle(&[upper, [-8.4579, 18.5495], lower]),
+            None
+        );
+
+        let concave = vec![[0., 0.], [2., 0.], [1., 1.], [2., 2.], [0., 2.]];
+        assert!(collision_parts(&[concave], &[[0., 3.]]).is_err());
     }
 }

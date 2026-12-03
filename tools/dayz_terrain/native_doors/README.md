@@ -46,4 +46,13 @@ export_door_source "$ORIGINAL/models/$name.p3d" "$PLAN" "$SOURCE" \
   --haus-huth "$GEOMETRY" "$ORIGINAL/manifest.json"
 ```
 
-Der zweite Export prüft die Prüfsummen von Geometrie, MLOD und Manifest gemeinsam mit der Modellidentität und dem Kartenanker. Er ergänzt die Bewegungsauswahl in beiden sichtbaren Auflösungen und in Geometry, View und Fire. Die bisherige Roadway und die ursprünglichen Modellflächen bleiben in der Rückleseprüfung unverändert erhalten. Das Paket enthält die Modell- und Hauskonfiguration für einen isolierten Build derselben Gebäudeklasse. Die native Kompilierung und der Spieltest für Haus Huth stehen aus.
+Der zweite Export prüft die Prüfsummen von Geometrie, MLOD und Manifest gemeinsam mit der Modellidentität und dem Kartenanker. Er ergänzt die Bewegungsauswahl in beiden sichtbaren Auflösungen und in Geometry, View und Fire. Die bisherige Roadway und die ursprünglichen Modellflächen bleiben in der Rückleseprüfung unverändert erhalten. Das Paket enthält die Modell- und Hauskonfiguration für einen isolierten Build derselben Gebäudeklasse.
+
+Nach den getrennten nativen Builds prüft der Haus-Huth-Modus beide ODOL-Dateien. Verwende für beide den unveränderten Dateinamen `berlin_debe01yyk0002lw7.p3d`. Der Prüfer liest den Quellbeleg neben `addon` und das ursprüngliche Manifest neben `models`. Er prüft die Modell- und Konfigurationsdateien anhand ihrer Prüfsummen sowie die nativen Kollisions- und Roadway-Flächen anhand der jeweiligen MLOD-Quelle. Er vergleicht außerdem die LODs, die bewegte Auswahl, den Schwenkwinkel und die Achs-, Ton- und Aktionspunkte. Der Test der Türinteraktion im Spiel folgt separat.
+
+```bash
+verify_door_odol "$BASE_ODOL/$name.p3d" "$DOOR_ODOL/$name.p3d" "$PLAN" \
+  --haus-huth "$SOURCE/door-source-proof.json" "$ORIGINAL/manifest.json"
+```
+
+Beide Haus-Huth-Varianten wurden mit dem isolierten Compiler nativ als ODOL geschrieben. Die Rückleseprüfung akzeptierte die fünf bewegten LODs, Achse, Aktionspunkt, Tonpunkt, den 90-Grad-Schwenk und alle zwölf ursprünglichen Roadway-Flächen. Der Beleg `odol-verification.json` bindet beide nativen Dateien an die geprüfte Fenstergeometrie und den Tür-Quellbeleg. Im Spiel werden Bedienung, Kollision am geöffneten Blatt und KI-Wegfindung noch geprüft.

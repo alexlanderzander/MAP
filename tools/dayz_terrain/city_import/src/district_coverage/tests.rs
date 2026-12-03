@@ -17,6 +17,38 @@ fn rectangle(w: f64, s: f64, e: f64, n: f64) -> Polygon {
 }
 
 #[test]
+fn assigns_local_footprint_bounds_to_projected_districts() -> Result<()> {
+    let connection = Connection::open_in_memory()?;
+    connection.execute_batch(
+        "CREATE VIRTUAL TABLE tile_bounds USING rtree(id, west, east, south, north);
+         INSERT INTO tile_bounds VALUES (1, 10.0, 20.0, 28.0, 32.0),
+                                         (2, 70.0, 80.0, 48.0, 52.0),
+                                         (3, 124.0, 130.0, 18.0, 22.0);",
+    )?;
+    let mut districts = PolygonIndex::new();
+    districts.insert(rectangle(0.0, 0.0, 60.0, 120.0), 0);
+    districts.insert(rectangle(60.0, 0.0, 120.0, 120.0), 1);
+    let mut buildings = Vec::new();
+    assert_eq!(
+        record_indexed_buildings(&connection, ORIGIN, |point| {
+            buildings.push((point, districts.hits(point).min()));
+        })?,
+        3
+    );
+    buildings.sort_by(|(left, _), (right, _)| left[0].total_cmp(&right[0]));
+    let [x, y] = ORIGIN;
+    assert_eq!(
+        buildings,
+        vec![
+            ([x + 15.0, y + 30.0], Some(0)),
+            ([x + 75.0, y + 50.0], Some(1)),
+            ([x + 127.0, y + 20.0], None),
+        ]
+    );
+    Ok(())
+}
+
+#[test]
 fn deduplicates_water_and_respects_districts_holes_and_depth_classes() {
     let [x, y] = ORIGIN;
     let mut districts = PolygonIndex::new();

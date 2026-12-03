@@ -347,9 +347,27 @@ fn open_index(path: &Path) -> Result<Connection> {
         .with_context(|| format!("Opening read-only index {}", path.display()))
 }
 
+fn record_indexed_buildings(
+    connection: &Connection,
+    [origin_x, origin_y]: Point,
+    mut record: impl FnMut(Point),
+) -> Result<usize> {
+    let mut statement = connection.prepare("SELECT west, south, east, north FROM tile_bounds")?;
+    let mut rows = statement.query([])?;
+    let mut counted = 0;
+    while let Some(row) = rows.next()? {
+        let local = Extent([row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?]);
+        let [x, y] = local.center();
+        // The R-tree stores bounds relative to the verified Berlin origin.
+        record([x + origin_x, y + origin_y]);
+        counted += 1;
+    }
+    Ok(counted)
+}
+
 fn count_buildings(
     directory: &Path,
-    mut record: impl FnMut(Point),
+    record: impl FnMut(Point),
     hashes: &mut BTreeMap<String, String>,
 ) -> Result<FootprintCounts> {
     let receipt_path = directory.join("footprint-index.json");
@@ -375,17 +393,7 @@ fn count_buildings(
         "ALKIS footprint index checksum or size changed"
     );
     let connection = open_index(&database)?;
-    let mut statement = connection.prepare("SELECT west, south, east, north FROM tile_bounds")?;
-    let mut rows = statement.query([])?;
-    let mut counted = 0;
-    while let Some(row) = rows.next()? {
-        let mut bounds = [0.0; 4];
-        for (index, coordinate) in bounds.iter_mut().enumerate() {
-            *coordinate = row.get(index)?;
-        }
-        record(Extent(bounds).center());
-        counted += 1;
-    }
+    let counted = record_indexed_buildings(&connection, input.origin, record)?;
     ensure!(
         counted == counts.valid,
         "Unexpected number of indexed ALKIS footprints"
