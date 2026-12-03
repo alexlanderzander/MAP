@@ -31,3 +31,5 @@ The transformation and Rust export were repeated with identical geometry, receip
 | `berlin_debe01yyk0003rvu.p3d` | `9e86805d01bd0e226378650971411860eca4f909e7b9e2629766eadc20690574` |
 
 Binarize compiled both revised models. The independent ODOL check matched the collision and Roadway faces against the MLOD inputs. Both ODOL bounding boxes and model centres match the signed versions exactly, so the existing surveyed placement coordinates apply. Packaging with the combined world and driving through both passages in DayZ remain pending. [Native compiler and readback proof](proofs/potsdamer-am-karlsbad-odol.json)
+
+The rebuilt Potsdamer tile includes both revised passages. All 539 compiled models passed collision readback and all 540 PBO members passed the content and signature checks with the local test key. The 537 unaffected MLOD sources stayed byte-identical. Binarize produced different ODOL bytes for 31 of the 539 models, and all 539 native bounds and centres matched their earlier values. The PBO keeps the same model paths and classes for use with the matching WRP. [Revised signed shard proof](proofs/potsdamer-am-karlsbad-signed-shard.json)
