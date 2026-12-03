@@ -26,14 +26,15 @@ bash "$native/binarize-linux.sh" --city-model "$DOOR_BUILD" lod2_389_5818 berlin
 
 ## Wannsee-Wassermodelle in eine Testwelt übernehmen
 
-Der Wannsee-Stager übernimmt die geprüfte editierbare WRP und 13 native Wassermodelle in eine Kopie des bisherigen Compiler-Projekts. Die unveränderten Dateien behalten ihre Prüfsummen. Der Launcher prüft die vollständige Eingabeliste vor der Kompilierung. Fehlende Standardmaterialien werden nur im lokalen Arbeitslaufwerk ergänzt.
+Der Wannsee-Stager übernimmt die geprüfte editierbare WRP, 13 native Wassermodelle und die bisherigen Prüfsummen in ein separates Compiler-Projekt. Der Launcher prüft die vollständige Eingabeliste vor der Kompilierung. Fehlende Standardmaterialien werden im lokalen Arbeitslaufwerk ergänzt. `GEO_PYTHON` verweist auf die Python-Umgebung mit Shapely.
 
 ```bash
+native=tools/dayz_terrain/native_build
 water=tools/dayz_terrain/native_water
 python3 "$native/stage_wannsee_water_world.py" "$BASE_WORLD_COMPILER" "$WATER_CANDIDATE" \
   "$WATER_MODEL_AUDIT" "$STOCK_WORKDRIVE_DZ" "$CITY_IMPORTER" "$WATER_WORLD_COMPILER"
 bash "$native/binarize-linux.sh" "$WATER_WORLD_COMPILER"
-python3 "$water/audit_wannsee_native_world.py" \
+"$GEO_PYTHON" "$water/audit_wannsee_native_world.py" \
   --base "$BASE_WORLD_COMPILER/project/riffy/berlinfull/berlinfull.wrp" \
   --candidate "$WATER_CANDIDATE" --native "$WATER_WORLD_COMPILER/output/berlinfull.wrp" \
   --surface-manifest "$WATER_SURFACES" --terrain-proof "$WATER_DEPTH_AUDIT" \
@@ -45,6 +46,10 @@ python3 "$native/package_wannsee_water_world.py" "$WATER_WORLD_COMPILER" "$BASE_
 ```
 
 `pack_wannsee_water_fixture.py` erstellt die separate Wasserkachel mit demselben lokalen Testschlüssel. Die Paketprüfung kontrolliert die neue Welt, ihre Abhängigkeit von der Wasserkachel und die wiederverwendeten signierten Gebäude-PBOs. Schwimmen und Ausstieg am Ufer sind Teil der anschließenden Spielabnahme.
+
+Bei Proton-Status 247 dokumentiert das Compiler-Protokoll getrennt den Windows-Status. Für das lokale Testpaket lässt sich durch einen zweiten unabhängigen Build mit denselben versiegelten Eingaben bestätigen, dass beide Windows-Läufe erfolgreich abgeschlossen wurden und denselben Gelände- und Objektvergleich bestehen. Übergib dazu `--confirm-native-finish "$SECOND_BUILD" --importer "$CITY_IMPORTER"`. Der Paketbeleg enthält dann die Prüfsummen beider Ausgaben.
+
+Mit `--signed-haus-huth "$SIGNED_HAUS_HUTH"` erhält dasselbe Testpaket auch die animierte Tür von Haus Huth. Der Paketbau prüft die ursprüngliche Modell-Zuordnung und Signatur für die exakt betroffene Kachel. So können Schwimmen und Türfunktion auf derselben Karte geprüft werden.
 
 ## Terrain-Builder-Import
 
