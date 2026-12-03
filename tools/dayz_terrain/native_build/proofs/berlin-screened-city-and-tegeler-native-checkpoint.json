@@ -1,0 +1,97 @@
+{
+  "format": "riffy-berlin-screened-city-and-tegeler-native-checkpoint-1",
+  "world": "berlinfull",
+  "coverage": {
+    "gitTrackedReport": "tools/dayz_terrain/dayz_assets/proofs/berlin-521-tile-district-coverage.json",
+    "surveyedTiles": 521,
+    "declaredTileCount": 925,
+    "scope": "source geometry coverage"
+  },
+  "signedScreenedCity": {
+    "proof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/seven-city-native.AmGPPjYz/signed/package-proof.json",
+      "sha256": "8f6d4c2efd6de16d7c30eb1d8f6b7bceb913abfaff9332f5bd8a627ab08a844e"
+    },
+    "appendedBuildings": 7,
+    "signedArchiveCount": 35,
+    "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 300987 object IDs/transforms and 13152 indexed model paths match the source WRP",
+    "missionProof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/seven-city-native.AmGPPjYz/signed-city-mission/proof.json",
+      "sha256": "536eccfea358fc0b08ebfd495dff2aff06a22e3d70f58afb6bd1bd94261adabe"
+    },
+    "retainedLootGroups": 11749,
+    "newLootProbe": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/seven-city-native.AmGPPjYz/native-loot-plan/plans/placements-0001.json",
+      "sha256": "a7a9c656f381cf28c28c9295860b730097ac2c5f825e3aec5faa85f83290f411"
+    },
+    "plannedLootPoints": 28,
+    "newLootFloorsVerifiedInDayZ": false
+  },
+  "signedTegelerSuccessor": {
+    "proof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/tegeler-water-native-world.htQMSk1k/signed/package-proof.json",
+      "sha256": "24a3c428b189a88c662b461411c4e79f1357769698cfca6bb848b4701b1c7699"
+    },
+    "appendedWaterModels": 9,
+    "physicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 300996 object IDs/transforms and 13161 indexed model paths match the source WRP",
+    "missionProof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/tegeler-water-native-world.htQMSk1k/signed-water-mission/proof.json",
+      "sha256": "9650fe5e030c2f2fe3cb6b5c0e4967fe6b80567ce38ce5986d14b6a2542a5c8e"
+    },
+    "isolatedSwimProof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/tegeler-water-native-world.htQMSk1k/engine-swim/swim-verification.json",
+      "sha256": "837b3ee354b3d901e58d75de8276abdbbd0df78fe8506fb6d7a21533a51b0f79"
+    },
+    "localSwimCases": [
+      {
+        "reach": "tegeler_see",
+        "status": "returned_to_bank",
+        "nativeWaterFlagObserved": false,
+        "nativeSwimConfirmed": true,
+        "swimDisplacementMetres": 3.04089,
+        "distanceThresholdReached": true,
+        "dryBankReturnConfirmed": true,
+        "bankReturnDistanceMetres": 1.5960884757759621,
+        "firstSwimDayzXYZ": [
+          14140.1,
+          30.1046,
+          31662.8
+        ],
+        "finalDayzXYZ": [
+          14129.2,
+          33.0643,
+          31666.5
+        ]
+      }
+    ],
+    "bufferedReportCrosscheckedAgainstConsoleAndScript": true
+  },
+  "navigationPreparation": {
+    "plan": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/tegeler-water-native-world.htQMSk1k/combined-navigation-plan/proof.json",
+      "sha256": "f51bedcc5ac1ebc0dc108f261ac41e177c82e4e3cdf8ff22db0686278a01ac63"
+    },
+    "signedInputProof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/tegeler-water-native-world.htQMSk1k/navigation-input/preparation.json",
+      "sha256": "85f916ba76bddc24fe320d3a0ffb20eb1b56b07eb1993926607a8ad6354120a3"
+    },
+    "requestedTiles": 733,
+    "nativeCaptureRun": false
+  },
+  "heerstrasseEastApproach": {
+    "nativeModelProof": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/heerstrasse-detached-roadway.10YiWo/native-roadway-readback.json",
+      "sha256": "eb8518da120bb6c291b0095335d69c893ef9f1ca9e523be738f031b2f4da8312"
+    },
+    "nextEditablePlacement": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/heerstrasse-tegel-placement.PAi2yv/editable-candidate/append-contract.json",
+      "sha256": "a0c32336f4d7bf63cd7d1bff8d9aac380e460d5b8797a18f770798304f243a4f"
+    },
+    "nativeRoadwayTriangles": 1296,
+    "roadWorldCompiled": false,
+    "vehicleAndClearanceVerifiedInDayZ": false
+  },
+  "windowsGameplayTested": false,
+  "citywidePlayabilityVerified": false,
+  "releaseApproval": false
+}

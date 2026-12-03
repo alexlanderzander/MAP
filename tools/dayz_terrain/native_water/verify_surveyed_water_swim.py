@@ -290,7 +290,16 @@ def verify(args):
     traces = {name: trace for name, lines in logs.items() if (trace := markers(lines))}
     require(traces, "No native swim actor records in sealed engine logs")
     trace = traces.get(console_name) or next(iter(traces.values()))
-    require(all(record == trace for record in traces.values()), "Conflicting console and RPT probe records")
+    corroborated_console = traces.get(console_name) == trace and any(
+        PurePosixPath(name).name.startswith("script_") and record == trace for name, record in traces.items())
+    buffered = []
+    for name, record in traces.items():
+        if record == trace:
+            continue
+        require(PurePosixPath(name).suffix.casefold() == ".rpt" and corroborated_console
+                and len(record) < len(trace) and record == trace[:len(record)],
+                "Conflicting console and RPT probe records")
+        buffered.append(name)
     cases = parse_trace(trace, launch["terrainArchiveSha256"], routes)
     require(result.get("outcome") == "probe_reported_done", "Native process ended without acknowledging probe completion")
     passed = all(case["dryBankReturnConfirmed"] for case in cases)
@@ -303,7 +312,8 @@ def verify(args):
             "routePlanSha256": launch["routePlanSha256"], "swimProbeInputProofSha256": launch["swimProbeInputProofSha256"],
             "sourceRuntimeOutcome": result.get("outcome"), "engineProcessExitCode": result["engineProcessExitCode"],
             "launchSha256": result["launchSha256"], "logSha256": result["logSha256"],
-            "actorTraceLogs": sorted(traces), "seamSwimVerified": False, "citywidePlayabilityVerified": False}
+            "actorTraceLogs": sorted(traces), "bufferedActorTraceLogs": sorted(buffered),
+            "seamSwimVerified": False, "citywidePlayabilityVerified": False}
 
 
 def main():

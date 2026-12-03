@@ -170,6 +170,32 @@ class SwimEvidenceTest(unittest.TestCase):
                 self.assertTrue(receipt["allReviewedRoutesPassed"])
                 self.assertFalse(receipt["allThreeRoutesPassed"])
 
+    def test_buffered_rpt_requires_matching_complete_console_and_script_trace(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            trace_lines = scoped_trace([TEGEL])
+            artifacts = sealed_fixture(root, mission=TEGEL_MISSION, routes=[TEGEL], lines=trace_lines)
+            result = json.loads(artifacts.result.read_bytes())
+            console, report = root / "engine.log", root / "engine.RPT"
+            console.write_text(console.read_text() + "\n".join(trace_lines) + "\n")
+            report.write_text("\n".join(trace_lines[:2]) + "\n")
+            for path in (console, report):
+                result["logSha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+            write_document(artifacts.result, result)
+            receipt = verify(artifacts)
+            self.assertTrue(receipt["allReviewedRoutesPassed"])
+            self.assertEqual(receipt["bufferedActorTraceLogs"], ["engine.RPT"])
+            script_digest = result["logSha256"].pop("script_example.log")
+            write_document(artifacts.result, result)
+            with self.assertRaisesRegex(ValueError, "Conflicting console and RPT"):
+                verify(artifacts)
+            result["logSha256"]["script_example.log"] = script_digest
+            report.write_text(report.read_text().replace("id=tegeler_see", "id=another_site"))
+            result["logSha256"][report.name] = hashlib.sha256(report.read_bytes()).hexdigest()
+            write_document(artifacts.result, result)
+            with self.assertRaisesRegex(ValueError, "Conflicting console and RPT"):
+                verify(artifacts)
+
     def test_scoped_plan_rejects_empty_duplicate_invalid_and_legacy_mismatches(self):
         cases = (([], TEGEL_MISSION), ([{"reach": "hold", "status": HELD}], TEGEL_MISSION),
                  ([TEGEL, TEGEL], TEGEL_MISSION), ([{**TEGEL, "reach": "broken label"}], TEGEL_MISSION),
