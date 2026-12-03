@@ -1,0 +1,141 @@
+{
+  "exporterSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "sweepProofSha256": "e5508ec5de473c1dc25803fa476d154f2d8dd9ac0a6a8c6095cdcf808ca51794",
+  "byTile": {
+    "LoD2_373_5822": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "d49d1f2eb99dc1e31785f237340669804100b55e2daf84d9aa1d35bbe0580847",
+      "valid": 1
+    },
+    "LoD2_374_5810": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "604360391de5d593f33717ab0fe40ef5c2b9227b2d1fe0f91aa684bf8b5fad8d",
+      "valid": 1
+    },
+    "LoD2_374_5824": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "489cb6a13df19b07050adb2c76ae5212dc1071fc0a6a542f7cd9b4a5632b6df3",
+      "valid": 1
+    },
+    "LoD2_377_5809": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "c4abd4c54fbc66dcfbc4ae111469b8fd66c3b496b89d8fc3f0abe897811a3fc0",
+      "valid": 1
+    },
+    "LoD2_377_5819": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "b8e6c7686c7f6a2bb61134dc08a2edd55e54ae77a9584bfe7de042c62be5be6d",
+      "valid": 1
+    },
+    "LoD2_377_5822": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "354d03fc8a6f3cc9ae90778c6bc0ffeccdd925fdd663bd422d94a202d9c7c614",
+      "valid": 1
+    },
+    "LoD2_378_5821": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "74d44146e6b610099422b1aeb100dac08c29c77c525702ca322c9f8ea1524203",
+      "valid": 1
+    },
+    "LoD2_378_5823": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "223627a62b885c18999ab8a6d0a885ac4cbc60a5fdecabd0f80431bcad9c0e49",
+      "valid": 2
+    },
+    "LoD2_378_5824": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "fc70f478a53215e88caa29b5d400c7e24572fd7dacacb48b149b3c54888e0c35",
+      "valid": 1
+    },
+    "LoD2_378_5825": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "fc8715c95c6ce69437dac732c06ed659708aa5ae33451c7496112135fd527ae8",
+      "valid": 2
+    },
+    "LoD2_379_5818": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "577805736b537cb982a303a6b6d0735f97680efb50545f86ba5a0d2afff41d12",
+      "valid": 1
+    },
+    "LoD2_379_5822": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 2,
+      "sourceGeometrySha256": "3c760e47f6950841f760b6fdf6a788d573bfb4b2a32f823b6bdb05ab30a64185",
+      "valid": 2
+    },
+    "LoD2_379_5823": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "44937d4dff897459ec0408d1576fbcb01c3d3f5850c55b11577eb025f8ad1227",
+      "valid": 1
+    },
+    "LoD2_379_5824": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "e88fade35db2a4816263cf529dafe71b3a8ecf3406ed1b860d5620460d2f53a8",
+      "valid": 1
+    },
+    "LoD2_380_5811": {
+      "exitCode": 0,
+      "format": "berlin-city-direct-mlod-audit-1",
+      "invalid": [],
+      "repaired": [],
+      "requested": 1,
+      "sourceGeometrySha256": "958f1c14a88bdc079f84cbbd7505b03591992f328eb21d894f10ce6cd45ce450",
+      "valid": 1
+    }
+  }
+}

@@ -1,0 +1,1721 @@
+{
+  "source": {
+    "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+    "source171CheckpointsSha256": "0ec22eac9baa1234159c87d1765776f5ca8db5fc23bfe8f2703c011e4548f3ed",
+    "districtProofSha256": "897aa84514f26f874c87575228dbf5b028ccc6b932038b84354799680cd2a159"
+  },
+  "officialRoofPilotSha256": "76aa53cbfaac778d98d7b7c3d91104e0eec326bb8adaf63c981dc4cdecc3ebe3",
+  "methodSha256": "63ad342dbf30371c6645c76ca15432e5bfb67545d49f20bacc1502012f8a482c",
+  "tested": 24,
+  "outcomes": {
+    "expanded_full_ground_floor": 18,
+    "measured_roof_below_ceiling": 5,
+    "original_raw_survey_gap_too_large": 1
+  },
+  "rows": [
+    {
+      "id": "DEBE05YYY0000DP3",
+      "tile": "LoD2_373_5822",
+      "district": "05",
+      "name": "berlin_debe05yyy0000dp3",
+      "footprintArea": 1244.38559,
+      "roomArea": 1192.38283,
+      "solidity": 0.732204,
+      "oldEntryArea": 65.248,
+      "anchor": [
+        5256.3535,
+        32.265,
+        26370.736
+      ],
+      "door": {
+        "localXYZ": [
+          -28.390700000018114,
+          -17.709499999694525,
+          0.7757
+        ],
+        "inwardXY": [
+          -0.2238298478069401,
+          0.9746282364218276
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "081d6d9d3f9db3673d7d2e2be462807c731a09a49d61f103d13e2ff37aecb651",
+      "candidateComponents": 81,
+      "roomAreaM2": 1192.383,
+      "oldRoomAreaM2": 65.248,
+      "maxRoadwayGrade": 0.081517,
+      "roadwayFaces": 90,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1192.382830654,
+      "frozenMeshOriginalFilterGapM2": 0.003527994,
+      "frozenMeshAllPositiveGapM2": 0.003527994,
+      "originalRoofGapM2": 0.003527993,
+      "originalRoomGapFraction": 2.9588e-06,
+      "largestOpenRoofGapRadiusM": 0.000252,
+      "officialRoofCoverageInsideFrozenGapM2": 1.1e-08,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.003155089,
+        "WallSurface": 0.003506384,
+        "lod2MultiSurface": 0.003527993
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 10,
+        "lod2MultiSurface": 36,
+        "WallSurface": 12,
+        "GroundSurface": 4,
+        "ClosureSurface": 10
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 48,
+        "lod2MultiSurface": 54,
+        "ClosureSurface": 6
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "fcd276260f8a6438ca03129d75ee78dd7cc352817b66961022c621b83ebc1ced",
+      "sourceRoofProjectionGapAreaM2": 0.0035284140434189266,
+      "retainedUpperWallProjectionM2": 0.0035284140434233397,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.005487452317993302,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 7.449641,
+      "ceilingBottomM": 3.3742,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 120,
+      "surveyedMeshSha256": "6d34540232b76c08adfe56c101cfd726b849faa5c6e49435cf2f45265f9b58ec",
+      "retainedLintelSha256": "cd05e90c769521794bc30e9a0def3ac5965be3d5feac399599b99035266dd723",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 5.033976260915285e-05
+    },
+    {
+      "id": "DEBE06YYD00000jv",
+      "tile": "LoD2_374_5810",
+      "district": "06",
+      "name": "berlin_debe06yyd00000jv",
+      "footprintArea": 904.05471,
+      "roomArea": 860.73429,
+      "solidity": 0.721111,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        6913.272,
+        39.819,
+        14184.433
+      ],
+      "door": {
+        "localXYZ": [
+          -15.749800000019604,
+          -5.037200000323355,
+          0.4512
+        ],
+        "inwardXY": [
+          0.9683158900357232,
+          -0.24972852681326832
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "9c8590950aae193b241b6f0a160a535ceda27357a94c7752261231f9aa9eec9f",
+      "candidateComponents": 60,
+      "roomAreaM2": 860.734,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.078898,
+      "roadwayFaces": 111,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 860.734291225,
+      "frozenMeshOriginalFilterGapM2": 0.000868649,
+      "frozenMeshAllPositiveGapM2": 0.000868649,
+      "originalRoofGapM2": 0.000868648,
+      "originalRoomGapFraction": 1.0092e-06,
+      "largestOpenRoofGapRadiusM": 0.000163,
+      "officialRoofCoverageInsideFrozenGapM2": 2e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.000868648,
+        "lod2MultiSurface": 0.000868648
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 10,
+        "lod2MultiSurface": 21,
+        "RoofSurface": 10,
+        "WallSurface": 1
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 44,
+        "lod2MultiSurface": 70,
+        "ClosureSurface": 26
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "dcac24d50663fd60a2d0ac4fbdd0908588cda31e115311343f07d86acde7de76",
+      "sourceRoofProjectionGapAreaM2": 0.0008693364050371419,
+      "retainedUpperWallProjectionM2": 0.0008693364050377239,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.004475831760260007,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 6.2693,
+      "ceilingBottomM": 3.1837,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 84,
+      "surveyedMeshSha256": "c7797bc00b2e281fc131998ce1ee489a72c3679ea228ca2ceeedf293370cdd08",
+      "retainedLintelSha256": "45982ca7a4b4a234816eb2a8a6209587e40798c2ddc567f558c2e5a9d4614878",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.8811905345891304e-05
+    },
+    {
+      "id": "DEBE05YYQ0000207",
+      "tile": "LoD2_374_5824",
+      "district": "05",
+      "name": "berlin_debe05yyq0000207",
+      "footprintArea": 668.2888,
+      "roomArea": 630.82525,
+      "solidity": 0.739809,
+      "oldEntryArea": 29.457,
+      "anchor": [
+        6523.1485,
+        32.567,
+        28389.9215
+      ],
+      "door": {
+        "localXYZ": [
+          10.92579999998561,
+          -14.98000000026077,
+          0.06
+        ],
+        "inwardXY": [
+          -0.9947639148652829,
+          -0.10219957769920711
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "f2bcf7fd64bbe7db77a141135310bb76934a3aa56900d63007d3b82154c752b8",
+      "candidateComponents": 59,
+      "roomAreaM2": 630.825,
+      "oldRoomAreaM2": 29.457,
+      "maxRoadwayGrade": 0.011124,
+      "roadwayFaces": 90,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 630.825254489,
+      "frozenMeshOriginalFilterGapM2": 0.000562448,
+      "frozenMeshAllPositiveGapM2": 0.000562448,
+      "originalRoofGapM2": 0.000562448,
+      "originalRoomGapFraction": 8.916e-07,
+      "largestOpenRoofGapRadiusM": 0.000419,
+      "officialRoofCoverageInsideFrozenGapM2": 0.0,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.000562448,
+        "lod2MultiSurface": 0.000562448
+      },
+      "nondegenerateSourceProjections": {
+        "WallSurface": 4,
+        "lod2MultiSurface": 11,
+        "RoofSurface": 4,
+        "GroundSurface": 3
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 30,
+        "lod2MultiSurface": 42,
+        "ClosureSurface": 12
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "f646420c4c0bbd1db59af4242868c509503450787823212db7f45434fc407b26",
+      "sourceRoofProjectionGapAreaM2": 0.0005625257051341529,
+      "retainedUpperWallProjectionM2": 0.0005625257051341523,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.00387362830042548,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.327831,
+      "ceilingBottomM": 2.7782,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 67,
+      "surveyedMeshSha256": "b5717ec5a04f978ec9edf8a04d29d17aa697d2380bd86949321da0e2251f1b88",
+      "retainedLintelSha256": "4deca32685047621150f64c54172b6827e960046f270be9ba01db0b90b70a63c",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.908180160390074e-05
+    },
+    {
+      "id": "DEBE05YYY0000Hdb",
+      "tile": "LoD2_376_5822",
+      "district": "05",
+      "name": "berlin_debe05yyy0000hdb_48532f75af751711",
+      "footprintArea": 4514.0439,
+      "roomArea": 4441.67832,
+      "solidity": 0.9738,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        8177.983,
+        32.393,
+        26273.7785
+      ],
+      "door": {
+        "localXYZ": [
+          2.6034999999799737,
+          -52.26870000017807,
+          1.2003
+        ],
+        "inwardXY": [
+          0.1370738612953274,
+          0.9905608293030719
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "0092afd2ff56f9da1ba940de7f29d8ba1af51bb7995833447203d62a5bfd8e0f",
+      "candidateComponents": 19,
+      "roomAreaM2": 4441.678,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.076847,
+      "roadwayFaces": 128,
+      "result": "measured_roof_below_ceiling",
+      "bufferedRoomAreaM2": 4441.678318293,
+      "frozenMeshOriginalFilterGapM2": 0.011042394,
+      "frozenMeshAllPositiveGapM2": 0.011042394,
+      "originalRoofGapM2": 0.011042396,
+      "originalRoomGapFraction": 2.4861e-06,
+      "largestOpenRoofGapRadiusM": 0.00018,
+      "officialRoofCoverageInsideFrozenGapM2": 1e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.0,
+        "WallSurface": 0.011042396,
+        "lod2MultiSurface": 0.011042396
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 4,
+        "lod2MultiSurface": 13,
+        "GroundSurface": 4,
+        "ClosureSurface": 4,
+        "WallSurface": 1
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 20,
+        "lod2MultiSurface": 26,
+        "ClosureSurface": 6
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "28bded508702cf64b01910a2fd90e7e0baafa35a372647d6b947978a03cde290",
+      "sourceRoofProjectionGapAreaM2": 0.011043274727358061,
+      "retainedUpperWallProjectionM2": 0.0
+    },
+    {
+      "id": "DEBE06YYA000023N",
+      "tile": "LoD2_377_5809",
+      "district": "06",
+      "name": "berlin_debe06yya000023n",
+      "footprintArea": 746.96996,
+      "roomArea": 718.84923,
+      "solidity": 0.886496,
+      "oldEntryArea": 51.409,
+      "anchor": [
+        9100.7035,
+        41.549,
+        13453.153
+      ],
+      "door": {
+        "localXYZ": [
+          -14.44090000000433,
+          -5.907099999673664,
+          1.2393
+        ],
+        "inwardXY": [
+          0.9650762584039473,
+          -0.26196911166211506
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "b59e754de760497f6d959bb4b1879bbb1a8c6566f871192b70aece775f566487",
+      "candidateComponents": 46,
+      "roomAreaM2": 718.849,
+      "oldRoomAreaM2": 51.409,
+      "maxRoadwayGrade": 0.091928,
+      "roadwayFaces": 50,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 718.849231238,
+      "frozenMeshOriginalFilterGapM2": 0.0009815,
+      "frozenMeshAllPositiveGapM2": 0.0009815,
+      "originalRoofGapM2": 0.000981498,
+      "originalRoomGapFraction": 1.3654e-06,
+      "largestOpenRoofGapRadiusM": 6.8e-05,
+      "officialRoofCoverageInsideFrozenGapM2": 3e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.000493846,
+        "WallSurface": 0.000981498,
+        "lod2MultiSurface": 0.000981498
+      },
+      "nondegenerateSourceProjections": {
+        "WallSurface": 6,
+        "lod2MultiSurface": 19,
+        "GroundSurface": 3,
+        "RoofSurface": 6,
+        "ClosureSurface": 4
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 37,
+        "lod2MultiSurface": 51,
+        "ClosureSurface": 14
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "d6c4c0eaa61aee4c229c0e9bd8153ce7683533ca489aa10138707b856de224a1",
+      "sourceRoofProjectionGapAreaM2": 0.000981652758798825,
+      "retainedUpperWallProjectionM2": 0.0009816527587798163,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0029115864806499303,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.872136,
+      "ceilingBottomM": 4.623,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 67,
+      "surveyedMeshSha256": "47441f4b07d04c0f1ba47d49d7e033f238872bb6c15e1167a28b75d9381d7443",
+      "retainedLintelSha256": "cd8dcc66d289723135c5bc408f52d0623e79ee8dec388337676a459dd35baafe",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.814720308576881e-05
+    },
+    {
+      "id": "DEBE05YYQ0000KdY",
+      "tile": "LoD2_377_5819",
+      "district": "05",
+      "name": "berlin_debe05yyq0000kdy",
+      "footprintArea": 3646.73236,
+      "roomArea": 3574.05417,
+      "solidity": 0.919512,
+      "oldEntryArea": 63.937,
+      "anchor": [
+        9603.4955,
+        31.517,
+        23579.976
+      ],
+      "door": {
+        "localXYZ": [
+          54.74489999996731,
+          -18.802599999960513,
+          0.736
+        ],
+        "inwardXY": [
+          -0.9066698247135428,
+          -0.4218409996123108
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "ab92645d893b94b440ce986f82d37e1169455297cf54aeb508b1065e014407b7",
+      "candidateComponents": 73,
+      "roomAreaM2": 3574.054,
+      "oldRoomAreaM2": 63.937,
+      "maxRoadwayGrade": 0.129891,
+      "roadwayFaces": 146,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 3574.054173809,
+      "frozenMeshOriginalFilterGapM2": 0.0015125,
+      "frozenMeshAllPositiveGapM2": 0.0015125,
+      "originalRoofGapM2": 0.001512499,
+      "originalRoomGapFraction": 4.232e-07,
+      "largestOpenRoofGapRadiusM": 5.2e-05,
+      "officialRoofCoverageInsideFrozenGapM2": 4e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.0,
+        "WallSurface": 0.001512499,
+        "lod2MultiSurface": 0.001512499
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 18,
+        "lod2MultiSurface": 55,
+        "RoofSurface": 22,
+        "WallSurface": 6,
+        "ClosureSurface": 9
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 71,
+        "lod2MultiSurface": 155,
+        "ClosureSurface": 84
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "ea3fa847771bfc4f6a40efe19db1c89d19676d4280af798c1be58088109e27a1",
+      "sourceRoofProjectionGapAreaM2": 0.00150988690865006,
+      "retainedUpperWallProjectionM2": 0.00150988690865006,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0075747009404949495,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.1098,
+      "ceilingBottomM": 3.9202,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 382,
+      "surveyedMeshSha256": "34fd933f26b9286f8eb90970fd3b7995a0e0a653cbcf1cfd2a2162e0452cf7af",
+      "retainedLintelSha256": "a9b9392538e42a6febf1720e7196741e48549b68f72fcfff6c4aecd2a6e538a2",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.936562380697396e-05
+    },
+    {
+      "id": "DEBE05YYQ0000ErI",
+      "tile": "LoD2_377_5820",
+      "district": "05",
+      "name": "berlin_debe05yyq0000eri",
+      "footprintArea": 1980.41311,
+      "roomArea": 1927.22134,
+      "solidity": 0.888073,
+      "oldEntryArea": 65.329,
+      "anchor": [
+        9124.855,
+        31.614,
+        24064.4905
+      ],
+      "door": {
+        "localXYZ": [
+          22.985700000042563,
+          -8.769400000292809,
+          2.1088
+        ],
+        "inwardXY": [
+          -0.8082073636354237,
+          0.5888980025144237
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "bb7e0f917df6b675484edaeb3f18e080dc02b6123d056db39428589f1fbe6933",
+      "candidateComponents": 47,
+      "roomAreaM2": 1927.221,
+      "oldRoomAreaM2": 65.329,
+      "maxRoadwayGrade": 0.143522,
+      "roadwayFaces": 110,
+      "result": "measured_roof_below_ceiling",
+      "bufferedRoomAreaM2": 1927.221344945,
+      "frozenMeshOriginalFilterGapM2": 0.002168,
+      "frozenMeshAllPositiveGapM2": 0.002168,
+      "originalRoofGapM2": 0.002168,
+      "originalRoomGapFraction": 1.1249e-06,
+      "largestOpenRoofGapRadiusM": 6.4e-05,
+      "officialRoofCoverageInsideFrozenGapM2": 1e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.0,
+        "WallSurface": 0.002168,
+        "lod2MultiSurface": 0.002168
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 3,
+        "lod2MultiSurface": 13,
+        "RoofSurface": 5,
+        "WallSurface": 1,
+        "ClosureSurface": 4
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 56,
+        "lod2MultiSurface": 64,
+        "ClosureSurface": 8
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "86bdf46f597658bcd0d49de06d7e498761a9628b0d9f741ba45112b0da063af1",
+      "sourceRoofProjectionGapAreaM2": 0.002166712505356827,
+      "retainedUpperWallProjectionM2": 0.0
+    },
+    {
+      "id": "DEBE05YYQ0000JuF",
+      "tile": "LoD2_377_5822",
+      "district": "05",
+      "name": "berlin_debe05yyq0000juf",
+      "footprintArea": 1155.26391,
+      "roomArea": 1108.75835,
+      "solidity": 0.827953,
+      "oldEntryArea": 65.077,
+      "anchor": [
+        9722.5165,
+        33.314,
+        26729.746
+      ],
+      "door": {
+        "localXYZ": [
+          7.899999999953434,
+          6.2175999999977645,
+          0.06
+        ],
+        "inwardXY": [
+          -0.9081607768783749,
+          -0.4186215514515068
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "21da0368dcde04172aeec8f842e98bab2c454bcacb77f816318cc094df55c97d",
+      "candidateComponents": 73,
+      "roomAreaM2": 1108.758,
+      "oldRoomAreaM2": 65.077,
+      "maxRoadwayGrade": 0.021687,
+      "roadwayFaces": 129,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1108.758350452,
+      "frozenMeshOriginalFilterGapM2": 0.003590417,
+      "frozenMeshAllPositiveGapM2": 0.003590417,
+      "originalRoofGapM2": 0.004994971,
+      "originalRoomGapFraction": 4.505e-06,
+      "largestOpenRoofGapRadiusM": 0.000407,
+      "officialRoofCoverageInsideFrozenGapM2": 2e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.00011512,
+        "WallSurface": 0.004994971,
+        "lod2MultiSurface": 0.004994971
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 18,
+        "lod2MultiSurface": 41,
+        "GroundSurface": 9,
+        "WallSurface": 6,
+        "ClosureSurface": 8
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 61,
+        "lod2MultiSurface": 85,
+        "ClosureSurface": 24
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "525c6e4d66b701b221018b98e5e7214ffb4fe7ab8f5ff2c98495fb1a6862e1a4",
+      "sourceRoofProjectionGapAreaM2": 0.0035927647755009673,
+      "retainedUpperWallProjectionM2": 0.0035927647755009673,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.004806819629948222,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.0847,
+      "ceilingBottomM": 2.8613,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 107,
+      "surveyedMeshSha256": "70d4b1c9a9a983b77bd1a18ac77745d2eb98a54a2035f2b08e88bc45a8786393",
+      "retainedLintelSha256": "7534193f019a27204702b1cf30cd017ddfe1c3c037fd28c483526df7aee569d8",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.6863111890782516e-05
+    },
+    {
+      "id": "DEBE05YYQ0000MTx",
+      "tile": "LoD2_378_5821",
+      "district": "05",
+      "name": "berlin_debe05yyq0000mtx",
+      "footprintArea": 1987.77498,
+      "roomArea": 1918.82096,
+      "solidity": 0.690091,
+      "oldEntryArea": 52.991,
+      "anchor": [
+        10391.143,
+        30.052,
+        25544.8365
+      ],
+      "door": {
+        "localXYZ": [
+          -45.345999999978815,
+          -4.232600000407547,
+          2.1862
+        ],
+        "inwardXY": [
+          0.9985866230983994,
+          -0.053148435244467974
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "54f7edabf9b3d591d5fd820c31ee8a1169ef58ab8b91dcf105b104ecb7d179eb",
+      "candidateComponents": 61,
+      "roomAreaM2": 1918.821,
+      "oldRoomAreaM2": 52.991,
+      "maxRoadwayGrade": 0.14278,
+      "roadwayFaces": 99,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1918.820957503,
+      "frozenMeshOriginalFilterGapM2": 0.0015185,
+      "frozenMeshAllPositiveGapM2": 0.0015185,
+      "originalRoofGapM2": 0.001518502,
+      "originalRoomGapFraction": 7.914e-07,
+      "largestOpenRoofGapRadiusM": 0.000111,
+      "officialRoofCoverageInsideFrozenGapM2": 1e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.001518502,
+        "lod2MultiSurface": 0.001518502
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 9,
+        "lod2MultiSurface": 22,
+        "RoofSurface": 12,
+        "WallSurface": 1
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 45,
+        "lod2MultiSurface": 77,
+        "ClosureSurface": 32
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "048703b91dea82eb08dc668aaac595715b5a3e2aa743d63a4fd8b27e7802ea22",
+      "sourceRoofProjectionGapAreaM2": 0.0015186907949100714,
+      "retainedUpperWallProjectionM2": 0.0015186907949100714,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.007166018824591447,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.3154,
+      "ceilingBottomM": 5.4926,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 201,
+      "surveyedMeshSha256": "c4ebacf797ae0833ff54ac68bcefaca87fe236d1189c6dba579be3099b531101",
+      "retainedLintelSha256": "fcc846c3e1d136e99635057e1e346073976fc036375bb46f2ddc05e1beb7d491",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 5.097612402016338e-05
+    },
+    {
+      "id": "DEBE05YYQ00005db",
+      "tile": "LoD2_378_5823",
+      "district": "05",
+      "name": "berlin_debe05yyq00005db",
+      "footprintArea": 1205.78395,
+      "roomArea": 1172.19336,
+      "solidity": 0.986482,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        10473.5395,
+        33.762,
+        27999.969
+      ],
+      "door": {
+        "localXYZ": [
+          17.58749999999418,
+          -2.0784999993629754,
+          0.4149
+        ],
+        "inwardXY": [
+          -0.980932478841325,
+          -0.19434884088723955
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+      "candidateComponents": 33,
+      "roomAreaM2": 1172.193,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.055837,
+      "roadwayFaces": 54,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1172.193361469,
+      "frozenMeshOriginalFilterGapM2": 0.000389923,
+      "frozenMeshAllPositiveGapM2": 0.000389923,
+      "originalRoofGapM2": 0.000389923,
+      "originalRoomGapFraction": 3.326e-07,
+      "largestOpenRoofGapRadiusM": 4.9e-05,
+      "officialRoofCoverageInsideFrozenGapM2": 2e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "lod2MultiSurface": 0.000389923
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 4,
+        "lod2MultiSurface": 8,
+        "RoofSurface": 4
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 19,
+        "lod2MultiSurface": 33,
+        "ClosureSurface": 14
+      },
+      "class": "rawRoofNarrowArtifact",
+      "originalArchiveSha256": "a0498fdc9e2c185525bd84890d611cf9c9837374d7a8fe14d2c29516dbcb5d8c",
+      "sourceRoofProjectionGapAreaM2": 0.0003906828795417726,
+      "retainedUpperWallProjectionM2": 0.00039068287950261293,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0034829686737793963,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 2.464426,
+      "ceilingBottomM": 3.3462,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 122,
+      "surveyedMeshSha256": "5e6b5ce53b0d53886fba2c23ff1767c3edfdafd836e490375fb59ee7b4bb9719",
+      "retainedLintelSha256": "c93b6eaa0650a55bba350bae90bfc910e8ed62087a31132dce3736363b67b0c7",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.949137153387184e-05
+    },
+    {
+      "id": "DEBE05YYQ00005Tu",
+      "tile": "LoD2_378_5823",
+      "district": "05",
+      "name": "berlin_debe05yyq00005tu",
+      "footprintArea": 934.08218,
+      "roomArea": 902.04423,
+      "solidity": 0.937898,
+      "oldEntryArea": 63.094,
+      "anchor": [
+        10610.2045,
+        34.085,
+        27666.172
+      ],
+      "door": {
+        "localXYZ": [
+          14.696799999993527,
+          12.35449999999255,
+          0.06
+        ],
+        "inwardXY": [
+          -0.9870210735405315,
+          -0.16059078549810032
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+      "candidateComponents": 32,
+      "roomAreaM2": 902.044,
+      "oldRoomAreaM2": 63.094,
+      "maxRoadwayGrade": 0.07676,
+      "roadwayFaces": 88,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 902.04423421,
+      "frozenMeshOriginalFilterGapM2": 0.001289577,
+      "frozenMeshAllPositiveGapM2": 0.001289577,
+      "originalRoofGapM2": 0.001289578,
+      "originalRoomGapFraction": 1.4296e-06,
+      "largestOpenRoofGapRadiusM": 0.000279,
+      "officialRoofCoverageInsideFrozenGapM2": 1e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.000633855,
+        "WallSurface": 0.001289578,
+        "lod2MultiSurface": 0.001289578
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 9,
+        "lod2MultiSurface": 34,
+        "RoofSurface": 18,
+        "WallSurface": 5,
+        "ClosureSurface": 2
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "ClosureSurface": 34,
+        "lod2MultiSurface": 65,
+        "WallSurface": 31
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "a0498fdc9e2c185525bd84890d611cf9c9837374d7a8fe14d2c29516dbcb5d8c",
+      "sourceRoofProjectionGapAreaM2": 0.0012897750486132549,
+      "retainedUpperWallProjectionM2": 0.001289775048613273,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.003336888995931986,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 1.5274,
+      "ceilingBottomM": 3.3476,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 93,
+      "surveyedMeshSha256": "a05b01e46130e7c60d06cdc36e14e401c142bd8288c4736ebb726ba29970dd8b",
+      "retainedLintelSha256": "9deeb287a9cae572eb542868d1bdb7ebc7a0f81bc30e15e9cbdc178d3f5b9641",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.7260083011146925e-05
+    },
+    {
+      "id": "DEBE05YYQ0000YM8",
+      "tile": "LoD2_378_5824",
+      "district": "05",
+      "name": "berlin_debe05yyq0000ym8",
+      "footprintArea": 1410.14941,
+      "roomArea": 1359.19723,
+      "solidity": 0.777984,
+      "oldEntryArea": 49.861,
+      "anchor": [
+        10585.6415,
+        32.159,
+        28465.5885
+      ],
+      "door": {
+        "localXYZ": [
+          -2.6592000000353444,
+          -38.25279999980703,
+          0.7692
+        ],
+        "inwardXY": [
+          0.11735647063527571,
+          0.993089854343519
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "1d991399de392847b56871c53f06cbf031bcf63a075e2a700088111bfa302cee",
+      "candidateComponents": 61,
+      "roomAreaM2": 1359.197,
+      "oldRoomAreaM2": 49.861,
+      "maxRoadwayGrade": 0.133298,
+      "roadwayFaces": 89,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1359.197227056,
+      "frozenMeshOriginalFilterGapM2": 0.003395178,
+      "frozenMeshAllPositiveGapM2": 0.003395178,
+      "originalRoofGapM2": 0.003395178,
+      "originalRoomGapFraction": 2.4979e-06,
+      "largestOpenRoofGapRadiusM": 0.000239,
+      "officialRoofCoverageInsideFrozenGapM2": 1e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 1.6369e-05,
+        "WallSurface": 0.003395178,
+        "lod2MultiSurface": 0.003395178
+      },
+      "nondegenerateSourceProjections": {
+        "WallSurface": 3,
+        "lod2MultiSurface": 18,
+        "GroundSurface": 6,
+        "RoofSurface": 7,
+        "ClosureSurface": 2
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 40,
+        "lod2MultiSurface": 52,
+        "ClosureSurface": 12
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "c0a71446868610c74a02ad623b99caf7670d6a9c61a4711787412d81cda603a4",
+      "sourceRoofProjectionGapAreaM2": 0.0033914223833400566,
+      "retainedUpperWallProjectionM2": 0.0033914223833404478,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.005294681512168609,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 13.139279,
+      "ceilingBottomM": 4.7129,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 136,
+      "surveyedMeshSha256": "53d4fad47328b36e980b16b47f6a5202ea4c078dac35b30bf75c59f22e5f30d3",
+      "retainedLintelSha256": "737f818342461f7ae67cbef5176a06498890b136a66a4256366010383c1a3d6f",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 5.028993958067218e-05
+    },
+    {
+      "id": "DEBE00YY2rm000BZ",
+      "tile": "LoD2_378_5825",
+      "district": "05",
+      "name": "berlin_debe00yy2rm000bz",
+      "footprintArea": 856.81484,
+      "roomArea": 822.14835,
+      "solidity": 0.805147,
+      "oldEntryArea": 64.066,
+      "anchor": [
+        10730.9635,
+        33.783,
+        29256.735
+      ],
+      "door": {
+        "localXYZ": [
+          -22.43110000001034,
+          6.9513999995775535,
+          0.4483
+        ],
+        "inwardXY": [
+          0.9804996444316092,
+          -0.19652085708516473
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "e5fb50ed6cb779daca7285b7fabcbb063fa43ee693ab364f22e9f256b2e4f8a3",
+      "candidateComponents": 37,
+      "roomAreaM2": 822.148,
+      "oldRoomAreaM2": 64.066,
+      "maxRoadwayGrade": 0.072209,
+      "roadwayFaces": 77,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 822.148352184,
+      "frozenMeshOriginalFilterGapM2": 0.003201364,
+      "frozenMeshAllPositiveGapM2": 0.003201364,
+      "originalRoofGapM2": 0.003201364,
+      "originalRoomGapFraction": 3.8939e-06,
+      "largestOpenRoofGapRadiusM": 0.000213,
+      "officialRoofCoverageInsideFrozenGapM2": 0.0,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.002697,
+        "lod2MultiSurface": 0.003201364
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 11,
+        "lod2MultiSurface": 18,
+        "GroundSurface": 2,
+        "WallSurface": 5
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 30,
+        "lod2MultiSurface": 142,
+        "ClosureSurface": 112
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "93dd0b753c4bda92580d07a2175f1502a716b27ddb869f7ac169a3c13dd93529",
+      "sourceRoofProjectionGapAreaM2": 0.0031988635995538472,
+      "retainedUpperWallProjectionM2": 0.0031988635995534587,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0044823136970535415,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 9.559719,
+      "ceilingBottomM": 3.1052,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 84,
+      "surveyedMeshSha256": "2357e844d5c93b67da1cf3ad5955e29094a8f0b51d960a9e39c9c2dc43354a67",
+      "retainedLintelSha256": "662f747283c3e81afd09a717127aa2f3dfd4e19baee3860fe4092484acded27e",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.958451523795482e-05
+    },
+    {
+      "id": "DEBE05YYQ00007LV",
+      "tile": "LoD2_378_5825",
+      "district": "05",
+      "name": "berlin_debe05yyq00007lv",
+      "footprintArea": 682.91746,
+      "roomArea": 644.54331,
+      "solidity": 0.606228,
+      "oldEntryArea": 54.797,
+      "anchor": [
+        10404.022,
+        33.017,
+        29615.8795
+      ],
+      "door": {
+        "localXYZ": [
+          16.67640000001993,
+          1.8999000001698727,
+          0.2755
+        ],
+        "inwardXY": [
+          -0.7277630032840058,
+          -0.6858287038693002
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "e5fb50ed6cb779daca7285b7fabcbb063fa43ee693ab364f22e9f256b2e4f8a3",
+      "candidateComponents": 52,
+      "roomAreaM2": 644.543,
+      "oldRoomAreaM2": 54.797,
+      "maxRoadwayGrade": 0.027729,
+      "roadwayFaces": 94,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 644.543305199,
+      "frozenMeshOriginalFilterGapM2": 0.00087479,
+      "frozenMeshAllPositiveGapM2": 0.00087479,
+      "originalRoofGapM2": 0.00087479,
+      "originalRoomGapFraction": 1.3572e-06,
+      "largestOpenRoofGapRadiusM": 0.000152,
+      "officialRoofCoverageInsideFrozenGapM2": 3e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.00087479,
+        "WallSurface": 0.00087479,
+        "lod2MultiSurface": 0.00087479
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 11,
+        "lod2MultiSurface": 35,
+        "GroundSurface": 4,
+        "ClosureSurface": 14,
+        "WallSurface": 6
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 29,
+        "lod2MultiSurface": 35,
+        "ClosureSurface": 6
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "93dd0b753c4bda92580d07a2175f1502a716b27ddb869f7ac169a3c13dd93529",
+      "sourceRoofProjectionGapAreaM2": 0.0008753829552797163,
+      "retainedUpperWallProjectionM2": 0.0008753829552802135,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0042217421206487415,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.491755,
+      "ceilingBottomM": 2.8901,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 58,
+      "surveyedMeshSha256": "d4d4ee4c345d1891864a9ebf12042b7cb374fbee1a3e4d6616151778804be098",
+      "retainedLintelSha256": "86ad0c915dff4c51e688be925ee73a28ad02a5b7130a02e8b963309aae0a2352",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.8862648039438294e-05
+    },
+    {
+      "id": "DEBE06YYA0000GP3",
+      "tile": "LoD2_379_5810",
+      "district": "06",
+      "name": "berlin_debe06yya0000gp3",
+      "footprintArea": 1014.96811,
+      "roomArea": 980.10077,
+      "solidity": 0.874768,
+      "oldEntryArea": 65.513,
+      "anchor": [
+        11018.563,
+        39.308,
+        14073.0965
+      ],
+      "door": {
+        "localXYZ": [
+          10.624599999957718,
+          -4.561099999770522,
+          0.0679
+        ],
+        "inwardXY": [
+          -0.32288454391073734,
+          0.9464383610693066
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "b67ba3372cdfd379ec67f39678b6be7b0a6d4aad6ca332c09598f754fad37c19",
+      "candidateComponents": 22,
+      "roomAreaM2": 980.101,
+      "oldRoomAreaM2": 65.513,
+      "maxRoadwayGrade": 0.189791,
+      "roadwayFaces": 83,
+      "result": "measured_roof_below_ceiling",
+      "bufferedRoomAreaM2": 980.10077011,
+      "frozenMeshOriginalFilterGapM2": 0.0022635,
+      "frozenMeshAllPositiveGapM2": 0.0022635,
+      "originalRoofGapM2": 0.0022635,
+      "originalRoomGapFraction": 2.3095e-06,
+      "largestOpenRoofGapRadiusM": 0.000264,
+      "officialRoofCoverageInsideFrozenGapM2": 1e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.0022635,
+        "lod2MultiSurface": 0.0022635
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 8,
+        "lod2MultiSurface": 19,
+        "GroundSurface": 8,
+        "WallSurface": 3
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 27,
+        "lod2MultiSurface": 55,
+        "ClosureSurface": 28
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "a12b737cb5de4c66b1e5123ca00a65c41fbd2550ca820abbebe79f73817224d4",
+      "sourceRoofProjectionGapAreaM2": 0.0022634271689834155,
+      "retainedUpperWallProjectionM2": 0.0
+    },
+    {
+      "id": "DEBE04YY50002Xuf",
+      "tile": "LoD2_379_5818",
+      "district": "04",
+      "name": "berlin_debe04yy50002xuf",
+      "footprintArea": 729.21629,
+      "roomArea": 694.98421,
+      "solidity": 0.768436,
+      "oldEntryArea": 43.681,
+      "anchor": [
+        11860.412,
+        62.271,
+        22827.097
+      ],
+      "door": {
+        "localXYZ": [
+          -11.727200000023004,
+          9.235500000230967,
+          2.5
+        ],
+        "inwardXY": [
+          0.6030556167864164,
+          -0.7976991432002136
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "0cf93fbd341264f3a38e62610bfc76759bfbd476d0836fe4e0573dfda81c6503",
+      "candidateComponents": 74,
+      "roomAreaM2": 694.984,
+      "oldRoomAreaM2": 43.681,
+      "maxRoadwayGrade": 0.168208,
+      "roadwayFaces": 66,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 694.984209317,
+      "frozenMeshOriginalFilterGapM2": 0.009321472,
+      "frozenMeshAllPositiveGapM2": 0.009321472,
+      "originalRoofGapM2": 0.00932147,
+      "originalRoomGapFraction": 1.34125e-05,
+      "largestOpenRoofGapRadiusM": 0.000267,
+      "officialRoofCoverageInsideFrozenGapM2": 4e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.001501749,
+        "WallSurface": 0.00932147,
+        "lod2MultiSurface": 0.00932147
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 17,
+        "lod2MultiSurface": 58,
+        "GroundSurface": 13,
+        "WallSurface": 12,
+        "ClosureSurface": 16
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 61,
+        "lod2MultiSurface": 125,
+        "ClosureSurface": 64
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "3ac2fb1bb3d75102b3f05482ae1f3b416e6a971fd726bcee2ffd6147c47b11f3",
+      "sourceRoofProjectionGapAreaM2": 0.009318381524329173,
+      "retainedUpperWallProjectionM2": 0.00931838152432602,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.003911520284873404,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 0.3768,
+      "ceilingBottomM": 5.4282,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 69,
+      "surveyedMeshSha256": "9a563bf1b390a7ddceffaa4c7f286cd87d6bf50424c685b0836692f18e32e434",
+      "retainedLintelSha256": "647ee69bbd2b4de23af6213d79f02620a43283a2f764625913e6b6693f78c8de",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.934308724058312e-05
+    },
+    {
+      "id": "DEBE00YY1zS000D5",
+      "tile": "LoD2_379_5822",
+      "district": "05",
+      "name": "berlin_debe00yy1zs000d5",
+      "footprintArea": 16084.26032,
+      "roomArea": 15915.51746,
+      "solidity": 0.746827,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        11758.5965,
+        32.1,
+        26536.202
+      ],
+      "door": {
+        "localXYZ": [
+          -19.99279999996652,
+          -58.4668999992311,
+          0.8803
+        ],
+        "inwardXY": [
+          0.4660154386194273,
+          0.8847765881669466
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "06ff93760351bccc4c98117ac78e4f6b871aefdeb9681c19507a371c4c976196",
+      "candidateComponents": 109,
+      "roomAreaM2": 15915.517,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.126318,
+      "roadwayFaces": 392,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 15915.517460616,
+      "frozenMeshOriginalFilterGapM2": 0.013008,
+      "frozenMeshAllPositiveGapM2": 0.013008,
+      "originalRoofGapM2": 0.013007993,
+      "originalRoomGapFraction": 8.173e-07,
+      "largestOpenRoofGapRadiusM": 0.000214,
+      "officialRoofCoverageInsideFrozenGapM2": 3.4e-08,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "lod2MultiSurface": 0.013007993
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 12,
+        "lod2MultiSurface": 24,
+        "GroundSurface": 12
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 71,
+        "lod2MultiSurface": 109,
+        "ClosureSurface": 38
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "a79a6b903f8da7166477f7c1627e068ef08119c1a6f01acfd8b718a49fa813c9",
+      "sourceRoofProjectionGapAreaM2": 0.013002971068999614,
+      "retainedUpperWallProjectionM2": 0.0,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.03370756383083062,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 2.1847,
+      "ceilingBottomM": 4.3103,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 1729,
+      "surveyedMeshSha256": "5064c2c12a25531cb608ca91bbfa0332e7155a48915f015ec60471085b58b316",
+      "retainedLintelSha256": "0914e6fa9a1f9a2d68d47252c6085dbe1c5f9d8690a44e62a92c0800cbb317b4",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.9662500228864204e-05
+    },
+    {
+      "id": "DEBE05YYQ0000OqK",
+      "tile": "LoD2_379_5822",
+      "district": "05",
+      "name": "berlin_debe05yyq0000oqk",
+      "footprintArea": 1049.29485,
+      "roomArea": 1010.90732,
+      "solidity": 0.848194,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        11491.679,
+        30.474,
+        26446.843
+      ],
+      "door": {
+        "localXYZ": [
+          -11.175500000012107,
+          12.81729999948293,
+          1.6422
+        ],
+        "inwardXY": [
+          -0.012956129171132863,
+          -0.9999160658359785
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "06ff93760351bccc4c98117ac78e4f6b871aefdeb9681c19507a371c4c976196",
+      "candidateComponents": 34,
+      "roomAreaM2": 1010.907,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.162246,
+      "roadwayFaces": 55,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1010.907323539,
+      "frozenMeshOriginalFilterGapM2": 0.000864163,
+      "frozenMeshAllPositiveGapM2": 0.000864163,
+      "originalRoofGapM2": 0.000864165,
+      "originalRoomGapFraction": 8.548e-07,
+      "largestOpenRoofGapRadiusM": 6.4e-05,
+      "officialRoofCoverageInsideFrozenGapM2": 4e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.000610502,
+        "WallSurface": 0.000864165,
+        "lod2MultiSurface": 0.000864165
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 7,
+        "lod2MultiSurface": 18,
+        "GroundSurface": 5,
+        "WallSurface": 4,
+        "ClosureSurface": 2
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 19,
+        "lod2MultiSurface": 33,
+        "ClosureSurface": 14
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "a79a6b903f8da7166477f7c1627e068ef08119c1a6f01acfd8b718a49fa813c9",
+      "sourceRoofProjectionGapAreaM2": 0.0008640496679446022,
+      "retainedUpperWallProjectionM2": 0.0008640496679009346,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0039702135381958215,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 11.442714,
+      "ceilingBottomM": 4.631,
+      "floorToCeilingM": 2.5803,
+      "lootSlots": 96,
+      "surveyedMeshSha256": "d9610f891ca254148cdf20734f68c2cb84e1323eece91e28a931366c2605fc63",
+      "retainedLintelSha256": "5436cede330f74f13bd244f82e84e6fa301ba4018ca56b5cebda8b766a4c567a",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.9425127727847906e-05
+    },
+    {
+      "id": "DEBE05YYY00006pd",
+      "tile": "LoD2_379_5823",
+      "district": "05",
+      "name": "berlin_debe05yyy00006pd",
+      "footprintArea": 776.65168,
+      "roomArea": 744.61815,
+      "solidity": 0.921908,
+      "oldEntryArea": 65.197,
+      "anchor": [
+        11843.716,
+        33.222,
+        27315.0595
+      ],
+      "door": {
+        "localXYZ": [
+          -14.618899999995485,
+          -1.5480000004172325,
+          0.0922
+        ],
+        "inwardXY": [
+          0.5587195304637138,
+          0.8293566701235405
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "814e394c5794c2ac26ff1a0d9a162251c35433e5664fab8d0b348ffc1bf1a4b8",
+      "candidateComponents": 58,
+      "roomAreaM2": 744.618,
+      "oldRoomAreaM2": 65.197,
+      "maxRoadwayGrade": 0.095226,
+      "roadwayFaces": 60,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 744.61814866,
+      "frozenMeshOriginalFilterGapM2": 0.00109028,
+      "frozenMeshAllPositiveGapM2": 0.00109028,
+      "originalRoofGapM2": 0.001090278,
+      "originalRoomGapFraction": 1.4642e-06,
+      "largestOpenRoofGapRadiusM": 0.000146,
+      "officialRoofCoverageInsideFrozenGapM2": 4e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.0,
+        "lod2MultiSurface": 0.001090278
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 14,
+        "lod2MultiSurface": 24,
+        "GroundSurface": 7,
+        "WallSurface": 3
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 28,
+        "lod2MultiSurface": 48,
+        "ClosureSurface": 20
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "3483e564246d825eea1f1e0fad6cb7c8b4919d38fb3d9fc1aca9101c5973b6d3",
+      "sourceRoofProjectionGapAreaM2": 0.0010934201421061527,
+      "retainedUpperWallProjectionM2": 0.0010934201421057203,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.0033115031465058564,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 1.017029,
+      "ceilingBottomM": 2.9024,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 74,
+      "surveyedMeshSha256": "2c7671ef4f81ffa924be50c5edf3959816ecac7847687a074d968ddc73fecf9d",
+      "retainedLintelSha256": "d4f3837d298ae695031f4ab0a4f21e5a9ee5024ccba3ab268aa5eded650bfa43",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.9528980673105294e-05
+    },
+    {
+      "id": "DEBE05YYY0000GKR",
+      "tile": "LoD2_379_5823",
+      "district": "05",
+      "name": "berlin_debe05yyy0000gkr",
+      "footprintArea": 1098.35341,
+      "roomArea": 1053.31141,
+      "solidity": 0.914571,
+      "oldEntryArea": 45.894,
+      "anchor": [
+        11913.143,
+        32.395,
+        27138.58
+      ],
+      "door": {
+        "localXYZ": [
+          0.25110000002896427,
+          33.83500000024215,
+          0.7028
+        ],
+        "inwardXY": [
+          -0.9769247059434029,
+          -0.2135839856295318
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "814e394c5794c2ac26ff1a0d9a162251c35433e5664fab8d0b348ffc1bf1a4b8",
+      "candidateComponents": 46,
+      "roomAreaM2": 1053.311,
+      "oldRoomAreaM2": 45.894,
+      "maxRoadwayGrade": 0.039292,
+      "roadwayFaces": 94,
+      "result": "measured_roof_below_ceiling",
+      "bufferedRoomAreaM2": 1053.311408044,
+      "frozenMeshOriginalFilterGapM2": 0.005050769,
+      "frozenMeshAllPositiveGapM2": 0.005050769,
+      "originalRoofGapM2": 0.005050771,
+      "originalRoomGapFraction": 4.7951e-06,
+      "largestOpenRoofGapRadiusM": 0.000132,
+      "officialRoofCoverageInsideFrozenGapM2": 3e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.00073076,
+        "WallSurface": 0.003998012,
+        "lod2MultiSurface": 0.005050771
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 24,
+        "lod2MultiSurface": 100,
+        "WallSurface": 15,
+        "RoofSurface": 43,
+        "ClosureSurface": 18
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 87,
+        "lod2MultiSurface": 193,
+        "ClosureSurface": 106
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "3483e564246d825eea1f1e0fad6cb7c8b4919d38fb3d9fc1aca9101c5973b6d3",
+      "sourceRoofProjectionGapAreaM2": 0.005050108841367959,
+      "retainedUpperWallProjectionM2": 0.0
+    },
+    {
+      "id": "DEBE05AL1jY0003e",
+      "tile": "LoD2_379_5824",
+      "district": "05",
+      "name": "berlin_debe05al1jy0003e",
+      "footprintArea": 1084.52366,
+      "roomArea": 1037.32786,
+      "solidity": 0.98753,
+      "oldEntryArea": 40.672,
+      "anchor": [
+        11752.0765,
+        32.851,
+        28642.387
+      ],
+      "door": {
+        "localXYZ": [
+          37.34279999998398,
+          -17.49769999999553,
+          2.0282
+        ],
+        "inwardXY": [
+          0.2779438726138562,
+          0.9605973160884911
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "87a6e2239d4ad13d4d7c98c4afbd35ce847559f948ab44c939d57e4d74f0e92d",
+      "candidateComponents": 65,
+      "roomAreaM2": 1037.328,
+      "oldRoomAreaM2": 40.672,
+      "maxRoadwayGrade": 0.06664,
+      "roadwayFaces": 78,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 1037.327856872,
+      "frozenMeshOriginalFilterGapM2": 0.004428255,
+      "frozenMeshAllPositiveGapM2": 0.004428255,
+      "originalRoofGapM2": 0.004428255,
+      "originalRoomGapFraction": 4.2689e-06,
+      "largestOpenRoofGapRadiusM": 0.000478,
+      "officialRoofCoverageInsideFrozenGapM2": 3e-09,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.0032815,
+        "WallSurface": 0.003294281,
+        "lod2MultiSurface": 0.004428255
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 15,
+        "lod2MultiSurface": 44,
+        "RoofSurface": 18,
+        "WallSurface": 5,
+        "ClosureSurface": 6
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 75,
+        "lod2MultiSurface": 151,
+        "ClosureSurface": 76
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "ba98028d89330f46d60489e7573195a42829d4ec93bbd070a966a964a5239fa5",
+      "sourceRoofProjectionGapAreaM2": 0.004427262901239496,
+      "retainedUpperWallProjectionM2": 0.004427262901243402,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.004886220624257476,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 9.5243,
+      "ceilingBottomM": 4.7587,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 97,
+      "surveyedMeshSha256": "d45e85aab5967daedc792ae28fd6d0a5f3eb36bb2f709f5206644817e11aad58",
+      "retainedLintelSha256": "2c5fc072b649dc937f8608752587b42730808acd02461cb4e5c58d2e47b5e3d8",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 4.773890278597648e-05
+    },
+    {
+      "id": "DEBE12YYJ00027mc",
+      "tile": "LoD2_379_5831",
+      "district": "12",
+      "name": "berlin_debe12yyj00027mc",
+      "footprintArea": 829.88919,
+      "roomArea": 784.42039,
+      "solidity": 0.807164,
+      "oldEntryArea": 61.756,
+      "anchor": [
+        11899.648,
+        32.998,
+        35854.8985
+      ],
+      "door": {
+        "localXYZ": [
+          -21.13760000000475,
+          9.270000000111759,
+          0.7168
+        ],
+        "inwardXY": [
+          0.9017115720446134,
+          -0.43233810940146383
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "1701437848888796d5a8759eb918252b342b32fee8ae465a2d301810a08222fd",
+      "candidateComponents": 136,
+      "roomAreaM2": 784.42,
+      "oldRoomAreaM2": 61.756,
+      "maxRoadwayGrade": 0.021717,
+      "roadwayFaces": 89,
+      "result": "original_raw_survey_gap_too_large",
+      "bufferedRoomAreaM2": 784.420390297,
+      "frozenMeshOriginalFilterGapM2": 0.003021365,
+      "frozenMeshAllPositiveGapM2": 0.003021365,
+      "originalRoofGapM2": 7.448951645,
+      "originalRoomGapFraction": 0.0094961219,
+      "largestOpenRoofGapRadiusM": 0.72508,
+      "officialRoofCoverageInsideFrozenGapM2": 0.0,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.00036195,
+        "WallSurface": 0.003021365,
+        "lod2MultiSurface": 7.448951645
+      },
+      "nondegenerateSourceProjections": {
+        "WallSurface": 13,
+        "lod2MultiSurface": 59,
+        "RoofSurface": 20,
+        "GroundSurface": 12,
+        "ClosureSurface": 14
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 58,
+        "lod2MultiSurface": 89,
+        "RoofSurface": 1,
+        "ClosureSurface": 30
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "3926ee0cab35adf4f06179cc012c2e4a51715c0b0b5564760376d0df6e3f426f"
+    },
+    {
+      "id": "DEBE06YYA00005pG",
+      "tile": "LoD2_380_5811",
+      "district": "06",
+      "name": "berlin_debe06yya00005pg_ea00b60cf13a27ef",
+      "footprintArea": 664.16756,
+      "roomArea": 624.66945,
+      "solidity": 0.628611,
+      "oldEntryArea": 65.34,
+      "anchor": [
+        13011.2075,
+        45.335,
+        15514.9305
+      ],
+      "door": {
+        "localXYZ": [
+          -20.356600000016623,
+          2.922599999886007,
+          0.3867
+        ],
+        "inwardXY": [
+          0.9959843115027872,
+          0.0895279355303078
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "ef5fffebb06ba0ffd38754e1e09bd3a51f4cc902e4fb1a10f4209d6084c8808f",
+      "candidateComponents": 73,
+      "roomAreaM2": 624.669,
+      "oldRoomAreaM2": 65.34,
+      "maxRoadwayGrade": 0.031593,
+      "roadwayFaces": 78,
+      "result": "expanded_full_ground_floor",
+      "bufferedRoomAreaM2": 624.669450709,
+      "frozenMeshOriginalFilterGapM2": 0.001572329,
+      "frozenMeshAllPositiveGapM2": 0.001572329,
+      "originalRoofGapM2": 0.00157233,
+      "originalRoomGapFraction": 2.5171e-06,
+      "largestOpenRoofGapRadiusM": 0.000443,
+      "officialRoofCoverageInsideFrozenGapM2": 0.0,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "WallSurface": 0.00157233,
+        "lod2MultiSurface": 0.00157233
+      },
+      "nondegenerateSourceProjections": {
+        "GroundSurface": 6,
+        "lod2MultiSurface": 26,
+        "RoofSurface": 14,
+        "WallSurface": 6
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 49,
+        "lod2MultiSurface": 63,
+        "ClosureSurface": 14
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "b1ca7b1b180f2239454cf49410644825c39579a9987f598bbbabd75025a1acf1",
+      "sourceRoofProjectionGapAreaM2": 0.0015719381776613246,
+      "retainedUpperWallProjectionM2": 0.0015719381776612418,
+      "exactRoofMethod": "preserved_survey_seam",
+      "ceilingCollisionGapM2": 0.004076740475852603,
+      "ceilingCollisionOutsideSurveyM2": 0.0,
+      "surveyedRoofMarginM": 1.075893,
+      "ceilingBottomM": 3.684,
+      "floorToCeilingM": 2.5802,
+      "lootSlots": 60,
+      "surveyedMeshSha256": "ff49a26519c2230d5292093612f299ab7a315a3a967fe2745ee9672c32cedfe1",
+      "retainedLintelSha256": "a7511ea3bcbc49bb22309e887eb16db4ad4e05a8703c6ca0cabfc0b451c80105",
+      "retainedLintelComponents": 2,
+      "maxTerrainSupportErrorM": 5.068241646721816e-05
+    },
+    {
+      "id": "DEBE04YY50000I9R",
+      "tile": "LoD2_380_5818",
+      "district": "04",
+      "name": "berlin_debe04yy50000i9r",
+      "footprintArea": 691.59804,
+      "roomArea": 653.44035,
+      "solidity": 0.81277,
+      "oldEntryArea": 62.904,
+      "anchor": [
+        12189.2725,
+        64.192,
+        22827.096
+      ],
+      "door": {
+        "localXYZ": [
+          10.086499999964143,
+          -18.886099999770522,
+          0.432
+        ],
+        "inwardXY": [
+          -0.9974704822582937,
+          -0.0710819036281877
+        ],
+        "widthM": 1.35,
+        "clearHeightM": 2.18
+      },
+      "sourceGeometrySha256": "a0b58b4882d05e53526399de1b5c7c4cadf94169bfe7ee85daf9bc1c0862ac22",
+      "candidateComponents": 52,
+      "roomAreaM2": 653.44,
+      "oldRoomAreaM2": 62.904,
+      "maxRoadwayGrade": 0.063822,
+      "roadwayFaces": 89,
+      "result": "measured_roof_below_ceiling",
+      "bufferedRoomAreaM2": 653.440352244,
+      "frozenMeshOriginalFilterGapM2": 0.001254514,
+      "frozenMeshAllPositiveGapM2": 0.001254514,
+      "originalRoofGapM2": 0.001254514,
+      "originalRoomGapFraction": 1.9199e-06,
+      "largestOpenRoofGapRadiusM": 0.000452,
+      "officialRoofCoverageInsideFrozenGapM2": 0.0,
+      "missingRoofCoverageByOtherSourceSemanticsM2": {
+        "ClosureSurface": 0.0,
+        "WallSurface": 0.001254514,
+        "lod2MultiSurface": 0.001254514
+      },
+      "nondegenerateSourceProjections": {
+        "RoofSurface": 13,
+        "lod2MultiSurface": 37,
+        "GroundSurface": 12,
+        "ClosureSurface": 8,
+        "WallSurface": 4
+      },
+      "excludedPlanarOrInvalidSourceProjections": {
+        "WallSurface": 69,
+        "lod2MultiSurface": 103,
+        "ClosureSurface": 34
+      },
+      "class": "genuineUnprovenRoofRegion",
+      "originalArchiveSha256": "b8c813c0892a6dcc1d372c8ccec3697dfe895f78a9c439a5d6f71592c5420be5",
+      "sourceRoofProjectionGapAreaM2": 0.00125450433831207,
+      "retainedUpperWallProjectionM2": 0.0
+    }
+  ],
+  "replacements": {
+    "LoD2_373_5822.json": "d49d1f2eb99dc1e31785f237340669804100b55e2daf84d9aa1d35bbe0580847",
+    "LoD2_374_5810.json": "604360391de5d593f33717ab0fe40ef5c2b9227b2d1fe0f91aa684bf8b5fad8d",
+    "LoD2_374_5824.json": "489cb6a13df19b07050adb2c76ae5212dc1071fc0a6a542f7cd9b4a5632b6df3",
+    "LoD2_377_5809.json": "c4abd4c54fbc66dcfbc4ae111469b8fd66c3b496b89d8fc3f0abe897811a3fc0",
+    "LoD2_377_5819.json": "b8e6c7686c7f6a2bb61134dc08a2edd55e54ae77a9584bfe7de042c62be5be6d",
+    "LoD2_377_5822.json": "354d03fc8a6f3cc9ae90778c6bc0ffeccdd925fdd663bd422d94a202d9c7c614",
+    "LoD2_378_5821.json": "74d44146e6b610099422b1aeb100dac08c29c77c525702ca322c9f8ea1524203",
+    "LoD2_378_5823.json": "223627a62b885c18999ab8a6d0a885ac4cbc60a5fdecabd0f80431bcad9c0e49",
+    "LoD2_378_5824.json": "fc70f478a53215e88caa29b5d400c7e24572fd7dacacb48b149b3c54888e0c35",
+    "LoD2_378_5825.json": "fc8715c95c6ce69437dac732c06ed659708aa5ae33451c7496112135fd527ae8",
+    "LoD2_379_5818.json": "577805736b537cb982a303a6b6d0735f97680efb50545f86ba5a0d2afff41d12",
+    "LoD2_379_5822.json": "3c760e47f6950841f760b6fdf6a788d573bfb4b2a32f823b6bdb05ab30a64185",
+    "LoD2_379_5823.json": "44937d4dff897459ec0408d1576fbcb01c3d3f5850c55b11577eb025f8ad1227",
+    "LoD2_379_5824.json": "e88fade35db2a4816263cf529dafe71b3a8ecf3406ed1b860d5620460d2f53a8",
+    "LoD2_380_5811.json": "958f1c14a88bdc079f84cbbd7505b03591992f328eb21d894f10ce6cd45ce450"
+  }
+}

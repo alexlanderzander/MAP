@@ -1,0 +1,2450 @@
+{
+  "format": 1,
+  "source": {
+    "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+    "source171CheckpointsSha256": "0ec22eac9baa1234159c87d1765776f5ca8db5fc23bfe8f2703c011e4548f3ed",
+    "districtProofSha256": "897aa84514f26f874c87575228dbf5b028ccc6b932038b84354799680cd2a159"
+  },
+  "sourcePins": {
+    "census": "69d95f655fce604ca7d65b26abd9c32cfabaf4fe8d8895f3b3dc4fae17375b08",
+    "terrain": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+    "pilot": "a78b6366bd7adf16c23395b6bc913f8635ec5b92aa21beba18623663243cd5f7",
+    "pilotVerified": "796db23759b303aba71625c1179ca30f20d399dda27fa5f743c6fde0b2617416"
+  },
+  "algorithmSha256": {
+    "sweep.py": "ad8ba05f8f3fce118676e5f9dcc8da368b9ef5d977a6cacba472893852c50b1e",
+    "expand.py": "8b9659af1bbd9affb0247553a69ae65c85e539b8f5d8766ad6d1c345765686f7",
+    "city_interiors.py": "9227b4b9e9370164fef6672488bb37e7b0976c2ea9df61663c268644b73677f7",
+    "native_ground.py": "5536c50c6e7dbee772b534b19b0371fb7f461d8cdaf58806e25294ba70244636",
+    "native_room_fit.py": "c4ad7f3801102aaca71857f7a6bd44f2b13f2bfd3c4e81dde5ed38e4a5158e35"
+  },
+  "sweepPlanSha256": "0f22c65e471493eb1878b198084dc42037da657d787110ab4d7dfc5462e3f971",
+  "sealedProgressSha256": "bb26419073767f1ccb21f7665513f3a0f961782728847c6e4a5a18f37f207aab",
+  "progress": {
+    "checkedCandidates": 1486,
+    "reachableCandidates": 1486,
+    "tilesSealed": 115,
+    "tilesPlanned": 115,
+    "finished": true
+  },
+  "acceptance": {
+    "scope": "Frozen 171-tile source proof",
+    "baselineWholeFloors": 53253,
+    "eligibleFootprints": 60240,
+    "newWholeGroundFloorsVerifiedOffline": 731,
+    "wholeFloorsWithTheseReplacements": 53984,
+    "exactTarget90Percent": 54216,
+    "remainingTo90PercentAfterReplacements": 232,
+    "fractionAfterReplacements": 0.8961487383798141
+  },
+  "outcomes": {
+    "expanded_full_ground_floor": 731,
+    "exact_native_roadway_grade": 35,
+    "surveyed_roof_evidence_incomplete": 348,
+    "collision_component_budget": 229,
+    "surveyed_roof_headroom": 132,
+    "collision_ring_quantization": 10,
+    "independent_readback_rejection": 1
+  },
+  "districts": {
+    "01": {
+      "reachableCandidates": 0
+    },
+    "02": {
+      "reachableCandidates": 0
+    },
+    "03": {
+      "reachableCandidates": 0
+    },
+    "04": {
+      "reachableCandidates": 48,
+      "checked": 48,
+      "verifiedWholeGroundFloors": 14
+    },
+    "05": {
+      "reachableCandidates": 1150,
+      "checked": 1150,
+      "verifiedWholeGroundFloors": 610
+    },
+    "06": {
+      "reachableCandidates": 268,
+      "checked": 268,
+      "verifiedWholeGroundFloors": 101
+    },
+    "07": {
+      "reachableCandidates": 0
+    },
+    "08": {
+      "reachableCandidates": 0
+    },
+    "09": {
+      "reachableCandidates": 0
+    },
+    "10": {
+      "reachableCandidates": 0
+    },
+    "11": {
+      "reachableCandidates": 0
+    },
+    "12": {
+      "reachableCandidates": 20,
+      "checked": 20,
+      "verifiedWholeGroundFloors": 6
+    }
+  },
+  "geometryMeasures": {
+    "lootSlots": 101339,
+    "maxLootSlotsInOneBuilding": 1199,
+    "minNewRoomAreaM2": 608.14,
+    "maxNewRoomAreaM2": 11010.867,
+    "maxRoadwayGrade": 0.277636,
+    "maxTerrainSupportErrorM": 5.9028765522217697e-05,
+    "minSurveyedRoofMarginM": 0.0168,
+    "maxCollisionParts": 160
+  },
+  "representativeExamples": {
+    "surveyed_roof_headroom": [
+      {
+        "id": "DEBE05AL2rE0000t",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05al2re0000t",
+        "footprintArea": 748.25298,
+        "roomArea": 714.22222,
+        "solidity": 0.859649,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10757.444,
+          34.451,
+          27645.7895
+        ],
+        "door": {
+          "localXYZ": [
+            18.019999999989523,
+            -12.613499999977648,
+            0.06
+          ],
+          "inwardXY": [
+            -0.7249252752363089,
+            0.6888275149292179
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 74,
+        "roomAreaM2": 714.222,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.052608,
+        "roadwayFaces": 78,
+        "surveyedRoofMarginM": -1.3079,
+        "ceilingBottomM": 3.7599,
+        "floorToCeilingM": 2.5802,
+        "result": "surveyed_roof_headroom"
+      },
+      {
+        "id": "DEBE05YYQ00009AK",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00009ak",
+        "footprintArea": 940.89269,
+        "roomArea": 900.80685,
+        "solidity": 0.92878,
+        "oldEntryArea": 47.261,
+        "anchor": [
+          10182.44,
+          34.114,
+          27986.608
+        ],
+        "door": {
+          "localXYZ": [
+            -5.403999999986263,
+            -24.948900000099094,
+            0.2189
+          ],
+          "inwardXY": [
+            0.9811754301890079,
+            0.19311855217305077
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 65,
+        "roomAreaM2": 900.807,
+        "oldRoomAreaM2": 47.261,
+        "maxRoadwayGrade": 0.018235,
+        "roadwayFaces": 61,
+        "surveyedRoofMarginM": -1.230105,
+        "ceilingBottomM": 2.9967,
+        "floorToCeilingM": 2.5802,
+        "result": "surveyed_roof_headroom"
+      },
+      {
+        "id": "DEBE05YYQ0000IPn",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq0000ipn_61fd722d70cf2b5c",
+        "footprintArea": 684.09896,
+        "roomArea": 657.98577,
+        "solidity": 0.999635,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10667.1695,
+          32.558,
+          27421.4985
+        ],
+        "door": {
+          "localXYZ": [
+            -12.713000000023747,
+            -8.065699999872594,
+            0.7151
+          ],
+          "inwardXY": [
+            0.941160053754792,
+            -0.33796117116656615
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 29,
+        "roomAreaM2": 657.986,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.070813,
+        "roadwayFaces": 63,
+        "surveyedRoofMarginM": -0.348982,
+        "ceilingBottomM": 3.3661,
+        "floorToCeilingM": 2.5802,
+        "result": "surveyed_roof_headroom"
+      }
+    ],
+    "surveyed_roof_evidence_incomplete": [
+      {
+        "id": "DEBE05AL2TC00007",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05al2tc00007",
+        "footprintArea": 774.7954,
+        "roomArea": 738.82407,
+        "solidity": 0.924662,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10952.596,
+          33.576,
+          27827.946
+        ],
+        "door": {
+          "localXYZ": [
+            9.97009999998845,
+            8.611499999463554,
+            0.4823
+          ],
+          "inwardXY": [
+            -0.942825368136959,
+            0.33328715126360264
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 62,
+        "roomAreaM2": 738.824,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.112589,
+        "roadwayFaces": 66,
+        "result": "surveyed_roof_evidence_incomplete"
+      },
+      {
+        "id": "DEBE05AL3Qe0001C",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05al3qe0001c",
+        "footprintArea": 910.5841,
+        "roomArea": 868.70218,
+        "solidity": 0.893747,
+        "oldEntryArea": 63.595,
+        "anchor": [
+          10301.9675,
+          33.203,
+          27722.6875
+        ],
+        "door": {
+          "localXYZ": [
+            0.0753999999666135,
+            8.344000000040978,
+            1.19
+          ],
+          "inwardXY": [
+            0.15486042648474782,
+            -0.9879363584305226
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 124,
+        "roomAreaM2": 868.702,
+        "oldRoomAreaM2": 63.595,
+        "maxRoadwayGrade": 0.087344,
+        "roadwayFaces": 93,
+        "result": "surveyed_roof_evidence_incomplete"
+      },
+      {
+        "id": "DEBE05YYQ00002Ds",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00002ds",
+        "footprintArea": 697.10118,
+        "roomArea": 660.25432,
+        "solidity": 0.702999,
+        "oldEntryArea": 50.024,
+        "anchor": [
+          10469.101,
+          32.686,
+          27322.5795
+        ],
+        "door": {
+          "localXYZ": [
+            3.2509999999543653,
+            11.739099999889731,
+            0.5779
+          ],
+          "inwardXY": [
+            0.2397434897186478,
+            -0.9708362679347762
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 146,
+        "roomAreaM2": 660.254,
+        "oldRoomAreaM2": 50.024,
+        "maxRoadwayGrade": 0.094494,
+        "roadwayFaces": 90,
+        "result": "surveyed_roof_evidence_incomplete"
+      }
+    ],
+    "expanded_full_ground_floor": [
+      {
+        "id": "DEBE05AL2TE0001B",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05al2te0001b",
+        "footprintArea": 989.47273,
+        "roomArea": 946.18402,
+        "solidity": 0.697304,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10805.952,
+          32.87,
+          27616.8135
+        ],
+        "door": {
+          "localXYZ": [
+            -16.21620000000694,
+            -22.2105999997817,
+            0.9716
+          ],
+          "inwardXY": [
+            0.33484796164114494,
+            0.9422721701211229
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 80,
+        "roomAreaM2": 946.184,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.172952,
+        "roadwayFaces": 72,
+        "surveyedRoofMarginM": 1.0566,
+        "ceilingBottomM": 4.1884,
+        "floorToCeilingM": 2.5803,
+        "lootSlots": 92,
+        "surveyedMeshSha256": "24cd731e645fd3d074dcc866039de0825e553406fdf88c80fa2dd1bd17851a65",
+        "retainedLintelSha256": "ad22e047d0a9f60399335bc2d17f5c3fdc3ce16fb9449e286a704154d1be80ac",
+        "retainedLintelComponents": 2,
+        "result": "expanded_full_ground_floor",
+        "maxTerrainSupportErrorM": 4.797757429519933e-05
+      },
+      {
+        "id": "DEBE05YYQ00002SX",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00002sx_2397bdc4af72263f",
+        "footprintArea": 1421.28522,
+        "roomArea": 1370.4214,
+        "solidity": 0.842202,
+        "oldEntryArea": 51.973,
+        "anchor": [
+          10791.699,
+          32.146,
+          27944.839
+        ],
+        "door": {
+          "localXYZ": [
+            30.276199999987146,
+            -8.46979999979958,
+            0.987
+          ],
+          "inwardXY": [
+            -0.08076246392168226,
+            0.9967333767970745
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 71,
+        "roomAreaM2": 1370.421,
+        "oldRoomAreaM2": 51.973,
+        "maxRoadwayGrade": 0.190866,
+        "roadwayFaces": 83,
+        "surveyedRoofMarginM": 1.6911,
+        "ceilingBottomM": 4.7409,
+        "floorToCeilingM": 2.5803,
+        "lootSlots": 136,
+        "surveyedMeshSha256": "f38bc22c594ec9433be240ae0bff7f140214111afbb1aa5c220fc15d80ab82fc",
+        "retainedLintelSha256": "697d7800c9fcd0c6f6b2f59f76f30ee62fa9afd93254d023489b9462980cfcf3",
+        "retainedLintelComponents": 2,
+        "result": "expanded_full_ground_floor",
+        "maxTerrainSupportErrorM": 5.060415575730559e-05
+      },
+      {
+        "id": "DEBE05YYQ00003g8",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00003g8",
+        "footprintArea": 1156.84942,
+        "roomArea": 1122.58773,
+        "solidity": 0.964359,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10410.9175,
+          33.727,
+          27558.318
+        ],
+        "door": {
+          "localXYZ": [
+            -0.7201999999757387,
+            23.581799999903886,
+            0.6493
+          ],
+          "inwardXY": [
+            0.06642111416579355,
+            -0.9977916794566764
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 33,
+        "roomAreaM2": 1122.588,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.069442,
+        "roadwayFaces": 52,
+        "surveyedRoofMarginM": 2.646428,
+        "ceilingBottomM": 3.3792,
+        "floorToCeilingM": 2.5802,
+        "lootSlots": 117,
+        "surveyedMeshSha256": "bef241755d1dcaf465c87664dbdde4e8d13afe7c39f82a25d4e573be36258228",
+        "retainedLintelSha256": "75bc30897406759448c5392ee75c3bdda9472efacc6af5f05354a7c2357e3fc6",
+        "retainedLintelComponents": 2,
+        "result": "expanded_full_ground_floor",
+        "maxTerrainSupportErrorM": 4.933872035983722e-05
+      }
+    ],
+    "exact_native_roadway_grade": [
+      {
+        "id": "DEBE05AL3RX00006",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05al3rx00006",
+        "footprintArea": 1997.3626,
+        "roomArea": 1947.90083,
+        "solidity": 0.999077,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10475.4675,
+          34.904,
+          27696.795
+        ],
+        "door": {
+          "localXYZ": [
+            25.737699999968754,
+            16.84789999984205,
+            0.06
+          ],
+          "inwardXY": [
+            0.14954688194762028,
+            -0.9887546359434907
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 38,
+        "roomAreaM2": 1947.901,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.38818,
+        "roadwayFaces": 136,
+        "result": "exact_native_roadway_grade"
+      },
+      {
+        "id": "DEBE05AL4dZ0003L",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05al4dz0003l",
+        "footprintArea": 985.32122,
+        "roomArea": 943.47884,
+        "solidity": 0.675704,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10774.7095,
+          34.983,
+          27764.771
+        ],
+        "door": {
+          "localXYZ": [
+            -12.651699999975971,
+            24.690100000053643,
+            0.06
+          ],
+          "inwardXY": [
+            0.5939716167233859,
+            -0.8044859964766367
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 90,
+        "roomAreaM2": 943.479,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.348203,
+        "roadwayFaces": 95,
+        "result": "exact_native_roadway_grade"
+      },
+      {
+        "id": "DEBE00YY11h000QR",
+        "tile": "LoD2_377_5821",
+        "district": "05",
+        "name": "berlin_debe00yy11h000qr",
+        "footprintArea": 2485.08795,
+        "roomArea": 2432.40267,
+        "solidity": 0.946072,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          9393.8025,
+          33.949,
+          26034.2575
+        ],
+        "door": {
+          "localXYZ": [
+            -6.948000000003958,
+            -34.42050000047311,
+            0.1166
+          ],
+          "inwardXY": [
+            0.15251145424559145,
+            0.9883017030866106
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "104e722456754a7ea8582224a7e960dab36adc0a20a103cf97bccc74ffe1ff09",
+        "candidateComponents": 50,
+        "roomAreaM2": 2432.403,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.281652,
+        "roadwayFaces": 136,
+        "result": "exact_native_roadway_grade"
+      }
+    ],
+    "collision_component_budget": [
+      {
+        "id": "DEBE05YYQ00000Gv",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00000gv",
+        "footprintArea": 946.44667,
+        "roomArea": 906.67696,
+        "solidity": 0.860444,
+        "oldEntryArea": 63.796,
+        "anchor": [
+          10258.867,
+          34.484,
+          27539.204
+        ],
+        "door": {
+          "localXYZ": [
+            9.872799999976996,
+            -9.896299999486654,
+            0.1532
+          ],
+          "inwardXY": [
+            -0.07316430211337732,
+            0.9973199009827601
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 245,
+        "roomAreaM2": 906.677,
+        "oldRoomAreaM2": 63.796,
+        "result": "collision_component_budget"
+      },
+      {
+        "id": "DEBE05YYQ00002n7",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00002n7",
+        "footprintArea": 4268.117,
+        "roomArea": 4201.58499,
+        "solidity": 0.99219,
+        "oldEntryArea": 44.511,
+        "anchor": [
+          10661.699,
+          32.523,
+          27333.5945
+        ],
+        "door": {
+          "localXYZ": [
+            18.79509999995353,
+            -40.93459999961779,
+            0.5129
+          ],
+          "inwardXY": [
+            0.33579509289602977,
+            0.9419350591133907
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 376,
+        "roomAreaM2": 4201.585,
+        "oldRoomAreaM2": 44.511,
+        "result": "collision_component_budget"
+      },
+      {
+        "id": "DEBE05YYQ00002nv",
+        "tile": "LoD2_378_5823",
+        "district": "05",
+        "name": "berlin_debe05yyq00002nv",
+        "footprintArea": 4552.26495,
+        "roomArea": 4442.96457,
+        "solidity": 0.674312,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          10735.848,
+          31.909,
+          27357.0555
+        ],
+        "door": {
+          "localXYZ": [
+            40.94330000001355,
+            4.462400000076741,
+            1.3392
+          ],
+          "inwardXY": [
+            -0.9414777740849373,
+            0.33707506716467744
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+        "candidateComponents": 324,
+        "roomAreaM2": 4442.965,
+        "oldRoomAreaM2": 65.34,
+        "result": "collision_component_budget"
+      }
+    ],
+    "independent_readback_rejection": [
+      {
+        "id": "DEBE05YYQ0000IIa",
+        "tile": "LoD2_379_5822",
+        "district": "05",
+        "name": "berlin_debe05yyq0000iia",
+        "footprintArea": 2533.66435,
+        "roomArea": 2482.90796,
+        "solidity": 0.996692,
+        "oldEntryArea": 65.34,
+        "anchor": [
+          11550.8875,
+          32.422,
+          26439.78
+        ],
+        "door": {
+          "localXYZ": [
+            33.39489999998477,
+            7.383299999684095,
+            0.1585
+          ],
+          "inwardXY": [
+            -0.9999993974390781,
+            0.0010977802517183261
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "06ff93760351bccc4c98117ac78e4f6b871aefdeb9681c19507a371c4c976196",
+        "candidateComponents": 36,
+        "roomAreaM2": 2482.908,
+        "oldRoomAreaM2": 65.34,
+        "maxRoadwayGrade": 0.020985,
+        "roadwayFaces": 131,
+        "surveyedRoofMarginM": 2.5058,
+        "ceilingBottomM": 2.8322,
+        "floorToCeilingM": 2.5802,
+        "lootSlots": 269,
+        "surveyedMeshSha256": "79b5bd1d74507fa8b29ce8d19210d4f985f1e227e36d14a86bffc829eeb103dc",
+        "retainedLintelSha256": "913515e0cb46d4555c2da9afcbd0e2dbe75a8fc266fc42fcbbad7c862202c09e",
+        "retainedLintelComponents": 2,
+        "result": "independent_readback_rejection",
+        "rejectedCheck": "invalid_collision_prism"
+      }
+    ],
+    "collision_ring_quantization": [
+      {
+        "id": "DEBE05YYQ00002Lp",
+        "tile": "LoD2_376_5820",
+        "district": "05",
+        "name": "berlin_debe05yyq00002lp",
+        "footprintArea": 1368.44246,
+        "roomArea": 1318.36006,
+        "solidity": 0.688759,
+        "oldEntryArea": 46.56,
+        "anchor": [
+          8609.1425,
+          32.106,
+          24997.799
+        ],
+        "door": {
+          "localXYZ": [
+            32.0583999999857,
+            -14.983799999859183,
+            1.7382
+          ],
+          "inwardXY": [
+            -0.31752491386143855,
+            0.9482499296479204
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "8b0b26ef0d6d000659829d35afce4064bb3d1d6e8f662fbece6dc0f614ca1f93",
+        "candidateComponents": 105,
+        "roomAreaM2": 1318.36,
+        "oldRoomAreaM2": 46.56,
+        "result": "collision_ring_quantization"
+      },
+      {
+        "id": "DEBE05YYQ00007FK",
+        "tile": "LoD2_376_5820",
+        "district": "05",
+        "name": "berlin_debe05yyq00007fk",
+        "footprintArea": 661.79747,
+        "roomArea": 628.94774,
+        "solidity": 0.803964,
+        "oldEntryArea": 58.966,
+        "anchor": [
+          8167.706,
+          33.729,
+          24209.5495
+        ],
+        "door": {
+          "localXYZ": [
+            -8.965200000011828,
+            -13.320499999821186,
+            0.0919
+          ],
+          "inwardXY": [
+            0.3999728697847046,
+            0.9165269791098284
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "8b0b26ef0d6d000659829d35afce4064bb3d1d6e8f662fbece6dc0f614ca1f93",
+        "candidateComponents": 63,
+        "roomAreaM2": 628.948,
+        "oldRoomAreaM2": 58.966,
+        "result": "collision_ring_quantization"
+      },
+      {
+        "id": "DEBE05YYQ0000NMB",
+        "tile": "LoD2_378_5821",
+        "district": "05",
+        "name": "berlin_debe05yyq0000nmb",
+        "footprintArea": 1611.74386,
+        "roomArea": 1539.39684,
+        "solidity": 0.823224,
+        "oldEntryArea": 54.073,
+        "anchor": [
+          10872.5185,
+          32.174,
+          25526.1385
+        ],
+        "door": {
+          "localXYZ": [
+            -19.713800000026822,
+            22.79079999951646,
+            0.1726
+          ],
+          "inwardXY": [
+            -0.2609160940519782,
+            -0.9653614824844936
+          ],
+          "widthM": 1.35,
+          "clearHeightM": 2.18
+        },
+        "sourceGeometrySha256": "54f7edabf9b3d591d5fd820c31ee8a1169ef58ab8b91dcf105b104ecb7d179eb",
+        "candidateComponents": 99,
+        "roomAreaM2": 1539.397,
+        "oldRoomAreaM2": 54.073,
+        "result": "collision_ring_quantization"
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "tile": "LoD2_371_5812",
+      "sourceGeometrySha256": "7bd7c289ba7276fdf5829828953997fcd5c9b7523cfe771f3dc97294370d368d",
+      "resultSha256": "c75ec928d2146d49c828050ff0082b3425c907f077b45bf12a303a7fde0ad3ef",
+      "replacementGeometrySha256": "b3a562609354a34bb41555bf90160507289166cf94ef266f182234765bee7959",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00004yh",
+        "DEBE05YYR00007ff",
+        "DEBE05YYR00009hM",
+        "DEBE05YYR0000A9j",
+        "DEBE05YYR0000KzA",
+        "DEBE05YYR0000NRp",
+        "DEBE05YYR0002QDr",
+        "DEBE05YYR0002SE4"
+      ]
+    },
+    {
+      "tile": "LoD2_371_5813",
+      "sourceGeometrySha256": "8f552d23221b9aada6508cfce1c4ca017f77e25f1ba66d1eba694a7e2c64fa30",
+      "resultSha256": "1a7f709f162b2f8874825c11dea605cf8f5d8012a2c2df35f9bf812f52bbbb11",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_372_5808",
+      "sourceGeometrySha256": "7b708ca727262f85bed1e9973be67baf49d598f4108531f0c753248ed9d8cf89",
+      "resultSha256": "1226f0490bb8b4a7b8dafaccea955eee1bd5de38e574326e3164f25b2a2fa675",
+      "replacementGeometrySha256": "cd298000fddcc55ac31f207d36fa516d0fb4aa96792ce00f63292119a730adab",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYD00000iz",
+        "DEBE06YYD00003NE",
+        "DEBE06YYD00006Sc",
+        "DEBE06YYD0000701"
+      ]
+    },
+    {
+      "tile": "LoD2_372_5809",
+      "sourceGeometrySha256": "f7d1939e242b269d886e2604f52d1498d8a094696955ec15321ebf2abf690e41",
+      "resultSha256": "fa6ef0602ff70b548a5f8a3ee7ce6bf7aeaaeef598e4af9fad8e6d52387758de",
+      "replacementGeometrySha256": "da515b8d2d748e988a82df6e3078e74943d045179c9c2833ae5c0e7a3bc5fc0a",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYD00006cT"
+      ]
+    },
+    {
+      "tile": "LoD2_372_5810",
+      "sourceGeometrySha256": "ecceda2a132350ae88fe11406d0aa47e3fcbf4f353b3108ecf8b97658e58be37",
+      "resultSha256": "b1bec7f755574182e386d6d1326cdd333800543c95dd04e98452e3ca651fa66e",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_372_5811",
+      "sourceGeometrySha256": "f177417bca5e06909a5b4e793c377af9fe509863acdfa282d29e39aed8798f9b",
+      "resultSha256": "745ac4f0d35bd28360f3feaffc738de1758078becdc144db9f2bed64d9e8d3bc",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_372_5812",
+      "sourceGeometrySha256": "378bc627256f1b9e42c54b5a70b9b27ff63760c9e1d30e1ba987123309120859",
+      "resultSha256": "4caf96df78e123a7a4b9626a5c2a94c5e0eb41bb8a292a0c8fe165e20038ad58",
+      "replacementGeometrySha256": "8bc040b21191b02685114f37cd82f502c6d962f2b224cbbc250b2e0e856b3dc1",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00002HS",
+        "DEBE05YYR00002Pp",
+        "DEBE05YYR000057Z",
+        "DEBE05YYR00008Xr",
+        "DEBE05YYR000097y",
+        "DEBE05YYR0000AWO",
+        "DEBE05YYR0000JBg",
+        "DEBE05YYR0000KzL",
+        "DEBE05YYR0000Llb",
+        "DEBE05YYR0000MQ7"
+      ]
+    },
+    {
+      "tile": "LoD2_372_5814",
+      "sourceGeometrySha256": "b52a95ad9e7036496420b37106e5b0f15244851a8ddfc6ebfa61f2f2c4016756",
+      "resultSha256": "7649a0f368f78afad61d06cf93d5bf854bd60801a13176b14ab94fe7853a24b8",
+      "replacementGeometrySha256": "fc3d17b9ef0d7b34c6a5542a8047e7c31d2be5f69d5e524cf3b0d605200d5dae",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00004si"
+      ]
+    },
+    {
+      "tile": "LoD2_372_5815",
+      "sourceGeometrySha256": "4102e895df694a5b97f316c2a3b2cf91edb4e898820b416446982bfc6cb096b2",
+      "resultSha256": "8434ff666f88cd3916b0fc6a5580678afc5b6aaa536236a5258494d0b28670af",
+      "replacementGeometrySha256": "c5001ed3e3b5b0008c05b02439bd795448df423e415242e2ad312382f4cd42e9",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00001mV",
+        "DEBE05YYR00007On",
+        "DEBE05YYR00007U9",
+        "DEBE05YYR0000Om3"
+      ]
+    },
+    {
+      "tile": "LoD2_372_5821",
+      "sourceGeometrySha256": "a28aab3d52e9428f95d1eb389516a2add7d9b578372430e5c35ccd11aa0aff9c",
+      "resultSha256": "48e2bb7bc8b000699cb218d16d7c8003479cafcb27326e29ad7d8132a358b900",
+      "replacementGeometrySha256": "1625dec108021637abff1a3843279b690e71eadb6352b0d9a7ae9899412f70f2",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYY00002ao",
+        "DEBE05YYY00008bE",
+        "DEBE05YYY0000ANx",
+        "DEBE05YYY0000D8D",
+        "DEBE05YYY0000Jp5",
+        "DEBE05YYY0000Jxw"
+      ]
+    },
+    {
+      "tile": "LoD2_372_5822",
+      "sourceGeometrySha256": "3073746e928ed90300b4831441f151f211a6f3daefa94fd2457392c8e4060ed3",
+      "resultSha256": "751d0decdd0d539a57376a10f2fa85f45ef8c47d7974c6b4a1cee284f471c0e8",
+      "replacementGeometrySha256": "73d366bdd3a076fa6594012ba328b63b88a6ab24bcc22c284874af54d2fc5572",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL1p800000",
+        "DEBE05YYY000081q",
+        "DEBE05YYY0000Fue",
+        "DEBE05YYY0000KmR"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5806",
+      "sourceGeometrySha256": "2c7d76886cccce45b069f9f2cc50462b812ac5cd8593968dd81edd032de4bcc9",
+      "resultSha256": "0e790a17f4e1c87295b3cea6d193cc7efa44adc092353ad99eabcf85883d1775",
+      "replacementGeometrySha256": "a50d7b9321745e6ba9604b7446c817de30574dd0c351bb5d5ef9f4361df2759a",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYD00001ET"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5808",
+      "sourceGeometrySha256": "20db67a65da0b35a9504b8e569bd5d081fba4144c40fd884c878eaafe90db248",
+      "resultSha256": "b68793f966250532c37eb7cb264f3ab6ecfc1c54db9aeab33df6f77d515b6e80",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_373_5809",
+      "sourceGeometrySha256": "f32634fbbff15804998ef412befc3466d50c1046df5ed7b4031db8cccaacd56b",
+      "resultSha256": "645642a0e69105bc3997279de8a5c7c67f67cbedcfd341214bca19a2543a86d0",
+      "replacementGeometrySha256": "9434b656f7976cc7161bb1e1fe40aff77847e227f6b3e76037f4ad6483cb573a",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYD00001Xu"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5812",
+      "sourceGeometrySha256": "88f0d66ac784e3917f696f14beb1cfa6324e2000cbb23548ae9116e4ce1e2d0a",
+      "resultSha256": "b3e5c99e8f44eaca99cb21b952dd405af5a247a06a826f187e7bce67ab537a68",
+      "replacementGeometrySha256": "b8f2775b26fa805e17b2c476eef2d863f25c61955ceeb934c504ce9cc91a7e0a",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000Lvu"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5813",
+      "sourceGeometrySha256": "bfa68980ad31a9712be5c89c3fcf0a70744a2d571479d10214fd59c457383a39",
+      "resultSha256": "186c31d26258e311d6e8da47fa58b995d039951b4a51155d047340e9424c5441",
+      "replacementGeometrySha256": "5e234c6fc012dcb12f28546594895ffff0f7a6a957f560042c3f1c99c9d1c492",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000Bx3",
+        "DEBE05YYR0000CNm",
+        "DEBE05YYR0000Ixo"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5814",
+      "sourceGeometrySha256": "8f8b62cd663cc65cd0d73c722536f2a38294d433021a82d9a3aef97eee0dc180",
+      "resultSha256": "f3f42bd833c9e28a8f065a3f3201972cd3db65db3f2f1dfcbdbc202b267d9c7d",
+      "replacementGeometrySha256": "817df959868ab927516bc6d4d1a55df6134a6314eb18fe8c3bbe0269ffe9dd43",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00002rQ",
+        "DEBE05YYR00004bN",
+        "DEBE05YYR00004YL",
+        "DEBE05YYR00005YN",
+        "DEBE05YYR00007Q8",
+        "DEBE05YYR00008KE",
+        "DEBE05YYR00009ds",
+        "DEBE05YYR0000BSF",
+        "DEBE05YYR0000CrJ",
+        "DEBE05YYR0000EEI",
+        "DEBE05YYR0000GES",
+        "DEBE05YYR0000GuA",
+        "DEBE05YYR0000LpB"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5815",
+      "sourceGeometrySha256": "88695e6f3941d6f69828484f0ec5a13866692094a9535a1d56b8ad5f83480551",
+      "resultSha256": "ec619555d25844b0609203988ac70e285098ee82127971ad5d574889512bf2c5",
+      "replacementGeometrySha256": "b6c968a5981e6b736e34d9ab4fd6fe3dae469b20233196d0582fe371469d52af",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00002TV",
+        "DEBE05YYR00004U0",
+        "DEBE05YYR0000KNZ",
+        "DEBE05YYR0000Ktv"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5821",
+      "sourceGeometrySha256": "5da06c477fae64a5fe390984431f36e42ae9bcc135971b9d8e0ae3b5251ce58d",
+      "resultSha256": "0bb9626618f7e9240c197ba06d30e4d8ffe337d72afeec0e61adf4d6554647bb",
+      "replacementGeometrySha256": "3f6e046680e3c27368b0a5d2854a656bd739789290c73945981e7c981fe43803",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYY00007p0",
+        "DEBE05YYY0000BOA",
+        "DEBE05YYY0000CYW",
+        "DEBE05YYY0000D3k",
+        "DEBE05YYY0000GW8",
+        "DEBE05YYY0000RHh",
+        "DEBE05YYY0000RHK"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5822",
+      "sourceGeometrySha256": "081d6d9d3f9db3673d7d2e2be462807c731a09a49d61f103d13e2ff37aecb651",
+      "resultSha256": "45f715b636742c662db5aa857194fb04b0531ca248f16d6e8a1f611c65040280",
+      "replacementGeometrySha256": "e70a60e41b13fe25c23d2bec38ca2ddf3e9429f651acc5152bfb0d7179878652",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YYlS00008L",
+        "DEBE05YYY00003D8",
+        "DEBE05YYY00004pY",
+        "DEBE05YYY00004vx",
+        "DEBE05YYY00006IB",
+        "DEBE05YYY00006yZ",
+        "DEBE05YYY00008s9",
+        "DEBE05YYY0000A2d",
+        "DEBE05YYY0000BHl",
+        "DEBE05YYY0000C1x",
+        "DEBE05YYY0000CZj",
+        "DEBE05YYY0000EAi",
+        "DEBE05YYY0000EUn",
+        "DEBE05YYY0000F0c",
+        "DEBE05YYY0000KRc",
+        "DEBE05YYY0000Nwr",
+        "DEBE05YYY0000Sk3",
+        "DEBE05YYY0000THX",
+        "DEBE05YYY0000Tyn",
+        "DEBE05YYY0000Ua0",
+        "DEBE05YYY0000UtQ",
+        "DEBE05YYY0002vEM"
+      ]
+    },
+    {
+      "tile": "LoD2_373_5823",
+      "sourceGeometrySha256": "58e2f58d5461d93df4af2cc7156c425319f70404c99aafec41fc12556e8cebca",
+      "resultSha256": "d8675c61e5ee27f8b63ab0078392306b23385551efb9405b2a94b90b609b2085",
+      "replacementGeometrySha256": "c7efae99ddecb18e8e458b2d228c70a11bdd2984252de077565d70b6428744f3",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYY00002nq"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5808",
+      "sourceGeometrySha256": "a69b2f5dbc79bb58e27ba89dc57b6a20235621f765de4be540e2e7d771fee17e",
+      "resultSha256": "c32ecc274c7871c8f2e05831e54905dc6a672fd7d31967ee0eec870976c3321d",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_374_5809",
+      "sourceGeometrySha256": "d151590f8195904a84fdbab81decf4d440f908235ba5c3be52ed03fd95175f56",
+      "resultSha256": "be40796dea6e90f34a3cc40e6035a39a1f9e4ac1fb2bf258eeabc0fd854f621b",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_374_5810",
+      "sourceGeometrySha256": "9c8590950aae193b241b6f0a160a535ceda27357a94c7752261231f9aa9eec9f",
+      "resultSha256": "44c265732d32636af4b80f49ee562ff17ed81790c0adc6b0bfd4e79286db3aa7",
+      "replacementGeometrySha256": "de5e81af023b30c3e1e286f979e7837f5043756a08f539cdd8dd666bfe54ad57",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYD00004Jr",
+        "DEBE06YYD00004ll",
+        "DEBE06YYD00005Oq"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5812",
+      "sourceGeometrySha256": "c149862bbaae250389b9b3428a94d360796aacd073aa33c2141fea0803dd2fde",
+      "resultSha256": "5513b4a8a9763b3d2fb4060f4276bca85fdbde0b11ef56fc335e0100abe414d0",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_374_5813",
+      "sourceGeometrySha256": "96d2b3b7ce1fc3994ae55d3d9667189262fcc91b900c9dbc57882a33fb28af76",
+      "resultSha256": "76e565631fd02b3a60db37d31e9cf313fae8b0038e83ae3d3e98a8ed53f91407",
+      "replacementGeometrySha256": "6a4ae16585ad947c28f4f5b815c30edf1c333634aad50d8e8b5cb64604abe9a2",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00005lT",
+        "DEBE05YYR0000E7t"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5814",
+      "sourceGeometrySha256": "9a052797d0d2093ed5efc3bfbd47dafa7752641f1a858b3464633de0061c682b",
+      "resultSha256": "bdb10fe8acbe7a708da652374f10c7f906a86f15c2b9d3652fd234a53f53cfb5",
+      "replacementGeometrySha256": "61d1ec8910d7ac4fdfe85a1fefd68aabb14d31e2a60ae9f3aa9aa6e0903f8b35",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00004AK",
+        "DEBE05YYR00004NZ",
+        "DEBE05YYR00004yC",
+        "DEBE05YYR0000511",
+        "DEBE05YYR00009EJ",
+        "DEBE05YYR0000ACy",
+        "DEBE05YYR0000FGz",
+        "DEBE05YYR0000GNw",
+        "DEBE05YYR0000Isd",
+        "DEBE05YYR0000P3s",
+        "DEBE05YYR0000P74",
+        "DEBE05YYR0000PlT"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5815",
+      "sourceGeometrySha256": "c33da45466ec942b592dc7d8fa5540bcb5aff38d433f0b1e172c92f52c74c19a",
+      "resultSha256": "94d44639edd365e8953adf488aace4e70fb6704eb9fb5cd757788722b55f5408",
+      "replacementGeometrySha256": "ef286cc03de24e84c2446210746660bf5902fc47527c53208cd4c19c39a4c9b7",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000BzH",
+        "DEBE05YYR0000C8p"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5820",
+      "sourceGeometrySha256": "4e33cb1483f9806d56d7be5eabd5dc4bab33ee3d582c785adae1d7956d1db823",
+      "resultSha256": "6a346789712e9c90bf81f711c3a2fd939b1b567d6471c8d05808d2af2453c40d",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_374_5821",
+      "sourceGeometrySha256": "d04d7ffa378d1a34297586987a775c67812fa668fd7f0a73b318faf72b4d1be8",
+      "resultSha256": "fdd1599d33dbb77c310fd1034aac4c4cb22657fcc5d46d5c459f3c17f8b13ff3",
+      "replacementGeometrySha256": "33bb7b3b10c9e12aae9ff2e84966e1e2380c45b21498e3222bb63f91b3ebc12f",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYY00005qs",
+        "DEBE05YYY0000AVD",
+        "DEBE05YYY0000Byw",
+        "DEBE05YYY0000Hkh",
+        "DEBE05YYY0000PH7",
+        "DEBE05YYY0000RwU",
+        "DEBE05YYY0000UwG"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5822",
+      "sourceGeometrySha256": "a417f883c31832ef22f36dbbf952549d2f9a1fbdf4677c9e63657ec700ffa841",
+      "resultSha256": "ad65201e98558f74a0a61c509adcaa6d1b59c284d8b8e546d8440592564b4ad4",
+      "replacementGeometrySha256": "fd2d2430737c352f2376131b3ff351efa11f609433fb930350396ffd831ea930",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYY00002ML",
+        "DEBE05YYY000055u",
+        "DEBE05YYY0000VCw"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5823",
+      "sourceGeometrySha256": "0416ec75bfd886707811fbdc999c6bf0eb0d53c002dae11d78ad7ef0d41e8658",
+      "resultSha256": "ff9a3bb1af5a8c3a0f2029dbef9062786c259b32b80e8294a1ec5507f8f1fe22",
+      "replacementGeometrySha256": "498c3930cb1b23d023e8a7c990fab342e9fc3d7fb85a511a08faf81eccb685b2",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYQ0000bUt",
+        "DEBE05YYQ0000bVl",
+        "DEBE05YYQ0003ZRT"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5824",
+      "sourceGeometrySha256": "f2bcf7fd64bbe7db77a141135310bb76934a3aa56900d63007d3b82154c752b8",
+      "resultSha256": "8d9ab945ad0782345ac9fa7d4822dacf1195b803c50900e193f44aa956dbdd83",
+      "replacementGeometrySha256": "ee72fe2bd46719ed81d170602ee27e13b27aff9f02b4fce57adf50f19535efef",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY2bx000Bu",
+        "DEBE05YYQ0000dcV",
+        "DEBE05YYQ0000ZnI"
+      ]
+    },
+    {
+      "tile": "LoD2_374_5825",
+      "sourceGeometrySha256": "41d3bc436c741d8131b8bb760a23ed16975d9b3e0c375dae9c56de0c68c06773",
+      "resultSha256": "b3d292b03a72c08c47f9858ab7499e270c86c63e3d9f55d393c16f109724fbe2",
+      "replacementGeometrySha256": "9bfa912529616d405d150574508293d388a116eecfdabd027415eee02f608827",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYQ00001sX",
+        "DEBE05YYQ00003xJ",
+        "DEBE05YYQ00004fQ",
+        "DEBE05YYQ00006zS",
+        "DEBE05YYQ000078B",
+        "DEBE05YYQ00009mO",
+        "DEBE05YYQ0000a4K",
+        "DEBE05YYQ0000aFM",
+        "DEBE05YYQ0000AJt",
+        "DEBE05YYQ0000ant",
+        "DEBE05YYQ0000bK2",
+        "DEBE05YYQ0000Cek",
+        "DEBE05YYQ0000F1h",
+        "DEBE05YYQ0000FNp",
+        "DEBE05YYQ0000HZt",
+        "DEBE05YYQ0000KRe",
+        "DEBE05YYQ0000MhD",
+        "DEBE05YYQ0000NOY",
+        "DEBE05YYQ0000QF1",
+        "DEBE05YYQ0000RuK",
+        "DEBE05YYQ0000Y7S",
+        "DEBE05YYQ0000ZvE"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5808",
+      "sourceGeometrySha256": "7c208ecd61ba2a9ee4bb1a7020feb6e6d984e164f8dc28f24795d7d411330a40",
+      "resultSha256": "4ee430c76d276d95e52d52a5339957fe1da649f3cd81be6e3e7bcbd0ce4edf28",
+      "replacementGeometrySha256": "157ae60947973162aa4be65f375183df01fe2dd13759886cf46b579b805ed9c5",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA00005tS"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5809",
+      "sourceGeometrySha256": "9bd2037632c334b4f9f7c5d2c5f3426f15095e495f694cc4d8e7fd1f5b97349f",
+      "resultSha256": "87249b526b03769c2254a4f22d505ef99c6b309a7996d04c27e78067c5e9030d",
+      "replacementGeometrySha256": "b621d82a4321af136351767d5dad597e263f44b0452ce1f0fb6eb85305fcb266",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYD00001tx"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5810",
+      "sourceGeometrySha256": "492d1a40c9f14056b4609ead22f00c7e5effb27c17292cd008c2ae2719959be0",
+      "resultSha256": "db94ab8f0713f1d40d11abc9916953ab21aacc731700dbbad500afb339b62222",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_375_5812",
+      "sourceGeometrySha256": "e689d62765d4fe029ed93099d40bc847ac94f0058f6977e75b7b7c7b46549d30",
+      "resultSha256": "771c793e93c96b58dba439f0a26ea606999b975beb106a23a3d29d8c5e400d4d",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_375_5813",
+      "sourceGeometrySha256": "a79d73f625f9b9ad7b234e9f3d84fb028f7b3efaff77352c8cc967de40e55d55",
+      "resultSha256": "cdee94c49f0490dd4744d44080a3d34c822574364f0fc73fa0528f808a032f66",
+      "replacementGeometrySha256": "a988a21bef1aa28cf2810b801b899fdb51694c339dcb9fc306c0124cb362d292",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00004GM"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5814",
+      "sourceGeometrySha256": "1c84d13d17303dffb4cb732a19943d62e598e1f38d7994c133079920de58a164",
+      "resultSha256": "e52f077fe6a194b6d4d8c1fb7d0999c7b72affb06150e06587bc2d39f978d827",
+      "replacementGeometrySha256": "6a04d0babfd06a7078d321ce7fa94bd826f96e386a75944db76e34e7bb2089bc",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00003fc",
+        "DEBE05YYR00009Ni",
+        "DEBE05YYR0000APk",
+        "DEBE05YYR0000K3K",
+        "DEBE05YYR0000KK6"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5816",
+      "sourceGeometrySha256": "3454e435cfd5ad1173311e0a2b0957ae4f4f2b3748a8d98e93e2cb3f7a6efe46",
+      "resultSha256": "3fe6b49b1ffca821f145fa6a979afdcc6699106e14f68d0038f50ed45dc20f21",
+      "replacementGeometrySha256": "b3b2a4b68465c080d0e83a63805ed6675138121fd3f326590d568cf6b4315461",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000PL9"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5817",
+      "sourceGeometrySha256": "0e41763666ec094445227b7f96fe647aa57e5421e152e95318d232b134df5db3",
+      "resultSha256": "dfc0a403cdcbfab0ef215c7df211f6ed31cf0eeec21e37b4e8f4e602114607ac",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_375_5819",
+      "sourceGeometrySha256": "e7bc6bba5bf03b357ab33905f23c066c543609f8d2d131a292f4462d822ac99d",
+      "resultSha256": "875eea11024b1f5f5bb4647c7463c7ed2b9f06f1cd71fb3eeb13d0500a640108",
+      "replacementGeometrySha256": "37452cf4001d42eb818ba5c674d60c98a09055096a5706153c54e28043c25123",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYQ0000ODM",
+        "DEBE05YYY00005iz"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5820",
+      "sourceGeometrySha256": "f5197d4dc00f67b6d98b9d073dc2a2622028a1b8a648491e68d666b02e6f5992",
+      "resultSha256": "26debf59498875f08b9965c9af36dc861254eaeb3f06005ad58ea424736cc7fb",
+      "replacementGeometrySha256": "874d2f9e6e1914524b53476882e5e529e439be9ad08d3cc04ebc83a2718de2d7",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYY00003A5",
+        "DEBE05YYY0000BKm",
+        "DEBE05YYY0000IuT",
+        "DEBE05YYY0000NiE",
+        "DEBE05YYY0000Nnj",
+        "DEBE05YYY0000OlH",
+        "DEBE05YYY0000QB6",
+        "DEBE05YYY0002sHw"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5821",
+      "sourceGeometrySha256": "567317ddb71497d97494807a52f7ab177413e7cc2efb06f0426245198ebce3d8",
+      "resultSha256": "8083e9da97adb60192419f916bd44dfb6906cc5a76d168efee59e41d48c58d2c",
+      "replacementGeometrySha256": "38d8ebf344674fd007f470df99e2b46d2c280a9b9f44b3c25769621a6b1714d0",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YYti00003v",
+        "DEBE05YYY00008fY",
+        "DEBE05YYY0000966",
+        "DEBE05YYY0000BOT",
+        "DEBE05YYY0000CkW",
+        "DEBE05YYY0000DE4",
+        "DEBE05YYY0000QHm",
+        "DEBE05YYY0000QMv",
+        "DEBE05YYY0000SQ7",
+        "DEBE05YYY0000SXI",
+        "DEBE05YYY0000V7m"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5822",
+      "sourceGeometrySha256": "933aab6489737872b4d328850c368f16f6d4306ae54d8faf9702b9a4127a91f6",
+      "resultSha256": "572bd16bfb9b6a3cb0940108a4075e83c8bb273c04a747cfda49c07533cc77da",
+      "replacementGeometrySha256": "791870a7529a15753b56179a0a26179a2213ec66e955cedf64f62c852a4f8a54",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL4Oj0000q",
+        "DEBE05ALrs00000l",
+        "DEBE05YYY00002sR",
+        "DEBE05YYY000037Q",
+        "DEBE05YYY00004mp",
+        "DEBE05YYY000052e",
+        "DEBE05YYY0000Btf",
+        "DEBE05YYY0000C2d",
+        "DEBE05YYY0000DTm",
+        "DEBE05YYY0000G8Z",
+        "DEBE05YYY0000GnO",
+        "DEBE05YYY0000H5r",
+        "DEBE05YYY0000L2p",
+        "DEBE05YYY0000LIX",
+        "DEBE05YYY0000LNf",
+        "DEBE05YYY0000Nsl",
+        "DEBE05YYY0000R9N",
+        "DEBE05YYY0000S9O",
+        "DEBE05YYY0002ve9"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5823",
+      "sourceGeometrySha256": "ade381cdf710dc4db4db63b543ef28cee61933556efec6072c573c5695086330",
+      "resultSha256": "97954a612bf7b9ab40fa8130785fb5e407d8ee9a14e57f91ba0fb4a730ae8368",
+      "replacementGeometrySha256": "3f4fb1f9cf4517802d08311cd724f1c835c93f5b9bc912c13751f242adea1020",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY20K0003W",
+        "DEBE00YY23l0006a",
+        "DEBE05AL3l20000U",
+        "DEBE05YYQ00002Y6",
+        "DEBE05YYQ00004Tf",
+        "DEBE05YYQ0000GBU"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5824",
+      "sourceGeometrySha256": "0062efea38b371c53817b0463e053b394539b915ddf713440342beca6a463f23",
+      "resultSha256": "42012a5530deb7fd5277ea73a29db4a5dc7b9fb52b52193eada83a9edaa4b32a",
+      "replacementGeometrySha256": "49acbdd70e30b26c79501d11a55c276415aea638b63d8cc4d228ea6c38f27066",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL1zo00004",
+        "DEBE05YYQ00005JV",
+        "DEBE05YYQ00005Nz",
+        "DEBE05YYQ00009O5",
+        "DEBE05YYQ0000Fk3",
+        "DEBE05YYQ0000VWz"
+      ]
+    },
+    {
+      "tile": "LoD2_375_5825",
+      "sourceGeometrySha256": "18078a2d2779f4cd61e38819678fa9260c0a483f2be20c86c31706f709bc2d60",
+      "resultSha256": "3e8f8d0f5059b67359c041c757e836fd46e375f46c0cb9f09ae4f9339d0cb499",
+      "replacementGeometrySha256": "6f31eafe42f3ae31519c7cdc5acce8023440541bdbf520c40069698e503bd09d",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL38V00006",
+        "DEBE05YYQ00003tb",
+        "DEBE05YYQ0000OUx"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5809",
+      "sourceGeometrySha256": "dd1180c976e091df57c2cb18979130df076dccda632552f8b192d69af23fb1f5",
+      "resultSha256": "5adc82a747c01722418bcdcd4e4d06c1cf384ea86db331c62491b3b1cda54d44",
+      "replacementGeometrySha256": "fec3e9cdd19865298d8071b4476ae14b18458ae00dbdd8250040e808da874b25",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA000080c",
+        "DEBE06YYA0000ERU",
+        "DEBE06YYA0000XQC",
+        "DEBE06YYD00001ZR"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5810",
+      "sourceGeometrySha256": "1e3fb64f129f089854cfc39bc2b1cfb0c5e64cb2d6d1e0978e49b0afd2d93e47",
+      "resultSha256": "17409fca80aabcdf93c61f4c8cbc7b3707aaf0524c95b35d0bfa285ccf1b19a0",
+      "replacementGeometrySha256": "5df1bda16b0ef046dcc231e8e2cd080a931cea73b574fef7abfdc505cb659ec2",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA000064C",
+        "DEBE06YYA0000Ayz",
+        "DEBE06YYA0000VC1"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5814",
+      "sourceGeometrySha256": "87fd7a56a8f3984749c9287cb162fb5f47228a31ebbec9da0bf259270a4adf47",
+      "resultSha256": "8841117a3b01524e4ede8ffbd9c9fd745c7597906520e7ac1b80c059f49784c8",
+      "replacementGeometrySha256": "d27585460656ba39eda584b154957c1939f73c4f01de2f8fd4afcf377934536e",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00003Xi"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5815",
+      "sourceGeometrySha256": "8b61a99d1a8a279b66ebdd22bc7d1a5316d69f8b423351c557991abfbc714936",
+      "resultSha256": "b364014ac748e7fa289703902a97109aad6a00a88ddfb1ca8718547ca3d491c9",
+      "replacementGeometrySha256": "c2756e43e152a66d94a3b1396776ed475ec10b88a555d5b7e5da38a60e6ef2df",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00003VA"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5816",
+      "sourceGeometrySha256": "c1479b0347dac7fb092d21b324574be77043bcaf8eeb87f6d500de21f455f282",
+      "resultSha256": "9d2866c1d0562e55b1bceaaa3f48caee6b590fc00acddfa77f4508ccf48a3cf3",
+      "replacementGeometrySha256": "3edc56ad5c66b823884ffa190572735a75dd52b90f6a2126e52d64b10961b6a2",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000D6o"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5817",
+      "sourceGeometrySha256": "13b1019cab430a1390e987ef0fed85868ca91169120cde175f9f840978cb4f9a",
+      "resultSha256": "4f1c4321e29098d3dcb63d135fa8863fc714855d3cb80f856a87c0306e51a4d4",
+      "replacementGeometrySha256": "dc91d99d488bfd077d6176c530e8b3e8b813d01c8e23503dbbb1ee351cb8912e",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR00004hl",
+        "DEBE05YYR00005xM"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5818",
+      "sourceGeometrySha256": "2f63bab60c5405377a025c71e522d5853ac2346b9ea25d0646c2702b9b523168",
+      "resultSha256": "0b25e81d1f419062a6c0616eeba8da9477c24c2a60f4aa0331d8665d8384a5ef",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_376_5819",
+      "sourceGeometrySha256": "18e6dfbdbb762fd37522e15f2a901c62b77f6bb38c900a815b2adbf0e2ead2a6",
+      "resultSha256": "06de625cf3254998cf31e4289fc09560657f2c1209c5f715d075c2753dfd4e2a",
+      "replacementGeometrySha256": "7f9397342badf00e4534c71b81c6c158ddd277076ba591cb8b6746cb79ae92fd",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL17I0000c",
+        "DEBE05YYQ000026D",
+        "DEBE05YYQ0000c75",
+        "DEBE05YYQ0000Va0"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5820",
+      "sourceGeometrySha256": "8b0b26ef0d6d000659829d35afce4064bb3d1d6e8f662fbece6dc0f614ca1f93",
+      "resultSha256": "304fc05016b3412162ecb9a945d0b2ebdf90142eb79717855ed94248d0d4be75",
+      "replacementGeometrySha256": "c300c9ce78887122bad2ac7acfa2291b882a03d11cc66686e3cc10678dc13eaf",
+      "verifiedGroundFloorIDs": [
+        "DEBE05ALYn00002Q",
+        "DEBE05YYQ00003Ik",
+        "DEBE05YYQ00003SI",
+        "DEBE05YYQ00004yA",
+        "DEBE05YYQ00007hq",
+        "DEBE05YYQ00009Kg",
+        "DEBE05YYQ0000aID",
+        "DEBE05YYQ0000aSv",
+        "DEBE05YYQ0000bJp",
+        "DEBE05YYQ0000BNG",
+        "DEBE05YYQ0000dOa",
+        "DEBE05YYQ0000DQZ",
+        "DEBE05YYQ0000dUw",
+        "DEBE05YYQ0000G6g",
+        "DEBE05YYQ0000ID6",
+        "DEBE05YYQ0000J8K",
+        "DEBE05YYQ0000JUA",
+        "DEBE05YYQ0000Kem",
+        "DEBE05YYQ0000Mn6",
+        "DEBE05YYQ0000QDl",
+        "DEBE05YYQ0000UCA",
+        "DEBE05YYQ0000UN8",
+        "DEBE05YYQ0000WFQ",
+        "DEBE05YYQ0000YjJ",
+        "DEBE05YYQ0003enh",
+        "DEBE05YYY00002po"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5821",
+      "sourceGeometrySha256": "7b90ee40784d300bed4739ab451064872a78d440902b980905ec19bf592dff79",
+      "resultSha256": "6bc409c2be9c39b69762cc437ce3f6ec62cb2d121958f3a381b6b1c2bd3cde7a",
+      "replacementGeometrySha256": "0eadd43c7a8624c2f80f35e305a5e9bc45d1010da24d12f3746b7d96d5b9042c",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY2pN0000D",
+        "DEBE00YY2pN0000K",
+        "DEBE05AL4t90001E",
+        "DEBE05AL4t90001X",
+        "DEBE05AL4t90002Y",
+        "DEBE05YYQ00007TC",
+        "DEBE05YYQ0000A0j",
+        "DEBE05YYQ0000aSj",
+        "DEBE05YYQ0000Ivh",
+        "DEBE05YYQ0000MqS",
+        "DEBE05YYQ0000Slt",
+        "DEBE05YYQ0003cVP",
+        "DEBE05YYY00001s0",
+        "DEBE05YYY000056z",
+        "DEBE05YYY000087V",
+        "DEBE05YYY00009Cu",
+        "DEBE05YYY0000A3u",
+        "DEBE05YYY0000BiV",
+        "DEBE05YYY0000Ehs",
+        "DEBE05YYY0000GcL",
+        "DEBE05YYY0000Hs8",
+        "DEBE05YYY0000KdI",
+        "DEBE05YYY0000LfK",
+        "DEBE05YYY0000LmN",
+        "DEBE05YYY0000MMw",
+        "DEBE05YYY0000MxN",
+        "DEBE05YYY0000NI8",
+        "DEBE05YYY0000NoJ",
+        "DEBE05YYY0000QDJ",
+        "DEBE05YYY0000RIJ",
+        "DEBE05YYY0000RTp",
+        "DEBE05YYY0000SaN",
+        "DEBE05YYY0000Unf"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5822",
+      "sourceGeometrySha256": "0092afd2ff56f9da1ba940de7f29d8ba1af51bb7995833447203d62a5bfd8e0f",
+      "resultSha256": "c5e34ab390ad6e96bc848bdffba0cc0588345306c45364479aa1c7e15ef1a294",
+      "replacementGeometrySha256": "2c145093bde11371b92971fb6d70ee62be0aa28b18c38ccf6e93b41f43c2d762",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY2Fh000TH",
+        "DEBE05AL3kD0002L",
+        "DEBE05AL3kD00034",
+        "DEBE05AL44h0000N",
+        "DEBE05YYY00002f2",
+        "DEBE05YYY00002Iz",
+        "DEBE05YYY00002NP",
+        "DEBE05YYY00002S5",
+        "DEBE05YYY00006iv",
+        "DEBE05YYY00007I2",
+        "DEBE05YYY00009YB",
+        "DEBE05YYY0000BHu",
+        "DEBE05YYY0000D1x",
+        "DEBE05YYY0000DcM",
+        "DEBE05YYY0000G37",
+        "DEBE05YYY0000H8w",
+        "DEBE05YYY0000K33",
+        "DEBE05YYY0000P7G",
+        "DEBE05YYY0000PGF",
+        "DEBE05YYY0002vhC",
+        "DEBE05YYY0002wbP"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5823",
+      "sourceGeometrySha256": "170ab843945ca8966cc5fbc0b71b88b951e3b3e73c07da6f3b77c4eb27b7e5f7",
+      "resultSha256": "6dc379df674cd9fe3371629e8f034fa9329baf4ada4ff945bcdfb8640fa2eba7",
+      "replacementGeometrySha256": "4b842af2204b90987e4cacd136bc840a7724efe5f45a45b7ef9445e0a5ec2542",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY2GI000VK",
+        "DEBE00YYi900004V",
+        "DEBE05YYQ00005qg",
+        "DEBE05YYQ00006Tc",
+        "DEBE05YYQ000078y",
+        "DEBE05YYQ00008O2",
+        "DEBE05YYQ0000aJT",
+        "DEBE05YYQ0000bII",
+        "DEBE05YYQ0000CGp",
+        "DEBE05YYQ0000DiF",
+        "DEBE05YYQ0000Ixg",
+        "DEBE05YYQ0000JiO",
+        "DEBE05YYQ0000PTv",
+        "DEBE05YYQ0003dyx"
+      ]
+    },
+    {
+      "tile": "LoD2_376_5824",
+      "sourceGeometrySha256": "e10bc22e3e9bfeaf326bcd1c0844864f7383dd7917690b12b9e44693df94a96d",
+      "resultSha256": "c69c7ca218f9615a11312ee825d7c3e2a24467dc9f77f1d2a4f1048dc20efaf3",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_377_5808",
+      "sourceGeometrySha256": "c7a81d3a8d49cb3e54888531c1f44bd7115c38912665f6390e784a2c2ad9bb05",
+      "resultSha256": "5e5fc90e294b4caf7578cb5690774a3edcf9aba3c3212179ccfd6f14abd63d46",
+      "replacementGeometrySha256": "bf7acf4ca016d403604428ed9bf9b1cdb806e7a69b96dcb484dcbf53b4ee63d1",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA0000AAS",
+        "DEBE06YYA000368j"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5809",
+      "sourceGeometrySha256": "b59e754de760497f6d959bb4b1879bbb1a8c6566f871192b70aece775f566487",
+      "resultSha256": "8d87c7d1aec7c6facba87ca22b0fa6a2ce1fa471ce2eed656f0a4237fd47b844",
+      "replacementGeometrySha256": "c5c53926e69604c783184a96430cb656304604aa4a8826a12d0b2beae405ff15",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA0000Ext",
+        "DEBE06YYA0000Jka",
+        "DEBE06YYA0000SsD"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5810",
+      "sourceGeometrySha256": "9e85a6026391bcfee14a7531ccab80c5cf3ee60b4bdb014d63cd7476deb22b14",
+      "resultSha256": "bdfa099c087dac8898f47b3f681685a91d135c0ee909aae5e7527e935d67aae9",
+      "replacementGeometrySha256": "fe7fa671bfbf02799082d72091ee494965f6cac15508b98073df308f5c5639f1",
+      "verifiedGroundFloorIDs": [
+        "DEBE06AL4B30001S",
+        "DEBE06YYA0000FJp",
+        "DEBE06YYA0000HoB",
+        "DEBE06YYA0000Jtw",
+        "DEBE06YYA0000WwR"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5811",
+      "sourceGeometrySha256": "ae02bd8610c6009dc344c2f08ea1671bcde973fe3f27f14f9ad70b3134b3f734",
+      "resultSha256": "9eb928c9edc026c53542f494b56ad4f2c715a75c50c0ebf1ac4e8c9edb27c5ae",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_377_5814",
+      "sourceGeometrySha256": "7d3d9e1cbf1e55b8349aa10913ca6a00b5b89cf2b02a6c6019899a322197799f",
+      "resultSha256": "457927dacbe6b739ad64687998ee2f46f678cd8aee8c92e920cd8436be65158f",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_377_5817",
+      "sourceGeometrySha256": "17f9113acd1be8de2c83a500b4ca34cd3294efe7a8862a0c257829f60ad17be1",
+      "resultSha256": "0775a7c0adf9df084dac3c5902a9df304f56b6128941cac5ab97be08cc64111a",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_377_5818",
+      "sourceGeometrySha256": "c0aaafb73cdb666d9d0bac7fb3cc50f827ed44ae39ed73fd52dbe9cea3ddace0",
+      "resultSha256": "bba51c9b74bda8201a34535e42f8b1ea468a0543b11ce707a632be1b1d32f9b5",
+      "replacementGeometrySha256": "7435566df9fa5f97e83cd460e7423907f3974c8df356bb2e940821b5179a4ad9",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000KXy"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5819",
+      "sourceGeometrySha256": "ab92645d893b94b440ce986f82d37e1169455297cf54aeb508b1065e014407b7",
+      "resultSha256": "da1a18fdc9fc87ceb7351cef9a5d528e1f32065c4ac8e54f0e49ad70543df686",
+      "replacementGeometrySha256": "ec177309228ab68b854953f672e4422ca4ed81b6d9e54189c207d8b139cd05c7",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYR0000Lxy"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5820",
+      "sourceGeometrySha256": "bb7e0f917df6b675484edaeb3f18e080dc02b6123d056db39428589f1fbe6933",
+      "resultSha256": "ba5498eaae9f7fed9f6498d22172c66cdd93536caa94b6bd938c52e4c132a4b1",
+      "replacementGeometrySha256": "0523c4ee36226bd6d65628fef82657c03d5530c4b9cd2151db7b88c57836a097",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYQ000048v",
+        "DEBE05YYQ00004G4",
+        "DEBE05YYQ00005es",
+        "DEBE05YYQ00006Kw",
+        "DEBE05YYQ0000b6l",
+        "DEBE05YYQ0000cia",
+        "DEBE05YYQ0000Cxp",
+        "DEBE05YYQ0000DSj",
+        "DEBE05YYQ0000DwV",
+        "DEBE05YYQ0000ErV",
+        "DEBE05YYQ0000FV1",
+        "DEBE05YYQ0000Glt",
+        "DEBE05YYQ0000IjZ",
+        "DEBE05YYQ0000KRA",
+        "DEBE05YYQ0000Kzy",
+        "DEBE05YYQ0000LY6",
+        "DEBE05YYQ0000NbY",
+        "DEBE05YYQ0000PyT",
+        "DEBE05YYQ0000RdZ",
+        "DEBE05YYQ0000TBD"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5821",
+      "sourceGeometrySha256": "104e722456754a7ea8582224a7e960dab36adc0a20a103cf97bccc74ffe1ff09",
+      "resultSha256": "a190fe0d2559943c4092b83cb61fc447e633ebf4a5dea254878d9faf329fdb8b",
+      "replacementGeometrySha256": "b6660ab044342ea3a4af6dfcd04e76ad0fbc5619098630117863863a1e3e04be",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YYw10000DL",
+        "DEBE05AL1Nk0002E",
+        "DEBE05YYQ00006AC",
+        "DEBE05YYQ00007Gb",
+        "DEBE05YYQ0000A2r",
+        "DEBE05YYQ0000K3x",
+        "DEBE05YYQ0000PWR",
+        "DEBE05YYQ0000Smd",
+        "DEBE05YYQ0000TJT",
+        "DEBE05YYQ0000Ywt",
+        "DEBE05YYY00003tt",
+        "DEBE05YYY00005NW",
+        "DEBE05YYY00006Xq",
+        "DEBE05YYY000071n",
+        "DEBE05YYY00007xj",
+        "DEBE05YYY0000AXV",
+        "DEBE05YYY0000Azl",
+        "DEBE05YYY0000Bd9",
+        "DEBE05YYY0000FB6",
+        "DEBE05YYY0000HZH",
+        "DEBE05YYY0000M9p",
+        "DEBE05YYY0000TEB"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5822",
+      "sourceGeometrySha256": "21da0368dcde04172aeec8f842e98bab2c454bcacb77f816318cc094df55c97d",
+      "resultSha256": "9a61a0c227c7d09ad07ed6fdffc627261e836e771a9cdcc5777ba5168eaa9b86",
+      "replacementGeometrySha256": "a4a475be554e04021cd81b6ae016bf6f151175ad45dea74c2483204639626cf8",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY11h000Qz",
+        "DEBE05ALY500007V",
+        "DEBE05YYQ000039f",
+        "DEBE05YYQ00006em",
+        "DEBE05YYQ00006Ls",
+        "DEBE05YYQ00006p2",
+        "DEBE05YYQ0000DDC",
+        "DEBE05YYQ0000Far",
+        "DEBE05YYQ0000G9e",
+        "DEBE05YYQ0000HTf",
+        "DEBE05YYQ0000IzF",
+        "DEBE05YYQ0000KJY",
+        "DEBE05YYQ0000KzX",
+        "DEBE05YYQ0000UI1",
+        "DEBE05YYQ0000VET",
+        "DEBE05YYY0000Ohr"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5823",
+      "sourceGeometrySha256": "4f88310c2028e770d1b54f255fa5239b5c49f32dbbcdd916debba49fe302873f",
+      "resultSha256": "b7b10fb0c5c850f16e5e1996fcdf006c6f140b56861aa2459c5cb96dcd83704a",
+      "replacementGeometrySha256": "e836b4e6bbb0abfb0055b7122ce86d2feaba5fbe50de9cfa600c03d184fa740c",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL1Co0000w",
+        "DEBE05AL3jQ0003f",
+        "DEBE05AL5S60000f",
+        "DEBE05AL5ZI00001",
+        "DEBE05YYQ00001y5",
+        "DEBE05YYQ0000286",
+        "DEBE05YYQ00002lK",
+        "DEBE05YYQ00003xh",
+        "DEBE05YYQ0000NqF",
+        "DEBE05YYQ0000PYk"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5824",
+      "sourceGeometrySha256": "b6058a0c320aaa27f3d9e66b5655ca11bb59b98940a20862a6201ff7b8be1cdd",
+      "resultSha256": "e0b3e0009da70bae5d21d8a73196cabecf4c7b8e29f98d47d28e304944009d69",
+      "replacementGeometrySha256": "a83499ca8e66a732de80f77b75a21eeb88f4e73a2f466a3146a5e9db81a9091c",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY2GI0000I",
+        "DEBE05YYQ00001gL",
+        "DEBE05YYQ00006GR",
+        "DEBE05YYQ00007QV",
+        "DEBE05YYQ0000Li2",
+        "DEBE05YYQ0003cbA",
+        "DEBE05YYQ0003ceV",
+        "DEBE05YYQ0003emb",
+        "DEBE05YYQ0003faK",
+        "DEBE05YYQ0003ffZ",
+        "DEBE05YYQ0003fVQ",
+        "DEBE05YYQ0003gah",
+        "DEBE05YYQ0003grk",
+        "DEBE05YYQ0003gRQ"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5825",
+      "sourceGeometrySha256": "ecc5be09af4c5c4841e52bdba718f507068205a3e73df507904c806d773556bf",
+      "resultSha256": "bce541af7cfad2616401d1b608f177d0374775c7f719b3a73c62bcc526c80737",
+      "replacementGeometrySha256": "e1aec008974a4085eaa6ec8de49457010ac04260330224e98e0b5b9196ccbfc9",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL1c70000y",
+        "DEBE05YYQ00006cb",
+        "DEBE05YYQ00007aS",
+        "DEBE05YYQ00007ft",
+        "DEBE05YYQ000099l",
+        "DEBE05YYQ0000BIH",
+        "DEBE05YYQ0000dmC",
+        "DEBE05YYQ0000GWj",
+        "DEBE05YYQ0000HA2",
+        "DEBE05YYQ0000IY3",
+        "DEBE05YYQ0000KPu",
+        "DEBE05YYQ0000N1L",
+        "DEBE05YYQ0000TS9",
+        "DEBE05YYQ0000U0L"
+      ]
+    },
+    {
+      "tile": "LoD2_377_5826",
+      "sourceGeometrySha256": "b39769ff33ffb991cc59e9ba370880f7e6bcb125af50a69bdd05b6be0cc1bfaa",
+      "resultSha256": "8fe1f38b3be46549916231716d2820d99d0181343d56b8950617f5a058d2c080",
+      "replacementGeometrySha256": "50e6bfb1f43c9c6190d6b67208f501627b727a40b53d82dc3480ae1714807d1b",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYQ0000EHV"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5809",
+      "sourceGeometrySha256": "77993a5515532862e36ecd4fa669145911d2e6f760ef28d76d86be15fe96fce6",
+      "resultSha256": "2a48631a5a61f2ce161d2a61374bc75b08a351f8ae8f8a579c907e7d723ef736",
+      "replacementGeometrySha256": "1ac9971fef5b30009602523f8b7de582249dda7d0e215e6a78ddf6d6371793ba",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA0000DBS",
+        "DEBE06YYA0000SxK"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5810",
+      "sourceGeometrySha256": "30ad395e01479c84ceb2665a4595c24abb4edf039e3f47ffe217d0d2cee7e767",
+      "resultSha256": "d5eef9fd67e96a16fa98e3c951bcd00f8051da7ba6e236f1606e648999bbc375",
+      "replacementGeometrySha256": "ee859d93d9369842e366db5c3ce7b0d88d2308badaff00f60ebca280994da88d",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY2SC0000H",
+        "DEBE06YYA0000598",
+        "DEBE06YYA0000DVP",
+        "DEBE06YYA0000EEy",
+        "DEBE06YYA0000HYr",
+        "DEBE06YYA0000NeG",
+        "DEBE06YYA0000NLR",
+        "DEBE06YYA0000V7W",
+        "DEBE06YYA00036nW"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5811",
+      "sourceGeometrySha256": "69d9aff6396b745b67e5489d10ab554bf781dd59735af44928beef254ce036fd",
+      "resultSha256": "f8c34d45aee988fd5440b2f57b5e7ce91ff28babb91507e4ed6eeb0d4022c6b0",
+      "replacementGeometrySha256": "614f7405180b117638a14d4178073da69c0d3721b71818a3734ff67b383b0085",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YYYO0000BY",
+        "DEBE06AL2no0000J",
+        "DEBE06YYA00001qW",
+        "DEBE06YYA00002EL",
+        "DEBE06YYA0000F3z"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5817",
+      "sourceGeometrySha256": "7fc366f43c69d3b35b7b80e397744620ee9d7a55daa991456c561848d0372619",
+      "resultSha256": "f52680ea98242ab3ab7f1394b8ab5a7aa641c54b2e3f9cb8576bb14f867975eb",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_378_5819",
+      "sourceGeometrySha256": "80b438662fc7f77bd2615ee213c914d44f7542ae21af4d1bcfa55ed7d8a3182f",
+      "resultSha256": "681ceb671b53ed0db4a0593d710c88869c55a7d964d099190a4eb5a47a7c2421",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_378_5820",
+      "sourceGeometrySha256": "550df0face6063729e37f73b127c2e0c396a189c02f2891a24ea3a5127170bfb",
+      "resultSha256": "a456350960ba62afd802cbfded668fbb3c1e78f40c4907bec18bac4e5eefcc8b",
+      "replacementGeometrySha256": "0ae9ae6a8b8b9ca61aff3b8fcceb256506697a463ff3c8ef316cf8481ecd5aa2",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL4B300007",
+        "DEBE05YYQ0000454",
+        "DEBE05YYQ00004jC",
+        "DEBE05YYQ00005ll",
+        "DEBE05YYQ0000APW",
+        "DEBE05YYQ0000C0t",
+        "DEBE05YYQ0000Cn0",
+        "DEBE05YYQ0000Htx",
+        "DEBE05YYQ0003f1Y",
+        "DEBE05YYQ0003gyY",
+        "DEBE05YYR0000ABh"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5821",
+      "sourceGeometrySha256": "54f7edabf9b3d591d5fd820c31ee8a1169ef58ab8b91dcf105b104ecb7d179eb",
+      "resultSha256": "eaa166ac0a40d08b8f52762e32f073785135ef868ca9bdc79f358145ad2c4bf5",
+      "replacementGeometrySha256": "58e75b8f20e46822dd70ed399720acf40e6ceeff9b243721d578861d0804f26c",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL30j0000s",
+        "DEBE05YYQ00002K6",
+        "DEBE05YYQ000063F",
+        "DEBE05YYQ0000682",
+        "DEBE05YYQ00007RI",
+        "DEBE05YYQ0000a91",
+        "DEBE05YYQ0000ACV",
+        "DEBE05YYQ0000ATs",
+        "DEBE05YYQ0000Boo",
+        "DEBE05YYQ0000BOU",
+        "DEBE05YYQ0000BPr",
+        "DEBE05YYQ0000dEi",
+        "DEBE05YYQ0000FZj",
+        "DEBE05YYQ0000Iqi",
+        "DEBE05YYQ0000IUK",
+        "DEBE05YYQ0000K8z",
+        "DEBE05YYQ0000NWz",
+        "DEBE05YYQ0000Oc3",
+        "DEBE05YYQ0000Rq3",
+        "DEBE05YYQ0000YoQ",
+        "DEBE05YYQ0003fLH"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5822",
+      "sourceGeometrySha256": "386ed542ca573d5159ec07406b5d0130f02c5cd3e723024c8f92dbfcb449e187",
+      "resultSha256": "54faa02f242b2ddfd6536e8b2400e9feac6bff90f3da69602d22040cc3015817",
+      "replacementGeometrySha256": "408393000dcc3f58b5c8e46927e487f1f28c0cc9b5b3e334387694dea5e0f5d7",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL2vM00036",
+        "DEBE05YYQ00006KY",
+        "DEBE05YYQ00007Wk",
+        "DEBE05YYQ00008dH",
+        "DEBE05YYQ00008ZP",
+        "DEBE05YYQ0000A3x",
+        "DEBE05YYQ0000dZy",
+        "DEBE05YYQ0000GYJ",
+        "DEBE05YYQ0000HIS",
+        "DEBE05YYQ0000IET",
+        "DEBE05YYQ0000Iov",
+        "DEBE05YYQ0000K7g",
+        "DEBE05YYQ0000N1n",
+        "DEBE05YYQ0000OMO",
+        "DEBE05YYQ0000S4u",
+        "DEBE05YYQ0000Sak",
+        "DEBE05YYQ0000T6R",
+        "DEBE05YYQ0000UEI",
+        "DEBE05YYQ0000Vo3",
+        "DEBE05YYY0000CL6"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5823",
+      "sourceGeometrySha256": "26b9b1f561418b6bab2ae5225190fbb89f21e0b3f7e4f8d106df66188dd28e4c",
+      "resultSha256": "1d47a36f93f26b8ed5ab441a05e230d013981748788a296b68c4ff1e3326335f",
+      "replacementGeometrySha256": "1d45d5abf6d32aebef0cf43ffbf983b51448c09941d3bb7fe75aab2ece6084f7",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL2TE0001B",
+        "DEBE05YYQ00002SX",
+        "DEBE05YYQ00003g8",
+        "DEBE05YYQ00004rw",
+        "DEBE05YYQ00008KG",
+        "DEBE05YYQ00009Pd",
+        "DEBE05YYQ00009XW",
+        "DEBE05YYQ0000ah3",
+        "DEBE05YYQ0000C3S",
+        "DEBE05YYQ0000CAJ",
+        "DEBE05YYQ0000CKJ",
+        "DEBE05YYQ0000EA9",
+        "DEBE05YYQ0000FgU",
+        "DEBE05YYQ0000FiC",
+        "DEBE05YYQ0000IEj",
+        "DEBE05YYQ0000IkJ",
+        "DEBE05YYQ0000IZZ",
+        "DEBE05YYQ0000J9H",
+        "DEBE05YYQ0000KaT",
+        "DEBE05YYQ0000KQw",
+        "DEBE05YYQ0000Kuo",
+        "DEBE05YYQ0000KV8",
+        "DEBE05YYQ0000MbF",
+        "DEBE05YYQ0000MU1",
+        "DEBE05YYQ0000Q7o",
+        "DEBE05YYQ0000Qqf",
+        "DEBE05YYQ0000Rii",
+        "DEBE05YYQ0000Tjs",
+        "DEBE05YYQ0000YI5",
+        "DEBE05YYQ0000ZB7"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5824",
+      "sourceGeometrySha256": "1d991399de392847b56871c53f06cbf031bcf63a075e2a700088111bfa302cee",
+      "resultSha256": "255369990ad4600cd5b0705a443454c03978b4ecc47b8b1e317a065b5bbc5d5d",
+      "replacementGeometrySha256": "f6e07e8a358b70ab5eefa8ede4c4530ef7fd7b722fe8f6ffb7cd6d6928aafbbd",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YYvK00007E",
+        "DEBE05AL2SV000B9",
+        "DEBE05YYQ00001nf",
+        "DEBE05YYQ00003Xr",
+        "DEBE05YYQ00005WJ",
+        "DEBE05YYQ000064t",
+        "DEBE05YYQ00009Or",
+        "DEBE05YYQ0000AnC",
+        "DEBE05YYQ0000BWw",
+        "DEBE05YYQ0000cWo",
+        "DEBE05YYQ0000FW2",
+        "DEBE05YYQ0000KK4",
+        "DEBE05YYQ0000M6M",
+        "DEBE05YYQ0000MHp",
+        "DEBE05YYQ0000P8e",
+        "DEBE05YYQ0000QcQ",
+        "DEBE05YYQ0000QOG",
+        "DEBE05YYQ0000QTl",
+        "DEBE05YYQ0000U3z"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5825",
+      "sourceGeometrySha256": "e5fb50ed6cb779daca7285b7fabcbb063fa43ee693ab364f22e9f256b2e4f8a3",
+      "resultSha256": "9bf6b97bbc563fd34f6b00fec88d2e2be9aae5ce624901204775a64e2c5a63b7",
+      "replacementGeometrySha256": "1b13208404d66ee481a97ebaccbc94a20c672a55b68d36ea103c3a628637537a",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY12j00011",
+        "DEBE05YYQ00001eN",
+        "DEBE05YYQ00008ve",
+        "DEBE05YYQ0000Co5",
+        "DEBE05YYQ0000Jnc",
+        "DEBE05YYQ0000Lhy",
+        "DEBE05YYQ0000P0B",
+        "DEBE05YYQ0000PfB",
+        "DEBE05YYQ0000S1D",
+        "DEBE05YYQ0000ZiD",
+        "DEBE05YYQ0000ZJs"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5826",
+      "sourceGeometrySha256": "e74043aa4b02e98126b4a4fc57bdf2f7cfd10b514d27959ad42b7a5f50e6b7ae",
+      "resultSha256": "6e6b57917b8cb41bc4f42528e8e799ac60806acc8b29d011413def96a6418e33",
+      "replacementGeometrySha256": "45d92bc60fbca5cc8e0fc8bdbafc70a7a3757850e3f649c468064fde20d77566",
+      "verifiedGroundFloorIDs": [
+        "DEBE05YYQ0000C9y",
+        "DEBE05YYQ0000GhM"
+      ]
+    },
+    {
+      "tile": "LoD2_378_5829",
+      "sourceGeometrySha256": "e4f00289171cfdafb89e2a1102454ac7070c6b2ae57535c006d4b6383c890a38",
+      "resultSha256": "bbdb549e58ae4cf4f0850b077e1228df31b6209dc4c294144d6feb71ef35ce42",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_379_5809",
+      "sourceGeometrySha256": "3c37601d8b468d618cdc3a718ca65128bb5fc0673419f0e9ffbaf0e3c29b8a86",
+      "resultSha256": "1fcea4b507706e0ece433b1e8ca5ddc87c44af2a75ba75703201ca9bb30c6df9",
+      "replacementGeometrySha256": "e9c6d6380122f405a9e344b888d9711c80caa20e00591ced6aa1c2a0660d76f9",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA00002kM",
+        "DEBE06YYA0000Aat",
+        "DEBE06YYA0000Dln",
+        "DEBE06YYA0000Qf1",
+        "DEBE06YYA0000QXz",
+        "DEBE06YYA0000TdE"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5810",
+      "sourceGeometrySha256": "b67ba3372cdfd379ec67f39678b6be7b0a6d4aad6ca332c09598f754fad37c19",
+      "resultSha256": "ebdc2a546bc6c7c970e9055508f8aa4208b1564acb1d0150c7dd90f7fed1f2ea",
+      "replacementGeometrySha256": "37ff3bb1961007d5ed905496303efacbaafc28684c5d6ac812ea786c6b553734",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA00001HV",
+        "DEBE06YYA00002fH",
+        "DEBE06YYA00002ie",
+        "DEBE06YYA00004XS",
+        "DEBE06YYA0000E3Q",
+        "DEBE06YYA0000L9e",
+        "DEBE06YYA0000Lx1",
+        "DEBE06YYA0000MsW",
+        "DEBE06YYA0000MxO",
+        "DEBE06YYA0000S0H",
+        "DEBE06YYA0000UnV",
+        "DEBE06YYA0000Ye5"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5811",
+      "sourceGeometrySha256": "5e24f8921ce616a862a15eb9fa2f31515e7b5c895f16471f1edcceb9068f0a49",
+      "resultSha256": "2785f500bb30b4a720a36846e07e780e4fd52ef4aae53b9e2a435485c0e99858",
+      "replacementGeometrySha256": "a0a72ebbd2a091b26d35fa000ed0a9f9163ba2f72e1e99e10be443a85401fd1b",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA0000P7p"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5812",
+      "sourceGeometrySha256": "8558f21f7483c9c41321a25d6540a96361077b0b5288c73572918140843794f8",
+      "resultSha256": "9247b80b82128edb9e8faa7aae504b352fe6b0e99b616952d44fc2825d09b7d5",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_379_5818",
+      "sourceGeometrySha256": "0cf93fbd341264f3a38e62610bfc76759bfbd476d0836fe4e0573dfda81c6503",
+      "resultSha256": "044fcc7968b170a11f2addec03fdfce93c8d7155b7ab65ace586668af9474325",
+      "replacementGeometrySha256": "ecd22592fbff481407cf729a0ae6ad845ae1175a5b2181e46a289991cff462c0",
+      "verifiedGroundFloorIDs": [
+        "DEBE04YY500008Qo",
+        "DEBE04YY500009N2",
+        "DEBE04YY50003QF8"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5819",
+      "sourceGeometrySha256": "834098046c8688102e400ae24498a99978eda60e86fcdc02d3378189900cef76",
+      "resultSha256": "1efc4e587fb49a9dd176e98f19a8ab764d90ae09db143d902a421e53ab8eb88f",
+      "replacementGeometrySha256": "f2bb8ab06ce32a27fb7bbc33402200dc3129919f6b4d7b8ac56a9b585a3ae198",
+      "verifiedGroundFloorIDs": [
+        "DEBE04YY50000Axb",
+        "DEBE04YY50000FGr",
+        "DEBE04YY50000HmA",
+        "DEBE04YY50000IHW",
+        "DEBE04YY50000PfC",
+        "DEBE04YY50000Qjk",
+        "DEBE04YY50000RuF"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5820",
+      "sourceGeometrySha256": "db49f18639ef290015df975b0b935e6049823d6ceff491abdd2d58f3d876d997",
+      "resultSha256": "93f1fc00a2b6f55f28b8e490635e57a8ba3b5489ed316a84e4d43c46d9730be6",
+      "replacementGeometrySha256": "8d20f44cae804ebee0cb1376fca47b7388e4712b654af513265f0107c7815dec",
+      "verifiedGroundFloorIDs": [
+        "DEBE04YY500004VK"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5821",
+      "sourceGeometrySha256": "205cf2f94d4a46101f1780ec5362a56abf33b5f2d815610764a94814f1a9ba12",
+      "resultSha256": "4df439fb0ab11e19585e79ded43164c90384e7201783af06b6eb0bbd535f0efe",
+      "replacementGeometrySha256": "69e537cc87295caede71d19863ebc0158956ead0f1abf66f57f13a948b0241dd",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL1Gp0000S",
+        "DEBE05AL1Gv0000C",
+        "DEBE05AL2uT00008",
+        "DEBE05YYQ00003we",
+        "DEBE05YYQ00006DX",
+        "DEBE05YYQ0000aWQ",
+        "DEBE05YYQ0000CGE",
+        "DEBE05YYQ0000d7z",
+        "DEBE05YYQ0000Ehj",
+        "DEBE05YYQ0000HDr",
+        "DEBE05YYQ0000NpX",
+        "DEBE05YYQ0000VLd",
+        "DEBE05YYQ0003eKy",
+        "DEBE05YYR00003q2",
+        "DEBE05YYR0000GXq",
+        "DEBE05YYR0000JKn",
+        "DEBE05YYR0000NeN",
+        "DEBE05YYR0000Oqe"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5822",
+      "sourceGeometrySha256": "06ff93760351bccc4c98117ac78e4f6b871aefdeb9681c19507a371c4c976196",
+      "resultSha256": "3cfc2ea46b9a7e8ee4cd6604f4b39d6d76c9ffe372996b151148c5ed68792c6e",
+      "replacementGeometrySha256": "e16ab9c014b95dbf8d0f0f15dee64df6e932f7d5ce710fe923d934eae6691a46",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YY1xX0007D",
+        "DEBE00YYfY00008J",
+        "DEBE05AL5Yu00000",
+        "DEBE05YYQ00002jz",
+        "DEBE05YYQ00006ft",
+        "DEBE05YYQ00007mP",
+        "DEBE05YYQ0000Imk",
+        "DEBE05YYQ0000M9t",
+        "DEBE05YYY00003GO",
+        "DEBE05YYY00003tk",
+        "DEBE05YYY00009aK",
+        "DEBE05YYY0000DA8",
+        "DEBE05YYY0000DHr",
+        "DEBE05YYY0000G3m",
+        "DEBE05YYY0000JnJ",
+        "DEBE05YYY0000KDU",
+        "DEBE05YYY0000LCt",
+        "DEBE05YYY0000MPO",
+        "DEBE05YYY0000NAx",
+        "DEBE05YYY0000QsC"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5823",
+      "sourceGeometrySha256": "814e394c5794c2ac26ff1a0d9a162251c35433e5664fab8d0b348ffc1bf1a4b8",
+      "resultSha256": "b162583a5f2678f00fb55e0f62b82475757950dd3c048ed2c66cac69b677fe44",
+      "replacementGeometrySha256": "e41981d20c20c89be1701a2e40405ac3194f54cc86063ff2f4a6ea4d0968f6e6",
+      "verifiedGroundFloorIDs": [
+        "DEBE00YYuz0000FX",
+        "DEBE05AL1b70006F",
+        "DEBE05YYY00001gu",
+        "DEBE05YYY00002na",
+        "DEBE05YYY00006Vt",
+        "DEBE05YYY00007vz",
+        "DEBE05YYY00008bY",
+        "DEBE05YYY0000GtZ",
+        "DEBE05YYY0000HyI",
+        "DEBE05YYY0000JCd",
+        "DEBE05YYY0000LW6",
+        "DEBE05YYY0000PBw",
+        "DEBE05YYY0000Phu",
+        "DEBE05YYY0000T6r"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5824",
+      "sourceGeometrySha256": "87a6e2239d4ad13d4d7c98c4afbd35ce847559f948ab44c939d57e4d74f0e92d",
+      "resultSha256": "5fc7e37773619221c592af094f9c33c44d6cbab4856b59519c012772bc4f0acd",
+      "replacementGeometrySha256": "42d5f442f8b24da200cf28e3389c095bfb6bcab098aac2085aa380eb21a2efdb",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL10g0000j",
+        "DEBE05AL1b70003u",
+        "DEBE05AL25m00017",
+        "DEBE05AL25m0001c",
+        "DEBE05AL2xZ00000",
+        "DEBE05AL3nS0001o",
+        "DEBE05AL3nS000I8",
+        "DEBE05AL4y70000J",
+        "DEBE05AL5Qh0006D",
+        "DEBE05YYQ000025U",
+        "DEBE05YYQ000074C",
+        "DEBE05YYQ000094v",
+        "DEBE05YYQ0000ai5",
+        "DEBE05YYQ0000aSZ",
+        "DEBE05YYQ0000chU",
+        "DEBE05YYQ0000E4T",
+        "DEBE05YYQ0000FHL",
+        "DEBE05YYQ0000GTe",
+        "DEBE05YYQ0000LvK",
+        "DEBE05YYQ0000PWV",
+        "DEBE05YYQ0000Uwf",
+        "DEBE05YYQ0000VXf",
+        "DEBE05YYQ0000ZLE",
+        "DEBE05YYY0000Jgi"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5825",
+      "sourceGeometrySha256": "ed0ef7aa51f35ffc42e5c17be8daa64130f0906dee06b72a497da64fd86b6c8a",
+      "resultSha256": "a2c41f05456fa198f1754f6ada28fc0e8ae21e739132873eecd8c4435979d839",
+      "replacementGeometrySha256": "8f60e6bc7e7b34b7e1d54c715e03e9726ceabdb0af20bd2ffa3cd66e19103927",
+      "verifiedGroundFloorIDs": [
+        "DEBE05AL1rO00018",
+        "DEBE05AL1rO0001d",
+        "DEBE05YYQ00001vo",
+        "DEBE05YYQ00008uE",
+        "DEBE05YYQ0000AoP",
+        "DEBE05YYQ0000ar8",
+        "DEBE05YYQ0000C1m",
+        "DEBE05YYQ0000cTN",
+        "DEBE05YYQ0000CyS",
+        "DEBE05YYQ0000HYW",
+        "DEBE05YYQ0000JNG",
+        "DEBE05YYQ0000MeQ",
+        "DEBE05YYQ0000Ouz",
+        "DEBE05YYQ0000QJr",
+        "DEBE05YYQ0000Qlc",
+        "DEBE05YYQ0000QZj",
+        "DEBE05YYQ0000Zez",
+        "DEBE05YYQ0003g3s"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5826",
+      "sourceGeometrySha256": "6b6a7757e4bd3ec105c3821967982456e495d03b78f98246a679929245a21766",
+      "resultSha256": "097b450ab6ea189fdad0ad0511368d594401c04791d489725d232dd68f67e07c",
+      "replacementGeometrySha256": "1923fb5a82b83a7cc11fe5124c8e934b5e554282fb0d0c020b0bd09e3eafe9ab",
+      "verifiedGroundFloorIDs": [
+        "DEBE12YYJ00026Mj"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5827",
+      "sourceGeometrySha256": "eb3bd895945fd90e6ba143b390c548804734d984f0673462778b2d9014b4dfa6",
+      "resultSha256": "cb8efd54454506eaf9e7e8e99963a241037c051c362e2fe345da659a8ae134cf",
+      "replacementGeometrySha256": "5e7c2ba607d1c8787627d0dfc45b13469d6883424aa0921de010364812476a12",
+      "verifiedGroundFloorIDs": [
+        "DEBE12YYJ0001vJD"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5829",
+      "sourceGeometrySha256": "53b01e538eb93f622cdda4595f83d0a3f918a5ad0441025351da64d49b91fccd",
+      "resultSha256": "03a4189caee23a39182ba5c7fdc57f11b668dae98053f1bb79cbbfb2e2ec6243",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_379_5830",
+      "sourceGeometrySha256": "3c6e9faa5fb0619b17c0581d3604e5dfa2ce2ba6126ef87b9f43edd189f5c13e",
+      "resultSha256": "f56fcc010332dc8d2d49909959cecc3494c26aa7c0c402cf6cf760700a3bb48f",
+      "replacementGeometrySha256": "ebb1fcee43e6d97c5286b6645f6eb55e0fcf2c5d6dd8023fe148bbf759e34d2a",
+      "verifiedGroundFloorIDs": [
+        "DEBE12YYJ0001zJA",
+        "DEBE12YYJ0002D2X"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5831",
+      "sourceGeometrySha256": "1701437848888796d5a8759eb918252b342b32fee8ae465a2d301810a08222fd",
+      "resultSha256": "3c31356a3649e36eaf8f81513e33494efaa094d98040a9b31070f47d3b214926",
+      "replacementGeometrySha256": "10678be103a26ab2a22bd70b279df2d81cd96a9b23160e0c86e11c0170ed5c2e",
+      "verifiedGroundFloorIDs": [
+        "DEBE12YYJ0002D4k",
+        "DEBE12YYJ0002Gk2"
+      ]
+    },
+    {
+      "tile": "LoD2_379_5832",
+      "sourceGeometrySha256": "b39387f856b75ff90584fe8aa6e72f8c456163bce12d8baed9a99a86095b6797",
+      "resultSha256": "ffbadca60195ac3098c4cfb567abd31f1d3b9cfa115ae3ad39b14e60008835ec",
+      "replacementGeometrySha256": null,
+      "verifiedGroundFloorIDs": []
+    },
+    {
+      "tile": "LoD2_380_5807",
+      "sourceGeometrySha256": "0f24d2244b6fac9899b521a32aa64145772a3e62697e2c752a34c16839dc2597",
+      "resultSha256": "afca859da7ee82a7d80def18cf84e43cd52e3ceffd105a7a7290ef85fbf2e65c",
+      "replacementGeometrySha256": "6d6fd05c626da713d8753b958f920c563c6a57e9fc7a4b387ba0900a8a96d722",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA0000SKq"
+      ]
+    },
+    {
+      "tile": "LoD2_380_5809",
+      "sourceGeometrySha256": "b92ecbc3276ddcc0fec28d33aac3781b14077f19a06a67459914c13f2a647608",
+      "resultSha256": "b3ea86d5c1561d00ba86d3a75c8d012de39b593b803aee04fe77698ba9f21a6c",
+      "replacementGeometrySha256": "e1fe940189e1ad18a38481d9856c60cd9dd67f83ca19a01e28843d4703a3e751",
+      "verifiedGroundFloorIDs": [
+        "DEBE06AL1XQ0000n",
+        "DEBE06AL5aW00023",
+        "DEBE06YYA00003pO",
+        "DEBE06YYA00006Gt",
+        "DEBE06YYA0000AXp",
+        "DEBE06YYA0000BNb",
+        "DEBE06YYA0000IXk",
+        "DEBE06YYA0000Mor",
+        "DEBE06YYA0000MWM",
+        "DEBE06YYA0000MWy",
+        "DEBE06YYA0000R4L",
+        "DEBE06YYA0000Uw1",
+        "DEBE06YYA0000VDN"
+      ]
+    },
+    {
+      "tile": "LoD2_380_5810",
+      "sourceGeometrySha256": "d1871b2a8052b561b5346d18c95f3945c04957dfe367d63193243fc0eee838c1",
+      "resultSha256": "0b60f08d5395c23fcc0fbd6bfd9e1aa318a453690bc96d43c043f4ea9586f24b",
+      "replacementGeometrySha256": "aca1aac1d23458fa8df90b3d5bd397d7340a3d4599ebb4a1f958d4d383890aa8",
+      "verifiedGroundFloorIDs": [
+        "DEBE06ALzl00000P",
+        "DEBE06ALzl00000Y",
+        "DEBE06YYA00001VG",
+        "DEBE06YYA0000359",
+        "DEBE06YYA0000496",
+        "DEBE06YYA00007OE",
+        "DEBE06YYA0000IAk",
+        "DEBE06YYA0000L14",
+        "DEBE06YYA0000OMd",
+        "DEBE06YYA0000R2D",
+        "DEBE06YYA0000Rg1",
+        "DEBE06YYA0000XVA"
+      ]
+    },
+    {
+      "tile": "LoD2_380_5811",
+      "sourceGeometrySha256": "ef5fffebb06ba0ffd38754e1e09bd3a51f4cc902e4fb1a10f4209d6084c8808f",
+      "resultSha256": "19141581dbe3431c8538615d0c04336ad1dd5544443d17e49586c97a29206da3",
+      "replacementGeometrySha256": "f5bbcd8ea5575cafbc7ece122ce6791797e65c996728bf9b464d11b8cfc8c55a",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA00005Db",
+        "DEBE06YYA0000BbX",
+        "DEBE06YYA0000DcC",
+        "DEBE06YYA0000DMb",
+        "DEBE06YYA0000H85",
+        "DEBE06YYA0000Hso",
+        "DEBE06YYA0000Les",
+        "DEBE06YYA0000SwS"
+      ]
+    },
+    {
+      "tile": "LoD2_380_5812",
+      "sourceGeometrySha256": "a752ffa519762ba116b0499ae063fad4515fe89c10a94729d34f1149d3fad1e4",
+      "resultSha256": "a90b89ef04d0bffe468c1aa594ad2f91809ad974f3ab9c257310e02336f76eb3",
+      "replacementGeometrySha256": "5694ed149de5cd86be01b6c0f6c86c5333666e919fadcfcd615f34c493ef25e3",
+      "verifiedGroundFloorIDs": [
+        "DEBE06YYA00006VT",
+        "DEBE06YYA0000C8x",
+        "DEBE06YYA0000KBQ"
+      ]
+    },
+    {
+      "tile": "LoD2_380_5817",
+      "sourceGeometrySha256": "8038db55e4c89a5a8fc480c06e60389d742c197f3360059566db1f21cbc21ead",
+      "resultSha256": "09d3d6cc60894785fe9cd98637467778e3abd553490f2c7307b16ccf3dcdbd38",
+      "replacementGeometrySha256": "18641221a018c34ca30b0ca29a9e3a11bdf786ee69adce96bd0f710db6d041c1",
+      "verifiedGroundFloorIDs": [
+        "DEBE04YY500039hM",
+        "DEBE04YY50003R0E"
+      ]
+    },
+    {
+      "tile": "LoD2_380_5818",
+      "sourceGeometrySha256": "a0b58b4882d05e53526399de1b5c7c4cadf94169bfe7ee85daf9bc1c0862ac22",
+      "resultSha256": "83af070a482fa6329d7ef8e66cb8b5adfbca2131200b30075f2fc1d17f5738ae",
+      "replacementGeometrySha256": "96a93af8720664c0e3d1a1513515f918537321aacbdfbfc28ece628d84ffaf52",
+      "verifiedGroundFloorIDs": [
+        "DEBE04YY50000EBZ"
+      ]
+    }
+  ],
+  "open": [
+    "Native MLOD and signed ODOL build",
+    "DayZ client traversal and gameplay"
+  ]
+}
