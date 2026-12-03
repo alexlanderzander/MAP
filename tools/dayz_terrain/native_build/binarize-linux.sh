@@ -32,8 +32,16 @@ elif [[ $# == 3 && $1 == --city-group && $3 =~ ^lod2_[0-9]{3}_[0-9]{4}$ ]]; then
     source_magic=MLOD
     output_magic=ODOL
     group=true
+elif [[ $# == 2 && $1 == --street-group ]]; then
+    build=$(realpath -- "$2")
+    asset='*.p3d'
+    source_folder=riffy/berlinfull/models/streets
+    exe_input='P:\riffy\berlinfull\models\streets'
+    source_magic=MLOD
+    output_magic=ODOL
+    group=true
 else
-    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n' "$0" "$0" "$0" "$0" >&2
+    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n       %s --street-group STAGED_BERLIN_BUILD\n' "$0" "$0" "$0" "$0" "$0" >&2
     exit 2
 fi
 

@@ -1,0 +1,9 @@
+{
+  "archiveSha256": "3f7da60bc02529f517ae6dbf7828f35f68733599f839d3ce15955e9bcf9a0c76",
+  "cityModelIndexSha256": "07c57a4166526703b2a2c9c2360a84d359a8cfa4266ca5d98c0758f420372be5",
+  "exactPboMembersVerified": 540,
+  "physicsReadbackSha256": "7076fb7f795023c71c387b716035415aae936e9ffd23624e521768288adf2a02",
+  "signatureVerifiedWithFixtureKey": true,
+  "status": "standalone_signed_tile_not_world_test",
+  "verifiedNativeModelCount": 539
+}

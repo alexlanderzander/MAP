@@ -1,0 +1,405 @@
+{
+  "format": "berlin-street-to-surveyed-bridge-1",
+  "world": "berlinfull",
+  "streetSourceSha256": "5ba0909ff2213a19436372390771e6ba1a1e981ffc3d6f9ac577ea1112344661",
+  "bridgeSourceSha256": "5de745e87d9b3404b039fd0d6d5f44354f1f81df2c459bf24355751356c26f21",
+  "officialSurveySha256": "14c1ed28fda66b0152e1262ce0f5b397b912502251f44fdc4e7544c147993671",
+  "tests": [
+    {
+      "officialAxis": "3446063A1",
+      "side": "start",
+      "deckEdgeUtm": [
+        389269.8753422496,
+        5818585.192920911
+      ],
+      "deckHeightM": 37.200000061082946,
+      "horizontalGapM": 0.0,
+      "nearestDryRoadHeightM": 37.15974397865055,
+      "verticalStepToDeckM": 0.04025608243239276
+    },
+    {
+      "officialAxis": "3446063A1",
+      "side": "end",
+      "deckEdgeUtm": [
+        389259.2678114026,
+        5818558.399761113
+      ],
+      "deckHeightM": 37.18000007180105,
+      "horizontalGapM": 0.0,
+      "nearestDryRoadHeightM": 37.13027532259509,
+      "verticalStepToDeckM": 0.04972474920595715
+    },
+    {
+      "officialAxis": "3446063A2",
+      "side": "start",
+      "deckEdgeUtm": [
+        389253.08618823823,
+        5818588.399269795
+      ],
+      "deckHeightM": 37.22000003880341,
+      "horizontalGapM": 0.0,
+      "nearestDryRoadHeightM": 37.16738186026432,
+      "verticalStepToDeckM": 0.05261817853909179
+    },
+    {
+      "officialAxis": "3446063A2",
+      "side": "end",
+      "deckEdgeUtm": [
+        389242.56307864207,
+        5818561.596819717
+      ],
+      "deckHeightM": 37.15000008631954,
+      "horizontalGapM": 0.0,
+      "nearestDryRoadHeightM": 35.56142420926657,
+      "verticalStepToDeckM": 1.5885758770529677
+    }
+  ],
+  "nativeDriveTested": false,
+  "rasterControls": {
+    "terrainSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+    "dgmArchiveSha256": "c70b223f4602baf5f4283e03e6c4d12948dcb7d4098754abc4d1ac08b1a1273e",
+    "bdomArchiveSha256": "8ce190c9a5c859eb3573993e096fa9513de3a97157caf67db731f704222a6331",
+    "utmTileOrigin": [
+      388000,
+      5818000
+    ],
+    "georeferencedSamples": [
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": -1,
+        "utm": [
+          389269.5072366435,
+          5818584.263136924
+        ],
+        "wrpGroundM": 37.117303115683015,
+        "dgm1M": 37.14,
+        "bdomM": 37.18
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": 0,
+        "utm": [
+          389269.8753422496,
+          5818585.192920911
+        ],
+        "wrpGroundM": 37.11474397865054,
+        "dgm1M": 37.15,
+        "bdomM": 37.17
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": 1,
+        "utm": [
+          389270.24344785564,
+          5818586.122704898
+        ],
+        "wrpGroundM": 37.112184841618095,
+        "dgm1M": 37.12,
+        "bdomM": 37.17
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": 2,
+        "utm": [
+          389270.61155346164,
+          5818587.052488886
+        ],
+        "wrpGroundM": 37.109625704586286,
+        "dgm1M": 37.1,
+        "bdomM": 37.17
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": 3,
+        "utm": [
+          389270.9796590677,
+          5818587.982272873
+        ],
+        "wrpGroundM": 37.10706656755383,
+        "dgm1M": 37.1,
+        "bdomM": 37.17
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": 4,
+        "utm": [
+          389271.3477646737,
+          5818588.91205686
+        ],
+        "wrpGroundM": 37.10394446272202,
+        "dgm1M": 37.12,
+        "bdomM": 37.15
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "start",
+        "metresOutsideDeck": 5,
+        "utm": [
+          389271.71587027976,
+          5818589.841840847
+        ],
+        "wrpGroundM": 37.09857312594722,
+        "dgm1M": 37.09,
+        "bdomM": 37.15
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": -1,
+        "utm": [
+          389259.6359170086,
+          5818559.3295451
+        ],
+        "wrpGroundM": 37.06318992125723,
+        "dgm1M": 37.17,
+        "bdomM": 37.2
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": 0,
+        "utm": [
+          389259.2678114026,
+          5818558.399761113
+        ],
+        "wrpGroundM": 37.08527532259508,
+        "dgm1M": 37.15,
+        "bdomM": 37.22
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": 1,
+        "utm": [
+          389258.89970579656,
+          5818557.469977126
+        ],
+        "wrpGroundM": 37.10736072393411,
+        "dgm1M": 37.11,
+        "bdomM": 37.2
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": 2,
+        "utm": [
+          389258.5316001905,
+          5818556.540193139
+        ],
+        "wrpGroundM": 37.12944612528807,
+        "dgm1M": 37.18,
+        "bdomM": 37.22
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": 3,
+        "utm": [
+          389258.1634945845,
+          5818555.610409152
+        ],
+        "wrpGroundM": 37.151531526625924,
+        "dgm1M": 37.13,
+        "bdomM": 37.23
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": 4,
+        "utm": [
+          389257.79538897844,
+          5818554.680625165
+        ],
+        "wrpGroundM": 37.173616927964986,
+        "dgm1M": 37.15,
+        "bdomM": 37.2
+      },
+      {
+        "officialAxis": "3446063A1",
+        "side": "end",
+        "metresOutsideDeck": 5,
+        "utm": [
+          389257.42728337244,
+          5818553.750841177
+        ],
+        "wrpGroundM": 37.17823740283998,
+        "dgm1M": 37.14,
+        "bdomM": 37.2
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": -1,
+        "utm": [
+          389252.72072915605,
+          5818587.46844239
+        ],
+        "wrpGroundM": 37.12879240469432,
+        "dgm1M": 37.13,
+        "bdomM": 37.23
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": 0,
+        "utm": [
+          389253.08618823823,
+          5818588.399269795
+        ],
+        "wrpGroundM": 37.12238186026432,
+        "dgm1M": 37.14,
+        "bdomM": 37.22
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": 1,
+        "utm": [
+          389253.4516473204,
+          5818589.3300972
+        ],
+        "wrpGroundM": 37.1159713158343,
+        "dgm1M": 37.17,
+        "bdomM": 37.22
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": 2,
+        "utm": [
+          389253.8171064026,
+          5818590.260924607
+        ],
+        "wrpGroundM": 37.10956077139772,
+        "dgm1M": 37.15,
+        "bdomM": 37.21
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": 3,
+        "utm": [
+          389254.1825654848,
+          5818591.191752012
+        ],
+        "wrpGroundM": 37.103150226967706,
+        "dgm1M": 37.12,
+        "bdomM": 37.2
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": 4,
+        "utm": [
+          389254.54802456696,
+          5818592.122579418
+        ],
+        "wrpGroundM": 37.096739682531116,
+        "dgm1M": 37.11,
+        "bdomM": 37.17
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "start",
+        "metresOutsideDeck": 5,
+        "utm": [
+          389254.91348364914,
+          5818593.053406823
+        ],
+        "wrpGroundM": 37.0903291381011,
+        "dgm1M": 37.1,
+        "bdomM": 37.16
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": -1,
+        "utm": [
+          389242.92853772425,
+          5818562.527647123
+        ],
+        "wrpGroundM": 34.83207202893995,
+        "dgm1M": 36.64,
+        "bdomM": 37.1
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": 0,
+        "utm": [
+          389242.56307864207,
+          5818561.596819717
+        ],
+        "wrpGroundM": 35.51642420926588,
+        "dgm1M": 36.65,
+        "bdomM": 37.11
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": 1,
+        "utm": [
+          389242.1976195599,
+          5818560.665992312
+        ],
+        "wrpGroundM": 36.20077638959387,
+        "dgm1M": 36.65,
+        "bdomM": 37.1
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": 2,
+        "utm": [
+          389241.8321604777,
+          5818559.735164906
+        ],
+        "wrpGroundM": 36.68374359324433,
+        "dgm1M": 36.25,
+        "bdomM": 37.07
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": 3,
+        "utm": [
+          389241.4667013955,
+          5818558.804337501
+        ],
+        "wrpGroundM": 36.66027924873894,
+        "dgm1M": 36.68,
+        "bdomM": 37.07
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": 4,
+        "utm": [
+          389241.10124231334,
+          5818557.873510094
+        ],
+        "wrpGroundM": 36.681498510106955,
+        "dgm1M": 37.05,
+        "bdomM": 37.07
+      },
+      {
+        "officialAxis": "3446063A2",
+        "side": "end",
+        "metresOutsideDeck": 5,
+        "utm": [
+          389240.73578323115,
+          5818556.942682689
+        ],
+        "wrpGroundM": 36.7145305231128,
+        "dgm1M": 37.04,
+        "bdomM": 37.05
+      }
+    ]
+  }
+}
