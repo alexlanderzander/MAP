@@ -1,0 +1,117 @@
+{
+  "format": "berlin-potsdamer-open-street-objects-source-1",
+  "dataPage": "https://daten.berlin.de/datensaetze/strassenbefahrung-2014-wfs-a6b235f6",
+  "license": "Datenlizenz Deutschland – Zero – Version 2.0",
+  "surveyYears": [
+    2014,
+    2015
+  ],
+  "crs": "urn:ogc:def:crs:EPSG::25833",
+  "bounds": [
+    388800,
+    5818300,
+    389400,
+    5818800
+  ],
+  "layers": {
+    "traffic-signs": {
+      "featureCount": 228,
+      "featureTypes": [
+        "Point"
+      ],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Aaa_verkehrszeichen&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "traffic-signs-0000.geojson",
+          "sha256": "b73b000401ead012e50ccf84fffd56062802c036030470757543c3164b0b0334"
+        }
+      ],
+      "streetNameSignCode437SourceFeatureIds": [
+        "aa_verkehrszeichen.202169"
+      ],
+      "measuredSignFeaturesWithPoleId": 228
+    },
+    "bollards": {
+      "featureCount": 424,
+      "featureTypes": [
+        "Point"
+      ],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Aav_poller&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "bollards-0000.geojson",
+          "sha256": "6651193a371e5596d0182f2cc2ec862c42665fceadd39bdfca3cc5d0a9d295d7"
+        },
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Aav_poller&count=400&startIndex=400&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "bollards-0400.geojson",
+          "sha256": "af3c92df2790f948e296ec683b0b4b3d1f45e61304a24b48748593d23dca363c"
+        }
+      ]
+    },
+    "benches": {
+      "featureCount": 3,
+      "featureTypes": [
+        "MultiLineString"
+      ],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Abj_sitzbank&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "benches-0000.geojson",
+          "sha256": "e8883490a634a73922206c9b09334134a9462bb4e6bda02f9905d4ce3742a83e"
+        }
+      ]
+    },
+    "shelters": {
+      "featureCount": 0,
+      "featureTypes": [],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Abr_fahrgastunterstand&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "shelters-0000.geojson",
+          "sha256": "9dfd25737d89db1dd2765249b2dd41e3cb5700926a6f4d0c060534e4394d188e"
+        }
+      ]
+    },
+    "masts": {
+      "featureCount": 10,
+      "featureTypes": [
+        "Point"
+      ],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Aas_mast&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "masts-0000.geojson",
+          "sha256": "7fa4a1d8925f45de17ffcb24b3ec6e96f581007c1929da98c1d2529c782ece50"
+        }
+      ]
+    },
+    "curbs": {
+      "featureCount": 327,
+      "featureTypes": [
+        "MultiLineString"
+      ],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Abd_bordstein&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "curbs-0000.geojson",
+          "sha256": "0f9745a3514a202752384c6f5b2e2a2581ac1f5e09f699ebd9a92e7037a63d18"
+        }
+      ]
+    },
+    "advertising-columns": {
+      "featureCount": 3,
+      "featureTypes": [
+        "Point"
+      ],
+      "records": [
+        {
+          "url": "https://gdi.berlin.de/services/wfs/strassenbefahrung?service=WFS&version=2.0.0&request=GetFeature&typeNames=strassenbefahrung%3Aag_werbesaeule&count=400&startIndex=0&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&bbox=388800%2C5818300%2C389400%2C5818800%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25833&outputFormat=application%2Fjson",
+          "file": "advertising-columns-0000.geojson",
+          "sha256": "e6e35ec4a26f710a06592e7c3dee879503cadcb8dae7221503581d29950bc9a1"
+        }
+      ]
+    }
+  },
+  "dayzModelsCreated": false
+}

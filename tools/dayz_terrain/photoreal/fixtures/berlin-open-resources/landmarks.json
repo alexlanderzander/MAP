@@ -1,0 +1,245 @@
+{
+  "codriverGitTree": "e9619339dd3d74d81cb87302e4692082e0c3dbff",
+  "codriverPublisherLicensing": "https://github.com/codriver-io/codriver-3d-assets/blob/main/LICENSES.md",
+  "dateChecked": "2026-12-04",
+  "losslessCompressionDecode": {
+    "decoderLicense": "MIT",
+    "decoderLicenseSha256": "f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26",
+    "decoderSha256": "cb08bf53ad8ad9693d8bb759b2dbade350eb38bcce63d005385e225b564c5f6a",
+    "float32AttributeExpansion": "Applies original glTF normalized attribute semantics. No vertex or face additions, removed textures or baking; direct Blender launch not tested.",
+    "originalDownloadsRetained": true,
+    "primarySource": "https://github.com/zeux/meshoptimizer/tree/v1.2/js",
+    "triangleCountsMaterialAndNodeTransformsComparedWithSource": true
+  },
+  "models": [
+    {
+      "bytes": 49388,
+      "copyright": "© 2026 Codriver (original commissioned model)",
+      "creditText": "Codriver; geographic placement © OpenStreetMap contributors",
+      "decodedMetricLocalBounds": {
+        "high": [
+          15.999889622310661,
+          368.0302163158012,
+          15.999889622310661
+        ],
+        "low": [
+          -15.999889622310661,
+          -0.00021753650435130112,
+          -15.999889622310661
+        ]
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/codriver-io/codriver-3d-assets/main/public/models/buildings/berlin-fernsehturm-near.glb",
+      "embeddedModelExtensions": [
+        "KHR_mesh_quantization",
+        "EXT_meshopt_compression"
+      ],
+      "file": "berlin-fernsehturm-near.glb",
+      "geographicDataLicense": "ODbL-1.0",
+      "geographicDataUrl": "https://www.openstreetmap.org/copyright",
+      "geographicOriginLonLat": [
+        13.4094213,
+        52.52081975
+      ],
+      "manifestGitBlob": "24fc8aed231e46f18df742908c38a4459f0b4924",
+      "materialCount": 5,
+      "meshPrimitives": 5,
+      "modelGitBlob": "5d3f8a65388d078ccbeb718b05e494c79cc5f88b",
+      "modelLicense": "CC-BY-4.0",
+      "modelLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modelManifestSha256": "444ffc5ba09ce57ff0e2c173da9fcc9369f3dfa4b324221fbcb2850e50ec2c15",
+      "name": "Berlin Fernsehturm",
+      "placementScope": "DayZ X/Z follows publisher's mapped geographic origin; height and object clearance pending.",
+      "projectedOriginEpsg25833": [
+        392081.23355237104,
+        5820156.713864367
+      ],
+      "proposedBerlinFullDayzXZ": [
+        24081.233552371035,
+        24156.713864367455
+      ],
+      "publisherModelManifest": "https://github.com/codriver-io/codriver-3d-assets/blob/main/public/models/buildings/berlin-fernsehturm.json",
+      "publisherModelSpecificProvenance": "https://github.com/codriver-io/codriver-3d-assets/blob/main/docs/assets/top-cities-berlin-fernsehturm.md",
+      "publisherOverallHeightM": 368.03,
+      "sha256": "79596b99fc86dfcd518bfedf34c8a21f68bdec2cc16a9479b5a8523cd031d8e1",
+      "sourceQuantizedPositionAccessorBounds": {
+        "high": [
+          2427,
+          27913,
+          2427
+        ],
+        "low": [
+          -2427,
+          -27913,
+          -2427
+        ]
+      },
+      "textureCount": 0,
+      "triangles": 3204,
+      "uncompressedFile": {
+        "bytes": 272212,
+        "faceCountVerifiedAgainstSource": 3204,
+        "path": "berlin-fernsehturm-uncompressed.glb",
+        "requiresGltfExtensions": false,
+        "sha256": "5f0b0b49a3c4d171462ed402f7864760d873476bfdfa7bf07a589d230c2efa3f"
+      }
+    },
+    {
+      "bytes": 326464,
+      "copyright": "© 2026 Codriver (original commissioned model)",
+      "creditText": "Codriver; geographic placement © OpenStreetMap contributors",
+      "decodedMetricLocalBounds": {
+        "high": [
+          26.834960190572474,
+          25.9666566138289,
+          33.22917107685578
+        ],
+        "low": [
+          -8.8879053275964,
+          0.0008706803300349009,
+          -33.26633767231476
+        ]
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/codriver-io/codriver-3d-assets/main/public/models/buildings/brandenburg-gate-near.glb",
+      "embeddedModelExtensions": [
+        "KHR_mesh_quantization",
+        "EXT_meshopt_compression"
+      ],
+      "file": "brandenburg-gate-near.glb",
+      "geographicDataLicense": "ODbL-1.0",
+      "geographicDataUrl": "https://www.openstreetmap.org/copyright",
+      "geographicOriginLonLat": [
+        13.37770245,
+        52.516274925
+      ],
+      "manifestGitBlob": "0d08f3ee902b170245a1a7a84a46b0e95297d596",
+      "materialCount": 5,
+      "meshPrimitives": 5,
+      "modelGitBlob": "369313df726a39908f31e535eba5f54b1c6cfbde",
+      "modelLicense": "CC-BY-4.0",
+      "modelLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modelManifestSha256": "886d228872c28114739d3f7525a3e00f02b53e1716df250f66445bceb6001c01",
+      "name": "Brandenburg Gate",
+      "placementScope": "DayZ X/Z follows publisher's mapped geographic origin; height and object clearance pending.",
+      "projectedOriginEpsg25833": [
+        389917.9361924835,
+        5819699.126335875
+      ],
+      "proposedBerlinFullDayzXZ": [
+        21917.936192483525,
+        23699.12633587513
+      ],
+      "publisherModelManifest": "https://github.com/codriver-io/codriver-3d-assets/blob/main/public/models/buildings/brandenburg-gate.json",
+      "publisherModelSpecificProvenance": "https://github.com/codriver-io/codriver-3d-assets/blob/main/docs/assets/top-cities-brandenburg-gate.md",
+      "publisherOverallHeightM": 26,
+      "sha256": "1483b99707550da8a076eaecaa9c105dff4f8816f1b70f5c93e93043c69cc095",
+      "sourceQuantizedPositionAccessorBounds": {
+        "high": [
+          8970,
+          6520,
+          16697
+        ],
+        "low": [
+          -8970,
+          -6520,
+          -16697
+        ]
+      },
+      "textureCount": 0,
+      "triangles": 33936,
+      "uncompressedFile": {
+        "bytes": 1636300,
+        "faceCountVerifiedAgainstSource": 33936,
+        "path": "brandenburg-gate-uncompressed.glb",
+        "requiresGltfExtensions": false,
+        "sha256": "525efcb388792f85bc2dde13c1d8e1ec55e92823baed65819d4a6a642cdfa6fa"
+      }
+    }
+  ],
+  "municipalDwg": {
+    "archiveBytes": 25756640,
+    "members": [
+      {
+        "member": "o2.dwg",
+        "type": "file",
+        "uncompressedBytes": 52482248
+      }
+    ],
+    "metadataListedWithoutExtraction": true,
+    "officialAttribution": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin, Abt. II / 3D-Innenstadtmodell, Streifen O2",
+    "officialReference": "https://www.berlin.de/sen/stadt/stadtdaten/stadtwissen/digitale-innenstadt/3d-modell/",
+    "publishedCoordinateSystem": "EPSG:3068",
+    "sha256": "a0637716b5300a630633d11a777d7c8889166a321215eb794120148deeb14ed3",
+    "source": "https://www.berlin.de/sen/stadt/_assets/stadtdaten/stadtwissen/digitale-innenstadt/3d-modell/o2.7z?ts=1780323255",
+    "termsPdfSha256": "ac49c8fa2e844e4ab6f5f30cc18b5705d60329e305959cb06a1e1c3e859e4987",
+    "termsPdfUrl": "https://www.berlin.de/sen/stadt/_assets/stadtdaten/stadtwissen/digitale-innenstadt/nutzIII.pdf?ts=1780323643"
+  },
+  "signSource": {
+    "datasetLicense": "dl-de-zero-2.0",
+    "endpoint": "https://gdi.berlin.de/services/wfs/wegweisung",
+    "fieldsMissingInSample": [
+      "panel geometry",
+      "height",
+      "orientation",
+      "displayed wording"
+    ],
+    "publisher": "https://daten.berlin.de/datensaetze/wegweisung-wfs-55832af9",
+    "reportedMatched": 4325,
+    "returnedCrs": "EPSG:25833",
+    "sample": [
+      {
+        "dayzXZ": [
+          21425.01654831,
+          23781.790970039554
+        ],
+        "mount": "Rundmast",
+        "officialId": "wegweiser.2",
+        "stvocode": "434",
+        "utmEpsg25833": [
+          389425.01654831,
+          5819781.79097004
+        ]
+      },
+      {
+        "dayzXZ": [
+          21450.896808589983,
+          23965.58942419011
+        ],
+        "mount": "Rundmast",
+        "officialId": "wegweiser.7",
+        "stvocode": "434",
+        "utmEpsg25833": [
+          389450.89680859,
+          5819965.58942419
+        ]
+      },
+      {
+        "dayzXZ": [
+          21468.618183709972,
+          23884.707693530247
+        ],
+        "mount": "Licht/Ampelmast",
+        "officialId": "wegweiser.8",
+        "stvocode": "415",
+        "utmEpsg25833": [
+          389468.61818371,
+          5819884.70769353
+        ]
+      },
+      {
+        "dayzXZ": [
+          21402.695464610006,
+          23871.38600589987
+        ],
+        "mount": "Rundmast",
+        "officialId": "wegweiser.9",
+        "stvocode": "434-50",
+        "utmEpsg25833": [
+          389402.69546461,
+          5819871.3860059
+        ]
+      }
+    ],
+    "sampleSha256": "bffe9495d2b45e19e004b9258136c11c329122f40ed94519a6de2c15fdc8a644",
+    "typeName": "wegweisung:wegweiser"
+  }
+}
