@@ -18,6 +18,8 @@ WORLD = "berlinfull"
 WORLD_SIZE = 49152
 NAVMESH_VERSION = 9
 MAX_INPUT_BYTES = 16 * 1024 * 1024
+SURVIVORS_MOD = "@riffysurvivors"
+SURVIVORS_ARCHIVE = "riffy_survivors.pbo"
 ROUTES = ("ingress", "egress", "inside-floor")
 SHA = re.compile(r"[0-9a-f]{64}")
 IDENT = r"[A-Za-z0-9_-]+"
@@ -100,7 +102,7 @@ def load_plan(plan, batch):
     require(plan["format"] == PLAN_FORMAT and plan["engineRun"] is False
             and plan["navigationCaptureRun"] is False and plan["releaseApproval"] is False,
             "Expected a prepared signed navigation route plan")
-    require(re.fullmatch(r"navroute\d{2,}", batch), "Invalid route batch name")
+    require(re.fullmatch(r"navroute(?:\d{2,}|all)", batch), "Invalid route batch name")
     groups = {row["group"]: row for row in plan["captureGroups"]}
     cases = {row["id"]: row for row in plan["cases"]}
     indices = [ident for group in groups.values() for ident in group["ids"]]
@@ -108,12 +110,22 @@ def load_plan(plan, batch):
             and len(cases) == len(plan["cases"]) == plan["testedRouteGeometryCount"]
             and set(indices) == cases.keys() and len(indices) == len(cases)
             and all(re.fullmatch(IDENT, ident) for ident in indices)
-            and batch in groups and groups[batch]["ids"], "Missing, duplicated or unknown navigation batch assignments")
+            and all(re.fullmatch(r"navroute\d{2,}", name) and group["ids"] for name, group in groups.items()),
+            "Missing, duplicated or unknown navigation batch assignments")
     require(plan["limits"]["snapHorizontalM"] == .5 and plan["limits"]["snapVerticalM"] == .35
             and plan["limits"]["targetHorizontalM"] == .5 and plan["limits"]["targetVerticalM"] == .35
             and plan["limits"]["portalVerticalM"] == .35 and plan["limits"]["requiredWaypointCount"] == 2,
             "Navigation result tolerances differ from the bound probe")
-    group = groups[batch]
+    if batch == "navrouteall":
+        combined = plan.get("combinedProbe", {})
+        require(combined.get("group") == batch and combined.get("groupOrder") == list(groups),
+                "Missing combined probe or changed original route group order")
+        checked_hash(combined["sourcePlanSha256"], "combined source plan")
+        group = {"group": batch, "initSha256": checked_hash(combined["initSha256"], "combined mission"),
+                 "ids": indices, "groups": list(groups.values())}
+    else:
+        require(batch in groups, "Unknown navigation batch")
+        group = groups[batch]
     return group, [cases[ident] for ident in group["ids"]]
 
 
@@ -154,7 +166,16 @@ def bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_info, fixtur
             "Expected the DayZ executable version in the RPT banner")
     addon = normalized_path(receipt["addonRoot"])
     require(re.fullmatch(r"(?:[a-z]:)?/.+/@[a-z0-9_-]+", addon), "Expected the isolated addon root observed by the engine")
-    return addon, set(expected_models) | {"berlinfull.pbo"}
+    archives = dict.fromkeys((*expected_models, "berlinfull.pbo"), addon + "/addons")
+    addons = [addon]
+    if "survivorsArchiveSha256" in receipt:
+        checked_hash(receipt["survivorsArchiveSha256"], "survivorsArchiveSha256")
+        require(addon.rsplit("/", 1)[-1] == "@berlinfull" and SURVIVORS_ARCHIVE not in archives,
+                "The Riffy Survivors companion needs its own sibling of the Berlin addon")
+        companion = addon.rsplit("/", 1)[0] + "/" + SURVIVORS_MOD
+        addons.append(companion)
+        archives[SURVIVORS_ARCHIVE] = companion + "/addons"
+    return addons, archives
 
 
 def check_mesh(plan, group, cases, metadata):
@@ -170,7 +191,6 @@ def check_mesh(plan, group, cases, metadata):
             and type(metadata["tileCount"]) is int and metadata["tileCount"] == len(tiles) and len(tiles) > 0,
             "Missing mesh version or tile metadata")
     full, usable = set(), set()
-    portals = set()
     for tile in tiles:
         x, z, polys = tile["x"], tile["z"], tile["polys"]
         require(type(x) is int and type(z) is int and 0 <= x < columns and 0 <= z < rows
@@ -178,24 +198,31 @@ def check_mesh(plan, group, cases, metadata):
         full.add((x, z))
         if polys:
             usable.add((x, z))
-    for case in cases:
-        sampled = {(math.floor(x / width), math.floor(z / length))
-                   for route in ROUTES for x, _, z in planned_route(case, route)[:2]}
-        x, _, z = vector(case["doorThresholdDayzXYZ"])
-        sampled.add((math.floor(x / width), math.floor(z / length)))
-        require(sampled == {tuple(position) for position in case["pointTilesXZ"]}, "Planned endpoint tiles disagree")
-        portals.update(sampled)
-    rectangle = {tuple(position) for position in group["coordinates"]}
-    x0, z0, x1, z1 = group["inclusiveRangeX0Z0X1Z1"]
-    require(0 <= x0 <= x1 < columns and 0 <= z0 <= z1 < rows
-            and ((x1 - x0 + 1) * (z1 - z0 + 1)) <= plan["limits"]["maxTilesPerCapture"]
-            and len(rectangle) == len(group["coordinates"]) == group["captureTiles"]
-            and rectangle == {(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)}
-            and all((x+i, z+j) in rectangle for x, z in portals for i in (-1, 0, 1) for j in (-1, 0, 1)),
-            "Planned capture rectangle or route endpoint guard tiles differ")
+    portals, coverage = set(), set()
+    by_id = {case["id"]: case for case in cases}
+    for section in group.get("groups", [group]):
+        endpoints = set()
+        for ident in section["ids"]:
+            case = by_id[ident]
+            sampled = {(math.floor(x / width), math.floor(z / length))
+                       for route in ROUTES for x, _, z in planned_route(case, route)[:2]}
+            x, _, z = vector(case["doorThresholdDayzXYZ"])
+            sampled.add((math.floor(x / width), math.floor(z / length)))
+            require(sampled == {tuple(position) for position in case["pointTilesXZ"]}, "Planned endpoint tiles disagree")
+            endpoints.update(sampled)
+        rectangle = {tuple(position) for position in section["coordinates"]}
+        x0, z0, x1, z1 = section["inclusiveRangeX0Z0X1Z1"]
+        require(0 <= x0 <= x1 < columns and 0 <= z0 <= z1 < rows
+                and ((x1 - x0 + 1) * (z1 - z0 + 1)) <= plan["limits"]["maxTilesPerCapture"]
+                and len(rectangle) == len(section["coordinates"]) == section["captureTiles"]
+                and rectangle == {(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)}
+                and all((x+i, z+j) in rectangle for x, z in endpoints for i in (-1, 0, 1) for j in (-1, 0, 1)),
+                "Planned capture rectangle or route endpoint guard tiles differ")
+        portals.update(endpoints)
+        coverage.update(rectangle)
     require(portals <= usable, f"Native mesh is missing passable route endpoint tiles: {sorted(portals - usable)}")
     return {"version": metadata["version"], "inspectedTileCount": len(full), "requiredRouteTiles": sorted(portals),
-            "plannedTilesWithoutWalkablePolygons": sorted(rectangle - usable)}, usable
+            "plannedTilesWithoutWalkablePolygons": sorted(coverage - usable)}, usable
 
 
 def read_result(entry, case, usable_tiles):
@@ -237,7 +264,7 @@ def one_false(*args):
     return any(value.casefold() in {"0", "false"} for value in args)
 
 
-def check_rpt(plan, group, cases, receipt, rpt, addon, archives, usable_tiles):
+def check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable_tiles):
     log = rpt.decode("utf-8-sig", errors="replace")
     require(not NAV_FAILURE.search(log), "RPT shows native navmesh startup failure")
     lines = log.splitlines()
@@ -247,10 +274,13 @@ def check_rpt(plan, group, cases, receipt, rpt, addon, archives, usable_tiles):
     require(len(commands) == 1 and "dayzserver" in commands[0].casefold()
             and "-startnavmeshdataserver" not in commands[0].casefold()
             and "-servermod=" not in commands[0].casefold(), "RPT is not from one isolated DayZ route-test launch")
-    mod = re.search(r'\s-mod=(?:"([^"]+)"|([^\s"]+))(?=\s|$)', commands[0], re.I)
-    require(mod is not None, "Missing isolated addon in the route-test launch")
-    loaded_mod = normalized_path(mod[1] or mod[2])
-    require(loaded_mod in {addon, addon.rsplit("/", 1)[-1]}, "RPT launch does not use exactly the intended signed addon")
+    mods = re.findall(r'\s-mod=(?:"([^"]+)"|([^\s"]+))(?=\s|$)', commands[0], re.I)
+    require(len(mods) == 1, "Missing or repeated isolated addon argument in the route-test launch")
+    loaded_mods = [normalized_path(part) for part in (mods[0][0] or mods[0][1]).split(";")]
+    require(len(loaded_mods) == len(addons) and
+            all(actual in (addon, addon.rsplit("/", 1)[-1]) for actual, addon in zip(loaded_mods, addons)),
+            "RPT launch does not use exactly the intended signed addons in order")
+    addon_dirs = set(archives.values())
     expected = [(case, route) for case in cases for route in ROUTES]
     outcome, loaded = [], set()
     started = False
@@ -261,9 +291,9 @@ def check_rpt(plan, group, cases, receipt, rpt, addon, archives, usable_tiles):
             path = normalized_path(pbo[1])
             parent, _, name = path.rpartition("/")
             archive = name if name.endswith(".pbo") else name + ".pbo"
-            if parent == addon + "/addons" or archive in archives:
-                require(not started and parent == addon + "/addons"
-                        and archive in archives and archive not in loaded,
+            if (parent in addon_dirs or archive in archives or archive == SURVIVORS_ARCHIVE
+                    or (len(addons) > 1 and re.search(r"(?:^|/)@[^/]+/addons(?:/|$)", parent))):
+                require(not started and parent == archives.get(archive) and archive not in loaded,
                         "Unexpected, duplicated or wrong-root signed PBO load in the RPT")
                 loaded.add(archive)
         if TAG not in line:
@@ -273,7 +303,7 @@ def check_rpt(plan, group, cases, receipt, rpt, addon, archives, usable_tiles):
         entry = script["entry"]
         header = HEADER.fullmatch(entry)
         if header:
-            require(not started and loaded == archives
+            require(not started and loaded == archives.keys()
                     and header.groups() == (group["group"], str(len(cases)), plan["terrainPboSha256"], plan["compiledWrpSha256"]),
                     "Probe header has wrong batch, case count, terrain, WRP or incomplete addon load")
             started = True
@@ -289,7 +319,8 @@ def check_rpt(plan, group, cases, receipt, rpt, addon, archives, usable_tiles):
         require((row["id"], row["route"]) == (case["id"], direction),
                 "Unexpected, duplicated or missing case/direction in RPT order")
         outcome.append(row)
-    require(started and done and loaded == archives and len(outcome) == len(expected), "Incomplete navigation run or addon evidence")
+    require(started and done and loaded == archives.keys() and len(outcome) == len(expected),
+            "Incomplete navigation run or addon evidence")
     return outcome
 
 
@@ -297,9 +328,9 @@ def review(plan_blob, batch, mission, receipt_blob, rpt, mesh_blob, fixture=Fals
     plan = decode_json(plan_blob)
     receipt = decode_json(receipt_blob)
     group, cases = load_plan(plan, batch)
-    addon, archives = bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_blob, fixture)
+    addons, archives = bind_launch(plan, group, receipt, plan_blob, mission, rpt, mesh_blob, fixture)
     mesh, usable = check_mesh(plan, group, cases, decode_json(mesh_blob))
-    results = check_rpt(plan, group, cases, receipt, rpt, addon, archives, usable)
+    results = check_rpt(plan, group, cases, receipt, rpt, addons, archives, usable)
     failures = [r for r in results if r["result"] not in {"PASS", "SAME_SOURCE_FLOOR"}]
     return {
         "format": REPORT_FORMAT,
@@ -318,9 +349,12 @@ def review(plan_blob, batch, mission, receipt_blob, rpt, mesh_blob, fixture=Fals
         "loadedNavmeshSha256": receipt["loadedNavmeshSha256"],
         "navmeshInfoSha256": receipt["navmeshInfoSha256"],
         "loadedModelArchivesSha256": receipt["loadedModelArchivesSha256"],
+        **({"survivorsArchiveSha256": receipt["survivorsArchiveSha256"]}
+           if "survivorsArchiveSha256" in receipt else {}),
         "dayzServerSha256": receipt["dayzServerSha256"],
         "dayzVersion": receipt["dayzVersion"],
         "confirmedArchiveLoadCount": len(archives),
+        "plannedRouteGroupCount": len(group.get("groups", [group])),
         "casesReported": len(cases),
         "truePathPasses": sum(row["result"] == "PASS" for row in results),
         "sameSourceFloorSkips": sum(row["result"] == "SAME_SOURCE_FLOOR" for row in results),

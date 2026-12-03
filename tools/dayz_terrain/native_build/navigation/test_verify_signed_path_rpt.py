@@ -87,8 +87,32 @@ class Fixture:
     def review(self):
         return review(*self.inputs(), fixture=True)
 
+    def add_survivors(self):
+        self.receipt["survivorsArchiveSha256"] = "2" * 64
+        self.lines[1] += ";@riffysurvivors"
+        self.lines.insert(6, "12:04:22 ENGINE       : PBO Load '/isolated/test/@riffysurvivors/addons\\riffy_survivors'")
+
 
 class SignedPathRPTTests(unittest.TestCase):
+    def test_combined_mission_checks_all_sections_in_original_order(self):
+        fixture = Fixture()
+        original = fixture.plan['captureGroups'][0]
+        fixture.plan['captureGroups'] = [original | {'ids': ['HOUSE_A']},
+                                         original | {'group': 'navroute12', 'ids': ['HOUSE_B']}]
+        fixture.plan['rangeCount'] = 2
+        fixture.batch = 'navrouteall'
+        fixture.plan['combinedProbe'] = {
+            'group': fixture.batch, 'groupOrder': ['navroute11', 'navroute12'],
+            'initSha256': digest(fixture.mission), 'sourcePlanSha256': '3'*64,
+        }
+        fixture.receipt.update(batch=fixture.batch, missionTemplate='navrouteall.berlinfull')
+        fixture.lines[6] = fixture.lines[6].replace('batch=navroute11', 'batch=navrouteall')
+        report = fixture.review()
+        self.assertEqual((report['plannedRouteGroupCount'], report['casesReported'], report['truePathPasses']), (2, 2, 5))
+        fixture.plan['combinedProbe']['groupOrder'].reverse()
+        with self.assertRaisesRegex(ValueError, 'changed original route group order'):
+            fixture.review()
+
     def test_synthetic_passes_count_paths_separately_and_never_approve_engine(self):
         fixture = Fixture()
         report = fixture.review()
@@ -96,6 +120,8 @@ class SignedPathRPTTests(unittest.TestCase):
         self.assertTrue(report["allPlannedRoutesPassed"])
         self.assertFalse(report["engineGameplayObserved"])
         self.assertFalse(report["engineNavigationBatchAccepted"])
+        self.assertEqual(report["confirmedArchiveLoadCount"], 3)
+        self.assertNotIn("survivorsArchiveSha256", report)
         with self.assertRaisesRegex(ValueError, "evidence kind"):
             review(*fixture.inputs())
 
@@ -158,6 +184,59 @@ class SignedPathRPTTests(unittest.TestCase):
                 mutate(fixture)
                 with self.assertRaises(ValueError):
                     fixture.review()
+
+    def test_signed_survivors_companion_accepts_relative_and_quoted_sibling_paths(self):
+        options = ('@berlinfull;@riffysurvivors',
+                   '"/isolated/test/@BerlinFull;/isolated/test/@RiffySurvivors"')
+        for option in options:
+            with self.subTest(option=option):
+                fixture = Fixture()
+                fixture.add_survivors()
+                fixture.lines[1] = f"== ./DayZServer ./DayZServer -config=route.cfg -mod={option} -dologs "
+                fixture.lines.insert(6, "12:04:23 ENGINE       : PBO Load '/isolated/test/nasdara/addons\\worlds_nasdara'")
+                report = fixture.review()
+                self.assertEqual(report["survivorsArchiveSha256"], fixture.receipt["survivorsArchiveSha256"])
+                self.assertEqual(report["confirmedArchiveLoadCount"], 4)
+                self.assertTrue(report["allPlannedRoutesPassed"])
+
+    def test_companion_rejects_wrong_command_loadout(self):
+        options = ("@berlinfull", "@riffysurvivors;@berlinfull", "@berlinfull;@unknown",
+                   "@berlinfull;/other/test/@riffysurvivors", "@berlinfull;@riffysurvivors;@unknown",
+                   "@berlinfull;@riffysurvivors -mod=@unknown")
+        for option in options:
+            with self.subTest(option=option):
+                fixture = Fixture()
+                fixture.add_survivors()
+                fixture.lines[1] = f"== ./DayZServer -config=route.cfg -mod={option}"
+                with self.assertRaisesRegex(ValueError, "isolated addon argument|intended signed addons"):
+                    fixture.review()
+
+    def test_companion_rejects_unbound_unknown_missing_duplicate_and_late_pbos(self):
+        mutations = (
+            lambda f: f.receipt.pop("survivorsArchiveSha256"),
+            lambda f: f.receipt.__setitem__("survivorsArchiveSha256", "wrong-digest"),
+            lambda f: f.lines.pop(6),
+            lambda f: f.lines.insert(6, f.lines[6]),
+            lambda f: f.lines.append(f.lines.pop(6)),
+            lambda f: f.lines.__setitem__(6, f.lines[6].replace("/isolated/test/", "/other/test/")),
+            lambda f: f.lines.insert(6, f.lines[6].replace("\\riffy_survivors'", "\\unknown'")),
+            lambda f: f.lines.insert(6, "12:04:22 ENGINE : PBO Load '/isolated/test/@unknown/addons\\other'"),
+        )
+        for mutate in mutations:
+            with self.subTest(mutation=mutate):
+                fixture = Fixture()
+                fixture.add_survivors()
+                mutate(fixture)
+                with self.assertRaises(ValueError):
+                    fixture.review()
+
+    def test_legacy_rejects_unpinned_survivors_archive(self):
+        fixture = Fixture()
+        fixture.add_survivors()
+        fixture.receipt.pop("survivorsArchiveSha256")
+        fixture.lines[1] = fixture.lines[1].removesuffix(";@riffysurvivors")
+        with self.assertRaisesRegex(ValueError, "wrong-root signed PBO load"):
+            fixture.review()
 
     def test_rejects_false_path_or_same_floor_positives(self):
         mutations = (
