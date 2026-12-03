@@ -1,0 +1,18 @@
+{
+  "videoSha256": "d7c2db55be640e52dc8aa6f1e777dd0dfa6f1ea4d2f69deefb3b0777ee1adfa5",
+  "startSeconds": 8.0,
+  "durationSeconds": 148.0,
+  "intervalSeconds": 4.0,
+  "inputImages": 37,
+  "colmapVersion": "4.2.1",
+  "isGeoreferenced": false,
+  "reconstructions": [
+    {
+      "id": 0,
+      "registeredImages": 37,
+      "points3D": 8884,
+      "meanReprojectionErrorPixels": 0.44935175431268554,
+      "meanTrackLength": 4.222084646555605
+    }
+  ]
+}

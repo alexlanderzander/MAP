@@ -1,0 +1,27 @@
+# Drohnenaufnahmen für Berliner Gebäude
+
+Überlappende Aufnahmen mit bewegter Kamera können Dächer und sichtbare Fassaden für einzelne Gebäude rekonstruieren. Ein durchgehender Rundflug um dasselbe Gebäude liefert dafür zusammenhängende Ansichten. Kontrollpunkte aus CityGML und DGM1 verankern die Rekonstruktion in EPSG:25833 und DHHN2016. Eine niedrige Abweichung im Bild sagt etwas über die Rekonstruktion der Kameras und erst ein Vergleich mit unabhängigen Messpunkten etwas über die Lagegenauigkeit in Metern. [COLMAP · Aufnahme und Geometrie](https://colmap.github.io/tutorial)
+
+## Quellen
+
+- **Berlin 3D-Mesh 2025**. Das Land hat aus einem Mehrwinkel-Bildflug ein flächendeckendes, texturiertes Stadtmesh erstellt. Der Anbieter liefert normalerweise OBJ-Kacheln mit Texturen. Am 3. Dezember 2026 meldete das Downloadportal Wartungsarbeiten. Die Nutzungsbedingungen für bearbeitete Workshop-Assets müssen anhand der aktuellen Fassung geprüft werden. [Datensatz](https://daten.berlin.de/datensaetze/3d-meshmodell-berlin) · [Downloadportal](https://download-berlin3d.virtualcitymap.de/)
+- **Jagdschloss Grunewald**. Der Rundflug vom 21. Juni 2019 zeigt Dächer und Fassaden aus wechselnden Blickwinkeln. Die Probe nutzt die 720p-Fassung von Wikimedia Commons. Namensnennung und Lizenz für abgeleitete Medien bleiben am einzelnen Asset. [Superbass und Raimond Spekking · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jagdschloss_Grunewald_Full_HD.webm) · [Lizenz](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Weitere Aufnahmen**. Ein eigener oder freigegebener Originalclip mit nachvollziehbarer Nachnutzung eignet sich als Eingabe. Bei Clips, die auf YouTube gefunden werden, kann die Originaldatei über den Urheber oder eine autorisierte Downloadquelle bezogen werden. [YouTube-Nutzungsbedingungen](https://www.youtube.com/t/terms)
+
+## Clip offline prüfen
+
+`probe_drone_clip.py` liest eine lokale Datei. FFmpeg entnimmt Einzelbilder aus dem angegebenen zusammenhängenden Ausschnitt. PyCOLMAP 4.2.1 rekonstruiert mit CPU und zwei Threads die Kamerapositionen und markanten Punkte. Das Ergebnis enthält Bildabdeckung, Pixelabweichung, SHA-256 der Quelle und die größte Punktwolke als PLY. Probe, Quellmedien und Rohbilder können außerhalb des Git-Verlaufs abgelegt werden. [PyCOLMAP](https://pypi.org/project/pycolmap/4.2.1/)
+
+```bash
+python tools/dayz_terrain/photoreal/probe_drone_clip.py \
+  jagdschloss-720p.webm /data/jagdschloss-probe \
+  --start 8 --duration 148 --interval 4
+```
+
+In Blender erhält ein geeignetes Gebäude eine vereinfachte Sichtgeometrie oder zusätzliche Texturen aus der ausgerichteten Aufnahme. Für die Lageprüfung aufbewahrte Kontrollpunkte müssen außerhalb der Ausrichtung liegen. Die vermessene Gebäudehülle sowie die getrennten DayZ-Modelldaten für Türen, Kollision, Gehflächen, Navigation und Loot bleiben maßgeblich. Verdeckte Unterseiten und Innenräume benötigen eigene Vorlagen. Der Kartenbau kann mit den amtlichen Quellen weiterlaufen, während einzelne sichtbare Gebäude mit Bildmaterial ergänzt werden.
+
+## Ergebnis am Jagdschloss Grunewald
+
+Ein zusammenhängender Abschnitt von 148 Sekunden lieferte 37 Bilder. COLMAP registrierte alle 37 in einer Rekonstruktion und triangulierte 8.884 Punkte. Die mittlere Reprojektionsabweichung betrug 0,449 Pixel. Der Vorgang passierte die Speichergrenze von 800 MiB ohne Abbruch. Die Punktwolke befindet sich im lokalen Kamerakoordinatensystem und zeigt unter anderem die Dächer sowie die zum Hof und zum See sichtbaren Teile. Eine metrische Ausrichtung, ein geprüftes sichtbares Gebäudemodell und die DayZ-Integration folgen getrennt. [Messwerte](../../../Documentation~/Previews/Jagdschloss-Drohnenprobe.json) · [Zwei Ansichten der Punktwolke](../../../Documentation~/Previews/Jagdschloss-Drohnenprobe.webp)
+
+Bildquelle **Superbass und Raimond Spekking / Wikimedia Commons** unter **CC BY-SA 4.0**. Die Darstellung ist aus der Aufnahme rekonstruiert und bearbeitet. [Quellvideo](https://commons.wikimedia.org/wiki/File:Jagdschloss_Grunewald_Full_HD.webm) · [Lizenz](https://creativecommons.org/licenses/by-sa/4.0/)
