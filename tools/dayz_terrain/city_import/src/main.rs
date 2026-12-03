@@ -6,6 +6,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
+mod canopy;
 mod fetch;
 mod loot;
 mod models;
@@ -98,6 +99,9 @@ fn main() -> Result<()> {
         [cmd, manifest, dgm, output] if cmd == "trees" => {
             trees::export(Path::new(manifest), Path::new(dgm), Path::new(output))
         }
+        [cmd, manifest, tile, wrp, output] if cmd == "canopy" => {
+            canopy::export(Path::new(manifest), tile, Path::new(wrp), Path::new(output))
+        }
         [cmd, geometry, wrp, models, output] if cmd == "model-plan" => models::prepare(
             Path::new(geometry), Path::new(wrp), Path::new(models), Path::new(output),
         ),
@@ -115,6 +119,7 @@ fn main() -> Result<()> {
             "riffy-berlin-city fetch CACHE [--only SOURCE] [--bounds W S E N]\n",
             "riffy-berlin-city verify MANIFEST.json\n",
             "riffy-berlin-city trees MANIFEST.json SOURCE.wrp NEW_TREES.tsv\n",
+            "riffy-berlin-city canopy MANIFEST.json EKM_NKM SOURCE.wrp NEW_DIRECTORY\n",
             "riffy-berlin-city model-plan GEOMETRY_ROOT SOURCE.wrp STOCK_MODEL_ROOT NEW_DIRECTORY\n",
             "riffy-berlin-city loot LOOT_POINTS.tsv CE_BUILDING_IDS.txt SIGNED_TERRAIN.pbo NEW_CATALOG.json\n",
             "riffy-berlin-city compose SOURCE.wrp IMPORT_PLAN.json COMPILED_MODEL_ROOT NEW_WORLD.wrp\n",
