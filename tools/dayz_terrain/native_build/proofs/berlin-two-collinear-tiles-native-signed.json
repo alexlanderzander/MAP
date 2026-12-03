@@ -1,0 +1,154 @@
+{
+  "format": "berlin-repaired-two-city-tiles-signed-native-1",
+  "scope": "offline PBOs, no publishing or world changes",
+  "unit": "riffy-berlin-repaired-two-tiles-native.service",
+  "unitMode": "isolated host Proton, serial city-batch",
+  "memoryLimitMiB": 2450,
+  "cpuQuotaPercent": 75,
+  "protonExit": 0,
+  "windowsCompilerExit": 0,
+  "sourceInputFileCount": 1824,
+  "compilerInputsSha256": "0d401ca3fe22c3d08deedfdb12247a304ab99a6a15f04cac05a6f73d255a7a1c",
+  "compilerBatchSha256": "01951bf11985e300e853b569d9bc6298725931763c942a46b720f8105437e4b9",
+  "compilerOutputListSha256": "7f28916a7600efe1305732c052269e36971be1f670ce9f89575fc050c7302e31",
+  "sourceRecoveryProofSha256": "cc9e4adb861c046b392139690540b18a10c55a9a1ddd343701862d75eda96e10",
+  "compilerLogSha256": "0cd168f467324df0b11e80d6b0200951b159f6464407ccb51556829bf9eeee85",
+  "unitStageLogSha256": "c79524b460199b6f5f22cc79e6acdf0bcdd3414de1d321d1b555698742695695",
+  "nativePhysicalVerifierSha256": "997e1c6673ea3e542804fa14c23e0108679fe0c911799039d0c0275b671a348d",
+  "signWorkflowProofSha256": "8fff2c1b711111776bb1b6f4f53e031c4714863e194d90d387b02308d0842f10",
+  "signedCityIndexSha256": "e79285d77f8545362fffa6daa585e83d19c561e9f2b763dc781683a777a14ee4",
+  "physicalNativeModels": 1820,
+  "verifiedPboMembers": 1822,
+  "fixturePublicKey": "berlintilefixture.bikey",
+  "publicKeySha256": "8cb6143b87840e0b9d1a5cf76d3be7af1329d6007c54793b67cdbd478a766903",
+  "phaseLog": [
+    "Checking sealed inputs at 2026-12-03T08:31:54+01:00.",
+    "All 1824 checks passed; serial Binarize start at 2026-12-03T08:32:50+01:00.",
+    "Binarize and Proton exited 0; 1820 native hashes matched at 2026-12-03T08:40:55+01:00.",
+    "Independent ODOL readback passed for lod2_384_5810 (1107 models) at 2026-12-03T08:42:03+01:00.",
+    "Independent ODOL readback passed for lod2_384_5818 (713 models) at 2026-12-03T08:42:54+01:00.",
+    "Verified two local signed archives and 1822 exact members at 2026-12-03T08:46:26+01:00."
+  ],
+  "tiles": [
+    {
+      "tile": "LoD2_384_5810",
+      "sourceCheckpointSha256": "7530167c8563f0f2a9d25cdb75a2157e5fac52db0d918dcf4f4278e21308cb3d",
+      "sourcePlacementSha256": "2286cd10ea9a1e0266c182f812ee67654c537970902c88e04744b74af77d303a",
+      "mlodManifestSha256": "de1deccf152d6ea5dd890f21302d90cb83e18c0f3e13a3af2efa7c9d60cd7b4b",
+      "nativeModelCount": 1107,
+      "physicalLodModelCounts": {
+        "Geometry": 1107,
+        "View Geometry": 1107,
+        "Fire Geometry": 1107,
+        "Roadway": 798
+      },
+      "physicalLodFaceCounts": {
+        "Geometry": 255016,
+        "View Geometry": 255016,
+        "Fire Geometry": 255016,
+        "Roadway": 16609
+      },
+      "nativePhysicalReadbackSha256": "899f171e49ddc3348699e497d2a0766668e80ad7c527825d89210dad4d8500e9",
+      "recoveredModel": {
+        "cityGmlId": "DEBE06YYB0000O9H",
+        "facesOmitted": {
+          "sourceFaceIndex": 34,
+          "sourceSurfaceIndex": 2
+        },
+        "mlodSha256": "285754b82dc3989cbaca0fe318ff0b07fea35e8fa4f97ccf84f9539a8065b6e7",
+        "model": "berlin_debe06yyb0000o9h",
+        "odolSha256": "cc4605bf172c23809bae84166eed6b7097dd00b6ce66c86b40f0254b7946e932",
+        "physicsLods": [
+          {
+            "collisionComponents": 74,
+            "faces": 592,
+            "resolution": "Geometry"
+          },
+          {
+            "collisionComponents": 0,
+            "faces": 10,
+            "resolution": "Roadway"
+          },
+          {
+            "collisionComponents": 74,
+            "faces": 592,
+            "resolution": "View Geometry"
+          },
+          {
+            "collisionComponents": 74,
+            "faces": 592,
+            "resolution": "Fire Geometry"
+          }
+        ],
+        "status": "verified",
+        "verification": "city_odol_exact_physics_v1"
+      },
+      "archive": "berlin_city_lod2_384_5810.pbo",
+      "archiveBytes": 23484964,
+      "archiveSha256": "e3786666a1451678309e1c948fcf0918f75e0b1796316c8fbdaa4360032d13a7",
+      "archiveSignatureSha256": "a60e902fb0647a1600444ae7a5be3e10235c89bf11388c1bf867f78d610370f2",
+      "exactPboMembers": 1108
+    },
+    {
+      "tile": "LoD2_384_5818",
+      "sourceCheckpointSha256": "67a93b258d8becfb071937db757df558824f9ad975f8d8cc7e71744f177af347",
+      "sourcePlacementSha256": "61cc98c22a0ee645ed204955f5c647b3a24497631c85b42b4f2d2173a5e46139",
+      "mlodManifestSha256": "8004e0135f56dff1c409cf086e70c5a874adc52d75019e2fa2c34ca08776c4b2",
+      "nativeModelCount": 713,
+      "physicalLodModelCounts": {
+        "Geometry": 713,
+        "Roadway": 610,
+        "View Geometry": 713,
+        "Fire Geometry": 713
+      },
+      "physicalLodFaceCounts": {
+        "Geometry": 305928,
+        "Roadway": 21832,
+        "View Geometry": 305928,
+        "Fire Geometry": 305928
+      },
+      "nativePhysicalReadbackSha256": "d2e122023a3ef6be78cd7db43944f242d2051d23d17535e4eacaf622932c501f",
+      "recoveredModel": {
+        "cityGmlId": "DEBE04YY500001sr",
+        "facesOmitted": {
+          "sourceFaceIndex": 36,
+          "sourceSurfaceIndex": 2
+        },
+        "mlodSha256": "f722bf79a19db75e2331d0af8a69cdf7993a231b983208f8ed5d554481af9ed5",
+        "model": "berlin_debe04yy500001sr",
+        "odolSha256": "0f774b2f44faa31292300c9cb12c89ac1925537a842b7e1685c210c37ec5d0e8",
+        "physicsLods": [
+          {
+            "collisionComponents": 49,
+            "faces": 392,
+            "resolution": "Geometry"
+          },
+          {
+            "collisionComponents": 0,
+            "faces": 12,
+            "resolution": "Roadway"
+          },
+          {
+            "collisionComponents": 49,
+            "faces": 392,
+            "resolution": "View Geometry"
+          },
+          {
+            "collisionComponents": 49,
+            "faces": 392,
+            "resolution": "Fire Geometry"
+          }
+        ],
+        "status": "verified",
+        "verification": "city_odol_exact_physics_v1"
+      },
+      "archive": "berlin_city_lod2_384_5818.pbo",
+      "archiveBytes": 27172503,
+      "archiveSha256": "3a4bdce5d9ff22de785df7198d5bbf866c7c8813b395423fe3333d20168ea6c5",
+      "archiveSignatureSha256": "c5b8a6f20e05576c56e2818e1d0c78a87799ecdce31063b4ab954a1552d1f362",
+      "exactPboMembers": 714
+    }
+  ],
+  "published": false,
+  "integratedIntoWorld": false
+}
