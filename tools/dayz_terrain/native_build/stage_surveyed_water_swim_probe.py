@@ -2,29 +2,30 @@
 """Prepare an isolated native swim mission for the exact signed surveyed-water world."""
 
 import argparse
-import math
 from pathlib import Path
-import re
+import sys
 from tempfile import TemporaryDirectory
 
 from bind_reviewed_city_mission import verified_terrain_archive
-from package_catalog import TERRAIN, read_json, require_new, write_json
+from package_catalog import TERRAIN, require_new, write_json
 from verify_city_wrp import digest, require
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "native_water"))
+from verify_surveyed_water_swim import MAX_INIT_BYTES, read_document, reviewed_routes
 
 
 def vector(values):
-    require(len(values) == 3 and all(math.isfinite(value) for value in values)
-            and all(0 <= values[index] < 49152 for index in (0, 2)), "Invalid water probe position")
     return "Vector(" + ", ".join(f"{value:.4f}" for value in values) + ")"
 
 
 def stage(args):
     require_new(args.output)
-    require(args.output.name.endswith(".berlinfull"), "Use a fresh mission directory ending in .berlinfull")
     package_file = args.package / "package-proof.json"
-    package, world, plan = (read_json(path) for path in (package_file, args.world_proof, args.plan))
-    require(plan["format"] == "berlin-surveyed-water-swim-plan-1"
-            and plan["waterWorldProofSha256"] == digest(args.world_proof) == package["waterWorldProofSha256"]
+    package, package_hash = read_document(package_file)
+    world, world_hash = read_document(args.world_proof)
+    plan, plan_hash = read_document(args.plan)
+    routes = reviewed_routes(plan, args.output.name)
+    require(plan["waterWorldProofSha256"] == world_hash == package["waterWorldProofSha256"]
             and plan["editableWrpSha256"] == world["editableWrpSha256"]
             and package["surveyedWaterModelsSha256"] == world["modelAssetsSha256"],
             "The routes must match the exact compiled and signed water world")
@@ -34,14 +35,10 @@ def stage(args):
             "Expected the standalone Riffy swim probe class")
 
     branches = []
-    for row in plan["cases"]:
-        if row["status"] != "reviewed_geometric_swim_route":
-            continue
+    for row in routes:
         label = row["reach"]
-        require(re.fullmatch(r"[a-z0-9_]+", label), "Invalid swim route label")
         bank, deep = (vector(row[field]) for field in ("bankDayzXYZ", "targetDayzXYZ"))
         branches.append(f'        case {len(branches)}: BerlinSurveyedSwimActive.Begin("{label}", {bank}, {deep}); break;')
-    require(branches, "The signed world does not have a reviewed swim route")
     text = source + f'''
 ref BerlinSwimProbe BerlinSurveyedSwimActive;
 int BerlinSurveyedSwimIndex;
@@ -83,18 +80,21 @@ Mission CreateCustomMission(string path)
     return new MissionServer();
 }}
 '''
+    init_bytes = text.encode("utf-8")
+    require(len(init_bytes) <= MAX_INIT_BYTES, "The staged swim mission exceeds the verifier's input limit")
     with TemporaryDirectory(prefix=".berlin-surveyed-swim-", dir=args.output.parent) as temp:
         mission = Path(temp) / args.output.name
         mission.mkdir()
         init = mission / "init.c"
-        init.write_text(text, encoding="utf-8")
+        init.write_bytes(init_bytes)
         write_json(mission / "swim-probe-input-proof.json", {
             "format": "berlin-surveyed-water-swim-probe-1", "mission": args.output.name,
             "terrainArchiveSha256": terrain_sha, "compiledWrpSha256": package["wrp_sha256"],
             "modelArchivesSha256": {name: checksum for name, checksum in package["archives_sha256"].items()
                                     if name != TERRAIN},
-            "routePlanSha256": digest(args.plan), "packageProofSha256": digest(package_file),
-            "initSha256": digest(init), "stagedRoutes": len(branches), "nativeGameRun": False,
+            "routePlanSha256": plan_hash, "packageProofSha256": package_hash,
+            "initSha256": digest(init), "stagedRoutes": len(routes),
+            "reviewedRouteIds": [row["reach"] for row in routes], "nativeGameRun": False,
         })
         require_new(args.output)
         mission.rename(args.output)

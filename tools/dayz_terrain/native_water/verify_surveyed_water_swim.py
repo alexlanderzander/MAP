@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify sealed native DayZ evidence for the three surveyed Köpenick swim probes."""
+"""Verify sealed native DayZ evidence for the exact reviewed Berlin swim plan."""
 
 import argparse
 import hashlib
@@ -14,6 +14,12 @@ CASES = ("koepenick_dahme", "koepenick_spree", "koepenick_mueggelspree")
 TERRAIN = "berlinfull.pbo"
 WORLD = "berlinfull"
 MISSION = "compoundSwim.berlinfull"
+WORLD_SIZE = 49152
+MAX_INIT_BYTES = 64 * 1024
+MISSION_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\.berlinfull")
+REACH_NAME = re.compile(r"[a-z0-9_]+")
+REVIEWED = "reviewed_geometric_swim_route"
+HELD = "needs_reviewed_dry_bank_to_swim_route"
 NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
 VECTOR = rf"[<\[(]?\s*({NUMBER})[, ]+\s*({NUMBER})[, ]+\s*({NUMBER})\s*[>\])]?"
 START = re.compile(rf"start={VECTOR}\s+target={VECTOR}")
@@ -24,6 +30,7 @@ FINISH = re.compile(rf"status=(spawn_failed|incomplete|returned_to_bank)\s+"
 MARKER = re.compile(r"\bSCRIPT\s*:\s*\[Berlin (Surveyed Swim|Swim Actor)\] (.*)$")
 PBO_LOAD = re.compile(r"\bENGINE\s*:\s*PBO Load '([^']+)'\s*$", re.IGNORECASE)
 PBO_LOADED = re.compile(r"\bENGINE\s*:\s*Loaded\s*$", re.IGNORECASE)
+MISSION_MOUNT = re.compile(r"\bENGINE\s*:\s*FileSystem: Adding relative directory '([^']+)' to filesystem under name mission\s*$")
 SHA256 = re.compile(r"[a-f0-9]{64}")
 
 
@@ -40,12 +47,50 @@ def bounded_read(path, limit):
 
 
 def read_document(path):
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            require(key not in fields, f"Duplicate field in sealed JSON: {key}")
+            fields[key] = value
+        return fields
+
     data = bounded_read(path, 2 * 1024 * 1024)
-    return json.loads(data), hashlib.sha256(data).hexdigest()
+    fields = json.loads(data, object_pairs_hook=unique_fields)
+    require(isinstance(fields, dict), f"Expected a sealed JSON object: {path}")
+    return fields, hashlib.sha256(data).hexdigest()
 
 
 def valid_sha(value):
     return isinstance(value, str) and SHA256.fullmatch(value) is not None
+
+
+def reviewed_routes(plan, mission):
+    require(isinstance(mission, str) and MISSION_NAME.fullmatch(mission), "Invalid Berlin swim mission name")
+    require(plan.get("format") == "berlin-surveyed-water-swim-plan-1" and isinstance(plan.get("cases"), list),
+            "Expected a reviewed Berlin swim plan")
+    reviewed = []
+    seen = set()
+    for row in plan["cases"]:
+        require(isinstance(row, dict) and isinstance(row.get("reach"), str) and REACH_NAME.fullmatch(row["reach"])
+                and row["reach"] not in seen and row.get("status") in (REVIEWED, HELD),
+                "Invalid or repeated Berlin swim route")
+        seen.add(row["reach"])
+        if row["status"] == HELD:
+            continue
+        for field in ("bankDayzXYZ", "targetDayzXYZ"):
+            point = row.get(field)
+            require(isinstance(point, (list, tuple)) and len(point) == 3
+                    and all(type(value) in (float, int) and abs(value) <= sys.float_info.max for value in point)
+                    and all(0 <= point[axis] < WORLD_SIZE for axis in (0, 2)),
+                    f"Invalid {field} for the reviewed swim route {row['reach']}")
+        require(horizontal_distance(row["bankDayzXYZ"], row["targetDayzXYZ"]) > 0,
+                f"Coincident swim endpoints for {row['reach']}")
+        reviewed.append(row)
+    require(reviewed, "Expected at least one reviewed Berlin swim route")
+    if mission.casefold() == MISSION.casefold():
+        require(mission == MISSION and len(seen) == len(CASES) and tuple(row["reach"] for row in reviewed) == CASES,
+                "The reserved compound swim mission requires exactly the three ordered Köpenick routes")
+    return reviewed
 
 
 def read_bindings(args):
@@ -54,28 +99,36 @@ def read_bindings(args):
     routes, route_hash = read_document(args.routes)
     launch, launch_hash = read_document(args.launch)
     result, _ = read_document(args.result)
-    init_hash = hashlib.sha256(bounded_read(args.init, 64 * 1024)).hexdigest()
+    init_hash = hashlib.sha256(bounded_read(args.init, MAX_INIT_BYTES)).hexdigest()
+    mission = probe.get("mission")
+    reviewed = reviewed_routes(routes, mission)
     archives = package["archives_sha256"]
     require(isinstance(archives, dict) and TERRAIN in archives and
             all(re.fullmatch(r"[a-z0-9_]+\.pbo", name) and valid_sha(digest)
                 for name, digest in archives.items()), "Invalid package archive inventory")
     require(valid_sha(package["wrp_sha256"]), "Invalid package WRP hash")
     expected = {
-        "mission": MISSION,
+        "mission": mission,
         "compiledWrpSha256": package["wrp_sha256"],
         "terrainArchiveSha256": archives[TERRAIN],
         "modelArchivesSha256": {name: digest for name, digest in archives.items() if name != TERRAIN},
         "initSha256": init_hash,
         "routePlanSha256": route_hash,
         "packageProofSha256": package_hash,
-        "stagedRoutes": len(CASES),
+        "stagedRoutes": len(reviewed),
     }
+    if mission != MISSION:
+        require(valid_sha(routes.get("editableWrpSha256")) and valid_sha(routes.get("waterWorldProofSha256"))
+                and routes["waterWorldProofSha256"] == package.get("waterWorldProofSha256"),
+                "The scoped swim plan does not match the signed water world proof")
+    if mission != MISSION or "reviewedRouteIds" in probe:
+        expected["reviewedRouteIds"] = [row["reach"] for row in reviewed]
     require(probe.get("format") == "berlin-surveyed-water-swim-probe-1" and
             probe.get("nativeGameRun") is False and all(probe.get(k) == v for k, v in expected.items()),
             "Staged probe does not match package, WRP, mission init or route-plan inputs")
     runtime = {**expected, "format": "berlin-surveyed-water-swim-runtime-1",
                "evidenceKind": "native_engine", "swimProbeInputProofSha256": probe_hash,
-               "world": WORLD, "cases": len(CASES)}
+               "world": WORLD, "cases": len(reviewed)}
     require(all(launch.get(k) == v for k, v in runtime.items()) and
             launch.get("networkIsolated") is True and valid_sha(launch.get("dayzServerSha256")),
             "Native isolated launch does not match the staged probe")
@@ -86,11 +139,7 @@ def read_bindings(args):
             result.get("launchSha256") == launch_hash and
             type(result.get("engineProcessExitCode")) is int,
             "Runtime result is not sealed to the exact launch and process exit")
-    require(routes.get("format") == "berlin-surveyed-water-swim-plan-1" and
-            tuple(case["reach"] for case in routes["cases"]) == CASES and
-            all(case.get("status") == "reviewed_geometric_swim_route" for case in routes["cases"]),
-            "Expected exactly three reviewed Köpenick shore routes in mission order")
-    return launch, result, archives, routes["cases"]
+    return launch, result, archives, reviewed
 
 
 def read_logs(result_path, result):
@@ -149,8 +198,18 @@ def horizontal_distance(one, two):
     return math.hypot(one[0] - two[0], one[2] - two[2])
 
 
+def distance_from_route(point, bank, target):
+    dx, dz = target[0] - bank[0], target[2] - bank[2]
+    length = math.hypot(dx, dz)
+    east, north = dx / length, dz / length
+    offset_x, offset_z = point[0] - bank[0], point[2] - bank[2]
+    along = min(length, max(0, offset_x * east + offset_z * north))
+    return math.hypot(offset_x - east * along, offset_z - north * along)
+
+
 def parse_trace(records, terrain_hash, routes):
-    scene = ("Surveyed Swim", f"world={WORLD} terrain_sha256={terrain_hash} cases={len(CASES)}")
+    require(routes, "No reviewed Berlin swim routes to verify")
+    scene = ("Surveyed Swim", f"world={WORLD} terrain_sha256={terrain_hash} cases={len(routes)}")
     require(records and records[0] == scene, "Missing or conflicting native Berlin scene marker")
     require(records[-1] == ("Surveyed Swim", "result=PROBE_DONE"), "Incomplete native probe log")
     cursor = 1
@@ -193,7 +252,8 @@ def parse_trace(records, terrain_hash, routes):
         returned = status == "returned_to_bank"
         if returned:
             # The mission checks 1.6 m before printing the rounded vector.
-            require(entered is not None and distance >= 3 and bank_distance <= 1.65,
+            require(entered is not None and distance >= 3 and bank_distance <= 1.65
+                    and distance_from_route(entered, route["bankDayzXYZ"], route["targetDayzXYZ"]) <= 1.65,
                     f"False return-to-bank success: {case_id}")
         cases.append({"reach": case_id, "status": status, "nativeWaterFlagObserved": native_water,
                       "nativeSwimConfirmed": entered is not None, "swimDisplacementMetres": distance,
@@ -201,7 +261,7 @@ def parse_trace(records, terrain_hash, routes):
                       "bankReturnDistanceMetres": bank_distance, "firstSwimDayzXYZ": entered,
                       "finalDayzXYZ": final})
         cursor += 1
-    require(cursor == len(records) - 1, "Additional scene or actor records after the three expected cases")
+    require(cursor == len(records) - 1, "Additional scene or actor records after the reviewed cases")
     return cases
 
 
@@ -223,9 +283,10 @@ def verify(args):
         require(valid_sha(survivors_hash) and companion_archives == ["riffy_survivors.pbo"],
                 "Missing native load record for the pinned Riffy Survivors archive")
         companion = {"riffy_survivors.pbo": survivors_hash}
-    mission_directory = runtime_root / "mpmissions" / MISSION
-    mounted = f"FileSystem: Adding relative directory '{mission_directory}' to filesystem under name mission"
-    require(sum(mounted in line for line in console) == 1, "Missing or duplicate native mission mount record")
+    mission = launch["mission"]
+    mission_directory = runtime_root / "mpmissions" / mission
+    mounted = [record[1] for line in console if (record := MISSION_MOUNT.search(line))]
+    require(mounted == [str(mission_directory)], "Missing, duplicate or wrong native mission mount record")
     traces = {name: trace for name, lines in logs.items() if (trace := markers(lines))}
     require(traces, "No native swim actor records in sealed engine logs")
     trace = traces.get(console_name) or next(iter(traces.values()))
@@ -234,8 +295,8 @@ def verify(args):
     require(result.get("outcome") == "probe_reported_done", "Native process ended without acknowledging probe completion")
     passed = all(case["dryBankReturnConfirmed"] for case in cases)
     return {"format": "berlin-surveyed-water-swim-verification-1", "evidenceKind": "native_engine",
-            "mission": MISSION, "world": WORLD,
-            "allThreeRoutesPassed": passed, "cases": cases, "nativeLoadedArchives": loaded,
+            "mission": mission, "world": WORLD, "allReviewedRoutesPassed": passed,
+            "allThreeRoutesPassed": mission == MISSION and passed, "cases": cases, "nativeLoadedArchives": loaded,
             "nativeLoadedCompanionArchives": companion,
             "packageProofSha256": launch["packageProofSha256"], "terrainArchiveSha256": launch["terrainArchiveSha256"],
             "compiledWrpSha256": launch["compiledWrpSha256"], "initSha256": launch["initSha256"],
@@ -259,7 +320,7 @@ def main():
                 output.write(rendered)
         else:
             print(rendered, end="")
-        return 0 if receipt["allThreeRoutesPassed"] else 1
+        return 0 if receipt["allReviewedRoutesPassed"] else 1
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"Unverified: {error}", file=sys.stderr)
         return 2

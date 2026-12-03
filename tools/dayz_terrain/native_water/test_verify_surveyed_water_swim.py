@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from verify_surveyed_water_swim import CASES, MISSION, TERRAIN, archive_loads, markers, parse_trace, verify
+from verify_surveyed_water_swim import CASES, HELD, MISSION, TERRAIN, archive_loads, markers, parse_trace, reviewed_routes, verify
 
 
 TERRAIN_HASH = "1" * 64
@@ -13,7 +13,15 @@ ROOT = "/tmp/swim/@berlinfull"
 ROUTES = [{"reach": reach, "status": "reviewed_geometric_swim_route",
            "bankDayzXYZ": [35010.7399, 32.5657, 15574], "targetDayzXYZ": [35010.7399, 29.4368, 15598]}
           for reach in CASES]
-MOUNT = f"22:53:55 ENGINE : FileSystem: Adding relative directory '{Path(ROOT).parent}/mpmissions/{MISSION}' to filesystem under name mission"
+TEGEL = {"reach": "tegeler_see", "status": "reviewed_geometric_swim_route",
+         "bankDayzXYZ": [14127.67441, 33.35427, 31666.96912],
+         "targetDayzXYZ": [14145.73866, 28.86975, 31661.07992]}
+TEGEL_MISSION = "tegelerSwim.berlinfull"
+
+
+def mount(mission):
+    return (f"22:53:55 ENGINE : FileSystem: Adding relative directory '{Path(ROOT).parent}/mpmissions/{mission}' "
+            "to filesystem under name mission")
 
 
 def trace():
@@ -30,6 +38,63 @@ def trace():
 def archive_log(stem, root=ROOT):
     return [f"22:53:14 ENGINE : PBO Load '{root}/addons\\{stem}'",
             "22:53:14 ENGINE : Version: 128305", "22:53:14 ENGINE : Loaded"]
+
+
+def scoped_trace(routes):
+    lines = [f"SCRIPT : [Berlin Surveyed Swim] world=berlinfull terrain_sha256={TERRAIN_HASH} cases={len(routes)}"]
+    for route in routes:
+        case = route["reach"]
+        bank = ",".join(str(value) for value in route["bankDayzXYZ"])
+        target = ",".join(str(value) for value in route["targetDayzXYZ"])
+        lines += [f"SCRIPT : [Berlin Swim Actor] id={case} start=<{bank}> target=<{target}>",
+                  f"SCRIPT : [Berlin Swim Actor] id={case} native_swim_entered=<{target}>",
+                  f"SCRIPT : [Berlin Swim Actor] id={case} status=returned_to_bank "
+                  f"waded=0 swam=true swimMetres=3.25 final=<{bank}>"]
+    return lines + ["SCRIPT : [Berlin Surveyed Swim] result=PROBE_DONE"]
+
+
+def write_document(path, value):
+    data = json.dumps(value).encode()
+    path.write_bytes(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def sealed_fixture(root, *, mission=MISSION, routes=ROUTES, lines=None, mount_mission=None,
+                   extra_mount=None, probe_ids=None, result_outcome="probe_reported_done"):
+    artifacts = SimpleNamespace(**{name: root / name for name in
+                                   ("package_proof", "probe", "init", "routes", "launch", "result")})
+    case_archive = "berlin_city_lod2_371_5809.pbo"
+    models = {case_archive: "2" * 64}
+    package = {"archives_sha256": {TERRAIN: TERRAIN_HASH, **models}, "wrp_sha256": "3" * 64,
+               "waterWorldProofSha256": "8" * 64}
+    route_plan = {"format": "berlin-surveyed-water-swim-plan-1", "cases": routes,
+                  "editableWrpSha256": "9" * 64, "waterWorldProofSha256": "8" * 64}
+    ids = [row["reach"] for row in routes if row["status"] != HELD]
+    probe = {"mission": mission, "compiledWrpSha256": package["wrp_sha256"], "stagedRoutes": len(ids),
+             "terrainArchiveSha256": TERRAIN_HASH, "modelArchivesSha256": models,
+             "packageProofSha256": write_document(artifacts.package_proof, package),
+             "initSha256": write_document(artifacts.init, "mission init fixture"),
+             "routePlanSha256": write_document(artifacts.routes, route_plan),
+             "format": "berlin-surveyed-water-swim-probe-1", "nativeGameRun": False}
+    if mission != MISSION:
+        probe["reviewedRouteIds"] = ids if probe_ids is None else probe_ids
+    launch = {**probe, "format": "berlin-surveyed-water-swim-runtime-1", "evidenceKind": "native_engine",
+              "swimProbeInputProofSha256": write_document(artifacts.probe, probe), "world": "berlinfull",
+              "cases": len(ids), "dayzServerSha256": "4" * 64, "addonRoot": ROOT, "networkIsolated": True,
+              "survivorsArchiveSha256": "5" * 64}
+    result = {"format": "berlin-surveyed-water-swim-process-result-1", "outcome": result_outcome,
+              "engineProcessExitCode": 0, "launchSha256": write_document(artifacts.launch, launch), "logSha256": {}}
+    console_lines = (archive_log("berlinfull") + archive_log(Path(case_archive).stem) +
+                     archive_log("riffy_survivors", str(Path(ROOT).parent / "@riffysurvivors")) +
+                     [mount(mount_mission or mission)])
+    if extra_mount:
+        console_lines.append(mount(extra_mount))
+    for name, records in (("engine.log", console_lines), ("script_example.log", trace() if lines is None else lines)):
+        data = ("\n".join(records) + "\n").encode()
+        (root / name).write_bytes(data)
+        result["logSha256"][name] = hashlib.sha256(data).hexdigest()
+    write_document(artifacts.result, result)
+    return artifacts
 
 
 class SwimEvidenceTest(unittest.TestCase):
@@ -82,48 +147,61 @@ class SwimEvidenceTest(unittest.TestCase):
     def test_full_verification_binds_log_and_package(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            artifacts = SimpleNamespace(**{name: root / name for name in
-                                        ("package_proof", "probe", "init", "routes", "launch", "result")})
-
-            def write(path, value):
-                data = json.dumps(value).encode()
-                path.write_bytes(data)
-                return hashlib.sha256(data).hexdigest()
-
-            case_archive = "berlin_city_lod2_371_5809.pbo"
-            models = {case_archive: "2" * 64}
-            package = {"archives_sha256": {TERRAIN: TERRAIN_HASH, **models}, "wrp_sha256": "3" * 64}
-            probe = {"mission": MISSION, "compiledWrpSha256": package["wrp_sha256"], "stagedRoutes": 3,
-                     "terrainArchiveSha256": TERRAIN_HASH, "modelArchivesSha256": models,
-                     "packageProofSha256": write(artifacts.package_proof, package),
-                     "initSha256": write(artifacts.init, "mission init fixture"),
-                     "routePlanSha256": write(artifacts.routes, {"format": "berlin-surveyed-water-swim-plan-1",
-                                                              "cases": ROUTES}),
-                     "format": "berlin-surveyed-water-swim-probe-1", "nativeGameRun": False}
-            launch = {**probe, "format": "berlin-surveyed-water-swim-runtime-1", "evidenceKind": "native_engine",
-                      "swimProbeInputProofSha256": write(artifacts.probe, probe), "world": "berlinfull", "cases": 3,
-                      "dayzServerSha256": "4" * 64, "addonRoot": ROOT, "networkIsolated": True,
-                      "survivorsArchiveSha256": "5" * 64}
-            result = {"format": "berlin-surveyed-water-swim-process-result-1", "outcome": "probe_reported_done",
-                      "engineProcessExitCode": 0, "launchSha256": write(artifacts.launch, launch), "logSha256": {}}
-            console = root / "engine.log"
-            script = root / "script_example.log"
-            console_lines = (archive_log("berlinfull") + archive_log(Path(case_archive).stem) +
-                             archive_log("riffy_survivors", str(Path(ROOT).parent / "@riffysurvivors")) + [MOUNT])
-            for path, lines in ((console, console_lines), (script, trace())):
-                data = ("\n".join(lines) + "\n").encode()
-                path.write_bytes(data)
-                result["logSha256"][path.name] = hashlib.sha256(data).hexdigest()
-            write(artifacts.result, result)
+            artifacts = sealed_fixture(root)
             receipt = verify(artifacts)
-            self.assertEqual(receipt["actorTraceLogs"], [script.name])
-            self.assertEqual(receipt["nativeLoadedArchives"], [case_archive, TERRAIN])
+            self.assertEqual(receipt["actorTraceLogs"], ["script_example.log"])
+            self.assertEqual(receipt["nativeLoadedArchives"], ["berlin_city_lod2_371_5809.pbo", TERRAIN])
             self.assertEqual(receipt["nativeLoadedCompanionArchives"], {"riffy_survivors.pbo": "5" * 64})
             self.assertTrue(receipt["allThreeRoutesPassed"])
-            console.write_text("Different run\n")
+            self.assertTrue(receipt["allReviewedRoutesPassed"])
+            (root / "engine.log").write_text("Different run\n")
             with self.assertRaisesRegex(ValueError, "log hash mismatch"):
                 verify(artifacts)
 
+    def test_scoped_one_and_multiple_routes_use_generic_pass_result(self):
+        for approved in ([TEGEL], [TEGEL, ROUTES[0]]):
+            with self.subTest(count=len(approved)), TemporaryDirectory() as directory:
+                plan = [approved[0], {"reach": "unreviewed_site", "status": HELD}, *approved[1:]]
+                artifacts = sealed_fixture(Path(directory), mission=TEGEL_MISSION, routes=plan,
+                                           lines=scoped_trace(approved))
+                receipt = verify(artifacts)
+                self.assertEqual(receipt["mission"], TEGEL_MISSION)
+                self.assertEqual([case["reach"] for case in receipt["cases"]], [row["reach"] for row in approved])
+                self.assertTrue(receipt["allReviewedRoutesPassed"])
+                self.assertFalse(receipt["allThreeRoutesPassed"])
+
+    def test_scoped_plan_rejects_empty_duplicate_invalid_and_legacy_mismatches(self):
+        cases = (([], TEGEL_MISSION), ([{"reach": "hold", "status": HELD}], TEGEL_MISSION),
+                 ([TEGEL, TEGEL], TEGEL_MISSION), ([{**TEGEL, "reach": "broken label"}], TEGEL_MISSION),
+                 ([{**TEGEL, "targetDayzXYZ": [49152, 33, 100]}], TEGEL_MISSION),
+                 ([{**TEGEL, "targetDayzXYZ": TEGEL["bankDayzXYZ"]}], TEGEL_MISSION),
+                 ([TEGEL], "../tegelerSwim.berlinfull"), (ROUTES[:-1], MISSION),
+                 (list(reversed(ROUTES)), MISSION), ([TEGEL], MISSION.capitalize()))
+        for rows, mission in cases:
+            with self.subTest(rows=rows, mission=mission), self.assertRaises(ValueError):
+                reviewed_routes({"format": "berlin-surveyed-water-swim-plan-1", "cases": rows}, mission)
+
+    def test_scoped_probe_rejects_wrong_scope_mount_and_spurious_completion(self):
+        trace_lines = scoped_trace([TEGEL])
+        mutations = ({"probe_ids": ["wrong_reach"]}, {"mount_mission": MISSION}, {"extra_mount": MISSION},
+                     {"lines": [trace_lines[0], trace_lines[-1]]}, {"lines": trace_lines[:-1]},
+                     {"lines": [line.replace("cases=1", "cases=3") for line in trace_lines]},
+                     {"lines": [line.replace("id=tegeler_see", "id=other") for line in trace_lines]},
+                     {"lines": [line.replace("native_swim_entered=<14145", "native_swim_entered=<24145")
+                                for line in trace_lines]},
+                     {"result_outcome": "deadline"})
+        for changes in mutations:
+            with self.subTest(changes=changes), TemporaryDirectory() as directory:
+                options = {"mission": TEGEL_MISSION, "routes": [TEGEL], "lines": trace_lines, **changes}
+                with self.assertRaises(ValueError):
+                    verify(sealed_fixture(Path(directory), **options))
+
+    def test_scoped_native_swim_without_dry_return_is_nonpassing(self):
+        lines = [line.replace("status=returned_to_bank", "status=incomplete") for line in scoped_trace([TEGEL])]
+        with TemporaryDirectory() as directory:
+            receipt = verify(sealed_fixture(Path(directory), mission=TEGEL_MISSION, routes=[TEGEL], lines=lines))
+            self.assertTrue(receipt["cases"][0]["nativeSwimConfirmed"])
+            self.assertFalse(receipt["allReviewedRoutesPassed"])
 
 if __name__ == "__main__":
     unittest.main()
