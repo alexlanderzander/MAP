@@ -1,0 +1,59 @@
+{
+  "addedCharlottenburgCertifiedFloorUpgrades": 12,
+  "addedCharlottenburgOfficialBuildings": 278,
+  "addedCharlottenburgRoadwayBuildings": 161,
+  "charlottenburgMaxPlacementAxisErrorM": [
+    0.00048437499935971573,
+    3.784179682497779e-06,
+    0.0009687499987194315
+  ],
+  "charlottenburgPlacementPlanSha256": "63ec023b1478f58fb661f585520da17b1c2b897a773c86d3b5e5c21152636fdc",
+  "charlottenburgSignedArchiveSha256": "34a8a733fe262d1058940de7cba35de4edcef1a8b8101995af6f2fa40c524155",
+  "charlottenburgSignedIndexSha256": "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456",
+  "cityTiles": 22,
+  "editableObjectCount": 299435,
+  "editableWrpSha256": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40",
+  "enginePlaytestPending": true,
+  "exactDoorwayGroundSamples": 161,
+  "format": "berlin-avus-charlottenburg-editable-world-handoff-1",
+  "historicalCharlottenburgPlanSha256": "87573616dcb9831edcd939711b5ef4cd357402ce519bfe4b8968bb5388887ee4",
+  "localExactTerrainVertices": 8099,
+  "minimumSeparationToTheInsertedAvusSurfaceBoundsM": 3805.7325185079185,
+  "modelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+    "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+  ],
+  "nativeGroundReadbackSha256": "62026e5a49d8d715a359518bae544463ebf38802f5ec50dfc4189929f0b930ef",
+  "nativeWorldCompilePending": true,
+  "newRoadAndBuildingPlanOverlapPairs": 0,
+  "placementReadbackSha256": "09a405e2712d0cb18ab69e380674da46700ee6eb58f70279ad20afbc369eaefb",
+  "preservedObjectCountExact": 299157,
+  "preservedSidewalkRawObjectRecords": 21,
+  "preservedTerrainAndMaterialPrefixSha256": "4577cc0a8f21776791f3bfee940b55c814667a8ab4cee6f2f08777f957cbe904",
+  "previousWorldProofSha256": "b8b13ff4ba53df67de3ad07e419eb01eddd49ea43712953b89c0ec4c9e12e68d",
+  "resourcedCityModels": 9221,
+  "retiredCharlottenburgRecordsIdenticalToHistoricalPlan": true,
+  "retiredCharlottenburgStockProxies": 61,
+  "retiredCharlottenburgStockProxyKinds": {
+    "house_1w03.p3d": 26,
+    "houseblock_2f1.p3d": 10,
+    "houseblock_3f1.p3d": 22,
+    "t_betulapendula_2f.p3d": 1,
+    "workshop3.p3d": 2
+  },
+  "roadFootprintClearanceHoldByKind": {
+    "carriageway": 4,
+    "sidewalk": 25
+  },
+  "sidewalkCarryForwardProofSha256": "401e83e2c724b3a5130c78ab64164431f7cc34080f6f80b3033c068da3deb8a3",
+  "sidewalkPatchNotYetApplied": true,
+  "sourceWrpSha256": "f29a4ba532e7a98c87fb51dff5064f676865cf64daf1dc924f0bb2efe3a33758",
+  "verifiedWorldSha256": "08fef0341dade1ff756c6fd4ecb4f09dc06ca83a89f60d411dec4ce605bc70f7",
+  "worldCustomModelPaths": 11072,
+  "worldModelsSha256": "fab72c310ff448c481c82142e7bb63aef5234515f1bf015ec8b7543fe997d7eb"
+}
