@@ -4,6 +4,7 @@ use dayzmake_core::pbo::{TolerantRead, PBO};
 use roxmltree::{Document, Node};
 use serde::Deserialize;
 use serde_json::json;
+use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
     fs::{self, File},
@@ -25,14 +26,36 @@ struct Inputs {
     terrain_pbo: PathBuf,
     source_wrp: PathBuf,
     stock_mission: PathBuf,
-    model_pbos: Vec<ModelArchive>,
+    model_pbos: Vec<PinnedFile>,
+    #[serde(default)]
+    model_indexes: Vec<PinnedFile>,
     probes: Vec<Probe>,
 }
 
 #[derive(Deserialize)]
-struct ModelArchive {
+struct PinnedFile {
     path: PathBuf,
     sha256: String,
+}
+
+#[derive(Deserialize)]
+struct ModelIndex {
+    format: String,
+    tiles: Vec<ModelTile>,
+}
+
+#[derive(Deserialize)]
+struct ModelTile {
+    models: Vec<IndexedModel>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct IndexedModel {
+    city_gml_id: String,
+    class_name: String,
+    path: String,
+    odol_sha256: String,
 }
 
 #[derive(Deserialize)]
@@ -45,6 +68,7 @@ struct Probe {
 struct Surveyed {
     id: String,
     class: String,
+    model_sha256: Option<String>,
     origin: [f64; 3],
     slots: Vec<[f64; 3]>,
 }
@@ -239,6 +263,61 @@ fn entry_data(entry: &dayzmake_core::pbo::SelectedEntry) -> Result<&[u8]> {
     entry.data().map_err(|e| anyhow!("{}: {e}", entry.name()))
 }
 
+fn indexed_models(indexes: &[PinnedFile], base: &Path) -> Result<BTreeMap<String, IndexedModel>> {
+    let mut models = BTreeMap::new();
+    for index in indexes {
+        let path = base.join(&index.path);
+        ensure!(
+            fs::metadata(&path)?.len() <= XML_LIMIT,
+            "City model index exceeds the bounded input size"
+        );
+        let bytes = fs::read(&path)?;
+        ensure!(
+            format!("{:x}", Sha256::digest(&bytes)) == index.sha256,
+            "City model index SHA-256 differs: {}",
+            path.display()
+        );
+        let records: ModelIndex = serde_json::from_slice(&bytes)?;
+        ensure!(
+            records.format == "berlin-city-model-index-1" && !records.tiles.is_empty(),
+            "Invalid city model index: {}",
+            path.display()
+        );
+        for model in records.tiles.into_iter().flat_map(|tile| tile.models) {
+            let key = canonical(&model.path);
+            ensure!(
+                model.path == key && models.insert(key, model).is_none(),
+                "Repeated or noncanonical model path in city model indexes"
+            );
+        }
+    }
+    Ok(models)
+}
+
+fn recorded_model_sha(
+    building: &loot::ProposedBuilding,
+    key: &str,
+    indexed: Option<&BTreeMap<String, IndexedModel>>,
+) -> Result<Option<String>> {
+    if let Some(indexed) = indexed {
+        let row = indexed
+            .get(key)
+            .with_context(|| format!("No checked city model record for {}", building.id))?;
+        ensure!(
+            row.city_gml_id == building.id && row.class_name == format!("Land_{}", building.name),
+            "Checked city model does not match the placement for {}",
+            building.id
+        );
+        return Ok(Some(row.odol_sha256.clone()));
+    }
+    ensure!(
+        building.name == format!("berlin_{}", building.id.to_ascii_lowercase()),
+        "Disambiguated city model requires a checked city model index: {}",
+        building.id
+    );
+    Ok(None)
+}
+
 fn surveyed_inputs(
     inputs: &Inputs,
     base: &Path,
@@ -246,6 +325,7 @@ fn surveyed_inputs(
 ) -> Result<BTreeMap<String, Surveyed>> {
     let mut surveys = BTreeMap::new();
     let mut building_ids = BTreeSet::new();
+    let indexed = indexed_models(&inputs.model_indexes, base)?;
     for probe in &inputs.probes {
         let placements = base.join(&probe.placements);
         ensure!(
@@ -265,13 +345,11 @@ fn surveyed_inputs(
             .filter(|b| !b.interior.slots.is_empty())
         {
             let key = canonical(&b.model);
-            let name = format!("berlin_{}", b.id.to_ascii_lowercase());
             ensure!(
                 loot::valid_key(&b.id)
-                    && b.name == name
-                    && loot::valid_key(&name)
+                    && loot::valid_key(&b.name)
                     && key.starts_with("riffy/berlinfull/models/city/")
-                    && key.rsplit('/').next() == Some(format!("{name}.p3d").as_str())
+                    && key.rsplit('/').next() == Some(format!("{}.p3d", b.name).as_str())
                     && bounded_position(b.position.map(|f| f as f32))
                     && b.interior.slots.len() <= 128,
                 "Invalid native building placement {}",
@@ -282,9 +360,15 @@ fn surveyed_inputs(
                 "Repeated surveyed building {}",
                 b.id
             );
+            let model_sha256 = recorded_model_sha(
+                &b,
+                &key,
+                (!inputs.model_indexes.is_empty()).then_some(&indexed),
+            )?;
             let survey = Surveyed {
                 id: b.id,
-                class: format!("Land_{name}"),
+                class: format!("Land_{}", b.name),
+                model_sha256,
                 origin: b.position,
                 slots: b.interior.slots.into_iter().map(|s| s.position).collect(),
             };
@@ -324,9 +408,17 @@ fn model_centers(
         let key = |entry: &str| format!("{}/{}", prefix.trim_end_matches('/'), canonical(entry));
         let extracted = package_entries(&path, |entry| surveys.contains_key(&key(entry)))?;
         for model in extracted.entries() {
-            let bounds = world::model_bounds(entry_data(model)?)?;
+            let model_key = key(model.name());
+            let bytes = entry_data(model)?;
+            if let Some(expected) = &surveys[&model_key].model_sha256 {
+                ensure!(
+                    format!("{:x}", Sha256::digest(bytes)) == *expected,
+                    "ODOL checksum differs from the checked city model index: {model_key}"
+                );
+            }
+            let bounds = world::model_bounds(bytes)?;
             ensure!(
-                models.insert(key(model.name()), bounds.center).is_none(),
+                models.insert(model_key, bounds.center).is_none(),
                 "Duplicate native model across PBOs"
             );
         }
@@ -402,7 +494,8 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
         input.version == 1
             && (1..=MAX_GROUPS).contains(&input.group_limit)
             && input.probes.len() <= MAX_PROBES
-            && input.model_pbos.len() <= MAX_PROBES,
+            && input.model_pbos.len() <= MAX_PROBES
+            && input.model_indexes.len() <= MAX_PROBES,
         "Expected a bounded Berlin CE plan"
     );
     ensure!(
@@ -512,19 +605,24 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
         .into_iter()
         .map(|name| Ok((name, sha(&scratch.join(name))?)))
         .collect::<Result<BTreeMap<_, _>>>()?;
-        write_json(
-            &scratch.join("ce-plan.json"),
-            &json!({
-                "version": 1, "terrainSha256": terrain_sha, "verifiedNativeObjectCount": baked_count,
-                "inputSha256": sha(plan)?, "stockCandidates": stock_candidates,
-                "stockGeometryMatches": matched_stock, "stockWithoutExactPlacement": stock_candidates - matched_stock,
-                "surveyedCandidates": survey_candidates, "eligibleGroups": eligible,
-                "groupLimit":input.group_limit, "selectedGroups": selected.len(),
-                "selectedSurveyedGroups": surveyed, "selectedSurveyedSlots": slots,
-                "modelPboSha256": input.model_pbos.iter().map(|p| &p.sha256).collect::<Vec<_>>(),
-                "files": files,
-            }),
-        )?;
+        let mut receipt = json!({
+            "version": 1, "terrainSha256": terrain_sha, "verifiedNativeObjectCount": baked_count,
+            "inputSha256": sha(plan)?, "stockCandidates": stock_candidates,
+            "stockGeometryMatches": matched_stock, "stockWithoutExactPlacement": stock_candidates - matched_stock,
+            "surveyedCandidates": survey_candidates, "eligibleGroups": eligible,
+            "groupLimit":input.group_limit, "selectedGroups": selected.len(),
+            "selectedSurveyedGroups": surveyed, "selectedSurveyedSlots": slots,
+            "modelPboSha256": input.model_pbos.iter().map(|p| &p.sha256).collect::<Vec<_>>(),
+            "files": files,
+        });
+        if !input.model_indexes.is_empty() {
+            receipt["modelIndexSha256"] = json!(input
+                .model_indexes
+                .iter()
+                .map(|p| &p.sha256)
+                .collect::<Vec<_>>());
+        }
+        write_json(&scratch.join("ce-plan.json"), &receipt)?;
         ensure!(
             !out.exists() && !out.is_symlink(),
             "Target directory appeared during export"
@@ -551,10 +649,119 @@ mod tests {
             surveyed: surveyed.then(|| Surveyed {
                 id: class.into(),
                 class: class.into(),
+                model_sha256: None,
                 origin: [x.into(), 30., z.into()],
                 slots: vec![[x.into(), 30.1, z.into()]],
             }),
         }
+    }
+
+    #[test]
+    fn disambiguated_city_names_require_the_exact_index_record() {
+        for (id, tile, stem) in [
+            (
+                "DEBE00YYWk0000Bb",
+                "lod2_389_5818",
+                "berlin_debe00yywk0000bb_b17a94967fc50946",
+            ),
+            (
+                "DEBE06YYD00003kS",
+                "lod2_372_5806",
+                "berlin_debe06yyd00003ks_e12dda3d8fa30d9b",
+            ),
+            (
+                "DEBE06YYD00007bc",
+                "lod2_372_5808",
+                "berlin_debe06yyd00007bc_2e31328e0ef38b55",
+            ),
+        ] {
+            let path = format!("riffy/berlinfull/models/city/{tile}/{stem}.p3d");
+            let mut building = loot::ProposedBuilding {
+                id: id.into(),
+                name: stem.into(),
+                model: path.clone(),
+                position: [1., 30., 2.],
+                interior: loot::ProposedInterior { slots: Vec::new() },
+            };
+            let mut index = BTreeMap::from([(
+                path.clone(),
+                IndexedModel {
+                    city_gml_id: id.into(),
+                    class_name: format!("Land_{stem}"),
+                    path: path.clone(),
+                    odol_sha256: "a".repeat(64),
+                },
+            )]);
+            assert!(recorded_model_sha(&building, &path, None).is_err());
+            assert_eq!(
+                recorded_model_sha(&building, &path, Some(&index)).unwrap(),
+                Some("a".repeat(64))
+            );
+            assert!(recorded_model_sha(
+                &building,
+                "riffy/berlinfull/models/city/wrong.p3d",
+                Some(&index)
+            )
+            .is_err());
+
+            index.get_mut(&path).unwrap().city_gml_id = id.to_ascii_uppercase();
+            assert!(recorded_model_sha(&building, &path, Some(&index)).is_err());
+            index.get_mut(&path).unwrap().city_gml_id = id.into();
+            index
+                .get_mut(&path)
+                .unwrap()
+                .class_name
+                .push_str("_changed");
+            assert!(recorded_model_sha(&building, &path, Some(&index)).is_err());
+
+            building.name = format!("berlin_{}", id.to_ascii_lowercase());
+            assert_eq!(recorded_model_sha(&building, &path, None).unwrap(), None);
+        }
+    }
+
+    #[test]
+    #[ignore = "requires the signed city shards and their placement records"]
+    fn signed_disambiguated_models_match_their_approved_index() -> Result<()> {
+        let plan = PathBuf::from(std::env::var("RIFFY_CE_FIXTURE_INPUT")?);
+        let base = plan.parent().context("Fixture plan has no parent")?;
+        let inputs: Inputs = read_json(&plan)?;
+        let indexed = indexed_models(&inputs.model_indexes, base)?;
+        let mut surveys = BTreeMap::new();
+        for proof in &inputs.probes {
+            let proposed: loot::ProposedLoot = read_json(&base.join(&proof.placements))?;
+            for building in proposed.buildings {
+                if building.interior.slots.is_empty()
+                    || building.name == format!("berlin_{}", building.id.to_ascii_lowercase())
+                {
+                    continue;
+                }
+                let key = canonical(&building.model);
+                let model_sha256 = recorded_model_sha(&building, &key, Some(&indexed))?;
+                surveys.insert(
+                    key,
+                    Surveyed {
+                        id: building.id,
+                        class: format!("Land_{}", building.name),
+                        model_sha256,
+                        origin: building.position,
+                        slots: building
+                            .interior
+                            .slots
+                            .into_iter()
+                            .map(|slot| slot.position)
+                            .collect(),
+                    },
+                );
+            }
+        }
+        assert_eq!(surveys.len(), 3);
+        assert_eq!(model_centers(&inputs, base, &surveys)?.len(), 3);
+
+        let altered = surveys.values_mut().next().unwrap();
+        altered.model_sha256 = Some("0".repeat(64));
+        let error = model_centers(&inputs, base, &surveys).unwrap_err();
+        assert!(error.to_string().contains("ODOL checksum differs"));
+        Ok(())
     }
 
     #[test]
