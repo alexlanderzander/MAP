@@ -114,3 +114,7 @@ python3 tools/dayz_terrain/dayz_assets/full_floor_audit/roof_evidence/probe_succ
   /data/CityBuildings /data/LoD2 /data/berlinfull.wrp /data/berlin-391-419-sweep \
   /data/bin/berlin-city-mlod /data/new-collision-pilot
 ```
+
+Mit `--after-proof /data/new-collision-pilot/collision-budget-sample-proof.json` prüfte derselbe Lauf die übrigen 35 Objekte mit 161 bis 180 anfänglichen Kollisionskörpern. Weitere 28 Erdgeschosse bestanden bis zum editierbaren P3D. Über beide Läufe sind damit 41 von 56 Modellen bestätigt. Sie haben 106 bis 150 Kollisionskörper und ihre Deckenkollisionen bleiben innerhalb der belegten Dachfläche. Zehn Fälle bleiben wegen lichter Höhe zurückgestellt, vier wegen Bodenneigung. Der letzte Fall, `DEBE01AL1Jn0000B`, benötigt mit den exakt belegten Dachflächen 190 Kollisionskörper und bleibt oberhalb der Obergrenze von 160.
+
+Die 41 Gebäude-IDs sind von den 715 zuvor exportierten IDs dieser 29 Kacheln getrennt. Zusammen sind das 756 weitere geprüfte Ersatzmodelle. Die ergänzte Abdeckung für die ersten 419 Kacheln liegt damit bei 170.661 von 193.566 geeigneten Grundrissen (88,17 Prozent). 3.549 Erdgeschosse fehlen bis zur 90-Prozent-Marke im Ausschnitt. Die restlichen 169 Fälle mit mehr als 180 anfänglichen Kollisionskörpern liegen außerhalb beider Läufe. [Abschlussbeleg mit allen 41 Gebäude-IDs](roof_evidence/collision-391-419-near-cap-complete-proof.json)
