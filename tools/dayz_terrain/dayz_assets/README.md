@@ -135,3 +135,9 @@ python3 tools/dayz_terrain/dayz_assets/add_upper_floors.py \
 Die drei ausgewählten Potsdamer Gebäude bestehen diese Geometrieprüfungen und ergeben zehn Lootpunkt-Kandidaten im Obergeschoss. Das neue `geometry.json` enthält die Deckenöffnung, sichtbare Stufen, eine durchgehende geneigte Roadway, konvexe Kollisionskörper und Absturzsicherungen am Treppenloch. Die Platzierungsdatei übernimmt die ursprünglichen amtlichen Anker. Sie ergänzt die Obergeschoss-Punkte und entfernt Erdgeschoss-Punkte, die jetzt im Treppenbereich liegen.
 
 `upper-floor-review.json` hält die Prüfsummen beider Eingabe- und Ausgabedateien fest. Ausgewählte Gebäude ohne sichere Treppe, Dachhöhe oder erreichbaren Lootpunkt behalten ihre ursprüngliche Geometrie und erhalten einen Grund im Bericht. Die Ausgaben bilden einen separaten Kandidaten für den Blender- und DayZ-Export. Kollisionsprüfung, Begehung und KI-Zugang stehen für diese Obergeschosse im nativen Windows-Client aus.
+
+### Übergänge und Überschneidungen prüfen
+
+`report_city_overlaps.py --batch <Geometriebatch> --districts <ALKIS-Grenzen> --out <neuer Ordner>` prüft Geometrie, Platzierungen und Tile-Digests und zählt überlappende Gebäudeflächen mit gemeinsamer Höhe. Ein SQLite-Index hält den Speicherbedarf auf der Größe einer Kachel. Das komprimierte Paarprotokoll nennt die offiziellen IDs, die Bezirke und das Maß der Überschneidung. Zum Prüfen bleiben Innenhöfe als Löcher erhalten. Eine Berührung von Fassaden oder übereinander liegende Höhenintervalle ohne gemeinsamen Innenbereich zählt nicht.
+
+Im Potsdamer Dreikachel-Ausschnitt ergaben sich bei 2.615 Gebäudehüllen 2.116 Kandidatenpaare, darunter sieben mit fast gleichem Grundriss. Der Bericht misst die Grundfläche und den Höhenbereich. Ob sich die tatsächlichen Kollisionsflächen im Spiel schneiden, wird separat geprüft.

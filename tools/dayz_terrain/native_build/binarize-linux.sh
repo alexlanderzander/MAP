@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s nullglob
 
+group=false
 if [[ $# == 1 ]]; then
     build=$(realpath -- "$1")
     asset=berlinfull.wrp
@@ -22,8 +24,16 @@ elif [[ $# == 4 && $1 == --city-model && $3 =~ ^lod2_[0-9]{3}_[0-9]{4}$ && $4 =~
     exe_input="P:\\riffy\\berlinfull\\models\\city\\$3"
     source_magic=MLOD
     output_magic=ODOL
+elif [[ $# == 3 && $1 == --city-group && $3 =~ ^lod2_[0-9]{3}_[0-9]{4}$ ]]; then
+    build=$(realpath -- "$2")
+    asset='*.p3d'
+    source_folder=riffy/berlinfull/models/city/$3
+    exe_input="P:\\riffy\\berlinfull\\models\\city\\$3"
+    source_magic=MLOD
+    output_magic=ODOL
+    group=true
 else
-    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n' "$0" "$0" "$0" >&2
+    printf 'Usage: %s STAGED_BERLIN_BUILD\n       %s --bridge STAGED_BERLIN_BUILD MODEL.p3d\n       %s --city-model STAGED_BERLIN_BUILD lod2_EEE_NNNN MODEL.p3d\n       %s --city-group STAGED_BERLIN_BUILD lod2_EEE_NNNN\n' "$0" "$0" "$0" "$0" >&2
     exit 2
 fi
 
@@ -34,20 +44,39 @@ proton="$common/Proton - Experimental/proton"
 runtime="$common/SteamLinuxRuntime_4/run"
 project="$build/project"
 prefix="$build/compat/pfx"
-source_asset="$project/$source_folder/$asset"
-output="$build/output/$asset"
 launcher=("$runtime" -- "$proton")
 if [[ ${RIFFY_PROTON_HOST:-0} == 1 ]]; then
     launcher=("$proton")
 fi
 
-if [[ ! -x "${launcher[0]}" || ! -x "$proton" || ! -s "$prefix/system.reg" ||
-      ! -s "$source_asset" || -e "$output" || ! -s "$build/inputs.sha256" ]]; then
+if [[ ! -x "${launcher[0]}" || ! -x "$proton" || ! -s "$prefix/system.reg" || ! -s "$build/inputs.sha256" ]]; then
     printf 'Expected a staged Berlin build, a prepared Proton prefix and a new output file.\n' >&2
     exit 2
 fi
-[[ $(head -c 4 -- "$source_asset") == "$source_magic" ]]
+if $group; then
+    sources=("$project/$source_folder/"*.p3d)
+else
+    sources=("$project/$source_folder/$asset")
+fi
+[[ ${#sources[@]} -gt 0 ]] || { printf 'The model group is empty.\n' >&2; exit 2; }
 sha256sum --strict --quiet --check "$build/inputs.sha256"
+outputs=()
+for source_asset in "${sources[@]}"; do
+    name=${source_asset##*/}
+    output="$build/output/$name"
+    if [[ ! -s "$source_asset" || -e "$output" || -L "$output" ||
+          $(head -c 4 -- "$source_asset") != "$source_magic" ]]; then
+        printf 'Expected a fresh output and valid source for %s.\n' "$name" >&2
+        exit 2
+    fi
+    if $group &&
+       { [[ ! "$name" =~ ^[a-z0-9_]+\.p3d$ ]] || ! rg --fixed-strings --line-regexp --quiet \
+            -- "$(sha256sum -- "$source_asset")" "$build/inputs.sha256"; }; then
+        printf 'Model group has an unpinned or noncanonical input %s.\n' "$name" >&2
+        exit 2
+    fi
+    outputs+=("$output")
+done
 ln -sfn -- "$build" "$prefix/dosdevices/z:"
 ln -sfn -- "$project" "$prefix/dosdevices/p:"
 
@@ -67,11 +96,13 @@ if [[ ${RIFFY_PROTON_HOST:-0} == 1 ]]; then
         WINEPREFIX="$prefix" "$wineserver" -k
     fi
 fi
-if [[ ! -s "$output" || $(head -c 4 -- "$output") != "$output_magic" ]]; then
-    printf 'Binarize did not produce %s. See %s/binarize-direct.log.\n' "$output_magic" "$build" >&2
-    exit 1
-fi
-sha256sum -- "$output" | tee "$build/output.sha256"
+for output in "${outputs[@]}"; do
+    if [[ ! -s "$output" || $(head -c 4 -- "$output") != "$output_magic" ]]; then
+        printf 'Binarize did not produce %s for %s. See %s/binarize-direct.log.\n' "$output_magic" "${output##*/}" "$build" >&2
+        exit 1
+    fi
+done
+sha256sum -- "${outputs[@]}" | tee "$build/output.sha256"
 if (( status != 0 )); then
     printf 'Binarize returned %s. Verify the complete %s before using it.\n' "$status" "$output_magic" >&2
     exit "$status"

@@ -132,6 +132,10 @@ Die Achsmessung verwendet beide Richtungen zwischen amtlicher und modellierter L
 
 Mit installierten Straßenstücken ergab der Offline-Fit 16 native Modelle für 288,086 m der Köthener Straße und acht für 162,877 m der Bernburger Straße. Der Abstand an den modellinternen 3D-Fugen war kleiner als 0,001 mm. An den Streckenenden blieben 1,728 m beziehungsweise 0,378 m offen. Die bidirektionale Abschätzung der maximalen Achsabweichung liegt bei 1,81 m beziehungsweise 0,43 m. Diese beiden Abschnitte brauchen angepasste Übergänge und erneut vermessene native Roadway-Punkte.
 
+Die Rust-Option `road-plan FIT.json STOCK_MODEL_ROOT NEW_ROAD_PLACEMENTS.tsv` prüft die in der Passprobe verwendeten installierten P3D-Dateien gegen ihre Prüfsummen. Die Tabelle kann unter `placements` im WRP-Plan eingetragen werden. Die Neigung und Querneigung bleiben mit dem Modellmittelpunkt in der WRP-Transformation erhalten. Der Modellwurzelordner muss die klein geschriebenen virtuellen Pfade aus der Passprobe auflösen.
+
+Der Einbau der 24 Teile in einer separaten WRP-Quelle erhielt alle 288.498 vorherigen Platzierungen und das Terrain bytegenau. Zehn Platzierungen benutzen stock P3D-Dateinamen mit Leerzeichen. Der anschließende Rücklesetest lag an den Fahrbahnanschlüssen maximal 0,001103 m neben den berechneten Modellpositionen. Die oben angegebenen Abweichungen zur amtlichen Straßenachse und die offenen Streckenenden bleiben bei dieser Messung bestehen.
+
 ## Vermessene Straßenreferenzen für Hauseingänge
 
 `export_detailnetz_entrances.py` prüft die Quell-Prüfsumme, Anzahl und Projektion aller Detailnetz-Seiten. Für einen Gebäudebatch übernimmt es zusammenhängende amtliche Linien der Normalebene im Kachelbereich und dessen Randzone. Die Koordinaten bleiben in der Originalgenauigkeit. Das exportierte GeoJSON hält die Quell-Prüfsummen und Gründe für die Auswahl fest. Die Achsen helfen bei der Wahl einer günstigen Fassade. Ob man den Eingang im Spiel erreicht, wird am fertigen Modell und Gelände geprüft.
