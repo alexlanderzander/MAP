@@ -78,6 +78,8 @@ python "$BUILD/stage_avus_world_base.py" --avus "$EDITABLE_CANDIDATE" \
   --output "$COMBINED_BASE"
 ```
 
+Für die geprüften Wannsee-Gehwege ergänze `--sidewalk "$SIDEWALK_BUILD"` und `--sidewalk-world "$SIDEWALK_EDITABLE_WRP"`. Der Helfer übernimmt die 21 nativen Gehwege nur bei unveränderten Platzierungen und Geländedaten, passend zum Prüfbeleg der Binarisierung. Auch spätere Kartenfassungen mit zusätzlichen Gebäuden können dieselben Modelle verwenden, wenn diese Prüfung besteht.
+
 ## Reproduktion
 
 Der Prüfbeleg enthält die benötigten WFS-Merkmale und SHA-256-Prüfsummen der vollständigen Antworten. `$SURVEY_DIR` enthält die örtlichen Straßen-, Gehweg-, Radweg- und Widerlagermerkmale. `$DETAILNETZ` enthält die beiden A115-Achsen und die drei Teile der Hüttenweg-Achse. `$STRUCTURES` enthält die ALKIS-Brückenfläche. Für dieselben Ergebnisse verwende die Gelände- und Rasterdateien aus dem Beleg. Die Erzeugung schreibt ihre Dateien in ein neues Verzeichnis.

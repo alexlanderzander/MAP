@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from assemble_staged_city_world import copy_tree
-from city_shards import ODOL, check_magic, digest
+from city_shards import ODOL, check_magic, digest, read_compiler_receipt
 from package_catalog import ROOT, BuildError, model_reference, read_json, require_new, write_json
 from stage_avus_native import checked_world
 from verify_city_wrp import objects, prefix_end
@@ -18,27 +18,70 @@ from verify_city_wrp import objects, prefix_end
 def retained_placements(source, candidate, placements):
     expected = {row["wrpId"]: model for model, row in placements.items()}
     if len(expected) != len(placements):
-        raise BuildError("Duplicate AVUS source placement ID")
+        raise BuildError("Duplicate source placement ID")
     with (source.open("rb") as source_file, candidate.open("rb") as candidate_file,
           mmap(source_file.fileno(), 0, access=ACCESS_READ) as base,
           mmap(candidate_file.fileno(), 0, access=ACCESS_READ) as final,
           memoryview(base) as before, memoryview(final) as after):
         start = prefix_end(base)
         if prefix_end(final) != start or before[:start] != after[:start]:
-            raise BuildError("Candidate terrain and material bytes differ from the verified AVUS world")
+            raise BuildError("Candidate terrain and material bytes differ from the verified source world")
         def find(data):
             found = {}
             for identifier, model, _, raw in objects(data, start):
                 if identifier in expected:
                     if identifier in found or expected[identifier] != model:
-                        raise BuildError(f"Changed or repeated AVUS placement {identifier}")
+                        raise BuildError(f"Changed or repeated source placement {identifier}")
                     found[identifier] = bytes(raw)
                 elif model in placements:
-                    raise BuildError(f"Unverified reference to native AVUS model {model}")
+                    raise BuildError(f"Unverified reference to native model {model}")
             return found
         original, restaged = find(base), find(final)
     if original.keys() != expected.keys() or original != restaged:
-        raise BuildError("Candidate did not keep every AVUS source placement byte for byte")
+        raise BuildError("Candidate did not keep every source placement byte for byte")
+
+
+def stage_sidewalks(args, compiler, terrain):
+    root = args.sidewalk.resolve(strict=True)
+    source = read_json(root / "source-verified/proof.json")
+    source_wrp = args.sidewalk_world
+    native_path = root / "native-proof.json"
+    native = read_json(native_path)
+    build = root / "compile-input"
+    compiler_receipt = read_compiler_receipt(build, shared=True)
+    manifest = build / "src/manifest.json"
+    authored = {row["model"]: row for row in read_json(manifest)["tiles"]}
+    models = {row["model"]: row for row in native["models"]}
+    if (source["format"] != "berlin-sidewalk-footprint-source-repair-1"
+            or native["format"] != "berlin-street-native-odol-1"
+            or native["status"] != "verified_exact_native_road_models"
+            or source["editableWrpSha256"] != digest(source_wrp)
+            or native["sourceManifestSha256"] != digest(manifest)
+            or native["compilerInputsSha256"] != compiler_receipt.input_sha
+            or native["compilerOutputsSha256"] != compiler_receipt.output_sha
+            or authored.keys() != source["roads"].keys() or models.keys() != authored.keys()):
+        raise BuildError("Native sidewalks do not match the reviewed building footprint repair")
+    retained_placements(source_wrp, args.candidate, source["roads"])
+    for path, model in models.items():
+        if (model_reference(path) != path or not path.startswith(ROOT + "/models/streets/berlin_road_sidewalk_")
+                or authored[path]["sha256"] != model["mlodSha256"]
+                or authored[path]["sourceMeshSha256"] != source["meshSha256"]):
+            raise BuildError(f"Native sidewalk does not preserve the approved source: {path}")
+        relative = Path(path)
+        compiled = build / "output" / relative.name
+        check_magic(compiled, ODOL)
+        if compiler_receipt.outputs.get(compiled) != model["odolSha256"]:
+            raise BuildError(f"Changed verified native sidewalk: {path}")
+        destination = compiler / "project" / relative
+        packaged = terrain / relative.relative_to(ROOT)
+        if (destination.resolve() != destination or packaged.resolve() != packaged
+                or digest(destination) != digest(packaged)):
+            raise BuildError(f"Stale or linked base sidewalk: {path}")
+        for target in (destination, packaged):
+            copyfile(compiled, target)
+            if digest(target) != model["odolSha256"]:
+                raise BuildError(f"Native sidewalk changed during staging: {target}")
+    return {"replacedSidewalkModels": len(models), "nativeSidewalkProofSha256": digest(native_path)}
 
 
 def stage(args):
@@ -82,6 +125,7 @@ def stage(args):
                 copyfile(source, target)
                 if digest(target) != row["odolSha256"]:
                     raise BuildError(f"Native asset changed during staging: {target}")
+        sidewalks = stage_sidewalks(args, compiler, terrain) if args.sidewalk else {}
         write_json(stage / "proof.json", {
             "format": "berlin-world-avus-native-asset-base-1",
             "editableWrpSha256": digest(args.candidate),
@@ -89,6 +133,7 @@ def stage(args):
             "nativeAssetProofSha256": digest(receipt),
             "preservedAvusPlacements": len(placements),
             "nativeRoadModels": len(native["roads"]), "nativeBridgeModels": len(native["bridges"]),
+            **sidewalks,
         })
         require_new(result)
         stage.rename(result)
@@ -98,7 +143,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("avus", "candidate", "native", "compiler", "terrain", "output"):
         parser.add_argument("--" + field, type=Path, required=True)
+    parser.add_argument("--sidewalk", type=Path)
+    parser.add_argument("--sidewalk-world", type=Path)
     args = parser.parse_args()
+    if (args.sidewalk is None) != (args.sidewalk_world is None):
+        parser.error("--sidewalk and --sidewalk-world are required together")
     try:
         stage(args)
     except (BuildError, KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:

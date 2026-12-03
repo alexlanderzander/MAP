@@ -1,0 +1,13 @@
+{
+  "avusEditableWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+  "editableWrpSha256": "f29a4ba532e7a98c87fb51dff5064f676865cf64daf1dc924f0bb2efe3a33758",
+  "format": "berlin-world-avus-native-asset-base-1",
+  "nativeAssetProofSha256": "0b5f5de3ff9764bf459b74191c9651916766d6c5fbec6627515faf6ff0f71a2a",
+  "nativeBridgeModels": 2,
+  "nativeRoadModels": 368,
+  "nativeSidewalkProofSha256": "01d25a3c038f4dd634fc193943f12347fe119af66afc7013391cd150aecffa47",
+  "preservedAvusPlacements": 370,
+  "replacedSidewalkModels": 21,
+  "scope": "native geometry asset base staged at exact virtual paths; full world compilation and engine validation pending",
+  "sidewalkRoadwayFaces": 7978
+}
