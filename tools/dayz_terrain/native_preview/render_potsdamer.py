@@ -79,6 +79,22 @@ def add_camera(scene, name, view):
     return camera
 
 
+def add_karlsbad_camera(scene, origin):
+    measurements = Path(__file__).resolve().parents[1] / "native_roads/proofs/potsdamer-am-karlsbad-passages.json"
+    with measurements.open(encoding="utf-8") as source:
+        start, end = [Vector(point) - Vector(origin) for point in json.load(source)["axisUtm"]]
+    direction = (end - start).normalized()
+
+    def viewpoint(station, elevation):
+        easting, northing = start + station * direction
+        return easting, northing, elevation
+
+    camera = add_camera(scene, "Am-Karlsbad-Durchfahrt", (viewpoint(3, 36.4), viewpoint(75, 36.8), 32))
+    camera.data.type = "PERSP"
+    camera.data.lens = 24
+    return camera
+
+
 def populate(scene, data):
     collection = scene.collection
     if "nativeCityGeometrySha256" in data:
@@ -138,7 +154,7 @@ def main():
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--samples", type=int, default=5)
-    parser.add_argument("--view", choices=("all", "bridge", "district"), default="all")
+    parser.add_argument("--view", choices=("all", "bridge", "district", "karlsbad"), default="all")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     with args.input.open(encoding="utf-8") as source:
         data = json.load(source)
@@ -151,7 +167,9 @@ def main():
         "district": add_camera(scene, "Potsdamer-Viertel", ((-335, -360, 565), (94, 8, 39), 605)),
         "bridge": add_camera(scene, "Potsdamer-Bruecke", ((80, -24, 134), (0, 0, 35.5), 92)),
     }
-    scene.camera = cameras["district"]
+    if args.view == "karlsbad":
+        cameras["karlsbad"] = add_karlsbad_camera(scene, data["origin"])
+    scene.camera = cameras.get("karlsbad", cameras["district"])
     for screen in bpy.data.screens:
         for area in screen.areas:
             if area.type == "VIEW_3D":
