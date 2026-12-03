@@ -1,0 +1,402 @@
+{
+  "allVerifiedAssetsReadBackFromCompilerAndTerrainTrees": true,
+  "assetBase": {
+    "addedFischerModels": {
+      "riffy/berlinfull/models/bridge/berlin_avus_fischerhuettenweg_bridge.p3d": "701bc2061b31e9ce802b9f45c74fa3a6c4907ba2791e30a7e715a9a794cd776c",
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_forest_path.p3d": "ad26cdf377fc36b16ecb223eb4c5b85a77993d97fd3cdc6f3d76b961a8810298",
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_grade_ties.p3d": "a7e66acf2c96c0fcd723ccb399413359dffe64385de185df537bbbbb610c324e",
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_rail_span.p3d": "3cf7912f85b14ea2a2e23b22227a3f790024d3f1ac2c3403733001216a42b264"
+    },
+    "avusEditableWrpSha256": "dfcba0d112276612efc1f58633bd85427cc0928f655e2815a53b17eb8df578b4",
+    "carriagewayBindings": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": {
+        "previousOdolSha256": "088372e1c1875d95021ff86669311a64e5936d9975f40983c52cd03a0a746193",
+        "rawRecordSha256": "56a68eb51b528443aa39756621fd3f2aa695e255814f4d823e13da2e7ddaca46",
+        "storedDayzXYZ": [
+          11088.0,
+          43.305999755859375,
+          13776.0
+        ],
+        "verifiedOdolSha256": "1cd922b9735c22b48affe27bc590145ab09f2a4cb5c0849b7018217bd758487f",
+        "verifiedRoadwayFaces": 235,
+        "wrpId": 33848296
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": {
+        "previousOdolSha256": "ccd803115dec565296651916b0e770cfd15dff5280ed14108f34ce2c5481baae",
+        "rawRecordSha256": "58d4b7ee9420ed2ba0b92b0f025424e94874d78f1682631e2b0bf64519ea128d",
+        "storedDayzXYZ": [
+          11184.0,
+          42.74800109863281,
+          13776.0
+        ],
+        "verifiedOdolSha256": "6caa0d2d4d3a985afb0a1510a1d560a20c573e0984726a4803cea7cc321d58d0",
+        "verifiedRoadwayFaces": 256,
+        "wrpId": 33848297
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": {
+        "previousOdolSha256": "89ce111cfc69a1fceb07663b018c39140455f2fec6933f67f0dcfeebb5afc34f",
+        "rawRecordSha256": "68c610271ee755ccd0d80f1f086ec9e2ea466081026f80a39647cc5d2a98f1cc",
+        "storedDayzXYZ": [
+          11088.0,
+          40.3849983215332,
+          13872.0
+        ],
+        "verifiedOdolSha256": "5a1fd4d9c261854bd9aa9e61acf8183aefaab9f8aecacd6fa6b5288b5ef8fcd6",
+        "verifiedRoadwayFaces": 156,
+        "wrpId": 33848324
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": {
+        "previousOdolSha256": "c2dccd7cd243abcbf25c16f74a118e8bad81cb7941a627a48ec6c45effe79203",
+        "rawRecordSha256": "853924ce0186e764d3c17e603289df7cb5443d402cf332728c908ed1b4eb8cca",
+        "storedDayzXYZ": [
+          11184.0,
+          39.987998962402344,
+          13968.0
+        ],
+        "verifiedOdolSha256": "01d3073802abb4eedca80729bf7f12d82633ba9cfe0d0d7cfc5ee14c0cfa423a",
+        "verifiedRoadwayFaces": 181,
+        "wrpId": 33848357
+      }
+    },
+    "carriagewayCompilerReadyProofSha256": "8defc1892c543f8c3b6ea52b4e08567039f4be74b1a5662adcf19504ef5fd8a6",
+    "carriagewayOverlayProofSha256": "fcc05b7da1fb330eef537df17531fa4de7482f56cc6b5cf25952ceaecc0cf0b2",
+    "compilerSeedInputCount": 3513,
+    "compilerSeedInputsSha256": "e8817cf3b63b9c7b1dd9235ff369237938d356790f34445b162d21b83e1ca31e",
+    "editableWrpSha256": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+    "fischerRebasedSourceAndSeedProofSha256": "87ce86375e2a0baf7e81e2411402b58ec1b28c2b06c76d694dca971772c34886",
+    "fischerVerifiedNativeAssetsProofSha256": "52d1b5bb8ba94c99ead08f30f408f55194edfea380704a546ee71f4b97aa52d5",
+    "format": "berlin-world-avus-native-asset-base-1",
+    "nativeAssetProofSha256": "0b5f5de3ff9764bf459b74191c9651916766d6c5fbec6627515faf6ff0f71a2a",
+    "nativeBridgeModels": 2,
+    "nativeCarriagewayProofSha256": "59ae05d099067551332bdf09176449a5a13311c34082f88f2bcce2173afd3418",
+    "nativeRoadModels": 368,
+    "nativeSidewalkProofSha256": "01d25a3c038f4dd634fc193943f12347fe119af66afc7013391cd150aecffa47",
+    "preservedAvusPlacements": 370,
+    "previousAssetBaseProofSha256": "700a0d05f9d952f871dfaec7b2f080581c58c06fe4e97510f4a0e2baf2e67728",
+    "previousCompilerInputsSha256": "19139a73a79df627a9cf2910dd83aaaeedfb09098eb75def7549f6a645540f0a",
+    "replacedCarriagewayModels": 4,
+    "replacedFischerRoadModels": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": "e35b8243e17a1afdba8fe68eb2170a9c5664ffaed759c73f732c8f1d3e727b23",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": "1e56c070d6772521a596783a898db269dfc551bd6e21ef6a00a3867cf46c0f1f",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": "c8bd1aa0932824828c4fea4cc91eeaa2d4be4f44bc95521dd3e63591d2a06a06",
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": "090695d902bc8ca5cf7ca19154ad1f8e339e76572e92c663320e7104ce223fa9",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": "55dfa1120d09a45b0cc291960f0e04405621d7c363d8159dc374cae853721060",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": "26331496941387445d58728d3ab654b6abb826618a4867ab4d7c52b633982a6d",
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": "434ec2a4e5423bc95556cb6cb7b6ce6c06f328ced190a9c022961fc9d433d1f3"
+    },
+    "replacedSidewalkModels": 21,
+    "scope": "charlottenburg-with-native-fischerhuettenweg",
+    "scopedTerrainEquivalenceSha256": "d8e70c2b251bc80d25d2b8dfb2eb860b8dec9903f61a9ae16c8bd3da07d8c1ba"
+  },
+  "assetBaseStage": "staging/berlin-fischerhuettenweg-compiler-stage.NWYrVi/charlottenburg-fischer-native-world-base",
+  "compilerGroups": {
+    "bridges": {
+      "compilerInputsSha256": "ea324fcf1bdc8e39288dc5816492455610b629c623a2d28989b47ef1c8a2668e",
+      "compilerOutputsSha256": "468c54dded19b16a9b53256b2ad10e275f2ea7efb922d896881cc8266de61d5e",
+      "protonExit": 0,
+      "windowsCompilerExit": 0
+    },
+    "roads": {
+      "compilerInputsSha256": "cd52bebcababb0e21533d11733a74cdcf2ed3793ec77d1bad109e6968a696198",
+      "compilerOutputsSha256": "bc4cc837d6db04e4636f0a0a7c457efc309475faeb3dbe12f494787fec23651a",
+      "protonExit": 0,
+      "windowsCompilerExit": 0
+    }
+  },
+  "compilerSeed": {
+    "assetBaseProofSha256": "bc62723771a8823728c6f0e45394bc975d84e4e28ba1ee25138894920475f1e3",
+    "compilerSeedInputCount": 3513,
+    "compilerSeedInputsSha256": "e8817cf3b63b9c7b1dd9235ff369237938d356790f34445b162d21b83e1ca31e",
+    "format": "berlin-relocated-verified-compiler-seed-1",
+    "previousCompilerInputsSha256": "19139a73a79df627a9cf2910dd83aaaeedfb09098eb75def7549f6a645540f0a"
+  },
+  "editableWorldPlacements": 299439,
+  "engineRun": false,
+  "format": "berlin-fischerhuettenweg-compiled-charlottenburg-native-assets-proof-1",
+  "modelAssetsPhysicsReadback": {
+    "bridges": {
+      "riffy/berlinfull/models/bridge/berlin_avus_fischerhuettenweg_bridge.p3d": {
+        "mlodSha256": "2681b1aec736fcdeab32cd05555bcd7e09874eab74d2352ed5eb1b82232466ae",
+        "model": "berlin_avus_fischerhuettenweg_bridge",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odolSha256": "701bc2061b31e9ce802b9f45c74fa3a6c4907ba2791e30a7e715a9a794cd776c",
+        "physicsLods": [
+          {
+            "collisionComponents": 771,
+            "faces": 3855,
+            "resolution": "Geometry"
+          },
+          {
+            "collisionComponents": 0,
+            "faces": 1053,
+            "resolution": "Roadway"
+          },
+          {
+            "collisionComponents": 771,
+            "faces": 3855,
+            "resolution": "View Geometry"
+          },
+          {
+            "collisionComponents": 771,
+            "faces": 3855,
+            "resolution": "Fire Geometry"
+          }
+        ],
+        "status": "verified",
+        "verification": "bridge_odol_exact_physics_v1"
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_forest_path.p3d": {
+        "mlodSha256": "13509b50bbda01deb26b772c7f6a17b9725b2d56a701cce465129c2e923c38ea",
+        "model": "berlin_fischerhuettenweg_forest_path",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odolSha256": "ad26cdf377fc36b16ecb223eb4c5b85a77993d97fd3cdc6f3d76b961a8810298",
+        "physicsLods": [
+          {
+            "collisionComponents": 670,
+            "faces": 3350,
+            "resolution": "Geometry"
+          },
+          {
+            "collisionComponents": 0,
+            "faces": 1227,
+            "resolution": "Roadway"
+          },
+          {
+            "collisionComponents": 670,
+            "faces": 3350,
+            "resolution": "View Geometry"
+          },
+          {
+            "collisionComponents": 670,
+            "faces": 3350,
+            "resolution": "Fire Geometry"
+          }
+        ],
+        "status": "verified",
+        "verification": "bridge_odol_exact_physics_v1"
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_grade_ties.p3d": {
+        "mlodSha256": "a9b0e55af23be43aafdc0689dbb730f8cdb28d954ca38f5f55419c8f96474bca",
+        "model": "berlin_fischerhuettenweg_grade_ties",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odolSha256": "a7e66acf2c96c0fcd723ccb399413359dffe64385de185df537bbbbb610c324e",
+        "physicsLods": [
+          {
+            "collisionComponents": 200,
+            "faces": 1000,
+            "resolution": "Geometry"
+          },
+          {
+            "collisionComponents": 0,
+            "faces": 200,
+            "resolution": "Roadway"
+          },
+          {
+            "collisionComponents": 200,
+            "faces": 1000,
+            "resolution": "View Geometry"
+          },
+          {
+            "collisionComponents": 200,
+            "faces": 1000,
+            "resolution": "Fire Geometry"
+          }
+        ],
+        "status": "verified",
+        "verification": "bridge_odol_exact_physics_v1"
+      },
+      "riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_rail_span.p3d": {
+        "mlodSha256": "a5955d551c11bff6b5f3490e082e4eeaaa746c36cc581c9b1267b7dbdb73f523",
+        "model": "berlin_fischerhuettenweg_rail_span",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odolSha256": "3cf7912f85b14ea2a2e23b22227a3f790024d3f1ac2c3403733001216a42b264",
+        "physicsLods": [
+          {
+            "collisionComponents": 6,
+            "faces": 30,
+            "resolution": "Geometry"
+          },
+          {
+            "collisionComponents": 0,
+            "faces": 56,
+            "resolution": "Roadway"
+          },
+          {
+            "collisionComponents": 6,
+            "faces": 30,
+            "resolution": "View Geometry"
+          },
+          {
+            "collisionComponents": 6,
+            "faces": 30,
+            "resolution": "Fire Geometry"
+          }
+        ],
+        "status": "verified",
+        "verification": "bridge_odol_exact_physics_v1"
+      }
+    },
+    "compilerInputProofSha256": "4290ec89ce4b4eb0ba34a34e204b293641b9a21a5f858cfdf3dd43f7b296c201",
+    "editableWrpSha256": "86feb26b24bd7c182c151f84e551e5b31ee81a0a460fb8db2e21f958e36622b7",
+    "format": "berlin-avus-native-asset-overlay-1",
+    "roads": {
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "e3859cac070df27b7f8fbe061f1993d88a4f1a7a37981e75fc2005e39acb2b8f",
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_carriageway_0176_0112",
+        "odolSha256": "e35b8243e17a1afdba8fe68eb2170a9c5664ffaed759c73f732c8f1d3e727b23",
+        "resolution0Faces": 108,
+        "roadwayFaces": 108
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "832508d7f52af65ed2719aaceab3dd6dceb7b6f62bcbaa5a766a103580ed5acb",
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_carriageway_0176_0113",
+        "odolSha256": "1e56c070d6772521a596783a898db269dfc551bd6e21ef6a00a3867cf46c0f1f",
+        "resolution0Faces": 6,
+        "roadwayFaces": 6
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "1048ef6dcbdcae726932d7d00c68532fb14926e0a6afff2bc10e785af75aebf3",
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_carriageway_0177_0112",
+        "odolSha256": "c8bd1aa0932824828c4fea4cc91eeaa2d4be4f44bc95521dd3e63591d2a06a06",
+        "resolution0Faces": 106,
+        "roadwayFaces": 106
+      },
+      "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          54.34299850463867,
+          17040.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "bfb0576084653083629a95c459ed149d62003fc946ddc6f808fd8fff2988110b",
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_carriageway_0177_0113",
+        "odolSha256": "090695d902bc8ca5cf7ca19154ad1f8e339e76572e92c663320e7104ce223fa9",
+        "resolution0Faces": 112,
+        "roadwayFaces": 112
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          55.10900115966797,
+          16944.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "c79deb7f1482bd4b5939c922b23ba25abd3a0162706842272913bdb0b81c10cb",
+        "model": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_sidewalk_0176_0112",
+        "odolSha256": "55dfa1120d09a45b0cc291960f0e04405621d7c363d8159dc374cae853721060",
+        "resolution0Faces": 11,
+        "roadwayFaces": 11
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": {
+        "dayzXYZ": [
+          10896.0,
+          51.01300048828125,
+          16944.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "c4adaa0947228c7ee43ebe6e72db1bd82ea83e93fee9f6e15856e4be28a75a05",
+        "model": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_sidewalk_0176_0113",
+        "odolSha256": "26331496941387445d58728d3ab654b6abb826618a4867ab4d7c52b633982a6d",
+        "resolution0Faces": 25,
+        "roadwayFaces": 25
+      },
+      "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": {
+        "dayzXYZ": [
+          10800.0,
+          51.91600036621094,
+          17040.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "de71dd1eebd7db270812a8f29ec90bac6f079a56c52efec9c3e05d580d2de482",
+        "model": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_sidewalk_0177_0112",
+        "odolSha256": "434ec2a4e5423bc95556cb6cb7b6ce6c06f328ced190a9c022961fc9d433d1f3",
+        "resolution0Faces": 38,
+        "roadwayFaces": 38
+      }
+    },
+    "roadwayFaces": 406
+  },
+  "nativeBridgeAndTieGeometryFaces": 8235,
+  "nativeBridgeAndTieRoadwayFaces": 2536,
+  "nativeOrdinaryRoadRoadwayFaces": 406,
+  "preservedCompilerInputHashes": 3502,
+  "retainedCorrectedSidewalkModels": 21,
+  "retainedCorrectedZehlendorfCarriagewayModels": 4,
+  "wholeWorldNativeCompilerRun": false
+}

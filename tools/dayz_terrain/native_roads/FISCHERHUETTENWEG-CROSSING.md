@@ -32,7 +32,7 @@ Die getrennte AVUS-Karte übernimmt die 36 Höhenänderungen am Fischerhüttenwe
 
 Sieben gewöhnliche Straßenmodelle wurden in `r0017-c0011` mit den nötigen Aussparungen neu erzeugt und verwenden ihre vorhandenen WRP-Positionen. Die Nachbarkanten schließen ohne gemessenen Höhenversatz an. Bei WRP-ID `33739551` wurde ausschließlich die Höhe der Kiefer an den abgesenkten Boden angepasst. Die übrigen 294.480 vorhandenen Objektplatzierungen blieben bytegleich. [Einbau- und Modellbeleg](../native_build/proofs/berlin-avus-fischerhuettenweg-world.json)
 
-Die Prüfung der tatsächlich gespeicherten WRP-Positionen und der MLOD-Kollisionsflächen bestätigt die lichte Höhe von 4,18 m unter der A115 und 4,34 m unter der Bahnbrücke. An 30 geprüften Punkten der Straßenanschlüsse beträgt der größte Höhenunterschied 2,01 cm. Am westlichen Waldwegende sind es höchstens 0,31 mm. Am südlichen Anschluss der A115 in Richtung Nordosten bleibt ein kurzer Abschnitt steil. Dort liegen die Spitzen bei 15,31 % im Ausgangsgelände und bei 15,62 % im eingebauten Anschluss. Die Binarisierung, der Fahrtest in DayZ und das Gleismodell stehen aus. [Einbau- und Modellbeleg](../native_build/proofs/berlin-avus-fischerhuettenweg-world.json)
+Die Prüfung der tatsächlich gespeicherten WRP-Positionen und der MLOD-Kollisionsflächen bestätigt die lichte Höhe von 4,18 m unter der A115 und 4,34 m unter der Bahnbrücke. An 30 geprüften Punkten der Straßenanschlüsse beträgt der größte Höhenunterschied 2,01 cm. Am westlichen Waldwegende sind es höchstens 0,31 mm. Am südlichen Anschluss der A115 in Richtung Nordosten bleibt ein kurzer Abschnitt steil. Dort liegen die Spitzen bei 15,31 % im Ausgangsgelände und bei 15,62 % im eingebauten Anschluss. Der Fahrtest in DayZ und das Gleismodell stehen aus. [Einbau- und Modellbeleg](../native_build/proofs/berlin-avus-fischerhuettenweg-world.json)
 
 ### Einbau reproduzieren
 
@@ -78,7 +78,7 @@ python "$BUILD/verify_fischerhuettenweg_world.py" \
 
 `carry_fischerhuettenweg.py` übernimmt die elf Quellen und 36 Höhenänderungen in eine neue Kopie der geprüften Charlottenburg-Welt. Die dort vorhandenen vier Objekt-IDs aus der älteren Fischerhüttenweg-Kopie sind bereits durch Gebäude belegt. Die vier neuen Modelle erhalten deshalb die freien IDs `33855541` bis `33855544`. Die sieben signierten Stadtgruppen, 21 ersetzten Gehwege und vier bereits geprüften Fahrbahnmodelle bleiben mit den vorhandenen Prüfsummen und Ankern gebunden. Der neue Geländebeleg prüft die jeweils betroffenen lokalen Ausschnitte gegen die richtigen Quellwelten. [Compiler-Eingaben und Charlottenburg-Prüfbeleg](../native_build/proofs/berlin-fischerhuettenweg-charlottenburg-carry.json)
 
-Die zusammengeführte Kopie enthält 299.439 Objektplatzierungen. 299.434 vorhandene Datensätze bleiben bytegleich. Bei der Kiefer `33739551` ändert sich ausschließlich die Höhe. Die gesamte 36-Punkte-Korrektur ist übernommen und alle 37 Hüttenweg-Werte bleiben erhalten. Die Binarisierung der elf Modelle, der getrennte Weltbau und ein DayZ-Spieltest stehen aus.
+Die zusammengeführte Kopie enthält 299.439 Objektplatzierungen. 299.434 vorhandene Datensätze bleiben bytegleich. Bei der Kiefer `33739551` ändert sich ausschließlich die Höhe. Die gesamte 36-Punkte-Korrektur ist übernommen und alle 37 Hüttenweg-Werte bleiben erhalten. Der getrennte Weltbau und ein DayZ-Spieltest stehen aus.
 
 `$CHARLOTTENBURG` bezeichnet den geprüften Weltordner mit 299.435 Einträgen. Der aus dieser Welt vorbereitete Compiler-Seed enthält die nachgewiesenen nativen Straßenmodelle. `$FISCHER_WORLD` ist die oben gebaute AVUS-Kopie.
 
@@ -121,3 +121,5 @@ python "$BUILD/stage_fischerhuettenweg_world_base.py" bind \
   --compiler-input "$FISCHER_COMPILER_INPUTS" --source-proof "$WORLD_SOURCE_PROOF" \
   --native "$NATIVE_FISCHER_ASSETS" --output "$FISCHER_NATIVE_WORLD_BASE"
 ```
+
+Beide Modellgruppen wurden erfolgreich binarisiert. Die ODOL-Rückleseprüfung erfasst 2.536 Roadway-Dreiecke und 8.235 Geometry-Dreiecke in den vier neuen Modellen. In den sieben ersetzten Straßenmodellen sind es 406 Roadway-Dreiecke. Die neue Compilerbasis enthält 3.513 geprüfte Dateipfade. Sie übernimmt 3.502 Prüfsummen aus der vorherigen Basis, ersetzt sieben und fügt vier hinzu. Die Compiler- und Terrain-Dateien enthalten dieselben elf ODOL-Ausgaben und erhalten die 25 bereits korrigierten Zehlendorfer Modelle. [Nativer Modell- und Compilerbasisbeleg](../native_build/proofs/berlin-fischerhuettenweg-native-world-base.json)
