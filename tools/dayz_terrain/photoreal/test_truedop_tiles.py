@@ -1,8 +1,12 @@
 import struct
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
 
 from truedop_metadata import GEO_TIFF_UUID, inspect_header
-from truedop_tiles import pixel_window, select_windows
+from truedop_tiles import archive_record, digest, pixel_window, select_windows
 
 
 NAME = "dop20rgbi_33_380_5828_2_be_2025.jp2"
@@ -71,6 +75,27 @@ class TrueDopTests(unittest.TestCase):
             select_windows({"archives": [{"members": [west]}]}, frame)
         with self.assertRaisesRegex(ValueError, "regions overlap"):
             select_windows({"archives": [{"members": [west, west]}]}, frame)
+
+    def test_receipt_reuses_verified_file_and_does_not_reuse_replacement(self):
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            receipts = root / "receipts"
+            receipts.mkdir()
+            local = root / "fixture.zip"
+            with ZipFile(local, "w") as archive:
+                archive.writestr(NAME, jp2_header().ljust(65536, b"\0"))
+            item = {"path": local.name, "url": "https://example.test/fixture.zip",
+                    "size": local.stat().st_size, "sha256": digest(local)}
+            checked = archive_record(root, item, receipts)
+            with patch("truedop_tiles.archive_members", side_effect=AssertionError("Unnecessary reindex")):
+                self.assertEqual(archive_record(root, item, receipts), checked)
+            with local.open("r+b") as output:
+                output.seek(200)
+                previous = output.read(1)
+                output.seek(200)
+                output.write(bytes([previous[0] ^ 1]))
+            with self.assertRaisesRegex(ValueError, "SHA-256 changed"):
+                archive_record(root, item, receipts)
 
 
 if __name__ == "__main__":

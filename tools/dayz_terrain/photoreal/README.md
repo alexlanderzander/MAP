@@ -63,7 +63,32 @@ Der Ausschnittbefehl verwendet OpenJPEG (`opj_decompress`), NumPy und Shapely. E
 
 `orthophoto-rgb.png` behält die originale Auflösung und kann mit `preview.py --ortho ... --bounds 379904 5828016 380096 5828208` als georeferenzierte Textur verwendet werden. `satellite-patch-3m.png` mittelt jeweils 15 × 15 Originalpixel für den 16K-Rasterstand. Beide Bilder erhalten ein Worldfile. `truedop-crop.json` nennt die originalen ZIP- und JP2-Prüfsummen, beide Pixelrahmen, die Prüfsumme der Bezirksgrenzen und den exakten Pixelversatz im 16K-Satellitenbild. Der Ausschnitt kann beim nächsten Kartenbau an dieser Stelle übernommen werden. Flächen jenseits der Berliner Luftbildabdeckung brauchen die bestehende Grundtextur.
 
-Die Probe in Reinickendorf prüfte die Metadaten von 19 Nordwest-Blättern. Der 192 × 192 m große Ausschnitt umfasste 921.600 Originalpixel aus zwei benachbarten Blättern. Der Export verifizierte durchgehende Belegung an ihrer gemeinsamen Grenze und erzeugte 64 × 64 Satellitenpixel mit Versatz 3968 Pixel nach Osten und 5648 Pixel nach Süden. Eine zweite Decodierung bestätigte die Originalpixellage direkt östlich der Blattgrenze. Der Einbau ins vollständige Satellitenraster und die Kontrolle in DayZ stehen für diesen Ausschnitt aus.
+Die Probe in Reinickendorf prüfte die Metadaten von 19 Nordwest-Blättern. Der 192 × 192 m große Ausschnitt umfasste 921.600 Originalpixel aus zwei benachbarten Blättern. Der Export verifizierte durchgehende Belegung an ihrer gemeinsamen Grenze und erzeugte 64 × 64 Satellitenpixel mit Versatz 3968 Pixel nach Osten und 5648 Pixel nach Süden. Eine zweite Decodierung bestätigte die Originalpixellage direkt östlich der Blattgrenze.
+
+### Prüfung fortsetzen und Vorschau erstellen
+
+Ohne `--archive` prüft der Index alle fertig vorliegenden ZIPs aus dem amtlichen Katalog. `--receipts` speichert pro fertig geprüftem Archiv eine atomare Quittung mit SHA-256 und Blattdaten. Ein weiterer Lauf übernimmt die Quittung bei unverändertem Datei- und Prüfstand. Unfertige Downloads erscheinen als fehlende Archive. Nach weiteren Downloads schreibe einen neuen Index aus demselben Quittungsordner.
+
+```bash
+python3 tools/dayz_terrain/photoreal/truedop_tiles.py index \
+  --source "$TRUE_DOP_INVENTORY" \
+  --receipts GeneratedBerlin/TrueDOP-receipts \
+  --out GeneratedBerlin/TrueDOP-verfuegbar.json
+
+python3 tools/dayz_terrain/photoreal/truedop_atlas.py \
+  --base "$TERRAIN_WORKDRIVE/satellite_lco.png" \
+  --manifest "$TERRAIN_WORKDRIVE/manifest.json" \
+  --index GeneratedBerlin/TrueDOP-verfuegbar.json \
+  --districts GeneratedBerlin/NativeCoverage/boundaries/berlin-districts-epsg25833.geojson \
+  --patch GeneratedBerlin/Reinickendorf-TrueDOP \
+  --out GeneratedBerlin/TrueDOP-Reinickendorf-Vorschau
+```
+
+Die Vorschau benötigt Pillow, NumPy und Shapely. Sie prüft Basiskarte, Ausschnitt und Herkunft anhand ihrer Prüfsummen und übernimmt für das 8192²-Raster jeweils den Mittelwert von 30 × 30 Originalpixeln. Bis zu 16 getrennte Ausschnitte können als zusätzliche `--patch`-Argumente übergeben werden. Die Ausgabe landet vollständig in einem neuen Verzeichnis. Nur geprüfte Ausschnitte ersetzen Pixel der Grundtextur. Die Vorschau enthält ihre eigene Georeferenz und eine Messung des RGB-Übergangs an jedem Rand. Der Bericht weist für jeden Bezirk die Fläche innerhalb indizierter Blätter, die tatsächlich übernommene Luftbildfläche und die verbleibende Grundtextur aus. Der Blattschnitt belegt dabei die Georeferenz der Quelle. Die Pixelprüfung erfolgt beim Erzeugen der einzelnen Ausschnitte.
+
+Für einen reinen Bezirksbericht rufe `truedop_atlas.py` nur mit `--index`, `--districts` und einer neuen JSON-Datei unter `--out` auf. Die erste Stichprobe mit Mitte und Nordwest enthält 59 geprüfte Blätter. Ihre Umrisse decken 206,04 km² oder 23,13 Prozent der amtlichen Berliner Bezirksfläche ab. Der wiederholte Indexlauf verwendete beide Quittungen und brauchte rund 4 Sekunden.
+
+Der Reinickendorf-Ausschnitt wurde auf der Vorschau bei Spalte 1984 und Zeile 2824 eingesetzt. Die unabhängige Rückleseprüfung bestätigte 1.024 exakt gemittelte Bildpixel und 67.107.840 unveränderte Pixel außerhalb des Ausschnitts. Der Farbwechsel an den Rändern zur WMS-Grundtextur ist im direkten Vergleich sichtbar. Die mittlere absolute RGB-Abweichung an den vier Kanten liegt zwischen 23,70 und 38,41 von 255 Stufen. Die Prüfung in DayZ und ein durchgängiger Farbübergang stehen aus.
 
 ## Datenquellen
 

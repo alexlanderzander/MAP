@@ -92,7 +92,47 @@ def archive_members(path):
     return sorted(records, key=lambda record: record["name"])
 
 
-def export_index(source, selected, out):
+def archive_stamp(path):
+    stat = path.stat()
+    return [stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
+
+
+def archive_record(root, record, receipts):
+    path = (root / record["path"]).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError(f"{path}: source path leaves the archive cache")
+    stamp = archive_stamp(path)
+    if record.get("size") is not None and stamp[2] != record["size"]:
+        raise ValueError(f"{path}: source size changed")
+    identity = {"archive": record["path"], "url": record["url"], "stat": stamp,
+                "algorithm": [digest(Path(__file__)), digest(Path(inspect_header.__code__.co_filename))]}
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    receipt = receipts / f"{key}.json" if receipts else None
+    result = None
+    if receipt and receipt.is_file():
+        envelope = load_json(receipt)
+        if envelope["identity"] != identity:
+            raise ValueError(f"{receipt}: receipt identity differs")
+        result = envelope["archive"]
+    if result is None:
+        _, sha = checked_path(root, record)
+        result = {"path": record["path"], "url": record["url"], "sha256": sha,
+                  "size": stamp[2], "members": archive_members(path)}
+    if archive_stamp(path) != stamp or (record.get("sha256") and result["sha256"] != record["sha256"]):
+        raise ValueError(f"{path}: source archive changed")
+    if receipt and not receipt.exists():
+        with TemporaryDirectory(prefix=".index-", dir=receipts) as scratch:
+            temporary = Path(scratch) / "receipt.json"
+            write_json(temporary, {"identity": identity, "archive": result})
+            try:
+                os.link(temporary, receipt)
+            except FileExistsError:
+                if load_json(receipt) != {"identity": identity, "archive": result}:
+                    raise ValueError(f"{receipt}: concurrent index disagrees")
+    return {**result, "matchesInventoryDigest": record.get("sha256") is not None}
+
+
+def export_index(source, selected, out, receipts=None):
     root, frame, inventory, feed_sha = source_inventory(source)
     archives, missing, omitted = [], [], []
     names = {Path(record["path"]).name for record in inventory["artifacts"]}
@@ -107,16 +147,13 @@ def export_index(source, selected, out):
         if not (root / record["path"]).is_file():
             missing.append(name)
             continue
-        path, sha = checked_path(root, record)
-        members = archive_members(path)
-        for item in members:
+        archive = archive_record(root, record, receipts)
+        for item in archive["members"]:
             tile = tuple(item["boundsUtm"])
             if tile in covered:
                 raise ValueError(f"Duplicate official sheet bounds, {tile}")
             covered.add(tile)
-        archives.append({"path": record["path"], "url": record["url"], "sha256": sha,
-                         "size": path.stat().st_size, "members": members,
-                         "matchesInventoryDigest": record.get("sha256") is not None})
+        archives.append(archive)
     write_json(out, {"format": TILE_FORMAT, "crs": CRS, "world": "berlinfull", "frameUtm": frame,
                      "license": LICENSE, "product": "TrueDOP20RGBI Sommer 2025", "feedUrl": FEED_URL,
                      "sourceInventorySha256": digest(source), "feedSha256": feed_sha,
@@ -308,6 +345,7 @@ def main():
     index = commands.add_parser("index")
     index.add_argument("--source", required=True, type=Path)
     index.add_argument("--archive", action="append", default=[], help="Limit this snapshot to named official archives")
+    index.add_argument("--receipts", type=Path, help="Reuse receipts for unchanged local archive files")
     index.add_argument("--out", required=True, type=Path)
     crop = commands.add_parser("crop")
     crop.add_argument("--source", required=True, type=Path)
@@ -320,7 +358,9 @@ def main():
     if args.out.exists() or args.out.is_symlink():
         parser.error("--out must be a new path")
     if args.command == "index":
-        export_index(args.source, args.archive, args.out)
+        if args.receipts:
+            args.receipts.mkdir(parents=True, exist_ok=True)
+        export_index(args.source, args.archive, args.out, args.receipts)
     else:
         export_crop(args.source, args.index, args.districts, args.bounds, args.out, args.decoder)
 
