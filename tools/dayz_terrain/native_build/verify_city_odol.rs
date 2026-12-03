@@ -45,6 +45,94 @@ struct Component {
     faces: Vec<Face>,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ModelKind {
+    City,
+    RoadBridge,
+    BridgeStructure,
+}
+
+type Vec3 = [f64; 3];
+
+fn coordinates(point: Point) -> Vec3 {
+    point.map(|coordinate| f64::from(f32::from_bits(coordinate)))
+}
+
+fn difference(a: Vec3, b: Vec3) -> Vec3 {
+    std::array::from_fn(|i| a[i] - b[i])
+}
+
+fn dot(a: Vec3, b: Vec3) -> f64 {
+    a.iter().zip(b).map(|(&x, y)| x * y).sum()
+}
+
+fn cross(a: Vec3, b: Vec3) -> Vec3 {
+    [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    ]
+}
+
+fn closed_convex_volume(component: &Component) -> Result<f64> {
+    let points: BTreeSet<_> = component.points.iter().copied().collect();
+    ensure!(
+        points.len() >= 4 && points.len() == component.points.len(),
+        "Collision component has too few or duplicate points"
+    );
+    let mut edges = BTreeSet::new();
+    let mut referenced = BTreeSet::new();
+    let origin = coordinates(component.points[0]);
+    let mut volume = 0.;
+    let positions: Vec<_> = component.points.iter().copied().map(coordinates).collect();
+    for face in &component.faces {
+        for (&a, &b) in face.iter().zip(face.iter().cycle().skip(1)) {
+            referenced.insert(a);
+            ensure!(
+                edges.insert((a, b)),
+                "Collision edge repeats in one direction"
+            );
+        }
+        let points: Vec<_> = face.iter().copied().map(coordinates).collect();
+        let a = points[0];
+        let normal = cross(difference(points[2], a), difference(points[1], a));
+        let magnitude = dot(normal, normal).sqrt();
+        ensure!(magnitude > 1e-4, "Degenerate collision face");
+        // Both readers normalize to the editable MLOD winding. It faces inward
+        // in Enfusion coordinates, so the outward normal uses reversed corners.
+        ensure!(
+            points
+                .iter()
+                .all(|&p| dot(normal, difference(p, a)).abs() <= 1e-4 * magnitude),
+            "Nonplanar collision face"
+        );
+        ensure!(
+            positions
+                .iter()
+                .all(|&p| dot(normal, difference(p, a)) <= 1e-4 * magnitude),
+            "Collision component is nonconvex or inward-facing"
+        );
+        for triangle in points[1..].windows(2) {
+            volume += dot(
+                difference(a, origin),
+                cross(
+                    difference(triangle[1], origin),
+                    difference(triangle[0], origin),
+                ),
+            ) / 6.;
+        }
+    }
+    ensure!(
+        referenced == points && edges.iter().all(|&(a, b)| edges.contains(&(b, a))),
+        "Collision component is open or has unused points"
+    );
+    ensure!(
+        points.len() + component.faces.len() == edges.len() / 2 + 2 && volume > 0.,
+        "Collision component does not enclose one positive volume"
+    );
+    Ok(volume)
+}
+
 struct Surface {
     points: Vec<Point>,
     faces: Vec<Vec<usize>>,
@@ -179,8 +267,8 @@ fn same_directed_faces(mut expected: Vec<Face>, mut actual: Vec<Face>) -> Result
     Ok(())
 }
 
-fn verify_lod(authored: &LOD, compiled: &odol::Lod) -> Result<(usize, usize)> {
-    let source = Surface {
+fn source_surface(authored: &LOD) -> Result<Surface> {
+    Ok(Surface {
         points: authored
             .points
             .iter()
@@ -199,7 +287,11 @@ fn verify_lod(authored: &LOD, compiled: &odol::Lod) -> Result<(usize, usize)> {
                     .collect()
             })
             .collect(),
-    };
+    })
+}
+
+fn verify_lod(authored: &LOD, compiled: &odol::Lod, structure: bool) -> Result<Value> {
+    let source = source_surface(authored)?;
     let native = Surface {
         points: compiled
             .vertices
@@ -227,7 +319,7 @@ fn verify_lod(authored: &LOD, compiled: &odol::Lod) -> Result<(usize, usize)> {
             "Compiled Roadway lost its concrete surface"
         );
         same_directed_faces(before, after)?;
-        return Ok((face_count, 0));
+        return Ok(json!({"faces": face_count, "collisionComponents": 0}));
     }
 
     let expected = source.components(&before, source_groups(authored)?)?;
@@ -248,6 +340,7 @@ fn verify_lod(authored: &LOD, compiled: &odol::Lod) -> Result<(usize, usize)> {
         expected.len(),
         actual.len()
     );
+    let mut volume = 0.;
     for (name, authored) in &expected {
         let compiled = actual
             .get(name)
@@ -256,8 +349,17 @@ fn verify_lod(authored: &LOD, compiled: &odol::Lod) -> Result<(usize, usize)> {
             authored == compiled,
             "Collision component {name} differs in points or directed faces"
         );
+        if structure {
+            volume +=
+                closed_convex_volume(compiled).with_context(|| format!("Component {name}"))?;
+        }
     }
-    Ok((face_count, expected.len()))
+    let mut report = json!({"faces": face_count, "collisionComponents": expected.len()});
+    if structure {
+        report["closedConvexVolumeM3"] = json!(volume);
+        report["exactLocalF32Boundary"] = json!(true);
+    }
+    Ok(report)
 }
 
 fn check_lod_count(
@@ -279,17 +381,31 @@ fn check_lod_count(
     Ok(true)
 }
 
-fn verify(source: &P3D, bytes: &[u8], bridge: bool) -> Result<Vec<Value>> {
+fn verify(source: &P3D, bytes: &[u8], kind: ModelKind) -> Result<Vec<Value>> {
     let metadata = Odol::read(&mut Cursor::new(bytes))?;
-    let expected_properties = if bridge {
-        metadata.property_class == "road" && metadata.mass.is_finite() && metadata.mass > 0.
-    } else {
-        metadata.property_class == "house" && (metadata.mass - 1000.).abs() < 0.1
+    let expected_properties = match kind {
+        ModelKind::City => {
+            metadata.property_class == "house" && (metadata.mass - 1000.).abs() < 0.1
+        }
+        ModelKind::RoadBridge => {
+            metadata.property_class == "road" && metadata.mass.is_finite() && metadata.mass > 0.
+        }
+        ModelKind::BridgeStructure => {
+            !metadata.property_class.eq_ignore_ascii_case("road")
+                && metadata.mass.is_finite()
+                && metadata.mass > 0.
+        }
     };
     ensure!(
         metadata.version == 56 && expected_properties,
         "Expected the authored ODOL v56 model class and a verified collision mass"
     );
+    if kind == ModelKind::BridgeStructure {
+        ensure!(
+            metadata.lods.iter().all(|lod| lod.resolution != ROADWAY),
+            "Native bridge structure metadata contains a prohibited Roadway"
+        );
+    }
     let native = odol::read(bytes, |_, r| {
         PHYSICS.iter().any(|&(resolution, _)| resolution == r)
     })?;
@@ -304,8 +420,16 @@ fn verify(source: &P3D, bytes: &[u8], bridge: bool) -> Result<Vec<Value>> {
             .iter()
             .filter(|lod| lod.resolution == resolution)
             .count();
+        if resolution == ROADWAY && kind == ModelKind::BridgeStructure {
+            ensure!(authored_count == 0 && native_count == 0,
+                "Roadway is prohibited on a bridge structure ({authored_count} authored / {native_count} native)");
+            continue;
+        }
         if !check_lod_count(lod, authored_count, native_count)? {
-            ensure!(!bridge, "Missing authored and compiled bridge Roadway");
+            ensure!(
+                kind != ModelKind::RoadBridge,
+                "Missing authored and compiled bridge Roadway"
+            );
             continue;
         }
         let authored = source
@@ -317,7 +441,7 @@ fn verify(source: &P3D, bytes: &[u8], bridge: bool) -> Result<Vec<Value>> {
             .iter()
             .find(|lod| lod.resolution == resolution)
             .with_context(|| format!("Missing compiled {name}"))?;
-        if resolution != ROADWAY && !bridge {
+        if resolution != ROADWAY && kind == ModelKind::City {
             let properties = &metadata
                 .lods
                 .iter()
@@ -332,9 +456,10 @@ fn verify(source: &P3D, bytes: &[u8], bridge: bool) -> Result<Vec<Value>> {
                 authored.name()
             );
         }
-        let (faces, components) =
-            verify_lod(authored, compiled).with_context(|| authored.name())?;
-        report.push(json!({"resolution": authored.name(), "faces": faces, "collisionComponents": components}));
+        let mut measured = verify_lod(authored, compiled, kind == ModelKind::BridgeStructure)
+            .with_context(|| authored.name())?;
+        measured["resolution"] = json!(authored.name());
+        report.push(measured);
     }
     Ok(report)
 }
@@ -352,7 +477,7 @@ fn model_report(row: &Value, name: &str, root: &Path, output: &Path) -> Result<V
     let target = output.join(format!("{name}.p3d"));
     let compiled =
         fs::read(&target).with_context(|| format!("Reading native model {}", target.display()))?;
-    let lods = verify(&source, &compiled, false)?;
+    let lods = verify(&source, &compiled, ModelKind::City)?;
     Ok(json!({
         "model": name,
         "mlodSha256": source_sha,
@@ -363,7 +488,7 @@ fn model_report(row: &Value, name: &str, root: &Path, output: &Path) -> Result<V
     }))
 }
 
-fn verify_bridge_manifest(export: &Path, output: &Path) -> Result<()> {
+fn load_bridge_manifest(export: &Path) -> Result<(Value, String, String, P3D)> {
     let manifest: Value = serde_json::from_slice(&fs::read(export)?)?;
     let name = manifest["name"]
         .as_str()
@@ -392,17 +517,97 @@ fn verify_bridge_manifest(export: &Path, output: &Path) -> Result<()> {
         "Bridge source model diverges from its manifest"
     );
     let authored = P3D::read(&mut Cursor::new(source)).context("Decoding bridge MLOD")?;
+    let name = name.to_owned();
+    Ok((manifest, name, source_sha, authored))
+}
+
+fn structure_source_lods(authored: &P3D, manifest: &Value) -> Result<Vec<Value>> {
+    ensure!(
+        authored.lods.iter().all(|lod| lod.resolution != ROADWAY)
+            && manifest["roadwayTexture"].is_null()
+            && manifest["sourceRoadwayWinding"].is_null(),
+        "Roadway is prohibited on an authored bridge structure"
+    );
+    let expected_names = manifest["collisionComponents"]
+        .as_array()
+        .context("Missing named bridge collision components")?
+        .iter()
+        .map(|name| {
+            name.as_str()
+                .context("Malformed bridge collision component name")
+        })
+        .collect::<Result<BTreeSet<_>>>()?;
+    let mut report = Vec::new();
+    for (resolution, name) in PHYSICS.into_iter().filter(|(r, _)| *r != ROADWAY) {
+        let sources: Vec<_> = authored
+            .lods
+            .iter()
+            .filter(|lod| lod.resolution == resolution)
+            .collect();
+        let [authored] = sources.as_slice() else {
+            bail!("Expected one authored {name} LOD");
+        };
+        let surface = source_surface(authored)?;
+        let faces = surface.directed_faces(false)?;
+        let components = surface.components(&faces, source_groups(authored)?)?;
+        ensure!(
+            !components.is_empty()
+                && components
+                    .keys()
+                    .copied()
+                    .eq(expected_names.iter().copied()),
+            "Source {name} components differ from the sealed manifest"
+        );
+        let volume = components.iter().try_fold(0., |sum, (name, component)| {
+            Ok::<_, anyhow::Error>(
+                sum + closed_convex_volume(component)
+                    .with_context(|| format!("Component {name}"))?,
+            )
+        })?;
+        report.push(json!({"resolution": name, "faces": faces.len(), "collisionComponents": components.len(),
+                           "closedConvexVolumeM3": volume}));
+    }
+    Ok(report)
+}
+
+fn verify_bridge_manifest(export: &Path, output: Option<&Path>, kind: ModelKind) -> Result<()> {
+    let (manifest, name, source_sha, authored) = load_bridge_manifest(export)?;
+    let structure = kind == ModelKind::BridgeStructure;
+    let source_only = if structure {
+        structure_source_lods(&authored, &manifest)?
+    } else {
+        Vec::new()
+    };
+    let Some(output) = output else {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&json!({
+                "model": name, "mlodSha256": source_sha, "roadway": false,
+                "verification": "bridge_structure_mlod_closed_convex_v1", "status": "verified",
+                "sourceCollisionLods": source_only
+            }))?
+        );
+        return Ok(());
+    };
     let compiled = fs::read(output.join(format!("{name}.p3d")))?;
     let header = parse_odol_header(&compiled).context("Missing native bridge model origin")?;
     ensure!(
         header.center == [0.; 3],
         "Native bridge changed its fixed model origin"
     );
-    let lods = verify(&authored, &compiled, true)?;
-    let report = json!({"model": name, "mlodSha256": source_sha,
-                        "odolSha256": format!("{:x}", Sha256::digest(&compiled)),
-                        "verification": "bridge_odol_exact_physics_v1", "status": "verified",
-                        "modelCenter": header.center, "physicsLods": lods});
+    let lods = verify(&authored, &compiled, kind)?;
+    let verification = if structure {
+        "bridge_structure_odol_exact_physics_v1"
+    } else {
+        "bridge_odol_exact_physics_v1"
+    };
+    let mut report = json!({"model": name, "mlodSha256": source_sha,
+                            "odolSha256": format!("{:x}", Sha256::digest(&compiled)),
+                            "verification": verification, "status": "verified",
+                            "modelCenter": header.center, "physicsLods": lods});
+    if structure {
+        report["roadway"] = json!(false);
+    }
     println!("{}", serde_json::to_string_pretty(&report)?);
     Ok(())
 }
@@ -412,12 +617,24 @@ fn main() -> Result<()> {
         .skip(1)
         .map(PathBuf::from)
         .collect::<Vec<_>>();
+    if let [mode, export] = paths.as_slice() {
+        if mode == Path::new("--check-bridge-structure-source") {
+            return verify_bridge_manifest(export, None, ModelKind::BridgeStructure);
+        }
+    }
     if let [mode, export, output] = paths.as_slice() {
-        ensure!(mode == Path::new("--bridge"), "Unknown verifier mode");
-        return verify_bridge_manifest(export, output);
+        let kind = if mode == Path::new("--bridge") {
+            ModelKind::RoadBridge
+        } else if mode == Path::new("--bridge-structure") {
+            ModelKind::BridgeStructure
+        } else {
+            bail!("Unknown verifier mode")
+        };
+        return verify_bridge_manifest(export, Some(output), kind);
     }
     let [export, output] = paths.as_slice() else {
-        bail!("Usage: verify_city_odol [--bridge] EXPORT_MANIFEST.json BINARIZE_OUTPUT_DIRECTORY");
+        bail!("Usage: verify_city_odol [--bridge | --bridge-structure] EXPORT_MANIFEST.json BINARIZE_OUTPUT_DIRECTORY
+       verify_city_odol --check-bridge-structure-source EXPORT_MANIFEST.json");
     };
     let rows: Value = serde_json::from_slice(&fs::read(export)?)?;
     ensure!(
@@ -478,6 +695,35 @@ mod tests {
             points: points.iter().map(|&xyz| point(xyz).unwrap()).collect(),
             faces: faces.iter().map(|indices| indices.to_vec()).collect(),
         }
+    }
+
+    #[test]
+    fn convex_structure_boundary_rejects_an_open_or_reversed_solid() {
+        let surface = surface(
+            &[[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
+            &[&[0, 1, 2], &[0, 3, 1], &[0, 2, 3], &[1, 3, 2]],
+        );
+        let one = [("component01", vec![0, 1, 2, 3])];
+        let components = surface
+            .components(&surface.directed_faces(false).unwrap(), one)
+            .unwrap();
+        let valid = &components["component01"];
+        assert!((closed_convex_volume(valid).unwrap() - 1. / 6.).abs() < 1e-10);
+        let mut open = Component {
+            points: valid.points.clone(),
+            faces: valid.faces.clone(),
+        };
+        open.faces.pop();
+        assert!(closed_convex_volume(&open)
+            .unwrap_err()
+            .to_string()
+            .contains("open"));
+        let mut reversed = Component {
+            points: valid.points.clone(),
+            faces: valid.faces.clone(),
+        };
+        reversed.faces[0].reverse();
+        assert!(closed_convex_volume(&reversed).is_err());
     }
 
     #[test]

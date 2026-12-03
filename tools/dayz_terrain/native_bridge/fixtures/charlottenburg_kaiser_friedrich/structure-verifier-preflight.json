@@ -1,0 +1,85 @@
+{
+  "format": "riffy-charlottenburg-structure-verifier-preflight-v1",
+  "sourceVerification": {
+    "mlodSha256": "a5bba8e6470eef50371d73f9db21326230687f33be130546335fb322af09d2dc",
+    "model": "berlin_charlottenburg_kaiser_friedrich_slab",
+    "roadway": false,
+    "sourceCollisionLods": [
+      {
+        "closedConvexVolumeM3": 4104.167877996984,
+        "collisionComponents": 32,
+        "faces": 160,
+        "resolution": "Geometry"
+      },
+      {
+        "closedConvexVolumeM3": 4104.167877996984,
+        "collisionComponents": 32,
+        "faces": 160,
+        "resolution": "View Geometry"
+      },
+      {
+        "closedConvexVolumeM3": 4104.167877996984,
+        "collisionComponents": 32,
+        "faces": 160,
+        "resolution": "Fire Geometry"
+      }
+    ],
+    "status": "verified",
+    "verification": "bridge_structure_mlod_closed_convex_v1"
+  },
+  "sourceVerificationSha256": "b5362508b34d5f61952a70255aa45abdae1fe04fc53cf6a302b1d7cf285b6f07",
+  "verifierSourceSha256": "28664070d846aea87baed1324b9ec1ffd610a4eb4ef9660e1368643ae2f20e5e",
+  "builtVerifierSha256": "700de987f170094b2d183952e439e34f209f423a77cb1fadce0b84e4b98dfcb8",
+  "nativeVerifierOnlyUsesExistingReadLibraries": true,
+  "rustUnitTestsPassed": 5,
+  "negativeCases": {
+    "roadwayDiagnosticMlod": {
+      "sha256": "6b2aeffb9a9dce054b2413b559e5b7439f0947736488c05e58cc5c2588310bfa",
+      "message": "Error: Roadway is prohibited on an authored bridge structure"
+    },
+    "genuineNativeBuildingWithRoadway": {
+      "modelId": "berlin_debe00yy11v0000o",
+      "sha256": "4867e5ed4066d880730537dbdb82a322d260bb54f7fc2423806a54b599e7e725",
+      "message": "Error: Native bridge structure metadata contains a prohibited Roadway"
+    },
+    "uncompiledSourceInNativeOutputSlot": {
+      "message": "Error: Missing native bridge model origin"
+    }
+  },
+  "legacyBridgeModeRegression": {
+    "mlodSha256": "510ff88fa9b66dd22d1294919eb08b92856de33d04d05716aa0cfa7afda27c90",
+    "model": "berlin_potsdamer_survey",
+    "modelCenter": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "odolSha256": "2ced2a16a9d99474098bdf6e11f20801cca30e2c0c7c8618a701f882137b367d",
+    "physicsLods": [
+      {
+        "collisionComponents": 180,
+        "faces": 900,
+        "resolution": "Geometry"
+      },
+      {
+        "collisionComponents": 0,
+        "faces": 78,
+        "resolution": "Roadway"
+      },
+      {
+        "collisionComponents": 180,
+        "faces": 900,
+        "resolution": "View Geometry"
+      },
+      {
+        "collisionComponents": 180,
+        "faces": 900,
+        "resolution": "Fire Geometry"
+      }
+    ],
+    "status": "verified",
+    "verification": "bridge_odol_exact_physics_v1"
+  },
+  "measuredStructureNativeVerification": "pending",
+  "scope": "Source and verifier checks only. The Charlottenburg model was not natively compiled or placed in a world during this preflight."
+}
