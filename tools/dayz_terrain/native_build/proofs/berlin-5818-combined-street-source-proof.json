@@ -1,0 +1,70 @@
+{
+  "appliedSidewalkTrims": 239,
+  "deferredSourceRetirements": [
+    "cl_gehweg.607573"
+  ],
+  "format": "berlin-5818-combined-street-source-1",
+  "maxMeshTerrainErrorM": 5.471054026484623e-10,
+  "nativeSurfaceMeshes": 366,
+  "nativeSurfaceTriangles": 107749,
+  "officialWaterSha256": "b7c67257698ebf66a1224b825b4045dbcbe2156929cb718237aa4d54a48dffcc",
+  "roadwayMaskReadbacks": [
+    {
+      "control": "lower road",
+      "nativeGeneratorProvenance": {
+        "appliedFeatureAreaM2": {
+          "cm_fahrbahn.17137": 644.5066693540724,
+          "cm_fahrbahn.19933": 643.1414656468849
+        },
+        "maskSha256": "944a2a2113bf5a58ac73e78ebc705edc9a4a19f19b842a049f9cf7bf2f55ff73",
+        "proofSha256": "b42bdbcc7da5ca5a0070d44fb36ceb6285056c6a1ef4ef5c931d6909818cdbd9",
+        "roadCarriagewaySourceReceiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+        "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+        "tunnelStructureId": "b_bauwerke.18505"
+      },
+      "officialMaskSha256": "944a2a2113bf5a58ac73e78ebc705edc9a4a19f19b842a049f9cf7bf2f55ff73",
+      "surfaceTriangleOverlapInsideMaskM2": {
+        "carriageway": 2.129535422865569e-09,
+        "cycleway": 0.0,
+        "sidewalk": 5.443881505767844e-09
+      },
+      "withheldAreaM2": 1287.6481350009572
+    },
+    {
+      "control": "Sybelstrasse",
+      "nativeGeneratorProvenance": {
+        "appliedAreaInWindowM2": 6.990133589676272,
+        "approvedSuccessorProofSha256": "346cb25564857676ace6716ffc4c2057389406e8a71d4d048af84ec1fbc2ddfa",
+        "buildingId": "DEBE04YY50000LOt",
+        "maskSha256": "efcf39b29e2cf5db117edf2d94a233e20afa51e43f8f2288a85df9b5f834e0ae",
+        "replacementSha256": "94e5ad87f9ded1287f47600e6225ec56d2672684f5cc9d7c8eca96f454fc96ff",
+        "reviewSha256": "da76f0a006a15ef4f0e6fded3240b2ddd1ef87390574a60c844ce1e6f7d2279d",
+        "reviewedCarriagewaySourceReceiptSha256": "e3a7ccb28daac79a93496207921ea913b2bcff78ef44866bfa06b6398f564730",
+        "roadFeature": "cm_fahrbahn.7639",
+        "sourceReviewTerrainSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+        "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad"
+      },
+      "officialMaskSha256": "efcf39b29e2cf5db117edf2d94a233e20afa51e43f8f2288a85df9b5f834e0ae",
+      "surfaceTriangleOverlapInsideMaskM2": {
+        "carriageway": 0.0,
+        "cycleway": 0.0,
+        "sidewalk": 0.0
+      },
+      "withheldAreaM2": 6.990133589676271
+    }
+  ],
+  "scope": "Complete 1250 m source-review window. Read-back triangle plan only, holds not placed in the WRP.",
+  "sidewalkAuditSha256": "8aae82d3d276ae906a067989795a3cd8d84035295a9c528b823c6abf638edffb",
+  "sidewalkHoldsIncludingSeparatelyVerifiedDuplicate": 7,
+  "sourceSurfaceOutputSha256": "866076b7c2d29bd56e38dddb63ae55460415bc537a49ae40b7befdb7a8d8e58a",
+  "surveyIndexSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "terrainSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "tessellatedBoundsUtm": [
+    383875.0,
+    5817875.0,
+    385125.0,
+    5819125.0
+  ],
+  "unchangedClearSidewalks": 1,
+  "worldModified": false
+}

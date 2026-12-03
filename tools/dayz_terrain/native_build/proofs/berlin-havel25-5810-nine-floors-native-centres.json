@@ -1,0 +1,97 @@
+{
+  "format": "berlin-5810-floor-delta-native-placement-centres-1",
+  "models": [
+    {
+      "cityGmlId": "DEBE06AL32y00012",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06al32y00012.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000apK",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000apk.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000Ekf",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000ekf.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000ESm",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000esm.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000jG7",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000jg7.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000m4G",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000m4g.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000p4E",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000p4e.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000QBB",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000qbb.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cityGmlId": "DEBE06YYB0000wWH",
+      "nativeBoundsUnchanged": true,
+      "path": "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000wwh_42181aa8c0d0970b.p3d",
+      "storedNativeCentre": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "originalArchiveSha256": "f98f1869c2aa4a490b2c0e807fee8f9171e4bdc21c0aba0d34cdcb395f34aca3",
+  "replacementArchiveSha256": "7de0bb1d539908f24e8594d7bbe269e7ea6e2f065bc115280142cfcb50b39a7f"
+}

@@ -1,0 +1,51 @@
+{
+  "basePackageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+  "format": "berlin-havel25-floor-replacement-package-1",
+  "nativeGameRun": false,
+  "newSignedTileProofSha256": "3fad14846b6407218917f270c5a0bcee7147d7e5bd234b6e0a056ea4a1dd45af",
+  "readinessSha256": "0bdcad34b00277e5cc04c262f42c1bad14f20740ae19d3f73e7ad9c2d803f029",
+  "replacedModels": {
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06al32y00012.p3d": [
+      "c028197840f92cc47fad935c306a85d20a320a9dbd680de03d7dba8d7d98a19b",
+      "b6467dfea91770981a9441bf8cd9b04cbe895e0d1abdf569bafde76d6e1db21c"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000apk.p3d": [
+      "cd6868ae1fb9e0fa8f5f6022b1cfe510d1d1262e575d0c29f30e92ee8550037f",
+      "7786a4a5734ccd9f90291ae5ac685b10b8574901a4dcfa165f461e46e00dd48e"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000ekf.p3d": [
+      "b8e8a23dbc1e83cbb0e5e5374ad2f6a853d457c74446b47f21dd5ab4f2ef4a39",
+      "d1c530062dc854db8d5979f3bece53e43db77d5503895dd5a683689905f2e789"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000esm.p3d": [
+      "02a2fe38ac23cf06fbbde28deff22aa1798e169ce80435569e1497a0a8815d64",
+      "134bb2d112f42cbba4296e306c91d468766d04090e903f9804d91b7b91531d73"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000jg7.p3d": [
+      "6e546bb82c09414bfe35432c96c4cc7669c4747ea160352b24a8d10093d5fa8a",
+      "0271bc066f28e0ed52256172bb52449be174f901fb5ada394c0ee311dcb596e0"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000m4g.p3d": [
+      "4178ae2f3493fd28e76dc6f85e633ebfae029f8d64bb861f493202e294f58e55",
+      "c9eec97b44cfa4e0a60c3ef27d7716136109e564fff5a1659b4bf098591549c6"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000p4e.p3d": [
+      "aa2afe0fe15a9cbbfc854dd1ecb3b072386cce04a8f884deec6feaffb588b46a",
+      "6a34fad21912ba3badf840dc5a1d92c29f844b3566cdd21facbffdd111dee7d5"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000qbb.p3d": [
+      "acaf3d67162d911f198bf7ea8fef8673e60ce65c8d16d497350cd9f9d9b53a6e",
+      "c3026a7d8e35cda5e1c3fd2e0e3428b9f89a12237bb9ed51ba2b82b2376aefd9"
+    ],
+    "riffy/berlinfull/models/city/lod2_384_5810/berlin_debe06yyb0000wwh_42181aa8c0d0970b.p3d": [
+      "0b1148a6586c4acf94f560e7ae2122b2183d6735abd97162732ca979fc80e75f",
+      "8b03d9651feaf2b8eab8233a10e8873fd38e17073f11998b75cf012a5d6cfe7f"
+    ]
+  },
+  "replacementArchive": "berlin_city_lod2_384_5810.pbo",
+  "replacementArchiveSha256": "7de0bb1d539908f24e8594d7bbe269e7ea6e2f065bc115280142cfcb50b39a7f",
+  "resultPackageProofSha256": "63bb54807ba60e6ac30492a33e7d28445eb6602ff90b173615c1a35ecff0d6b8",
+  "retainedArchiveCount": 25,
+  "unchangedModelCount": 12282,
+  "unchangedWrpSha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b"
+}

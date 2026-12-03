@@ -1,0 +1,34 @@
+{
+  "compilerOutputPinSha256": "6a4d75a212961aa1de5f009d6b40fe7773201db5d79cf05c920e54bb8fdbe566",
+  "compilerReadyProofSha256": "0bdcad34b00277e5cc04c262f42c1bad14f20740ae19d3f73e7ad9c2d803f029",
+  "format": "berlin-5810-nine-floors-signed-native-1",
+  "nativeArchiveProof": {
+    "archivesSha256": {
+      "berlin_city_lod2_384_5810.pbo": "7de0bb1d539908f24e8594d7bbe269e7ea6e2f065bc115280142cfcb50b39a7f"
+    },
+    "cityModelIndexSha256": "d827c4321ccd4d2184e7bdace8666b2089c1899f8c1b7378b855c9b0244bb85e",
+    "exactPboMembersVerified": 1108,
+    "format": "berlin-signed-city-shards-1",
+    "physicsReadbackSha256": {
+      "lod2_384_5810": "0c747db8f2df8668a3f070ce2179da41aa377c5c1e8962bf3eb8ddd0e00e7fd4"
+    },
+    "signatureVerifiedWithFixtureKey": true,
+    "verifiedNativeModelCount": 1107
+  },
+  "nativeArchiveProofSha256": "3fad14846b6407218917f270c5a0bcee7147d7e5bd234b6e0a056ea4a1dd45af",
+  "nativeWindowsCompilerExit": 0,
+  "previousReadbackSha256": "b09586aa09a1130fe11b624110736fd8dce5e106d18db257e7aaddd366efb6a5",
+  "recompiledFloorModels": [
+    "berlin_debe06al32y00012",
+    "berlin_debe06yyb0000apk",
+    "berlin_debe06yyb0000ekf",
+    "berlin_debe06yyb0000esm",
+    "berlin_debe06yyb0000jg7",
+    "berlin_debe06yyb0000m4g",
+    "berlin_debe06yyb0000p4e",
+    "berlin_debe06yyb0000qbb",
+    "berlin_debe06yyb0000wwh_42181aa8c0d0970b"
+  ],
+  "scope": "Native signed model archive, engine playtest pending",
+  "verifiedExactUnchangedModelReadbacks": 1098
+}
