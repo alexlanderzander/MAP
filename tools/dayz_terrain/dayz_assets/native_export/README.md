@@ -56,7 +56,7 @@ Der nächste Lauf bestätigte die bestehenden Ergebnisse und exportierte weitere
 
 Nach der Fortsetzung über 22 weitere Kacheln liegen 49.291 geprüfte MLODs aus 95 Kacheln vor. Die nächste Kachel ist `LoD2_376_5820`. [Ergebnisbericht des 95-Kachel-Laufs](proofs/berlin-mlod-first-95.json)
 
-Bei einer Sichtfläche wird ein Dreieck mit getrennten Indizes und zwei exakt identischen Modellkoordinaten ausgelassen. Solch ein Dreieck hat im P3D keine Fläche. Das Manifest enthält für diese Ausnahme die nullbasierten Quellindizes aus Fläche und Dreieck. Andere entartete Dreiecke, ungültige Indizes, Kollision und begehbare Flächen werden anhand der bisherigen Regeln geprüft.
+Der Export lässt ein Sichtdreieck mit drei gültigen, getrennten Indizes aus, wenn seine drei P3D-Koordinaten exakt keine Fläche aufspannen. Das gilt auch für drei unterschiedliche Punkte auf einer Geraden. Das Manifest protokolliert die nullbasierten Quellindizes. Dünne Dreiecke mit einer Fläche sowie begehbare Flächen und Kollisionsformen unterliegen weiterhin ihrer jeweiligen Geometrieprüfung.
 
 ```bash
 "$bin/berlin-city-mlod-batch" "$GEOMETRY" "$NEW_SUFFIX" "$bin/berlin-city-mlod" \
@@ -66,3 +66,5 @@ Bei einer Sichtfläche wird ein Dreieck mit getrennten Indizes und zwei exakt id
 `--follow-seconds` wartet einmal pro ausstehender Kachel auf den geschriebenen `tile-state.json` und protokolliert den Fortschritt im laufenden Prozess. Nach Ablauf der Wartezeit schreibt der Export die noch offene Kachel in den Bericht. Ein späterer Start prüft erneut alle bereits abgeschlossenen Dateien in diesem Ausgabeordner. `--from-tile` beginnt einen separaten Bereich desselben Quellenplans. Der Bereichsnachweis zählt seine Kacheln getrennt vom zuvor verifizierten Anfang.
 
 Die zuvor zurückgestellte Kachel `LoD2_377_5819` liefert jetzt alle 1.103 MLODs. Im Modell `DEBE05YYR0000CPp` wurde genau das Sichtdreieck mit wiederholtem Eckpunkt erfasst. Der alte Exportnachweis für die ersten 113 Kacheln blieb erhalten. Acht bereits mit beiden Exporterversionen geschriebene Kacheln enthalten exakt dieselben Dateien. Ein Lauf mit echten Kacheldaten bestätigte das Warten auf neue Daten, den geordneten Leerlaufabbruch und das Fortsetzen. [Prüfbericht der wiederhergestellten Kachel](proofs/berlin-mlod-visual-corner-recovery.json)
+
+Mit der erweiterten Prüfung wurden `LoD2_384_5810` und `LoD2_384_5818` mit insgesamt 1.820 Gebäuden vollständig als MLOD exportiert. Je ein Sichtdreieck ist sowohl in den Dezimalkoordinaten der Quelle als auch im P3D-Format exakt flächenlos. Der unabhängige Rücklesetest verifiziert alle übrigen sichtbaren Dreiecke sowie die 10 bzw. 12 Roadway-Flächen der beiden korrigierten Modelle. Die amtlichen IDs, Modellreferenzen und Platzierungen stammen aus den unveränderten Quellkacheln. [Nachweis für beide Exporte](proofs/berlin-collinear-visual-source-recovery.json)

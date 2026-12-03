@@ -65,7 +65,7 @@ impl RawMesh {
         let mut number = 0;
         let vertices = &self.vertices;
         self.faces.retain(|face| {
-            let collapsed = collapsed_visual_triangle(vertices, face);
+            let collapsed = zero_area_visual_triangle(vertices, face);
             if collapsed {
                 omitted.push(number);
             }
@@ -76,7 +76,7 @@ impl RawMesh {
     }
 }
 
-fn collapsed_visual_triangle(vertices: &[Position], face: &[usize]) -> bool {
+fn zero_area_visual_triangle(vertices: &[Position], face: &[usize]) -> bool {
     let &[a, b, c] = face else {
         return false;
     };
@@ -86,7 +86,7 @@ fn collapsed_visual_triangle(vertices: &[Position], face: &[usize]) -> bool {
     let (Some(a), Some(b), Some(c)) = (vertices.get(a), vertices.get(b), vertices.get(c)) else {
         return false;
     };
-    a == b || a == c || b == c
+    mesh::zero_area_triangle(*a, *b, *c)
 }
 
 #[derive(Serialize)]
@@ -674,12 +674,26 @@ mod visual_tests {
     }
 
     #[test]
-    fn invalid_indices_and_other_thin_faces_still_fail_validation() {
+    fn omits_distinct_collinear_visual_triangle() {
+        let mut collinear = with_repeated_point();
+        collinear.vertices[3] = [2., 0., 0.];
+        assert!(zero_area_visual_triangle(
+            &collinear.vertices,
+            &collinear.faces[0]
+        ));
+        let (mesh, omitted) = collinear.visual_mesh().unwrap();
+        assert_eq!(omitted, [0]);
+        assert_eq!(mesh.faces, [vec![0, 1, 2]]);
+    }
+
+    #[test]
+    fn invalid_indices_and_nonzero_thin_faces_still_fail_validation() {
         let mut invalid = with_repeated_point();
         invalid.faces[0] = vec![0, 1, 1];
         assert!(invalid.visual_mesh().is_err());
-        let mut collinear = with_repeated_point();
-        collinear.vertices[3] = [2., 0., 0.];
-        assert!(collinear.visual_mesh().is_err());
+        let mut thin = with_repeated_point();
+        thin.vertices[3] = [2., 1e-12, 0.];
+        assert!(!zero_area_visual_triangle(&thin.vertices, &thin.faces[0]));
+        assert!(thin.visual_mesh().is_err());
     }
 }

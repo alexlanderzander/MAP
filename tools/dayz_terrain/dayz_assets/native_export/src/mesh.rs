@@ -32,6 +32,10 @@ fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
     ]
 }
 
+pub(crate) fn zero_area_triangle(a: Position, b: Position, c: Position) -> bool {
+    cross(difference(b, a), difference(c, a)) == [0.; 3]
+}
+
 fn dot(a: [f64; 3], b: [f64; 3]) -> f64 {
     a.into_iter().zip(b).map(|(x, y)| x * y).sum()
 }

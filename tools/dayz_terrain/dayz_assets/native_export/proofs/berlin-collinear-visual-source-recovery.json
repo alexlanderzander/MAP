@@ -1,0 +1,37 @@
+{
+  "format": "berlin-collinear-visual-source-recovery-1",
+  "scope": "Editable source MLOD; native compile and game pending.",
+  "models": 1820,
+  "tiles": [
+    {
+      "tile": "LoD2_384_5810",
+      "sealedCheckpointSha256": "7530167c8563f0f2a9d25cdb75a2157e5fac52db0d918dcf4f4278e21308cb3d",
+      "unchangedPlacementFileSha256": "2286cd10ea9a1e0266c182f812ee67654c537970902c88e04744b74af77d303a",
+      "exportManifestSha256": "de1deccf152d6ea5dd890f21302d90cb83e18c0f3e13a3af2efa7c9d60cd7b4b",
+      "validModels": 1107,
+      "repairedModel": "DEBE06YYB0000O9H",
+      "repairedModelSha256": "285754b82dc3989cbaca0fe318ff0b07fea35e8fa4f97ccf84f9539a8065b6e7",
+      "omittedZeroAreaTriangle": {
+        "sourceFaceIndex": 34,
+        "sourceSurfaceIndex": 2
+      },
+      "validatedVisualFacesOnRepairedModel": 465,
+      "validatedRoadwayFacesOnRepairedModel": 10
+    },
+    {
+      "tile": "LoD2_384_5818",
+      "sealedCheckpointSha256": "67a93b258d8becfb071937db757df558824f9ad975f8d8cc7e71744f177af347",
+      "unchangedPlacementFileSha256": "61cc98c22a0ee645ed204955f5c647b3a24497631c85b42b4f2d2173a5e46139",
+      "exportManifestSha256": "8004e0135f56dff1c409cf086e70c5a874adc52d75019e2fa2c34ca08776c4b2",
+      "validModels": 713,
+      "repairedModel": "DEBE04YY500001sr",
+      "repairedModelSha256": "f722bf79a19db75e2331d0af8a69cdf7993a231b983208f8ed5d554481af9ed5",
+      "omittedZeroAreaTriangle": {
+        "sourceFaceIndex": 36,
+        "sourceSurfaceIndex": 2
+      },
+      "validatedVisualFacesOnRepairedModel": 243,
+      "validatedRoadwayFacesOnRepairedModel": 12
+    }
+  ]
+}
