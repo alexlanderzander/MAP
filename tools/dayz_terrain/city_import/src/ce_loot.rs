@@ -36,6 +36,8 @@ struct Inputs {
     #[serde(default)]
     probe_placements: Vec<PathBuf>,
     native_batch: Option<batch::ProofFiles>,
+    #[serde(default)]
+    native_batches: Vec<batch::ProofGroup>,
 }
 
 #[derive(Deserialize)]
@@ -578,25 +580,16 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
     );
     let base = plan.parent().context("CE plan input has no parent")?;
     let native = native_world(&input, base)?;
-    ensure!(
-        input.native_batch.is_some() == !input.probe_placements.is_empty()
-            && (input.native_batch.is_none() || input.probes.is_empty()),
-        "Use either legacy native probe files or one complete native batch"
-    );
-    let (mut surveys, batch_receipt) = if let Some(proof) = &input.native_batch {
-        let batch = batch::accepted_surveys(&input, base, &native, proof)?;
-        (
-            batch.surveys,
-            Some(json!({
-                "planSha256": batch.plan_sha256,
-                "resultsSha256": batch.results_sha256,
-            })),
-        )
+    let proof_groups = batch::proof_groups(&input)?;
+    let (mut surveys, centers, batch_receipts) = if proof_groups.is_empty() {
+        let surveys = surveyed_inputs(&input, base, &native.terrain_sha)?;
+        let centers = model_centers(&input, base, &surveys)?;
+        (surveys, centers, Vec::new())
     } else {
-        (surveyed_inputs(&input, base, &native.terrain_sha)?, None)
+        let verified = batch::accepted_surveys(&input, base, &native, &proof_groups)?;
+        (verified.surveys, verified.centers, verified.receipts)
     };
     let survey_candidates = surveys.len();
-    let centers = model_centers(&input, base, &surveys)?;
     let mission = base.join(&input.stock_mission);
     let prototypes = xml_text(&mission.join("mapgroupproto.xml"))?;
     let doc = Document::parse(&prototypes)?;
@@ -696,8 +689,13 @@ pub fn export(plan: &Path, out: &Path) -> Result<()> {
                 .map(|p| &p.sha256)
                 .collect::<Vec<_>>());
         }
-        if let Some(batch) = batch_receipt {
-            receipt["nativeBatch"] = batch;
+        if input.native_batch.is_some() {
+            receipt["nativeBatch"] = batch_receipts
+                .first()
+                .context("Missing batch receipt")?
+                .clone();
+        } else if !batch_receipts.is_empty() {
+            receipt["nativeBatches"] = json!(batch_receipts);
         }
         write_json(&scratch.join("ce-plan.json"), &receipt)?;
         ensure!(

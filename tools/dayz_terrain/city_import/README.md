@@ -93,6 +93,21 @@ Verwende denselben CE-Eingabeplan mit den geprüften `modelPbos`, `modelIndexes`
 
 Der zugehörige Stager ist `stage-survey-structures.sh --batch` im Riffy-Repo. Nach einem vollständigen Engine-Lauf ergänzt du im Eingabeplan `"nativeBatch": {"plan": "berlin-survey-loot-plan.json", "results": "berlin-survey-loot-results.json"}`. Der Rust-Importer baut den erwarteten Plan aus den Quelldateien erneut auf. Er verlangt dieselben Prüfsummen, einen genau einmal erfassten Befund für jedes Gebäude und jeden Punkt und eine passende aktuelle Gebäudeklasse, Position und Orientierung. Innerhalb eines vollständigen Laufs werden nur Bodenpunkte mit passender Höhe übernommen. Abgebrochene Läufe oder unerwartete IDs liefern keine Freigabe.
 
+Für größere Gebäudegruppen enthält der gleiche Eingabeplan `nativeBatches`. Jeder Eintrag enthält seine eigenen `probePlacements`, die zu erzeugende Datei `plan` und die spätere Ergebnisdatei `results`. Die Planpfade stehen im gemeinsamen neuen Ausgabeordner. Der Importer liest die gepinnte WRP und die Modellarchive einmal pro Aufruf und weist wiederholte Gebäude oder Punkte über alle Kacheln gemeinsam ab. Alle Enginesichtungen müssen zu demselben signierten Kartenstand gehören.
+
+```json
+{
+  "nativeBatches": [
+    { "probePlacements": ["ost.json"], "plan": "plaene/ost.json", "results": "ost/profiles/berlin-survey-loot-results.json" },
+    { "probePlacements": ["west.json"], "plan": "plaene/west.json", "results": "west/profiles/berlin-survey-loot-results.json" }
+  ]
+}
+```
+
+Mit `loot-probe-plan ce-eingaben.json plaene` werden alle Pläne gemeinsam vorbereitet. Das Engine-Diagnoseprofil bleibt je Plan separat. Sobald alle Ergebnisse vorliegen, fassen `ce-loot-plan` und `loot-from-batch-probe` ausschließlich die gemeinsam geprüften Bodenpunkte zusammen. `ce-plan.json` dokumentiert die Prüfsummen aller Plan- und Ergebnispaare.
+
+Am signierten 13-Kachel-Stand waren die beiden gemeinsamen Pläne für 1.670 Gebäude und 14.393 Punkte bytegleich mit den Einzelergebnissen. Der Offline-Test mit synthetischen Ergebnissen übernahm je einen passenden Bodenpunkt aus beiden Plänen und wies unvollständige Ergebnisse sowie doppelte Gebäude ab. Die echte Messung in DayZ steht aus. [Offline-Prüfnachweis](proofs/native-model-loot-probe-multi-regression.json)
+
 ```bash
 ./target/release/riffy-berlin-city ce-loot-plan ce-eingaben.json ce-auswahl
 ./target/release/riffy-berlin-city loot-from-batch-probe ce-eingaben.json gepruefte-punkte.tsv

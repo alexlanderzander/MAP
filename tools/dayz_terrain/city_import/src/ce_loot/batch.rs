@@ -11,6 +11,35 @@ pub(super) struct ProofFiles {
     pub(super) results: PathBuf,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(super) struct ProofGroup {
+    probe_placements: Vec<PathBuf>,
+    #[serde(flatten)]
+    proof: ProofFiles,
+}
+
+type PendingProof<'a> = (&'a [PathBuf], &'a ProofFiles);
+
+pub(super) fn proof_groups(input: &Inputs) -> Result<Vec<PendingProof<'_>>> {
+    ensure!(
+        input.native_batch.is_some() == !input.probe_placements.is_empty()
+            && input.native_batches.len() <= MAX_PROBES
+            && (input.native_batch.is_none() || input.native_batches.is_empty())
+            && (input.probes.is_empty()
+                || (input.native_batch.is_none() && input.native_batches.is_empty())),
+        "Use either legacy native probe files, one nativeBatch, or an array of nativeBatches"
+    );
+    if let Some(proof) = &input.native_batch {
+        return Ok(vec![(input.probe_placements.as_slice(), proof)]);
+    }
+    Ok(input
+        .native_batches
+        .iter()
+        .map(|group| (group.probe_placements.as_slice(), &group.proof))
+        .collect())
+}
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct BatchPlan {
@@ -66,45 +95,65 @@ struct PointResult {
     terrain: f64,
 }
 
-fn request(
+struct Requests {
+    plans: Vec<BatchPlan>,
+    surveys: BTreeMap<String, Surveyed>,
+    centers: BTreeMap<String, [f64; 3]>,
+}
+
+fn requests(
     input: &Inputs,
     base: &Path,
     native: &NativeWorld,
-) -> Result<(BatchPlan, BTreeMap<String, Surveyed>)> {
+    placement_groups: &[&[PathBuf]],
+) -> Result<Requests> {
     ensure!(
         input.version == 1
             && input.probes.is_empty()
-            && (1..=MAX_PROBES).contains(&input.probe_placements.len())
+            && (1..=MAX_PROBES).contains(&placement_groups.len())
+            && placement_groups
+                .iter()
+                .all(|paths| (1..=MAX_PROBES).contains(&paths.len()))
             && (1..=MAX_PROBES).contains(&input.model_indexes.len())
             && (1..=MAX_PROBES).contains(&input.model_pbos.len()),
         "Native loot batches need source placements and pinned city indexes and PBOs"
     );
-    let indexed = indexed_models(&input.model_indexes, base)?;
     let mut surveys = BTreeMap::new();
-    let mut building_ids = BTreeSet::new();
-    let mut slot_ids = BTreeSet::new();
-    for placement in &input.probe_placements {
-        for building in read_placement(&base.join(placement))?.buildings {
-            if building.interior.slots.is_empty() {
-                continue;
+    let mut group_by_model = BTreeMap::new();
+    {
+        let indexed = indexed_models(&input.model_indexes, base)?;
+        let mut building_ids = BTreeSet::new();
+        let mut slot_ids = BTreeSet::new();
+        for (group_index, paths) in placement_groups.iter().enumerate() {
+            let first_building = surveys.len();
+            let first_slot = slot_ids.len();
+            for path in *paths {
+                for building in read_placement(&base.join(path))?.buildings {
+                    if building.interior.slots.is_empty() {
+                        continue;
+                    }
+                    for point in &building.interior.slots {
+                        ensure!(
+                            loot::valid_key(&point.id)
+                                && bounded_position(point.position.map(|f| f as f32))
+                                && slot_ids.insert(point.id.clone()),
+                            "Invalid or repeated requested slot {}",
+                            point.id
+                        );
+                    }
+                    let model = canonical(&building.model);
+                    add_survey(building, Some(&indexed), &mut surveys, &mut building_ids)?;
+                    group_by_model.insert(model, group_index);
+                    ensure!(
+                        surveys.len() - first_building <= MAX_BUILDINGS
+                            && slot_ids.len() - first_slot <= MAX_POINTS,
+                        "Native loot batch exceeds {MAX_BUILDINGS} buildings or {MAX_POINTS} points"
+                    );
+                }
             }
-            for point in &building.interior.slots {
-                ensure!(
-                    loot::valid_key(&point.id)
-                        && bounded_position(point.position.map(|f| f as f32))
-                        && slot_ids.insert(point.id.clone()),
-                    "Invalid or repeated requested slot {}",
-                    point.id
-                );
-            }
-            add_survey(building, Some(&indexed), &mut surveys, &mut building_ids)?;
-            ensure!(
-                surveys.len() <= MAX_BUILDINGS && slot_ids.len() <= MAX_POINTS,
-                "Native loot batch exceeds {MAX_BUILDINGS} buildings or {MAX_POINTS} points"
-            );
+            ensure!(surveys.len() > first_building, "Native loot batch is empty");
         }
     }
-    ensure!(!surveys.is_empty(), "Native loot batch is empty");
 
     let mut model_pbos = BTreeMap::new();
     for archive in &input.model_pbos {
@@ -123,7 +172,9 @@ fn request(
         );
     }
     let centers = model_centers(input, base, &surveys)?;
-    let mut buildings = BTreeMap::new();
+    let mut buildings: Vec<BTreeMap<String, Building>> = (0..placement_groups.len())
+        .map(|_| BTreeMap::new())
+        .collect();
     native.terrain.placements(|wrp_id, model, raw| {
         let path = canonical(model);
         if let Some(survey) = surveys.get(&path) {
@@ -138,32 +189,41 @@ fn request(
                 points: survey.slots.clone(),
             };
             ensure!(
-                buildings.insert(path, building).is_none(),
+                buildings[group_by_model[&path]]
+                    .insert(path, building)
+                    .is_none(),
                 "Repeated surveyed placement {model}"
             );
         }
         Ok(())
     })?;
     ensure!(
-        buildings.len() == surveys.len(),
+        buildings.iter().map(BTreeMap::len).sum::<usize>() == surveys.len(),
         "Some requested buildings are missing from the checked WRP"
     );
-    Ok((
-        BatchPlan {
+    let source_sha = native.terrain.sha256();
+    let index_sha: Vec<_> = input
+        .model_indexes
+        .iter()
+        .map(|p| p.sha256.clone())
+        .collect();
+    let plans = buildings
+        .into_iter()
+        .map(|buildings| BatchPlan {
             format: FORMAT,
             terrain_sha256: native.terrain_sha.clone(),
-            source_wrp_sha256: native.terrain.sha256(),
+            source_wrp_sha256: source_sha.clone(),
             baked_wrp_sha256: native.baked_sha.clone(),
-            model_pbos,
-            model_index_sha256: input
-                .model_indexes
-                .iter()
-                .map(|p| p.sha256.clone())
-                .collect(),
+            model_pbos: model_pbos.clone(),
+            model_index_sha256: index_sha.clone(),
             buildings: buildings.into_values().collect(),
-        },
+        })
+        .collect();
+    Ok(Requests {
+        plans,
         surveys,
-    ))
+        centers,
+    })
 }
 
 fn reconcile(plan: &BatchPlan, plan_sha: &str, results: Results) -> Result<loot::VerifiedPoints> {
@@ -237,20 +297,18 @@ fn reconcile(plan: &BatchPlan, plan_sha: &str, results: Results) -> Result<loot:
     Ok(passed)
 }
 
-pub(super) struct AcceptedBatch {
+pub(super) struct AcceptedBatches {
     pub(super) surveys: BTreeMap<String, Surveyed>,
-    pub(super) plan_sha256: String,
-    pub(super) results_sha256: String,
+    pub(super) centers: BTreeMap<String, [f64; 3]>,
+    pub(super) receipts: Vec<serde_json::Value>,
 }
 
-pub(super) fn accepted_surveys(
-    input: &Inputs,
-    base: &Path,
-    native: &NativeWorld,
+fn checked_results(
+    plan: &BatchPlan,
     proof: &ProofFiles,
-) -> Result<AcceptedBatch> {
-    let (plan, mut surveys) = request(input, base, native)?;
-    let mut manifest = serde_json::to_vec(&plan)?;
+    base: &Path,
+) -> Result<(loot::VerifiedPoints, serde_json::Value)> {
+    let mut manifest = serde_json::to_vec(plan)?;
     manifest.push(b'\n');
     let plan_path = base.join(&proof.plan);
     let result_path = base.join(&proof.results);
@@ -265,29 +323,70 @@ pub(super) fn accepted_surveys(
     );
     let plan_sha256 = format!("{:x}", Sha256::digest(&manifest));
     let results = fs::read(&result_path)?;
-    let passed = reconcile(&plan, &plan_sha256, serde_json::from_slice(&results)?)?;
-    surveys.retain(|_, survey| {
-        survey.slots.retain(|slot| passed.contains_key(&slot.id));
-        !survey.slots.is_empty()
+    let passed = reconcile(plan, &plan_sha256, serde_json::from_slice(&results)?)?;
+    let receipt = json!({
+        "planSha256": plan_sha256,
+        "resultsSha256": format!("{:x}", Sha256::digest(&results)),
     });
+    Ok((passed, receipt))
+}
+
+pub(super) fn accepted_surveys(
+    input: &Inputs,
+    base: &Path,
+    native: &NativeWorld,
+    groups: &[PendingProof<'_>],
+) -> Result<AcceptedBatches> {
+    let placements: Vec<_> = groups.iter().map(|(paths, _)| *paths).collect();
+    let Requests {
+        plans,
+        surveys: mut requested,
+        mut centers,
+    } = requests(input, base, native, &placements)?;
+    let mut surveys = BTreeMap::new();
+    let mut receipts = Vec::with_capacity(groups.len());
+    let mut passed_count = 0;
+    for (plan, (_, proof)) in plans.into_iter().zip(groups) {
+        let (passed, receipt) = checked_results(&plan, proof, base)?;
+        receipts.push(receipt);
+        passed_count += passed.len();
+        for building in plan.buildings {
+            let mut survey = requested
+                .remove(&building.model)
+                .context("Missing requested native building")?;
+            survey.slots.retain(|slot| passed.contains_key(&slot.id));
+            if !survey.slots.is_empty() {
+                surveys.insert(building.model, survey);
+            }
+        }
+    }
+    centers.retain(|model, _| surveys.contains_key(model));
     println!(
-        "{} buildings and {} slots approved by native batch",
+        "{} buildings and {} slots approved by {} native batches",
         surveys.len(),
-        passed.len()
+        passed_count,
+        receipts.len()
     );
-    Ok(AcceptedBatch {
+    Ok(AcceptedBatches {
         surveys,
-        plan_sha256,
-        results_sha256: format!("{:x}", Sha256::digest(&results)),
+        centers,
+        receipts,
     })
 }
 
 pub(crate) fn prepare(config: &Path, output: &Path) -> Result<()> {
     let input: Inputs = read_json(config)?;
     let base = config.parent().context("Batch input has no parent")?;
+    if !input.native_batches.is_empty() {
+        return prepare_groups(&input, base, output);
+    }
     let native = native_world(&input, base)?;
-    let (plan, _) = request(&input, base, &native)?;
-    write_json(output, &plan)?;
+    let requests = requests(&input, base, &native, &[&input.probe_placements])?;
+    let plan = requests
+        .plans
+        .first()
+        .context("Missing native batch plan")?;
+    write_json(output, plan)?;
     println!(
         "Prepared {} buildings and {} floor points for the native batch",
         plan.buildings.len(),
@@ -296,15 +395,64 @@ pub(crate) fn prepare(config: &Path, output: &Path) -> Result<()> {
     Ok(())
 }
 
+fn prepare_groups(input: &Inputs, base: &Path, output: &Path) -> Result<()> {
+    ensure!(
+        !output.exists() && !output.is_symlink(),
+        "Use a new native batch plan directory"
+    );
+    let groups = proof_groups(input)?;
+    let mut names = BTreeSet::new();
+    let mut files = Vec::with_capacity(groups.len());
+    for (_, proof) in &groups {
+        let name = proof
+            .plan
+            .file_name()
+            .and_then(|part| part.to_str())
+            .context("Missing native batch plan name")?;
+        ensure!(
+            name.strip_suffix(".json").is_some_and(loot::valid_key)
+                && names.insert(name)
+                && std::path::absolute(base.join(&proof.plan))? == std::path::absolute(output.join(name))?,
+            "Native batch plan paths must name distinct JSON files in the requested output directory"
+        );
+        files.push(name);
+    }
+    let native = native_world(input, base)?;
+    let placements: Vec<_> = groups.iter().map(|(paths, _)| *paths).collect();
+    let requests = requests(input, base, &native, &placements)?;
+    let scratch = output.with_extension(format!("part.{}", std::process::id()));
+    fs::create_dir(&scratch)?;
+    let result = (|| {
+        for (plan, name) in requests.plans.iter().zip(files) {
+            write_json(&scratch.join(name), plan)?;
+        }
+        ensure!(
+            !output.exists() && !output.is_symlink(),
+            "Native batch plan directory appeared during preparation"
+        );
+        fs::rename(&scratch, output)?;
+        println!(
+            "Prepared {} native loot probe batches",
+            requests.plans.len()
+        );
+        Ok(())
+    })();
+    if result.is_err() {
+        fs::remove_dir_all(&scratch)?;
+    }
+    result
+}
+
 pub(crate) fn export_points(config: &Path, output: &Path) -> Result<()> {
     let input: Inputs = read_json(config)?;
     let base = config.parent().context("Batch input has no parent")?;
-    let proof = input
-        .native_batch
-        .as_ref()
-        .context("Include nativeBatch.plan and nativeBatch.results")?;
+    let groups = proof_groups(&input)?;
+    ensure!(
+        !groups.is_empty(),
+        "Include a completed nativeBatch or nativeBatches"
+    );
     let native = native_world(&input, base)?;
-    let accepted = accepted_surveys(&input, base, &native, proof)?;
+    let accepted = accepted_surveys(&input, base, &native, &groups)?;
     let points = accepted
         .surveys
         .into_values()
@@ -321,6 +469,54 @@ pub(crate) fn export_points(config: &Path, output: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn config(extra: serde_json::Value) -> Inputs {
+        let mut input = json!({
+            "version": 1, "groupLimit": 12_000, "terrainPbo": "world.pbo",
+            "sourceWrp": "world.wrp", "stockMission": "stock", "modelPbos": [],
+        });
+        input
+            .as_object_mut()
+            .unwrap()
+            .extend(extra.as_object().unwrap().clone());
+        serde_json::from_value(input).unwrap()
+    }
+
+    #[test]
+    fn batch_groups_keep_each_plan_with_its_own_placements() {
+        let input = config(json!({"nativeBatches": [
+            {"probePlacements": ["east.json"], "plan": "east-plan.json", "results": "east-results.json"},
+            {"probePlacements": ["west1.json", "west2.json"], "plan": "west-plan.json", "results": "west-results.json"}
+        ]}));
+        let groups = proof_groups(&input).unwrap();
+        assert_eq!(groups.len(), 2);
+        assert_eq!(groups[0].0, [PathBuf::from("east.json")]);
+        assert_eq!(groups[0].1.results, Path::new("east-results.json"));
+        assert_eq!(
+            groups[1].0,
+            [PathBuf::from("west1.json"), PathBuf::from("west2.json")]
+        );
+        assert_eq!(groups[1].1.plan, Path::new("west-plan.json"));
+    }
+
+    #[test]
+    fn batch_inputs_preserve_singular_mode_and_reject_mixed_proof_formats() {
+        let native_batch = json!({"plan": "east-plan.json", "results": "east-results.json"});
+        let native_batches = json!([{"probePlacements": ["west.json"], "plan": "west-plan.json", "results": "west-results.json"}]);
+        let input = config(json!({"probePlacements": ["east.json"], "nativeBatch": native_batch}));
+        assert_eq!(proof_groups(&input).unwrap().len(), 1);
+        let mixed = config(
+            json!({"probePlacements": ["east.json"], "nativeBatch": native_batch,
+                                  "nativeBatches": native_batches}),
+        );
+        assert!(proof_groups(&mixed).is_err());
+        let mixed = config(json!({"nativeBatches": native_batches, "probes": [
+            {"placements": "east.json", "scriptLog": "east.log"}
+        ]}));
+        assert!(proof_groups(&mixed).is_err());
+        let orphan = config(json!({"probePlacements": ["orphan.json"]}));
+        assert!(proof_groups(&orphan).is_err());
+    }
 
     fn fixture() -> (BatchPlan, Results) {
         let buildings: Vec<_> = (0..2)

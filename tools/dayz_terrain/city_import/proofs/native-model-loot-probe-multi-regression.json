@@ -1,0 +1,27 @@
+{
+  "bakedWrpSha256": "17d4c4223362e3487cf5128d78610a85d58f75f70159611a312fb9aee8b2ed35",
+  "format": "berlin-native-loot-multi-batch-offline-regression-1",
+  "plannedUniqueBuildings": 1670,
+  "plannedUniquePoints": 14393,
+  "plans": {
+    "karlsbad-west": {
+      "buildings": 815,
+      "planSha256": "0dac7eb4e10aa2dedbff75c0849c96289fc91fff77228f577b74967c78c5258f",
+      "points": 8397
+    },
+    "wannsee-extension": {
+      "buildings": 855,
+      "planSha256": "49fc3a8d48bcc202fe14483714b3c26ba6bc132e0375575aaec22a095c71337f",
+      "points": 5996
+    }
+  },
+  "plansExactlyMatchPreviousSingleBatchPlans": true,
+  "rejectsDuplicateProbeSources": true,
+  "rejectsIncompleteResults": true,
+  "scope": "actual pinned terrain and model archives; synthetic probe results are not native game evidence",
+  "selectedGroupBudget": 12000,
+  "selectedGroups": 11921,
+  "stockGeometryMatches": 11919,
+  "syntheticAcceptedPoints": 2,
+  "terrainPboSha256": "08b223c58fa0d1f7b57b6c5ddf63651f07479724e680dfe4ba82db569c9fd32a"
+}
