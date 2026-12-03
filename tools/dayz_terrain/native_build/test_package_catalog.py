@@ -6,7 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from package_catalog import BuildError, create_manifest, pack, verify_release
+from package_catalog import BuildError, CITY, CITY_MODEL_INDEX_FORMAT, create_manifest, file_sha256, pack, verify_release
 
 
 class PackageCatalogTest(unittest.TestCase):
@@ -57,6 +57,34 @@ class PackageCatalogTest(unittest.TestCase):
         self.models.write_text("", encoding="utf-8")
         with self.assertRaisesRegex(BuildError, "model missing from the world"):
             create_manifest(self.plan, self.inputs, self.catalog, self.models)
+
+    def test_requires_city_receipt_and_rejects_replaced_compiled_file(self):
+        tile = "lod2_389_5818"
+        prefix = f"{CITY}/{tile}"
+        package = {"archive": f"berlin_city_{tile}.pbo", "prefix": prefix, "source": f"city/{tile}"}
+        plan = json.loads(self.plan.read_text())
+        plan["packages"].append(package)
+        self.plan.write_text(json.dumps(plan))
+        with self.models.open("a") as models:
+            models.write(f"{prefix}/berlin_fixture.p3d\n")
+        source = self.inputs / package["source"]
+        source.mkdir(parents=True)
+        model = source / "berlin_fixture.p3d"
+        config = source / "config.bin"
+        model.write_bytes(b"ODOL fixture only")
+        config.write_bytes(b"\0raP fixture only")
+        receipt = self.root / "receipt.json"
+        receipt.write_text(json.dumps({"format": CITY_MODEL_INDEX_FORMAT, "tiles": [{
+            "tile": tile, "package": package, "configSha256": file_sha256(config),
+            "models": [{"path": f"{prefix}/{model.name}", "odolSha256": file_sha256(model),
+                        "className": "Land_berlin_fixture"}],
+        }]}))
+        with self.assertRaisesRegex(BuildError, "No native compiler receipt"):
+            create_manifest(self.plan, self.inputs, self.catalog, self.models)
+        create_manifest(self.plan, self.inputs, self.catalog, self.models, [receipt])
+        config.write_bytes(b"\0raP replacement")
+        with self.assertRaisesRegex(BuildError, "differs from its verified compiler output"):
+            create_manifest(self.plan, self.inputs, self.root / "after-replace", self.models, [receipt])
 
     @unittest.skipUnless(os.environ.get("BERLIN_TEST_DAYZMAKE"), "needs the local dayzmake tool")
     def test_signing_exact_membership_and_content(self):

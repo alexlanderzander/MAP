@@ -20,6 +20,9 @@ from build_berlin import BuildError, file_sha256, read_pbo_string, require_new
 
 
 ROOT = "riffy/berlinfull"
+CITY = ROOT + "/models/city"
+CITY_TILE = re.compile(r"lod2_[0-9]{3}_[0-9]{4}")
+CITY_MODEL_INDEX_FORMAT = "berlin-city-model-index-1"
 TERRAIN = "berlinfull.pbo"
 MANIFEST = "catalog.json"
 MODEL_LIST = "world-models.txt"
@@ -142,6 +145,7 @@ def inventory(database):
                 PRIMARY KEY (archive, path)
             ) WITHOUT ROWID;
             CREATE TABLE required_models (path TEXT PRIMARY KEY) WITHOUT ROWID;
+            CREATE TABLE city_classes (name TEXT PRIMARY KEY) WITHOUT ROWID;
         """)
         yield index
     finally:
@@ -150,6 +154,47 @@ def inventory(database):
 
 def members_file(directory, archive):
     return directory / (archive + ".files.tsv")
+
+
+def verify_city_shards(directory, inventory, packages, receipts):
+    remaining = {
+        package["prefix"]: package for package in packages
+        if package["prefix"].startswith(CITY + "/")
+    }
+    for sha in receipts:
+        if not HASH.fullmatch(sha):
+            raise BuildError(f"Invalid city model index checksum: {sha}")
+        file = checked_file(directory / f"city-model-index-{sha}.json")
+        if file_sha256(file) != sha:
+            raise BuildError(f"Changed city model index: {file}")
+        doc = read_json(file)
+        if doc["format"] != CITY_MODEL_INDEX_FORMAT or not doc["tiles"]:
+            raise BuildError(f"Invalid city model index: {file}")
+        for tile in doc["tiles"]:
+            name = tile["tile"]
+            if not CITY_TILE.fullmatch(name):
+                raise BuildError(f"Invalid city tile: {name}")
+            prefix = f"{CITY}/{name}"
+            package = remaining.pop(prefix, None)
+            expected_package = {"archive": f"berlin_city_{name}.pbo", "prefix": prefix, "source": f"city/{name}"}
+            if (not package or tile["package"] != expected_package
+                    or any(package[key] != value for key, value in expected_package.items())):
+                raise BuildError(f"Wrong or repeated city shard for {name}")
+            expected = {"config.bin": tile["configSha256"]}
+            for model in tile["models"]:
+                path = model_reference(model["path"])
+                folder, _, filename = path.rpartition("/")
+                class_name = model["className"]
+                if folder != prefix or filename in expected or class_name != f"Land_{filename[:-4]}":
+                    raise BuildError(f"Wrong or repeated model in city index: {path}")
+                if not inventory.execute("INSERT OR IGNORE INTO city_classes VALUES (?)", (class_name,)).rowcount:
+                    raise BuildError(f"Repeated CfgVehicles class across city shards: {class_name}")
+                expected[filename] = model["odolSha256"]
+            actual = dict(inventory.execute("SELECT path, sha FROM files WHERE archive=?", (package["archive"],)))
+            if len(expected) < 2 or actual != expected:
+                raise BuildError(f"City shard differs from its verified compiler output: {name}")
+    if remaining:
+        raise BuildError(f"No native compiler receipt for city shard: {min(remaining)}")
 
 
 def read_catalog(directory, index):
@@ -180,6 +225,7 @@ def read_catalog(directory, index):
                               (archive, name, prefix + "/" + name, digest, size))
         if not index.execute("SELECT 1 FROM files WHERE archive=? AND path='config.bin'", (archive,)).fetchone():
             raise BuildError(f"No native config.bin listed for {archive}")
+    verify_city_shards(directory, index, packages, data.get("city_model_indexes", []))
 
     required = ("berlinfull.wrp", "data/layers/%.paa", "data/layers/%.rvmat")
     for pattern in required:
@@ -205,7 +251,7 @@ def read_catalog(directory, index):
     return packages
 
 
-def create_manifest(plan, root, output, world_models):
+def create_manifest(plan, root, output, world_models, city_model_indexes=()):
     require_new(output)
     input_plan = read_json(plan)
     packages = validated_packages(input_plan)
@@ -230,9 +276,18 @@ def create_manifest(plan, root, output, world_models):
                         verify_magic(stream, path, size)
                     writer.writerow((path, file_sha256(file), size))
             package["files_sha256"] = file_sha256(target)
-        write_json(catalog / MANIFEST, {"version": 1, "packages": packages,
-                                       "world_models_sha256": file_sha256(model_list),
-                                       "supplemental_models": supplemental})
+        manifest = {"version": 1, "packages": packages, "world_models_sha256": file_sha256(model_list),
+                    "supplemental_models": supplemental}
+        if city_model_indexes:
+            checksums = []
+            for receipt in city_model_indexes:
+                sha = file_sha256(checked_file(receipt))
+                if sha in checksums:
+                    raise BuildError(f"Repeated city model index: {receipt}")
+                shutil.copyfile(receipt, catalog / f"city-model-index-{sha}.json")
+                checksums.append(sha)
+            manifest["city_model_indexes"] = sorted(checksums)
+        write_json(catalog / MANIFEST, manifest)
         with inventory(parent / "inventory.sqlite") as index:
             read_catalog(catalog, index)
         require_new(output)
@@ -399,6 +454,7 @@ def main():
     manifest.add_argument("compiled", type=Path)
     manifest.add_argument("output", type=Path)
     manifest.add_argument("--world-models", type=Path, required=True)
+    manifest.add_argument("--city-model-index", type=Path, action="append", default=[])
     build = sub.add_parser("pack", help="pack and verify a local signed release")
     verify = sub.add_parser("verify", help="verify an existing signed release")
     for command in (build, verify):
@@ -413,7 +469,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "manifest":
-            create_manifest(args.plan, args.compiled, args.output, args.world_models)
+            create_manifest(args.plan, args.compiled, args.output, args.world_models, args.city_model_index)
             print(args.output / MANIFEST)
         elif args.action == "pack":
             proof = pack(args.catalog, args.compiled, args.private_key, args.public_key,
