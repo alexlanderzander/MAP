@@ -1,0 +1,24 @@
+{
+  "compiledNativeReceiptSha256": "a702b66a715b1db3919518a4aad2cc26829e9e10a657a48dad8ff234460819eb",
+  "compiledNativeWrpBytes": 108540522,
+  "compiledNativeWrpSha256": "d83188199186bb3ad9bf42b985c3e4b10fcf0b44320271b603133799c82a095d",
+  "compilerLogSha256": "6f740906081448cdcc2c7d5966d59b4225e7938564d86d0200d73d59997c98a3",
+  "format": "berlin-fischerhuettenweg-native-world-first-readback-1",
+  "generatedBeforePrimaryWorldGameLaunch": true,
+  "independentNativeConfirmationPending": true,
+  "physicalEquality": {
+    "indexedModelPaths": 11083,
+    "nativeElevations": 16777216,
+    "nativeMaterialCells": 1048576,
+    "objectIdsAndTransforms": 299439,
+    "orderedTerrainMaterials": 731
+  },
+  "physicalLogSha256": "183055447ef10bd71650bb8eafb88ec651ebb563fd9ccfeae99da4b047f4c6b7",
+  "physicalReaderSha256": "a92e70fc800872ed2d8ac156a00475325775f6b91047c9b3f34bf01029b8dbb3",
+  "protonExit": 247,
+  "sourceCompilerInputsSha256": "92722a791f8a403f28901bf1dc6142025875c9ac61d6895e763ff15e8b8b7cd4",
+  "sourceEditableWrpSha256": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+  "sourceReadyReceiptSha256": "87b63d29b7ab104e8e3811dc324df600fad3ed629d81f3fd53de4be0cd37b856",
+  "stagedWorld": "staging/berlin-fischerhuettenweg-compiler-stage.NWYrVi/charlottenburg-fischer-whole-world-compile-input",
+  "windowsCompilerExit": 0
+}

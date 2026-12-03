@@ -16,11 +16,21 @@ native=$(dirname -- "$(realpath -- "$0")")
 exec > "$log" 2>&1
 
 expected=$(jq -er '
-    select(.format == "berlin-fischerhuettenweg-whole-world-compiler-ready-1"
-           and .emptyOutputVerified and (.nativeCompilerRun | not)) | .compilerInputsSha256
+    select(.nativeCompilerRun == false)
+    | if .format == "berlin-fischerhuettenweg-whole-world-compiler-ready-1" and .emptyOutputVerified then
+        .compilerInputsSha256
+      elif .format == "berlin-reflink-native-recovery-input-1" and .freshOutputDirectoryEmpty
+           and .sourceWholeWorldReadyReceiptSha256 then
+        .recoveryInputsSha256
+      else empty end
 ' "$proof")
 read -r observed _ < <(sha256sum -- "$stage/inputs.sha256")
 [[ "$observed" == "$expected" && -z $(ls -A -- "$stage/output") && ! -e "$stage/binarize-direct.log" ]]
+usage=$("$importer" 2>&1 || true)
+if ! rg -q 'check-bake .*--physical' <<< "$usage"; then
+    printf 'The supplied world reader must support check-bake --physical.\n' >&2
+    exit 2
+fi
 for service in dayz-lan.service riffy-berlin-survival.service; do
     if systemctl --user is-active --quiet "$service"; then
         printf 'The world compiler needs the host while %s is inactive.\n' "$service" >&2

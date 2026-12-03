@@ -128,7 +128,7 @@ Beide Modellgruppen wurden erfolgreich binarisiert. Die ODOL-Rückleseprüfung e
 
 Für den isolierten Weltbau übernimmt `stage_city_world.sh` diese Compilerbasis, das geprüfte WRP und die sieben bestehenden signierten Modellgruppen. Das neue Projekt enthält 12.283 Eingabedateien und dieselben 22 signierten Stadtkacheln wie der frühere Charlottenburg-Weltbau. Gegenüber dessen eingefrorenen Eingaben ändern sich nur die vier neuen Modellpfade, die elf korrigierten Straßen-ODOLs und die drei Dateien für WRP, Modellliste und Weltbeleg. [Prüfbeleg der Weltbau-Eingaben](../native_build/proofs/berlin-fischerhuettenweg-whole-world-compiler-ready.json)
 
-`$FIRST_SIGNED_GROUP` und das Bash-Array `REMAINING_SIGNED_GROUPS` verweisen auf die sieben signierten Gruppen aus `verified-world.json`. `$CITY_IMPORTER` ist der geprüfte Rust-Weltleser. Nach der Vorbereitung benötigt der native Weltbau einen freien Compiler und einen eigenen Proton-Prefix aus dem neuen Projekt.
+`$FIRST_SIGNED_GROUP` und das Bash-Array `REMAINING_SIGNED_GROUPS` verweisen auf die sieben signierten Gruppen aus `verified-world.json`. `$CITY_IMPORTER` ist der geprüfte Rust-Weltleser mit Unterstützung für `check-bake --physical`. Nach der Vorbereitung benötigt der native Weltbau einen freien Compiler und einen eigenen Proton-Prefix aus dem neuen Projekt.
 
 ```bash
 bash "$BUILD/stage_city_world.sh" "$FISCHER_NATIVE_WORLD_BASE/compiler-seed" \
@@ -141,3 +141,5 @@ RIFFY_PROTON_HOST=1 bash "$BUILD/binarize-linux.sh" "$FISCHER_WHOLE_STAGE"
 ```
 
 Auf dem LAN-Rechner führt `run_fischer_whole_world_native.sh` den einzelnen Compilerlauf und den physischen Rücklesetest in derselben Unit aus. Rufe das Skript über seinen Dateipfad auf und übergib Projekt, fertigen Eingabebeleg, Rust-Weltleser und einen neuen Logpfad als vier Argumente. Bei Windows-Status 0 und Proton-Status 247 dokumentiert das Skript die physische Prüfung. Für die spätere Paketprüfung benötigt dieser Status eine getrennte native Bestätigung. [Ablauf für einen getrennten Bestätigungslauf](../native_build/AVUS-COMPILER-RECOVERY.md)
+
+Der erste Weltbau erzeugte eine 108.540.522 Byte große OPRW-Datei. Der unabhängige Rücklesetest bestätigt die Gleichheit aller 16.777.216 Höhenwerte, 1.048.576 Materialzellen, 731 geordneten Geländematerialien, 299.439 Objekttransformationen und 11.083 Modellindexpfade. Windows meldete 0 und Proton 247. Der Bestätigungslauf, Paketbau und Spieltest stehen aus. [Prüfbeleg des ersten Weltbaus](../native_build/proofs/berlin-fischerhuettenweg-native-world-first-readback.json)
