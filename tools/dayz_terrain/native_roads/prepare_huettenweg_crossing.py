@@ -9,7 +9,7 @@ from pathlib import Path
 from struct import pack, unpack
 
 import numpy as np
-from shapely import STRtree, union_all
+from shapely import STRtree, make_valid, union_all
 from shapely.affinity import affine_transform
 from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import linemerge
@@ -145,15 +145,28 @@ def retained(face):
     return Polygon(face).area >= MIN_FACE_AREA and min(dist(a, b) for a, b in zip(face, [*face[1:], face[0]])) >= MIN_FACE_EDGE
 
 
-def sections(frame, polygon, endpoints, ground):
+def checked_polygon(geometry):
+    if geometry.is_valid:
+        return geometry
+    repaired = union_all(list(geometry_parts(make_valid(geometry), "Polygon")))
+    if abs(repaired.area - geometry.area) > MIN_FACE_AREA:
+        raise ValueError("Clipping repair would change the surveyed bridge area")
+    return repaired
+
+
+def sections(frame, polygon, endpoints, ground, *, repair=False):
     if polygon.area < MIN_FACE_AREA:
         return
     a, _, _, d = endpoints
     stations = sorted({a, d, *endpoints, *range(ceil(a), floor(d), 2)})
     local = frame.local(polygon)
+    if repair:
+        local = checked_polygon(local)
     _, bottom, _, top = local.bounds
     for bl, bh in zip(stations[:-1], stations[1:], strict=True):
         strip = frame.projected(local.intersection(box(bl, bottom - 1., bh, top + 1.)))
+        if repair:
+            strip = checked_polygon(strip)
         if strip.area < MIN_FACE_AREA:
             continue
         for ground_part in ground.floor_parts(strip, (0, 0, 0)):
@@ -225,12 +238,12 @@ class RoadModel:
                 "roadway": self.roadway, "colliders": self.colliders}
 
 
-def build_surface(model, frame, area, ends, ground, grade, thickness, material):
+def build_surface(model, frame, area, ends, ground, grade, thickness, material, *, repair=False):
     _, a, b, _ = ends
     central = area.intersection(frame.projected(box(a, -40., b, 40.)))
-    for face in sections(frame, area.difference(central), ends, ground):
+    for face in sections(frame, area.difference(central), ends, ground, repair=repair):
         model.add_slab(face, grade, thickness, material, collision=True)
-    for face in sections(frame, central, ends, ground):
+    for face in sections(frame, central, ends, ground, repair=repair):
         model.add_slab(face, grade, thickness, material, collision=False)
     # Exact same plane at the same grade. Collision does not require the
     # smaller triangular cells used by Roadway for the terrain-boundary checks.
@@ -251,7 +264,7 @@ def barycentric(point, ground):
     return [((x + 1, y + 1), a + b - 1.), ((x + 1, y), 1. - b), ((x, y + 1), 1. - a)]
 
 
-def terrain_cut(surfaces, ground):
+def terrain_cut(surfaces, ground, *, minimum_elevation=MIN_UNDERPASS_GROUND, maximum_cut=6.):
     constraints = {}
     for model in surfaces:
         for face in model.surface:
@@ -261,7 +274,7 @@ def terrain_cut(surfaces, ground):
     constraints = [(point, [(key, w) for key, w in barycentric(point, ground) if w > 1e-8], cut)
                    for point, cut in sorted(constraints.items())]
     original = {key: ground._vertex(*key) for _, weights, _ in constraints for key, _ in weights}
-    floor_by_key = {key: min(value, MIN_UNDERPASS_GROUND + .00010) for key, value in original.items()}
+    floor_by_key = {key: min(value, minimum_elevation + .00010) for key, value in original.items()}
     current = original.copy()
     affected = defaultdict(list)
     for _, weights, ceiling in constraints:
@@ -284,8 +297,8 @@ def terrain_cut(surfaces, ground):
         current[key] = min(original[key], current[key] + max(0., limit))
     altered = {key: unpack("<f", pack("<f", value - .00005))[0] for key, value in current.items()
                if original[key] - value > .00001}
-    if not altered or max(original[key] - value for key, value in altered.items()) > 6.:
-        raise ValueError("Hüttenweg needs an unexpectedly deep terrain change")
+    if not altered or max(original[key] - value for key, value in altered.items()) > maximum_cut:
+        raise ValueError("The grade-separated crossing needs an unexpectedly deep terrain change")
     worst = max(sum(altered.get(key, original[key]) * weight for key, weight in weights) - ceiling
                 for _, weights, ceiling in constraints)
     if worst > .00002:
@@ -293,7 +306,7 @@ def terrain_cut(surfaces, ground):
     return altered, {"format": "berlin-editable-wrp-local-height-patch-1", "world": "berlinfull",
                      "heightGridStepM": ground.step, "constraintPositions": len(constraints),
                      "minTerrainClearanceM": GROUND_GAP - worst,
-                     "minimumPermittedCutElevationMnhn": MIN_UNDERPASS_GROUND,
+                     "minimumPermittedCutElevationMnhn": minimum_elevation,
                      "changedVertices": [{"column": col, "rowFromSouth": row,
                                           "utm": [FRAME[0] + col * ground.step, FRAME[1] + row * ground.step],
                                           "oldMnhn": original[col, row], "newMnhn": value,
@@ -341,7 +354,7 @@ def profiles(frame, route, ends, offsets, model, original, ground):
     return report
 
 
-def crossing_clearance(upper, lower):
+def crossing_clearance(upper, lower, *, minimum_required=4.50, deck_depth=DECK_DEPTH):
     low_faces = [Polygon([row[:2] for row in face]) for face in lower.surface]
     spatial = STRtree(low_faces)
     minimum, area, count = float("inf"), 0., 0
@@ -360,11 +373,11 @@ def crossing_clearance(upper, lower):
                     count += 1
                     if a - b < minimum:
                         minimum, at = a - b, [e, n]
-    if count < 50 or minimum < 4.50:
-        raise ValueError(f"Hüttenweg clearance fell to {minimum:.3f} m at {at}")
+    if count < 50 or minimum < minimum_required:
+        raise ValueError(f"Crossing clearance fell to {minimum:.3f} m at {at}")
     return {"overlappingGroundPlanM2": area, "intersectionVerticesVerified": count,
-            "minimumModelClearanceM": minimum, "minimumAtUtm": at, "assumedStructuralDepthM": DECK_DEPTH,
-            "maximumDepthAtModelDesignClearanceM": minimum + DECK_DEPTH - 4.50,
+            "minimumModelClearanceM": minimum, "minimumAtUtm": at, "assumedStructuralDepthM": deck_depth,
+            "maximumDepthAtModelDesignClearanceM": minimum + deck_depth - minimum_required,
             "measuredRealSoffitAvailable": False}
 
 

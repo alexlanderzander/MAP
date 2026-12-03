@@ -69,6 +69,8 @@ Beide amtlichen Achsen verlaufen im Grundriss über die erzeugten Fahrbahnfläch
 
 Für den Hüttenweg liegen inzwischen geprüfte Quellmodelle beider Höhenebenen und ein örtlicher Höhenpatch vor. Die neue A115-Fahrbahn erreicht dort auf den geprüften Spuren höchstens 7,23 % Längsgefälle. [Modell und Einbauschritte](HUETTENWEG-CROSSING.md)
 
+Am Fischerhüttenweg liegen geprüfte Quellmodelle für die AVUS, die Bahnbrücke und den gemeinsamen unteren Waldweg vor. Die neuen Autobahnspuren erreichen dort höchstens 3,25 % Längsgefälle. [Modelle und Messprotokoll](FISCHERHUETTENWEG-CROSSING.md)
+
 Für die Wiederholung sind im Prüfbeleg die beiden Achslisten, der Abruf der Geoportal-Daten, die acht Blocknummern und die MLOD-Prüfsummen festgehalten. Verwende den fortsetzbaren Blockbau mit fünf Zeilenfenstern (`15 9 15 9`, `16 9 16 10`, `17 10 17 11`, `18 11 18 12`, `19 12 19 12`) und den geprüften Block `r0014-c0009` als Anschluss. Prüfe anschließend die neuen Dateien mit `audit_street_corridor.py` und übergib den Anschluss als `--connection 14 9`. `--axis` erwartet einen Namen je Fahrtrichtung und die zugehörigen vollständigen Detailnetz-IDs. `--original-bridge` bezeichnet die beim Blockbau verwendete Potsdamer Brücke, `--additional-bridge` für diesen Lauf die Wannseebrücke. Der Lauf prüft, dass die zweite Maske keinen neuen Block schneidet.
 
 ## Anschlüsse der Potsdamer Brücke
