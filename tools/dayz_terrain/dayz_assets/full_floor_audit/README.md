@@ -139,3 +139,35 @@ Die 41 Gebäude-IDs sind von den 715 zuvor exportierten IDs dieser 29 Kacheln ge
 ## Fortschreibung bis Kachel 438
 
 Weitere 19 versiegelte Kacheln bringen die Bezirksrechnung auf 297.410 erfasste und 206.908 geeignete Grundrisse. Auf 17 dieser Kacheln wurden 250 geprüfte Erdgeschosse als editierbare P3Ds exportiert. Bei der Fortschreibung wurden die Dateien erneut geöffnet und gebäudeweise anhand von ID und Prüfsumme geprüft. Diese Hauptrechnung umfasst 182.872 Erdgeschosskandidaten (88,38 Prozent). Die getrennten Dach-, Kollisions- und Altbestandsreihen werden darin erst nach einem eigenen ID-Abgleich angerechnet. [Bezirksbericht](../proofs/berlin-438-tile-districts.json) · [Fortschreibung](../proofs/berlin-438-tile-verified-source-floors.json) · [Exportbeleg](cohorts/berlin-420-438-editable-floor-proof.json)
+
+## Zusammengeführter Quellenstand bis Kachel 438
+
+Die vier bisherigen Exportkohorten und fünf ergänzende Nachweise enthalten 5.589 verschiedene editierbare Modelle. Davon kommen 1.793 zu den bereits erfassten 3.796 Ersatzmodellen hinzu. Zusammen mit den 179.076 ursprünglichen Quellkandidaten ergeben sich 184.665 von 206.908 geeigneten Grundrissen (89,25 Prozent). Zur aggregierten 90-Prozent-Marke fehlen 1.553 Grundrisse in den 438 von 925 ausgewerteten Kacheln. Die Bezirke 08–11 haben in diesem Ausschnitt noch keine erfasste Grundgesamtheit. [Bezirks- und Kohortenbeleg](../proofs/berlin-438-combined-verified-source-floors.json)
+
+Das Zusammenführen prüft die Quittungen, Modellmanifeste und amtlichen Gebäude-IDs gegen die festgeschriebenen Prüfsummen. Wo ein älterer Durchgang nur eine Teilmenge abschloss, werden ausschließlich bereits exportierte IDs gezählt. Der gesonderte Dachfall in Mitte behielt alle Kollisionskomponenten und wurde physisch aus dem MLOD zurückgelesen. Der zusammengeführte Stand beschreibt editierbare Modelle und vorhandene Quellkandidaten. Einbau, native Paketierung und Begehbarkeit in DayZ brauchen eigene Nachweise.
+
+Aus dem Projektverzeichnis mit den bestehenden lokalen Arbeitsständen ausführen. Die optionale Indexdatei enthält pro Gebäude Manifest, Modellprüfsumme, Position und Zielpfad und kann eine spätere Auswahl nach Kachel vorbereiten.
+
+```bash
+p="$PWD/work/berlin-native"
+t="$p/test-prep"
+a="$p/MAP/tools/dayz_terrain/dayz_assets/full_floor_audit"
+first="$t/berlin-classified-entry-room-sweep.7yRZlT"
+after_358="$t/berlin-entry-room-after-358.JOCHud"
+after_390="$t/berlin-entry-room-after-390.wUlfeB"
+after_419="$t/berlin-entry-room-after-419.iUf4A5"
+ionice -c3 nice -n19 python3 "$a/record_combined_verified_coverage.py" \
+  --primary "$first/entry-room-sweep" "$first/full-171-tile-editable-mlods" \
+  --primary "$after_358/sweep" "$after_358/verified-editable-floor-models" \
+  --primary "$after_390/sweep" "$after_390/verified-editable-floor-models" \
+  --primary "$after_419/sweep" "$after_419/verified-editable-floor-models" \
+  --frozen "$t/berlin-frozen-171-editable.R2Kkz7/out" \
+  --frozen-audit "$t/wholeroom-expansion-audit.ghjQMN" \
+  --collision-pilot "$after_390/near-cap-pilot" \
+  --collision-complete "$after_390/near-cap-complete" \
+  --successor-roofs "$after_390/all-successor-roofs-sealed" \
+  --older-roofs "$t/berlin-older-roof-audit.48vCjI/out" \
+  --exact-roof "$t/berlin-roof-endpoint-zero-face.lzuQO4" \
+  --output /tmp/berlin-438-combined-verified-source-floors.json \
+  --export-index /tmp/berlin-438-editable-model-export-index.json
+```

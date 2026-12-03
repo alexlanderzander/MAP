@@ -1,0 +1,232 @@
+{
+  "cohorts": [
+    {
+      "editableModels": 2245,
+      "exportProofSha256": "3e0c50ab27151acc3fa9416b26b03d9afd4713891bdf2b0bbff69d2e4a550de1",
+      "name": "primary-172-358",
+      "sortedIdsSha256": "b71494ddd6f1a758793fdde67aaee3084fc069290398f432ead45928448b2c03",
+      "sourceAuditSha256": "0080334d3455285c2a5cfa32a79ae95553e0f39db4fb1fa7d52ca29de5feed90"
+    },
+    {
+      "editableModels": 586,
+      "exportProofSha256": "3ccb9a35e17b040ed0c2fdb8bfe15d124c2b9d43a434a71cb3718477a275d5d4",
+      "name": "primary-359-390",
+      "sortedIdsSha256": "b7ff235fb2445534bfcd99e991eaf7cf235a23df111562eb7d2ed4bcb4a65b74",
+      "sourceAuditSha256": "df036237b8cb40cb66d36aefbe61aee1b61bf3e583f9218b142046d56786b395"
+    },
+    {
+      "editableModels": 715,
+      "exportProofSha256": "5a035f69862efc4d489e33f80c801df28ef72fc3413fd39ba21eb44a7189d324",
+      "name": "primary-391-419",
+      "sortedIdsSha256": "c0823ffdcc4c0e7f595bfcb9fa2ff0a0139011b13e0a61a68063236b102139f1",
+      "sourceAuditSha256": "f46c7c09715a0c2b163876c52f6c2f5d113af7e61051c8b55b93460c06b1323d"
+    },
+    {
+      "editableModels": 250,
+      "exportProofSha256": "b408efb1adef570480765b9778a82596fbf8fb15fbe73bb704f3c20064e33e3b",
+      "name": "primary-420-438",
+      "sortedIdsSha256": "d20e0f5a869375b423fbd4b4d32336b2c9cf396a8509c84672b03498948b8d09",
+      "sourceAuditSha256": "4823a8ec51c5efafb9026a1cba35bfa86cb9d2f1b355b82d25d0e0bbcd21528b"
+    },
+    {
+      "editableModels": 962,
+      "name": "frozen-1-171",
+      "officialInfrastructureExcluded": 19,
+      "planSha256": "a3dae0c44eaca9f13b34a86d6e9f8a2624385564ad3abd5e76360be7a39132f7",
+      "progressSha256": "72c869770f36c63b375fa850c5ef553dcc58bc96a1bec35529b097830799b9de",
+      "sortedIdsSha256": "21878f2d9d23f922639abc22dd18064e268b1ba509cce80df2d8f572cf85a47b"
+    },
+    {
+      "completionProofSha256": "04f8b5f2db9ca6db37e90a0cb6656515927c91aa26851e2933b57e5b979bc821",
+      "editableModels": 41,
+      "name": "collision-391-419",
+      "pilotProofSha256": "347db15ead6290413bb152ddda1df3e3fbbc1e581b2937f66d76cf7b7f866a86",
+      "sortedIdsSha256": "1653a22a4b483cd4599b85566d283df1a012de612aa28c24b750ef1751c29e9e"
+    },
+    {
+      "auditedHolds": 854,
+      "complete": true,
+      "editableModels": 698,
+      "name": "roof-359-419",
+      "progressSha256": "129de4370dab634606f9974d938f9295a94b8e1ac304ed78fd365641da73e493",
+      "sortedIdsSha256": "050d488bab446a1943dff0913e27950cf86098fed9bc0f35f1f27048e1ef792d",
+      "totalHolds": 854,
+      "wholeCohortP3DReadback": true
+    },
+    {
+      "editableModels": 1,
+      "name": "roof-359-419-exact-visual-omission",
+      "physicalReadbackSha256": "a90419d90c2b4c19eb4403249e67181dc5c55811be07296dbe6978cbed07bd86",
+      "sortedIdsSha256": "163b2d9ed710d4c25336bb801789983e46a058fe2f83cdbffb17752b3873fc1c"
+    },
+    {
+      "auditedHolds": 106,
+      "complete": false,
+      "editableModels": 91,
+      "name": "roof-172-358-initial",
+      "progressSha256": "2251b647b085a01a6062cd4a3a56392acf59a2411b9b833be57af14b31cc1ffd",
+      "sortedIdsSha256": "6ae4b12114d218af93564dfacf0289487cd18371821f6205699fe68b8d214e6d",
+      "totalHolds": 1720,
+      "wholeCohortP3DReadback": false
+    }
+  ],
+  "distinctEditableReplacements": 5589,
+  "districtReportSha256": "972f60286b71a6d6225a741e9bc671de465e66144de273b431e9c976a095a2e4",
+  "districts": [
+    {
+      "eligibleFootprints": 11625,
+      "existingWholeFloorCandidates": 9191,
+      "id": "01",
+      "name": "Mitte",
+      "primaryEditableSources": 504,
+      "shortOf90PercentOnThisSourceScope": 439,
+      "sourceWholeFloorCandidateFraction": 0.86227957,
+      "supplementalEditableSources": 329,
+      "wholeFloorCandidatesAfterSourceReplacements": 10024
+    },
+    {
+      "eligibleFootprints": 489,
+      "existingWholeFloorCandidates": 375,
+      "id": "02",
+      "name": "Friedrichshain-Kreuzberg",
+      "primaryEditableSources": 24,
+      "shortOf90PercentOnThisSourceScope": 25,
+      "sourceWholeFloorCandidateFraction": 0.85071575,
+      "supplementalEditableSources": 17,
+      "wholeFloorCandidatesAfterSourceReplacements": 416
+    },
+    {
+      "eligibleFootprints": 2203,
+      "existingWholeFloorCandidates": 1997,
+      "id": "03",
+      "name": "Pankow",
+      "primaryEditableSources": 45,
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.92918747,
+      "supplementalEditableSources": 5,
+      "wholeFloorCandidatesAfterSourceReplacements": 2047
+    },
+    {
+      "eligibleFootprints": 22437,
+      "existingWholeFloorCandidates": 17440,
+      "id": "04",
+      "name": "Charlottenburg-Wilmersdorf",
+      "primaryEditableSources": 829,
+      "shortOf90PercentOnThisSourceScope": 1800,
+      "sourceWholeFloorCandidateFraction": 0.81980657,
+      "supplementalEditableSources": 125,
+      "wholeFloorCandidatesAfterSourceReplacements": 18394
+    },
+    {
+      "eligibleFootprints": 46173,
+      "existingWholeFloorCandidates": 40732,
+      "id": "05",
+      "name": "Spandau",
+      "primaryEditableSources": 150,
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.90245382,
+      "supplementalEditableSources": 787,
+      "wholeFloorCandidatesAfterSourceReplacements": 41669
+    },
+    {
+      "eligibleFootprints": 51147,
+      "existingWholeFloorCandidates": 45572,
+      "id": "06",
+      "name": "Steglitz-Zehlendorf",
+      "primaryEditableSources": 534,
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.90474515,
+      "supplementalEditableSources": 169,
+      "wholeFloorCandidatesAfterSourceReplacements": 46275
+    },
+    {
+      "eligibleFootprints": 25289,
+      "existingWholeFloorCandidates": 21852,
+      "id": "07",
+      "name": "Tempelhof-Schöneberg",
+      "primaryEditableSources": 852,
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.90739057,
+      "supplementalEditableSources": 243,
+      "wholeFloorCandidatesAfterSourceReplacements": 22947
+    },
+    {
+      "eligibleFootprints": 0,
+      "existingWholeFloorCandidates": 0,
+      "id": "08",
+      "name": "Neukölln",
+      "primaryEditableSources": 0,
+      "shortOf90PercentOnThisSourceScope": null,
+      "sourceWholeFloorCandidateFraction": null,
+      "supplementalEditableSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "eligibleFootprints": 0,
+      "existingWholeFloorCandidates": 0,
+      "id": "09",
+      "name": "Treptow-Köpenick",
+      "primaryEditableSources": 0,
+      "shortOf90PercentOnThisSourceScope": null,
+      "sourceWholeFloorCandidateFraction": null,
+      "supplementalEditableSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "eligibleFootprints": 0,
+      "existingWholeFloorCandidates": 0,
+      "id": "10",
+      "name": "Marzahn-Hellersdorf",
+      "primaryEditableSources": 0,
+      "shortOf90PercentOnThisSourceScope": null,
+      "sourceWholeFloorCandidateFraction": null,
+      "supplementalEditableSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "eligibleFootprints": 0,
+      "existingWholeFloorCandidates": 0,
+      "id": "11",
+      "name": "Lichtenberg",
+      "primaryEditableSources": 0,
+      "shortOf90PercentOnThisSourceScope": null,
+      "sourceWholeFloorCandidateFraction": null,
+      "supplementalEditableSources": 0,
+      "wholeFloorCandidatesAfterSourceReplacements": 0
+    },
+    {
+      "eligibleFootprints": 47545,
+      "existingWholeFloorCandidates": 41917,
+      "id": "12",
+      "name": "Reinickendorf",
+      "primaryEditableSources": 858,
+      "shortOf90PercentOnThisSourceScope": 0,
+      "sourceWholeFloorCandidateFraction": 0.90215585,
+      "supplementalEditableSources": 118,
+      "wholeFloorCandidatesAfterSourceReplacements": 42893
+    }
+  ],
+  "eligibleFootprints": 206908,
+  "evidenceScope": "Pinned source audits and editable MLOD manifests. Native OPRW placement, ODOL packages and in-game traversal require separate proof.",
+  "existingWholeFloorCandidates": 179076,
+  "format": "berlin-combined-verified-source-floor-coverage-1",
+  "primaryEditableSources": 3796,
+  "priorCoverageSha256": "42904a0ccc10563c54de4d88de09cf3d9b57fe31c3d6979691fd6065017152a5",
+  "runtimeCoverageVerified": false,
+  "scope": {
+    "catalogSha256": "5bb46b6c391f2a0cb725d16e2bbf3ac71484bcdfc1a9b50659cebb4e170f4138",
+    "completedTiles": 438,
+    "expectedTiles": 925,
+    "requestedBounds": [
+      368000,
+      5796000,
+      417152,
+      5845152
+    ],
+    "wholeCityCatalogProcessed": false
+  },
+  "shortOf90PercentOnThisSourceScope": 1553,
+  "sourceWholeFloorCandidateFraction": 0.89249812,
+  "supplementalEditableSources": 1793,
+  "wholeFloorCandidatesAfterSourceReplacements": 184665
+}
