@@ -1,0 +1,53 @@
+{
+  "authoritativeSuffix": {
+    "failures": [],
+    "nativeValidationPending": true,
+    "nextTile": "LoD2_378_5827",
+    "plan": {
+      "expectedTiles": 925,
+      "exporterSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+      "format": "berlin-city-mlod-source-batch-1",
+      "skippedTiles": 113,
+      "sourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+      "sourceTerrainWrpSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+      "startTile": "LoD2_377_5819"
+    },
+    "selectedRangeComplete": false,
+    "sourceBatchComplete": false,
+    "verifiedModels": 17912,
+    "verifiedTiles": 23
+  },
+  "format": "berlin-mlod-visual-corner-recovery-1",
+  "omissions": [
+    {
+      "cityGmlId": "DEBE05YYR0000CPp",
+      "faces": [
+        {
+          "sourceFaceIndex": 8,
+          "sourceSurfaceIndex": 0
+        }
+      ]
+    }
+  ],
+  "originalFailedTileReceiptSha256": "4d33c58dd6b8c0e4f1601909203483c2f135d2c2c35f20fbde74594cb0db7d35",
+  "originalSourcePlanSha256": "78d2b448cfc31b7ff562ba05fca14a1dabb595656315f257c404b13d5fd6fb82",
+  "overlapWithByteIdenticalExportFiles": [
+    "LoD2_377_5820",
+    "LoD2_377_5821",
+    "LoD2_377_5822",
+    "LoD2_377_5823",
+    "LoD2_377_5824",
+    "LoD2_377_5825",
+    "LoD2_377_5826",
+    "LoD2_378_5809"
+  ],
+  "preservedSourcePrefixModels": 57600,
+  "preservedSourcePrefixTiles": 113,
+  "recoveredTileManifestSha256": "09e275edbf3133cb24a46954561255260936ea09da50972900038e96b75e2a02",
+  "recoveredTileModels": 1103,
+  "scope": "editable MLOD files and bounded source-follow replay",
+  "sourceFollowReplaySha256": "5cbbb7f0250632ab84066a35982cb941c5dc21227e68ae48864e5445c306a55c",
+  "suffixReportSha256": "3163ff3796b00bcb0173165dadb8ba42231f2530c293fb76602884c28a2cc9b9",
+  "totalVerifiedModels": 75512,
+  "totalVerifiedTiles": 136
+}

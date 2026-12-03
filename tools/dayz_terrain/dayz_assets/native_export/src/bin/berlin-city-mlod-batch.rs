@@ -7,7 +7,7 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const INPUT_FILES: [&str; 4] = [
     "coverage.json",
@@ -22,6 +22,28 @@ const EXPORT_FILES: [&str; 4] = [
     "terrain-builder-pilot.txt",
 ];
 const RECEIPT: &str = "mlod-tile-state.json";
+
+#[derive(Default)]
+struct Progress {
+    verified: usize,
+    models: usize,
+    problems: Vec<Value>,
+}
+
+impl Progress {
+    fn write(&self, output: &Path, plan: &Value, next: Option<&str>) -> Result<()> {
+        let complete = next.is_none() && self.problems.is_empty();
+        let suffix = plan.get("startTile").is_some();
+        let mut report = json!({"plan": plan, "verifiedTiles": self.verified, "verifiedModels": self.models,
+            "nextTile": next, "failures": self.problems,
+            "sourceBatchComplete": complete && !suffix,
+            "nativeValidationPending": true});
+        if suffix {
+            report["selectedRangeComplete"] = json!(complete);
+        }
+        write_json(&output.join("mlod-source-report.json"), &report)
+    }
+}
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -366,7 +388,28 @@ fn audit_failure(source: &Path, exporter: &Path) -> Result<Value> {
         "stderr": String::from_utf8_lossy(&output.stderr).trim()}))
 }
 
-fn run(source: &Path, out: &Path, exporter: &Path, max_tiles: usize) -> Result<bool> {
+fn wait_for_checkpoint(path: &Path, timeout: Duration) -> Result<bool> {
+    let start = Instant::now();
+    loop {
+        if exists(path)? {
+            return Ok(true);
+        }
+        let remaining = timeout.saturating_sub(start.elapsed());
+        if remaining.is_zero() {
+            return Ok(false);
+        }
+        std::thread::sleep(remaining.min(Duration::from_secs(2)));
+    }
+}
+
+fn run(
+    source: &Path,
+    out: &Path,
+    exporter: &Path,
+    max_tiles: usize,
+    follow: Option<Duration>,
+    start_tile: Option<&str>,
+) -> Result<bool> {
     checked_dir(source)?;
     let source = source.canonicalize()?;
     let plan_path = source.join("batch-plan.json");
@@ -393,6 +436,14 @@ fn run(source: &Path, out: &Path, exporter: &Path, max_tiles: usize) -> Result<b
         );
         last = &tile.id;
     }
+    let start = match start_tile {
+        Some(start) => plan
+            .tiles
+            .iter()
+            .position(|tile| tile.id == start)
+            .context("The starting tile is missing from the source plan")?,
+        None => 0,
+    };
     let exporter_sha = file_sha(exporter)?;
     let exporter = exporter.canonicalize()?;
     let parent = out
@@ -421,9 +472,13 @@ fn run(source: &Path, out: &Path, exporter: &Path, max_tiles: usize) -> Result<b
         .open(lock_path)?;
     lock.try_lock()
         .context("Another MLOD batch writer holds this output")?;
-    let batch = json!({"format": "berlin-city-mlod-source-batch-1", "sourcePlanSha256": file_sha(&plan_path)?,
+    let mut batch = json!({"format": "berlin-city-mlod-source-batch-1", "sourcePlanSha256": file_sha(&plan_path)?,
         "sourceTerrainWrpSha256": plan.terrain_wrp_sha256, "exporterSha256": exporter_sha,
         "expectedTiles": plan.tiles.len()});
+    if start > 0 {
+        batch["startTile"] = json!(plan.tiles[start].id);
+        batch["skippedTiles"] = json!(start);
+    }
     let pin = out.join("mlod-batch-plan.json");
     if exists(&pin)? {
         ensure!(
@@ -443,23 +498,38 @@ fn run(source: &Path, out: &Path, exporter: &Path, max_tiles: usize) -> Result<b
     }
     checked_dir(&failures)?;
 
-    let (mut verified, mut models, mut new_tiles) = (0, 0, 0);
-    let mut problems = Vec::new();
+    let mut progress = Progress::default();
+    let mut new_tiles = 0;
     let mut next = None;
-    for planned in &plan.tiles {
+    for (number, planned) in plan.tiles.iter().enumerate().skip(start) {
         let tile = source.join(&planned.id);
         let target = out.join(&planned.id);
         let existing = exists(&target)?;
-        if !exists(&tile)? || (!existing && new_tiles == max_tiles) {
+        let source_exists = exists(&tile)?;
+        if existing {
             ensure!(
-                !existing,
+                source_exists,
                 "A previously exported source tile disappeared: {}",
                 planned.id
             );
-            next = Some(&planned.id);
-            break;
+        } else {
+            if new_tiles == max_tiles || (!source_exists && follow.is_none()) {
+                next = Some(planned.id.as_str());
+                break;
+            }
+            if let Some(timeout) = follow {
+                let checkpoint = tile.join("tile-state.json");
+                if !exists(&checkpoint)? {
+                    progress.write(&out, &batch, Some(&planned.id))?;
+                    println!("{}: waiting for the geometry checkpoint", planned.id);
+                    if !wait_for_checkpoint(&checkpoint, timeout)? {
+                        next = Some(planned.id.as_str());
+                        break;
+                    }
+                }
+            }
+            new_tiles += 1;
         }
-        new_tiles += usize::from(!existing);
         let failure = failures.join(format!("{}.json", planned.id));
         let mut checkpoint_sha = None;
         let mut audit = None;
@@ -499,8 +569,8 @@ fn run(source: &Path, out: &Path, exporter: &Path, max_tiles: usize) -> Result<b
         })();
         match result {
             Ok(count) => {
-                verified += 1;
-                models += count;
+                progress.verified += 1;
+                progress.models += count;
                 if exists(&failure)? {
                     fs::remove_file(&failure)?;
                 }
@@ -524,40 +594,53 @@ fn run(source: &Path, out: &Path, exporter: &Path, max_tiles: usize) -> Result<b
                     write_json(&failure, &report)?;
                 }
                 eprintln!("{}: {error:#}", planned.id);
-                problems.push(json!({"tile": planned.id, "error": report["error"],
+                progress.problems.push(json!({"tile": planned.id, "error": report["error"],
                     "detail": format!("failures/{}.json", planned.id),
                     "invalidModels": report["audit"]["report"]["invalid"].as_array().map(Vec::len)}));
             }
         }
+        if follow.is_some() && !existing {
+            progress.write(
+                &out,
+                &batch,
+                plan.tiles.get(number + 1).map(|tile| tile.id.as_str()),
+            )?;
+        }
     }
-    write_json(
-        &out.join("mlod-source-report.json"),
-        &json!({"plan": batch, "verifiedTiles": verified, "verifiedModels": models,
-        "nextTile": next, "failures": problems, "sourceBatchComplete": next.is_none() && problems.is_empty(),
-        "nativeValidationPending": true}),
-    )?;
-    Ok(problems.is_empty())
+    progress.write(&out, &batch, next)?;
+    Ok(progress.problems.is_empty())
 }
 
 fn main() -> Result<()> {
     let args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
-    let (source, out, exporter, max_tiles) = match args.as_slice() {
-        [source, out, exporter] => (source, out, exporter, 8),
-        [source, out, exporter, flag, count] if flag.as_os_str() == "--max-tiles" => (
-            source,
-            out,
-            exporter,
-            count
-                .to_str()
-                .context("Expected a positive tile limit")?
-                .parse()?,
-        ),
-        _ => bail!(
-            "Usage: berlin-city-mlod-batch GEOMETRY_BATCH OUTPUT BERLIN_CITY_MLOD [--max-tiles N]"
-        ),
+    let [source, out, exporter, options @ ..] = args.as_slice() else {
+        bail!(
+            "Usage: berlin-city-mlod-batch GEOMETRY_BATCH OUTPUT BERLIN_CITY_MLOD [--from-tile TILE] [--max-tiles N] [--follow-seconds N]"
+        );
     };
-    ensure!(max_tiles > 0, "Expected a positive tile limit");
-    if !run(source, out, exporter, max_tiles)? {
+    let mut limit = None;
+    let mut follow = None;
+    let mut start_tile = None;
+    for option in options.chunks(2) {
+        let [flag, value] = option else {
+            bail!("Expected a value after {}", option[0].display());
+        };
+        let value = value.to_str().context("Expected a UTF-8 argument")?;
+        match flag.to_str() {
+            Some("--from-tile") if start_tile.is_none() => start_tile = Some(value),
+            Some("--max-tiles") if limit.is_none() => limit = Some(value.parse::<usize>()?),
+            Some("--follow-seconds") if follow.is_none() => {
+                follow = Some(Duration::from_secs(value.parse()?))
+            }
+            _ => bail!("Unknown or repeated option {}", flag.display()),
+        }
+    }
+    let max_tiles = limit.unwrap_or(if follow.is_some() { usize::MAX } else { 8 });
+    ensure!(
+        max_tiles > 0 && !follow.is_some_and(|timeout| timeout.is_zero()),
+        "Expected a positive tile limit and wait time"
+    );
+    if !run(source, out, exporter, max_tiles, follow, start_tile)? {
         bail!("Some tiles failed; see mlod-source-report.json and failures/");
     }
     Ok(())

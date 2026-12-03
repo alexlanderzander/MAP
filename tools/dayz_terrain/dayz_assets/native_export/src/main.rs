@@ -3,7 +3,7 @@ mod mesh;
 use anyhow::{Context, Result, bail, ensure};
 use dayzmake_core::p3d::{LOD, P3D};
 use mesh::{FIRE, GEOMETRY, Mesh, Position, ROADWAY, VIEW};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -59,6 +59,46 @@ impl RawMesh {
     fn mesh(self) -> Result<Mesh> {
         Mesh::from_source(self.vertices, self.faces)
     }
+
+    fn visual_mesh(mut self) -> Result<(Mesh, Vec<usize>)> {
+        let mut omitted = Vec::new();
+        let mut number = 0;
+        let vertices = &self.vertices;
+        self.faces.retain(|face| {
+            let collapsed = collapsed_visual_triangle(vertices, face);
+            if collapsed {
+                omitted.push(number);
+            }
+            number += 1;
+            !collapsed
+        });
+        Ok((Mesh::from_source(self.vertices, self.faces)?, omitted))
+    }
+}
+
+fn collapsed_visual_triangle(vertices: &[Position], face: &[usize]) -> bool {
+    let &[a, b, c] = face else {
+        return false;
+    };
+    if a == b || a == c || b == c {
+        return false;
+    }
+    let (Some(a), Some(b), Some(c)) = (vertices.get(a), vertices.get(b), vertices.get(c)) else {
+        return false;
+    };
+    a == b || a == c || b == c
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct OmittedVisualFace {
+    source_surface_index: usize,
+    source_face_index: usize,
+}
+
+struct ModelAdjustments {
+    collision: mesh::CollisionChanges,
+    omitted_visual_faces: Vec<OmittedVisualFace>,
 }
 
 #[derive(Deserialize)]
@@ -132,10 +172,11 @@ impl Building {
         Ok(())
     }
 
-    fn build(&mut self) -> Result<(P3D, mesh::CollisionChanges)> {
+    fn build(&mut self) -> Result<(P3D, ModelAdjustments)> {
         let mut visual = LOD::new(1.);
         let mut far_source = LOD::new(3.);
         let mut exact_pairs = 0;
+        let mut omitted_visual_faces = Vec::new();
         let far_candidate = self
             .visual_surfaces
             .iter()
@@ -147,10 +188,16 @@ impl Building {
             .enumerate()
         {
             let material = texture(surface.color)?;
-            let mesh = surface
+            let (mesh, omitted) = surface
                 .raw
-                .mesh()
+                .visual_mesh()
                 .with_context(|| format!("Visual surface {i}"))?;
+            omitted_visual_faces.extend(omitted.into_iter().map(|source_face_index| {
+                OmittedVisualFace {
+                    source_surface_index: i,
+                    source_face_index,
+                }
+            }));
             mesh.append(&mut visual, &material, false)?;
             if far_candidate {
                 let coarse = mesh.coalesce_planar_pairs();
@@ -218,7 +265,13 @@ impl Building {
         p3d.lods.push(mesh::collision(VIEW, &components)?);
         p3d.lods.push(mesh::collision(FIRE, &components)?);
         p3d.lods.iter_mut().for_each(mesh::flat_shading);
-        Ok((p3d, changes))
+        Ok((
+            p3d,
+            ModelAdjustments {
+                collision: changes,
+                omitted_visual_faces,
+            },
+        ))
     }
 }
 
@@ -465,14 +518,18 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
             building.name,
             x + 200_000.
         )?;
-        records.push(json!({"name": building.name, "cityGmlId": building.city_gml_id, "className": building.class_name,
+        let mut record = json!({"name": building.name, "cityGmlId": building.city_gml_id, "className": building.class_name,
             "nativeModelPath": building.native_model_path, "dayzXYZ": building.dayz_xyz,
             "tile":building.tile, "originUtm":building.origin_utm, "file": file, "sha256": file_sha(&path)?,
             "interior":building.interior,
-            "collisionComponents":building.collision_components.len() - changes.covered_collapses.len(),
-            "coveredDegenerateCollision":collapsed_records(&changes.covered_collapses),
-            "normalizedCollisionWinding":changes.reversed_rings,
-            "lods": lod_statistics(&reread)}));
+            "collisionComponents":building.collision_components.len() - changes.collision.covered_collapses.len(),
+            "coveredDegenerateCollision":collapsed_records(&changes.collision.covered_collapses),
+            "normalizedCollisionWinding":changes.collision.reversed_rings,
+            "lods": lod_statistics(&reread)});
+        if !changes.omitted_visual_faces.is_empty() {
+            record["omittedDegenerateVisualFaces"] = json!(changes.omitted_visual_faces);
+        }
+        records.push(record);
     }
     classes.flush()?;
     templates.flush()?;
@@ -524,13 +581,19 @@ fn audit(source: &Path, only: BTreeSet<String>) -> Result<()> {
         let result = building.verify_identity().and_then(|_| building.build());
         match result {
             Ok((_, changes))
-                if !changes.covered_collapses.is_empty() || !changes.reversed_rings.is_empty() =>
+                if !changes.collision.covered_collapses.is_empty()
+                    || !changes.collision.reversed_rings.is_empty()
+                    || !changes.omitted_visual_faces.is_empty() =>
             {
-                repaired.push(json!({
+                let mut record = json!({
                     "name": building.name, "cityGmlId": building.city_gml_id,
-                    "coveredDegenerateCollision": collapsed_records(&changes.covered_collapses),
-                    "normalizedCollisionWinding": changes.reversed_rings
-                }))
+                    "coveredDegenerateCollision": collapsed_records(&changes.collision.covered_collapses),
+                    "normalizedCollisionWinding": changes.collision.reversed_rings
+                });
+                if !changes.omitted_visual_faces.is_empty() {
+                    record["omittedDegenerateVisualFaces"] = json!(changes.omitted_visual_faces);
+                }
+                repaired.push(record);
             }
             Ok(_) => {}
             Err(error) => invalid.push(json!({
@@ -587,5 +650,36 @@ fn main() -> Result<()> {
         _ => bail!(
             "Usage: berlin-city-mlod export GEOMETRY_JSON NEW_DIRECTORY [MODEL_NAME...] | audit GEOMETRY_JSON [MODEL_NAME...] | compare BLENDER_MLOD DIRECT_MLOD"
         ),
+    }
+}
+
+#[cfg(test)]
+mod visual_tests {
+    use super::*;
+
+    fn with_repeated_point() -> RawMesh {
+        RawMesh {
+            vertices: vec![[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [1., 0., 0.]],
+            faces: vec![vec![0, 1, 3], vec![0, 1, 2]],
+        }
+    }
+
+    #[test]
+    fn omits_only_repeated_coordinate_visual_triangle() {
+        let (mesh, omitted) = with_repeated_point().visual_mesh().unwrap();
+        assert_eq!(omitted, [0]);
+        assert_eq!(mesh.faces, [vec![0, 1, 2]]);
+        assert_eq!(mesh.points.len(), 4);
+        assert!(with_repeated_point().mesh().is_err());
+    }
+
+    #[test]
+    fn invalid_indices_and_other_thin_faces_still_fail_validation() {
+        let mut invalid = with_repeated_point();
+        invalid.faces[0] = vec![0, 1, 1];
+        assert!(invalid.visual_mesh().is_err());
+        let mut collinear = with_repeated_point();
+        collinear.vertices[3] = [2., 0., 0.];
+        assert!(collinear.visual_mesh().is_err());
     }
 }
