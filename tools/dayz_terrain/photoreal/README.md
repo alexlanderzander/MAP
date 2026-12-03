@@ -43,6 +43,28 @@ blender --background --python-exit-code 1 \
   --out GeneratedBerlin/DayZ-Photoreal/Preview --save-scene
 ```
 
+## Amtliche TrueDOP-Ausschnitte prüfen
+
+`truedop_tiles.py` liest die Inventur des Rust-Imports und ergänzt die Prüfsummen der fertig geladenen regionalen ZIP-Archive. Für jedes gelistete JP2 prüft es die Blattschnittkoordinaten, die 20-cm-Pixel und EPSG:25833 getrennt anhand des eingebetteten GMLJP2 und GeoJP2. Fehlende oder für den Prüflauf ausgelassene Archive stehen ausdrücklich im Index. Der Anbieter gibt für die Luftbilder eine Lagegenauigkeit von ±0,4 m an. [Geoportal Berlin · TrueDOP20RGBI Sommer 2025](https://gdi.berlin.de/geonetwork/geonetwork/api/records/488857c4-d13f-410e-bf3b-569ca73af5d2)
+
+```bash
+python3 tools/dayz_terrain/photoreal/truedop_tiles.py index \
+  --source "$TRUE_DOP_INVENTORY" --archive Nordwest.zip \
+  --out GeneratedBerlin/TrueDOP-Nordwest.json
+
+python3 tools/dayz_terrain/photoreal/truedop_tiles.py crop \
+  --source "$TRUE_DOP_INVENTORY" --index GeneratedBerlin/TrueDOP-Nordwest.json \
+  --districts GeneratedBerlin/NativeCoverage/boundaries/berlin-districts-epsg25833.geojson \
+  --bounds 379904 5828016 380096 5828208 \
+  --out GeneratedBerlin/Reinickendorf-TrueDOP
+```
+
+Der Ausschnittbefehl verwendet OpenJPEG (`opj_decompress`), NumPy und Shapely. Er liest selektiv nur die sich überschneidenden Archivmitglieder und dekodiert daraus die angeforderten Pixel. Die zwei eingebetteten Georeferenzen müssen übereinstimmen. Das Rechteck muss in den amtlichen Berliner Grenzen und lückenlos auf den indizierten Blättern liegen. Bei unvollständigen oder auffällig leeren Bildpixeln bricht der Export ab.
+
+`orthophoto-rgb.png` behält die originale Auflösung und kann mit `preview.py --ortho ... --bounds 379904 5828016 380096 5828208` als georeferenzierte Textur verwendet werden. `satellite-patch-3m.png` mittelt jeweils 15 × 15 Originalpixel für den 16K-Rasterstand. Beide Bilder erhalten ein Worldfile. `truedop-crop.json` nennt die originalen ZIP- und JP2-Prüfsummen, beide Pixelrahmen, die Prüfsumme der Bezirksgrenzen und den exakten Pixelversatz im 16K-Satellitenbild. Der Ausschnitt kann beim nächsten Kartenbau an dieser Stelle übernommen werden. Flächen jenseits der Berliner Luftbildabdeckung brauchen die bestehende Grundtextur.
+
+Die Probe in Reinickendorf prüfte die Metadaten von 19 Nordwest-Blättern. Der 192 × 192 m große Ausschnitt umfasste 921.600 Originalpixel aus zwei benachbarten Blättern. Der Export verifizierte durchgehende Belegung an ihrer gemeinsamen Grenze und erzeugte 64 × 64 Satellitenpixel mit Versatz 3968 Pixel nach Osten und 5648 Pixel nach Süden. Eine zweite Decodierung bestätigte die Originalpixellage direkt östlich der Blattgrenze. Der Einbau ins vollständige Satellitenraster und die Kontrolle in DayZ stehen für diesen Ausschnitt aus.
+
 ## Datenquellen
 
 - Luftbild für die Gesamtkarte über den LGB-WMS, © GeoBasis-DE/LGB, dl-de/by-2-0 und © Geoportal Berlin, dl-de/by-2-0 (Daten geändert). [LGB-Dienst](https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductPreview&PRODUCTID=7a503f0f-db46-4772-80e3-b27733fd7acd) · [Datenlizenz Deutschland – Namensnennung](https://www.govdata.de/dl-de/by-2-0)
