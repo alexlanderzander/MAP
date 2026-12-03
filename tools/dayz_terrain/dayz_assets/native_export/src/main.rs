@@ -132,7 +132,7 @@ impl Building {
         Ok(())
     }
 
-    fn build(&mut self) -> Result<(P3D, Vec<[usize; 2]>)> {
+    fn build(&mut self) -> Result<(P3D, mesh::CollisionChanges)> {
         let mut visual = LOD::new(1.);
         let mut far_source = LOD::new(3.);
         let mut exact_pairs = 0;
@@ -183,7 +183,7 @@ impl Building {
         );
         let mesh::CollisionParts {
             solids: components,
-            covered_collapses,
+            changes,
         } = mesh::collision_parts(&self.collision_components, &limits)?;
         let selection_weights: usize = components
             .iter()
@@ -218,7 +218,7 @@ impl Building {
         p3d.lods.push(mesh::collision(VIEW, &components)?);
         p3d.lods.push(mesh::collision(FIRE, &components)?);
         p3d.lods.iter_mut().for_each(mesh::flat_shading);
-        Ok((p3d, covered_collapses))
+        Ok((p3d, changes))
     }
 }
 
@@ -441,7 +441,7 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
         building
             .verify_identity()
             .with_context(|| building.name.clone())?;
-        let (p3d, collapses) = building.build().with_context(|| building.name.clone())?;
+        let (p3d, changes) = building.build().with_context(|| building.name.clone())?;
         let file = format!("models/{}.p3d", building.name);
         let path = out.join(&file);
         p3d.write(&mut File::create(&path)?)
@@ -469,8 +469,9 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
             "nativeModelPath": building.native_model_path, "dayzXYZ": building.dayz_xyz,
             "tile":building.tile, "originUtm":building.origin_utm, "file": file, "sha256": file_sha(&path)?,
             "interior":building.interior,
-            "collisionComponents":building.collision_components.len() - collapses.len(),
-            "coveredDegenerateCollision":collapsed_records(&collapses),
+            "collisionComponents":building.collision_components.len() - changes.covered_collapses.len(),
+            "coveredDegenerateCollision":collapsed_records(&changes.covered_collapses),
+            "normalizedCollisionWinding":changes.reversed_rings,
             "lods": lod_statistics(&reread)}));
     }
     classes.flush()?;
@@ -522,10 +523,15 @@ fn audit(source: &Path, only: BTreeSet<String>) -> Result<()> {
     for mut building in tile.buildings {
         let result = building.verify_identity().and_then(|_| building.build());
         match result {
-            Ok((_, collapses)) if !collapses.is_empty() => repaired.push(json!({
-                "name": building.name, "cityGmlId": building.city_gml_id,
-                "coveredDegenerateCollision": collapsed_records(&collapses)
-            })),
+            Ok((_, changes))
+                if !changes.covered_collapses.is_empty() || !changes.reversed_rings.is_empty() =>
+            {
+                repaired.push(json!({
+                    "name": building.name, "cityGmlId": building.city_gml_id,
+                    "coveredDegenerateCollision": collapsed_records(&changes.covered_collapses),
+                    "normalizedCollisionWinding": changes.reversed_rings
+                }))
+            }
             Ok(_) => {}
             Err(error) => invalid.push(json!({
                 "name": building.name, "cityGmlId": building.city_gml_id,

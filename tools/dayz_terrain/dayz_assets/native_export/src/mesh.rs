@@ -1,5 +1,7 @@
 use anyhow::{Context, Result, ensure};
 use dayzmake_core::p3d::{Face, LOD, Point, Tagg, Vertex};
+use serde::Serialize;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const GEOMETRY: f32 = 1e13;
@@ -206,25 +208,34 @@ fn outline_edges(outline: &[[f32; 2]]) -> impl Iterator<Item = ([f32; 2], [f32; 
     points.clone().zip(points.cycle().skip(1))
 }
 
-fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<Mesh> {
+fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<(Mesh, bool)> {
     let count = outline.len();
     ensure!(
         (3..=64).contains(&count) && bottom.is_finite() && top.is_finite() && top > bottom,
         "Collision needs a nonempty convex prism"
     );
+    let clockwise = signed_side(outline[0], outline[1], outline[2]) < -1e-10;
+    let winding = if clockwise { -1. } else { 1. };
     for (i, (a, b)) in outline_edges(outline).enumerate() {
         let c = outline[(i + 2) % count];
         ensure!(
-            signed_side(a, b, c) > 1e-10,
-            "Collision outline is nonconvex or wound backwards"
+            winding * signed_side(a, b, c) > 1e-10,
+            "Collision outline is nonconvex or has an ambiguous corner"
         );
         ensure!(
             outline
                 .iter()
-                .all(|&point| signed_side(a, b, point) >= -1e-10),
+                .all(|&point| winding * signed_side(a, b, point) >= -1e-10),
             "Collision outline crosses a supporting edge"
         );
     }
+    let outline = if clockwise {
+        let mut points = outline.to_vec();
+        points[1..].reverse();
+        Cow::Owned(points)
+    } else {
+        Cow::Borrowed(outline)
+    };
     let points = [bottom, top]
         .into_iter()
         .flat_map(|h| outline.iter().map(move |&[e, n]| [e, n, h]))
@@ -237,7 +248,7 @@ fn prism(outline: &[[f32; 2]], [bottom, top]: [f32; 2]) -> Result<Mesh> {
         let j = (i + 1) % count;
         faces.extend([vec![i, j, count + j], vec![i, count + j, count + i]]);
     }
-    Mesh::from_source(points, faces)
+    Ok((Mesh::from_source(points, faces)?, clockwise))
 }
 
 fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
@@ -253,26 +264,47 @@ fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
     }
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReversedRing {
+    source_component_index: usize,
+    source_vertex_indices: Vec<usize>,
+}
+
+pub struct CollisionChanges {
+    pub covered_collapses: Vec<[usize; 2]>,
+    pub reversed_rings: Vec<ReversedRing>,
+}
+
 pub struct CollisionParts {
     pub solids: Vec<Mesh>,
-    pub covered_collapses: Vec<[usize; 2]>,
+    pub changes: CollisionChanges,
 }
 
 pub fn collision_parts(outlines: &[Vec<[f32; 2]>], limits: &[[f32; 2]]) -> Result<CollisionParts> {
     let mut solids = Vec::new();
     let mut solid_indices = Vec::new();
     let mut collapsed = Vec::new();
+    let mut reversed_rings = Vec::new();
     for (i, (outline, &[low, high])) in outlines.iter().zip(limits).enumerate() {
         match collapsed_triangle(outline) {
             Some(segment) if low.is_finite() && high.is_finite() && low < high => {
                 collapsed.push((i, segment));
             }
             _ => {
-                solids.push(
-                    prism(outline, [low, high])
-                        .with_context(|| format!("Collision component {i}"))?,
-                );
-                solid_indices.push(i);
+                let (solid, clockwise) = prism(outline, [low, high])
+                    .with_context(|| format!("Collision component {i}"))?;
+                solids.push(solid);
+                let winding = if clockwise { -1. } else { 1. };
+                solid_indices.push((i, winding));
+                if clockwise {
+                    reversed_rings.push(ReversedRing {
+                        source_component_index: i,
+                        source_vertex_indices: std::iter::once(0)
+                            .chain((1..outline.len()).rev())
+                            .collect(),
+                    });
+                }
             }
         }
     }
@@ -284,19 +316,26 @@ pub fn collision_parts(outlines: &[Vec<[f32; 2]>], limits: &[[f32; 2]]) -> Resul
         let cover = solid_indices
             .iter()
             .copied()
-            .find(|&j| {
+            .find(|&(j, winding)| {
                 let [cover_low, cover_high] = limits[j];
                 cover_low <= low
                     && cover_high >= high
-                    && outline_edges(&outlines[j])
-                        .all(|(a, b)| segment.iter().all(|&p| signed_side(a, b, p) >= 0.))
+                    && outline_edges(&outlines[j]).all(|(a, b)| {
+                        segment
+                            .iter()
+                            .all(|&p| winding * signed_side(a, b, p) >= 0.)
+                    })
             })
+            .map(|(index, _)| index)
             .with_context(|| format!("Collapsed collision component {i} has no covering solid"))?;
         covered_collapses.push([i, cover]);
     }
     Ok(CollisionParts {
         solids,
-        covered_collapses,
+        changes: CollisionChanges {
+            covered_collapses,
+            reversed_rings,
+        },
     })
 }
 
@@ -447,13 +486,31 @@ mod tests {
 
     #[test]
     fn concave_and_crossed_collision_prisms_are_rejected() {
-        let concave = [[0., 0.], [2., 0.], [1., 1.], [2., 2.], [0., 2.]];
+        let mut concave = [[0., 0.], [2., 0.], [1., 1.], [2., 2.], [0., 2.]];
         assert!(prism(&concave, [-0.5, 5.]).is_err());
-        let crossed = [[0., 2.], [-1., -1.], [2., 1.], [-2., 1.], [1., -1.]];
+        concave[1..].reverse();
+        assert!(prism(&concave, [-0.5, 5.]).is_err());
+        let mut crossed = [[0., 2.], [-1., -1.], [2., 1.], [-2., 1.], [1., -1.]];
         assert!(prism(&crossed, [-0.5, 5.]).is_err());
-        let solid = prism(&[[0., 0.], [2., 0.], [0., 2.]], [-0.5, 5.]).unwrap();
-        assert_eq!(solid.points.len(), 6);
-        assert_eq!(solid.faces.len(), 8);
+        crossed[1..].reverse();
+        assert!(prism(&crossed, [-0.5, 5.]).is_err());
+        assert!(prism(&[[0., 0.], [2., 1e-11], [2., 0.]], [-0.5, 5.]).is_err());
+    }
+
+    #[test]
+    fn clockwise_convex_prism_permutation_preserves_points_and_faces() {
+        let ccw = [[0., 0.], [2., 0.], [2., 2.], [0., 2.]];
+        let mut cw = ccw;
+        cw[1..].reverse();
+        let height = [-0.5, 5.];
+        let (expected, reversed) = prism(&ccw, height).unwrap();
+        assert!(!reversed);
+        let part = collision_parts(&[cw.to_vec()], &[height]).unwrap();
+        let ring = &part.changes.reversed_rings[0];
+        assert_eq!(ring.source_component_index, 0);
+        assert_eq!(ring.source_vertex_indices, [0, 3, 2, 1]);
+        assert_eq!(part.solids[0].points, expected.points);
+        assert_eq!(part.solids[0].faces, expected.faces);
     }
 
     #[test]
@@ -482,7 +539,15 @@ mod tests {
         let limits = [[0., 5.], [1., 4.]];
         let parts = collision_parts(&[solid.clone(), segment.clone()], &limits).unwrap();
         assert_eq!(parts.solids.len(), 1);
-        assert_eq!(parts.covered_collapses, [[1, 0]]);
+        assert_eq!(parts.changes.covered_collapses, [[1, 0]]);
+        let mut clockwise = solid.clone();
+        clockwise[1..].reverse();
+        let parts = collision_parts(&[clockwise, segment.clone()], &limits).unwrap();
+        assert_eq!(parts.changes.covered_collapses, [[1, 0]]);
+        assert_eq!(
+            parts.changes.reversed_rings[0].source_vertex_indices,
+            [0, 2, 1]
+        );
         assert!(collision_parts(&[solid.clone(), segment], &[[0., 5.], [1., 6.]]).is_err());
         let outside = vec![[0., 0.], [0., 0.], [3., 0.]];
         assert!(collision_parts(&[solid, outside], &limits).is_err());
