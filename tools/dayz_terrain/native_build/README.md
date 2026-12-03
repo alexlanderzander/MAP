@@ -262,3 +262,21 @@ Der zweite Befehl erzeugt einen separaten Build-Ordner mit den bisherigen Welt- 
 Ein Paketordner kann einen gemeinsamen `shard/city-model-index.json` für mehrere Kacheln enthalten. Seine `proof.json` enthält `cityModelIndexSha256`, `signatureVerifiedWithFixtureKey: true` und in `archivesSha256` die exakten PBO-Dateinamen mit ihren Prüfsummen. Der bisherige Beleg mit `archiveSha256` gilt für einen Index mit einer Kachel. Bei mehreren Paketordnern folgen die weiteren Ordner nach `NEW_BUILD`. In diesem Fall listet `modelIndexSha256s` im Weltbeleg die Prüfsummen aller übergebenen Indizes auf. Die Artefakte jedes Indizes liegen dann in einem eigenen Ordner unter `dependency-artifacts/by-index`.
 
 Für `LoD2_389_5818` bestätigte der Prüflauf 539 neue amtliche Platzierungen, 225 geografisch überlappende Standardmodelle und einen ersetzten früheren Stadtmodell-Eintrag. 288.272 übrige Objekte und die 69.252.618 Bytes der Gelände- und Materialdaten stimmen mit der Quellkarte überein. Die größte Abweichung durch 32-Bit-Rundung betrug 0,969 mm horizontal und 0,0019 mm vertikal. Die geprüften Standardmodell-Umrisse ergeben keine weitere Überlappung. Innerhalb der neuen Grundrisse liegt auch kein Anker eines erhaltenen weiteren Objekts. Der folgende native Build und die Spielprüfung sind gesonderte Schritte.
+
+### Straßen, Reviere und Navigation gemeinsam prüfen
+
+`prepare_reviewed_encounter_sites.py` braucht die editierbare WRP, ihren signierten Nachfolger und die dazugehörige Loot- und Fahrzeugmission. Der Helfer prüft Infiziertenzonen an amtlichen Straßenachsen nahe platzierter Loot-Gruppen. Die nächstgelegene amtliche Bebauung bestimmt den passenden Stock-Eventtyp. Reh- und Wildschweinreviere verwenden getrennte Ruhe- und Futterzonen innerhalb kartierter Waldflächen. Alle Zonen müssen vollständig im jeweiligen Bezirk liegen, Abstand zur amtlichen Gewässerfläche halten und den Gefällecheck im nativen 12-m-Raster bestehen.
+
+```bash
+python3 "$native/prepare_reviewed_encounter_sites.py" --riffy "$RIFFY" --vanilla "$STOCK_MISSION" \
+  --package "$SIGNED_WORLD" --stage "$EDITABLE_WORLD" --mission "$VERIFIED_MISSION" \
+  --districts "$DISTRICTS" --localities "$LOCALITIES" --water "$WATER_POLYGONS" \
+  --woodland "$WOODLAND_GEOJSONL_GZ" --roads "$OFFICIAL_ROAD_PAGES" \
+  --urban-structure "$OFFICIAL_URBAN_STRUCTURE_PAGES" --output "$ENCOUNTER_REVIEW"
+
+python3 "$native/combine_reviewed_navigation_tiles.py" \
+  --encounters "$ENCOUNTER_REVIEW/proof.json" --routes "$DOOR_ROUTES/route-plan.json" \
+  --output "$COMBINED_NAV_PLAN"
+```
+
+`ce-preview` enthält die zusätzlichen Territorien und die vorgeschlagenen aktiven Ereignisse. Die vorhandenen Loot-Dateien und der feste Fahrzeugspawn sind im Beleg verankert. Die TSV-Datei führt die benötigten 50-m-Kacheln im Format des Riffy-Batchwerkzeugs auf. Für eine aktive Mission brauchen die Zonen eine Aufnahme auf diesem signierten Weltstand, nichtleere Navmesh-Kacheln an den vorgesehenen Positionen und einen Spieltest der KI und der Central Economy.
