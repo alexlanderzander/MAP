@@ -123,3 +123,19 @@ python "$BUILD/stage_fischerhuettenweg_world_base.py" bind \
 ```
 
 Beide Modellgruppen wurden erfolgreich binarisiert. Die ODOL-Rückleseprüfung erfasst 2.536 Roadway-Dreiecke und 8.235 Geometry-Dreiecke in den vier neuen Modellen. In den sieben ersetzten Straßenmodellen sind es 406 Roadway-Dreiecke. Die neue Compilerbasis enthält 3.513 geprüfte Dateipfade. Sie übernimmt 3.502 Prüfsummen aus der vorherigen Basis, ersetzt sieben und fügt vier hinzu. Die Compiler- und Terrain-Dateien enthalten dieselben elf ODOL-Ausgaben und erhalten die 25 bereits korrigierten Zehlendorfer Modelle. [Nativer Modell- und Compilerbasisbeleg](../native_build/proofs/berlin-fischerhuettenweg-native-world-base.json)
+
+### Eingaben für den nativen Weltbau
+
+Für den isolierten Weltbau übernimmt `stage_city_world.sh` diese Compilerbasis, das geprüfte WRP und die sieben bestehenden signierten Modellgruppen. Das neue Projekt enthält 12.283 Eingabedateien und dieselben 22 signierten Stadtkacheln wie der frühere Charlottenburg-Weltbau. Gegenüber dessen eingefrorenen Eingaben ändern sich nur die vier neuen Modellpfade, die elf korrigierten Straßen-ODOLs und die drei Dateien für WRP, Modellliste und Weltbeleg. [Prüfbeleg der Weltbau-Eingaben](../native_build/proofs/berlin-fischerhuettenweg-whole-world-compiler-ready.json)
+
+`$FIRST_SIGNED_GROUP` und das Bash-Array `REMAINING_SIGNED_GROUPS` verweisen auf die sieben signierten Gruppen aus `verified-world.json`. `$CITY_IMPORTER` ist der geprüfte Rust-Weltleser. Nach der Vorbereitung benötigt der native Weltbau einen freien Compiler und einen eigenen Proton-Prefix aus dem neuen Projekt.
+
+```bash
+bash "$BUILD/stage_city_world.sh" "$FISCHER_NATIVE_WORLD_BASE/compiler-seed" \
+  "$FISCHER_WORLD_WITH_CARRIAGEWAYS" "$FIRST_SIGNED_GROUP" "$CITY_IMPORTER" \
+  "$FISCHER_WHOLE_STAGE" "${REMAINING_SIGNED_GROUPS[@]}"
+
+RIFFY_PROTON_HOST=1 bash "$BUILD/binarize-linux.sh" "$FISCHER_WHOLE_STAGE"
+"$CITY_IMPORTER" check-bake "$FISCHER_WHOLE_STAGE/project/riffy/berlinfull/berlinfull.wrp" \
+  "$FISCHER_WHOLE_STAGE/output/berlinfull.wrp" --physical
+```

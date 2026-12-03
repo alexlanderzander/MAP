@@ -1,0 +1,123 @@
+{
+  "baselineWorldCompilerInputsSha256": "6a8f3c5dc39076e5214ecccfabfa9fa576a35748dbb4a42fb9ef5e76810d0e6f",
+  "changedPredecessorInputs": {
+    "dependency-artifacts/verified-world.json": {
+      "new": "b548291a4760188c65af10647f1a2f49aba81dc86e79ce715d4aa4171fc79d5e",
+      "old": "08fef0341dade1ff756c6fd4ecb4f09dc06ca83a89f60d411dec4ce605bc70f7"
+    },
+    "project/riffy/berlinfull/berlinfull.wrp": {
+      "new": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+      "old": "597b092c8bba8fcb21a1a50353148ba6d49dfbe6f67ddecd60bef675cceeed40"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0115.p3d": {
+      "new": "1cd922b9735c22b48affe27bc590145ab09f2a4cb5c0849b7018217bd758487f",
+      "old": "088372e1c1875d95021ff86669311a64e5936d9975f40983c52cd03a0a746193"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0143_0116.p3d": {
+      "new": "6caa0d2d4d3a985afb0a1510a1d560a20c573e0984726a4803cea7cc321d58d0",
+      "old": "ccd803115dec565296651916b0e770cfd15dff5280ed14108f34ce2c5481baae"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0144_0115.p3d": {
+      "new": "5a1fd4d9c261854bd9aa9e61acf8183aefaab9f8aecacd6fa6b5288b5ef8fcd6",
+      "old": "89ce111cfc69a1fceb07663b018c39140455f2fec6933f67f0dcfeebb5afc34f"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0145_0116.p3d": {
+      "new": "01d3073802abb4eedca80729bf7f12d82633ba9cfe0d0d7cfc5ee14c0cfa423a",
+      "old": "c2dccd7cd243abcbf25c16f74a118e8bad81cb7941a627a48ec6c45effe79203"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0112.p3d": {
+      "new": "e35b8243e17a1afdba8fe68eb2170a9c5664ffaed759c73f732c8f1d3e727b23",
+      "old": "3a3e79a891c5ba335f6f0cc3f17062247d5bc361bd0afc28c77741396fbaf39c"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0176_0113.p3d": {
+      "new": "1e56c070d6772521a596783a898db269dfc551bd6e21ef6a00a3867cf46c0f1f",
+      "old": "3890322a665e87e24c93925299b1d1b586309efcc79f12896352b6015ca69946"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0112.p3d": {
+      "new": "c8bd1aa0932824828c4fea4cc91eeaa2d4be4f44bc95521dd3e63591d2a06a06",
+      "old": "efecfc6b944f1d7e51783bd2070baa2c5c6a42cdae15a1fe219090aa65354832"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_carriageway_0177_0113.p3d": {
+      "new": "090695d902bc8ca5cf7ca19154ad1f8e339e76572e92c663320e7104ce223fa9",
+      "old": "ada8cacf1ea8c1385328fe7e993fed7fe6b5bac216e525729a599913c39753a7"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0112.p3d": {
+      "new": "55dfa1120d09a45b0cc291960f0e04405621d7c363d8159dc374cae853721060",
+      "old": "44876ea523f1c33dc96c916632ee6f763b01cca8f659fdf702e081a5f7fc1dcb"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_sidewalk_0176_0113.p3d": {
+      "new": "26331496941387445d58728d3ab654b6abb826618a4867ab4d7c52b633982a6d",
+      "old": "bf5b8074ed01fe26d52ddfbbd07ea2d8b86f7a740a272a078f4ffe4109e300ed"
+    },
+    "project/riffy/berlinfull/models/streets/berlin_road_sidewalk_0177_0112.p3d": {
+      "new": "434ec2a4e5423bc95556cb6cb7b6ce6c06f328ced190a9c022961fc9d433d1f3",
+      "old": "5fdc84fd654f534f4a44bfca97999377122f4b78c5a15076ffd28cfefa1656b6"
+    },
+    "world-models.txt": {
+      "new": "a6ba6d1e088c483cbc50020141efac43c7c20ea7ce5e9f8adb626eda04c8dbd6",
+      "old": "fab72c310ff448c481c82142e7bb63aef5234515f1bf015ec8b7543fe997d7eb"
+    }
+  },
+  "compiledCityTiles": 22,
+  "compilerInputsSha256": "92722a791f8a403f28901bf1dc6142025875c9ac61d6895e763ff15e8b8b7cd4",
+  "compilerSeedInputsSha256": "e8817cf3b63b9c7b1dd9235ff369237938d356790f34445b162d21b83e1ca31e",
+  "compilerSeedProofSha256": "d14f7ca94778df46862fc833f22106c30b59050bdd2d8b308921b44db45af05c",
+  "editableObjectCount": 299439,
+  "editableTerrainAndMaterialPrefixSha256": "4586c381ba8c2edd08873c40ab83508edc7bc64adfa48b67ce9e85746f07e6e7",
+  "editableWrpSha256": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+  "emptyOutputVerified": true,
+  "format": "berlin-fischerhuettenweg-whole-world-compiler-ready-1",
+  "nativeCompilerRun": false,
+  "newlyAddedInputPaths": {
+    "project/riffy/berlinfull/models/bridge/berlin_avus_fischerhuettenweg_bridge.p3d": "701bc2061b31e9ce802b9f45c74fa3a6c4907ba2791e30a7e715a9a794cd776c",
+    "project/riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_forest_path.p3d": "ad26cdf377fc36b16ecb223eb4c5b85a77993d97fd3cdc6f3d76b961a8810298",
+    "project/riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_grade_ties.p3d": "a7e66acf2c96c0fcd723ccb399413359dffe64385de185df537bbbbb610c324e",
+    "project/riffy/berlinfull/models/bridge/berlin_fischerhuettenweg_rail_span.p3d": "3cf7912f85b14ea2a2e23b22227a3f790024d3f1ac2c3403733001216a42b264"
+  },
+  "pinnedInputCount": 12283,
+  "signedCityModelsSupersedingStaleSeedPlaceholders": {
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe00yy24b0002l.p3d": "cd4a1224a5114eebf3cea5b4078a918e13f125c1dc7b80c534a926b16a01f69e",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe00yy2dt000ak.p3d": "c72c6f30e26e7b549cb991179eeee13448f10cc4f8661ee94aabf71eccfb23a7",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe00yywk0000bb_b17a94967fc50946.p3d": "61281492ddfb1df2947670c2f8558ba031105b11644550448f6c550cb2cf5659",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe00yyxc00007n.p3d": "14f49c2f23b240d7717bd23d026df88e46c0cb627da6716e74593806005b60de",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01al1jx00007.p3d": "e851418f764bc40b7f6d57c3bf3d1460853b17c4b876c49026b50775607085aa",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk00002nc.p3d": "b64aa9bb686cb932ecb73c0ceb15e476cb58e064c1e3487585caa52ab1bceeca",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002kwp.p3d": "ee4c1740bce4bca8d477e0681910fb7dcd5e83d7355f4e251317ad9d2a3869d0",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002l0m.p3d": "dfb08573f93a1069e233a38cc8d8d377ff28bd456c4726efdc2a4d699d00ceb9",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002l9w.p3d": "452c4e7b2308fb3240c3f3219fbd1d3ed41bfcd6422f94a4c6bd3043ff32dc52",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002mga.p3d": "a09c8684abf07f3dadbb4130c62a7253669608acccb4a1ea0c0881ca61e7eebd",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002mnj.p3d": "f964b62cd067fb19e6ec92734c9991cba05d240c6b51963402833f6887e8a93e",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002mx0.p3d": "213a246c6e4d63e529dda92ace3b3edfb24ba736d6e38c3772d33f4c32e12cc3",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002nzk.p3d": "a2c9d12d4f828bc4dae158ea849210a928f0b3f9325064f6daa5ad16f007c069",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002nzr.p3d": "1531c63898ec91bb455cef98b5e9e37696e6a44fd94d73ebaa936e84f7481a53",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002qb1.p3d": "5f1b8185738ab653819f7e4a402b5595f9eee0aeca95666e497c61beba399eb7",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002qxs.p3d": "f5b4d0fd1be0c9e5b6e5e45e470580c4b4b5accc2b3afd2bcd6fe8bdca4186d8",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002thr.p3d": "3d6808b18eaff449037863d6f33a60b98beee2a965c6f0102bedc2eb634b5052",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0002uvr.p3d": "c2309ef043515bae037e21690157726e64eda43cc046b7c94d17e41f6dd69ebd",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe01yyk0003rvu.p3d": "85d74f8ef616c10d503fd06e2b7656c860e562954fd2ccd07f936f56b13fea40",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02al1l20004y.p3d": "3056ad83fd16b0f97bfb8a0e6b86ac1cae9ca74eb8ee7e9cd0d78424f1f0b77c",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy400000nb.p3d": "a9db92b90a3a58d6ea964297cfecb52c6c7c947e00a8b09c906deabec198f62b",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy400002br.p3d": "e93a32496e3340d43379f20bc8f1c47f8cec062de478d9fa5820ccfbfa72b03e",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy4000038l.p3d": "8166b4e1a602a0e0f80d98662721cde2f2091d853a7ab6c1dd3b4edf5e2283c1",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy400003qa.p3d": "8e2ee2bc39e52a42c3ad45ece1c4df2c9dedb0fd7f3d54694cc2635742ebbd47",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy400003rt.p3d": "612cb49b40cfd82875d11e17d90dd591de2f3fef387ab89d01e88ea53a8ac6b6",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy400005qn.p3d": "74d08d6dc41644c7e276a842a9c768dab001ba228a729eb98981d613af71bc54",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy40000b00.p3d": "7c7313c2ac726040c698083d00f81dede9ff42cb28d5bd9e5dd6f35be2aec60d",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy40000d9o.p3d": "0e790cca1bff3019c1c990ee09127fa62b64b3a3745bc05c9c4af18cdf636f98",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy40000due.p3d": "fe37767f1098a9204db9279b6dc273c043d2bb1bbc2c2b32408a7dca078cb374",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy40000eox.p3d": "bd267670d43d8b0b5062812c94f5581d7ca7a70d67444ada62d96aa49f077455",
+    "project/riffy/berlinfull/models/city/lod2_389_5818/berlin_debe02yy40000euf.p3d": "f738271243ad99757f9f1bfc3a94c3f6d0ebf07b0c6e218a91d2b13d22bc9369"
+  },
+  "stageDirectory": "staging/berlin-fischerhuettenweg-compiler-stage.NWYrVi/charlottenburg-fischer-whole-world-compile-input",
+  "stagedWorldProofSha256": "b548291a4760188c65af10647f1a2f49aba81dc86e79ce715d4aa4171fc79d5e",
+  "unchangedPredecessorInputs": 12265,
+  "worldModelIndexSha256s": [
+    "37113385459edba6037a8acd4c7ebda3933b303d18307d936d93f2725647c961",
+    "fea484c745eb82cc003333d3da0586987405e0ef19d066d08606ea0e847cbf30",
+    "2f3bc4751787bf00673503028869be8def82e05c07e419f744402b9977a0dd0d",
+    "f12af9ac327e1653748ca7ffc73e4c48598593b143ff8ec820072a9b9c914134",
+    "e3e543a0792d531f0762df27aeea989a462bfe69458c8d10ff5f4f99687328b2",
+    "e5a3d38bfc429dc41bb4e603d72ce539ace939e5ffee7bb14486e8ec6dc6d72e",
+    "e790b46d744617cd102128c1ec9681a5696de39b90c02855506f5476fd241456"
+  ]
+}
