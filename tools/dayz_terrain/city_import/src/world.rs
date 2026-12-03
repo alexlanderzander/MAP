@@ -25,6 +25,14 @@ pub fn float(data: &[u8], offset: usize) -> Result<f32> {
     Ok(f32::from_bits(word(data, offset)?))
 }
 
+fn triangle_height(u: f64, v: f64, [sw, se, nw, ne]: [f64; 4]) -> f64 {
+    if u + v <= 1.0 {
+        sw + (se - sw) * u + (nw - sw) * v
+    } else {
+        ne + (nw - ne) * (1.0 - u) + (se - ne) * (1.0 - v)
+    }
+}
+
 pub struct Terrain(Vec<u8>);
 
 impl Terrain {
@@ -73,9 +81,16 @@ impl Terrain {
         let (u, v) = (x - c as f64, z - r as f64);
         let position = TERRAIN_OFFSET + 4 * (r * GRID + c);
         let at = |offset| float(&self.0, offset).map(f64::from);
-        let south = (1.0 - u) * at(position)? + u * at(position + 4)?;
-        let north = (1.0 - u) * at(position + GRID * 4)? + u * at(position + GRID * 4 + 4)?;
-        Ok((1.0 - v) * south + v * north)
+        Ok(triangle_height(
+            u,
+            v,
+            [
+                at(position)?,
+                at(position + 4)?,
+                at(position + GRID * 4)?,
+                at(position + GRID * 4 + 4)?,
+            ],
+        ))
     }
 
     pub fn placements(&self, mut visit: impl FnMut(u32, &str, &[u8]) -> Result<()>) -> Result<()> {
@@ -438,6 +453,14 @@ pub fn check_bake(source: &Path, compiled: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn samples_the_native_diagonal_on_a_nonplanar_cell() {
+        let heights = [20., 22., 24., 40.];
+        assert_eq!(triangle_height(0.25, 0.25, heights), 21.5);
+        assert_eq!(triangle_height(0.75, 0.75, heights), 31.5);
+        assert_eq!(triangle_height(0.5, 0.5, heights), 23.);
+    }
 
     #[test]
     fn converts_absolute_point_using_rotated_compiled_center() {
