@@ -14,7 +14,7 @@ Der Patch senkt 28 Stützpunkte im Straßenblock `r0016-c0010` um bis zu 4,81 m.
 
 Ein Neuaufbau direkt auf dem abgesenkten Gelände würde am unteren westlichen Anschluss einen Absatz von 74,32 cm und an der südwestlichen A115-Zufahrt von 16,26 cm erzeugen. Das neue Anschlussmodell erhält die Höhen aus sieben geprüften Straßenmodellen der Fischerhüttenweg-Nachfolgekarte. 85 geschlossene Kollisionskörper reichen jeweils mindestens 79,95 mm in das korrigierte Gelände. Mit den für die WRP vorgesehenen Float32-Positionsankern beträgt der höchste Absatz an 18 inneren Prüfstellen 0,048 mm, am westlichen Kronprinzessinnenweg 0,011 mm und an der südwestlichen A115-Zufahrt 0,009 mm. [Rücklesetest der Anschlüsse](proofs/berlin-avus-havelchaussee-tie-readback.json)
 
-Die Aussparungen sind als fünf neu exportierte Altstraßenmodelle mit exakt erhaltenen WRP-Ankern vorbereitet. Zwei vollständig abgedeckte alte Platzierungen werden beim Einbau anhand ihrer WRP-IDs `33849428` und `33849479` entfernt. Die verbleibenden 56 Straßenobjekte des Blocks behalten ihre bisherigen Modelldateien. Der kombinierte Quelltest prüft außerdem knapp 63 m gemeinsame Kante an 160 Stellen zwischen den geschlossenen Anschlüssen und den erhaltenen Straßen. Der Einbau in die WRP, die native Kompilierung und der Fahrtest stehen aus. [Straßenaussparung und kombinierte Modellprüfung](proofs/berlin-avus-havelchaussee-road-replacements.json)
+Die Aussparungen sind als fünf neu exportierte Altstraßenmodelle mit exakt erhaltenen WRP-Ankern vorbereitet. Zwei vollständig abgedeckte alte Platzierungen werden beim Einbau anhand ihrer WRP-IDs `33849428` und `33849479` entfernt. Die verbleibenden 56 Straßenobjekte des Blocks behalten ihre bisherigen Modelldateien. Der kombinierte Quelltest prüft außerdem knapp 63 m gemeinsame Kante an 160 Stellen zwischen den geschlossenen Anschlüssen und den erhaltenen Straßen. Die Aussparungen wurden im unten beschriebenen bearbeitbaren Kartenstand berücksichtigt. Die native Kompilierung und der Fahrtest stehen aus. [Straßenaussparung und kombinierte Modellprüfung](proofs/berlin-avus-havelchaussee-road-replacements.json)
 
 ## Quellenbau reproduzieren
 
@@ -50,4 +50,21 @@ python "$BUILD/verify_havelchaussee_ties.py" "${survey_args[@]}" --survey "$SURV
   --ties "$TIES" --out "$TIES/independent-anchor-proof.json"
 python "$BUILD/stage_havelchaussee_road_replacements.py" "${survey_args[@]}" --ties "$TIES" \
   --tie-readback "$TIES/independent-anchor-proof.json" --exporter "$EXPORT_ROAD_MLOD" --out "$TRIMMED_ROADS"
+```
+
+## Bearbeitbarer Kartenstand
+
+Die geprüfte Kartenkopie übernimmt 28 Höhenänderungen im Block `r0016-c0010` und erhält die 73 Höhen am Hüttenweg und Fischerhüttenweg. Vier neue Modelle sind mit den IDs `33855545` bis `33855548` platziert. Zwei alte Straßenobjekte sind anhand ihrer exakten IDs und ursprünglichen Datensätze entfernt. Die übrigen 299.437 Objekt-Datensätze behalten ihre Bytes und Reihenfolge, darunter die fünf neu exportierten Altstraßenmodelle mit identischen Platzierungsankern. Der neue WRP enthält 299.441 Objekte. [Bearbeitbarer Weltbeleg](proofs/berlin-avus-havelchaussee-editable-world.json)
+
+Die sieben signierten Indexgruppen mit 22 Kacheln und 9.221 Modellen bleiben gebunden. Der unabhängige Rücklesetest vergleicht die Geländefenster aller 22 Kacheln und 25 zuvor geprüfter Straßenbindungen bytegenau. 6.889 Werte im ursprünglichen Havelchaussee-Vermessungsfenster stimmen vor dem Patch mit dem Fischer-Nachfolger überein. Im geänderten Gelände lagen keine weiteren Nichtstraßen-Objektanker. Die Positionsangaben der vier neuen Modelle stimmen als Float32 exakt mit den im MLOD-Test verwendeten Koordinaten überein. [Physischer Quellabgleich](proofs/berlin-avus-havelchaussee-placed-readback.json)
+
+`$FISCHER_DESCENDANT` ist der exakt verifizierte Fischer-Weltstand mit den vier korrigierten Fahrbahnmodellen. Seine WRP trägt weiterhin die Prüfsumme `9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70`. `$SURVEY_WRP` ist die unveränderte WRP aus dem ersten Havelchaussee-Vermessungslauf. Der Befehl erzeugt ausschließlich eine bearbeitbare Kopie. `$NEW_WORLD` muss ein neuer Zielordner sein.
+
+```bash
+python "$BUILD/compose_havelchaussee_corridor.py" \
+  --baseline "$FISCHER_DESCENDANT" --survey-terrain "$SURVEY_WRP" \
+  --crossing "$OUT" --ties "$TIES" --roads "$TRIMMED_ROADS" \
+  --huettenweg-patch "$ROAD/proofs/berlin-avus-huettenweg-height-patch.json" \
+  --fischer-patch "$ROAD/proofs/berlin-avus-fischerhuettenweg-height-patch.json" \
+  --importer "$CITY_IMPORTER" --out "$NEW_WORLD"
 ```
