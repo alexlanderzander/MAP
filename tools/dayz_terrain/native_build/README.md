@@ -70,6 +70,25 @@ Für die Prüfung benachbarter Platzierungen erfasst `verify_world_model_extents
 python3 "$native/verify_world_model_extents.py" "$REVIEWED_COMPILER" "$MODEL_EXTENTS"
 ```
 
+Für die Nachbarkachel `LoD2_388_5818` bindet der nächste Schritt die amtlichen Platzierungen an die geprüfte Kollision, den Türanlauf und die native Modellgröße. Er fügt nur Modelle mit ausgearbeitetem Innenraum und geprüftem Zugang ein. Doppelte Klassen bleiben offen. Bestehende Objekte und die Gelände- und Materialdaten werden bytegenau erhalten.
+
+```bash
+python3 "$native/compose_screened_city_entrances.py" --base "$REVIEWED_COMPILER" \
+  --signed "$SIGNED_SOURCE_BATCH" --placements "$SURVEY_PLACEMENTS" --site "$SITE_PROOF" \
+  --bounds "$LOCAL_BOUNDS_PROOF" --clearance "$GLOBAL_BOUNDS_PROOF" \
+  --model-extents "$MODEL_EXTENTS/proof.json" --importer "$CITY_IMPORTER" --output "$ENTRANCE_REVIEW"
+python3 "$native/sign_reviewed_city_subset.py" "$SIGNED_SOURCE_BATCH" "$ENTRANCE_REVIEW" "$SIGNED_ENTRANCES" \
+  --dayzmake "$DAYZMAKE" --public-key "$PUBLIC_KEY" --private-key "$PRIVATE_KEY"
+python3 "$native/stage_city_entrance_successor.py" "$REVIEWED_COMPILER" "$ENTRANCE_REVIEW" \
+  "$SIGNED_ENTRANCES" "$DAYZMAKE" "$ENTRANCE_COMPILER"
+bash "$native/binarize-linux.sh" "$ENTRANCE_COMPILER"
+python3 "$native/package_reviewed_city_world.py" "$ENTRANCE_COMPILER" "$REVIEWED_PACKAGE" \
+  "$SIGNED_ENTRANCES" "$ENTRANCE_PACKAGE" --importer "$CITY_IMPORTER" \
+  --dayzmake "$DAYZMAKE" --public-key "$PUBLIC_KEY" --private-key "$PRIVATE_KEY"
+```
+
+Mit `loot-source-batches` erzeugt der Importer aus `official-selected-placements.json` die Prüfpunkte für den späteren nativen Loot-Test. Die Punkte werden erst nach diesem Test als neue Central-Economy-Gruppen übernommen.
+
 Die Missionsvorbereitung prüft die Lootgruppen gegen beide editierbaren WRP-Dateien. Sie entfernt genau die Gruppen bestätigter ersetzter Standardobjekte. Mit `--retain-object` geprüfte Türen oder Fahrzeugunterlagen behalten ihre exakten Weltobjekt-Datensätze. Die Startdatei erhält die Prüfsumme des neuen Terrain-PBOs, sobald dessen nativer Build und Signierung abgeschlossen sind.
 
 ```bash

@@ -12,6 +12,7 @@ from package_catalog import (
     BuildError, MANIFEST, MODEL_LIST, TERRAIN, members_file, pack, read_json, require_new, write_json,
 )
 from package_wannsee_water_world import copy_catalog_with_world
+from stage_city_entrance_successor import CONTRACT as SUCCESSOR_CONTRACT
 from stage_reviewed_city_world import CONTRACT, RECEIPT, require, sha
 from stage_wannsee_water_world import WORLD, verify_asset
 
@@ -37,6 +38,23 @@ def reviewed_catalog(parent, catalog, stage, wrp, subset, proof):
     return manifest
 
 
+def verify_parent(stage, staged, parent, parent_proof):
+    parents_stage = staged.get("parentCompilerStageProofSha256")
+    if parents_stage is None:
+        require(staged["reviewContractSha256"] == sha(stage / "receipts" / CONTRACT)
+                and staged["sourceSignedWannseeHausHuthPackageProofSha256"] == sha(parent / "package-proof.json"),
+                "The signed Wannsee and Haus Huth parent changed")
+        return
+    path = stage / "receipts" / SUCCESSOR_CONTRACT
+    contract = read_json(path)
+    require(staged["reviewContractSha256"] == sha(path)
+            and contract["format"] == "berlin-city-entrance-successor-contract-1"
+            and contract["parentCompilerStageProofSha256"] == parents_stage == parent_proof["compilerStageProofSha256"]
+            and all(contract[key] == staged[key] for key in (
+                "editableWrpSha256", "worldModelsSha256", "exactFilteredSignedCityProofSha256",
+            )), "The signed parent must be built from the exact predecessor compiler input")
+
+
 def assemble(args):
     stage, parent, subset = args.stage, args.parent, args.signed_city_subset
     require_new(args.output)
@@ -52,8 +70,6 @@ def assemble(args):
     require(staged["format"] == RECEIPT and staged["worldCompilerStagingRun"] is True
             and staged["releaseApproval"] is False and staged["diagnosticOnly"] is True
             and parent_proof["releaseApproval"] is False
-            and staged["reviewContractSha256"] == sha(stage / "receipts" / CONTRACT)
-            and staged["sourceSignedWannseeHausHuthPackageProofSha256"] == sha(parent / "package-proof.json")
             and staged["exactFilteredSignedCityProofSha256"] == sha(subset / "proof.json")
             and parent_proof["catalog_sha256"] == sha(parent / "catalog" / MANIFEST)
             and staged["editableWrpSha256"] == pinned[WORLD] == sha(editable)
@@ -61,6 +77,7 @@ def assemble(args):
             and staged["expectedNonTerrainArchivesSha256"] == expected
             and staged["expectedArchiveCountWithNewTerrain"] == len(expected) + 1,
             "The staged WRP, signed city subset and package parent must agree")
+    verify_parent(stage, staged, parent, parent_proof)
 
     physical = subprocess.check_output(
         [args.importer, "check-bake", editable, wrp, "--physical"], text=True,

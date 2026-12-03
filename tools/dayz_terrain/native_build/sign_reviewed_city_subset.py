@@ -40,9 +40,19 @@ def load_inputs(original, diagnostic):
             and selection["signedCityModelIndexSha256"] == source_proof["cityModelIndexSha256"] == digest(index)
             and source_proof["format"] == "berlin-signed-city-shards-1"
             and source_proof["signatureVerifiedWithFixtureKey"] is True
-            and model_index["format"] == CITY_MODEL_INDEX_FORMAT and len(model_index["tiles"]) == 1,
-            "Expected the exact reviewed editable world and a single verified signed city shard")
-    tile = model_index["tiles"][0]
+            and model_index["format"] == CITY_MODEL_INDEX_FORMAT,
+            "Expected the exact reviewed editable world and verified signed city index")
+    tiles = model_index["tiles"]
+    names = {tile["tile"] for tile in tiles}
+    archives = {tile["package"]["archive"] for tile in tiles}
+    total_models = sum(len(tile["models"]) for tile in tiles)
+    require(len(names) == len(archives) == len(tiles) and archives == source_proof["archivesSha256"].keys()
+            and total_models == source_proof["verifiedNativeModelCount"]
+            and total_models + len(tiles) == source_proof["exactPboMembersVerified"],
+            "The signed batch inventory and model index disagree")
+    matches = [tile for tile in tiles if tile["tile"] == selection["tile"].lower()]
+    require(len(matches) == 1, "The reviewed tile is missing from the signed batch")
+    tile = matches[0]
     name = tile["tile"]
     prefix = f"{CITY}/{name}"
     package = tile["package"]
@@ -53,9 +63,7 @@ def load_inputs(original, diagnostic):
     selected, held = (set(selection[field]) for field in ("appendedCityGmlIds", "heldCityGmlIds"))
     require(0 < len(selected) == selection["scopedNativeWorldReferences"] == selection["addedObjectCount"]
             and held and selected.isdisjoint(held) and selected | held == models.keys()
-            and len(models) == len(tile["models"]) == selection["fullSignedCityModelCount"]
-            == source_proof["verifiedNativeModelCount"]
-            and len(models) + 1 == source_proof["exactPboMembersVerified"],
+            and len(models) == len(tile["models"]) == selection["fullSignedCityModelCount"],
             "Selected and held buildings must partition the signed source index")
     expected_references = {row["path"] for row in models.values()}
     placed = {models[ident]["path"] for ident in selected}
@@ -87,8 +95,7 @@ def sign_subset(args):
     archive = original / "verified" / package["archive"]
     public = args.public_key
     sig_name = f"{archive.name}.{public.stem.lower()}.bisign"
-    require(original_proof["archivesSha256"] == {archive.name: digest(archive)}
-            and selection["signedCityArchiveSha256"] == digest(archive)
+    require(original_proof["archivesSha256"][archive.name] == selection["signedCityArchiveSha256"] == digest(archive)
             and digest(original / public.name.lower()) == digest(public),
             "The source archive bytes or public key changed")
     stem_models = {}

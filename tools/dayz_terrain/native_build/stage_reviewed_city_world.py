@@ -28,6 +28,34 @@ def sha(path):
     return file_sha256(checked_file(path))
 
 
+def copy_compiler_base(base, output, target):
+    output.mkdir()
+    for folder in ("Binarize", "compat", "project", "dependency-artifacts", "receipts"):
+        copy_tree(base / folder, output / folder)
+    (output / "output").mkdir()
+    for relative, destination in (("project/binarize", "Binarize"),
+                                  ("compat/pfx/dosdevices/p:", "project"),
+                                  ("compat/pfx/dosdevices/z:", ".")):
+        link = output / relative
+        require(link.is_symlink(), f"Compiler alias changed: {relative}")
+        link.unlink()
+        link.symlink_to(target / destination, target_is_directory=True)
+
+
+def copy_compiler_tile(subset, output, tile, models, pins):
+    compiled = subset / "shard" / "compiled" / tile["package"]["source"]
+    folder = Path("project") / tile["package"]["prefix"]
+    require(not (output / folder.parent).is_symlink(), "Linked city compiler directory")
+    (output / folder).mkdir()
+    members = {Path(path).name: digest for path, digest in models.items()}
+    members["config.bin"] = tile["configSha256"]
+    require({path.name for path in compiled.iterdir()} == set(members), "The subset compiler input differs")
+    for name, digest in members.items():
+        verify_asset(compiled / name, digest, b"\x00raP" if name == "config.bin" else b"ODOL")
+        copy_tree(compiled / name, output / folder / name)
+        pins[folder / name] = digest
+
+
 def verify_signed_inputs(base, parent, review, huth, dayzmake):
     contract = read_json(review / CONTRACT)
     diagnostic = review / "diagnostic"
@@ -127,17 +155,7 @@ def stage(base, parent, review, huth, importer, dayzmake, target):
 
     with TemporaryDirectory(prefix="reviewed-city-world-", dir=target.parent) as temp:
         output = Path(temp) / "stage"
-        output.mkdir()
-        for folder in ("Binarize", "compat", "project", "dependency-artifacts", "receipts"):
-            copy_tree(base / folder, output / folder)
-        (output / "output").mkdir()
-        for relative, destination in (("project/binarize", "Binarize"),
-                                      ("compat/pfx/dosdevices/p:", "project"),
-                                      ("compat/pfx/dosdevices/z:", ".")):
-            link = output / relative
-            require(link.is_symlink(), f"Compiler alias changed: {relative}")
-            link.unlink()
-            link.symlink_to(target / destination, target_is_directory=True)
+        copy_compiler_base(base, output, target)
         pins = dict(parent_inputs)
         for path in REGISTRIES:
             pins[path] = sha(output / path)
@@ -160,17 +178,7 @@ def stage(base, parent, review, huth, importer, dayzmake, target):
             verify_asset(output / path, pair["after"], b"\x00raP" if path.suffix == ".bin" else b"ODOL")
             pins[path] = pair["after"]
 
-        subset = review / "native-signed-29" / "shard" / "compiled" / tile["package"]["source"]
-        folder = Path("project") / tile["package"]["prefix"]
-        require(not (output / folder.parent).is_symlink(), "Linked city compiler directory")
-        (output / folder).mkdir()
-        added = {Path(path).name: digest for path, digest in models.items()}
-        added["config.bin"] = tile["configSha256"]
-        require({path.name for path in subset.iterdir()} == set(added), "The subset compiler input differs")
-        for name, digest in added.items():
-            verify_asset(subset / name, digest, b"\x00raP" if name == "config.bin" else b"ODOL")
-            copy_tree(subset / name, output / folder / name)
-            pins[folder / name] = digest
+        copy_compiler_tile(review / "native-signed-29", output, tile, models, pins)
 
         references = output / MODEL_LIST
         subprocess.run([importer, "world-models", output / WORLD, references], check=True)
