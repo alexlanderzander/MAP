@@ -1,0 +1,36 @@
+{
+  "contactPatternDiagnostic": {
+    "coplanarTriangles": 21,
+    "exactTopContactAccepted": true,
+    "modelSha256": "6b2aeffb9a9dce054b2413b559e5b7439f0947736488c05e58cc5c2588310bfa",
+    "oneMillimetrePenetrationRejected": true,
+    "projectedAreaM2": 1287.6481350009567,
+    "roadwayPlacementAuthorized": false
+  },
+  "editableStructure": {
+    "absolutePlacementSha256": "73b43d7f46eb3339621716e5adb45ee1d686e573dcd2f026fb874ea3964b02ab",
+    "closedCollisionComponents": 32,
+    "lods": [
+      "Resolution 1",
+      "Geometry",
+      "View Geometry",
+      "Fire Geometry"
+    ],
+    "manifestSha256": "eef9f853e16c274a8065b3a7e77886a991876dadbe6e1fbf2fea3ec378512bcd",
+    "modelSha256": "a5bba8e6470eef50371d73f9db21326230687f33be130546335fb322af09d2dc",
+    "originUtm": [
+      384859.814,
+      5818526.086,
+      38.795
+    ],
+    "repeatedExportSha256": "a5bba8e6470eef50371d73f9db21326230687f33be130546335fb322af09d2dc",
+    "roadwayFaces": 0,
+    "visualFaces": 98
+  },
+  "exporterSha256": "30f5f83ddc745e5e5b40a5c12868c6238b440b50d7ea1b61a4ca4a60bb018ef5",
+  "format": "berlin-charlottenburg-measured-structure-mlod-1",
+  "previousWannseeExportByteIdenticalSha256": "0f03fd33630eb6c704f6b657e1b42d6c6752539e56d41712001e93a5981a805e",
+  "scope": "Editable structure only at surveyed heights. Native conversion, slope clearance, navigation, world placement and in-game traversal remain separate.",
+  "sourceGeometryProofSha256": "d2e22e800003a7facfa29040776467f4ed49fe1d46cfe4970ad77015c8b70b45",
+  "sourceGeometrySha256": "d6a3b5d64e4f005d1ca2d754cb9cc7a96aa863e327e1f73b57f281c8a3835836"
+}

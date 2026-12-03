@@ -14,6 +14,7 @@ use std::{
 const GEOMETRY: f32 = 1e13;
 const ROADWAY: f32 = 3e15;
 const ROAD_TEXTURE: &str = r"dz\surfaces\data\roadway\concrete_ext.paa";
+const MIN_UPWARD_NORMAL: f32 = 0.01;
 const PROPERTIES: [(&str, &str); 5] = [
     ("class", "road"),
     ("map", "road"),
@@ -193,7 +194,7 @@ fn property(name: &str, value: &str) -> Tagg {
     Tagg::new(1, "#Property#", payload)
 }
 
-fn collision_lod(resolution: f32, meshes: &[Mesh]) -> Result<LOD> {
+fn collision_lod(resolution: f32, meshes: &[Mesh], structure_only: bool) -> Result<LOD> {
     let mut lod = LOD::new(resolution);
     for mesh in meshes {
         mesh.append(&mut lod, &vec![""; mesh.faces.len()])?;
@@ -215,13 +216,27 @@ fn collision_lod(resolution: f32, meshes: &[Mesh]) -> Result<LOD> {
             "#Mass#",
             vec![(1000. / lod.points.len() as f32).to_le_bytes(); lod.points.len()].concat(),
         ));
-        lod.taggs
-            .extend(PROPERTIES.map(|(key, value)| property(key, value)));
+        lod.taggs.extend(
+            PROPERTIES
+                .into_iter()
+                .filter(|(key, _)| !structure_only || !matches!(*key, "class" | "map"))
+                .map(|(key, value)| property(key, value)),
+        );
     }
     Ok(lod)
 }
 
-fn intersection_area(vertices: &[Vec3], planes: &[Plane]) -> f32 {
+fn structural_overlap_area(vertices: &[Vec3], planes: &[Plane]) -> f32 {
+    // A roadway lying on an upper supporting plane never enters this convex solid.
+    // Require exact contact in the exported coordinates to keep penetrations testable.
+    if planes.iter().any(|&(anchor, normal)| {
+        normal[1] > MIN_UPWARD_NORMAL
+            && vertices
+                .iter()
+                .all(|&point| dot(normal, sub(point, anchor)) == 0.)
+    }) {
+        return 0.;
+    }
     let mut polygon = vertices.to_vec();
     for &(anchor, normal) in planes {
         let Some(&last) = polygon.last() else {
@@ -258,7 +273,7 @@ fn intersection_area(vertices: &[Vec3], planes: &[Plane]) -> f32 {
         .sum()
 }
 
-fn build_mesh(source: &Value) -> Result<P3D> {
+fn build_mesh(source: &Value, structure_only: bool) -> Result<P3D> {
     let visual = Mesh::read(&source["visual"])?;
     let colors = source["visual"]["material"]
         .as_array()
@@ -281,43 +296,51 @@ fn build_mesh(source: &Value) -> Result<P3D> {
         .map(Mesh::read)
         .collect::<Result<Vec<_>>>()?;
     ensure!(!solids.is_empty(), "Bridge requires collision geometry");
-    let limits = solids
+    let bounds = solids
         .iter()
         .map(Mesh::closed_convex)
         .collect::<Result<Vec<_>>>()?;
-    let deck = Mesh::read(&source["roadway"])?;
-    for face in &deck.faces {
-        ensure!(
-            deck.plane(face)?.1[1] > 0.01,
-            "Roadway face must point upwards"
-        );
-        let boundary = face.iter().map(|&i| deck.points[i]).collect::<Vec<_>>();
-        ensure!(
-            limits
-                .iter()
-                .all(|planes| intersection_area(&boundary, planes) <= 0.001),
-            "Roadway overlaps structural collision"
-        );
-    }
     let mut resolution = LOD::new(1.);
     visual.append(&mut resolution, &colors)?;
-    let mut roadway = LOD::new(ROADWAY);
-    deck.append(&mut roadway, &vec![ROAD_TEXTURE; deck.faces.len()])?;
     let mut model = P3D::new(0x101);
     model.lods.extend([
         resolution,
-        collision_lod(GEOMETRY, &solids)?,
-        roadway,
-        collision_lod(6e15, &solids)?,
-        collision_lod(7e15, &solids)?,
+        collision_lod(GEOMETRY, &solids, structure_only)?,
+    ]);
+    if !structure_only {
+        let deck = Mesh::read(&source["roadway"])?;
+        for face in &deck.faces {
+            ensure!(
+                deck.plane(face)?.1[1] > MIN_UPWARD_NORMAL,
+                "Roadway face must point upwards"
+            );
+            let boundary = face.iter().map(|&i| deck.points[i]).collect::<Vec<_>>();
+            ensure!(
+                bounds
+                    .iter()
+                    .all(|planes| structural_overlap_area(&boundary, planes) <= 0.001),
+                "Roadway overlaps structural collision"
+            );
+        }
+        let mut roadway = LOD::new(ROADWAY);
+        deck.append(&mut roadway, &vec![ROAD_TEXTURE; deck.faces.len()])?;
+        model.lods.push(roadway);
+    }
+    model.lods.extend([
+        collision_lod(6e15, &solids, structure_only)?,
+        collision_lod(7e15, &solids, structure_only)?,
     ]);
     Ok(model)
 }
 
 fn main() -> Result<()> {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
-    let [source, out] = args.as_slice() else {
-        anyhow::bail!("Usage: export_bridge_mlod GEOMETRY_JSON NEW_BRIDGE_DIRECTORY")
+    let (source, out, structure_only) = match args.as_slice() {
+        [source, out] => (source, out, false),
+        [flag, source, out] if flag.as_os_str() == "--structure-only" => (source, out, true),
+        _ => anyhow::bail!(
+            "Usage: export_bridge_mlod [--structure-only] GEOMETRY_JSON NEW_BRIDGE_DIRECTORY"
+        ),
     };
     let input: Value = serde_json::from_slice(&fs::read(source)?)?;
     let name = input["name"]
@@ -334,7 +357,7 @@ fn main() -> Result<()> {
         (0. ..49_152.).contains(&x) && (0. ..49_152.).contains(&z),
         "Bridge origin outside BerlinFull"
     );
-    let model = build_mesh(&input)?;
+    let model = build_mesh(&input, structure_only)?;
     fs::create_dir(out)?;
     fs::create_dir(out.join("models"))?;
     let model_name = format!("{name}.p3d");
@@ -345,40 +368,48 @@ fn main() -> Result<()> {
     let reread = P3D::read(&mut File::open(&path)?).map_err(|e| anyhow::anyhow!("{e}"))?;
     let lods = reread.lods.iter().map(LOD::name).collect::<Vec<_>>();
     ensure!(
-        lods == [
-            "Resolution 1",
-            "Geometry",
-            "Roadway",
-            "View Geometry",
-            "Fire Geometry"
-        ],
+        lods == model.lods.iter().map(LOD::name).collect::<Vec<_>>(),
         "Bridge MLOD readback LODs differ"
     );
-    for i in [1, 3, 4] {
+    for (saved, original) in reread.lods.iter().zip(&model.lods) {
         ensure!(
-            reread.lods[i].selections() == model.lods[i].selections()
-                && reread.lods[i].faces.len() == model.lods[i].faces.len(),
-            "Bridge MLOD collision readback differs"
+            saved.selections() == original.selections()
+                && saved
+                    .points
+                    .iter()
+                    .map(|p| p.coords)
+                    .eq(original.points.iter().map(|p| p.coords))
+                && saved.faces.len() == original.faces.len()
+                && saved.faces.iter().zip(&original.faces).all(|(a, b)| {
+                    a.texture == b.texture
+                        && a.vertices
+                            .iter()
+                            .map(|v| v.point_index)
+                            .eq(b.vertices.iter().map(|v| v.point_index))
+                }),
+            "Bridge MLOD source geometry readback differs"
         );
     }
-    let roadway = &reread.lods[2];
-    ensure!(
-        roadway.faces.iter().all(|face| {
-            let point = |index: usize| {
-                let (x, y, z) = roadway.points[face.vertices[index].point_index as usize].coords;
-                [x, y, z]
-            };
-            let a = point(0);
-            let winding = cross(sub(point(1), a), sub(point(2), a))[1];
-            face.texture == ROAD_TEXTURE
-                && winding < 0.
-                && face
-                    .vertices
-                    .iter()
-                    .all(|v| roadway.face_normals[v.normal_index as usize].1 < 0.)
-        }),
-        "Bridge MLOD roadway texture or source winding differs after readback"
-    );
+    if let Some(roadway) = reread.lods.iter().find(|lod| lod.name() == "Roadway") {
+        ensure!(
+            roadway.faces.iter().all(|face| {
+                let point = |index: usize| {
+                    let (x, y, z) =
+                        roadway.points[face.vertices[index].point_index as usize].coords;
+                    [x, y, z]
+                };
+                let a = point(0);
+                let winding = cross(sub(point(1), a), sub(point(2), a))[1];
+                face.texture == ROAD_TEXTURE
+                    && winding < 0.
+                    && face
+                        .vertices
+                        .iter()
+                        .all(|v| roadway.face_normals[v.normal_index as usize].1 < 0.)
+            }),
+            "Bridge MLOD roadway texture or source winding differs after readback"
+        );
+    }
     let model_path = format!(r"riffy\berlinfull\models\bridge\{model_name}");
     fs::write(
         out.join("template-names.csv"),
@@ -391,8 +422,8 @@ fn main() -> Result<()> {
     let proof = json!({"world":"berlinfull","name":name,"originUtm":[e,n,y],"crs":"EPSG:25833",
         "bbox":[368000,5796000,417152,5845152],"terrainBuilderOrigin":[200000,0],"dayzXYZ":[x,y,z],
         "model":format!("models/{model_name}"),"fileSha256":{model_name:format!("{:x}",Sha256::digest(fs::read(path)?))},
-        "lods":lods,"roadwayTexture":ROAD_TEXTURE,"exactSourceMeshVerified":true,
-        "sourceRoadwayWinding":"negative_y_before_binarize",
+        "lods":lods,"roadwayTexture":(!structure_only).then_some(ROAD_TEXTURE),"exactSourceMeshVerified":true,
+        "sourceRoadwayWinding":(!structure_only).then_some("negative_y_before_binarize"),
         "collisionComponents":reread.lods[1].selections(),"runtimeAssetPath":model_path});
     fs::write(
         out.join("manifest.json"),
@@ -403,4 +434,43 @@ fn main() -> Result<()> {
         reread.lods[1].selections().len()
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn roadway_can_touch_the_top_but_cannot_enter_the_slab_or_touch_its_underside() {
+        let planes = [
+            ([1., 0., 0.], [1., 0., 0.]),
+            ([0., 0., 0.], [-1., 0., 0.]),
+            ([0., 1., 0.], [0., 1., 0.]),
+            ([0., 0., 0.], [0., -1., 0.]),
+            ([0., 0., 1.], [0., 0., 1.]),
+            ([0., 0., 0.], [0., 0., -1.]),
+        ];
+        let deck = |height| {
+            [
+                [0.25, height, 0.25],
+                [0.25, height, 0.75],
+                [0.75, height, 0.75],
+                [0.75, height, 0.25],
+            ]
+        };
+        assert_eq!(structural_overlap_area(&deck(1.), &planes), 0.);
+        assert_eq!(
+            structural_overlap_area(&deck(1. - f32::EPSILON), &planes),
+            0.25
+        );
+        assert_eq!(structural_overlap_area(&deck(0.), &planes), 0.25);
+
+        let raised_end = [
+            [0.25, 1.1, 0.25],
+            [0.25, 1.1, 0.75],
+            [0.75, 0.9, 0.75],
+            [0.75, 0.9, 0.25],
+        ];
+        assert!(structural_overlap_area(&raised_end, &planes) > 0.1);
+    }
 }
