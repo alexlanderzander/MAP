@@ -1,0 +1,85 @@
+{
+  "cameraCount": 10,
+  "fittedHorizontalRmsM": 1.167254340167994,
+  "format": "riffy-drone-telemetry-alignment-check-1",
+  "heldOutHorizontalMaxM": 2.7184630884082615,
+  "heldOutHorizontalRmsM": 1.4496896370767332,
+  "horizontalCrs": "EPSG:25833",
+  "modelFilesSha256": {
+    "cameras.bin": "d3ba1f28ffe45798f19e0e5e0d38c827f2301caa25b924a11991506533155c93",
+    "frames.bin": "fe55c3302f7d690a9017a673cc38b8e3c97031482b1b24ea41451238710f3661",
+    "images.bin": "18cd04d64cfafef484bf5356972e425a697db5c95c765fd0afee70493e9c7034",
+    "points3D.bin": "0dc2fe554e903126a8263b37df31080434c368e15b89ae58ad0bd571045a7d94",
+    "rigs.bin": "3f4d57bd686e26b64f2aceb0f944457bd8fa94a55270d66a23fe5f74bbee36c7"
+  },
+  "modelScaleMPerUnit": 15.028448564523908,
+  "photoSourcesSha256": "c30be22e8832aa3c223ffcd308e86bfe35eda926a9279a7026043948ba2d3c33",
+  "photos": {
+    "0321.jpg": {
+      "fittedM": 1.1706572847551866,
+      "heldOutM": 1.3796805522101079
+    },
+    "0323.jpg": {
+      "fittedM": 0.8118090928568122,
+      "heldOutM": 0.9765879659370255
+    },
+    "0324.jpg": {
+      "fittedM": 1.6539150192704406,
+      "heldOutM": 2.083237698381207
+    },
+    "0331.jpg": {
+      "fittedM": 1.1544235115178996,
+      "heldOutM": 1.4640034848265548
+    },
+    "0335.jpg": {
+      "fittedM": 1.3713262551052816,
+      "heldOutM": 1.7334720097108658
+    },
+    "0339.jpg": {
+      "fittedM": 0.30202557916190964,
+      "heldOutM": 0.523923424455043
+    },
+    "0342.jpg": {
+      "fittedM": 0.5359600620227223,
+      "heldOutM": 0.6747726269908524
+    },
+    "0345.jpg": {
+      "fittedM": 0.5078864345891589,
+      "heldOutM": 0.7339895624277382
+    },
+    "0350.jpg": {
+      "fittedM": 0.09632609221644887,
+      "heldOutM": 0.10977770039977129
+    },
+    "0351.jpg": {
+      "fittedM": 2.23628939248193,
+      "heldOutM": 2.7184630884082615
+    }
+  },
+  "roofChecks": {
+    "assumesSameLocalFrameAsModel": true,
+    "checksNotUsedInFit": {
+      "R03": {
+        "heldOutImageErrorsPx": [
+          13.373
+        ],
+        "horizontalDifferenceM": 1.876952361098826
+      },
+      "R05": {
+        "heldOutImageErrorsPx": [
+          2.522
+        ],
+        "horizontalDifferenceM": 3.6936683535503683
+      },
+      "R06": {
+        "heldOutImageErrorsPx": [
+          3.94
+        ],
+        "horizontalDifferenceM": 2.7597041651610406
+      }
+    },
+    "tracksSha256": "bca1a9ba5ac5745923c2f2952340771e8483c213e3ecd7c9d7848131209927d8"
+  },
+  "scope": "Horizontal agreement with image GPS tags. Each held-out camera position was excluded from its own fit. This does not validate surveyed building geometry or produce a DayZ placement.",
+  "verticalDatum": "DJI relative altitude with arbitrary zero. No NHN height was calculated."
+}

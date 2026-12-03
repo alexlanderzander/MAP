@@ -47,3 +47,18 @@ Die separate Probe mit zehn JPEG-Originalen ergab zwei unverbundene Teilmodelle.
 Anhand erkannter Bildmerkmale wurden je Foto acht Videobilder für einen geometrischen Vergleich ausgewählt. 56 der 80 Paare hatten gültige Übereinstimmungen. Anschließend ließen sich alle 10 Fotos mit den 37 vorhandenen Videobildern in einer gemeinsamen Rekonstruktion von 10.264 Punkten verbinden. Pro Foto sind 63 bis 1.062 rekonstruierte Punkte auch in Videobildern sichtbar. Die ursprünglichen Kameraposen und optischen Parameter blieben fixiert. Der gemeinsame Abgleich optimierte die 3D-Punktpositionen. Die ursprüngliche Punktwolke bleibt separat archiviert. [Messwerte und Prüfsummen](fixtures/jagdschloss-grunewald/video-stills-hybrid-probe.json) · [Bildvergleich](../../../Documentation~/Previews/Jagdschloss-Drohnenabgleich.webp)
 
 Die gemeinsame Punktwolke dient als Vorlage für sichtbare Oberflächen. Ihre Koordinaten haben noch keinen vermessenen Maßstab und keinen bestätigten Bezug zum Berliner Kartenraster. Vor dem Export stehen die metrische Ausrichtung, die Kontrolle an unabhängigen Messpunkten und der Aufbau einer vereinfachten Oberfläche mit Texturen aus.
+
+## Bild-GPS als Startwert für die Ausrichtung
+
+Die zehn Originalfotos enthalten DJI-Positionen. Für die erste Ausrichtung werden ihre horizontalen Koordinaten nach EPSG:25833 umgerechnet. Die DJI-Höhen gehen als relative Höhen mit unbekannter Null ein. Jeder der zehn Bildstandorte wird einmal beim Einpassen ausgelassen. Die Abweichung vom jeweiligen Bild-GPS beträgt dabei im quadratischen Mittel 1,45 m und höchstens 2,72 m. An den beiden eindeutigeren Dachpunkten R05 und R06 bleiben gegenüber den amtlichen Koordinaten horizontale Abweichungen von 3,69 m und 2,76 m. Diese Dachpunkte gehen nicht in die Kamerapassung ein. Die Bildpositionen helfen beim groben Einordnen der Bilder. Für eine maßhaltige Platzierung dienen weiterhin die amtlichen Punkte und eine getrennte Geometrieprüfung. [Kameraprobe](fixtures/jagdschloss-grunewald/camera-telemetry-check.json) · [Dachmerkmale und Bildfehler](fixtures/jagdschloss-grunewald/control-track-probe.json)
+
+```bash
+python tools/dayz_terrain/photoreal/check_drone_camera_positions.py \
+  --originals /data/jagdschloss-originalfotos \
+  --model /data/jagdschloss-foto-video-modell \
+  --photos tools/dayz_terrain/photoreal/fixtures/jagdschloss-grunewald/still-photos-probe.json \
+  --roof-tracks tools/dayz_terrain/photoreal/fixtures/jagdschloss-grunewald/control-track-probe.json \
+  --output /data/dji-kameraprobe.json
+```
+
+Die Prüfung verwendet `exiv2`, NumPy, PyCOLMAP und pyproj. Stimmen die Prüfsummen der Originale mit der Quellenliste überein, liest sie die Bildpositionen aus den Dateien. Die optionalen Dachmerkmale müssen aus demselben lokalen Koordinatensystem stammen wie das ausgerichtete Modell. In dieser Probe blieben die Videokameras beim kombinierten Abgleich fixiert, wodurch beide lokalen Koordinatensysteme übereinstimmen.
