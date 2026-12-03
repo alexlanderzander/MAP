@@ -50,20 +50,25 @@ def stage(full, previous, tile, output):
         write_json(work / "batch.json", {"tiles": [{"tile": tile, "build": str(full),
                    "exports": [str(path) for path in exports],
                    "repair": {"previous": str(previous), "compiled": "."}}]})
-        write_json(work / "repair-preflight.json", {
+        preflight = {
             "format": "berlin-city-model-repair-compiler-input-1", "tile": tile,
             "reusedModels": len(native_files) - len(changed), "recompiledModels": changed,
             "fullInputsSha256": digest(full / "inputs.sha256"), "previousInputsSha256": prior.input_sha,
             "previousOutputsSha256": prior.output_sha, "repairInputsSha256": digest(receipt),
-        })
+        }
+        if previous.is_file():
+            preflight["previousRepairBatchSha256"] = digest(previous)
+        write_json(work / "repair-preflight.json", preflight)
         require_new(output)
         work.rename(output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for argument in ("full", "previous", "output"):
+    for argument in ("full", "output"):
         parser.add_argument("--" + argument, type=Path, required=True)
+    parser.add_argument("--previous", type=Path, required=True,
+                        help="Completed full compiler directory or completed single-tile repair batch.json")
     parser.add_argument("--tile", required=True)
     args = parser.parse_args()
     try:

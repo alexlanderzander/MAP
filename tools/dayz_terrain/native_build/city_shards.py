@@ -180,17 +180,34 @@ def city_tile_sources(build, tile, inputs):
     return models
 
 
-def changed_city_models(full, previous, tile):
+def previous_city_models(previous, tile, ancestors=frozenset()):
+    if previous.is_dir():
+        receipt = read_compiler_receipt(previous, shared=True)
+        native_files = {path.name: path for path in (previous / "output" / tile).iterdir()}
+        return previous, receipt, native_files
+    if previous in ancestors or len(ancestors) >= 16:
+        raise BuildError(f"Cyclic or excessive city repair lineage: {previous}")
+    plan = read_json(previous)
+    rows = plan["tiles"]
+    if "build" in plan or len(rows) != 1 or rows[0]["tile"] != tile or "repair" not in rows[0]:
+        raise BuildError(f"Expected a completed predecessor repair for {tile}: {previous}")
+    row = rows[0]
+    full = resolve(previous.parent, row["build"])
+    before = resolve(previous.parent, row["repair"]["previous"])
+    patch = resolve(previous.parent, row["repair"]["compiled"])
+    native, receipt, _ = city_repair_receipt(full, before, patch, tile, ancestors | {previous})
+    return full, receipt, native
+
+
+def changed_city_models(full, previous, tile, ancestors=frozenset()):
     full_inputs = observations(full / "inputs.sha256")
-    previous_receipt = read_compiler_receipt(previous, shared=True)
-    if compiler_assets(full, full_inputs) != compiler_assets(previous, previous_receipt.inputs):
+    prior_full, previous_receipt, native_files = previous_city_models(previous, tile, ancestors)
+    if compiler_assets(full, full_inputs) != compiler_assets(prior_full, previous_receipt.inputs):
         raise BuildError("Compiler resources changed between city model builds")
     full_models = city_tile_sources(full, tile, full_inputs)
-    previous_models = city_tile_sources(previous, tile, previous_receipt.inputs)
+    previous_models = city_tile_sources(prior_full, tile, previous_receipt.inputs)
     if full_models.keys() != previous_models.keys():
         raise BuildError("The city model repair must preserve the exact tile model identity set")
-    previous_output = previous / "output" / tile
-    native_files = {path.name: path for path in previous_output.iterdir()}
     if native_files.keys() != full_models.keys() or not set(native_files.values()) <= previous_receipt.outputs.keys():
         raise BuildError("Previous native city tile output is incomplete")
     changed = {name: sha for name, sha in full_models.items() if sha != previous_models[name]}
@@ -199,8 +216,8 @@ def changed_city_models(full, previous, tile):
     return full_inputs, previous_receipt, native_files, changed
 
 
-def city_repair_receipt(full, previous, patch, tile):
-    full_inputs, original, native_files, changed = changed_city_models(full, previous, tile)
+def city_repair_receipt(full, previous, patch, tile, ancestors=frozenset()):
+    full_inputs, original, native_files, changed = changed_city_models(full, previous, tile, ancestors)
     repair = shared_compiler_receipts(patch, {tile})[tile]
     if (compiler_assets(full, full_inputs) != compiler_assets(patch, repair.inputs)
             or city_tile_sources(patch, tile, repair.inputs) != changed):
@@ -211,12 +228,15 @@ def city_repair_receipt(full, previous, patch, tile):
     native_files.update(repaired_files)
     combined_outputs = {path: repair.outputs[path] if name in changed else original.outputs[path]
                         for name, path in native_files.items()}
-    return native_files, CompilerReceipt(full_inputs, combined_outputs, digest(full / "inputs.sha256"),
-                                         repair.output_sha, repair.tool_sha), {
+    lineage = {
         "baselineInputsSha256": original.input_sha, "baselineOutputsSha256": original.output_sha,
         "repairInputsSha256": repair.input_sha, "repairOutputsSha256": repair.output_sha,
         "reusedModels": len(native_files) - len(changed), "recompiledModels": sorted(changed),
     }
+    if previous.is_file():
+        lineage["baselineRepairBatchSha256"] = digest(previous)
+    return native_files, CompilerReceipt(full_inputs, combined_outputs, digest(full / "inputs.sha256"),
+                                         repair.output_sha, repair.tool_sha), lineage
 
 
 def shared_compiler_receipts(build, tiles):

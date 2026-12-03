@@ -1,0 +1,137 @@
+{
+  "auditedBaselineGeometrySha256": "2ac9121e3241864e290cdb49cc4d4a2cd3eab5f0ff1c558d37c8c0245597a45b",
+  "auditedDeltaMlodManifestSha256": "ac369d68a7f8fb0e927fc2dd200cccf5cdf6b28d51f17aadf9dd7b1c40161962",
+  "auditedFloorExportProofSha256": "3e0c50ab27151acc3fa9416b26b03d9afd4713891bdf2b0bbff69d2e4a550de1",
+  "auditedTileResultSha256": "7dddc87741871769e92973bc9ea05dbd3ddf94faccabd39a81f0038789fe5383",
+  "cityPlacementReadbackSha256": "db826d2f515361a9bfa488a7d64277a283cd76304f55b695b286ce099952ab86",
+  "compilerDeltaInputsSha256": "2fa00127fac585efe4de78344a9e64d164eaa4c8521ea6ad96dd57263115521c",
+  "compilerDeltaPlanSha256": "0df92ace8f9cae42c8b9a4a16e5617f281807257d55b7e022c3fdad663aa0aa6",
+  "compilerPreflightSha256": "f15c1ef61ce347781a04cadd2dfeb03940f2c5385e262db279fd7f5583ace7b2",
+  "editableMlodComparatorSha256": "de0bfae6a59df9365b0ab70bb56f2d3b96dd1c0f9673e290d491db081a4370de",
+  "editableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "format": "berlin-signed-floor-delta-compiler-ready-1",
+  "fullStagedManifestSha256": "b157a4e351f60afd34b9ee7d5b9a408a2b4b73609085f561e7062af2e02546e7",
+  "installedGeometrySha256": "64eb8e835c17438b52b47693ba72f63aba306598ac7a7aff46ff47ac34b6542b",
+  "matchingTerrainVertices": 349,
+  "nativeCompilationPending": true,
+  "nativeGameRun": false,
+  "priorArchiveSha256": "f98f1869c2aa4a490b2c0e807fee8f9171e4bdc21c0aba0d34cdcb395f34aca3",
+  "priorCompilerBatchSha256": "ff6cd38069319b2240dfbf9757d0c7bcfbf30151435c7a8833bbaa40eb6bf6d3",
+  "priorConfigSourceSha256": "df611542102d4b1dc0a61029bd26e3643bb774c206dd662d7699a88d5dd43582",
+  "priorMlodManifestSha256": "2c693c3319b261bda17c78b71894bedfa1b1cf0d3a3698c24991182d78790f7b",
+  "priorSignedIndexSha256": "ceab83465e9dccb651a1cb39698f190ed060134dfa4b645de79ec98a40a2efbc",
+  "replacementModels": {
+    "DEBE06AL32y00012": {
+      "actualAnchorDayzXYZ": [
+        16371.37890625,
+        44.887001037597656,
+        14318.677734375
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 6.751221993717138e-05,
+      "newFloorAreaM2": 4888.569,
+      "newLootSlots": 519,
+      "oldLootSlots": 6,
+      "wrpId": 33855662
+    },
+    "DEBE06YYB0000ESm": {
+      "actualAnchorDayzXYZ": [
+        16629.62890625,
+        42.82600021362305,
+        14543.6494140625
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 0.00015442669654697205,
+      "newFloorAreaM2": 972.057,
+      "newLootSlots": 101,
+      "oldLootSlots": 1,
+      "wrpId": 33855966
+    },
+    "DEBE06YYB0000Ekf": {
+      "actualAnchorDayzXYZ": [
+        16675.1796875,
+        47.49399948120117,
+        14717.5751953125
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 4.853233110163613e-05,
+      "newFloorAreaM2": 1895.273,
+      "newLootSlots": 198,
+      "oldLootSlots": 3,
+      "wrpId": 33855961
+    },
+    "DEBE06YYB0000QBB": {
+      "actualAnchorDayzXYZ": [
+        16104.4365234375,
+        46.59199905395508,
+        14243.1357421875
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 5.898151995581413e-05,
+      "newFloorAreaM2": 690.831,
+      "newLootSlots": 64,
+      "oldLootSlots": 5,
+      "wrpId": 33856320
+    },
+    "DEBE06YYB0000apK": {
+      "actualAnchorDayzXYZ": [
+        16133.8232421875,
+        42.305999755859375,
+        14427.923828125
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 7.471863889607633e-05,
+      "newFloorAreaM2": 894.884,
+      "newLootSlots": 91,
+      "oldLootSlots": 3,
+      "wrpId": 33855844
+    },
+    "DEBE06YYB0000jG7": {
+      "actualAnchorDayzXYZ": [
+        16112.154296875,
+        46.0629997253418,
+        14349.7802734375
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 5.1957100356520014e-05,
+      "newFloorAreaM2": 677.479,
+      "newLootSlots": 62,
+      "oldLootSlots": 5,
+      "wrpId": 33856106
+    },
+    "DEBE06YYB0000m4G": {
+      "actualAnchorDayzXYZ": [
+        16631.41796875,
+        43.94200134277344,
+        14401.1953125
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 5.124421823932135e-05,
+      "newFloorAreaM2": 1543.17,
+      "newLootSlots": 146,
+      "oldLootSlots": 5,
+      "wrpId": 33856186
+    },
+    "DEBE06YYB0000p4E": {
+      "actualAnchorDayzXYZ": [
+        16887.134765625,
+        44.8849983215332,
+        14800.44921875
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 7.198728235069396e-05,
+      "newFloorAreaM2": 727.539,
+      "newLootSlots": 72,
+      "oldLootSlots": 3,
+      "wrpId": 33856286
+    },
+    "DEBE06YYB0000wWH": {
+      "actualAnchorDayzXYZ": [
+        16512.578125,
+        44.12099838256836,
+        14562.4541015625
+      ],
+      "maxFloat32PlacedRoadwaySupportErrorM": 0.0001011902020937594,
+      "newFloorAreaM2": 1182.328,
+      "newLootSlots": 122,
+      "oldLootSlots": 6,
+      "wrpId": 33856516
+    }
+  },
+  "sourceTerrainSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+  "tile": "LoD2_384_5810",
+  "untouchedModelsAndNativeOutputs": 1098,
+  "verifiedWorldSha256": "1db0c963705594f12f87880f288639e2df3a94757d394ffd620daae765c132ef"
+}
