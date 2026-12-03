@@ -1,0 +1,564 @@
+{
+  "archiveSha256": "8ede00eebb0fb5ddee9c4fe87c6459e1f8a11922623770490b46fd278a49f00a",
+  "classificationCatalog": "https://www.adv-online.de/sites/default/files/documents/2026-07/Objektartenkatalog__ALKIS_.html",
+  "counts": {
+    "bridge_deck_and_roadway_survey_required": 6,
+    "measured_closed_wall_model": 22,
+    "wall_solids_unavailable": 1
+  },
+  "editableWrpSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+  "format": "berlin-lod2-wall-solids-source-1",
+  "mlodAuditSha256": "f0b0cc70c4c7ba002019942b8cc37dce29624d7f5080b703f6c204cf8bf5338d",
+  "mlodManifestSha256": "c29dd606e55c7b0a89cf73889d43c8a539b53407b66f3f4ac1f5cac158f1dce7",
+  "modelGeometrySha256": "b8aa47b80bd8c3c9f25a3681744825a3be71ba1a9af14b603ae7be24dcce562e",
+  "nearTerrainWithNoBuildingOverlapInSource": [
+    "DEBEATKB100008S5",
+    "DEBEATKB100008SM"
+  ],
+  "records": {
+    "DEBE3DFMnuy16ZvC": {
+      "sourceCodes": {
+        "function": [
+          "53001_1800"
+        ]
+      },
+      "status": "bridge_deck_and_roadway_survey_required"
+    },
+    "DEBE3DHe7Ykd5S6p": {
+      "sourceCodes": {
+        "function": [
+          "53001_1800"
+        ]
+      },
+      "status": "bridge_deck_and_roadway_survey_required"
+    },
+    "DEBE3DZJNvZnUKVQ": {
+      "sourceCodes": {
+        "function": [
+          "53001_1800"
+        ]
+      },
+      "status": "bridge_deck_and_roadway_survey_required"
+    },
+    "DEBEATKB100008L4": {
+      "sourceCodes": {
+        "function": [
+          "53001_1800"
+        ]
+      },
+      "status": "bridge_deck_and_roadway_survey_required"
+    },
+    "DEBEATKB100008LM": {
+      "sourceCodes": {
+        "function": [
+          "53001_1800"
+        ]
+      },
+      "status": "bridge_deck_and_roadway_survey_required"
+    },
+    "DEBEATKB100008MB": {
+      "sourceCodes": {
+        "function": [
+          "53001_1800"
+        ]
+      },
+      "status": "bridge_deck_and_roadway_survey_required"
+    },
+    "DEBEATKB100008Rq": {
+      "bottomMNHN": 33.944,
+      "footprintAreaM2": 11.68646549861883,
+      "geometryFaces": 40,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 37.73624181926586,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.695921438262594,
+      "mlodSha256": "b6032b25de80581d94e930f70306aec14760d124703b0afd00e124613552dbbd",
+      "nativeFloat32OutlineDifferenceM2": 8.465594153141345e-07,
+      "nativeFloat32OutlineHausdorffM": 1.3743143808417015e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008rq.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 9,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 33,
+      "topMNHN": 37.644
+    },
+    "DEBEATKB100008Rx": {
+      "bottomMNHN": 34.413,
+      "footprintAreaM2": 144.6326864745174,
+      "geometryFaces": 400,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 39.97636843203711,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 36.80519232497618,
+      "mlodSha256": "aa29474fc6e9fe0b007b484b35998716c0a80d5e211fa332e3753659aec8cee7",
+      "nativeFloat32OutlineDifferenceM2": 0.0002335210251447609,
+      "nativeFloat32OutlineHausdorffM": 7.355647977072698e-06,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008rx.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 54,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 361,
+      "topMNHN": 36.813
+    },
+    "DEBEATKB100008S5": {
+      "bottomMNHN": 33.914,
+      "footprintAreaM2": 18.1182115009823,
+      "geometryFaces": 88,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 35.0520372394864,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.054358772427385,
+      "mlodSha256": "2f89152d00b7294338b63f663542971aa4c1e8059eb1f6907df529f9a45a5cee",
+      "nativeFloat32OutlineDifferenceM2": 6.081428581803818e-06,
+      "nativeFloat32OutlineHausdorffM": 3.790018463407983e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008s5.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 15,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 49,
+      "topMNHN": 35.914
+    },
+    "DEBEATKB100008SJ": {
+      "bottomMNHN": 34.131,
+      "footprintAreaM2": 78.98876149047396,
+      "geometryFaces": 368,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 39.6395324113931,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 36.31700821782125,
+      "mlodSha256": "2d4cd7b9794e6fbc29925ff962427d966d6199a7ef7afc5d07387d335518fd0c",
+      "nativeFloat32OutlineDifferenceM2": 0.00010960699043323515,
+      "nativeFloat32OutlineHausdorffM": 2.939973215383337e-06,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008sj.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 50,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 214,
+      "topMNHN": 37.331
+    },
+    "DEBEATKB100008SM": {
+      "bottomMNHN": 33.916,
+      "footprintAreaM2": 18.522349505031162,
+      "geometryFaces": 88,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 36.43869401373578,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.56280532978407,
+      "mlodSha256": "8a485e93d2e1372443ce53e520e6a0cc7b63fe804284c149ae47a929f3556d93",
+      "nativeFloat32OutlineDifferenceM2": 6.333921949423132e-06,
+      "nativeFloat32OutlineHausdorffM": 7.857451558936001e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008sm.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 15,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 54,
+      "topMNHN": 36.716
+    },
+    "DEBEATKB100008Sk": {
+      "bottomMNHN": 34.178,
+      "footprintAreaM2": 9.086693999645751,
+      "geometryFaces": 40,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 37.30004996998805,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.476870257261155,
+      "mlodSha256": "366a56f7d8fe01fecc035a27f6f60426a1eecad10e89a013ada8667ab39590fe",
+      "nativeFloat32OutlineDifferenceM2": 1.815483330978676e-06,
+      "nativeFloat32OutlineHausdorffM": 3.5526714273370824e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008sk.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 9,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 28,
+      "topMNHN": 36.178
+    },
+    "DEBEATKB100008UB": {
+      "bottomMNHN": 34.35,
+      "footprintAreaM2": 101.9944274547423,
+      "geometryFaces": 376,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 38.16651661253471,
+      "maximumOfficialBuildingFootprintOverlapM2": 6.00624742150163,
+      "minimumNativeTerrainMNHN": 34.82096212867711,
+      "mlodSha256": "476b3d8c8d3aecffb8d0a5d6b8e25e31b4f2f5096eabb3560f9689f3bd117f37",
+      "nativeFloat32OutlineDifferenceM2": 0.0001887698047088675,
+      "nativeFloat32OutlineHausdorffM": 3.5838755972595262e-06,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkb100008ub.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 51,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 300,
+      "topMNHN": 38.25
+    },
+    "DEBEATKB100008Ur": {
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "status": "wall_solids_unavailable"
+    },
+    "DEBEATKBQ7000002": {
+      "bottomMNHN": 39.861,
+      "footprintAreaM2": 3.862694001289946,
+      "geometryFaces": 16,
+      "maximumFoundationGapM": 0.815449494430851,
+      "maximumNativeTerrainMNHN": 39.457648009019174,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 39.045550505569146,
+      "mlodSha256": "632f5f68e05b256125e724826098c8d5e6013f096da78cebeffc4f26867f10bb",
+      "nativeFloat32OutlineDifferenceM2": 3.777607722950534e-07,
+      "nativeFloat32OutlineHausdorffM": 1.0797809780484233e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbq7000002.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 6,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 10,
+      "topMNHN": 42.261
+    },
+    "DEBEATKBwP0000Gx": {
+      "bottomMNHN": 39.691,
+      "footprintAreaM2": 7.520133993592772,
+      "geometryFaces": 16,
+      "maximumFoundationGapM": 1.4017539137395616,
+      "maximumNativeTerrainMNHN": 38.77417568010649,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 38.28924608626044,
+      "mlodSha256": "85f5c56e873b61fb63c92e161ebb000fdaaa47dfbca873f67b6253c4dd4fdf68",
+      "nativeFloat32OutlineDifferenceM2": 7.363428884675613e-07,
+      "nativeFloat32OutlineHausdorffM": 1.8812937591795807e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000gx.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 6,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 20,
+      "topMNHN": 41.691
+    },
+    "DEBEATKBwP0000Gy": {
+      "bottomMNHN": 40.021,
+      "footprintAreaM2": 10.850195498307787,
+      "geometryFaces": 104,
+      "maximumFoundationGapM": 2.9883950977308444,
+      "maximumNativeTerrainMNHN": 40.02468829185467,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 37.032604902269156,
+      "mlodSha256": "d74a41d9f734220e930e6e6694a9b2dd72b4cc1b2973546c44b56eac8d9f0347",
+      "nativeFloat32OutlineDifferenceM2": 1.8803556722185868e-06,
+      "nativeFloat32OutlineHausdorffM": 1.62122745840943e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000gy.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 17,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 36,
+      "topMNHN": 42.521
+    },
+    "DEBEATKBwP0000Gz": {
+      "bottomMNHN": 38.714,
+      "footprintAreaM2": 66.39203549977373,
+      "geometryFaces": 136,
+      "maximumFoundationGapM": 1.1470442373884282,
+      "maximumNativeTerrainMNHN": 39.1299050944305,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 37.56695576261157,
+      "mlodSha256": "b639cf3afa2728d93a82cf4d8393958550887353a4b8e7865a864e1e88bfbef3",
+      "nativeFloat32OutlineDifferenceM2": 7.921935742303673e-05,
+      "nativeFloat32OutlineHausdorffM": 1.590525552933298e-06,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000gz.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 21,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 155,
+      "topMNHN": 40.714
+    },
+    "DEBEATKBwP0000H4": {
+      "bottomMNHN": 35.726,
+      "footprintAreaM2": 22.16716150249671,
+      "geometryFaces": 64,
+      "maximumFoundationGapM": 0.8273112026854363,
+      "maximumNativeTerrainMNHN": 38.54915891673528,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.89868879731456,
+      "mlodSha256": "0f42257b8e51fd4f751a916a4e51b919bb74233379b52f78413bec960bd99a03",
+      "nativeFloat32OutlineDifferenceM2": 1.3107690447818453e-05,
+      "nativeFloat32OutlineHausdorffM": 7.471807250383947e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000h4.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 12,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 56,
+      "topMNHN": 37.726
+    },
+    "DEBEATKBwP0000H6": {
+      "bottomMNHN": 34.232,
+      "footprintAreaM2": 12.863836506294625,
+      "geometryFaces": 32,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 36.88188217159345,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.2435940074839,
+      "mlodSha256": "fb41b43962990e4107d3a133b5f95b39f8de32d88e174aed975964343acf60a5",
+      "nativeFloat32OutlineDifferenceM2": 2.9290810090984833e-06,
+      "nativeFloat32OutlineHausdorffM": 4.3138190352769275e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000h6.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 8,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 32,
+      "topMNHN": 36.232
+    },
+    "DEBEATKBwP0000H7": {
+      "bottomMNHN": 34.273,
+      "footprintAreaM2": 17.47899350676813,
+      "geometryFaces": 216,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 38.74998765501392,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.82491383711174,
+      "mlodSha256": "2556e4c5cd0ebead282b8dd5193c2260727f1bebc767a7d3a3a2a92f42b75ad9",
+      "nativeFloat32OutlineDifferenceM2": 5.391730105927508e-06,
+      "nativeFloat32OutlineHausdorffM": 9.000407861681137e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000h7.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 31,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 60,
+      "topMNHN": 36.673
+    },
+    "DEBEATKBwP0000HI": {
+      "bottomMNHN": 38.267,
+      "footprintAreaM2": 4.938469997500624,
+      "geometryFaces": 16,
+      "maximumFoundationGapM": 0.05595710686780109,
+      "maximumNativeTerrainMNHN": 38.90760739962676,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 38.2110428931322,
+      "mlodSha256": "52a8fbadda56cd9ecc0210fc55ac9d5893861aabacf8a27ec4d3832af31bc955",
+      "nativeFloat32OutlineDifferenceM2": 1.0491083687804715e-06,
+      "nativeFloat32OutlineHausdorffM": 1.5870962639880804e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hi.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 6,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 15,
+      "topMNHN": 41.667
+    },
+    "DEBEATKBwP0000HK": {
+      "bottomMNHN": 34.266,
+      "footprintAreaM2": 28.545764505832338,
+      "geometryFaces": 216,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 39.501455687778616,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 36.32962800864656,
+      "mlodSha256": "dbec7cd97ce2e81991fb571eb7433ee210a43de4f40071b68ddd34e3611e7f56",
+      "nativeFloat32OutlineDifferenceM2": 1.3175189157446168e-05,
+      "nativeFloat32OutlineHausdorffM": 8.146531176692704e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hk.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 31,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 90,
+      "topMNHN": 37.666
+    },
+    "DEBEATKBwP0000HP": {
+      "bottomMNHN": 34.62,
+      "footprintAreaM2": 101.4246774953915,
+      "geometryFaces": 440,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 40.047540080076274,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 35.9161915162549,
+      "mlodSha256": "6b05c60163d36eaabc087049bb62926ed2c85751dd531c7422eaaca50a74faf5",
+      "nativeFloat32OutlineDifferenceM2": 0.00015856520797042056,
+      "nativeFloat32OutlineHausdorffM": 2.6040210102479407e-06,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hp.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 59,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 281,
+      "topMNHN": 37.62
+    },
+    "DEBEATKBwP0000HS": {
+      "bottomMNHN": 39.469,
+      "footprintAreaM2": 28.594239992985308,
+      "geometryFaces": 16,
+      "maximumFoundationGapM": 0.3702061824578635,
+      "maximumNativeTerrainMNHN": 39.93747652308078,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 39.09879381754214,
+      "mlodSha256": "aeb5c2d92d8a260a5fa2a8e770e601715d10b903ff3abea209ef25547238334b",
+      "nativeFloat32OutlineDifferenceM2": 3.450335079223451e-05,
+      "nativeFloat32OutlineHausdorffM": 6.508018744002519e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hs.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 6,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 70,
+      "topMNHN": 42.669
+    },
+    "DEBEATKBwP0000HU": {
+      "bottomMNHN": 34.3,
+      "footprintAreaM2": 22.969418996845974,
+      "geometryFaces": 64,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 40.25349987317501,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 36.76112758006528,
+      "mlodSha256": "4036e830d2c56d6315dd218fef7f87b81f287df573e8244d4ed2f3ef366d57ea",
+      "nativeFloat32OutlineDifferenceM2": 3.320338552832324e-05,
+      "nativeFloat32OutlineHausdorffM": 6.821006659894806e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hu.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 12,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 66,
+      "topMNHN": 37.5
+    },
+    "DEBEATKBwP0000HX": {
+      "bottomMNHN": 39.731,
+      "footprintAreaM2": 16.821419994254825,
+      "geometryFaces": 16,
+      "maximumFoundationGapM": 0.1563877213182252,
+      "maximumNativeTerrainMNHN": 40.01833990432693,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 39.574612278681776,
+      "mlodSha256": "e0d9c7f527470d757aa6a86aa3d16ccd7f35926bb42f35ad32259decfd818047",
+      "nativeFloat32OutlineDifferenceM2": 1.0694775394674632e-05,
+      "nativeFloat32OutlineHausdorffM": 3.2945590068183224e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hx.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 6,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 40,
+      "topMNHN": 42.931
+    },
+    "DEBEATKBwP0000Ha": {
+      "bottomMNHN": 39.531,
+      "footprintAreaM2": 15.113615995166924,
+      "geometryFaces": 16,
+      "maximumFoundationGapM": 0.49067716657260974,
+      "maximumNativeTerrainMNHN": 39.785143405415766,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 39.04032283342739,
+      "mlodSha256": "3323215d52bb846149c1a5ee2623b9c5a5316a76721c67d8d634aa38dfb8eabc",
+      "nativeFloat32OutlineDifferenceM2": 9.643041008448365e-06,
+      "nativeFloat32OutlineHausdorffM": 3.331012416376396e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000ha.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 6,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 45,
+      "topMNHN": 42.731
+    },
+    "DEBEATKBwP0000Hc": {
+      "bottomMNHN": 34.3,
+      "footprintAreaM2": 12.983432996103758,
+      "geometryFaces": 40,
+      "maximumFoundationGapM": 0,
+      "maximumNativeTerrainMNHN": 37.11210248278896,
+      "maximumOfficialBuildingFootprintOverlapM2": 0,
+      "minimumNativeTerrainMNHN": 34.30141202213309,
+      "mlodSha256": "7119569f8ff353a83b78e88d2c1d4ec1ea095b7817f7f09273f0a295d19e9c0a",
+      "nativeFloat32OutlineDifferenceM2": 5.847506038142228e-06,
+      "nativeFloat32OutlineHausdorffM": 3.213687840030498e-07,
+      "nativeModelPath": "riffy\\berlinfull\\models\\city\\lod2_384_5818\\berlin_debeatkbwp0000hc.p3d",
+      "sourceCodes": {
+        "function": [
+          "51009_1700"
+        ]
+      },
+      "sourceFaces": 9,
+      "status": "measured_closed_wall_model",
+      "terrainProbeCount": 38,
+      "topMNHN": 36.8
+    }
+  },
+  "scope": "Measured CityGML infrastructure traced to exact source type and exported as editable wall models. Traffic, terrain corrections and WRP placement remain separate.",
+  "tile": "LoD2_384_5818",
+  "tileStateSha256": "67a93b258d8becfb071937db757df558824f9ad975f8d8cc7e71744f177af347",
+  "validatedEditableModels": 22
+}

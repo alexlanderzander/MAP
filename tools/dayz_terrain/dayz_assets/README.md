@@ -26,6 +26,12 @@ Ergänze `--far-lod`, damit geeignete Modelle zusätzlich den Resolution LOD `3`
 
 Beim Test mit dem texturierten Zwölfer-Piloten erhielten drei Gebäude den zusätzlichen Resolution LOD. Ihre Dreieckszahlen sanken von 150 auf 116, von 152 auf 116 und von 302 auf 232. Die detaillierten Modelle und die drei Kollisions-LODs stimmten nach dem erneuten Einlesen mit einem Export ohne `--far-lod` überein. Die Auswahl der Detailstufe im Spiel ist Teil des DayZDiag-Tests.
 
+## Vermessene Mauern und Brücken in `LoD2_384_5818`
+
+Von 29 Datensätzen ohne eigenes Bodenpolygon sind 23 als Mauern und sechs als Brückenbauwerke klassifiziert. Für 22 Mauern liefern die erfassten Wandflächen einen geschlossenen Körper mit zwei identischen waagerechten Abschlussflächen. Der Export übernimmt ihre Form und Höhen und erstellt editierbare P3Ds mit geprüfter Kollision. Eine Mauer mit komplexerer Geometrie und die sechs Brücken bleiben offen. Die Brücken benötigen eine separate Prüfung ihrer Deckhöhen und Geh- und Fahrflächen. [ALKIS-Objektartenkatalog](https://www.adv-online.de/sites/default/files/documents/2026-07/Objektartenkatalog__ALKIS_.html) · [Quell- und Modellprüfung](../native_build/proofs/berlin-lod2-384-5818-measured-infrastructure.json)
+
+Der Vergleich an 1.692 Stellen am Fuß der Mauern verwendet das amtliche 1-m-Geländemodell und die Dreiecke des 12-m-Kartenrasters. Bei `DEBEATKBwP0000Gy` liegt der Mauerfuß an seiner tiefsten Auflagestelle knapp 2,99 m über dem Spielgelände. Im amtlichen Raster liegt die größte gemessene Lücke unter dieser Mauer bei 0,001 m. Vor einer Platzierung werden Geländeauflage und Überlagerungen geprüft. [Amtliche DGM1-Kachel](https://gdi.berlin.de/data/dgm1/atom/DGM1_384_5818.zip) · [Vergleich der Geländehöhen](../native_build/proofs/berlin-lod2-384-5818-wall-terrain-evidence.json)
+
 ## Export reproduzieren
 
 Verwende die CityGML-ZIPs und das Manifest aus dem LoD2-Export. Für die Aufbereitung der Geometrie werden NumPy und Mapbox Earcut benötigt. Als Blender-Exporter wurde der Quellstand `9f2b8bc` von Arma 3 Object Builder verwendet. [LoD2-Workflow](../../../Documentation~/LOD2_BERLIN.md) · [Exporter](https://github.com/MrClock8163/Arma3ObjectBuilder/commit/9f2b8bc2320688a4c817be3650278c5f9122ce0d)

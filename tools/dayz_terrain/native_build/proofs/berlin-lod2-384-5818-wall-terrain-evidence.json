@@ -1,0 +1,166 @@
+{
+  "editableWorldSha256": "5953de09007d8e8df0956ca5fa227bc36e0664404fb5022659a4a1c1173f2adc",
+  "format": "berlin-lod2-wall-native-and-dgm1-support-audit-1",
+  "officialTerrainCells": 1058,
+  "records": {
+    "DEBEATKB100008Rq": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 3.1662418192658563,
+      "maximumDgm1CellFoundationGapM": 0.06400000000000006,
+      "maximumNativeFoundationGapM": 0,
+      "points": 27,
+      "wallBaseMNHN": 33.944
+    },
+    "DEBEATKB100008Rx": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.4879905516692915,
+      "maximumDgm1CellFoundationGapM": 0.0030000000000001137,
+      "maximumNativeFoundationGapM": 0,
+      "points": 306,
+      "wallBaseMNHN": 34.413
+    },
+    "DEBEATKB100008S5": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 0.9820372395064112,
+      "maximumDgm1CellFoundationGapM": 0.03399999999999892,
+      "maximumNativeFoundationGapM": 0,
+      "points": 41,
+      "wallBaseMNHN": 33.914
+    },
+    "DEBEATKB100008SJ": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.270951682715399,
+      "maximumDgm1CellFoundationGapM": 0.030999999999998806,
+      "maximumNativeFoundationGapM": 0,
+      "points": 180,
+      "wallBaseMNHN": 34.131
+    },
+    "DEBEATKB100008SM": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.3086940137357743,
+      "maximumDgm1CellFoundationGapM": 0.045999999999999375,
+      "maximumNativeFoundationGapM": 0,
+      "points": 45,
+      "wallBaseMNHN": 33.916
+    },
+    "DEBEATKB100008Sk": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.9100499699880515,
+      "maximumDgm1CellFoundationGapM": 0.047999999999994714,
+      "maximumNativeFoundationGapM": 0,
+      "points": 23,
+      "wallBaseMNHN": 34.178
+    },
+    "DEBEATKB100008UB": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 4.188867146345082,
+      "maximumDgm1CellFoundationGapM": 0.20000000000000284,
+      "maximumNativeFoundationGapM": 0,
+      "points": 224,
+      "wallBaseMNHN": 34.35
+    },
+    "DEBEATKBQ7000002": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 1.0144494944308562,
+      "maximumDgm1CellFoundationGapM": 0.01099999999999568,
+      "maximumNativeFoundationGapM": 0.815449494430851,
+      "points": 8,
+      "wallBaseMNHN": 39.861
+    },
+    "DEBEATKBwP0000Gx": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 1.4773198077258982,
+      "maximumDgm1CellFoundationGapM": 0.7210000000000036,
+      "maximumNativeFoundationGapM": 1.401753913733053,
+      "points": 16,
+      "wallBaseMNHN": 39.691
+    },
+    "DEBEATKBwP0000Gy": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 3.767395097730841,
+      "maximumDgm1CellFoundationGapM": 0.0009999999999976694,
+      "maximumNativeFoundationGapM": 2.9883950977308444,
+      "points": 31,
+      "wallBaseMNHN": 40.021
+    },
+    "DEBEATKBwP0000Gz": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.083582392210836,
+      "maximumDgm1CellFoundationGapM": 0,
+      "maximumNativeFoundationGapM": 1.1470442373896077,
+      "points": 135,
+      "wallBaseMNHN": 38.714
+    },
+    "DEBEATKBwP0000H4": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 4.89288712689001,
+      "maximumDgm1CellFoundationGapM": 0,
+      "maximumNativeFoundationGapM": 0.8273112026854363,
+      "points": 48,
+      "wallBaseMNHN": 35.726
+    },
+    "DEBEATKBwP0000H6": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.4718821715934567,
+      "maximumDgm1CellFoundationGapM": 0.06199999999999761,
+      "maximumNativeFoundationGapM": 0,
+      "points": 28,
+      "wallBaseMNHN": 34.232
+    },
+    "DEBEATKBwP0000H7": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 4.39264053081483,
+      "maximumDgm1CellFoundationGapM": 0.01300000000000523,
+      "maximumNativeFoundationGapM": 0,
+      "points": 53,
+      "wallBaseMNHN": 34.273
+    },
+    "DEBEATKBwP0000HI": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 0.5772191111406855,
+      "maximumDgm1CellFoundationGapM": 0.10700000000000642,
+      "maximumNativeFoundationGapM": 0.05595710686780109,
+      "points": 12,
+      "wallBaseMNHN": 38.267
+    },
+    "DEBEATKBwP0000HK": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.3086940137357743,
+      "maximumDgm1CellFoundationGapM": 0.13599999999999568,
+      "maximumNativeFoundationGapM": 0,
+      "points": 77,
+      "wallBaseMNHN": 34.266
+    },
+    "DEBEATKBwP0000HP": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 3.163048818574275,
+      "maximumDgm1CellFoundationGapM": 0.17999999999999972,
+      "maximumNativeFoundationGapM": 0,
+      "points": 229,
+      "wallBaseMNHN": 34.62
+    },
+    "DEBEATKBwP0000HS": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 0.4012061824578623,
+      "maximumDgm1CellFoundationGapM": 0.08899999999999864,
+      "maximumNativeFoundationGapM": 0.3702061824578635,
+      "points": 58,
+      "wallBaseMNHN": 39.469
+    },
+    "DEBEATKBwP0000HU": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 2.566181936811404,
+      "maximumDgm1CellFoundationGapM": 0,
+      "maximumNativeFoundationGapM": 0,
+      "points": 52,
+      "wallBaseMNHN": 34.3
+    },
+    "DEBEATKBwP0000HX": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 0.268339904326929,
+      "maximumDgm1CellFoundationGapM": 0.07100000000000506,
+      "maximumNativeFoundationGapM": 0.15638772132769674,
+      "points": 34,
+      "wallBaseMNHN": 39.731
+    },
+    "DEBEATKBwP0000Ha": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 0.6796771665636356,
+      "maximumDgm1CellFoundationGapM": 0.04099999999999682,
+      "maximumNativeFoundationGapM": 0.4906771665636356,
+      "points": 34,
+      "wallBaseMNHN": 39.531
+    },
+    "DEBEATKBwP0000Hc": {
+      "maximumAbsoluteNativeToDgm1DifferenceM": 3.7669620142001463,
+      "maximumDgm1CellFoundationGapM": 0,
+      "maximumNativeFoundationGapM": 0,
+      "points": 31,
+      "wallBaseMNHN": 34.3
+    }
+  },
+  "sampleCount": 1692,
+  "scope": "Perimeter evidence over 1 m DGM cell centers and native 12 m triangles. Terrain corrections and placements remain separate.",
+  "terrainSourceSha256": "485d80dfd465bd21e5919bece46bd79e1530179abee96f5871be267d2c218d6b",
+  "terrainSourceUrl": "https://gdi.berlin.de/data/dgm1/atom/DGM1_384_5818.zip",
+  "wallGeometrySha256": "b8aa47b80bd8c3c9f25a3681744825a3be71ba1a9af14b603ae7be24dcce562e"
+}
