@@ -1,0 +1,302 @@
+{
+  "format": "riffy-berlin-havel25-wannsee-static-water-deployment-v1",
+  "waterAuditScriptSha256": "dab7a1ed8ac56ba17542043f0950de05314a767fcba3f38159fb67b07be92c67",
+  "existingHavel25PackageProofSha256": "cbd7379ea88460e45630e28a54617ac1cfe9cbcd9a6e9a21c309407ae33bcc91",
+  "sourceReadbackSha256": {
+    "havel25": "485b0b6405efdce9ee80e28e82bd06409f219facb35f5a9a06321ec588b12ab6",
+    "isolatedStaticPilot": "9c6d7ee1fa2e9584ae4bb03a363fc997e262819ae9ee8dbe34b2c3f236c7a560"
+  },
+  "sharedPhysicalPilot": {
+    "exactSamePlacement": {
+      "objectId": 33842928,
+      "storedDayzXyz": [
+        7775.9189453125,
+        29.40999984741211,
+        14196.0009765625
+      ],
+      "requestedDayzXyz": [
+        7776.0,
+        29.41,
+        14196.0
+      ],
+      "restoredDayzOriginXyz": [
+        7776.000016212463,
+        29.410000517066692,
+        14195.999960899353
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "path": "dz/water/ponds/lake_50x50.p3d"
+    },
+    "stockOdolSha256": "83fdabb338ab006016581ce2f05f4facfc12721de73e10e420cace2eb44dc4f4",
+    "stockOdolCenterXyz": [
+      -0.0810708999633789,
+      -6.696545824524947e-07,
+      0.0010156631469726562
+    ],
+    "bed": {
+      "depthFeature": "morphologie_gewaesser_pol.40618",
+      "depthSourceSha256": "e681790e511c8b95a9fa18ac4bfa913188a71a257d5e042109e4a4d5e16872a5",
+      "minimumDepthM": 6.5,
+      "stockFootprintM2": 2704.0,
+      "samples": [
+        {
+          "gameXZ": [
+            7752.0,
+            14172.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7764.0,
+            14172.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7776.0,
+            14172.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7788.0,
+            14172.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7800.0,
+            14172.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7752.0,
+            14184.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7764.0,
+            14184.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7776.0,
+            14184.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7788.0,
+            14184.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7800.0,
+            14184.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7752.0,
+            14196.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7764.0,
+            14196.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7776.0,
+            14196.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7788.0,
+            14196.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7800.0,
+            14196.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7752.0,
+            14208.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7764.0,
+            14208.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7776.0,
+            14208.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7788.0,
+            14208.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7800.0,
+            14208.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7752.0,
+            14220.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7764.0,
+            14220.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7776.0,
+            14220.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7788.0,
+            14220.0
+          ],
+          "bedMNHN": 22.90999984741211
+        },
+        {
+          "gameXZ": [
+            7800.0,
+            14220.0
+          ],
+          "bedMNHN": 22.90999984741211
+        }
+      ],
+      "referenceWaterLevelMNHN": 29.41
+    },
+    "requiredAddons": [
+      "DZ_Data",
+      "DZ_Water"
+    ],
+    "singleStockWaterSurfaceInBothStaticModels": true
+  },
+  "signedPackages": {
+    "havel25": {
+      "publicSignatureVerified": true,
+      "signatureSha256": "82efd22e2762664e6f58661e5c7c764d0323256754b9a01a4608fb77649ca240",
+      "publicKeySha256": "8cb6143b87840e0b9d1a5cf76d3be7af1329d6007c54793b67cdbd478a766903",
+      "signedArchiveSha256": "3d8369f8fe997035a68079d23fff49a4d4c5beee20be45887be955318ba269e3",
+      "signedMembers": {
+        "berlinfull.wrp": {
+          "sha256": "387337cd3e34ae0b318536a749ea7d384d5e92c662815b11325d4726bb50436b",
+          "bytes": 108887007
+        },
+        "config.bin": {
+          "sha256": "383277e78f29e040efcef70f8c2a2f34d9b16b18dfbdaef2bded69977cfd9b4b",
+          "bytes": 4369
+        }
+      },
+      "editableWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+      "verifiedComparisonToolSha256": "a92e70fc800872ed2d8ac156a00475325775f6b91047c9b3f34bf01029b8dbb3",
+      "verifiedNativeGrid": {
+        "elevations": 16777216,
+        "materialCells": 1048576,
+        "orderedMaterials": 731,
+        "indexedModelPaths": 12298
+      },
+      "staticPlacementCount": 300368
+    },
+    "isolatedStaticPilot": {
+      "publicSignatureVerified": true,
+      "signatureSha256": "2a5029c10d15c8cf361272385c5a16dd509d0efb18170283773642e098a1a2ef",
+      "publicKeySha256": "748221057db8adc58e62be70d88765ec5ab049d3c010fba41a00a6c1a491c928",
+      "signedArchiveSha256": "82f49484dd0118302332412db99b66d248a0c0140ff719eb8d907328ee85b247",
+      "signedMembers": {
+        "berlinfull.wrp": {
+          "sha256": "9d53be0430faeabd924aa1d83c8bbeb2c3974f74205e367d5aae0252ee339289",
+          "bytes": 105202735
+        },
+        "config.bin": {
+          "sha256": "383277e78f29e040efcef70f8c2a2f34d9b16b18dfbdaef2bded69977cfd9b4b",
+          "bytes": 4369
+        }
+      },
+      "editableWrpSha256": "6547e0f5034687a1921d25ecf1720c06c7e4761a49135ae039b2d2256df359a9",
+      "verifiedComparisonToolSha256": "a92e70fc800872ed2d8ac156a00475325775f6b91047c9b3f34bf01029b8dbb3",
+      "verifiedNativeGrid": {
+        "elevations": 16777216,
+        "materialCells": 1048576,
+        "orderedMaterials": 731,
+        "indexedModelPaths": 47
+      },
+      "staticPlacementCount": 288497
+    }
+  },
+  "coverageReference": {
+    "wannseePlanningManifestSha256": "dfdce7fca4b3e43ddc1ef1886acb95467472126c7a7076fe722e8ac3ac8e6a80",
+    "largeLakeOsmId": "4436463",
+    "largeLakeMappedAreaM2": 1422558.04,
+    "deployedPilotAreaM2": 2704.0,
+    "deployedPilotSharePercent": 0.19008011792615506,
+    "separateLargeAndSmallWannseeOverlayObjectCount": 692
+  },
+  "acceptance": {
+    "offlinePhysicalReadback": "verified",
+    "windowsInGamePending": true,
+    "expandedOverlayPartOfThisVerification": false,
+    "interpretation": "Only the isolated surveyed pond is in the signed static WRP. Client water rendering, swimmability and wider lake coverage are outstanding."
+  }
+}
