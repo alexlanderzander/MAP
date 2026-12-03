@@ -40,6 +40,17 @@ Der Batch liest die Reihenfolge aus `batch-plan.json` und verarbeitet ausschlie�
 
 `mlod-batch-plan.json` bindet Geometrieplan, WRP und Rust-Exporter an die Ausgabe. `LoD2_xxx_yyyy/mlod-tile-state.json` enthält die SHA-256-Werte des Quellarchivs, des Quellcheckpoints, aller vier Geometriedateien und sämtlicher exportierter Dateien. Modellnamen, Positionen, Klassen, Pfade und Innenraumdaten müssen im Rust-Manifest exakt mit der Eingabe übereinstimmen. Ein gültiger leerer Geometrieexport erhält einen explizit leeren Kachelnachweis.
 
+Mit einem aktuellen Bericht von `riffy-berlin-city style-buildings` exportiert der Batch die darin aufgeführten Kacheln. Gib als erste Eingabe weiterhin den Originalordner mit `batch-plan.json` und `tile-state.json` an. Erzeuge den Stilbericht mit absoluten Pfaden oder verwende für beide Aufrufe dasselbe Arbeitsverzeichnis. Jede Kachel bindet die originale und die eingefärbte Geometrie per SHA-256. Der Export prüft, dass sich nur die generischen Außenwandfarben und deren Stilkennzeichnung ändern. Für einen älteren Stilcache mit anderem Schlüssel erzeuge einen neuen Bericht.
+
+```bash
+"$bin/berlin-city-mlod-batch" "$GEOMETRY" "$STYLED_MLOD_OUTPUT" "$bin/berlin-city-mlod" \
+  --facade-style-report "$FACADE_REPORT" --max-tiles 8
+```
+
+`selectedRangeComplete` meldet, ob alle ausgewählten Kacheln geprüft und exportiert wurden. Der Batchplan protokolliert die SHA-256 des Stilberichts und seiner Datenquellen. Die Kachelbelege protokollieren zusätzlich die SHA-256 der eingefärbten Geometrie und ihrer Cache-Quittung. Die Farben sind aus Quartiersdaten rekonstruiert.
+
+Für die unabhängige Rückleseprüfung gib bei `native_build/verify_city_mlod_source_readback.py` zusätzlich `--styled-geometry` mit dem Dateipfad `geometry` aus dem Stilbericht an. Der Prüfer bindet die P3D-Dateien an den ursprünglichen Kachelcheckpoint und an die separat gehashte Fassadengeometrie. Der Potsdamer Test mit `LoD2_389_5818` exportierte 540 Modelle und bestätigte sie im Warmstart erneut. Klassen, Templates und Platzierungen blieben bytegleich zum Kontrolllauf mit den ursprünglichen Fassaden.
+
 Bei einem Fehler bleibt die Kachel ohne neues MLOD-Ergebnis. `failures/` enthält die Ursache und bei einem Exportfehler den vollständigen Modell-Audit des Rust-Exporters. Der Rückgabewert meldet fehlgeschlagene Kacheln auch dann, wenn andere Kacheln erfolgreich waren. Ein neuer Geometrieplan oder geänderter Exporter braucht eine neue Ausgabe. `mlod-source-report.json` zählt die verifizierten Modelle und Kacheln und nennt die erste noch ausstehende Kachel. Eine gesperrte oder geänderte Ausgabe darf nicht für die Paketierung verwendet werden.
 
 Auf dem 8-GB-Host läuft ein Batch mit einem Exporter-Prozess nacheinander. Ein systemd-Limit von 45 Prozent eines CPU-Kerns und 600 MiB RAM begrenzt den zusätzlichen Bedarf, solange der Geometrieexport parallel läuft. Dieses Verfahren erzeugt editierbare P3D-Quellen. ODOL-Kompilierung, WRP-Platzierung und Spielprüfung bleiben nachgelagerte Schritte.

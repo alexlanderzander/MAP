@@ -37,6 +37,8 @@ Die Berliner ALS-Kachel `389_5818` am Potsdamer Platz wurde vom Originalarchiv b
 
 Im 30-km²-Prüffenster von EPSG:25833 `[388000, 5816000, 394000, 5821000]` lieferten die amtlichen WFS-Dienste 28.286 Bordsteinobjekte, 185 Tram-Gleiskörper, 1.326 Durchfahrtshöhen, 1.337 Stadtstrukturblöcke, 608 Baualtersobjekte, 52.923 Gebäudehöhen, 187 Tiefenlinien und 20 Tiefenflächen. Das sind Objektzahlen des Abrufs. Für jedes native Kartenpaket werden die tatsächlich übernommenen Modelle und Platzierungen separat ausgewiesen.
 
+Die Durchfahrtshöhen geben den historischen Abstand zur unteren Fahrspur an. Im Prüffenster gehören 314 Messpunkte zu Brücken und 8 zu Tunneln. Bei 228 dieser 322 Punkte lässt sich das untere Straßenelement im aktuellen Netz eindeutig zuordnen. In den Testfenstern an der Monbijoubrücke und der Potsdamer Brücke über den Landwehrkanal liegt kein solcher Punkt. Für die absolute Z-Höhe, die Wasserpassage und die Fahrzeugfreiheit am DayZ-Modell braucht der Build eigene Geometrie und Laufzeitproben. [Berlin · Spezifikation der Straßenbefahrung](https://gdi.berlin.de/data/strassenbefahrung/docs/Datenformatbeschreibung_Stra%C3%9Fenbefahrung_2014.pdf#page=19)
+
 Die Fassadenprobe auf `LoD2_389_5818` wählte für 398 von 540 Gebäuden eine Palette. Am Modell `berlin_debe00yy11v0000o` änderte sich der P3D-Inhalt, während Klassendefinition, Template und Platzierung im Vorher-Nachher-Export bytegleich blieben. Die Palette ist eine Rekonstruktion aus Blockmerkmalen. Für originale Fassadentexturen braucht der Kartenbau Gebäudefotos mit passender Freigabe.
 
 ## Native Platzierungen vorbereiten

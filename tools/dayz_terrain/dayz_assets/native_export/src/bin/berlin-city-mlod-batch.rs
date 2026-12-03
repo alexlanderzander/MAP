@@ -9,6 +9,10 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+#[path = "../facade_batch.rs"]
+mod facade_batch;
+use facade_batch::FacadeBatch;
+
 const INPUT_FILES: [&str; 4] = [
     "coverage.json",
     "geometry.json",
@@ -33,12 +37,12 @@ struct Progress {
 impl Progress {
     fn write(&self, output: &Path, plan: &Value, next: Option<&str>) -> Result<()> {
         let complete = next.is_none() && self.problems.is_empty();
-        let suffix = plan.get("startTile").is_some();
+        let selection = plan.get("startTile").is_some() || plan.get("facadeStyle").is_some();
         let mut report = json!({"plan": plan, "verifiedTiles": self.verified, "verifiedModels": self.models,
             "nextTile": next, "failures": self.problems,
-            "sourceBatchComplete": complete && !suffix,
+            "sourceBatchComplete": complete && !selection,
             "nativeValidationPending": true});
-        if suffix {
+        if selection {
             report["selectedRangeComplete"] = json!(complete);
         }
         write_json(&output.join("mlod-source-report.json"), &report)
@@ -125,6 +129,12 @@ struct Model {
     building: Building,
     file: String,
     sha256: String,
+}
+
+struct ExportInput {
+    geometry: PathBuf,
+    geometry_sha: String,
+    facade_receipt: Option<(PathBuf, String)>,
 }
 
 fn is_sha(value: &str) -> bool {
@@ -250,6 +260,7 @@ fn verify_output(
     state: &SourceState,
     checkpoint_sha: &str,
     geometry: &Geometry,
+    input: &ExportInput,
     existing: bool,
 ) -> Result<Value> {
     let count = geometry.buildings.len();
@@ -270,7 +281,7 @@ fn verify_output(
         ensure!(
             export.format == "berlin-city-direct-mlod-1"
                 && export.world == "berlinfull"
-                && export.source_geometry_sha256 == state.sha256["geometry.json"]
+                && export.source_geometry_sha256 == input.geometry_sha
                 && export.crs == geometry.crs
                 && export.vertical_crs == geometry.vertical_crs
                 && export.axes == geometry.axes
@@ -323,12 +334,15 @@ fn verify_output(
             "Unexpected output for empty source tile"
         );
     }
-    Ok(
-        json!({"format": "berlin-city-mlod-tile-1", "tile": state.tile.tile,
+    let mut receipt = json!({"format": "berlin-city-mlod-tile-1", "tile": state.tile.tile,
         "sourceCheckpointSha256": checkpoint_sha, "sourceArchiveSha256": state.tile.source_sha256,
         "inputFiles": state.sha256, "sourceIssues": state.tile.counts.get("sourceIssues"),
-        "models": count, "files": files, "nativeValidationPending": true}),
-    )
+        "models": count, "files": files, "nativeValidationPending": true});
+    if let Some((_, sha)) = &input.facade_receipt {
+        receipt["facadeStyle"] =
+            json!({"geometrySha256": input.geometry_sha, "styleReceiptSha256": sha});
+    }
+    Ok(receipt)
 }
 
 fn publish_tile(
@@ -338,6 +352,7 @@ fn publish_tile(
     state: &SourceState,
     sha: &str,
     geometry: &Geometry,
+    input: &ExportInput,
 ) -> Result<Value> {
     let parent = target.parent().context("Tile output needs a parent")?;
     let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
@@ -350,7 +365,7 @@ fn publish_tile(
         } else {
             let output = Command::new(exporter)
                 .arg("export")
-                .arg(source.join("geometry.json"))
+                .arg(&input.geometry)
                 .arg(&stage)
                 .output()?;
             ensure!(
@@ -360,11 +375,18 @@ fn publish_tile(
                 String::from_utf8_lossy(&output.stderr).trim()
             );
         }
-        let receipt = verify_output(&stage, state, sha, geometry, false)?;
+        let receipt = verify_output(&stage, state, sha, geometry, input, false)?;
         ensure!(
             file_sha(&source.join("tile-state.json"))? == sha,
             "Source checkpoint changed during export"
         );
+        if let Some((receipt, receipt_sha)) = &input.facade_receipt {
+            ensure!(
+                file_sha(receipt)? == *receipt_sha
+                    && file_sha(&input.geometry)? == input.geometry_sha,
+                "Facade style input changed during export"
+            );
+        }
         write_json(&stage.join(RECEIPT), &receipt)?;
         ensure!(
             !exists(target)?,
@@ -375,14 +397,17 @@ fn publish_tile(
         Ok(receipt)
     })();
     fs::remove_dir_all(scratch)?;
+    if let Ok(receipt) = &result {
+        ensure!(
+            *receipt == read_json::<Value>(&target.join(RECEIPT))?,
+            "Published tile receipt differs from the verified output"
+        );
+    }
     result
 }
 
-fn audit_failure(source: &Path, exporter: &Path) -> Result<Value> {
-    let output = Command::new(exporter)
-        .arg("audit")
-        .arg(source.join("geometry.json"))
-        .output()?;
+fn audit_failure(geometry: &Path, exporter: &Path) -> Result<Value> {
+    let output = Command::new(exporter).arg("audit").arg(geometry).output()?;
     let audit = serde_json::from_slice::<Value>(&output.stdout).ok();
     Ok(json!({"exit": output.status.code(), "report": audit,
         "stderr": String::from_utf8_lossy(&output.stderr).trim()}))
@@ -409,11 +434,12 @@ fn run(
     max_tiles: usize,
     follow: Option<Duration>,
     start_tile: Option<&str>,
+    style_report: Option<&Path>,
 ) -> Result<bool> {
     checked_dir(source)?;
     let source = source.canonicalize()?;
     let plan_path = source.join("batch-plan.json");
-    let plan: Plan = read_json(&plan_path)?;
+    let mut plan: Plan = read_json(&plan_path)?;
     ensure!(
         plan.format == "berlin-city-building-batch"
             && plan.version == 1
@@ -435,6 +461,12 @@ fn run(
             tile.id
         );
         last = &tile.id;
+    }
+    let facade = style_report
+        .map(|report| FacadeBatch::read(report, &source, &plan))
+        .transpose()?;
+    if let Some(facade) = &facade {
+        plan.tiles.retain(|tile| facade.contains(&tile.id));
     }
     let start = match start_tile {
         Some(start) => plan
@@ -478,6 +510,9 @@ fn run(
     if start > 0 {
         batch["startTile"] = json!(plan.tiles[start].id);
         batch["skippedTiles"] = json!(start);
+    }
+    if let Some(facade) = &facade {
+        batch["facadeStyle"] = facade.pin();
     }
     let pin = out.join("mlod-batch-plan.json");
     if exists(&pin)? {
@@ -539,6 +574,16 @@ fn run(
             let sha = checkpoint_sha
                 .as_deref()
                 .context("Missing checkpoint hash")?;
+            let input = match &facade {
+                Some(facade) => {
+                    facade.input(planned, &state, &geometry, &tile.join("geometry.json"))?
+                }
+                None => ExportInput {
+                    geometry: tile.join("geometry.json"),
+                    geometry_sha: state.sha256["geometry.json"].clone(),
+                    facade_receipt: None,
+                },
+            };
             if exists(&failure)? {
                 let earlier: Value = read_json(&failure)?;
                 ensure!(
@@ -549,17 +594,17 @@ fn run(
                 );
             }
             if existing {
-                let receipt = verify_output(&target, &state, sha, &geometry, true)?;
+                let receipt = verify_output(&target, &state, sha, &geometry, &input, true)?;
                 ensure!(
                     read_json::<Value>(&target.join(RECEIPT))? == receipt,
                     "Saved export receipt differs from the current input or files"
                 );
             } else if let Err(error) =
-                publish_tile(&tile, &target, &exporter, &state, sha, &geometry)
+                publish_tile(&tile, &target, &exporter, &state, sha, &geometry, &input)
             {
                 if !geometry.buildings.is_empty() {
                     audit = Some(
-                        audit_failure(&tile, &exporter)
+                        audit_failure(&input.geometry, &exporter)
                             .unwrap_or_else(|error| json!({"error": error.to_string()})),
                     );
                 }
@@ -615,16 +660,21 @@ fn main() -> Result<()> {
     let args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
     let [source, out, exporter, options @ ..] = args.as_slice() else {
         bail!(
-            "Usage: berlin-city-mlod-batch GEOMETRY_BATCH OUTPUT BERLIN_CITY_MLOD [--from-tile TILE] [--max-tiles N] [--follow-seconds N]"
+            "Usage: berlin-city-mlod-batch GEOMETRY_BATCH OUTPUT BERLIN_CITY_MLOD [--from-tile TILE] [--max-tiles N] [--follow-seconds N] [--facade-style-report REPORT.json]"
         );
     };
     let mut limit = None;
     let mut follow = None;
     let mut start_tile = None;
+    let mut style_report = None;
     for option in options.chunks(2) {
         let [flag, value] = option else {
             bail!("Expected a value after {}", option[0].display());
         };
+        if flag == Path::new("--facade-style-report") && style_report.is_none() {
+            style_report = Some(value.as_path());
+            continue;
+        }
         let value = value.to_str().context("Expected a UTF-8 argument")?;
         match flag.to_str() {
             Some("--from-tile") if start_tile.is_none() => start_tile = Some(value),
@@ -640,7 +690,15 @@ fn main() -> Result<()> {
         max_tiles > 0 && !follow.is_some_and(|timeout| timeout.is_zero()),
         "Expected a positive tile limit and wait time"
     );
-    if !run(source, out, exporter, max_tiles, follow, start_tile)? {
+    if !run(
+        source,
+        out,
+        exporter,
+        max_tiles,
+        follow,
+        start_tile,
+        style_report,
+    )? {
         bail!("Some tiles failed; see mlod-source-report.json and failures/");
     }
     Ok(())

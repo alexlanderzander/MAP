@@ -28,7 +28,7 @@ def sha256(path):
         return hashlib.file_digest(source, 'sha256').hexdigest()
 
 
-def readback(source, output, reader):
+def readback(source, output, reader, styled_geometry=None):
     state_file = source / 'tile-state.json'
     state_sha = sha256(state_file)
     state = json.loads(state_file.read_bytes())
@@ -41,18 +41,33 @@ def readback(source, output, reader):
     for name, checksum in source_hashes.items():
         require(sha256(source / name) == checksum, f'Checkpoint mismatch for {name}')
     geometry = json.loads((source / 'geometry.json').read_bytes())
+    receipt_file = output / BATCH_RECEIPT
+    receipt = json.loads(receipt_file.read_bytes())
+    expected_geometry = source_hashes['geometry.json']
+    style = receipt.get('facadeStyle')
+    require((style is None) == (styled_geometry is None),
+            'Styled exports require the exact --styled-geometry from the façade report')
+    if styled_geometry is not None:
+        style_receipt = styled_geometry.with_name('receipt.json')
+        expected_geometry = sha256(styled_geometry)
+        style_hash = sha256(style_receipt)
+        style_source = json.loads(style_receipt.read_bytes())
+        expected_key = hashlib.sha256(f"{source_hashes['geometry.json']}:{expected_geometry}".encode()).hexdigest()
+        require(style == {'geometrySha256': expected_geometry, 'styleReceiptSha256': style_hash}
+                and style_source == {'inputSha256': source_hashes['geometry.json'],
+                                     'styledSha256': expected_geometry, 'sourceKey': expected_key}
+                and styled_geometry.parent.name == expected_key,
+                'Styled geometry or its receipt does not match the baseline checkpoint and Rust export')
     manifest_file = output / 'manifest.json'
     manifest = json.loads(manifest_file.read_bytes())
     require(manifest['format'] == 'berlin-city-direct-mlod-1' and manifest['world'] == 'berlinfull'
-            and manifest['sourceGeometrySha256'] == source_hashes['geometry.json']
+            and manifest['sourceGeometrySha256'] == expected_geometry
             and all(manifest[key] == geometry[key] for key in TILE_FIELDS), 'MLOD manifest binds a different source')
     source_models = geometry['buildings']
     exported_models = manifest['buildings']
     count = len(source_models)
     require(count == state['tile']['counts']['exportedBuildings'] == len(exported_models),
             'Model counts differ between source checkpoint and export')
-    receipt_file = output / BATCH_RECEIPT
-    receipt = json.loads(receipt_file.read_bytes())
     require(receipt['format'] == 'berlin-city-mlod-tile-1' and receipt['tile'] == tile
             and receipt['sourceCheckpointSha256'] == state_sha
             and receipt['sourceArchiveSha256'] == state['tile']['sourceSha256']
@@ -97,12 +112,16 @@ def readback(source, output, reader):
     require({path.name for path in models.iterdir()} == file_names, 'Unexpected files in MLOD model directory')
     require(verified == receipt['files'], 'Readback file hashes differ from the Rust batch receipt')
     require(sha256(state_file) == state_sha, 'Tile checkpoint changed during readback')
+    if styled_geometry is not None:
+        require(sha256(styled_geometry) == expected_geometry and sha256(style_receipt) == style_hash,
+                'Styled source changed during readback')
     return {
         'format': 'berlin-city-mlod-full-tile-readback-1',
         'tile': tile,
         'sourceCheckpointSha256': state_sha,
         'sourceArchiveSha256': state['tile']['sourceSha256'],
         'sourceFilesSha256': source_hashes,
+        **({'facadeStyle': style} if style is not None else {}),
         'exportReceiptsSha256': {**{name: verified[name] for name in EXPORT_FILES},
                                  BATCH_RECEIPT: sha256(receipt_file)},
         'readerSha256': sha256(reader),
@@ -119,10 +138,12 @@ def main():
     parser.add_argument('--source-tile', type=Path, required=True)
     parser.add_argument('--export-dir', type=Path, required=True)
     parser.add_argument('--reader', type=Path, required=True)
+    parser.add_argument('--styled-geometry', type=Path)
     parser.add_argument('--proof', type=Path, required=True)
     args = parser.parse_args()
     require(not args.proof.exists(), 'Proof already exists')
-    proof = readback(args.source_tile.resolve(), args.export_dir.resolve(), args.reader.resolve())
+    proof = readback(args.source_tile.resolve(), args.export_dir.resolve(), args.reader.resolve(),
+                     args.styled_geometry)
     with args.proof.open('x') as document:
         json.dump(proof, document, indent=2)
         document.write('\n')
