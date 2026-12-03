@@ -285,6 +285,23 @@ pub fn sloped_roof_slab(top: [Position; 3], thickness: f32) -> Result<Mesh> {
     Ok(shell)
 }
 
+fn exact_collinear(points: [[f32; 2]; 3]) -> bool {
+    // Power-of-two scaling is lossless for finite f32 coordinates. Admit
+    // only integral results bounded by 2^50, so the i128 determinant is
+    // exact and neither multiplication can overflow.
+    const SCALE: f64 = (1_u64 << 40) as f64;
+    let scaled = points.map(|point| point.map(|coordinate| f64::from(coordinate) * SCALE));
+    if !scaled
+        .iter()
+        .flatten()
+        .all(|coordinate| coordinate.abs() <= 1024. * SCALE && coordinate.fract() == 0.)
+    {
+        return false;
+    }
+    let [[ax, ay], [bx, by], [cx, cy]] = scaled.map(|point| point.map(|value| value as i128));
+    (bx - ax) * (cy - ay) == (by - ay) * (cx - ax)
+}
+
 fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
     let [a, b, c] = *outline else {
         return None;
@@ -294,12 +311,12 @@ fn collapsed_triangle(outline: &[[f32; 2]]) -> Option<[[f32; 2]; 2]> {
     } else if a != b && (a == c || b == c) {
         Some([a, b])
     } else {
-        // Survey rounding can put three distinct corners on a common axis.
-        // Select the segment extremes using exact coordinates; do not infer a
-        // collapse from a small area or a nearly collinear turn.
+        // Survey rounding can put three distinct corners on a common line.
+        // Select the segment extremes using exact coordinates. A nearly
+        // collinear turn does not prove a collapse.
         let varying_axis = if a[0] == b[0] && b[0] == c[0] {
             1
-        } else if a[1] == b[1] && b[1] == c[1] {
+        } else if a[1] == b[1] && b[1] == c[1] || exact_collinear([a, b, c]) {
             0
         } else {
             return None;
@@ -634,5 +651,28 @@ mod tests {
 
         let concave = vec![[0., 0.], [2., 0.], [1., 1.], [2., 2.], [0., 2.]];
         assert!(collision_parts(&[concave], &[[0., 3.]]).is_err());
+    }
+
+    #[test]
+    fn diagonal_collinear_corners_require_full_segment_coverage() {
+        let start = [4.0155, 14.243];
+        let middle = [4.0275, 14.267];
+        let end = [4.0285, 14.269];
+        let neighbor = [11.8245, 10.18];
+        let collapsed = vec![middle, start, end];
+        let cover = vec![neighbor, end, start];
+        let limits = [[-0.5, 26.264]; 2];
+        assert_eq!(collapsed_triangle(&collapsed), Some([start, end]));
+        let parts = collision_parts(&[collapsed.clone(), cover], &limits).unwrap();
+        assert_eq!(parts.solids.len(), 1);
+        assert_eq!(parts.changes.covered_collapses, [[0, 1]]);
+
+        let partial_cover = vec![neighbor, end, middle];
+        assert!(collision_parts(&[collapsed, partial_cover], &limits).is_err());
+        let next_float = f32::from_bits(middle[1].to_bits() + 1);
+        assert_eq!(
+            collapsed_triangle(&[start, [middle[0], next_float], end]),
+            None
+        );
     }
 }
