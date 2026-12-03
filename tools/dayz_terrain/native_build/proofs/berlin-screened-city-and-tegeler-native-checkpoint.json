@@ -5,7 +5,17 @@
     "gitTrackedReport": "tools/dayz_terrain/dayz_assets/proofs/berlin-521-tile-district-coverage.json",
     "surveyedTiles": 521,
     "declaredTileCount": 925,
-    "scope": "source geometry coverage"
+    "scope": "source geometry coverage",
+    "separateLichtenbergExport": {
+      "manifest": {
+        "nativeWorkspacePath": "test-prep/berlin-district-current.g7dLyj/eastern-proposal/manifest.json",
+        "sha256": "947b0a3d0caf5c07b574f3f49fe1fb79b909eae1d7de83d322d2fd2abd7a6d77"
+      },
+      "tile": "LoD2_398_5823",
+      "exportedBuildings": 1547,
+      "fullGroundFloorCandidates": 870,
+      "nativeWorldPlacementTested": false
+    }
   },
   "signedScreenedCity": {
     "proof": {
@@ -89,7 +99,12 @@
     },
     "nativeRoadwayTriangles": 1296,
     "roadWorldCompiled": false,
-    "vehicleAndClearanceVerifiedInDayZ": false
+    "vehicleAndClearanceVerifiedInDayZ": false,
+    "wholeEditableWorldReadback": {
+      "nativeWorkspacePath": "test-prep/berlin-2026-city-batch/heerstrasse-tegel-placement.PAi2yv/editable-candidate/whole-file-readback.json",
+      "sha256": "66e4baf8f1573090065ca42a29a61cc49294717ffb64932192487bfc7115bcea"
+    },
+    "editableRoadWorldObjects": 300997
   },
   "windowsGameplayTested": false,
   "citywidePlayabilityVerified": false,
