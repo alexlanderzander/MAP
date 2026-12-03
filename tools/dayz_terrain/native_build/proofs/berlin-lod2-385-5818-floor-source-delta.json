@@ -1,0 +1,63 @@
+{
+  "approvedExportIndexSha256": "ce2b810b5099d06b781953d00bc87f8ba0ce231051f52c96108632ce4a578f2e",
+  "baseCheckpointSha256": "e2addf96016ed531f7331063d05a02686f8d24078fc7f7ced1fa5d5fbb75eff8",
+  "baseManifestSha256": "1050aff183f073c26066ade32e74dda64fc324309f0931452e0deef0ab4fc8f6",
+  "exactAnchorsUnchanged": 784,
+  "exactLocalTerrainReadback": {
+    "exactFloat32Vertices": 8742,
+    "footprintsChecked": 784,
+    "fullWrpDigestsRecomputedForThisRead": false,
+    "indicesInclusiveXZ": [
+      1414,
+      1831,
+      1507,
+      1923
+    ],
+    "stepM": 12
+  },
+  "existingModels": 784,
+  "fixtureWorkspaceRelativePath": "test-prep/berlin-floor-delta-385-5818.ddBmCs/ready",
+  "format": "berlin-385-5818-editable-floor-source-delta-1",
+  "havel26EditableWrpSha256FromProof": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "havel26WorldModelRosterSha256": "748681aaf043656fdb80b8f976d7308773563d40fd29086453aead3ef15dd6a2",
+  "havel26WorldProofSha256": "0847146b082a058477a5c41fa7c0577c4136c0556909cf67671af64e51dec446",
+  "localFixtureReceiptSha256": "30581147c39ef743f2bf4966b9904fd7b5872306be87b0d38bc410546361aae8",
+  "nativeModelAndWorldReadbackPending": true,
+  "newSourceLootSlots": 11198,
+  "outManifestSha256": "78abe8d8343b49e6a771e29453b18586e158f19938e9682ac0710a97b7db9e21",
+  "outMlodTileStateSha256": "7d17c32cda680d3908aa44ca5137d9a123957a6813b20c680db9e60518085a46",
+  "p3dReflinkByteSamples": {
+    "staging/whole-city-mlod-alkis-v2-visual-corner/LoD2_385_5818/models/berlin_debe00yy1ca0000m.p3d": "71f5474e188598d43fd843ff0a06cb191173555f82fbb5d03689529b24e29444",
+    "staging/whole-city-mlod-alkis-v2-visual-corner/LoD2_385_5818/models/berlin_debe04yy50002xuw.p3d": "f7fc0ce7a8168b1e84fdb07be29929894eaa5e8f7a89f0617b27d03e434d9132",
+    "test-prep/berlin-classified-entry-room-sweep.7yRZlT/full-171-tile-editable-mlods/LoD2_385_5818/models/berlin_debe04yy500001le_177051c636887303.p3d": "ee54e6b5614dd3c233169613665d7ce330d004e9b306ab4b2892e6d262a7b62f",
+    "test-prep/berlin-classified-entry-room-sweep.7yRZlT/full-171-tile-editable-mlods/LoD2_385_5818/models/berlin_debe04yy50002xuq.p3d": "9cc37467e14246cb3baf9f5bf784581d0f4ea9680aa4b4f0552b64bf30c5f7fe",
+    "test-prep/berlin-older-roof-audit.48vCjI/out/LoD2_385_5818/editable/models/berlin_debe00yy16g0005w.p3d": "551abd33d85da1a92e387fd5a773123785ed188eec0f7c262735a0b56ae5a590",
+    "test-prep/berlin-older-roof-audit.48vCjI/out/LoD2_385_5818/editable/models/berlin_debe04yy50000ry1.p3d": "674573bae7c025abfeed67c208ebe7aef881c00fa460c41bb45ab79670887817"
+  },
+  "pathsAlreadyInHavel26": 0,
+  "replacementModels": 147,
+  "replacementSources": {
+    "primary-172-358": {
+      "manifestSha256": "4b502fc0977bc02af054f7a9c17de9352303d164a8f8d6e74b3665a6b23ed407",
+      "models": 56,
+      "sourceGeometrySha256": "1f9639762b72adcef6e29715220ee636ecf35039eea550cb5e3adc5ca07cfe71"
+    },
+    "roof-172-358-initial": {
+      "manifestSha256": "81067260be168d413760fc18bf2a403a59971665abf3583f690538ba13e2ba27",
+      "models": 91,
+      "sourceGeometrySha256": "eb312b0da083236db6a68626bd9e0120c90f0988767b69ba95ef20179bb26e08"
+    }
+  },
+  "sourceIssuesHeld": 12,
+  "stagedGeometryInputsSha256": {
+    "coverage.json": "d62798f673b9434513e05ad23766d27380ecdbb1665f3fb1107b23a2270aa665",
+    "geometry.json": "387769fecfaa065dc9c1394429e03f2b29d26e0d1ba41e6dbe295f21682a4302",
+    "identities.jsonl": "fb7a1c3202b22a5681cc832fa563aa66d04b4a3fce2ddf87ed2fac172d17f5ad",
+    "placements.json": "add2438a98cec2eadb3811400402c85bfd3e055f09818a8a2c47c9a3bcecb5a9"
+  },
+  "stockProxySearchPending": true,
+  "terrainSourceWrpSha256FromPlan": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+  "tile": "LoD2_385_5818",
+  "unchangedBytePinnedModels": 637,
+  "verificationToolWorkspaceRelativePath": "MAP/tools/dayz_terrain/native_build/stage_berlin_385_5818_floor_source_delta.py"
+}
