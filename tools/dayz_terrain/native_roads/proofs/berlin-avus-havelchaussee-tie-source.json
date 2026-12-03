@@ -1,0 +1,119 @@
+{
+  "affectedTerrainAreaM2": 7200.0,
+  "baselineWorldProofSha256": "aa96dbfd2072ecc8ff189cad4d20fb6686872784302f1484d09429ec8745d29d",
+  "baselineWrpSha256": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+  "collisionComponents": 85,
+  "convertedOldRoadAreaM2": 423.8534985783305,
+  "crossingIndependentProofSha256": "9770bb4791e8b6f8b2913e5d1ebcc284914797c6c9f6957ace84ec36c1873f5a",
+  "format": "berlin-havelchaussee-surveyed-old-height-ties-1",
+  "inheritedBlockCheckpointSha256": "0f90465506ea5c297da31635f48c3513eee7cdbef2289c0c99c87899879a0b0e",
+  "inheritedBlockMeshSha256": "5aaca2309d43c4de9ec08ff715a4c71f12425bdd1e81898af7e79f19392ba34a",
+  "maximumReplayedElevationVsOldTerrainM": 3.0157824511267695e-07,
+  "nativeBlock": "r0016-c0010",
+  "nativeRoadVerificationSha256": "0b5f5de3ff9764bf459b74191c9651916766d6c5fbec6627515faf6ff0f71a2a",
+  "newRoadwayFaces": 85,
+  "oldRoadSupportAuthority": [
+    {
+      "coveredPlanM2": 58.509538636279984,
+      "dayzXYZ": [
+        9648.0,
+        45.138999938964844,
+        15504.0
+      ],
+      "id": 33849427,
+      "maxClosedSupportDepthM": 0.29137356512827667,
+      "mlodSha256": "bec993057c1e7befc30bb5273b0b8612ec0297c1dab7e29458570ebb16a96527",
+      "odolSha256": "7f4ae070c0555efe673cc209d6939d4950344e772b316873238b22c768e76055",
+      "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0100.p3d",
+      "tiesFaceCount": 9
+    },
+    {
+      "coveredPlanM2": 1.8514170158225776,
+      "dayzXYZ": [
+        9744.0,
+        41.35300064086914,
+        15504.0
+      ],
+      "id": 33849428,
+      "maxClosedSupportDepthM": 0.5185066976998359,
+      "mlodSha256": "444e45c552e36e6ac043858b36fb053b99cfa3e4fd9959e7c13b0694a16bf861",
+      "odolSha256": "f3b2704bf752ba1be2bcf2041a77f5fad9c87281515fc5d5d0302c4e2ecaa50a",
+      "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0161_0101.p3d",
+      "tiesFaceCount": 2
+    },
+    {
+      "coveredPlanM2": 255.8798458418458,
+      "dayzXYZ": [
+        9648.0,
+        44.98899841308594,
+        15600.0
+      ],
+      "id": 33849431,
+      "maxClosedSupportDepthM": 1.1548983281082474,
+      "mlodSha256": "4fb8e69490cd85fb0d243f528718c119d36850df7889389a589471d358eb9832",
+      "odolSha256": "76cf5c46d64b5fd7327d977405d1d54d6a6d5c095c67a625cbaaedeb60ac3b6d",
+      "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0100.p3d",
+      "tiesFaceCount": 24
+    },
+    {
+      "coveredPlanM2": 89.04332651114008,
+      "dayzXYZ": [
+        9744.0,
+        43.766998291015625,
+        15600.0
+      ],
+      "id": 33849432,
+      "maxClosedSupportDepthM": 0.710656321023757,
+      "mlodSha256": "540bb1e40a41dc6f1cddd87ab3c0556f8f0ce2c9528359f9f4ad63408632e89c",
+      "odolSha256": "3d1c7992826e3a675d3e8fa2d0d2a717fad8e93bc3dcb1012e84b839df8c1226",
+      "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0162_0101.p3d",
+      "tiesFaceCount": 11
+    },
+    {
+      "coveredPlanM2": 3.986312406034642,
+      "dayzXYZ": [
+        9744.0,
+        44.599998474121094,
+        15696.0
+      ],
+      "id": 33849434,
+      "maxClosedSupportDepthM": 0.17,
+      "mlodSha256": "92dd7ff4ddc165c6f2d222f28ca4a113d6977bf9d0e157cc9df5291281c49f4d",
+      "odolSha256": "259f21fa1845ce01ce052fcab47acb765c502399bf1d947728f5b6e93c66fa3f",
+      "path": "riffy/berlinfull/models/streets/berlin_road_carriageway_0163_0101.p3d",
+      "tiesFaceCount": 1
+    },
+    {
+      "coveredPlanM2": 4.610239759989781,
+      "dayzXYZ": [
+        9648.0,
+        44.98899841308594,
+        15600.0
+      ],
+      "id": 33849458,
+      "maxClosedSupportDepthM": 0.4904531485007357,
+      "mlodSha256": "7ec6fee8bda6db1ecfefb5c632027e398362bc74c3d96b877b472cf68dbedc7f",
+      "odolSha256": "7bc485254010794e984a083aaabb8f754a10361a7a63ca5032877369e8eee92b",
+      "path": "riffy/berlinfull/models/streets/berlin_road_cycleway_0162_0100.p3d",
+      "tiesFaceCount": 1
+    },
+    {
+      "coveredPlanM2": 9.97281840721746,
+      "dayzXYZ": [
+        9744.0,
+        43.766998291015625,
+        15600.0
+      ],
+      "id": 33849479,
+      "maxClosedSupportDepthM": 3.260781840370507,
+      "mlodSha256": "c4600f8600489a0dda90567565073223be82f9634ce7018141cc31caef8ddbda",
+      "odolSha256": "35a736d18167d89c5d0fbfb9a47b6f0b922cd7f3379e308176f7da3362f2469e",
+      "path": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0162_0101.p3d",
+      "tiesFaceCount": 37
+    }
+  ],
+  "proposedHeightPatchSha256": "5608dec7106578b013137438e35f1074c56a1e34c2e0c9ae7376552b7bc8f392",
+  "sourceGeometryOnly": true,
+  "tiesGeometrySha256": "26bd6c430ec662c5aa9219527854ff72cd0e3069419a041e356c4c79ecff01dd",
+  "tinyTriangleOmittedAreaM2": 0.0004921088287165266
+}

@@ -12,7 +12,9 @@ Die modellierte lichte Höhe beträgt mindestens 2,68 m unter der AVUS und 3,27 
 
 Der Patch senkt 28 Stützpunkte im Straßenblock `r0016-c0010` um bis zu 4,81 m. Er ist mit der Ausgangs-WRP gebunden. Die dort vorhandenen 73 Änderungen am Hüttenweg und Fischerhüttenweg bleiben bytegleich. In der geprüften Ausgangs-WRP braucht kein bestehender Objektanker mehr als 5 mm Höhenkorrektur im betroffenen Bereich. Spätere Weltstände müssen den lokalen Terrainbereich und ihre zusätzlichen Anker erneut prüfen. [Höhenpatch](proofs/berlin-avus-havelchaussee-height-patch.json) · [Rücklesetest](proofs/berlin-avus-havelchaussee-mlod-readback.json)
 
-Die Quellmodelle treffen an den gemessenen Nähten die bisherigen Straßenhöhen. Ein gewöhnlicher Neuaufbau benachbarter Straßen auf dem abgesenkten Gelände kann am unteren westlichen Anschluss jedoch bis zu 74,32 cm und an der südwestlichen A115-Zufahrt bis zu 16,26 cm Höhenunterschied erzeugen. Beim Einbau müssen die Straßen an ihren exakten vorhandenen Anschlussprofilen bleiben und in kurzen Anschlussmodellen zum geänderten Boden übergehen. Die Objektdateien, Aussparungen der alten Straßenmodelle und der Höhenpatch werden dann gemeinsam übernommen. Der Kandidat enthält die überprüften MLOD-Quellen und die lokale Höhenänderung. Der Einbau ins WRP, die Native-Kompilierung und der Fahrtest stehen aus. [Nähte vor und nach Höhenpatch](proofs/berlin-avus-havelchaussee-crossing.json)
+Ein Neuaufbau direkt auf dem abgesenkten Gelände würde am unteren westlichen Anschluss einen Absatz von 74,32 cm und an der südwestlichen A115-Zufahrt von 16,26 cm erzeugen. Das neue Anschlussmodell erhält die Höhen aus sieben geprüften Straßenmodellen der Fischerhüttenweg-Nachfolgekarte. 85 geschlossene Kollisionskörper reichen jeweils mindestens 79,95 mm in das korrigierte Gelände. Mit den für die WRP vorgesehenen Float32-Positionsankern beträgt der höchste Absatz an 18 inneren Prüfstellen 0,048 mm, am westlichen Kronprinzessinnenweg 0,011 mm und an der südwestlichen A115-Zufahrt 0,009 mm. [Rücklesetest der Anschlüsse](proofs/berlin-avus-havelchaussee-tie-readback.json)
+
+Die Aussparungen sind als fünf neu exportierte Altstraßenmodelle mit exakt erhaltenen WRP-Ankern vorbereitet. Zwei vollständig abgedeckte alte Platzierungen werden beim Einbau anhand ihrer WRP-IDs `33849428` und `33849479` entfernt. Die verbleibenden 56 Straßenobjekte des Blocks behalten ihre bisherigen Modelldateien. Der kombinierte Quelltest prüft außerdem knapp 63 m gemeinsame Kante an 160 Stellen zwischen den geschlossenen Anschlüssen und den erhaltenen Straßen. Der Einbau in die WRP, die native Kompilierung und der Fahrtest stehen aus. [Straßenaussparung und kombinierte Modellprüfung](proofs/berlin-avus-havelchaussee-road-replacements.json)
 
 ## Quellenbau reproduzieren
 
@@ -32,4 +34,20 @@ PYTHONPATH="$ROAD" python "$BUILD/verify_havelchaussee_crossing.py" \
   --prior-patch "$ROAD/proofs/berlin-avus-huettenweg-height-patch.json" \
   --prior-patch "$ROAD/proofs/berlin-avus-fischerhuettenweg-height-patch.json" \
   --out "$OUT/independent-proof.json"
+```
+
+## Anschlüsse und Aussparungen reproduzieren
+
+`$FISCHER_DESCENDANT` ist die bytegleich wiederholte Charlottenburg-WRP mit Fischerhüttenweg und Prüfsumme `9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70`. `$OLD_AVUS` bezeichnet den eingefrorenen AVUS-Straßenbau mit seinem MLOD-Satz. `$VERIFIED_AVUS` enthält dessen geprüfte ODOLs und den nativen Modellbeleg. `$OUT` enthält die drei Quellmodelle und den unabhängigen Rücklesetest aus dem vorherigen Abschnitt. `$TIES` und `$TRIMMED_ROADS` müssen neue Ziele sein.
+
+```bash
+BUILD=tools/dayz_terrain/native_build
+survey_args=(--baseline "$FISCHER_DESCENDANT" --crossing "$OUT" --old-roads "$OLD_AVUS"
+             --native-assets "$VERIFIED_AVUS" --structures "$SURVEY/bauwerkeflaechen.json")
+python "$BUILD/prepare_havelchaussee_ties.py" "${survey_args[@]}" --out "$TIES"
+export-bridge-mlod "$TIES/ties-geometry.json" "$TIES/mlod"
+python "$BUILD/verify_havelchaussee_ties.py" "${survey_args[@]}" --survey "$SURVEY" \
+  --ties "$TIES" --out "$TIES/independent-anchor-proof.json"
+python "$BUILD/stage_havelchaussee_road_replacements.py" "${survey_args[@]}" --ties "$TIES" \
+  --tie-readback "$TIES/independent-anchor-proof.json" --exporter "$EXPORT_ROAD_MLOD" --out "$TRIMMED_ROADS"
 ```

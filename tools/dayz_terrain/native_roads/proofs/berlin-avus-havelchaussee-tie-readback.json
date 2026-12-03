@@ -1,0 +1,239 @@
+{
+  "baselineWrpSha256": "9d5500f7870b33098672b4f72b30c53b6302a4d5bd5c4c308a586d4b6c482b70",
+  "bridgeOverlapM2": 0.0007713087399847548,
+  "closedCollisionPrisms": 85,
+  "evaluatedDayzFloat32Anchor": true,
+  "format": "berlin-havelchaussee-tie-mlod-independent-readback-1",
+  "joins": [
+    {
+      "directTerrainRemeshStepM": 0.30168057813648375,
+      "join": "lower-west",
+      "keptVerticalStepM": 1.073600603263003e-05,
+      "measuredPlanarGapUpperBoundM": 0.0002717255505469888,
+      "offsetM": -1.35,
+      "source": "closed-tie",
+      "utm": [
+        377679.5126265939,
+        5811618.66222271
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.5224217791057697,
+      "join": "lower-west",
+      "keptVerticalStepM": 1.0744844118448782e-05,
+      "measuredPlanarGapUpperBoundM": 0.0002721630689112577,
+      "offsetM": 0.0,
+      "source": "closed-tie",
+      "utm": [
+        377680.38426605426,
+        5811619.6931177825
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.7431629801192017,
+      "join": "lower-west",
+      "keptVerticalStepM": 1.0835072906445475e-05,
+      "measuredPlanarGapUpperBoundM": 0.00027260118859252444,
+      "offsetM": 1.35,
+      "source": "closed-tie",
+      "utm": [
+        377681.25590551464,
+        5811620.724012855
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.3068940336517514,
+      "join": "lower-east",
+      "keptVerticalStepM": 8.884472535442e-06,
+      "measuredPlanarGapUpperBoundM": 0.00027198064128582035,
+      "offsetM": -1.35,
+      "source": "closed-tie",
+      "utm": [
+        377762.7609487966,
+        5811550.546657133
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.25583495921716093,
+      "join": "lower-east",
+      "keptVerticalStepM": 8.877046418831469e-06,
+      "measuredPlanarGapUpperBoundM": 0.0002716802403827981,
+      "offsetM": 0.0,
+      "source": "closed-tie",
+      "utm": [
+        377763.63258825697,
+        5811551.577552206
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.3331233987264639,
+      "join": "lower-east",
+      "keptVerticalStepM": 4.801411251520449e-05,
+      "measuredPlanarGapUpperBoundM": 0.0002739058326417294,
+      "offsetM": 1.35,
+      "source": "closed-tie",
+      "utm": [
+        377764.50422771735,
+        5811552.608447279
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.01982344664666158,
+      "join": "a115-299481-south",
+      "keptVerticalStepM": 7.99067287005073e-07,
+      "measuredPlanarGapUpperBoundM": 9.361019526185678e-05,
+      "offsetM": -2.0,
+      "source": "closed-tie",
+      "utm": [
+        377674.4834191854,
+        5811567.898737634
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.022706573411809927,
+      "join": "a115-299481-south",
+      "keptVerticalStepM": 1.0507060110853672e-06,
+      "measuredPlanarGapUpperBoundM": 9.332002566228298e-05,
+      "offsetM": 0.0,
+      "source": "closed-tie",
+      "utm": [
+        377672.9467578156,
+        5811569.178843814
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.024033628878818547,
+      "join": "a115-299481-south",
+      "keptVerticalStepM": 1.4530574645732486e-06,
+      "measuredPlanarGapUpperBoundM": 9.316443490564979e-05,
+      "offsetM": 2.0,
+      "source": "closed-tie",
+      "utm": [
+        377671.4100964459,
+        5811570.458949995
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.023261483960617113,
+      "join": "a115-299481-north",
+      "keptVerticalStepM": 1.6829346733970851e-06,
+      "measuredPlanarGapUpperBoundM": 9.191165983982127e-05,
+      "offsetM": -2.0,
+      "source": "closed-tie",
+      "utm": [
+        377732.3824486987,
+        5811638.1048979275
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.01319001118237395,
+      "join": "a115-299481-north",
+      "keptVerticalStepM": 1.9904630192968398e-06,
+      "measuredPlanarGapUpperBoundM": 9.150188917650396e-05,
+      "offsetM": 0.0,
+      "source": "closed-tie",
+      "utm": [
+        377730.84578732896,
+        5811639.385004109
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.011320246055184668,
+      "join": "a115-299481-north",
+      "keptVerticalStepM": 1.8836514144027205e-06,
+      "measuredPlanarGapUpperBoundM": 9.15580079734019e-05,
+      "offsetM": 2.0,
+      "source": "closed-tie",
+      "utm": [
+        377729.3091259592,
+        5811640.66511029
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.16256764256191047,
+      "join": "a115-299484-south",
+      "keptVerticalStepM": 8.455561591347305e-06,
+      "measuredPlanarGapUpperBoundM": 9.33215900393365e-05,
+      "offsetM": -2.0,
+      "source": "closed-tie",
+      "utm": [
+        377670.8863323308,
+        5811537.055672389
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.1573161463868331,
+      "join": "a115-299484-south",
+      "keptVerticalStepM": 8.411594450308257e-06,
+      "measuredPlanarGapUpperBoundM": 9.331204727258815e-05,
+      "offsetM": 0.0,
+      "source": "closed-tie",
+      "utm": [
+        377669.34967096103,
+        5811538.335778571
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 0.15206465019406323,
+      "join": "a115-299484-south",
+      "keptVerticalStepM": 8.367688550947605e-06,
+      "measuredPlanarGapUpperBoundM": 9.330318281348773e-05,
+      "offsetM": 2.0,
+      "source": "closed-tie",
+      "utm": [
+        377667.8130095913,
+        5811539.615884751
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 1.1141511180312591e-07,
+      "join": "a115-299484-north",
+      "keptVerticalStepM": 2.7859076340064348e-05,
+      "measuredPlanarGapUpperBoundM": 0.0,
+      "offsetM": -2.0,
+      "source": "unchanged-road",
+      "utm": [
+        377755.6196487395,
+        5811642.174705839
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": 3.621469346626327e-08,
+      "join": "a115-299484-north",
+      "keptVerticalStepM": 2.7939513188357523e-05,
+      "measuredPlanarGapUpperBoundM": 0.0,
+      "offsetM": 0.0,
+      "source": "unchanged-road",
+      "utm": [
+        377754.08298736974,
+        5811643.45481202
+      ]
+    },
+    {
+      "directTerrainRemeshStepM": -3.8985469075214496e-08,
+      "join": "a115-299484-north",
+      "keptVerticalStepM": 2.8020004492645967e-05,
+      "measuredPlanarGapUpperBoundM": 0.0,
+      "offsetM": 2.0,
+      "source": "unchanged-road",
+      "utm": [
+        377752.546326,
+        5811644.7349182
+      ]
+    }
+  ],
+  "leastColliderProofDepthBelowCutM": 0.07995635146011182,
+  "maximumDifferenceToInheritedRoadwayM": 5.172873058967298e-05,
+  "maximumRoadwayToCollisionTopOffsetErrorM": 1.6212463378739717e-07,
+  "nativeDriveTested": false,
+  "sourceGeometryOnly": true,
+  "tieSurfacePlanExtraBeyondOneMmM2": 0.0,
+  "tieSurfacePlanExtraM2": 0.02172780547009152,
+  "tieSurfacePlanMissingBeyondOneMmM2": 0.0004723392165853755,
+  "tieSurfacePlanMissingM2": 0.022222353519850014,
+  "tiesGeometrySha256": "26bd6c430ec662c5aa9219527854ff72cd0e3069419a041e356c4c79ecff01dd",
+  "tiesMlodManifestSha256": "209bf4f48e824a16ff9102f7623898d154fb3ababa613ba61d278eb6e666d670",
+  "tiesMlodSha256": "fc20f3e5c83323a21a707331da1d457261ae7bfdee8a5df5769e26d1e675a051",
+  "tiesProofSha256": "aaadb831b7883db85438342b9e5093568b2efe5c762052d84e26aa7993034c50",
+  "verifiedRoadwayReadbackVertices": 255
+}
