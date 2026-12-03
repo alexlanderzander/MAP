@@ -80,3 +80,22 @@ Mit `--city-group BUILD lod2_389_5818` kompiliert ein Aufruf alle P3D-Modelle de
 Der gestartete Windows-Batch protokolliert den Rückgabewert des Compilers zusätzlich zum Rückgabewert von Proton. Ein vollständiger Potsdamer Kachelversuch schrieb alle 539 Ausgabedateien, endete aber über Proton mit Status 247. Zwei separat kompilierte Modelle aus derselben Kachel lieferten anschließend beide Rückgabewerte als 0 und waren bytegleich mit den entsprechenden Ausgaben des ersten Versuchs. Die Statusprüfung und die unabhängige Prüfung der vollständigen Geometrie bleiben für den Paketbau erforderlich.
 
 Für den geprüften Potsdamer Stand behielt der Importer alle umliegenden Rasterwerte, ersetzte einen überlappenden Platzhalter und setzte das amtliche Hausmodell und den vermessenen Brückenkörper nativ in die Welt. Die kompilierte WRP bewahrte alle 288.498 Objekt-IDs und Positionen. Der [Paketkatalog](PACKAGE-CATALOG.md) bestätigte 42 eigene Modellpfade in zwei signierten PBOs. Der Server prüft die tatsächliche Gebäudeklasse und die Auflageflächen separat.
+### Geprüfte Stadtplatzierungen in die WRP übernehmen
+
+Erzeuge mit `riffy-berlin-city model-plan` aus den amtlichen `placements.json`, der exakten 1WZD-Quellkarte und den verfügbaren Standard-ODOLs einen Plan. Der Plan enthält die SHA-256 der Quell-WRP. `compose` schreibt daraus eine neue 1WZD-Datei. Der unabhängige Prüflauf liest beide Dateien, prüft die Bytes der erhaltenen Objekte und des Gelände- und Materialbereichs und berechnet die Anker aus den kompilierten ODOL-Mittelpunkten zurück. Er prüft die alten Standardmodell-Umrisse gegen die amtlichen Grundrisse mit Shapely. Weitere erhaltene Modelle werden anhand ihres Ortsankers erfasst.
+
+```bash
+python3 tools/dayz_terrain/native_build/verify_city_wrp.py \
+  --source "$SOURCE_WRP" --world "$WORLD/berlinfull.wrp" \
+  --plan "$WORLD/plan/import-plan.json" --placements "$PLACEMENTS" \
+  --model-index "$TILE/shard/city-model-index.json" \
+  --models "$WORLD/model-root" --stock "$STOCK_MODELS" \
+  --out "$WORLD/verified-world.json"
+
+bash tools/dayz_terrain/native_build/stage_city_world.sh \
+  "$PREVIOUS_WORLD_BUILD" "$WORLD" "$TILE" "$CITY_IMPORTER" "$NEW_BUILD"
+```
+
+Der zweite Befehl erzeugt einen separaten Build-Ordner mit den bisherigen Welt- und Materialquellen, einer eigenen Kopie des vorbereiteten Proton-Profils und genau dem geprüften signierten Gebäudetile. Er verifiziert alle referenzierten eigenen Modelle und schreibt `inputs.sha256`. Gemeinsame Gelände-Texturen und Standardmodelle bleiben als verifizierte Quellen verlinkt. Mit `status.txt` ist der Eingabeordner bereit für die separate Binarize-Ausführung.
+
+Für `LoD2_389_5818` bestätigte der Prüflauf 539 neue amtliche Platzierungen, 225 geografisch überlappende Standardmodelle und einen ersetzten früheren Stadtmodell-Eintrag. 288.272 übrige Objekte und die 69.252.618 Bytes der Gelände- und Materialdaten stimmen mit der Quellkarte überein. Die größte Abweichung durch 32-Bit-Rundung betrug 0,969 mm horizontal und 0,0019 mm vertikal. Die geprüften Standardmodell-Umrisse ergeben keine weitere Überlappung. Innerhalb der neuen Grundrisse liegt auch kein Anker eines erhaltenen weiteren Objekts. Der folgende native Build und die Spielprüfung sind gesonderte Schritte.

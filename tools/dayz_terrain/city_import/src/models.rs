@@ -285,7 +285,8 @@ pub fn prepare(geometry: &Path, source: &Path, stock_root: &Path, output: &Path)
     write_json(
         &output.join("import-plan.json"),
         &serde_json::json!({
-            "version": 1, "remove_ids": removals, "placements": ["models.tsv"]
+            "version": 1, "remove_ids": removals, "placements": ["models.tsv"],
+            "source_wrp_sha256": terrain.sha256(),
         }),
     )?;
     write_json(
