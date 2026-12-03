@@ -1,0 +1,195 @@
+{
+  "centerlineMaximumLateralDistanceToRoadM": 1.7854373542202272e-10,
+  "confirmedPreviousSeamsWithin1Mm": 3,
+  "fit": {
+    "axis": "3446063A2",
+    "baseMeshSha256": "5ba0909ff2213a19436372390771e6ba1a1e981ffc3d6f9ac577ea1112344661",
+    "bdomSha256": "8ce190c9a5c859eb3573993e096fa9513de3a97157caf67db731f704222a6331",
+    "beforeStepM": 1.5885758770529677,
+    "blendEndM": 16.0,
+    "blendStartM": 13.0,
+    "clearanceGrade": 0.08,
+    "fit": {
+      "crossfall": 0.009383485772564816,
+      "dryRasterPixels": 205,
+      "filteredInliers": 205,
+      "interceptM": 37.15145087492218,
+      "longitudinalGrade": -0.013787443266754544,
+      "p95InlierErrorM": 0.044256433498803455
+    },
+    "side": "end",
+    "tiles": [
+      "berlin_road_carriageway_0234_0221",
+      "berlin_road_carriageway_0235_0221",
+      "berlin_road_cycleway_0234_0221",
+      "berlin_road_cycleway_0235_0221",
+      "berlin_road_sidewalk_0234_0221",
+      "berlin_road_sidewalk_0235_0221"
+    ]
+  },
+  "format": "berlin-potsdamer-a2-south-proof-1",
+  "groundFootprintDifferenceM2": 0.0007541153620393866,
+  "maxSeamStepM": 6.989460686668281e-06,
+  "nativeCompiler": {
+    "binarizeSha256": "bb0f8bdb468fc09fbf7f03bbf71f4145ec85d8ec1e93150ee4544095f989c41f",
+    "compilerInputsSha256": "6b19f81e537c0fa4da64c65165d6804c93d9adfa7fd9760359ab76ee4583342a",
+    "compilerOutputsSha256": "b6869b754fc0194b4b33a1b8dea2791efe54fcc322000e309eb7dfd3b4158c2c",
+    "format": "berlin-street-native-odol-1",
+    "models": [
+      {
+        "dayzXYZ": [
+          21264.0,
+          36.84299850463867,
+          22512.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "1ab093b88fb75d6b5ad1eacd9621223b8e4606897067b46a8c5a65cc4a4ed7f8",
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0234_0221.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_carriageway_0234_0221",
+        "odolSha256": "fd2b728e6e3afeb15efe13b237b2ef4e862342a186dd94b6a65baa1702280ec5",
+        "resolution0Faces": 2968,
+        "roadwayFaces": 2968
+      },
+      {
+        "dayzXYZ": [
+          21264.0,
+          37.137001037597656,
+          22608.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "9b85443325ca97e5966f5cb59e47f934214bc534d6c3aed498e3e9926a1a5232",
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0235_0221.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_carriageway_0235_0221",
+        "odolSha256": "792330dc70184e32e0c74291566c07ff2d4fdd69139119a6e7b7b5395276e8e6",
+        "resolution0Faces": 531,
+        "roadwayFaces": 531
+      },
+      {
+        "dayzXYZ": [
+          21264.0,
+          36.84299850463867,
+          22512.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "9a5b47f31d85fd6b320a39fd382a6a956b07224c370666bc8a1b99ca1d0af242",
+        "model": "riffy/berlinfull/models/streets/berlin_road_cycleway_0234_0221.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_cycleway_0234_0221",
+        "odolSha256": "7ed5bee4294d720fc3ebbf26d98b64c53a1d80070475de19b1c1598cf415bcb1",
+        "resolution0Faces": 150,
+        "roadwayFaces": 150
+      },
+      {
+        "dayzXYZ": [
+          21264.0,
+          37.137001037597656,
+          22608.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "375d59d10c66e3702f8f0cd6e606dd1b3c802aedebee3da7a3aabc7fa99e7f74",
+        "model": "riffy/berlinfull/models/streets/berlin_road_cycleway_0235_0221.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_cycleway_0235_0221",
+        "odolSha256": "38b4753e0dd4a07029c3abb2b7ca347e9d3a2d0a5ed7e10a4fdee90b7cd0d5cf",
+        "resolution0Faces": 158,
+        "roadwayFaces": 158
+      },
+      {
+        "dayzXYZ": [
+          21264.0,
+          36.84299850463867,
+          22512.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "b770b1e2ccb619af003eab6a1d24cb0ad8cf80287ec20b550e25ce5db5c01528",
+        "model": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0234_0221.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_sidewalk_0234_0221",
+        "odolSha256": "ebb079a28d881d2d37840dca9a6a0a5b6191389d3681e83944fe5975319b8147",
+        "resolution0Faces": 456,
+        "roadwayFaces": 456
+      },
+      {
+        "dayzXYZ": [
+          21264.0,
+          37.137001037597656,
+          22608.0
+        ],
+        "geometryFaces": 0,
+        "mlodSha256": "a656b358e89df9ed9691b791cda1ba846eabdb97f6438cb41301f06fed00d2ec",
+        "model": "riffy/berlinfull/models/streets/berlin_road_sidewalk_0235_0221.p3d",
+        "modelCenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "berlin_road_sidewalk_0235_0221",
+        "odolSha256": "86da7bc66966af3b57462cd6d6584c6cfbaa357617aa581cadeab1043e6674b5",
+        "resolution0Faces": 369,
+        "roadwayFaces": 369
+      }
+    ],
+    "protonExit": 0,
+    "roadwayTexture": "dz\\surfaces\\data\\roadway\\concrete_ext.paa",
+    "sourceManifestSha256": "60a06b0e8dd832e1e01b3fc02ce55b4e8899e1ebaf4f1b21658b01c258751e44",
+    "status": "verified_exact_native_road_models",
+    "terrainSha256": "792811ab2bab8bed695513869466cd7f4e4dbf4308c910911f3bf4d629d1cfb0",
+    "verifiedModelCount": 6,
+    "windowsCompilerExit": 0,
+    "world": "berlinfull"
+  },
+  "raisedRoadWetIntersectionM2": 0.0,
+  "scope": "editable and compiled model geometry only",
+  "sha256": {
+    "centerlineHeightProof": "a707052599d905da639307422639339610c9cd3cb3a65ee6192633204b191343",
+    "completeEditableRoadManifest": "c314b43453d1dd3bb9b7b8b809ab3ea1652673e3ec7a364685d59e754d658e72",
+    "correctedStreetMesh": "59fac609cc87356f1bfb533d4aaf07d6b8747ea0bc548ecc76243ad5489bfd16",
+    "heightAudit": "b9817ca1edec800fccf4160dd17f349525af562c9223d3769282a3054647bfd7",
+    "nativeRoadProof": "386a2bb6497d63e50940fb5ad4b5c76d79221e89caa3a4f8276772ad01e6e3a0",
+    "widthAudit": "e2aa7f9369d1792323562334c225be3ae8f83b85b4506a154d48ea9b8e937631"
+  },
+  "tracks": [
+    {
+      "maxAbsoluteBdomResidualThrough12M": 0.03138666941102741,
+      "maxAbsoluteOneMetreGradePct": 7.6589,
+      "maxUpwardGradePct": 8.0,
+      "offsetM": -0.9
+    },
+    {
+      "maxAbsoluteBdomResidualThrough12M": 0.04199710823977654,
+      "maxAbsoluteOneMetreGradePct": 4.6001,
+      "maxUpwardGradePct": 8.0,
+      "offsetM": 0.0
+    },
+    {
+      "maxAbsoluteBdomResidualThrough12M": 0.036429850940756126,
+      "maxAbsoluteOneMetreGradePct": 7.5342,
+      "maxUpwardGradePct": 8.0,
+      "offsetM": 0.9
+    }
+  ],
+  "untouchedRoadModels": 86,
+  "verifiedWidthM": 10.25
+}

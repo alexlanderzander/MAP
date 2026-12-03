@@ -56,6 +56,7 @@ struct Survey {
     vertical_crs: String,
     terrain_sha256: String,
     surface_offset_m: f64,
+    bridge_landing: Option<serde_json::Value>,
     tiles: Vec<Tile>,
 }
 
@@ -71,11 +72,55 @@ struct Tile {
     faces: Vec<[usize; 3]>,
     source_area_m2: f64,
     meshed_area_m2: f64,
-    max_terrain_offset_error_m: f64,
+    max_terrain_offset_error_m: Option<f64>,
+    elevation_source: Option<String>,
 }
 
 fn close(a: f64, b: f64, tolerance: f64) -> bool {
     (a - b).abs() <= tolerance
+}
+
+fn valid_sha(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+}
+
+fn landing_tiles(survey: &Survey) -> Result<BTreeSet<String>> {
+    let Some(landing) = &survey.bridge_landing else {
+        return Ok(BTreeSet::new());
+    };
+    ensure!(
+        landing["axis"] == "3446063A2"
+            && landing["side"] == "end"
+            && landing["baseMeshSha256"].as_str().is_some_and(valid_sha)
+            && landing["bdomSha256"].as_str().is_some_and(valid_sha),
+        "Missing measured provenance for the Potsdamer approach"
+    );
+    let tiles = landing["tiles"]
+        .as_array()
+        .context("Missing corrected road tile list")?;
+    let declared = tiles
+        .iter()
+        .map(|tile| {
+            tile.as_str()
+                .map(str::to_owned)
+                .context("Invalid corrected road tile name")
+        })
+        .collect::<Result<BTreeSet<_>>>()?;
+    let existing = survey
+        .tiles
+        .iter()
+        .map(|tile| &tile.name)
+        .collect::<BTreeSet<_>>();
+    ensure!(
+        !declared.is_empty()
+            && declared.len() == tiles.len()
+            && declared.iter().all(|tile| existing.contains(tile)),
+        "The measured approach does not match the declared road tiles"
+    );
+    Ok(declared)
 }
 
 fn tile_number(value: &str) -> Result<f64> {
@@ -138,10 +183,18 @@ impl Surface {
                 && (1..=usize::from(u16::MAX) / 3).contains(&tile.faces.len()),
             "Road tile outside native vertex or face budget"
         );
-        ensure!(
-            (0. ..=0.00001).contains(&tile.max_terrain_offset_error_m),
-            "Surveyed mesh does not match the terrain triangles"
-        );
+        match tile.elevation_source.as_deref() {
+            None => ensure!(
+                tile.max_terrain_offset_error_m
+                    .is_some_and(|v| (0. ..=0.00001).contains(&v)),
+                "Surveyed mesh does not match the terrain triangles"
+            ),
+            Some("surveyed_bridge_landing") => ensure!(
+                tile.max_terrain_offset_error_m.is_none(),
+                "A measured bridge approach must distinguish its vertical profile from the terrain"
+            ),
+            Some(_) => bail!("Unknown street elevation source"),
+        }
         let mut max_world_coordinate_error_m: f64 = 0.;
         let points = tile
             .vertices
@@ -352,14 +405,11 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
             && survey.horizontal_crs == "EPSG:25833"
             && survey.vertical_crs == "DHHN2016"
             && survey.surface_offset_m == ROAD_OFFSET_M
-            && survey.terrain_sha256.len() == 64
-            && survey
-                .terrain_sha256
-                .bytes()
-                .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+            && valid_sha(&survey.terrain_sha256)
             && !survey.tiles.is_empty(),
         "Invalid surveyed road source metadata"
     );
+    let corrected = landing_tiles(&survey)?;
     let models = out.join("models");
     fs::create_dir(&models)?;
     let mut placements = BufWriter::new(File::create_new(out.join("placements.tsv"))?);
@@ -367,6 +417,11 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
     survey.tiles.sort_unstable_by(|a, b| a.name.cmp(&b.name));
     let mut evidence = Vec::with_capacity(survey.tiles.len());
     for tile in survey.tiles {
+        ensure!(
+            tile.elevation_source.is_some() == corrected.contains(&tile.name),
+            "Road elevations do not match the measured approach record: {}",
+            tile.name
+        );
         let surface = Surface::prepare(&tile).with_context(|| tile.name.clone())?;
         let model = format!("{MODEL_PREFIX}/{}.p3d", tile.name);
         let filename = format!("models/{}.p3d", tile.name);
@@ -379,7 +434,7 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
             .with_context(|| tile.name.clone())?;
         let [x, y, z] = tile.dayz_xyz;
         writeln!(placements, "{}\t{model}\t{x}\t{y}\t{z}\t0\t1\t", tile.name)?;
-        evidence.push(json!({
+        let mut row = json!({
             "name": tile.name, "kind": tile.kind.name(), "model": model, "file": filename,
             "originUtm": tile.origin_utm, "dayzXYZ": tile.dayz_xyz, "sha256": sha(&bytes),
             "vertices": surface.points.len(), "triangles": surface.faces.len(),
@@ -387,16 +442,23 @@ fn export(source: &Path, out: &Path) -> Result<usize> {
             "nativeModelAreaM2": surface.native_area_m2,
             "sourceMaxTerrainOffsetErrorM": tile.max_terrain_offset_error_m,
             "maxWorldCoordinateErrorM": surface.max_world_coordinate_error_m,
-        }));
+        });
+        if let Some(source) = tile.elevation_source {
+            row["elevationSource"] = json!(source);
+        }
+        evidence.push(row);
     }
     placements.flush()?;
-    let manifest = json!({
+    let mut manifest = json!({
         "format": "berlin-street-native-mlod-1", "status": "mlod_source_readback_only",
         "world": survey.world, "sourceManifestSha256": source_sha,
         "terrainSha256": survey.terrain_sha256, "surfaceOffsetM": survey.surface_offset_m,
         "modelPrefix": MODEL_PREFIX, "roadwayTexture": ROADWAY_TEXTURE,
         "lods": ["Resolution 0", "Geometry", "Roadway"], "tiles": evidence,
     });
+    if let Some(landing) = survey.bridge_landing {
+        manifest["bridgeLanding"] = landing;
+    }
     let mut report = BufWriter::new(File::create_new(out.join("manifest.json"))?);
     serde_json::to_writer_pretty(&mut report, &manifest)?;
     writeln!(report)?;
@@ -443,7 +505,8 @@ mod tests {
             faces: vec![[0, 1, 2], [0, 2, 3]],
             source_area_m2: 8.,
             meshed_area_m2: 8.,
-            max_terrain_offset_error_m: 0.,
+            max_terrain_offset_error_m: Some(0.),
+            elevation_source: None,
         }
     }
 
