@@ -136,19 +136,22 @@ In Wannsee bestanden 446 zusätzliche Straßenmodelle mit 91.651 Roadway-Dreieck
 
 Die beiden nativen Potsdamer Häuser belegen eine einheitliche Umkehr der Eckreihenfolge von MLOD zu ODOL. Der Vergleich berücksichtigt diese Umkehr, zyklische Eckreihenfolgen und geänderte Indizes. Er vergleicht alle übrigen Koordinaten bitgenau und behandelt `+0` und `-0` gleich. Ein Millimeterraster hätte sechs unterschiedliche Kollisionspunkte im kleineren Modell zusammengelegt. Jeder Kollisions-LOD umfasst beim ersten Haus 35 Kollisionskörper und insgesamt 280 Flächen, beim zweiten 101 Körper und insgesamt 900 Flächen. Die Roadway-LODs enthalten 25 beziehungsweise 54 Flächen. Objekte und Geländehöhen in der WRP sowie die Kollisionsreaktion im Spiel werden separat geprüft.
 
-Kompiliere mit den bereits lokal gebauten Rust-Bibliotheken `dayzmake_core` 0.4.0, `forest_core` mit ODOL-LOD-Decoder, `anyhow`, `serde_json` und `sha2`. `native_deps` und `forest_deps` bezeichnen die Dependency-Verzeichnisse der beiden Builds, die Variablen mit Suffix `_rlib` die jeweiligen Bibliotheksdateien.
+Kompiliere mit den bereits lokal gebauten Rust-Bibliotheken `dayzmake_core` 0.4.0, `forest_core` mit ODOL-LOD-Decoder, `dz_core`, `anyhow`, `serde_json` und `sha2`. `native_deps` und `forest_deps` bezeichnen die Dependency-Verzeichnisse der beiden Builds, die Variablen mit Suffix `_rlib` die jeweiligen Bibliotheksdateien.
 
 ```bash
 rustc --edition 2021 -C opt-level=1 \
   -L dependency="$native_deps" -L dependency="$forest_deps" \
   --extern dayzmake_core="$dayzmake_core_rlib" --extern forest_core="$forest_core_rlib" \
-  --extern anyhow="$anyhow_rlib" --extern serde_json="$serde_json_rlib" --extern sha2="$sha2_rlib" \
+  --extern dz_core="$dz_core_rlib" --extern anyhow="$anyhow_rlib" \
+  --extern serde_json="$serde_json_rlib" --extern sha2="$sha2_rlib" \
   tools/dayz_terrain/native_build/verify_city_odol.rs -o /tmp/verify_city_odol
 /tmp/verify_city_odol /data/Berlin/mlod/lod2_389_5818/manifest.json \
   /data/Berlin/native/lod2_389_5818/output > /data/Berlin/lod2_389_5818-physics.jsonl
 ```
 
 Die JSONL-Datei enthält pro Modell `status: "verified"` oder `status: "failed"`. Bei einer Abweichung meldet das Werkzeug die Ursache und prüft die übrigen Modelle. Es endet mit einem Fehlerstatus, sobald mindestens ein Modell fehlgeschlagen ist. Die Prüfung deckt lokale Modelldaten ab. Der Paketbau verlangt außerdem einen erfolgreichen Compilerlauf.
+
+Mit `--bridge` prüft das Werkzeug ein vermessenes Brückenmodell anhand seines eigenen MLOD-Manifests. Die native Road-Klasse, positive Masse und der feste Ursprung kommen aus dem ODOL-Header. Der Vergleich kontrolliert die gerichteten Flächen der drei Kollisions-LODs und der Roadway. Die Wannseebrücke mit beiden Zufahrten bestand diese Prüfung mit 806 Roadway-Dreiecken und je 634 Kollisionskörpern in Geometry, View Geometry und Fire Geometry. [Natives Prüfergebnis der Wannseebrücke](proofs/wannsee-survey-native-roadwork.json)
 
 Im Gegenversuch verschob ein geänderter MLOD-Kontrollpunkt im kleineren Potsdamer Haus die Geometrie um 0,1 mm. Auch mit aktualisierter Quellprüfsumme lehnte das Werkzeug den Vergleich ab und zeigte `Geometry`, `component01` und die abweichenden Punkte oder Flächen an.
 

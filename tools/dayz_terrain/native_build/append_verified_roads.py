@@ -71,6 +71,36 @@ def verify_append(base, combined, models, count):
                     f"Native road transform differs from verified position: {row['model']}")
 
 
+def checked_replacements(path, native_manifest, native_proof, existing):
+    patch = read_json(path)
+    require(patch["format"] == "berlin-street-mask-patch-1", "Invalid measured road mask patch")
+    replace = [(f"{ROAD_PREFIX}/{name}.p3d", block["block"], block["replacementMeshSha256"])
+               for block in patch["blocks"] for name in block["replacementModels"] if ROAD_NAME.fullmatch(name)]
+    retire = {f"{ROAD_PREFIX}/{name}.p3d" for block in patch["blocks"] for name in block["retiredModels"]}
+    paths = {model for model, _, _ in replace}
+    require(len(paths) == len(replace) == sum(len(block["replacementModels"]) for block in patch["blocks"])
+            and paths and paths <= existing and not paths.intersection(retire),
+            "The mask must identify unique roads in the editable world")
+    require(not existing.intersection(retire), "Remove the fully masked placements from the WRP first")
+    require(native_manifest is not None, "The patched roads require the checked native source manifest")
+    manifest = read_json(native_manifest)
+    witnessed = [(row["model"], row["sourceBlock"], row["sourceMeshSha256"]) for row in manifest["tiles"]]
+    require(file_sha256(native_manifest) == native_proof["sourceManifestSha256"]
+            and sorted(replace) == sorted(witnessed), "Compiled road sources differ from the measured patch meshes")
+    return paths
+
+
+def verify_replacement_anchors(base, models):
+    poses = {row["model"]: (*IDENTITY, *unpack("<3f", pack("<3f", *row["dayzXYZ"]))) for row, _ in models}
+    checked = set()
+    with base.open("rb") as file, mmap(file.fileno(), 0, access=ACCESS_READ) as data:
+        for _, name, pose, _ in objects(data, prefix_end(data)):
+            if name in poses:
+                require(name not in checked and poses[name] == pose, f"Road replacement changes placed geometry: {name}")
+                checked.add(name)
+    require(checked == poses.keys(), "Missing replacement road placement in the editable WRP")
+
+
 def compose(args):
     base = args.base / "berlinfull.wrp"
     receipt = read_json(args.base / "verified-world.json")
@@ -83,7 +113,12 @@ def compose(args):
     existing = args.base / "world-models.txt"
     require(file_sha256(checked_file(existing)) == receipt["worldModelsSha256"], "Changed base model inventory")
     existing_models = set(model_paths(existing))
-    models = road_models(proof, args.road_models, existing_models)
+    replacing = args.mask_patch is not None
+    requested = checked_replacements(args.mask_patch, args.road_source_manifest, proof, existing_models) if replacing else set()
+    models = road_models(proof, args.road_models, existing_models - requested)
+    if replacing:
+        require({row["model"] for row, _ in models} == requested, "Native road proof differs from the measured patch")
+        verify_replacement_anchors(base, models)
     target = args.output.parent.resolve(strict=True) / args.output.name
     require_new(target)
     with TemporaryDirectory(prefix="berlin-verified-roads-", dir=target.parent) as temp:
@@ -100,22 +135,33 @@ def compose(args):
                 require(file_sha256(native_dir / native.name) == row["odolSha256"],
                         f"Changed copy: {native.name}")
                 writer.writerow([row["name"], row["model"], *row["dayzXYZ"], 0, 1, ""])
-        plan = stage / "road-plan.json"
-        write_json(plan, {"version": 1, "source_wrp_sha256": receipt["editableWrpSha256"],
-                          "remove_ids": [], "placements": [placements.name]})
         combined = stage / "berlinfull.wrp"
-        subprocess.run([args.importer, "compose", base, plan, model_root, combined], check=True)
-        verify_append(base, combined, models, receipt["editableObjectCount"])
         references = stage / "world-models.txt"
-        subprocess.run([args.importer, "world-models", combined, references], check=True)
-        added = {row["model"]: row["odolSha256"] for row, _ in models}
-        require(set(model_paths(references)) == existing_models | added.keys(), "Unexpected combined model inventory")
-        write_json(stage / "added-road-package-hashes.json", added)
+        output_hashes = {row["model"]: row["odolSha256"] for row, _ in models}
+        source_fields = {}
+        added_count = 0
+        if replacing:
+            copyfile(base, combined)
+            copyfile(existing, references)
+            require(file_sha256(combined) == receipt["editableWrpSha256"], "The road replacement changed WRP placements")
+            write_json(stage / "replaced-road-package-hashes.json", output_hashes)
+            source_fields["roadMaskPatchSha256"] = file_sha256(args.mask_patch)
+        else:
+            plan = stage / "road-plan.json"
+            write_json(plan, {"version": 1, "source_wrp_sha256": receipt["editableWrpSha256"],
+                              "remove_ids": [], "placements": [placements.name]})
+            subprocess.run([args.importer, "compose", base, plan, model_root, combined], check=True)
+            verify_append(base, combined, models, receipt["editableObjectCount"])
+            subprocess.run([args.importer, "world-models", combined, references], check=True)
+            require(set(model_paths(references)) == existing_models | output_hashes.keys(),
+                    "Unexpected combined model inventory")
+            write_json(stage / "added-road-package-hashes.json", output_hashes)
+            added_count = len(models)
         write_json(stage / "verified-world.json", {
-            **receipt, "format": "berlin-surveyed-road-extension-world-1",
+            **receipt, **source_fields, "format": "berlin-surveyed-road-extension-world-1",
             "sourceWrpSha256": receipt["editableWrpSha256"], "editableWrpSha256": file_sha256(combined),
-            "editableObjectCount": receipt["editableObjectCount"] + len(models),
-            "surveyedRoadModels": receipt["surveyedRoadModels"] + len(models),
+            "editableObjectCount": receipt["editableObjectCount"] + added_count,
+            "surveyedRoadModels": receipt["surveyedRoadModels"] + added_count,
             "previousWorldProofSha256": file_sha256(args.base / "verified-world.json"),
             "verifiedAdditionalRoadModelsSha256": file_sha256(args.road_proof),
             "worldModelsSha256": file_sha256(references),
@@ -129,6 +175,8 @@ def main():
     for name in ("base", "road_terrain", "road_proof", "road_models", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--importer", required=True, type=Path)
+    parser.add_argument("--mask-patch", type=Path, help="replace the assets of existing, unmoved road placements")
+    parser.add_argument("--road-source-manifest", type=Path, help="native source manifest for a mask patch")
     args = parser.parse_args()
     try:
         compose(args)

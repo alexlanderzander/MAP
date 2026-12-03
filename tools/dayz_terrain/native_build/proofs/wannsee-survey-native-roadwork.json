@@ -1,0 +1,55 @@
+{
+  "bridgeCompilerInputSha256": "7910f5bd755f9109b5dc2bb53117913217d45034bd04ce17e427b5c0cde168ab",
+  "bridgeCompilerOutputSha256": "7859b81b326b0d1c28b2f16c89526531b13f171c6e5645222a3fec1032af6b9b",
+  "bridgeDayzAnchor": [
+    7654.152816785092,
+    36.44541213026079,
+    13416.061527124606
+  ],
+  "bridgePhysicalReadback": {
+    "mlodSha256": "0f03fd33630eb6c704f6b657e1b42d6c6752539e56d41712001e93a5981a805e",
+    "model": "berlin_wannsee_survey",
+    "modelCenter": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "odolSha256": "bea03f008dc768613f310e145d2e2b2ea6730e842ab1026644f3f42b4f981035",
+    "physicsLods": [
+      {
+        "collisionComponents": 634,
+        "faces": 3170,
+        "resolution": "Geometry"
+      },
+      {
+        "collisionComponents": 0,
+        "faces": 806,
+        "resolution": "Roadway"
+      },
+      {
+        "collisionComponents": 634,
+        "faces": 3170,
+        "resolution": "View Geometry"
+      },
+      {
+        "collisionComponents": 634,
+        "faces": 3170,
+        "resolution": "Fire Geometry"
+      }
+    ],
+    "status": "verified",
+    "verification": "bridge_odol_exact_physics_v1"
+  },
+  "checkedPhysicsProofSha256": "55ccaf850879ae8dbee122776577f46267f355f25d3d2dd45bf94c84ed43610f",
+  "exactRoadwayMaskSha256": "cfb6280e15c641a381cfab80eb2e32702f8a02ade75ca034eadb568ebacc6397",
+  "format": "berlin-wannsee-native-roadwork-1",
+  "maximumMaskResidualAreaM2": 1.371187430768364e-05,
+  "patchedRoadModels": 6,
+  "priorEditableWrpSha256": "953d57285fb40e162eae4b346de08949f382c60e8a51a6414ee746587a30f356",
+  "roadMaskPatchSha256": "5f3063058840714c113f0da507e14de6f8947b32efa9ffc300d2806a5aab3234",
+  "roadNativeProofSha256": "e86b647e1631fc8d7c14d725c66cf314c4f8a7bfcef5945d9e11d18b9b818d15",
+  "roadPatchPreservedWorldObjects": 293885,
+  "scope": "checked native bridge geometry and localized road replacements; world placement and game tests pending",
+  "sourceGeometrySha256": "ea64821bc9c079cba132e9e73566312864e7672cf53e479ecc0a56da6f81adf9",
+  "sourceSurveyProofSha256": "c807687a9b4988c08fae68c7e0247fb94df00a106002faa36991203d119ec5e0"
+}

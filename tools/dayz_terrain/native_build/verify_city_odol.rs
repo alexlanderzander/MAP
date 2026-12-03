@@ -4,6 +4,7 @@ use dayzmake_core::{
     odol::Odol,
     p3d::{LOD, P3D},
 };
+use dz_core::model_info::parse_odol_header;
 use forest_core::odol;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -278,13 +279,16 @@ fn check_lod_count(
     Ok(true)
 }
 
-fn verify(source: &P3D, bytes: &[u8]) -> Result<Vec<Value>> {
+fn verify(source: &P3D, bytes: &[u8], bridge: bool) -> Result<Vec<Value>> {
     let metadata = Odol::read(&mut Cursor::new(bytes))?;
+    let expected_properties = if bridge {
+        metadata.property_class == "road" && metadata.mass.is_finite() && metadata.mass > 0.
+    } else {
+        metadata.property_class == "house" && (metadata.mass - 1000.).abs() < 0.1
+    };
     ensure!(
-        metadata.version == 56
-            && metadata.property_class == "house"
-            && (metadata.mass - 1000.).abs() < 0.1,
-        "Expected an ODOL v56 house with verified collision mass"
+        metadata.version == 56 && expected_properties,
+        "Expected the authored ODOL v56 model class and a verified collision mass"
     );
     let native = odol::read(bytes, |_, r| {
         PHYSICS.iter().any(|&(resolution, _)| resolution == r)
@@ -301,6 +305,7 @@ fn verify(source: &P3D, bytes: &[u8]) -> Result<Vec<Value>> {
             .filter(|lod| lod.resolution == resolution)
             .count();
         if !check_lod_count(lod, authored_count, native_count)? {
+            ensure!(!bridge, "Missing authored and compiled bridge Roadway");
             continue;
         }
         let authored = source
@@ -312,7 +317,7 @@ fn verify(source: &P3D, bytes: &[u8]) -> Result<Vec<Value>> {
             .iter()
             .find(|lod| lod.resolution == resolution)
             .with_context(|| format!("Missing compiled {name}"))?;
-        if resolution != ROADWAY {
+        if resolution != ROADWAY && !bridge {
             let properties = &metadata
                 .lods
                 .iter()
@@ -347,7 +352,7 @@ fn model_report(row: &Value, name: &str, root: &Path, output: &Path) -> Result<V
     let target = output.join(format!("{name}.p3d"));
     let compiled =
         fs::read(&target).with_context(|| format!("Reading native model {}", target.display()))?;
-    let lods = verify(&source, &compiled)?;
+    let lods = verify(&source, &compiled, false)?;
     Ok(json!({
         "model": name,
         "mlodSha256": source_sha,
@@ -358,13 +363,61 @@ fn model_report(row: &Value, name: &str, root: &Path, output: &Path) -> Result<V
     }))
 }
 
+fn verify_bridge_manifest(export: &Path, output: &Path) -> Result<()> {
+    let manifest: Value = serde_json::from_slice(&fs::read(export)?)?;
+    let name = manifest["name"]
+        .as_str()
+        .context("Missing bridge model name")?;
+    ensure!(
+        name.starts_with("berlin_")
+            && name
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_'),
+        "Invalid bridge model name"
+    );
+    ensure!(
+        manifest["world"] == "berlinfull" && manifest["exactSourceMeshVerified"] == true,
+        "Expected a verified Berlin bridge source manifest"
+    );
+    let source_file = export
+        .parent()
+        .context("Bridge export directory is missing")?
+        .join("models")
+        .join(format!("{name}.p3d"));
+    let source = fs::read(&source_file)?;
+    let source_sha = format!("{:x}", Sha256::digest(&source));
+    let filename = format!("{name}.p3d");
+    ensure!(
+        manifest["fileSha256"][&filename] == source_sha,
+        "Bridge source model diverges from its manifest"
+    );
+    let authored = P3D::read(&mut Cursor::new(source)).context("Decoding bridge MLOD")?;
+    let compiled = fs::read(output.join(format!("{name}.p3d")))?;
+    let header = parse_odol_header(&compiled).context("Missing native bridge model origin")?;
+    ensure!(
+        header.center == [0.; 3],
+        "Native bridge changed its fixed model origin"
+    );
+    let lods = verify(&authored, &compiled, true)?;
+    let report = json!({"model": name, "mlodSha256": source_sha,
+                        "odolSha256": format!("{:x}", Sha256::digest(&compiled)),
+                        "verification": "bridge_odol_exact_physics_v1", "status": "verified",
+                        "modelCenter": header.center, "physicsLods": lods});
+    println!("{}", serde_json::to_string_pretty(&report)?);
+    Ok(())
+}
+
 fn main() -> Result<()> {
     let paths = std::env::args_os()
         .skip(1)
         .map(PathBuf::from)
         .collect::<Vec<_>>();
+    if let [mode, export, output] = paths.as_slice() {
+        ensure!(mode == Path::new("--bridge"), "Unknown verifier mode");
+        return verify_bridge_manifest(export, output);
+    }
     let [export, output] = paths.as_slice() else {
-        bail!("Usage: verify_city_odol EXPORT_MANIFEST.json BINARIZE_OUTPUT_DIRECTORY");
+        bail!("Usage: verify_city_odol [--bridge] EXPORT_MANIFEST.json BINARIZE_OUTPUT_DIRECTORY");
     };
     let rows: Value = serde_json::from_slice(&fs::read(export)?)?;
     ensure!(

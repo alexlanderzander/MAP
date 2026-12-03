@@ -57,7 +57,7 @@ def stage(seed, output, blocks):
                     copyfile(original, path)
                     if digest(path) != tile["sha256"]:
                         raise BuildError(f"Model changed during staging: {original}")
-                tiles[name] = tile
+                tiles[name] = {**tile, "sourceBlock": block.name, "sourceMeshSha256": record["sourceManifestSha256"]}
         if not tiles:
             raise BuildError("No road models in the compiler group")
         receipt_hash = sha256(json.dumps(source_manifests, sort_keys=True).encode()).hexdigest()
