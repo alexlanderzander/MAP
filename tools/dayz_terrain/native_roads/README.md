@@ -2,6 +2,30 @@
 
 Der Export legt die realen Berliner Straßenmittelachsen und Gewässer in den Koordinatenrahmen von `berlinfull`. Die Dateien sind Planungs- und Importquellen für Terrain Builder. Beim Anlegen der Straßen anhand dieser Achsen verbindet das native DayZ Road Tool P3D-Straßenteile im Terrain-Projekt. Deren Anschlussstellen, Kurven und Kreuzungen stammen aus den jeweiligen P3D-Modellen. [Bohemia Interactive · DayZ Road Tool](https://community.bistudio.com/wiki/DayZ:Using_Road_Tool_in_Terrain_Builder)
 
+## Vermessene Straßenflächen als DayZ-Modelle
+
+`prepare_street_surfaces.py` schneidet Fahrbahnen, Radwege und Gehwege aus den amtlichen Flächen der Berliner Straßenbefahrung aus. Es zieht Wasser- und Brückenflächen ab und folgt den Dreiecken der vorbereiteten WRP. Die Oberfläche liegt 4,5 cm über diesem Terrain. Die exportierten Flächen bestehen aus 96-m-Kacheln mit absoluten Positionen. `export_road_mlod.rs` liest diese Kacheln und erstellt pro Straßenart und Kachel ein eigenes MLOD.
+
+Die Vorlage ist das lokale DayZ-Straßenstück `asf3_6.p3d`. Es speichert `class=road` und `map=road` in Bild- und Geometry-LOD. Der Export übernimmt das leere Geometry-LOD und verwendet die DayZ-Textur `concrete_ext.paa` im Roadway-LOD. Fahrbahn, Radweg und Gehweg sind im Bild-LOD durch eigene prozedurale Farben erkennbar. Die zugeschnittenen Straßenkacheln erhalten absolute WRP-Positionen.
+
+Baue den Exporter mit der vorhandenen Rust-Toolchain und den Projektbibliotheken. `native_deps` ist das Dependency-Verzeichnis desselben Toolchain-Builds. Die Variablen mit Suffix `_rlib` zeigen auf die zugehörigen Bibliotheksdateien.
+
+```bash
+rustc --edition 2021 -C opt-level=1 -L dependency="$native_deps" \
+  --extern dayzmake_core="$dayzmake_core_rlib" --extern anyhow="$anyhow_rlib" \
+  --extern serde="$serde_rlib" --extern serde_json="$serde_json_rlib" --extern sha2="$sha2_rlib" \
+  tools/dayz_terrain/native_roads/export_road_mlod.rs -o /tmp/export_road_mlod
+/tmp/export_road_mlod /data/Berlin/street-surface-meshes.json /data/Berlin/street-mlod
+```
+
+`models/` enthält die neu geschriebenen und erneut gelesenen Modelle. `placements.tsv` liefert die absoluten Positionen unter `riffy/berlinfull/models/streets/`. Das Manifest bindet die Quell-WRP und die Meshdatei per SHA-256 und dokumentiert Fläche, Koordinatenrundung und Modell-Hash pro Kachel. Fehler bei Position, Flächenmessung, Dreieckswindung oder der Wiederleseprüfung verhindern das Anlegen des Zielordners.
+
+Im Potsdamer Prüfgebiet wurden 92 Modelle mit 10.345 Dreiecken geschrieben und vollständig erneut gelesen. Davon sind 37 für Fahrbahnen, 17 für Radwege und 38 für Gehwege. Die größte Abweichung durch die Umwandlung in native Weltkoordinaten beträgt 0,98 mm pro Achse. Die maximale Flächendifferenz einer Kachel nach der Rundung beträgt 0,000089 m². Die SHA-256 des Modellmanifests lautet `c82a7811f8bd904a8c4a60382dd6912906fe7cf31a6d4738beaa835fb21664df`.
+
+Zum Spieltest gehören noch die native Kompilierung, die Einordnung der Straßenmodelle in den zur WRP passenden Paketkatalog und der Abgleich der befahrbaren Flächen im Spiel. Prüfe dabei die Kachelstöße, den Übergang auf die Potsdamer Brücke und Straßen am Wasser.
+
+## Klassische Straßenachsen
+
 | Datei | Verwendung |
 |---|---|
 | `roads_surface.shp` | Auf dem Gelände verlaufende Straßenachsen im 49,152-km-Rahmen. |
