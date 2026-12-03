@@ -9,10 +9,41 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from assemble_staged_city_world import copy_tree
-from city_shards import ODOL, check_magic, digest, read_compiler_receipt
+from city_shards import ODOL, SHA_ROW, check_magic, digest, read_compiler_receipt
 from package_catalog import ROOT, BuildError, model_reference, read_json, require_new, write_json
 from stage_avus_native import checked_world
 from verify_city_wrp import objects, prefix_end
+
+
+def seal_compiler_seed(previous, compiler, published, additions, replacements):
+    previous = previous.resolve(strict=True)
+    origin = previous / "inputs.sha256"
+    inputs = {}
+    for line in origin.read_text(encoding="utf-8").splitlines():
+        match = SHA_ROW.fullmatch(line)
+        if match is None:
+            raise BuildError(f"Invalid inherited compiler checksum: {origin}")
+        checksum, name = match.groups()
+        path = Path(name).relative_to(previous)
+        if (not path.parts or path.parts[0] not in {"Binarize", "compat", "project"}
+                or ".." in path.parts or path in inputs):
+            raise BuildError(f"Invalid or repeated compiler pin: {name}")
+        inputs[path] = checksum
+    new = {Path("project") / model_reference(path): value for path, value in additions.items()}
+    patches = {Path("project") / model_reference(path): value for path, value in replacements.items()}
+    if not inputs or inputs.keys() & new.keys() or not patches.keys() <= inputs.keys():
+        raise BuildError("Compiler overlay must distinguish new assets from pinned replacements")
+    inputs.update(new)
+    inputs.update(patches)
+    pins = sorted(inputs.items())
+    current = "".join(f"{checksum}  {compiler / path}\n" for path, checksum in pins)
+    subprocess.run(["sha256sum", "--strict", "--quiet", "-c", "-"], input=current, text=True, check=True)
+    manifest = compiler / "inputs.sha256"
+    with manifest.open("x", encoding="utf-8") as file:
+        for path, checksum in pins:
+            file.write(f"{checksum}  {published / path}\n")
+    return {"compilerSeedInputsSha256": digest(manifest), "previousCompilerInputsSha256": digest(origin),
+            "compilerSeedInputCount": len(pins)}
 
 
 def retained_placements(source, candidate, placements):
@@ -81,7 +112,8 @@ def stage_sidewalks(args, compiler, terrain):
             copyfile(compiled, target)
             if digest(target) != model["odolSha256"]:
                 raise BuildError(f"Native sidewalk changed during staging: {target}")
-    return {"replacedSidewalkModels": len(models), "nativeSidewalkProofSha256": digest(native_path)}
+    return ({"replacedSidewalkModels": len(models), "nativeSidewalkProofSha256": digest(native_path)},
+            {path: model["odolSha256"] for path, model in models.items()})
 
 
 def stage(args):
@@ -125,7 +157,9 @@ def stage(args):
                 copyfile(source, target)
                 if digest(target) != row["odolSha256"]:
                     raise BuildError(f"Native asset changed during staging: {target}")
-        sidewalks = stage_sidewalks(args, compiler, terrain) if args.sidewalk else {}
+        sidewalks, replacements = stage_sidewalks(args, compiler, terrain) if args.sidewalk else ({}, {})
+        compiler_pins = seal_compiler_seed(args.compiler, compiler, result / "compiler-seed",
+                                           {path: row["odolSha256"] for path, row in assets.items()}, replacements)
         write_json(stage / "proof.json", {
             "format": "berlin-world-avus-native-asset-base-1",
             "editableWrpSha256": digest(args.candidate),
@@ -134,6 +168,7 @@ def stage(args):
             "preservedAvusPlacements": len(placements),
             "nativeRoadModels": len(native["roads"]), "nativeBridgeModels": len(native["bridges"]),
             **sidewalks,
+            **compiler_pins,
         })
         require_new(result)
         stage.rename(result)
