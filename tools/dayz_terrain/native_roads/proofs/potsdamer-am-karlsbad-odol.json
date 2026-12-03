@@ -1,0 +1,90 @@
+{
+  "compilerInputsSha256": "786ec3cecb91989d852e9cf5577df9e0358d683205e3e16cc01ce2706fa6e31a",
+  "compilerOutputsSha256": "c28d502f846d0a34efb297361e4364fd6a60c27a335ba550308e31f821886234",
+  "format": "berlin-karlsbad-passage-odol-1",
+  "models": [
+    {
+      "boundsUnchanged": true,
+      "correctedCenterM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mlodSha256": "316016e0fdd1ca5762b70531e8a479b8bf40acadb05964acf9572b6ceee7ca0d",
+      "model": "berlin_debe01yyk0002thr",
+      "odolSha256": "20d332b0e9ac0052176b53113e82a27962cf72c105059d952f798dab1d844bb2",
+      "originalCenterM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "originalOdolSha256": "583e461cf8a82385819bbb6d38cf50f4e21b1371280aab5497902dcdafc41f5e",
+      "physicsLods": [
+        {
+          "collisionComponents": 64,
+          "faces": 512,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 64,
+          "faces": 512,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 64,
+          "faces": 512,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "requiresUpdatedNativePlacement": false,
+      "status": "verified",
+      "verification": "city_odol_exact_physics_v1"
+    },
+    {
+      "boundsUnchanged": true,
+      "correctedCenterM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mlodSha256": "9e86805d01bd0e226378650971411860eca4f909e7b9e2629766eadc20690574",
+      "model": "berlin_debe01yyk0003rvu",
+      "odolSha256": "01a9f793860b043bbbaad94633ca1976253a4a338367d0ccb7ba0d8beac55ff2",
+      "originalCenterM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "originalOdolSha256": "d500b59badb68c67a7fea1a55b7474d1584055a0a581dc8ba4d9a6e779c5659f",
+      "physicsLods": [
+        {
+          "collisionComponents": 107,
+          "faces": 856,
+          "resolution": "Geometry"
+        },
+        {
+          "collisionComponents": 0,
+          "faces": 63,
+          "resolution": "Roadway"
+        },
+        {
+          "collisionComponents": 107,
+          "faces": 856,
+          "resolution": "View Geometry"
+        },
+        {
+          "collisionComponents": 107,
+          "faces": 856,
+          "resolution": "Fire Geometry"
+        }
+      ],
+      "requiresUpdatedNativePlacement": false,
+      "status": "verified",
+      "verification": "city_odol_exact_physics_v1"
+    }
+  ],
+  "protonExit": 0,
+  "roadwayAndClearanceSourceSha256": "f08e976441d298b3380379df03a0336476b464d20b6d94927eb94d524a3ac4f1",
+  "scope": "standalone native model collision and roadway readback; world integration pending",
+  "windowsCompilerExit": 0
+}

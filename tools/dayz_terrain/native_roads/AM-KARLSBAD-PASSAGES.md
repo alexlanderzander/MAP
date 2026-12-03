@@ -30,4 +30,4 @@ The transformation and Rust export were repeated with identical geometry, receip
 | `berlin_debe01yyk0002thr.p3d` | `316016e0fdd1ca5762b70531e8a479b8bf40acadb05964acf9572b6ceee7ca0d` |
 | `berlin_debe01yyk0003rvu.p3d` | `9e86805d01bd0e226378650971411860eca4f909e7b9e2629766eadc20690574` |
 
-Native Binarize readback and an in-game drive through both passages are the remaining runtime checks.
+Binarize compiled both revised models. The independent ODOL check matched the collision and Roadway faces against the MLOD inputs. Both ODOL bounding boxes and model centres match the signed versions exactly, so the existing surveyed placement coordinates apply. Packaging with the combined world and driving through both passages in DayZ remain pending. [Native compiler and readback proof](proofs/potsdamer-am-karlsbad-odol.json)
