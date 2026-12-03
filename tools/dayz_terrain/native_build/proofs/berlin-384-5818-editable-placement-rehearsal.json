@@ -1,0 +1,42 @@
+{
+  "appendedSignedBuildings": 713,
+  "editableObjects": 300829,
+  "enginePlaytestPending": true,
+  "format": "berlin-5818-editable-placement-rehearsal-1",
+  "maximumAnchorErrorM": 0.0009687499987194315,
+  "nativeWorldCompilePending": true,
+  "placementBindingSha256": "b775d507b36a22ad2157c2fb1f5fa3ad8699b292a26ce8ca39771ecab7c43d9a",
+  "placementReadbackSha256": "afa4580366761fd0b4a4adc7e856eb48e3a874cfaafdb148d5d940a223202fe5",
+  "preservedEarlierHeightValues": 73,
+  "preservedHavelHeightValues": 28,
+  "preservedOriginalObjectsExact": 300116,
+  "rehearsalWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "retiredStockRecords": 252,
+  "scope": "Isolated editable WRP placement; no release approval",
+  "signedGroup": {
+    "index": {
+      "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-384-two-city-preflight.mF3xtN/5818-delta-native-signed-shard/shard/city-model-index.json",
+      "sha256": "fe236e3093e66f87c5f2af3c9822169a2d1701b8f2525fa4fc834659eb2b0a89"
+    },
+    "signedShardProof": {
+      "path": "/home/elixio/Documents/Codex/2026-11-30/dayz-lan-project-handoff-goal-and/work/berlin-native/test-prep/berlin-384-two-city-preflight.mF3xtN/5818-delta-native-signed-shard/proof.json",
+      "sha256": "37c80d0f21410102fa16744139121229d73a4d4efd0239d6812832df33cb8247"
+    },
+    "tiles": {
+      "lod2_384_5818": {
+        "archiveSha256": "1070fb54a971799f5e63f56272ff932f08e7f13701969d2c6437a31d990712d4",
+        "models": 713
+      }
+    }
+  },
+  "sourceCoverageHoldsByReason": {
+    "missing_surveyed_ground_polygon": 29
+  },
+  "sourcePlacementGeometrySha256": "54dee6080a52909472b5c69f6dc7fc06ac1c876295f60430b12262a915c54603",
+  "sourceWorldReceiptSha256": "1db0c963705594f12f87880f288639e2df3a94757d394ffd620daae765c132ef",
+  "sourceWrpSha256": "c8dea2478ca75cafb5ee09fb973069dc294b816cc5f0c968cb2f15118130e86b",
+  "streetAndInfrastructureIntegrationPending": true,
+  "surveyPreflightSha256": "ce2406db8a3fb3fd8ed7ecd71c0a411519858d91c2f5483aede0066319d669e8",
+  "terrainAndMaterialPrefixSha256": "00c3717059f6aa68975f088b5a4dd691c28644a89a10c2b37bdb96b7e4ce49ad",
+  "worldModelsSha256": "748681aaf043656fdb80b8f976d7308773563d40fd29086453aead3ef15dd6a2"
+}

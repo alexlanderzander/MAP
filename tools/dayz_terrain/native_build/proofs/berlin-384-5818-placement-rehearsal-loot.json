@@ -1,0 +1,17 @@
+{
+  "batchCount": 8,
+  "batchManifestSha256": "6d841874d4f3aae4243a2eb7a19454b43b35cbdf6179a390516dff02383b73a8",
+  "buildingCount": 6808,
+  "floorPointCount": 76317,
+  "format": "berlin-5818-editable-placement-rehearsal-loot-1",
+  "newFloorPoints": 15355,
+  "newLootBuildings": 603,
+  "placementProofSha256": "d700ec2e3b2a9e1db6d1b0da5a6f46809bdb0c75f36fe9a5d3ad217e89584753",
+  "placementReadbackSha256": "afa4580366761fd0b4a4adc7e856eb48e3a874cfaafdb148d5d940a223202fe5",
+  "priorFloorPointCount": 60962,
+  "priorLootBuildingCount": 6205,
+  "priorLootSourceProofSha256": "5962084daf49d00144451713c10021072a439a32a557884ecbdefefe7bbc3365",
+  "rehearsalWrpSha256": "acab894b9a6e6bdb2ad1d2dc63e225a0fd4914e2fdefb985f1bbe2464c91e19a",
+  "scope": "Offline source batches aligned to rehearsal WRP. No game or approved runtime.",
+  "verifiedNewAnchors": 713
+}
