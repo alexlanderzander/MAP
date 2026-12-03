@@ -60,6 +60,14 @@ else
 fi
 [[ ${#sources[@]} -gt 0 ]] || { printf 'The model group is empty.\n' >&2; exit 2; }
 sha256sum --strict --quiet --check "$build/inputs.sha256"
+declare -A pinned_inputs=()
+if $group; then
+    while IFS= read -r row; do
+        if [[ $row =~ ^[0-9a-f]{64}\ \ (/.*)$ ]]; then
+            pinned_inputs["${BASH_REMATCH[1]}"]=1
+        fi
+    done < "$build/inputs.sha256"
+fi
 outputs=()
 for source_asset in "${sources[@]}"; do
     name=${source_asset##*/}
@@ -70,8 +78,7 @@ for source_asset in "${sources[@]}"; do
         exit 2
     fi
     if $group &&
-       { [[ ! "$name" =~ ^[a-z0-9_]+\.p3d$ ]] || ! rg --fixed-strings --line-regexp --quiet \
-            -- "$(sha256sum -- "$source_asset")" "$build/inputs.sha256"; }; then
+       [[ ! "$name" =~ ^[a-z0-9_]+\.p3d$ || -z ${pinned_inputs["$source_asset"]+present} ]]; then
         printf 'Model group has an unpinned or noncanonical input %s.\n' "$name" >&2
         exit 2
     fi
@@ -93,7 +100,9 @@ printf '%s\n' "$status" > "$build/binarize-direct.exit"
 if [[ ${RIFFY_PROTON_HOST:-0} == 1 ]]; then
     wineserver="$(dirname -- "$proton")/files/bin/wineserver"
     if [[ -x "$wineserver" ]]; then
-        WINEPREFIX="$prefix" "$wineserver" -k
+        if ! WINEPREFIX="$prefix" "$wineserver" -k; then
+            printf 'The isolated wineserver was unavailable during cleanup.\n' >> "$build/binarize-direct.log"
+        fi
     fi
 fi
 for output in "${outputs[@]}"; do

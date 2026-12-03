@@ -56,7 +56,7 @@ Für statische Gebäude erzeugt `city_shards.py` aus bereits kompilierten Kachel
 ```
 
 ```bash
-python3 tools/dayz_terrain/native_build/city_shards.py +  /data/Berlin/city-batch.json /data/Berlin/city-validated +  --dayzmake /pfad/zu/dayzmake --max-tiles 8
+python3 tools/dayz_terrain/native_build/city_shards.py /data/Berlin/city-batch.json /data/Berlin/city-validated --dayzmake /pfad/zu/dayzmake --max-tiles 8
 ```
 
 Lege die von `city-validated/compiled/city/` erzeugten Kachelordner unter `compiled/city/` und ergänze den Hauptpaketplan um die Pakete aus `city-packages.json`. Übergib dem Katalog bei `manifest` für jede verarbeitete Gruppe zusätzlich `--city-model-index /data/Berlin/city-validated/city-model-index.json`. Der Katalog übernimmt die Indizes und vergleicht jeden Eintrag mit den später verpackten Modellen und Konfigurationen. Die Klassen der Gebäudekacheln müssen eindeutig sein. Die finale WRP-Modellliste bleibt beim Katalogaufbau Pflicht.
