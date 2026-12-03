@@ -77,15 +77,13 @@ def checked_haus_huth(fixture, base, proof, public_key):
     return receipt
 
 
-def update_catalog(base, catalog, fixture, stage, wrp, config, *, huth=None):
+def copy_catalog_with_world(base, catalog, stage, wrp, *, config=None):
     copy_tree(base, catalog)
     manifest_path = catalog / MANIFEST
     manifest = read_json(manifest_path)
     terrain = next(package for package in manifest["packages"] if package["archive"] == TERRAIN)
     require(terrain["prefix"] == ROOT and terrain["source"] == "terrain",
             "The original catalog does not identify the expected Berlin world")
-    require(all(package["archive"] != ARCHIVE for package in manifest["packages"]),
-            "The signed water archive already exists in the source catalog")
     model_list = catalog / MODEL_LIST
     require(sha(model_list) == manifest["world_models_sha256"], "Original model reference list changed")
     model_list.unlink()
@@ -93,19 +91,28 @@ def update_catalog(base, catalog, fixture, stage, wrp, config, *, huth=None):
     manifest["world_models_sha256"] = sha(model_list)
     table = members_file(catalog, TERRAIN)
     require(sha(table) == terrain["files_sha256"], "Original terrain member catalog changed")
-    inputs = {"berlinfull.wrp": wrp, "config.bin": config}
+    inputs = {"berlinfull.wrp": wrp}
+    if config is not None:
+        inputs["config.bin"] = config
     with checked_file(table).open(encoding="utf-8", newline="") as stream:
         rows = list(csv.reader(stream, delimiter="\t"))
     require({row[0] for row in rows if row[0] in inputs} == inputs.keys(),
-            "The original catalog must include the exact world and world config")
+            "The original catalog must include every changed terrain member")
     with table.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         for row in rows:
             asset = inputs.get(row[0])
             writer.writerow((row[0], sha(asset), asset.stat().st_size) if asset else row)
+    terrain["files_sha256"] = sha(table)
+    return manifest
+
+
+def update_catalog(base, catalog, fixture, stage, wrp, config, *, huth=None):
+    manifest = copy_catalog_with_world(base, catalog, stage, wrp, config=config)
+    require(all(package["archive"] != ARCHIVE for package in manifest["packages"]),
+            "The signed water archive already exists in the source catalog")
     water_table = members_file(catalog, ARCHIVE)
     copy_tree(members_file(fixture, ARCHIVE), water_table)
-    terrain["files_sha256"] = sha(table)
     manifest["packages"].append({**PACKAGE, "files_sha256": sha(water_table)})
     if huth is not None:
         folder, receipt = huth
@@ -119,8 +126,8 @@ def update_catalog(base, catalog, fixture, stage, wrp, config, *, huth=None):
         (catalog / f"city-model-index-{old}.json").unlink()
         copy_tree(folder / "city-model-index.json", catalog / f"city-model-index-{new}.json")
         manifest["city_model_indexes"] = sorted(set(manifest["city_model_indexes"]) - {old} | {new})
-    manifest_path.unlink()
-    write_json(manifest_path, manifest)
+    (catalog / MANIFEST).unlink()
+    write_json(catalog / MANIFEST, manifest)
 
 
 def update_config(tool, config, temporary):

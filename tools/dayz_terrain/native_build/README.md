@@ -51,6 +51,19 @@ Bei Proton-Status 247 dokumentiert das Compiler-Protokoll getrennt den Windows-S
 
 Mit `--signed-haus-huth "$SIGNED_HAUS_HUTH"` erhält dasselbe Testpaket auch die animierte Tür von Haus Huth. Der Paketbau prüft die ursprüngliche Modell-Zuordnung und Signatur für die exakt betroffene Kachel. So können Schwimmen und Türfunktion auf derselben Karte geprüft werden.
 
+Für die geprüfte Innenstadt-Ergänzung enthält `PLACEMENT_REVIEW` den Platzierungsbeleg, die editierbare WRP und die dazu signierte Teilkachel. Der Stager verbindet diese Gruppe mit dem getesteten Wannsee-Arbeitslaufwerk und den exakten Haus-Huth-Modellen. Der Paketbau übernimmt die geprüften Archive und die Terrain-Konfiguration des vorherigen Testpakets.
+
+```bash
+python3 "$native/stage_reviewed_city_world.py" "$WATER_WORLD_COMPILER" "$LOCAL_TEST_PACKAGE" \
+  "$PLACEMENT_REVIEW" "$SIGNED_HAUS_HUTH" "$CITY_IMPORTER" "$DAYZMAKE" "$REVIEWED_COMPILER"
+bash "$native/binarize-linux.sh" "$REVIEWED_COMPILER"
+python3 "$native/package_reviewed_city_world.py" "$REVIEWED_COMPILER" "$LOCAL_TEST_PACKAGE" \
+  "$PLACEMENT_REVIEW/native-signed-29" "$REVIEWED_PACKAGE" --importer "$CITY_IMPORTER" \
+  --dayzmake "$DAYZMAKE" --public-key "$PUBLIC_KEY" --private-key "$PRIVATE_KEY"
+```
+
+Auch hier akzeptiert der Paketbau einen zweiten unabhängigen Compiler-Stand mit `--confirm-native-finish "$SECOND_BUILD"`, wenn beide Windows-Läufe erfolgreich waren und Proton jeweils den Status 247 meldet.
+
 ## Terrain-Builder-Import
 
 Entpacke das Quellpaket und führe den ersten Befehl aus PowerShell im entpackten Ordner aus. Lasse `--pilot .\Pilot` weg, wenn du die Standard-Gebäude der Grundkarte verwenden willst.
