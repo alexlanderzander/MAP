@@ -289,6 +289,17 @@
       "slotsWithNativeHeightObservations": 7833,
       "nativeEntranceTraversalVerified": false
     },
+    "nativeFloorLootApproval": {
+      "ceDeltaPreflightSha256": "3a6fb145eb1ac00c13c23e97b7050d2802caee3719826e40eb5b03ab863368e0",
+      "verifiedExportImporterSha256": "e607e60213f3d43ab4b91d60012536e1d2b6a0317b6b4b263b29e4530e2dc3cc",
+      "acceptedNewBuildingGroups": 736,
+      "acceptedNewFloorSlots": 7193,
+      "excludedByRoadwayHeightTolerance": 640,
+      "buildingsWithoutApprovedFloorSlots": 9,
+      "verifiedPredecessorCeGroups": 15217,
+      "expectedCombinedCeGroups": 15953,
+      "mergedCeNativeStartupVerified": false
+    },
     "windowsClientVerified": false
   },
   "overgrowthPilot": {
