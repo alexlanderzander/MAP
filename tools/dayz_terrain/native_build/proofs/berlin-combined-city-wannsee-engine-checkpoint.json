@@ -254,7 +254,27 @@
     "verifiedSignedArchiveMembers": 5409,
     "nativeCompilerExitZeroForAllSixBatches": true,
     "recoveredProtonWrapperExitForTile": "LoD2_393_5821",
-    "worldPlacementAndWindowsTestPending": true
+    "nativeCollisionAndAccessScreenSha256": "67787fee7689bb53d4635fc4dfc75db0c4afde749731c7288936e3e42fedcccc",
+    "eligibleBeforeExistingWorldAndTrafficChecks": 2380,
+    "passedExistingWorldAndTrafficChecks": 749,
+    "heldByFinalDoorwayGrade": 4,
+    "editableCityAppendProofSha256": "74f25c3153f1e30d84e76eb1ee7d6312da43711647a3f2de8346b606c61cc411",
+    "signedSelectedSubsetProofSha256": "5ad39ab2377d898f2f9d47fbd0272a5a87af04684e6f7a25c642718cc452300d",
+    "signedModelsPlacedInEditableWorld": 745,
+    "windowsTestPending": true
+  },
+  "pankowNeukoellnAndIvyPrivateCandidate": {
+    "combinedPlacementProofSha256": "2e6a86b5a66b730062a066b8a5f785c092e7eb9109bb869e5d5755fe0e47b658",
+    "editableWrpSha256": "f433cd58239b42791344498a7de6ac987eed89963a31de981531d160a46a1c50",
+    "compilerStageProofSha256": "4703620da8ba65f8a28c20ca7790ddebe6c49677d2ec746bbac78cb99810edb7",
+    "compilerInputLedgerSha256": "3db3b75c3f27f51e86c53b5a1b3316196eda833d7bf712cd1270baa96b387dbc",
+    "bothAppendsSameExactWorld": true,
+    "retainedParentObjectsByteExact": 305337,
+    "additionalCityBuildings": 745,
+    "additionalIvyPlacements": 15,
+    "totalEditablePlacements": 306097,
+    "distinctNativeModelReferences": 18038,
+    "nativeTerrainAndWindowsVerified": false
   },
   "overgrowthPilot": {
     "location": "Haus Huth",
