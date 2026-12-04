@@ -42,7 +42,11 @@
       "berlinfull.pbo"
     ],
     "retiredStockRecordId": 33672217,
-    "nativePassageTraversalVerified": false,
+    "nativePassageTraversalVerified": true,
+    "nativePassageTraversalProofSha256": "bc1123b736344cd594889f12371340c91740ef09f5940267e4e73d49ac805f92",
+    "nativePassageDirectionsWalked": 10,
+    "independentGroundRayProbePassed": false,
+    "humanWindowsTraversalVerified": false,
     "nativeFloorProofSha256": "55c8bc3805c2c773631358e860bcebc8a0341b311a68849e781b878452f33cfe",
     "ceExportProofSha256": "7499efabbaba7f457063376681eada14437ef3e698f017b8e563671991c64885",
     "probedBuildings": 674,
@@ -76,6 +80,8 @@
     "groundFloorCandidates": 2792,
     "entryRoomCandidates": 21,
     "sourceIssues": 12,
+    "editableModelReportSha256": "ad3c9d20a0adccab914a28bc092eb1dcf04bd5d578913d02455e80876f9b2f1a",
+    "verifiedEditableModels": 4577,
     "nativeValidationPending": true
   }
 }
