@@ -1,0 +1,179 @@
+{
+  "actors": [
+    {
+      "id": "passage1_west_east",
+      "maxDrift": "0.0226387",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "40",
+      "progress": "15.8679",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "42"
+    },
+    {
+      "id": "passage1_east_west",
+      "maxDrift": "0.0223781",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "37",
+      "progress": "15.7305",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "38"
+    },
+    {
+      "id": "passage2_west_east",
+      "maxDrift": "0.0211086",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "37",
+      "progress": "15.597",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "38"
+    },
+    {
+      "id": "passage2_east_west",
+      "maxDrift": "0.0215549",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "38",
+      "progress": "15.8664",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "39"
+    },
+    {
+      "id": "passage3_west_east",
+      "maxDrift": "0.0211086",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "39",
+      "progress": "15.7325",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "41"
+    },
+    {
+      "id": "passage3_east_west",
+      "maxDrift": "0.0194521",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "40",
+      "progress": "15.6503",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "40"
+    },
+    {
+      "id": "passage4_west_east",
+      "maxDrift": "0.0226387",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "39",
+      "progress": "15.8679",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "41"
+    },
+    {
+      "id": "passage4_east_west",
+      "maxDrift": "0.0223978",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "39",
+      "progress": "15.8684",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "40"
+    },
+    {
+      "id": "passage5_west_east",
+      "maxDrift": "0.0226387",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "37",
+      "progress": "15.5972",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "38"
+    },
+    {
+      "id": "passage5_east_west",
+      "maxDrift": "0.0223978",
+      "maxStep": "0.542674",
+      "midpoint": "1",
+      "nativeMovementVerified": true,
+      "onFoot": "38",
+      "progress": "15.8684",
+      "result": "PHYSICALLY_CROSSED",
+      "samples": "39"
+    },
+    {
+      "id": "middle_wall",
+      "maxDrift": "0.00102897",
+      "maxStep": "0.298949",
+      "midpoint": "0",
+      "nativeMovementVerified": true,
+      "onFoot": "28",
+      "progress": "0.558419",
+      "result": "BLOCKED_AS_EXPECTED",
+      "samples": "29"
+    }
+  ],
+  "format": "berlin-brandenburg-gate-traversal-verification-1",
+  "humanClientTraversalVerified": false,
+  "lanes": [
+    {
+      "clearRays": "48",
+      "groundRays": "27",
+      "id": "passage1",
+      "nativeSurfaceAndSweepsPassed": true,
+      "supports": "27",
+      "surveyPoints": "3"
+    },
+    {
+      "clearRays": "48",
+      "groundRays": "27",
+      "id": "passage2",
+      "nativeSurfaceAndSweepsPassed": true,
+      "supports": "27",
+      "surveyPoints": "3"
+    },
+    {
+      "clearRays": "48",
+      "groundRays": "27",
+      "id": "passage3",
+      "nativeSurfaceAndSweepsPassed": true,
+      "supports": "27",
+      "surveyPoints": "3"
+    },
+    {
+      "clearRays": "48",
+      "groundRays": "27",
+      "id": "passage4",
+      "nativeSurfaceAndSweepsPassed": true,
+      "supports": "27",
+      "surveyPoints": "3"
+    },
+    {
+      "clearRays": "48",
+      "groundRays": "27",
+      "id": "passage5",
+      "nativeSurfaceAndSweepsPassed": true,
+      "supports": "27",
+      "surveyPoints": "3"
+    }
+  ],
+  "launchSha256": "d729a28eb87ce45ad2ac3e1ebf1c86d1215e4a6867511b44e59a4a446a730bdf",
+  "nativeActorTraversedAllDirections": true,
+  "nativeLogSha256": "5b0c7a5e14bd13a0941a0cde461c3fc52ad68ee4d404acce0ad5b9d25e8c701d",
+  "nativeSurfaceAndCollisionPassed": true,
+  "positiveWallNativeRays": {
+    "fire": "1",
+    "geometry": "1",
+    "id": "middle_wall"
+  },
+  "releaseApproval": false
+}
