@@ -1,0 +1,84 @@
+{
+  "format": "riffy-berlin-heerstrasse-held-native-diagnostic-1",
+  "localDate": "2026-12-04",
+  "engineRun": "work/berlin-native/test-prep/berlin-2026-city-batch/heerstrasse-complete-classes.mjKHEbkW/engine-route",
+  "engineProcessResultSha256": "4f3f84f46940af79d9ddd3c696a1cb902946e3f4e9b18522b78d7f02bdc46d07",
+  "launchSha256": "eb230524824f7bfd3b5432b775922529e18e31c3f5dd0987926d2f34f6adddb6",
+  "sealedRawLogsSha256": {
+    "engine.log": "2074ff182eb0b8f18026c876ee99642586580404b9b25dbec84d9dbc8cafeb6e",
+    "runtime/profiles/DayZServer_2026-12-04_01-05-36.RPT": "46f58e51ae8c7effbe930f6ac380a656d30f6495034a19fca2c51326610b3ac7",
+    "runtime/profiles/script_2026-12-04_01-06-15.log": "63b60bd4d6ed8123077712d3b49919f5130740869afce8314dead676540bbc8a",
+    "runtime/profiles/error_2026-12-04_01-06-15.log": "12be68aca2e14468c79faac77a7113ed9cde6e32b7f443807e25efdb1a1fe508"
+  },
+  "missionInitSha256": "1a0c0c5715e5433edd190da134be408fe136aff7bd3bd097e9a631e9653ed4e5",
+  "readbackReport": "work/berlin-native/test-prep/berlin-2026-city-batch/heerstrasse-held-route-readback.EcqmeM/installed-verifier-replay.json",
+  "readbackReportSha256": "d1b52e231acb08da58070d831a874bed8316c15683d419d6dd7c5d0bf9dacf50",
+  "verifierBeforeSha256": "36088f32d168b13601913a53e566a715f759a9ed4cef315fd8339651ae53ed53",
+  "verifierAfterSha256": "433953ca76ef2af2fcc840f477039158d264c791f79702f1436593f662af104e",
+  "truncatedRPTRecordsCorroborated": 1,
+  "completion": {
+    "captureComplete": true,
+    "driveHeldAtEndpoint": true,
+    "vehicleTraversalObserved": false,
+    "realWorldUndersideVerified": false
+  },
+  "endpoints": {
+    "result": "ENDPOINT_SUPPORT_MISMATCH",
+    "measuredWestDeckM": 50.116134,
+    "westSupportM": 41.7607,
+    "westSupportMinusReferenceM": -8.355434000000002,
+    "easternOriginalSupportM": 51.3945,
+    "easternOverlaySupportM": 51.3889,
+    "easternOriginalMinusOverlayM": 0.00560000000000116,
+    "corroboratingSurfaceSampleIds": [
+      "p02@-0.20,0.0",
+      "p89@135.20,0.0",
+      "p83@134.80,0.0"
+    ]
+  },
+  "surfaces": {
+    "samples": 90,
+    "reportedSupportExactlyEqualsNativeTerrain": 90,
+    "samplesWithNamedNativeSurfaceObjects": 0,
+    "bySourceAndResult": {
+      "MEASURED_ORIGINAL_DECK": {
+        "MEASURED_HEIGHT_MISMATCH": 3
+      },
+      "CURRENT_ORIGINAL": {
+        "OBSERVED_ORIGINAL_WITHOUT_REFERENCE": 5
+      },
+      "CANDIDATE_ROADWAY": {
+        "MEASURED_HEIGHT_MISMATCH": 32,
+        "MEASURED_HEIGHT_MATCH": 12
+      },
+      "RETAINED_NATIVE_EAST": {
+        "MEASURED_HEIGHT_MATCH": 38
+      }
+    },
+    "selector": "SurfaceRoadY3D, UNDER, starting 0.60 m above the surveyed reference",
+    "observation": "The engine returned bare terrain height at all sites, including the elevated signed ODOL. All retained east samples lie within 0.20 m of the terrain. That tolerance cannot establish selection of a separate roadway object."
+  },
+  "loadedObstructionSensors": {
+    "samples": 9,
+    "reportedHits": 0,
+    "samplesAlignedToSurveyedPavement": 0,
+    "supportsClearanceClaim": false
+  },
+  "asset": {
+    "signedTerrainPboSha256": "f8f9e1f5e3f17f1b4a5a94217d08e13eef52ca535a62b78847a9b27fb7a95570",
+    "bindingSha256": "19ca60a700625300972dcf3f085f5cfbae4a4ae4860bac26b848af6588f50e0f",
+    "nativeWrpSha256": "92fd89da4d180676a86fe26c42ca4f42d5bb59b6751e71901633c5371394b3a3",
+    "nativeRoadwayOdolSha256": "2ba6cdef9ac4061f6054132efa68ce0903df3285b1cc7d71603eb490e0762e15",
+    "confirmedPlacementDayZXYZ": [
+      10925.910156529862,
+      50.26550704741915,
+      23167.375298863277
+    ],
+    "roadwayFaces": 1296,
+    "geometryFaces": 0,
+    "geometryWarningEngineLogLine": 2921,
+    "geometryWarning": "No components in riffy\\berlinfull\\models\\streets\\berlin_road_stoessensee_east_link.p3d:geometry",
+    "structuralDeckSeparateFromRoadwayAppend": true,
+    "causalScope": "The signed placement and Roadway readback verify the authored asset. Native surface registration remains unverified. The Geometry warning reports the empty rigid LOD. The cause of the surface lookup failure remains open."
+  }
+}
