@@ -62,11 +62,7 @@ def copy_base(args, launch, output, prior_proof):
     return inventory
 
 
-def measured_additions(root, next_package, latest, classes):
-    export = root / "ce-two-districts-only"
-    input_path = root / "survey/runtime-input.json"
-    if not input_path.is_file():
-        input_path = root / "survey/input.json"
+def measured_additions(export, input_path, evidence_root, next_package, latest, classes):
     plan = read_json(export / PLAN)
     config = read_json(input_path)
     verified_files(export, plan, latest)
@@ -79,10 +75,11 @@ def measured_additions(root, next_package, latest, classes):
         layout = (input_path.parent / spec["plan"]).resolve(strict=True)
         floor = (input_path.parent / spec["results"]).resolve(strict=True)
         trial = floor.parent.parent.parent
+        require(trial.is_relative_to(evidence_root) and trial not in indexes and layout.is_relative_to(evidence_root),
+                f"The measured plan or trial lies outside the selected evidence directory: {trial}")
         evidence, process, launch = (trial / name for name in ("floor-results-proof.json", "result.json", "launch.json"))
         raw, native, started = map(read_json, (evidence, process, launch))
-        require(trial.is_relative_to(root / "survey") and trial not in indexes
-                and raw["format"] == "berlin-survey-loot-native-floor-evidence-1"
+        require(raw["format"] == "berlin-survey-loot-native-floor-evidence-1"
                 and native["outcome"] == "probe_reported_done" and native["launchSha256"] == sha(launch)
                 and raw["nativeProcessProofSha256"] == sha(process)
                 and native["logSha256"]["engine.log"] == sha(trial / "engine.log")
@@ -104,15 +101,26 @@ def measured_additions(root, next_package, latest, classes):
 
 def carry(args):
     require_new(args.output)
+    addition = args.append_measured_floor
+    require(not (args.new_floor_run and addition), "Choose one measured-floor input")
+    if args.new_floor_run:
+        root = args.new_floor_run
+        input_path = root / "survey/runtime-input.json"
+        if not input_path.is_file():
+            input_path = root / "survey/input.json"
+        addition = (root / "ce-two-districts-only", input_path, root / "survey")
     previous, old_classes = signed_world(args.prior_package, args.prior_build)
-    latest, new_classes = signed_world(args.next_package, args.next_build)
-    require(previous["editableWrpSha256"] != latest["editableWrpSha256"],
-            "The successor WRP must be a different signed revision")
+    same_package = args.prior_package == args.next_package and args.prior_build == args.next_build
+    latest, new_classes = (previous, old_classes) if same_package else signed_world(args.next_package, args.next_build)
+    require((same_package and addition is not None) or previous["editableWrpSha256"] != latest["editableWrpSha256"],
+            "The same signed revision requires a separately measured floor export")
     prior = args.prior_export
     plan, proof = (read_json(prior / name) for name in (PLAN, "proof.json"))
-    require(proof["format"] == "berlin-descendant-native-ce-evidence-merge-1"
+    proof_keys = {"berlin-descendant-native-ce-evidence-merge-1": "mergedCePlanSha256",
+                  "berlin-carried-native-city-ce-evidence-1": "carriedCePlanSha256"}
+    require(proof["format"] in proof_keys
             and proof["nextPackageProofSha256"] == sha(args.prior_package / "package-proof.json")
-            and proof["mergedCePlanSha256"] == sha(prior / PLAN)
+            and proof[proof_keys[proof["format"]]] == sha(prior / PLAN)
             and proof["worldCeRecordsSha256"] == sha(prior / "world-ce-records.jsonl")
             and proof["finalEditableWrpSha256"] == previous["editableWrpSha256"]
             and proof["finalCompiledWrpSha256"] == previous["wrp_sha256"], "Previous merged loot evidence changed")
@@ -120,17 +128,21 @@ def carry(args):
     launch, initial, initial_hash = verify_engine(args, previous, plan)
     stock, surveyed, old_proto, old_ids = load_export(prior, plan, old_classes)
     groups = stock + list(surveyed.values())
-    old_records, old_terrain = requested_records(args.prior_build / WORLD, groups, old_classes)
-    new_records, new_terrain = requested_records(args.next_build / WORLD, groups, new_classes)
-    require(old_terrain == new_terrain and old_records == new_records,
-            "Inherited CE groups require the same terrain bytes, object IDs, model paths and transforms")
     added = {}
-    if args.new_floor_run is not None:
+    if addition:
         export, new_plan, added, new_proto, new_ids, floor_proof = measured_additions(
-            args.new_floor_run, args.next_package, latest, new_classes)
-        require(added.keys().isdisjoint(old_proto) and set(new_ids).isdisjoint(old_ids),
+            *addition, args.next_package, latest, new_classes)
+        new_aliases = {name.casefold() for name in added}
+        old_aliases = {name.casefold() for name in old_proto}
+        # Game config classes and model paths are case-insensitive. CityGML IDs are preserved verbatim.
+        require(added and len(new_aliases) == len(added) and new_aliases.isdisjoint(old_aliases)
+                and set(new_ids).isdisjoint(old_ids),
                 "The additional floor measurements overlap an inherited class or building ID")
-        added_records, _ = requested_records(args.next_build / WORLD, list(added.values()), new_classes)
+    new_records, new_terrain = requested_records(args.next_build / WORLD, groups + list(added.values()), new_classes)
+    if not same_package:
+        old_records, old_terrain = requested_records(args.prior_build / WORLD, groups, old_classes)
+        require(old_terrain == new_terrain and all(new_records[group] == row for group, row in old_records.items()),
+                "Inherited CE groups require the same terrain bytes, object IDs, model paths and transforms")
 
     with TemporaryDirectory(prefix="berlin-ce-carry-", dir=args.output.parent) as temp:
         ready = Path(temp, "ready")
@@ -145,7 +157,6 @@ def carry(args):
             actual_ids = (ready / IDS).read_text(encoding="utf-8").splitlines()
             require(actual_ids == old_ids + new_ids, "Changed inherited or new CE building ID")
             floor_proof["newDistrictTypeVocabulary"] = check_type_vocabulary(ready / "base-mission", new_proto, added)
-            new_records |= added_records
         else:
             for name in FILES:
                 shutil.copyfile(prior / name, ready / name)
@@ -199,6 +210,8 @@ def main():
                  "dayzmake", "output"):
         parser.add_argument("--" + name, type=lambda path: Path(path).resolve(), required=True)
     parser.add_argument("--new-floor-run", type=lambda path: Path(path).resolve())
+    parser.add_argument("--append-measured-floor", type=lambda path: Path(path).resolve(), nargs=3,
+                        metavar=("CE_EXPORT", "SURVEY_INPUT", "EVIDENCE_DIRECTORY"))
     try:
         carry(parser.parse_args())
     except (BuildError, KeyError, TypeError, OSError, ValueError, ET.ParseError) as error:

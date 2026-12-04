@@ -54,7 +54,25 @@
     "earlierAcceptedPointsSha256": "78fed57b6511e5ef680eab3dff6800b16331fa3feb416e5eccf51a22525158be",
     "buildings": 7,
     "acceptedCorrectedPoints": 11,
-    "alreadyInTheVerifiedCombinedCentralEconomy": false
+    "alreadyInTheVerifiedCombinedCentralEconomy": false,
+    "amendedCatalogue": {
+      "amendedPlanSha256": "7f36dccb57edaefd7f7d526705d500706dcf4891d1802ce64215d2c4793b2e13",
+      "proofSha256": "dcd2f3d490aabd8de2cc074d60d7becad9451c3b4f1a4145c43253c259285011",
+      "groups": 15217,
+      "surveyedGroups": 3469,
+      "surveyedSlots": 18873,
+      "previousLootXmlPreserved": true,
+      "nativeStartupVerification": "pending"
+    }
+  },
+  "sameRevisionNavigation": {
+    "nativeCaptureAndPrivatePackageProofSha256": "3f76e0e66b39a8f78c54da67b19f171f80523df24e6c64ded73a0a5344f1f538",
+    "signedTerrainPboSha256": "f1090dd0832d6baee8530be46fcae29bb6eceba2e8b36ff182c260a55d92576b",
+    "navmeshSha256": "d37d1770a0343042ea9b6a9ee0802de4b08657bea0e8cf42ef474d3cd384e26a",
+    "nonemptyTiles": 99,
+    "polygons": 1989,
+    "offMeshConnections": 30,
+    "signedMeshLoadAndAiEgressVerification": "pending"
   },
   "centralEconomyStartupAndItemSpawningVerification": {
     "mergedProofSha256": "266a142220075a5d1485de7a39de2d8d563b282b3f34ebe23fe766f433fcda13",

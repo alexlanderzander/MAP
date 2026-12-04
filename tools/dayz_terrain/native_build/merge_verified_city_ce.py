@@ -152,13 +152,12 @@ def class_body(text, alias):
 
 def inherited_model_proof(args, previous, latest, old_class, new_class, old_survey, output):
     receipts = {}
+    worlds = {(args.prior_package, args.prior_build), (args.next_package, args.next_build)}
     for alias in old_survey:
         original, successor = old_class[alias], new_class[alias]
         require(original == successor, f"The signed native model or class identity changed: {alias}")
         path, digest, archive = original["path"], original["odolSha256"], original["archive"]
-        for directory, compiler, package in (
-            (args.prior_package, args.prior_build, previous), (args.next_package, args.next_build, latest),
-        ):
+        for directory, compiler in worlds:
             require(sha(compiler / "project" / path) == digest
                     and catalog_members_cached(directory, archive)[Path(path).name][0] == digest,
                     f"Accepted native slots no longer use the exact signed ODOL bytes: {path}")
