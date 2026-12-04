@@ -1,0 +1,165 @@
+{
+  "combinedPlacementProofSha256": "2e6a86b5a66b730062a066b8a5f785c092e7eb9109bb869e5d5755fe0e47b658",
+  "designs": {
+    "DEBE08YYF00005PH": {
+      "firstTerrainDeltaM": -0.28720143494837913,
+      "footEdgeDayzXYZ": [
+        [
+          26529.041977986937,
+          34.67730453531224,
+          19349.917076618232
+        ],
+        [
+          26528.049548020357,
+          34.673467315542126,
+          19350.756768681695
+        ]
+      ],
+      "longitudinalGradeBySide": [
+        0.15151421962090755,
+        0.15389020709466125
+      ],
+      "maxAdjacentTerrainStepM": 0.007855618150543364,
+      "minSampledMidLandingGroundClearanceM": 0.07174621892237809,
+      "originalHold": "doorway_threshold_or_approach_requires_grading",
+      "sillY": 34.922000000000004,
+      "tile": "LoD2_394_5815",
+      "topEdgeDayzXYZ": [
+        [
+          26527.99882207733,
+          34.922000000000004,
+          19348.684173236677
+        ],
+        [
+          26527.00639211075,
+          34.922000000000004,
+          19349.52386530014
+        ]
+      ],
+      "walkingWidthM": 1.3
+    },
+    "DEBE08YYF00009rq": {
+      "firstTerrainDeltaM": -0.30982094495180945,
+      "footEdgeDayzXYZ": [
+        [
+          26433.11738694929,
+          35.39499289723335,
+          19036.26562307924
+        ],
+        [
+          26433.094052943055,
+          35.409501564971244,
+          19034.9658325099
+        ]
+      ],
+      "longitudinalGradeBySide": [
+        0.13436972307532566,
+        0.125386027881584
+      ],
+      "maxAdjacentTerrainStepM": 0.019368034080990526,
+      "minSampledMidLandingGroundClearanceM": 0.07669075461772223,
+      "originalHold": "doorway_threshold_or_approach_requires_grading",
+      "sillY": 35.612,
+      "tile": "LoD2_394_5815",
+      "topEdgeDayzXYZ": [
+        [
+          26434.732126771974,
+          35.612,
+          19036.236635063808
+        ],
+        [
+          26434.70879276574,
+          35.612,
+          19034.936844494467
+        ]
+      ],
+      "walkingWidthM": 1.3
+    },
+    "DEBE08YYF0000CBQ": {
+      "firstTerrainDeltaM": -0.3091107066424854,
+      "footEdgeDayzXYZ": [
+        [
+          25375.699110975802,
+          40.18478171439274,
+          19861.696467463444
+        ],
+        [
+          25376.850698739334,
+          40.27216322622854,
+          19861.093271290636
+        ]
+      ],
+      "longitudinalGradeBySide": [
+        0.10787509944721999,
+        0.053768900168086234
+      ],
+      "maxAdjacentTerrainStepM": 0.034564485946035006,
+      "minSampledMidLandingGroundClearanceM": 0.06822723067285352,
+      "originalHold": "doorway_threshold_or_approach_requires_grading",
+      "sillY": 40.359,
+      "tile": "LoD2_393_5815",
+      "topEdgeDayzXYZ": [
+        [
+          25376.44846622125,
+          40.359,
+          19863.127093800445
+        ],
+        [
+          25377.60005398478,
+          40.359,
+          19862.523897627638
+        ]
+      ],
+      "walkingWidthM": 1.3
+    },
+    "DEBE08YYF0000CqZ": {
+      "firstTerrainDeltaM": -0.29828445628427147,
+      "footEdgeDayzXYZ": [
+        [
+          26467.319037829693,
+          35.2291353111495,
+          19313.119550024025
+        ],
+        [
+          26468.31810245051,
+          35.284755027685556,
+          19312.28776286168
+        ]
+      ],
+      "longitudinalGradeBySide": [
+        0.15409578256997095,
+        0.11965632960646799
+      ],
+      "maxAdjacentTerrainStepM": 0.014947669526179652,
+      "minSampledMidLandingGroundClearanceM": 0.06842831492067347,
+      "originalHold": "doorway_threshold_or_approach_requires_grading",
+      "sillY": 35.478,
+      "tile": "LoD2_394_5815",
+      "topEdgeDayzXYZ": [
+        [
+          26468.352373419835,
+          35.478,
+          19314.360695687574
+        ],
+        [
+          26469.351438040652,
+          35.478,
+          19313.52890852523
+        ]
+      ],
+      "walkingWidthM": 1.3
+    }
+  },
+  "editableAppendProofSha256": "74f25c3153f1e30d84e76eb1ee7d6312da43711647a3f2de8346b606c61cc411",
+  "editableWrpSha256": "f433cd58239b42791344498a7de6ac987eed89963a31de981531d160a46a1c50",
+  "format": "berlin-held-doorway-landing-design-1",
+  "guardedDistanceFromFacadeM": [
+    0.035,
+    1.65
+  ],
+  "releaseApproval": false,
+  "screenProofSha256": "67787fee7689bb53d4635fc4dfc75db0c4afde749731c7288936e3e42fedcccc",
+  "solidWorldGeometryChanged": false,
+  "terrainProfileChecked": true,
+  "transportAndShoreClearanceAndSignedRoadwayNativeWalkPending": true
+}
