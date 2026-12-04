@@ -34,7 +34,22 @@
     "LoD2_394_5814": {"priorityDistrict": "Neukölln", "sourceBuildings": 926, "interiorCandidates": 760},
     "LoD2_394_5815": {"priorityDistrict": "Neukölln", "sourceBuildings": 929, "interiorCandidates": 789}
   },
-  "editableModelExport": "pending",
-  "nativeModelCompilation": "pending",
+  "editableModelExport": {
+    "exportedTiles": 6,
+    "exportedModels": 5403,
+    "exporterSha256": "6bb73402b928aa85ad2f81dbd296d783bcbead62f4a8f7a5d407b2f6e8b8e392",
+    "reportSha256": "f921c5d3b82732959831d11b217d15ae11b5698cc80fba2da493bc004c307fa0",
+    "recoveredSourceBuildingId": "DEBE08YYF000041F",
+    "exactVisualOmissionProofSha256": "bdfdd6850be2094cce43519960e35ca4384e8bc24df567372deca67c9812fd17",
+    "omittedExactlyZeroAreaVisualFaces": 1,
+    "recoveredModelMeasuredRoadwayFacesUnchanged": 37,
+    "recoveredModelConvexPrismsUnchangedInEachCollisionLod": 59
+  },
+  "nativeCompilerInput": {
+    "proofSha256": "669c462367adf03204f2c8e5dc82d0f1dd05a5c78a4da53eb6eed65fa23dd09b",
+    "independentlyReadBackModels": 5403,
+    "queuedInputBatches": 6,
+    "nativeCompilation": "pending"
+  },
   "placementAndGameplayValidation": "pending"
 }

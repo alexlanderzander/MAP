@@ -74,6 +74,18 @@
     "offMeshConnections": 30,
     "signedMeshLoadAndAiEgressVerification": "pending"
   },
+  "sameRevisionEncounterPreflight": {
+    "missionPreflightSha256": "6b5b07ab14da6cba42309705224531458ff3daaedd59f1ecd264e2fc64495df1",
+    "reviewedManifestSha256": "e7dbae518b1c85ef44edf5ff2e91274138ad0b5b69393ba7e3620cca83752f61",
+    "independentZoneReviewSha256": "5ef14b607383fc50c98d3eb6a86195d1e672038a762994d49abb8d1d7b15390d",
+    "lootAmendmentBindingProofSha256": "8d69cd458ce0ab1351fdf4f86c0afbb2a71d8e04c240b64f76dfdae025301266",
+    "expectedNativeLootGroups": 15217,
+    "plannedActiveEvents": ["AnimalRoeDeer", "InfectedCity", "Loot"],
+    "populatedTilesIntersectingZones": 4,
+    "creatureZoneCircleSamplesPassed": 324,
+    "nativeStartupWithEncounters": "pending",
+    "observedCreaturePopulationAndMovement": "pending"
+  },
   "centralEconomyStartupAndItemSpawningVerification": {
     "mergedProofSha256": "266a142220075a5d1485de7a39de2d8d563b282b3f34ebe23fe766f433fcda13",
     "mergedPlanSha256": "1e4bbc20fb4c9d4c56f07519f25b60f8a5ce2e48b8fb3c6a90d8aa36a2ab1377",
