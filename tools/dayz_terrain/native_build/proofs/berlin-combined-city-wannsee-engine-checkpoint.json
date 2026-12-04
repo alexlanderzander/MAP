@@ -282,6 +282,13 @@
     "nativeElevationsCompared": 16777216,
     "nativeMaterialCellsCompared": 1048576,
     "privateSignedArchivesVerified": 67,
+    "nativeFloorCapture": {
+      "verificationSha256": "f06e9d464e0695e1056e3a69b32bea59bd2ecd3db3d22844347bb0f5dcd76dc3",
+      "buildingsWithUniqueNativeClassMatches": 745,
+      "requestedFloorSlots": 7833,
+      "slotsWithNativeHeightObservations": 7833,
+      "nativeEntranceTraversalVerified": false
+    },
     "windowsClientVerified": false
   },
   "overgrowthPilot": {
