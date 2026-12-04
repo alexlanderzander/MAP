@@ -19,6 +19,9 @@ from stage_reviewed_city_world import require, sha
 
 FILES = (MAP, PROTO, IDS)
 PLAN = "ce-plan.json"
+REVIEWED_MISSION_OVERLAYS = {
+    "cfgenvironment.xml", "cfgeventspawns.xml", "db/economy.xml", "db/events.xml", "db/globals.xml",
+}
 
 
 def verify_engine(args, package, plan):
@@ -43,8 +46,25 @@ def verify_engine(args, package, plan):
     return launch, initial, initial_hash
 
 
-def copy_base(args, launch, output, prior_proof):
-    mission = args.prior_engine / "runtime/mpmissions" / launch["mission"]
+def verify_reviewed_engine(args, package, plan):
+    from prepare_bulk_followup_runtime import reviewed_ce_baseline
+
+    reviewed = args.prior_reviewed_encounter
+    baseline = reviewed_ce_baseline(args.prior_package, reviewed)
+    engine = reviewed / "reviewed-encounter-engine"
+    review = engine / "encounter-review.json"
+    launch = read_json(engine / "launch.json")
+    require(Path(baseline["ceExport"]) == args.prior_export
+            and baseline["inheritedCeGroupCount"] == plan["selectedGroups"]
+            and baseline["cePlanSha256"] == sha(args.prior_export / PLAN)
+            and baseline["compiledWrpSha256"] == package["wrp_sha256"]
+            and baseline["baseTerrainArchiveSha256"] == package["archives_sha256"][TERRAIN],
+            "Reviewed encounter evidence does not cover this inherited CE export")
+    return engine, launch, read_json(review), baseline["nativeRuntimeProofsSha256"][review.name]
+
+
+def copy_base(args, engine, launch, output, prior_proof):
+    mission = engine / "runtime/mpmissions" / launch["mission"]
     files = (*TYPE_FILES, *BASE_MISSION_EXTRA)
     inventory = prior_proof["oldCeTypeFilesSha256"]
     require(set(files) == inventory.keys(), "Previous CE mission files differ from the audited set")
@@ -54,9 +74,11 @@ def copy_base(args, launch, output, prior_proof):
         dest.parent.mkdir(parents=True, exist_ok=True)
         checksum = sha(source)
         require(checksum == inventory[name], f"Changed previous base mission file: {name}")
-        if name != "db/events.xml":
-            require(checksum == launch["missionFilesSha256"][name] == sha(mission / name),
-                    f"Effective prior CE mission differs: {name}")
+        if args.prior_reviewed_encounter or name != "db/events.xml":
+            effective = launch["missionFilesSha256"][name]
+            require(effective == sha(mission / name)
+                    and (checksum == effective or (args.prior_reviewed_encounter and name in REVIEWED_MISSION_OVERLAYS)),
+                    f"Effective prior CE mission differs outside its checked overlays: {name}")
         shutil.copyfile(source, dest)
         require(sha(dest) == checksum, f"Unverified carry-forward mission file: {name}")
     return inventory
@@ -125,7 +147,20 @@ def carry(args):
             and proof["finalEditableWrpSha256"] == previous["editableWrpSha256"]
             and proof["finalCompiledWrpSha256"] == previous["wrp_sha256"], "Previous merged loot evidence changed")
     verified_files(prior, plan, previous)
-    launch, initial, initial_hash = verify_engine(args, previous, plan)
+    reviewed_evidence = {}
+    if args.prior_reviewed_encounter:
+        engine, launch, initial, initial_hash = verify_reviewed_engine(args, previous, plan)
+        reviewed_evidence = {
+            "previousNativeCeEvidenceKind": "reviewed_encounter",
+            "previousNativeCeMeasuredTerrainArchiveSha256": launch["terrainArchiveSha256"],
+            "previousReviewedEncounterMissionOverlaySha256": {
+                name: launch["missionFilesSha256"][name] for name in sorted(REVIEWED_MISSION_OVERLAYS)
+                if launch["missionFilesSha256"][name] != proof["oldCeTypeFilesSha256"][name]
+            },
+        }
+    else:
+        engine = args.prior_engine
+        launch, initial, initial_hash = verify_engine(args, previous, plan)
     stock, surveyed, old_proto, old_ids = load_export(prior, plan, old_classes)
     groups = stock + list(surveyed.values())
     added = {}
@@ -149,7 +184,7 @@ def carry(args):
         model_proof = ready / "native-class-checks"
         model_proof.mkdir(parents=True)
         models, changed = inherited_model_proof(args, previous, latest, old_classes, new_classes, surveyed, model_proof)
-        base_files = copy_base(args, launch, ready, proof)
+        base_files = copy_base(args, engine, launch, ready, proof)
         if added:
             append_xml(prior / MAP, export / MAP, ready / MAP, "map")
             append_xml(prior / PROTO, export / PROTO, ready / PROTO, "prototype")
@@ -176,14 +211,16 @@ def carry(args):
         native_batches = list(plan["nativeBatches"])
         if added:
             native_batches.extend({"sourceTerrainSha256": archives[TERRAIN], **item} for item in new_plan["nativeBatches"])
-        write_json(ready / PLAN, plan | {
+        carried_plan = plan | {
             "format": "berlin-carried-native-city-ce-1", "releaseApproval": False,
             "terrainSha256": archives[TERRAIN], "verifiedNativeObjectCount": latest["nativeObjectCount"],
             "modelPboSha256": [digest for name, digest in archives.items() if name != TERRAIN],
             "selectedGroups": len(new_records), "selectedSurveyedGroups": len(surveyed) + len(added),
             "selectedSurveyedSlots": plan["selectedSurveyedSlots"] + added_slots,
             "nativeBatches": native_batches, "files": {name: sha(ready / name) for name in FILES},
-        })
+        }
+        load_export(ready, carried_plan, new_classes)
+        write_json(ready / PLAN, carried_plan)
         write_json(ready / "proof.json", {
             "format": "berlin-carried-native-city-ce-evidence-1", "releaseApproval": False,
             "finalCompiledWrpSha256": latest["wrp_sha256"], "finalEditableWrpSha256": latest["editableWrpSha256"],
@@ -197,7 +234,7 @@ def carry(args):
             "inheritedSurveyedModelPayloadsExact": len(models), "inheritedLootSlotsExact": plan["selectedSurveyedSlots"],
             "inheritedAcceptedClassesInChangedArchivesVerified": changed,
             "newDistrictLootIncluded": bool(added), "newDistrictLootGroups": len(added), "newDistrictLootSlots": added_slots,
-            "nativeCeStartupOnThisExportVerified": False, **(floor_proof if added else {}),
+            "nativeCeStartupOnThisExportVerified": False, **reviewed_evidence, **(floor_proof if added else {}),
         })
         require_new(args.output)
         ready.rename(args.output)
@@ -206,9 +243,13 @@ def carry(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("prior-package", "prior-build", "prior-export", "prior-engine", "next-package", "next-build",
+    for name in ("prior-package", "prior-build", "prior-export", "next-package", "next-build",
                  "dayzmake", "output"):
         parser.add_argument("--" + name, type=lambda path: Path(path).resolve(), required=True)
+    prior = parser.add_mutually_exclusive_group(required=True)
+    prior.add_argument("--prior-engine", type=lambda path: Path(path).resolve())
+    prior.add_argument("--prior-reviewed-encounter", type=lambda path: Path(path).resolve(),
+                       help="Reviewed encounter parent containing amended CE and its sealed native runtime")
     parser.add_argument("--new-floor-run", type=lambda path: Path(path).resolve())
     parser.add_argument("--append-measured-floor", type=lambda path: Path(path).resolve(), nargs=3,
                         metavar=("CE_EXPORT", "SURVEY_INPUT", "EVIDENCE_DIRECTORY"))

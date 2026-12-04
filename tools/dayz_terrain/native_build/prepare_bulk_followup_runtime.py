@@ -26,17 +26,17 @@ NAV_TILE_SIZE_M = 50
 APPROACH_NAV_PAD_M = 2.
 
 
-def baseline(args):
-    pfile = args.package / "package-proof.json"
+def reviewed_ce_baseline(package_dir, reviewed_dir):
+    pfile = package_dir / "package-proof.json"
     package = read_json(pfile)
-    ce_root = args.reviewed / "amended"
+    ce_root = reviewed_dir / "amended"
     plan_path = ce_root / "ce-plan.json"
     plan = read_json(plan_path)
-    amendment_path = args.reviewed / "amended-loot-integration-proof.json"
+    amendment_path = reviewed_dir / "amended-loot-integration-proof.json"
     amendment = read_json(amendment_path)
-    preflight_path = args.reviewed / "reviewed-encounter-preflight.json"
+    preflight_path = reviewed_dir / "reviewed-encounter-preflight.json"
     preflight = read_json(preflight_path)
-    runtime = args.reviewed / "reviewed-encounter-engine"
+    runtime = reviewed_dir / "reviewed-encounter-engine"
     launch_path, result_path, review_path = (runtime / name for name in (
         "launch.json", "result.json", "encounter-review.json"))
     launch, result, review = map(read_json, (launch_path, result_path, review_path))
@@ -71,8 +71,7 @@ def baseline(args):
     ids = set((ce_root / CE_FILES[2]).read_text().splitlines())
     require(len(groups) == group_count and len(ids) == plan["selectedSurveyedGroups"],
             "Incomplete inherited CE groups or IDs")
-    require_new(args.output)
-    write_json(args.output, {
+    return {
         "format": BASELINE,
         "basePackageProofSha256": sha(pfile),
         "baseEditableWrpSha256": package["editableWrpSha256"],
@@ -86,7 +85,12 @@ def baseline(args):
         "nativeInitialLootItems": review["nativeInitialLootItems"],
         "nativeRuntimeProofsSha256": {path.name: sha(path) for path in (launch_path, result_path, review_path)},
         "releaseApproval": False,
-    })
+    }
+
+
+def baseline(args):
+    require_new(args.output)
+    write_json(args.output, reviewed_ce_baseline(args.package, args.reviewed))
 
 
 def approach(row, placement):
