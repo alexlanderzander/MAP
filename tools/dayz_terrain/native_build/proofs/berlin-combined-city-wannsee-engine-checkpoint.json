@@ -15,6 +15,17 @@
     "lichtenbergReinickendorfGeometryProofSha256": "86415d4f3a04358eaaf2cac713cea7fbda6884f8782f6c4bad54a79dfe9d3ed5",
     "sourceGeometriesInBothDistrictTiles": 4048,
     "sourceInteriorCandidatesInBothDistrictTiles": 2349,
+    "reinickendorfSignedNativeModelsProofSha256": "07521cedeb03a6899c636b5978b48d99c10f6a47ff084e0a4f6960c5e39f1c73",
+    "lichtenbergSignedNativeModelsProofSha256": "fc85786d23266330c3eebac5f240048da127c3126c09509ab6f640fa904f29dc",
+    "compiledAndSignedModelsInBothDistrictTiles": 4048,
+    "newDistrictEditablePlacementsProofSha256": "5a5989e3e69c789cc31863a6b13ff029e8f3ce282023adb0e2dc84972915b750",
+    "newDistrictEditablePlacements": 1184,
+    "newLichtenbergEditablePlacements": 467,
+    "newReinickendorfEditablePlacements": 717,
+    "twoDistrictPrivateArchiveSubsetProofSha256": "3e84bf25f0f44417c6e70322304d7076f0024393b186c9dcedbc77a5ce747e58",
+    "twoDistrictPackageReadyHandoffSha256": "e40b5cdd630ad4f7b2411aeb51b6fa1afaf5d26e62969006e174b891b61437b2",
+    "twoDistrictEditableWorldPlacements": 305337,
+    "twoDistrictSourceLootSlots": 6210,
     "newDistrictNativePlacementsVerified": false
   },
   "gateCityWaterAndVegetationSuccessor": {
@@ -189,6 +200,14 @@
     "nativeDrivePlanOnFiveDistrictSuccessorSha256": "0e9c9b78f39ae86daef51c0a3602ba7deecc888d7d63e49be57352133a068c27",
     "nativeDrivePlanStaticControls": 433,
     "nativeDrivePlanLengthEachDirectionM": 221.27279,
+    "initialNativeDrivingProbeProofSha256": "9274f41052bfd7bce48d4446aa7211ccf2a28690113a80116f3b135fc311bab8",
+    "initialNativeRoadwayHeightsVerified": 433,
+    "initialNativeRigidRoadControlsUsedGroundOnlyRay": true,
+    "westApproachGroundStudySha256": "88d0f38a000cd872551209b6475e66f79f378e8e35fd968ba1faa32e092b7e9e",
+    "westApproachEditableRoadbedProofSha256": "1c7f4ad746bd433889f03ea29029fc0dcca9a828967d47ee7275a8083909c147",
+    "westApproachRoadbedCorrectedNativeVertices": 18,
+    "westApproachIndependentMeasuredGroundSamples": 1572,
+    "westApproachPavementBuilt": false,
     "nativeVehicleTraversalVerified": false
   },
   "fiveDistrictAdditionalCityPlacements": {
@@ -198,7 +217,12 @@
     "additionalSurveyedBuildingPlacements": 520,
     "inheritedRawWorldRecordsPreserved": 303633,
     "samePrefixReplacementCityArchivesStaged": 5,
-    "nativeTerrainCompilationVerified": false
+    "nativeTerrainCompilerStageSha256": "f0357da6b03d857e7f9798f5b881275132aa24c387a4b8e3212c2b1c33c04895",
+    "signedPrivatePackageProofSha256": "a684ce7b214834dda14c5613b6689fb42440b6cfe785a144e18e782e9b36e0bf",
+    "signedPrivateTerrainPboSha256": "4078adf5a35e92cd5971bebf375fa222c12b3dc2e65ab51ad9bee5651603b4f1",
+    "compiledWrpSha256": "3f746aea4b5b388e8a8ab2e0639d02fe6862b51ec1bef814887daf98d5ebf59a",
+    "nativeTerrainCompilationVerified": true,
+    "signatureVerifiedArchives": 59
   },
   "overgrowthPilot": {
     "location": "Haus Huth",
