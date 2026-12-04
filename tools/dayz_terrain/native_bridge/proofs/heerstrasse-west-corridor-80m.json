@@ -1,0 +1,276 @@
+{
+  "format": "riffy-berlin-west-corridor-80m-tracked-verification-1",
+  "stationRangeM": [
+    -200.0,
+    -120.0
+  ],
+  "nativeEditableRoadbedWrpSha256": "674f709fc848f763892b7e3c3e340cd0f0c0d9532ecb4b1f08df6726a5ebdcf4",
+  "officialCoordinateReference": "EPSG:25833 / DHHN2016",
+  "roleMeasurements": {
+    "pavement": {
+      "surveyedPlanAreaM2": 1200.2243371263623,
+      "triangleCount": 362,
+      "nativeWorldTriangleMaximumProjectedGrade": 0.09944638449353194,
+      "nativeFloat32PairedSurveyControls": 1200,
+      "maxNativeWorldFloat32HeightResidualM": 0.1953915984746999,
+      "minimumProposedSurfaceAboveCurrentTerrainM": -0.3296730003009145,
+      "maximumProposedSurfaceAboveCurrentTerrainM": 1.7701567548019597
+    },
+    "cycleway": {
+      "surveyedPlanAreaM2": 161.10890823451723,
+      "triangleCount": 251,
+      "nativeWorldTriangleMaximumProjectedGrade": 0.09945200942335604,
+      "nativeFloat32PairedSurveyControls": 161,
+      "maxNativeWorldFloat32HeightResidualM": 0.1997439792933804,
+      "minimumProposedSurfaceAboveCurrentTerrainM": -0.17940198785316142,
+      "maximumProposedSurfaceAboveCurrentTerrainM": 2.2660148137556604
+    },
+    "sidewalk": {
+      "surveyedPlanAreaM2": 524.1762349586392,
+      "triangleCount": 429,
+      "nativeWorldTriangleMaximumProjectedGrade": 0.09947740726217613,
+      "nativeFloat32PairedSurveyControls": 520,
+      "maxNativeWorldFloat32HeightResidualM": 0.15541965619695475,
+      "minimumProposedSurfaceAboveCurrentTerrainM": -0.29991181815663026,
+      "maximumProposedSurfaceAboveCurrentTerrainM": 3.8257397742318204
+    }
+  },
+  "exactSharedRoleEdges": [
+    {
+      "roles": [
+        "cycleway",
+        "pavement"
+      ],
+      "nativeFloat32CommonEdges": 45,
+      "nativeSharedPlanLengthM": 80.00253925019955,
+      "sameLiteralFloat32XYZEndpoints": true,
+      "analyticHeightDiscontinuityAlongEntireLinearNativeEdgeM": 0.0
+    },
+    {
+      "roles": [
+        "cycleway",
+        "sidewalk"
+      ],
+      "nativeFloat32CommonEdges": 135,
+      "nativeSharedPlanLengthM": 195.84682656496264,
+      "sameLiteralFloat32XYZEndpoints": true,
+      "analyticHeightDiscontinuityAlongEntireLinearNativeEdgeM": 0.0
+    },
+    {
+      "roles": [
+        "pavement",
+        "sidewalk"
+      ],
+      "nativeFloat32CommonEdges": 33,
+      "nativeSharedPlanLengthM": 50.881042596239915,
+      "sameLiteralFloat32XYZEndpoints": true,
+      "analyticHeightDiscontinuityAlongEntireLinearNativeEdgeM": 0.0
+    }
+  ],
+  "maxExistingRoadProfileFloat32DifferenceM": 5.410126728122577e-05,
+  "maximumNativePlanBoundaryErrorM": 0.0010347477500037177,
+  "lateralGroundReview": {
+    "surveyedDgm1Tile": {
+      "path": "DGM1/DGM1_378_5818.zip",
+      "url": "https://gdi.berlin.de/data/dgm1/atom/DGM1_378_5818.zip",
+      "sha256": "e5b04da9624a48ce914f233589deec5f0229f53cd590b8eaea0ecf28bed04e70",
+      "size": 19076409,
+      "feature_count": null,
+      "sampledDistinctDgmCells": 936
+    },
+    "class2AlsProofSha256": "6126b900a8ad7fb474d2df0127e6c39c360180ca14911faf5054aba245411609",
+    "testedTaperWidthsM": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "maximumDiagnosticSlope": 0.1,
+    "sourceVsCurrentNativeShallowTerrainEnvelopeM": [
+      -0.05,
+      0.25
+    ],
+    "edgeCountByResult": {
+      "held_by_mapped_pavement": 65,
+      "measured_taper_attempts_held": 86,
+      "survey_taper_possible_with_regraded_ground": 32,
+      "unresolved_outboard_direction_or_extent": 4,
+      "unresolved_survey_ground_support": 23,
+      "survey_taper_with_shallow_current_terrain_envelope": 4
+    },
+    "strongSlopeFailureCount": 81,
+    "threeTraceDirectSteepSeparatorEdgeIds": [
+      14,
+      15,
+      16,
+      18,
+      20,
+      23,
+      25,
+      31,
+      32,
+      34,
+      36,
+      37,
+      55,
+      56,
+      59,
+      61,
+      63,
+      103,
+      108
+    ],
+    "minMaxDirectSlopeAtThreeTraceEdges": [
+      0.1005811100773728,
+      0.1733216309485525
+    ],
+    "slopeConditionUsesExactProposedTopHeightsAndSampledMargins": true,
+    "shallowVerifiedSidewalkEdgeEnvelopes": [
+      {
+        "edgeId": 87,
+        "role": "sidewalk",
+        "edgeEndpointsENU": [
+          [
+            378671.291699,
+            5819248.929686,
+            47.38979531017764
+          ],
+          [
+            378668.939103,
+            5819249.775604,
+            47.391660784653666
+          ]
+        ],
+        "testedWidthM": 1.0,
+        "maximumGrade": 0.06834321251499613
+      },
+      {
+        "edgeId": 98,
+        "role": "sidewalk",
+        "edgeEndpointsENU": [
+          [
+            378643.033753,
+            5819259.007773,
+            46.860792939778186
+          ],
+          [
+            378642.3545,
+            5819259.2489,
+            46.88199162980406
+          ]
+        ],
+        "testedWidthM": 2.0,
+        "maximumGrade": 0.03397336984746566
+      },
+      {
+        "edgeId": 102,
+        "role": "sidewalk",
+        "edgeEndpointsENU": [
+          [
+            378628.914193,
+            5819264.072445,
+            46.61704408722026
+          ],
+          [
+            378626.561076,
+            5819264.916947,
+            46.5768242496072
+          ]
+        ],
+        "testedWidthM": 2.0,
+        "maximumGrade": 0.03996873267625213
+      },
+      {
+        "edgeId": 163,
+        "role": "sidewalk",
+        "edgeEndpointsENU": [
+          [
+            378651.506613,
+            5819256.0,
+            47.029822822045645
+          ],
+          [
+            378651.553587,
+            5819255.983325,
+            47.03311414693161
+          ]
+        ],
+        "testedWidthM": 2.0,
+        "maximumGrade": 0.08985515132826245
+      }
+    ],
+    "actualCurbOrRetainingHeightMeasured": false
+  },
+  "evidence": {
+    "approvedRoadSource": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-extension.esLdgPYg/editable-west-asset-input/editable-asset-proof.json",
+      "sha256": "4cfee5500c8ba95b84b187e3513c0c503cedf2287bb2d5dd74199e7774bd686e"
+    },
+    "preparedRoadbed": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-roadbed.A0Epj4mG/world/proof.json",
+      "sha256": "1c7f4ad746bd433889f03ea29029fc0dcca9a828967d47ee7275a8083909c147"
+    },
+    "officialWesternBoundarySurvey": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-boundary-proof.ogXFWv0q/sealed-west-connection-envelope.json",
+      "sha256": "ca916e60f0a3d73b311c23f6bf86551adb903b176344817013a939218dd271e8"
+    },
+    "officialWesternFootprintAndAxis": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-boundary-proof.ogXFWv0q/western-footprints-and-boundary.geojson",
+      "sha256": "b897bbb6880861ae875884788a7b33ac2659813de302fabaa930d3798c11fb14"
+    },
+    "sampledWesternSurveyControls": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-boundary-proof.ogXFWv0q/measured-western-controls.json",
+      "sha256": "76bb027f327a0d36bc47c8e0153bb47ae1ce8bce4e304e6689110ba425e6c287"
+    },
+    "preservedFirstFiveRoadProfile": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-boundary-proof.ogXFWv0q/west-first-five-exact-source-profile.json",
+      "sha256": "6a398b66722d96b6d3f033e99bbd28511cc73e003e8e46334dcb66bc53567dc3"
+    },
+    "continuousAuthoringGeometry": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-three-role-corridor.77Rtgh9h/station-200-to-120-geometry.json",
+      "sha256": "a57faf38d66842a772a6efdc15f98902fa47860fad1ea3bd8cc0c874b466a7f3"
+    },
+    "roadCyclewaySidewalkSourceFit": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-three-role-corridor.77Rtgh9h/station-200-to-120-proof.json",
+      "sha256": "051cb00984d1c89f839b3246bff57d8535c6702946671549ceeac644cf7189e2"
+    },
+    "independentFloat32GeometryAndTerrainReadback": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-three-role-corridor.77Rtgh9h/station-200-to-120-native-float32-readback.json",
+      "sha256": "220ed71c4091a2cf61fb373123be73d6fc083d09240fb0a645046a7fed206417"
+    },
+    "externalDiagnosticBoundaries": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-three-role-corridor.77Rtgh9h/station-200-to-120-retaining-edge-envelopes.geojson",
+      "sha256": "26f316a5798bb36a697f2d43e640ca96d4816c1400822a8a4fb2ebdfd622fe95"
+    },
+    "neighbourGroundTaperScreen": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-lateral-support.GMDU8ZQm/lateral-support-proof.json",
+      "sha256": "c9d108ce2840cca385203308af7a5363b97426e5e640e37fb7973ca75061ee97"
+    },
+    "knownPairedSurfaceHeightBreaks": {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-lateral-support.GMDU8ZQm/measured-neighbour-height-breaks.json",
+      "sha256": "64e9470023c0d379ef2638a62bcf6d63fb982da08ac9069d5ced033ac09b475a"
+    }
+  },
+  "reproductionScripts": [
+    {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-three-role-corridor.77Rtgh9h/fit_three_roles.py",
+      "sha256": "7793480bc64993689e291cce59df485a440df24961561dcc414673a51e60837a"
+    },
+    {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-three-role-corridor.77Rtgh9h/verify_corridor_float32.py",
+      "sha256": "824f3bfed2ffe946436f05c2a773b9958a555ec68c8a66cba13e483a5965ab48"
+    },
+    {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-lateral-support.GMDU8ZQm/verify_lateral_support.py",
+      "sha256": "82842684a820558956c30cde5f879eb70784a4df1a1d97a6f6c7ec331d001ef9"
+    },
+    {
+      "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-west-lateral-support.GMDU8ZQm/verify_neighbour_edges.py",
+      "sha256": "1d79938149eea2c23bc6c8043a617a7ce936dd3798f61a78fa59d4dd05596889"
+    }
+  ],
+  "nativeColliderOrEngineAcceptance": false,
+  "releaseApproval": false
+}
