@@ -35,7 +35,19 @@
     {"buildings": 1024, "floorProposals": 5479, "sha256": "7fd531050df54b848055a9c3f904fd0eca0f35f4e8034d54e302a62cdd789374"},
     {"buildings": 160, "floorProposals": 731, "sha256": "da5cc0edc11138dd45c3c0101af1eeaa63680e5ee104163cf4382dd5d41d5eca"}
   ],
-  "nativeFloorVerification": "pending",
+  "nativeFloorVerification": {
+    "independentAuditSha256": "85818401a929b2c9a6059a7b7f8cad13a44ade38b7313125a4da6383d00ee27c",
+    "nativeBatchProofSha256s": [
+      "e45e0cbae8c0941232e76f9574344960eb81e18fce83dd3b106ca20764a1e30b",
+      "f86b0ceca873d8ace5de73ef2aa94cb75cd4ad05262791cd82a9b4947c5956e1"
+    ],
+    "measuredBuildings": 1184,
+    "measuredFloorPoints": 6210,
+    "acceptedFloorPoints": 5953,
+    "buildingsWithAcceptedFloorPoint": 1177,
+    "pointsHeldForFloorHeight": 257,
+    "buildingsWithoutAcceptedPoint": 7
+  },
   "centralEconomyStartupAndItemSpawningVerification": "pending",
   "windowsItemPickupVerification": "pending",
   "priorSigned304153EngineChecks": {

@@ -64,7 +64,9 @@ def copy_base(args, launch, output, prior_proof):
 
 def measured_additions(root, next_package, latest, classes):
     export = root / "ce-two-districts-only"
-    input_path = root / "survey/input.json"
+    input_path = root / "survey/runtime-input.json"
+    if not input_path.is_file():
+        input_path = root / "survey/input.json"
     plan = read_json(export / PLAN)
     config = read_json(input_path)
     verified_files(export, plan, latest)
