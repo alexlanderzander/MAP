@@ -19,7 +19,7 @@
     "stockGroups": 11748,
     "surveyedGroupsWithUnchangedModels": 2285,
     "inheritedSurveyedLootSlots": 12909,
-    "runtimeStartupOnNewRevision": "pending"
+    "runtimeStartupOnNewRevision": "verified_in_merged_catalogue"
   },
   "newSignedModelIndexSha256": "67e0e4b6f2a9d50c1646f4df2c3a693fdd0aeb3332ef0ffab066fb6b0828583c",
   "bindingProofSha256": "676ab2ea7372b66316b8452e11c8e1c514de21c1a66ad6872d2feadfe08f1476",
@@ -48,7 +48,19 @@
     "pointsHeldForFloorHeight": 257,
     "buildingsWithoutAcceptedPoint": 7
   },
-  "centralEconomyStartupAndItemSpawningVerification": "pending",
+  "centralEconomyStartupAndItemSpawningVerification": {
+    "mergedProofSha256": "266a142220075a5d1485de7a39de2d8d563b282b3f34ebe23fe766f433fcda13",
+    "mergedPlanSha256": "1e4bbc20fb4c9d4c56f07519f25b60f8a5ce2e48b8fb3c6a90d8aa36a2ab1377",
+    "nativeStartupProofSha256": "fa11e9fe9ea4c76170182c8614793ad4145232d6f10fee43b4324028b807db16",
+    "nativeInitialLootProofSha256": "d71281d917a84755c25b8e2877d2619dc59d907e4979e8ea0eeb6b11f7cf82d8",
+    "nativeLootGroupsLoaded": 15210,
+    "nativeGroupFailures": 0,
+    "nativeInitialLootItems": 12122,
+    "nativeNominalLootItems": 13559,
+    "activeEvents": ["Loot"],
+    "nativeNavmeshLoaded": false,
+    "nativeItemPickupTested": false
+  },
   "windowsItemPickupVerification": "pending",
   "priorSigned304153EngineChecks": {
     "navCaptureAndPrivateMeshProofSha256": "bdf24ffda342c1f346e917a0b82325fc0468daafe01a0d1f192f5da9c33ceaff",
@@ -60,6 +72,11 @@
     "nativePositivePathChecksPassed": 11,
     "nativePositivePathChecksTotal": 13,
     "nativeActorMovementTested": false,
+    "nativeAiRetryReviewSha256": "5a97e156de97744ce2635fda5f078e6b0bbc2199be9c12d266037b40cae216b7",
+    "nativeAiRetryRouteLengthsMetresAtNavigationHeight": [796.963, 797.272],
+    "nativeAiRetryOutsideCoverageControlPassed": true,
+    "nativeAiRetryWallControlPassed": false,
+    "nativeAiRetryOriginalWestPhysicalAnchorPassed": false,
     "nativeDriveProofSha256": "a8b410211e2586de0e7e77123255708a29e43de7bc37aed8b103501ad7798656",
     "nativeCarRoadwayAndRigidChecksPassed": 433,
     "nativePoweredCrossingVerified": false
