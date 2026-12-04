@@ -15,7 +15,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const MAX_GROUPS: usize = 12_000;
+const MAX_GROUPS: usize = 24_000;
 const MAX_PROBES: usize = 1_000;
 const AREA: f64 = 500.0;
 const NATIVE_LIMIT: u64 = 192 * 1024 * 1024;

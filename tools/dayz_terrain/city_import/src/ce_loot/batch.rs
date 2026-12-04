@@ -81,7 +81,37 @@ struct BuildingResult {
     class_name: String,
     origin: [f64; 3],
     basis: [f64; 9],
-    points: Vec<PointResult>,
+    points: Vec<FloorObservation>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EmptyPointResult {}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum FloorObservation {
+    Sample(PointResult),
+    Empty(EmptyPointResult),
+    Null(()),
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Measured {
+    Boolean(bool),
+    Number(u8),
+}
+
+fn native_measured<'de, D: serde::Deserializer<'de>>(input: D) -> Result<bool, D::Error> {
+    match Measured::deserialize(input)? {
+        Measured::Boolean(value) => Ok(value),
+        Measured::Number(0) => Ok(false),
+        Measured::Number(1) => Ok(true),
+        Measured::Number(_) => Err(serde::de::Error::custom(
+            "native measurement status must be 0 or 1",
+        )),
+    }
 }
 
 #[derive(Deserialize)]
@@ -90,6 +120,7 @@ struct PointResult {
     id: String,
     #[serde(rename = "dayzXYZ")]
     position: [f64; 3],
+    #[serde(deserialize_with = "native_measured")]
     measured: bool,
     roadway: f64,
     terrain: f64,
@@ -142,7 +173,13 @@ fn requests(
                         );
                     }
                     let model = canonical(&building.model);
-                    add_survey(building, Some(&indexed), &mut surveys, &mut building_ids, MAX_POINTS)?;
+                    add_survey(
+                        building,
+                        Some(&indexed),
+                        &mut surveys,
+                        &mut building_ids,
+                        MAX_POINTS,
+                    )?;
                     group_by_model.insert(model, group_index);
                     ensure!(
                         surveys.len() - first_building <= MAX_BUILDINGS
@@ -265,16 +302,20 @@ fn reconcile(plan: &BatchPlan, plan_sha: &str, results: Results) -> Result<loot:
             building.id
         );
         let mut points = BTreeMap::new();
-        for point in row.points {
+        // A failed native floor sample can occupy a slot with an empty result.
+        for observation in row.points {
+            let FloorObservation::Sample(point) = observation else {
+                continue;
+            };
             ensure!(
                 points.insert(point.id.clone(), point).is_none(),
                 "Repeated native slot result"
             );
         }
         for point in &building.points {
-            let evidence = points
-                .remove(&point.id)
-                .with_context(|| format!("Missing native result for {}", point.id))?;
+            let Some(evidence) = points.remove(&point.id) else {
+                continue;
+            };
             ensure!(
                 evidence
                     .position
@@ -293,6 +334,11 @@ fn reconcile(plan: &BatchPlan, plan_sha: &str, results: Results) -> Result<loot:
                 passed.insert(point.id.clone(), (building.id.clone(), x, y, z));
             }
         }
+        ensure!(
+            points.is_empty(),
+            "Unexpected native slot result for {}",
+            building.id
+        );
     }
     Ok(passed)
 }
@@ -323,10 +369,18 @@ fn checked_results(
     );
     let plan_sha256 = format!("{:x}", Sha256::digest(&manifest));
     let results = fs::read(&result_path)?;
-    let passed = reconcile(plan, &plan_sha256, serde_json::from_slice(&results)?)?;
+    let decoded: Results = serde_json::from_slice(&results)?;
+    let unreported_slots = decoded
+        .buildings
+        .iter()
+        .flat_map(|building| &building.points)
+        .filter(|point| !matches!(point, FloorObservation::Sample(_)))
+        .count();
+    let passed = reconcile(plan, &plan_sha256, decoded)?;
     let receipt = json!({
         "planSha256": plan_sha256,
         "resultsSha256": format!("{:x}", Sha256::digest(&results)),
+        "unreportedSlotResultCount": unreported_slots,
     });
     Ok((passed, receipt))
 }
@@ -552,12 +606,14 @@ mod tests {
                         .points
                         .iter()
                         .rev()
-                        .map(|slot| PointResult {
-                            id: slot.id.clone(),
-                            position: slot.position,
-                            measured: true,
-                            roadway: 22.,
-                            terrain: 21.,
+                        .map(|slot| {
+                            FloorObservation::Sample(PointResult {
+                                id: slot.id.clone(),
+                                position: slot.position,
+                                measured: true,
+                                roadway: 22.,
+                                terrain: 21.,
+                            })
                         })
                         .collect(),
                 })
@@ -577,11 +633,18 @@ mod tests {
         )
     }
 
+    fn sample(observation: &mut FloorObservation) -> &mut PointResult {
+        match observation {
+            FloorObservation::Sample(point) => point,
+            _ => panic!("expected a floor measurement"),
+        }
+    }
+
     #[test]
     fn complete_batch_approves_only_matching_transforms_and_floors() {
         let (plan, mut results) = fixture();
         results.buildings[0].basis[0] = 0.9;
-        results.buildings[1].points[0].terrain = 22.;
+        sample(&mut results.buildings[1].points[0]).terrain = 22.;
         let points = reconcile(&plan, "fixture-plan", results).unwrap();
         assert_eq!(
             points.into_iter().collect::<Vec<_>>(),
@@ -593,12 +656,39 @@ mod tests {
     }
 
     #[test]
+    fn native_boolean_and_null_slots_are_read_without_approving_missing_evidence() {
+        let (plan, mut results) = fixture();
+        for (encoded, expected) in [
+            (json!(true), Some(true)),
+            (json!(1), Some(true)),
+            (json!(0), Some(false)),
+            (json!(2), None),
+        ] {
+            let data = json!({"id":"probe", "dayzXYZ":[1,2,3], "measured": encoded,
+                              "roadway":2, "terrain":1});
+            assert_eq!(
+                serde_json::from_value::<PointResult>(data)
+                    .ok()
+                    .map(|point| point.measured),
+                expected
+            );
+        }
+        let absent = sample(&mut results.buildings[0].points[0]).id.clone();
+        results.buildings[0].points[0] = serde_json::from_value(json!({})).unwrap();
+        assert!(serde_json::from_value::<FloorObservation>(json!({"id": "partial"})).is_err());
+        let passed = reconcile(&plan, "fixture-plan", results).unwrap();
+        assert_eq!(passed.len(), 3);
+        assert!(!passed.contains_key(&absent));
+    }
+
+    #[test]
     fn losses_duplicates_and_cross_build_claims_reject_the_batch() {
         let (plan, mut missing) = fixture();
         missing.buildings[0].points.pop();
         assert!(reconcile(&plan, "fixture-plan", missing).is_err());
         let (_, mut duplicate) = fixture();
-        duplicate.buildings[0].points[0].id = duplicate.buildings[0].points[1].id.clone();
+        let second = sample(&mut duplicate.buildings[0].points[1]).id.clone();
+        sample(&mut duplicate.buildings[0].points[0]).id = second;
         assert!(reconcile(&plan, "fixture-plan", duplicate).is_err());
         let (_, mut wrong_terrain) = fixture();
         wrong_terrain.terrain_sha256 = "other-terrain".into();
@@ -606,7 +696,7 @@ mod tests {
         let (_, wrong_plan) = fixture();
         assert!(reconcile(&plan, "other-plan", wrong_plan).is_err());
         let (_, mut wrong_pos) = fixture();
-        wrong_pos.buildings[0].points[0].position[0] += 1.;
+        sample(&mut wrong_pos.buildings[0].points[0]).position[0] += 1.;
         assert!(reconcile(&plan, "fixture-plan", wrong_pos).is_err());
     }
 }
