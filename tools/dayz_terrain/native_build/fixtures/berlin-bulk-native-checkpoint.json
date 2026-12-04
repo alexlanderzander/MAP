@@ -18,10 +18,34 @@
     "preflightSha256": "0b61c8ae3b63a932ef7721611c694a6f525facfa020de35add66e56f652c33f7",
     "signedModelProofSha256": "9cf9cc6795d71418ddcfe8f92608ad9773cfafc462d8460aeac96e023c27ed1d",
     "sourceCandidates": 6608,
-    "sourceTilesRequiringPackageMerge": 8
+    "sourceTilesRequiringPackageMerge": 8,
+    "stockPlaceholderContactsToReview": {
+      "candidateCountsBySite": 784,
+      "legacyProxyRecordsWithMappedLootGroup": 66,
+      "proofSha256": "db9011003b640c0ac2a6221e20d1374d7b92ce3fdd4947178b74978f9efd8943",
+      "uniqueLegacyProxyPlacements": 936
+    }
   },
   "checkedDate": "2026-12-04",
+  "combinedEdit": {
+    "addedWaterModels": 12,
+    "appendedCityBuildings": 673,
+    "compilerStageProofSha256": "64b27b71b50db67b1357cd6270d4897dc638091ef6315215208df07334d49033",
+    "editableProofSha256": "5c100276042a47f18cecd424b99cc46ca74699251c1d5b89cbdae3cba2e5c0fa",
+    "editableWorldPlacements": 301682,
+    "editableWrpSha256": "4af2510ed708e961b6c69cb279d2dcb30aea15815605b203bd0615937a3ec0df",
+    "inheritedTerrainAndCityPlacementBytesIdentical": true,
+    "nativeTerrainCompiled": false,
+    "parentEditableWrpSha256": "817411850d76df397b8897a3d15e412208f4a0d2729617bf43f8dfea1d43c9ff",
+    "plannedArchives": 57,
+    "stagedInputs": 15248
+  },
   "format": "berlin-bulk-native-checkpoint-1",
+  "lichtenberg": {
+    "placedInCompiledWorld": false,
+    "separatelySignedBuildingModels": 8,
+    "signedProofSha256": "c45abe49e6e5eebb920c1ef87d32fb8194cd31880ad8eee033100900e0dd1b66"
+  },
   "releaseApproval": false,
   "wannseeEast": {
     "auditedPondPlacementsAfterAppend": 50,
@@ -50,10 +74,13 @@
     }
   },
   "worldClassResolution": {
-    "completePackageOrGameplayVerified": false,
     "nativeFirstPassLogSha256": "c215515233554d4dfd6e9d9e164dcae8c5390f03489cf6284c0813c0654ba0d3",
     "nativePrototypePhysicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 6 object IDs/transforms and 6 indexed model paths match the source WRP",
     "newPilotClasses": 38,
+    "roadGameplayPassed": false,
+    "signedPackageArchiveCount": 35,
+    "signedPackageProofSha256": "07edd9c1e11476f0203635d8153ec844955d5fac02ff034da880211e8c7d7bb5",
+    "signedPhysicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 300997 object IDs/transforms and 13162 indexed model paths match the source WRP",
     "worldClassErrorMessagesInFirstPass": 0,
     "worldFirstPassCompilerSucceeded": true,
     "worldRecordsInFirstPass": 300997
