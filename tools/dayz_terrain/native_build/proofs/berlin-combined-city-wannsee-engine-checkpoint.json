@@ -241,6 +241,15 @@
     "minimumSharedSurveyAndNativeTerrainDepthM": 1.5,
     "nativeSwimToTargetInSignedParentVerified": false
   },
+  "pankowNeukoellnSignedAssetBatches": {
+    "nativeBuildProofSha256": "f9fd68ac231f6eb36382f05c308f4159df990ddd2ed6aa669bdeef311b5670c1",
+    "tileCount": 6,
+    "nativeModelsWithExactGeometryReadback": 5403,
+    "verifiedSignedArchiveMembers": 5409,
+    "nativeCompilerExitZeroForAllSixBatches": true,
+    "recoveredProtonWrapperExitForTile": "LoD2_393_5821",
+    "worldPlacementAndWindowsTestPending": true
+  },
   "overgrowthPilot": {
     "location": "Haus Huth",
     "stockReferenceReadbackSha256": "0032f850177b455f481aa18bbc42e35c87c54969d507a276d3275a232b655723",
@@ -264,7 +273,21 @@
       "ivy_dry_b",
       "ivy_dry_f"
     ],
-    "broaderStockIvyFormsPlacedInWorld": false,
+    "broaderStockIvyFormsPlacedInSignedWorld": false,
+    "diverseFacadeEditableSuccessor": {
+      "proofSha256": "7bc6403fb4390a240e318f94f39fef4808354a14378255d8a7b49b7c8457fd06",
+      "editableWrpSha256": "53d72ff5d04a356a62e1d0983878cabd30784313f4ec6d76f3b390b51544a357",
+      "placementsSha256": "73f5e8d325b6137c1ed6605de7d1268cc25692bf0ee008f677c35611ad410a6d",
+      "newPlacements": 15,
+      "newStockModelForms": 6,
+      "hausHuthIvyPlacementsBefore": 14,
+      "hausHuthIvyPlacementsAfter": 23,
+      "hausHuthFacadeEnvelopeM2": 82.79858,
+      "easternFacadeOfficialCityGmlId": "DEBE00YY16W0002n",
+      "easternFacadeNewPlacements": 6,
+      "inheritedObjectsAndTerrainBytesIdentical": true,
+      "newPboOrClientVisualVerification": false
+    },
     "easternTiergartenEditableShrubPlacementsVerified": 5,
     "mergedEditableSuccessorWrpSha256": "f09124ce37a083b4fd5c58ea67bda99637649aaf2fdae6e73f8fe44800591e02",
     "verifiedTerrainAndExistingRecordBytesUnchanged": 301772,
