@@ -98,6 +98,8 @@
     "editablePlacementProofSha256": "1daba5d460bc197c323f59804f5d32c5619de9243e2b0b4a2f11c3afe1230a10",
     "signedPlacementShardsProofSha256": "7f293272b5887191cc9e0d1dc2264f0c819be4567340d6c0bc197e8a3001390f",
     "screenedEditablePlacements": 1637,
+    "mergedEditableSuccessorProofSha256": "9aa9df3b5d952eed2e30fb218b231f2842f24641f4cd98578206b2570cecfa49",
+    "mergedEditableSuccessorObjectCount": 303438,
     "placementsInCombinedWorldVerified": false
   },
   "overgrowthPilot": {
@@ -111,6 +113,9 @@
     "clusteredFacadePlanSha256": "0b1a7510b2758884d4399e426857a711ab526f2c4f471b7c7c49520dd7d3ec4c",
     "clusteredFacadeAdditionalIvyPlacements": 12,
     "clusteredFacadePanelEnvelopeM2": 54.14302,
+    "clusteredFacadeEditablePlacementsVerified": 14,
+    "easternTiergartenEditableShrubPlacementsVerified": 5,
+    "mergedEditableSuccessorWrpSha256": "f09124ce37a083b4fd5c58ea67bda99637649aaf2fdae6e73f8fe44800591e02",
     "verifiedTerrainAndExistingRecordBytesUnchanged": 301772,
     "nativeVisualCheckPending": true
   }
