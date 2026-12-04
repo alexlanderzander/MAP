@@ -1,0 +1,35 @@
+{
+  "format": "riffy-berlin-two-district-loot-source-checkpoint-1",
+  "world": "berlinfull",
+  "releaseApproval": false,
+  "editablePlacements": 305337,
+  "editableWrpSha256": "5d41ddd52288c9eeef3810160329782447674aeb719a291d5836a7e304fc8e4f",
+  "editablePlacementProofSha256": "5a5989e3e69c789cc31863a6b13ff029e8f3ce282023adb0e2dc84972915b750",
+  "newSignedModelIndexSha256": "67e0e4b6f2a9d50c1646f4df2c3a693fdd0aeb3332ef0ffab066fb6b0828583c",
+  "bindingProofSha256": "676ab2ea7372b66316b8452e11c8e1c514de21c1a66ad6872d2feadfe08f1476",
+  "batchManifestSha256": "e504a4eacb7b87ee701e44e423aa00214f5f0442a3bcf84c0029e25fe78678c0",
+  "sourceFloorProposalsByTile": {
+    "LoD2_380_5831": {"district": "Reinickendorf", "buildings": 717, "floorProposals": 3832},
+    "LoD2_398_5823": {"district": "Lichtenberg", "buildings": 467, "floorProposals": 2378}
+  },
+  "sourceFloorProposals": 6210,
+  "sourceBuildings": 1184,
+  "maximumSourceToNativeWrpPositionDifferenceMetresPerAxis": 0.0019375000047148205,
+  "nativeFloorBatches": [
+    {"buildings": 1024, "floorProposals": 5479, "sha256": "7fd531050df54b848055a9c3f904fd0eca0f35f4e8034d54e302a62cdd789374"},
+    {"buildings": 160, "floorProposals": 731, "sha256": "da5cc0edc11138dd45c3c0101af1eeaa63680e5ee104163cf4382dd5d41d5eca"}
+  ],
+  "nativeFloorVerification": "pending",
+  "centralEconomyStartupAndItemSpawningVerification": "pending",
+  "windowsItemPickupVerification": "pending",
+  "priorSigned304153EngineChecks": {
+    "navCaptureAndPrivateMeshProofSha256": "bdf24ffda342c1f346e917a0b82325fc0468daafe01a0d1f192f5da9c33ceaff",
+    "capturedTiles": 78,
+    "generatedNonEmptyTiles": 78,
+    "polygons": 862,
+    "nativeAiPathVerification": "pending",
+    "nativeDriveProofSha256": "a8b410211e2586de0e7e77123255708a29e43de7bc37aed8b103501ad7798656",
+    "nativeCarRoadwayAndRigidChecksPassed": 433,
+    "nativePoweredCrossingVerified": false
+  }
+}

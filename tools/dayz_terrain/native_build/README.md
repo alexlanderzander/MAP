@@ -115,6 +115,16 @@ python3 "$native/package_reviewed_city_world.py" "$ENTRANCE_COMPILER" "$REVIEWED
 
 Mit `loot-source-batches` erzeugt der Importer aus `official-selected-placements.json` die Prüfpunkte für den späteren nativen Loot-Test. Die Punkte werden erst nach diesem Test als neue Central-Economy-Gruppen übernommen.
 
+Für den Kartenstand mit 305.337 Objekten prüft `prepare_two_district_loot.py` die amtlich abgeleiteten Bodenpunkte in Reinickendorf und Lichtenberg. Es gleicht die Gebäude mit den signierten PBO-Inventaren ab, liest die Objektpositionen aus der WRP und vergleicht jeden Punkt mit dem unabhängigen TSV der Bauprüfung. Bei abweichenden Welt-, Modell- oder Quelldaten bricht es vor dem Export ab.
+
+```bash
+"$GEO_PYTHON" "$native/prepare_two_district_loot.py" \
+  --stage "$DISTRICT_PREPARATION" --compiler "$DISTRICT_COMPILER" \
+  --geometry "$OFFICIAL_CITY_GEOMETRY" --importer "$CITY_IMPORTER" --output "$DISTRICT_LOOT_SOURCE"
+```
+
+Der Ausgabeordner enthält die Bindungen für 6.210 vorbereitete Bodenpunkte in 1.184 Gebäuden und zwei native Prüflisten. `prepare-loot-survey-set.py` im Riffy-Repository verknüpft die Prüflisten anschließend mit der vollständig signierten Karte. Den Eintrag in die Central Economy entscheidet die DayZ-Bodenprüfung.
+
 Für die vermessene Ostzufahrt der Heerstraße kann `stage_measured_road_append.py` die beiden Platzierungen in einer isolierten editierbaren WRP vorbereiten. Der Lauf prüft die Roadway-Fläche gegen die Ausdehnungen aller vorhandenen Modelle im referenzierten Weltstand. Die Binarisierung muss für beide Modelle den Mittelpunkt `[0, 0, 0]` und die zuvor geprüften Roadway-Flächen bestätigen.
 
 ```bash
