@@ -26,7 +26,13 @@
     "swimPassed": false,
     "modeledDepthAtTargetM": 1.82827,
     "nativeWaterAtActor": false,
-    "sameGeometryRecenteredControlPending": true
+    "sameGeometryRecenteredControlPending": false,
+    "recenteredNativeComparisonSha256": "f7c92884e0a71de7c2604ca97600757ca937d48b5e2dbf5d62168a04f84c1aee",
+    "recenteredSignedPackageProofSha256": "74f54a7b04ff2ec5400e78a51af0e842fb13f3c14b22166dc64c880b1f6c906a",
+    "recenteredRuntimeVerificationSha256": "5050bdb19b5176cd47115dcd27a308b217d17cf8d35ab05999a7d0287ec60803",
+    "recenteredNativeDepthAtOuterControlM": 1.81808,
+    "recenteredNativeSwimDistanceM": 11.4033,
+    "recenteredDryBankReturnVerified": true
   },
   "gateSuccessor": {
     "packageProofSha256": "888c45641b5d8dbf6a017ca25a4683ffd7202b45c0e771a05ec6db19bede9697",
@@ -52,5 +58,24 @@
     "batchPlanSha256": "00587fcc28dd9fd6808cc3ec1e152665426f7ec8d15541dfe6400f7ce7f634c8",
     "uniqueTilesPlanned": 5066,
     "captureOfThisWorldCompleted": false
+  },
+  "refinedCityTile389_5817": {
+    "screenProofSha256": "ffbf1b1cd7601f25cf90da4a4d80d20dea6d4dc39b317b3005949f9caf7d0bb5",
+    "editableAppendProofSha256": "5e619f495f0a758ffa2d5ea5aadcf702066159a75e441f9a3265f361d27f7c40",
+    "signedMergedModelShardProofSha256": "5688dcb84be44412aaf9fb69e5574cb2d6dc276651ef5e61c4afd87afd857796",
+    "additionalEditableBuildings": 33,
+    "byteExactExistingShardModels": 33,
+    "combinedGateCityAndTestedWaterEditableProofSha256": "17301d3d297e58fbd64eaafc71f49dfc16e221a1b31f409e4dc96225684a33de",
+    "combinedEditableWorldObjects": 301721,
+    "combinedTerrainNativeCompilationPending": true
+  },
+  "eastDistrictSourceGeometry": {
+    "sourceManifestSha256": "3938d9f25764e9c49911b2cfeaab1176b603afef8f606727b1958f75c59d7583",
+    "tiles": ["LoD2_402_5806", "LoD2_405_5816"],
+    "officialSourceFootprints": 4577,
+    "groundFloorCandidates": 2792,
+    "entryRoomCandidates": 21,
+    "sourceIssues": 12,
+    "nativeValidationPending": true
   }
 }

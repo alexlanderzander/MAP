@@ -40,6 +40,8 @@ bash "$native/binarize-linux.sh" --city-model "$DOOR_BUILD" lod2_389_5818 berlin
 
 `append_screened_city_cohort.py` prüft für die freien Kandidaten den Wasserüberlapp und die Geländehöhen vom Türanschlag bis 1,9 m vor der Tür. Es übernimmt die bestehenden ODOL-Modelle an den amtlichen Positionen. Die unabhängige Rückleseprüfung vergleicht alle unveränderten WRP-Bytes und die neuen Float32-Transformationen. `sign_bulk_city_subset.py` bündelt genau diese Modelle in ihren Kacheln und prüft Signaturen, Mitglieder und die ursprünglichen nativen Physikbelege.
 
+Mit `--review-pair-overlaps` prüft der Standortfilter überlappende Kandidaten anhand der rückgelesenen nativen Kollisionsflächen. Der Filter wählt eine Gruppe konfliktfreier Gebäude für denselben Kartenstand aus und dokumentiert zurückgestellte Nachbarn. Mit `--tile` lässt sich ein Teilgebiet erneut prüfen. `sign_bulk_city_subset.py --parent-stage` erlaubt anschließend die Zusammenführung mit einer bestehenden Kachel. Dabei prüft der Signierer die bisherige Archivsignatur und erhält jedes vorhandene Modell bytegenau.
+
 Der erste vollständige Lauf prüfte 25.089 native Quellen, 6.608 Gebäude aus bisher freien Kacheln und 300.997 vorhandene Weltobjekte. Nach den Wasser- und Eingangsprüfungen liegen **673 zusätzliche Gebäude** in der editierbaren WRP und in **22 signierten Modell-PBOs** vor. Der kombinierte Kartenbuild, die tatsächlichen Tür- und Lootprüfungen sowie die Ortstests folgen auf demselben Kandidaten. [Prüfbeleg](fixtures/berlin-bulk-native-checkpoint.json)
 
 ## Wannsee-Wassermodelle in eine Testwelt übernehmen

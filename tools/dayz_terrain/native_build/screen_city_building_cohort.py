@@ -9,17 +9,18 @@ import json
 from math import isfinite
 from mmap import ACCESS_READ, mmap
 from pathlib import Path
+from struct import pack, unpack
 import sys
 from tempfile import TemporaryDirectory
 
-from shapely import STRtree
+from shapely import STRtree, union_all
 from shapely import make_valid
-from shapely.geometry import box, shape
+from shapely.geometry import Polygon, box, shape
 
 from assemble_staged_city_world import compiler_inputs
 from audit_measured_wall_placement import FRAME, stock_box
 from native_ground import NativeGround
-from package_catalog import BuildError, require_new, write_json
+from package_catalog import BuildError, MODEL_LIST, model_paths, require_new, write_json
 from prepare_district_city_expansion import doorway, examine_tile, read, require, sha, signed_tile
 from stage_wannsee_water_world import WORLD
 from street_index import LAYERS, StreetIndex, pages
@@ -58,13 +59,16 @@ def read_candidates(args, stage, ground, street, water):
     plan_path = args.plan / "compiler-batches.json"
     plan = read(plan_path)
     bounds = box(*street.metadata["boundsUtm"])
-    tiles, guards, records = {}, [], {}
+    tiles, guards, records, native_sources = {}, [], {}, {}
     for item in plan["batches"]:
         batch = args.shards / item["compilerInput"]
         receipt = read(batch / "proof.json")
         require(item["models"] == receipt["verifiedNativeModelCount"], f"Incomplete native batch: {batch}")
         for name in item["tiles"]:
-            if name.lower() in active:
+            if args.tile and name not in args.tile:
+                continue
+            merge = name.lower() in active
+            if merge and not args.review_pair_overlaps:
                 tiles[name] = {"requiresShardMerge": True, "compiledModels": plan["tiles"][name]["models"]}
                 print(f"{name}: existing shard requires a merge", flush=True)
                 continue
@@ -81,6 +85,8 @@ def read_candidates(args, stage, ground, street, water):
                 # The building is placed with the ODOL center relative to its surveyed origin.
                 x, y, z = survey["dayzXYZ"]
                 pose = IDENTITY + (x + center[0], y + center[1], z + center[2])
+                if args.review_pair_overlaps:
+                    pose = IDENTITY + unpack("<3f", pack("<3f", *pose[9:]))
                 model_body, bottom, top = conservative_box((low, high, center), pose)
                 footprint = shape(survey["footprintUtm"])
                 body = model_body.union(footprint).buffer(CLEARANCE)
@@ -99,9 +105,14 @@ def read_candidates(args, stage, ground, street, water):
                                            "projectedTrafficContacts": overlaps, "worldContacts": [],
                                            "candidateContacts": [], "projectedWaterContacts": water_contacts}
                 guards.extend(((ident, "body", body, bottom, top), (ident, "entrance", entry, floor + .04, floor + height)))
-            tiles[name] = source | {"requiresShardMerge": False, "sourceCandidates": len(selected), "sourceHolds": dict(holds)}
+                if args.review_pair_overlaps and center == (0, 0, 0):
+                    name_in_tile = authoring[ident]["name"]
+                    source_file = args.mlod / name / authoring[ident]["file"]
+                    native_sources[ident] = (source_file, odol, pose, footprint, model, physics[name_in_tile])
+            tiles[name] = source | {"requiresShardMerge": merge, "sourceCandidates": len(selected), "sourceHolds": dict(holds)}
             print(f"{name}: {len(selected)} native candidates, {sum(holds.values())} source holds", flush=True)
-    return plan, tiles, guards, records
+    require(not args.tile or set(args.tile) == tiles.keys(), "Some requested tiles are absent from this compiler plan")
+    return plan, tiles, guards, records, native_sources
 
 
 def transport_layers(street, scope):
@@ -142,7 +153,7 @@ def near_window(extent, pose, window):
     return west - rx <= x <= east + rx and south - rz <= z <= north + rz
 
 
-def screen_existing(wrp, stage, guard_rows, records, native):
+def screen_existing(wrp, stage, guard_rows, records, native, expected_custom):
     bounds = STRtree([item[2] for item in guard_rows])
     window = tuple(min(g[2].bounds[i] for g in guard_rows) if i < 2 else max(g[2].bounds[i] for g in guard_rows)
                    for i in range(4))
@@ -165,23 +176,62 @@ def screen_existing(wrp, stage, guard_rows, records, native):
                 if max(low, bottom) <= min(high, top):
                     records[case]["worldContacts"].append({"wrpId": ident, "model": model, "guard": role})
         checksum.update(view[-56:])
-    require(len(ids) == stage["editableObjectCount"] and len(counts) == stage["nativeReferencesIncludingStock"]
+    actual_custom = {name for name in counts if name.startswith("riffy/berlinfull/models/")}
+    require(len(ids) == stage["editableObjectCount"] and actual_custom == expected_custom
+            and len(counts) == stage.get("nativeReferencesIncludingStock", len(counts))
             and checksum.hexdigest() == stage["editableWrpSha256"], "Exact editable WRP placement readback failed")
     return len(ids), len(counts)
 
 
-def screen_candidate_contacts(guards, records):
+def screen_candidate_contacts(guards, records, exact_body=None):
     footprints = STRtree([row[2] for row in guards])
     for i, (ident, role, mask, lower, upper) in enumerate(guards):
         for j in sorted(footprints.query(mask, predicate="intersects")):
             if j <= i:
                 continue
             other, other_role, other_mask, other_lower, other_upper = guards[j]
-            if (ident != other and (role == "body" or other_role == "body")
-                    and max(lower, other_lower) <= min(upper, other_upper)
-                    and mask.intersection(other_mask).area > .001):
-                records[ident]["candidateContacts"].append({"cityGmlId": other, "guard": role, "otherGuard": other_role})
-                records[other]["candidateContacts"].append({"cityGmlId": ident, "guard": other_role, "otherGuard": role})
+            if (ident == other or (role != "body" and other_role != "body")
+                    or max(lower, other_lower) > min(upper, other_upper)
+                    or mask.intersection(other_mask).area <= .001):
+                continue
+            if exact_body is not None:
+                exact = exact_body(ident, mask) if role == "body" else mask
+                other_exact = exact_body(other, other_mask) if other_role == "body" else other_mask
+                if exact.intersection(other_exact).area <= .001:
+                    continue
+            records[ident]["candidateContacts"].append({"cityGmlId": other, "guard": role, "otherGuard": other_role})
+            records[other]["candidateContacts"].append({"cityGmlId": ident, "guard": other_role, "otherGuard": role})
+
+
+def reviewed_body(source, envelope):
+    from verify_fischerhuettenweg_world import binary_lods
+
+    mlod, odol, pose, footprint, model, physics = source
+    require(physics["verification"] == "city_odol_exact_physics_v1" and physics["status"] == "verified"
+            and sha(mlod) == physics["mlodSha256"] == model["mlodSha256"]
+            and sha(odol) == physics["odolSha256"] == model["odolSha256"],
+            f"Exact native Physics source changed: {mlod.name}")
+    faces = binary_lods(mlod, pose)["geometry"]
+    lod, = (row for row in physics["physicsLods"] if row["resolution"] == "Geometry")
+    require(len(faces) == lod["faces"], f"Native Geometry face count changed: {mlod.name}")
+    projections = [Polygon([point[:2] for point in face]) for face in faces]
+    body = union_all([footprint, *(polygon for polygon in projections if polygon.area > 1e-8)])
+    require(body.is_valid and envelope.covers(body), f"Exact collision projects outside its native bounds: {mlod.name}")
+    return body
+
+
+def select_compatible(records):
+    neighbors = {ident: {contact["cityGmlId"] for contact in row["candidateContacts"]}
+                 for ident, row in records.items()}
+    selected = set()
+    for ident in sorted(records, key=lambda key: (len(neighbors[key]), records[key]["interiorMode"] != "ground_floor", key)):
+        if selected.isdisjoint(neighbors[ident]):
+            selected.add(ident)
+    for ident, row in records.items():
+        contacts = row["candidateContacts"]
+        row["candidateContacts"] = [contact for contact in contacts if contact["cityGmlId"] in selected]
+        row["unselectedCandidateContacts"] = [contact for contact in contacts if contact["cityGmlId"] not in selected]
+    return selected
 
 
 def screen(args):
@@ -190,7 +240,9 @@ def screen(args):
     stage = read(stage_file)
     wrp = args.stage / WORLD
     pins = compiler_inputs(args.stage)
-    require(pins[WORLD] == stage["editableWrpSha256"], "Editable WRP input and stage receipts differ")
+    listing = args.stage / MODEL_LIST
+    require(pins[WORLD] == stage["editableWrpSha256"] and sha(listing) == stage["worldModelsSha256"],
+            "Editable WRP input, model list and stage receipts differ")
     pinned = pinned_models(pins)
     atlas = read(args.extents)
     require(atlas["format"] == EXTENTS_FORMAT and atlas["globalModelBoundsComplete"] is True,
@@ -209,11 +261,27 @@ def screen(args):
 
     water = official_water(args.water_manifest) if args.water_manifest else None
     with NativeGround(wrp, FRAME) as ground, StreetIndex(args.streets) as street:
-        plan, tiles, guards, records = read_candidates(args, stage, ground, street, water)
+        plan, tiles, guards, records, native_sources = read_candidates(args, stage, ground, street, water)
         street_sha = street.receipt_sha256
     require(guards, "No signed candidates from inactive city shards")
-    scanned, models = screen_existing(wrp, stage, guards, records, native)
-    screen_candidate_contacts(guards, records)
+    scanned, models = screen_existing(wrp, stage, guards, records, native, set(model_paths(listing)))
+    placement_strategy = None
+    if args.review_pair_overlaps:
+        eligible = {ident: row for ident, row in records.items() if not (row["worldContacts"]
+                    or row["projectedTrafficContacts"] or row["projectedWaterContacts"])}
+        exact = {}
+
+        def exact_body(ident, broad):
+            if ident not in exact and ident in native_sources:
+                exact[ident] = reviewed_body(native_sources[ident], broad)
+            return exact.get(ident, broad)
+
+        screen_candidate_contacts([guard for guard in guards if guard[0] in eligible], records, exact_body)
+        compatible = select_compatible(eligible)
+        placement_strategy = {"mode": "refine_verified_native_collision_pairs", "exactBodyReadbacks": len(exact),
+                              "eligibleBeforePairScreen": len(eligible), "compatibleCandidates": len(compatible)}
+    else:
+        screen_candidate_contacts(guards, records)
     clear = defaultdict(list)
     for ident, row in records.items():
         if not (row["worldContacts"] or row["projectedTrafficContacts"] or row["candidateContacts"]
@@ -231,6 +299,8 @@ def screen(args):
         + ([] if water is not None else ["official water contacts"]),
         "placementApproved": False, "releaseApproval": False,
     }
+    if placement_strategy is not None:
+        proof["placementStrategy"] = placement_strategy
     with TemporaryDirectory(prefix="berlin-centre-screen-", dir=args.output.parent) as temp:
         result = Path(temp) / "proof.json"
         write_json(result, proof)
@@ -243,6 +313,8 @@ def main():
     for key in ("stage", "package", "plan", "shards", "geometry", "mlod", "streets", "extents", "output"):
         parser.add_argument("--" + key, type=lambda value: Path(value).resolve(), required=True)
     parser.add_argument("--water-manifest", type=Path)
+    parser.add_argument("--tile", action="append", help="Limit this screen to named source tiles")
+    parser.add_argument("--review-pair-overlaps", action="store_true", help="Refine eligible building pairs against verified native collision")
     try:
         screen(parser.parse_args())
     except (BuildError, KeyError, TypeError, ValueError, OSError) as exc:
