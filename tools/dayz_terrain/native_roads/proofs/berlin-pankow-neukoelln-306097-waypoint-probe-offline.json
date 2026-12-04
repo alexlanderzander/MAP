@@ -1,0 +1,48 @@
+{
+  "checkedEnforceDelimiters": true,
+  "compiledWrpSha256": "16c4914cb3bf0f8c587ecc02728b755224583f4049071894f8c64eb2fe050ebf",
+  "directionCases": [
+    "neukoelln_forward",
+    "neukoelln_reverse",
+    "pankow_forward",
+    "pankow_reverse"
+  ],
+  "expectedModelArchiveCount": 66,
+  "format": "riffy-berlin-306097-waypoint-vehicle-offline-readback-1",
+  "nativeDrivePassed": false,
+  "nativeEnforceCompiled": false,
+  "nativeGameRun": false,
+  "observedProbeFileHashes": {
+    "@RiffyDistrictVehicleProbe/addons/riffy_district_vehicle_probe.pbo": "3800698bee64f6a124d2d2acaf98450f6e4c80b2871006b5c5af918cb5bba116",
+    "mpmissions/berlinDistrictVehicleProbe.berlinfull/drive-controls.json": "b29ae486e9598e7ea5d3cb15cfe43dbc5951e78ec51ef28fa18791776b2d9509",
+    "mpmissions/berlinDistrictVehicleProbe.berlinfull/init.c": "012890778c7dbc9623ab2f701402ca94b59a3f42b2d2e05218544edbeb949d92"
+  },
+  "predecessorControllerReference": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/heerstrasse-305337-ignition-recovery.1oc84HsV/source/riffy_heerstrasse_input/scripts/4_world/RiffyHeerstrasseInput.c",
+    "sha256": "de439d590ecb80697232af82ab3287ee878b32a75d394b31bf7a131549e40b8f"
+  },
+  "predecessorFilesChanged": false,
+  "releaseApproval": false,
+  "scheduled": false,
+  "signedPackageProofSha256": "312c61bf5727d926182cac9bdadd957e386031dc128a69741d2871476af5ab80",
+  "signedTerrainArchiveSha256": "4134093a0db2d4bef63a5afb25800a7bf228eb993ce78d78853b34fbccad9b02",
+  "sourceFilesSha256": {
+    "BerlinDistrictVehicleMission.c": "eab56f4c3180b3abaccb05dda5f9167a804a4ba7410ebfa861c92c3c8ddbcb2e",
+    "RiffyDistrictVehicleInput.c": "4541ca723056ebe650587aab9f9900fce86a465ac9b4df145aa55aa860edb713",
+    "run_probe.py": "434b1c4a53ca82b4f0e9e7408bb2db54751b9e8d715ba0dcbcc2fda300e6c701",
+    "stage_probe.py": "ec1c824bb1844f9ffd1febc0c71b935b43d971e7b8eacf73ae4ba5a1376e07f8",
+    "test_offline.py": "85c0bb460c93246f86ccce2a3935b326a981466fcff63fb83e501f1c89790f6a",
+    "verify_probe.py": "e0f646faa2d5bda7b090bf122a9d66b7c6dba583cb73b797f562924e99d1ea8c"
+  },
+  "stage": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/staged-v2/stage-proof.json",
+    "sha256": "96bf5ba86acf4d7c7fb718eb76b9da8101130333d552870a09b0b59c6bb90aa3"
+  },
+  "syntheticTelemetryChecks": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/offline-checks.json",
+    "sha256": "925f872b7dd4f1abea9062bfa2e36e21161b28202da4ac768d3d4d1f463aba11"
+  },
+  "testedPythonSyntax": true,
+  "testedSyntheticPrivateMountMismatch": true,
+  "waypointBindingSha256": "d2ace777c61e13cf6b568d2747fc72e8a61c648f867dada333558c6cc1c3aa2d"
+}

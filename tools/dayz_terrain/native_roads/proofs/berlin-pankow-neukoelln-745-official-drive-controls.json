@@ -1,0 +1,352 @@
+{
+  "acceptedNewBuildings": 745,
+  "currentRuntimeCompiledWrpBindingPending": true,
+  "exactEditedWorldSha256": "f433cd58239b42791344498a7de6ac987eed89963a31de981531d160a46a1c50",
+  "format": "riffy-berlin-pankow-neukoelln-745-official-drive-controls-receipt-1",
+  "nativeVehicleRunPassed": false,
+  "nextRuntimeControls": [
+    "Bind new signed terrain PBO and compiled WRP with same selected source readback.",
+    "Run native stock vehicle through 18 m entry, the measured core and the 18 m exit.",
+    "Require wheel support, steering direction and progression from same-package telemetry."
+  ],
+  "officialRoadWaterReceiptSha256": "806c60779ca7dfab155b1f880d1a921a5a19bf5d097d371f195a98f39c99cedc",
+  "officialStreetIndexReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "previousSignedParentPackageProofSha256": "309a193045e6176504f5f65a8107876d3d8c8e7d3dd338e538bf9351a59fce76",
+  "retainedUnionIvyObjects": 15,
+  "roadCandidateEvidence": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/native-route-proof.json",
+    "sha256": "e756066570e6f9a4ed876b4bd6e81b7aed35c45a551897af633525ded5745003"
+  },
+  "selectedRoutes": [
+    {
+      "closestAppendedVerifiedIvy": {
+        "dayzPose": [
+          0.2638523280620575,
+          0.0,
+          0.6699119210243225,
+          0.6699119210243225,
+          4.408728404608808e-17,
+          -0.2638523280620575,
+          -4.102027369703132e-17,
+          0.7200000286102295,
+          1.6156296509761174e-17,
+          21714.41796875,
+          46.49331283569336,
+          22804.84375
+        ],
+        "distanceFromRibbonM": 5797.850267433525,
+        "model": "dz/plants_bliss/building/ivy_d.p3d",
+        "nativeP3dSha256": "327788ad264f491d36525db819cf98d92efae69e72aa2a4ddf2b6b4fde22262a",
+        "worldRecordSha256": "140ee328959fa24423fe432f021ecad943988275544b915de88a0e24746e1b15",
+        "wrpObjectId": 33862736
+      },
+      "district": "Neuk\u00f6lln",
+      "independentlyGuardedDryWidthM": 3.3,
+      "maxNativeLongitudinalSlope": 0.016793052121692333,
+      "maxSampledOfficialDgm1AxisSlope": 0.024748737341529263,
+      "maximumNativeVsOfficialDgm1SampleDifferenceM": 0.19524408603174948,
+      "minimumOfficialPavedCrossSectionWidthM": 9.34479057980516,
+      "nativeClearanceForAppendedBuildingBounds": [
+        {
+          "model": "riffy/berlinfull/models/city/lod2_394_5815/berlin_debe08yyf00000hk.p3d",
+          "projectionClearanceM": 5.530060223417586,
+          "wrpObjectId": 33862553
+        },
+        {
+          "model": "riffy/berlinfull/models/city/lod2_394_5815/berlin_debe08yyf00004fj.p3d",
+          "projectionClearanceM": 5.672790550292268,
+          "wrpObjectId": 33862610
+        },
+        {
+          "model": "riffy/berlinfull/models/city/lod2_394_5815/berlin_debe08yyf00005qv.p3d",
+          "projectionClearanceM": 6.468101320665234,
+          "wrpObjectId": 33862625
+        }
+      ],
+      "nearAcceptedDoorCount": 9,
+      "nearAcceptedDoors": [
+        [
+          33862545,
+          "DEBE08AL3qc0000q",
+          [
+            26300.681840625017,
+            35.983600244140625,
+            19086.317859374918
+          ]
+        ],
+        [
+          33862544,
+          "DEBE08AL3qc0000Z",
+          [
+            26307.398481249977,
+            35.946701678466795,
+            19096.859274999704
+          ]
+        ],
+        [
+          33862546,
+          "DEBE08AL3qi00003",
+          [
+            26333.22571250003,
+            35.685999450683596,
+            19076.766237500124
+          ]
+        ],
+        [
+          33862553,
+          "DEBE08YYF00000hk",
+          [
+            26284.231703125028,
+            36.04900082397461,
+            19103.5595937497
+          ]
+        ],
+        [
+          33862596,
+          "DEBE08YYF00003ip",
+          [
+            26274.131878125016,
+            36.16900115966797,
+            19148.804181249627
+          ]
+        ],
+        [
+          33862610,
+          "DEBE08YYF00004fj",
+          [
+            26311.204034374976,
+            35.95140155639648,
+            19075.458312499522
+          ]
+        ],
+        [
+          33862625,
+          "DEBE08YYF00005QV",
+          [
+            26233.81033437503,
+            35.934201892089845,
+            19092.720703124814
+          ]
+        ],
+        [
+          33862651,
+          "DEBE08YYF00006ub",
+          [
+            26287.85149374997,
+            36.157000122070315,
+            19048.08972812481
+          ]
+        ],
+        [
+          33862686,
+          "DEBE08YYF00009iz",
+          [
+            26331.950787499994,
+            35.76600128173828,
+            19066.692868750262
+          ]
+        ]
+      ],
+      "nearestVerifiedInheritedStreetModel": {
+        "dayzPose": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          21552.0,
+          33.83700180053711,
+          22320.0
+        ],
+        "distanceFromRibbonM": 5640.022635761668,
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0232_0224.p3d",
+        "nativeP3dSha256": "9826aea3d095bf62e4ebd0af287d9c3a27e17014449dd11f62bd7b2bc67c5a7d",
+        "worldRecordSha256": "b5353c375434d2ce3f5fb9a5302a25aadd5ee8f823c59c34d86c1b28342034f0",
+        "wrpObjectId": 33843475
+      },
+      "officialAxes": [
+        "c_strassenabschnitte.69785",
+        "c_strassenabschnitte.83274"
+      ],
+      "officialCarriageways": [
+        "cm_fahrbahn.28450",
+        "cm_fahrbahn.28456",
+        "cm_fahrbahn.55709"
+      ],
+      "officialCentrelineUtm": {
+        "coordinates": [
+          [
+            394221.84847615287,
+            5815154.406528905
+          ],
+          [
+            394279.14639538,
+            5815098.48889835
+          ],
+          [
+            394337.7127831408,
+            5815036.9702955205
+          ]
+        ],
+        "type": "LineString"
+      },
+      "proposedVehicleCoreStartEndDayzXYZ": [
+        [
+          26234.73061572289,
+          35.72088698768654,
+          19141.83471598476
+        ],
+        [
+          26325.30151922122,
+          35.773665546800075,
+          19050.007186558098
+        ]
+      ],
+      "roadApproachAndExitEachEndM": 18.0,
+      "roadLengthM": 165.00000000008055,
+      "roadwayOverlayOnRoute": false,
+      "street": "Richardstra\u00dfe",
+      "testCoreLengthM": 129.00000000008055,
+      "worstExactNativeTriangleGradient": 0.03538393108797772
+    },
+    {
+      "closestAppendedVerifiedIvy": {
+        "dayzPose": [
+          0.25652310252189636,
+          0.0,
+          0.651303231716156,
+          0.651303231716156,
+          4.2862636531758425e-17,
+          -0.25652310252189636,
+          -3.988081916834972e-17,
+          0.699999988079071,
+          1.570750966842053e-17,
+          21719.654296875,
+          41.68732452392578,
+          22818.1953125
+        ],
+        "distanceFromRibbonM": 3662.579350571951,
+        "model": "dz/plants_bliss/building/ivy_b.p3d",
+        "nativeP3dSha256": "4740fe1b9404d81a37da8344a115a4c87b2d0328d257400babc1d0f56b93ff3d",
+        "worldRecordSha256": "66073a77fa69bcd7f6b49d87cc75ffc938adbdeef17698fb33c69900364aa26d",
+        "wrpObjectId": 33862744
+      },
+      "district": "Pankow",
+      "independentlyGuardedDryWidthM": 3.3,
+      "maxNativeLongitudinalSlope": 0.026836223700082325,
+      "maxSampledOfficialDgm1AxisSlope": 0.017888543819997934,
+      "maximumNativeVsOfficialDgm1SampleDifferenceM": 0.28651570528122505,
+      "minimumOfficialPavedCrossSectionWidthM": 5.580296165699285,
+      "nativeClearanceForAppendedBuildingBounds": [],
+      "nearAcceptedDoorCount": 4,
+      "nearAcceptedDoors": [
+        [
+          33862004,
+          "DEBE03YY600001FW",
+          [
+            24122.638421875017,
+            50.63300186157227,
+            25557.85336874947
+          ]
+        ],
+        [
+          33862012,
+          "DEBE03YY600002oQ",
+          [
+            24145.491940624994,
+            50.683001098632815,
+            25544.439974999892
+          ]
+        ],
+        [
+          33862014,
+          "DEBE03YY600003D2",
+          [
+            24132.359565625007,
+            50.55109923706055,
+            25561.457190624624
+          ]
+        ],
+        [
+          33862040,
+          "DEBE03YY60000BJX",
+          [
+            24204.112406249973,
+            50.449400518798825,
+            25568.27021874953
+          ]
+        ]
+      ],
+      "nearestVerifiedInheritedStreetModel": {
+        "dayzPose": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          21552.0,
+          34.62200164794922,
+          22800.0
+        ],
+        "distanceFromRibbonM": 3787.066180160161,
+        "model": "riffy/berlinfull/models/streets/berlin_road_carriageway_0237_0224.p3d",
+        "nativeP3dSha256": "07263f8d4cf02a28893cc1affeecb0d5b6c249827393adeafbcf11418c0357d5",
+        "worldRecordSha256": "db8a0b45363ebe4b32fd0eeffb273dc486ba3a5cea3cc356f7edc95ae289dfa6",
+        "wrpObjectId": 33843506
+      },
+      "officialAxes": [
+        "c_strassenabschnitte.61493",
+        "c_strassenabschnitte.61495"
+      ],
+      "officialCarriageways": [
+        "cm_fahrbahn.7713",
+        "cm_fahrbahn.19145"
+      ],
+      "officialCentrelineUtm": {
+        "coordinates": [
+          [
+            392074.155783019,
+            5821627.206053989
+          ],
+          [
+            392133.64126716,
+            5821586.66700854
+          ],
+          [
+            392210.3001359858,
+            5821533.987952254
+          ]
+        ],
+        "type": "LineString"
+      },
+      "proposedVehicleCoreStartEndDayzXYZ": [
+        [
+          24089.030113965564,
+          50.95800110094672,
+          25617.069275463
+        ],
+        [
+          24195.465221039718,
+          50.006954177165895,
+          25544.18232808262
+        ]
+      ],
+      "roadApproachAndExitEachEndM": 18.0,
+      "roadLengthM": 165.00000000034493,
+      "roadwayOverlayOnRoute": false,
+      "street": "Schwedter Stra\u00dfe",
+      "testCoreLengthM": 129.00000000034493,
+      "worstExactNativeTriangleGradient": 0.041854966921388854
+    }
+  ],
+  "worldChanged": false,
+  "worldObjectsRead": 306097
+}

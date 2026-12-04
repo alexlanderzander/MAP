@@ -1,0 +1,115 @@
+{
+  "caseControls": [
+    {
+      "district": "Neuk\u00f6lln",
+      "stationControls": [
+        {
+          "expectedTerrainDayzXYZ": [
+            26221.848476152867,
+            35.62205308539568,
+            19154.406528905034
+          ],
+          "role": "road_ingress",
+          "stationM": 0.0
+        },
+        {
+          "expectedTerrainDayzXYZ": [
+            26234.730615722874,
+            35.72088698768877,
+            19141.8347159849
+          ],
+          "role": "measured_core_start",
+          "stationM": 18.0
+        },
+        {
+          "expectedTerrainDayzXYZ": [
+            26325.301519221186,
+            35.77366554680181,
+            19050.007186557857
+          ],
+          "role": "measured_core_exit",
+          "stationM": 147.0
+        },
+        {
+          "expectedTerrainDayzXYZ": [
+            26337.712783140774,
+            35.75350551988891,
+            19036.970295520558
+          ],
+          "role": "road_egress",
+          "stationM": 165.0
+        }
+      ],
+      "street": "Richardstra\u00dfe",
+      "support": "native_terrain",
+      "vehicle": "Hatchback_02",
+      "waypointsEachDirection": 65
+    },
+    {
+      "district": "Pankow",
+      "stationControls": [
+        {
+          "expectedTerrainDayzXYZ": [
+            24074.15578301903,
+            51.08804655900686,
+            25627.206053989008
+          ],
+          "role": "road_ingress",
+          "stationM": 0.0
+        },
+        {
+          "expectedTerrainDayzXYZ": [
+            24089.030113965582,
+            50.95800110093568,
+            25617.06927546265
+          ],
+          "role": "measured_core_start",
+          "stationM": 18.0
+        },
+        {
+          "expectedTerrainDayzXYZ": [
+            24195.46522103942,
+            50.00695417717143,
+            25544.182328082978
+          ],
+          "role": "measured_core_exit",
+          "stationM": 147.0
+        },
+        {
+          "expectedTerrainDayzXYZ": [
+            24210.30013598549,
+            49.918277363109304,
+            25533.987952253978
+          ],
+          "role": "road_egress",
+          "stationM": 165.0
+        }
+      ],
+      "street": "Schwedter Stra\u00dfe",
+      "support": "native_terrain",
+      "vehicle": "Hatchback_02",
+      "waypointsEachDirection": 68
+    }
+  ],
+  "compiledWrpSha256": "16c4914cb3bf0f8c587ecc02728b755224583f4049071894f8c64eb2fe050ebf",
+  "format": "riffy-berlin-306097-district-drive-binding-receipt-1",
+  "missingPackageGuardTested": true,
+  "mutatedArchiveAndWorldMemberGuardTested": true,
+  "nativeDrivePassed": false,
+  "nativeGameRun": false,
+  "nonTerrainArchivesExpected": 66,
+  "plan": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/bound-drive-controls/drive-controls.json",
+    "sha256": "d2ace777c61e13cf6b568d2747fc72e8a61c648f867dada333558c6cc1c3aa2d"
+  },
+  "requiresWaypointAwareObserver": true,
+  "signedPackageProofSha256": "312c61bf5727d926182cac9bdadd957e386031dc128a69741d2871476af5ab80",
+  "signedTerrainArchiveSha256": "4134093a0db2d4bef63a5afb25800a7bf228eb993ce78d78853b34fbccad9b02",
+  "sourceControlsSha256": "e29f8e9388dda1dbc427487c9b16ab0dcbeea29201357ed125161e06f020cdd5",
+  "sourceRoadEvidenceSha256": "e756066570e6f9a4ed876b4bd6e81b7aed35c45a551897af633525ded5745003",
+  "stageHelper": {
+    "pathRelativeToBerlinNative": "MAP/tools/dayz_terrain/native_roads/bind_district_vehicle_controls.py",
+    "sha256": "44b0e86e7fa8adb0b6423f4d74fe79cf046051cb546c6a8903cfb369c09b7a9f"
+  },
+  "terrainArchiveSignatureVerified": true
+}
