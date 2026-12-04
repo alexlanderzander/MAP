@@ -274,7 +274,15 @@
     "additionalIvyPlacements": 15,
     "totalEditablePlacements": 306097,
     "distinctNativeModelReferences": 18038,
-    "nativeTerrainAndWindowsVerified": false
+    "nativeTerrainVerified": true,
+    "nativeTerrainWindowsCompilerExit": 0,
+    "nativeTerrainArchiveSha256": "4134093a0db2d4bef63a5afb25800a7bf228eb993ce78d78853b34fbccad9b02",
+    "nativeWrpSha256": "16c4914cb3bf0f8c587ecc02728b755224583f4049071894f8c64eb2fe050ebf",
+    "privateSignedPackageProofSha256": "312c61bf5727d926182cac9bdadd957e386031dc128a69741d2871476af5ab80",
+    "nativeElevationsCompared": 16777216,
+    "nativeMaterialCellsCompared": 1048576,
+    "privateSignedArchivesVerified": 67,
+    "windowsClientVerified": false
   },
   "overgrowthPilot": {
     "location": "Haus Huth",
