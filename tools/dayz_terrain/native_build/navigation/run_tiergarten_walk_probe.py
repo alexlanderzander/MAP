@@ -5,10 +5,11 @@ import argparse
 import math
 from pathlib import Path
 import re
+import signal
 import sys
 
 from prepare_brandenburg_gate_probe import (
-    HERE, digest, parent_runtime_state, read_json, require, require_new, suspend_geometry, vector, write_json,
+    HERE, digest, parent_runtime_state, read_json, require, require_new, suspend_geometry, terminate_probe, vector, write_json,
 )
 
 
@@ -27,6 +28,7 @@ def plan_for_runtime(args, package):
     collision_file = root / "stock-collision-proof.json"
     terrain, collision, gate = map(read_json, (terrain_file, collision_file, args.gate))
     require(route["format"] == "berlin-gate-tiergarten-native-traversal-plan-1"
+            and package["releaseApproval"] is False
             and route["world"] == "berlinfull" and route["nativeGameRun"] is False
             and route["screenedNativeTerrain"] is True and route["routeHalfWidthM"] == .9
             and package["editableWrpSha256"] == route["editableWrpSha256"]
@@ -189,6 +191,7 @@ def main():
         parser.add_argument("--"+name, type=lambda value: Path(value).resolve(), required=True)
     parser.add_argument("--timeout", type=int, default=1900)
     parser.add_argument("--geometry-unit")
+    signal.signal(signal.SIGTERM, terminate_probe)
     raise SystemExit(run(parser.parse_args()))
 
 

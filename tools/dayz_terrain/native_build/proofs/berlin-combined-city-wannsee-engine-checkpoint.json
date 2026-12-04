@@ -118,7 +118,22 @@
     "mergedEditableSuccessorProofSha256": "9aa9df3b5d952eed2e30fb218b231f2842f24641f4cd98578206b2570cecfa49",
     "mergedEditableSuccessorObjectCount": 303438,
     "successorNativeCompilerStageSha256": "216db059986e1c7331590b57291020fb5fc20e70bff93068ef7ce108105f731f",
+    "signedSuccessorPackageProofSha256": "e225b7760133b72cc9e3edd3757c3e59fbce90bf16c5ffb9f039866e55254fd3",
+    "signedSuccessorCompiledWrpSha256": "b213285ca934261bd1a2d0a09d6009d178aacd466adbaea43181fb42705096b1",
+    "signedSuccessorArchiveCount": 59,
+    "signedSuccessorCustomModelCount": 15565,
+    "nativeWrpPlacementReadbackVerified": true,
+    "lootSourceProofSha256": "ec833acbce7f7a5d67057946be679ffd504009c93b1e77485aed5afdb481a59e",
+    "sourceCheckedEasternFloorPoints": 8849,
+    "nativeEasternFloorPointsVerified": false,
     "placementsInCombinedWorldVerified": false
+  },
+  "tiergartenRoute": {
+    "editableTerrainAndModelProofSha256": "0f76653711a64837ae008106f09d1c6b7301f00c77e933ce912ee54a27f2689b",
+    "stockCollisionProofSha256": "c0b556ff1183a233a7634888864c0208c2bd1352c96fe45a89b68f4096a96abc",
+    "nativeTraversalPlanSha256": "a2bf881778c33adcec1f632cfd1be6a3257c054766c9ae69cb64b6bd6c7bf86d",
+    "routeLengthM": 813.32193,
+    "nativeTraversalVerified": false
   },
   "overgrowthPilot": {
     "location": "Haus Huth",
