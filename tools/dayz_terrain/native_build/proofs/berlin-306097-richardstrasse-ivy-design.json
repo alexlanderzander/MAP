@@ -1,0 +1,369 @@
+{
+  "format": "berlin-richardstrasse-courtyard-ivy-design-1",
+  "importedIntoWrp": false,
+  "needsInheritedPropAndExactWindowClearance": true,
+  "parentEditableWrpSha256": "f433cd58239b42791344498a7de6ac987eed89963a31de981531d160a46a1c50",
+  "releaseApproval": false,
+  "sourceWallProofSha256": "b4be268ace0933330d4dc76aad35e8afc4457672a3c45a5b28abb99a4038a006",
+  "stockModelProofSha256": "dcd354d2b4f918d42e9a68107dc5a29ce4e2c91a7fc9613ddd08a5f186d0dff8",
+  "visualCheckInDayZ": false,
+  "walls": {
+    "DEBE08AL3qc0000Z": {
+      "backedWallAreaM2": 98.35087582452903,
+      "coveredPanelAreaM2": 54.53520985297113,
+      "groupsWithPlants": 4,
+      "plants": [
+        {
+          "id": "richardstrasse_debe08al3qc0000z_01_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26316.436903563095,
+            38.72398565589011,
+            19114.427485735156
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.9242455766182402
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_01_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26315.44570638641,
+            38.34470090589011,
+            19113.00616552774
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 1.110796595463789
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_01_07",
+          "model": "dz/plants_bliss/building/ivy_c.p3d",
+          "anchorDayzXYZ": [
+            26317.79604144831,
+            38.72470090589011,
+            19115.812874942087
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.6,
+          "minimumGroundClearanceM": 2.9323782927560913
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_02_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26312.34754356311,
+            38.44398565589011,
+            19110.48644573521
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.6119816606821047
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_02_03",
+          "model": "dz/plants_bliss/building/ivy_b.p3d",
+          "anchorDayzXYZ": [
+            26311.791358225106,
+            39.75650370329011,
+            19109.853063258342
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.62,
+          "minimumGroundClearanceM": 3.6038291392960673
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_02_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26311.35634638637,
+            38.064700905890106,
+            19109.06512552779
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 0.7965817194895024
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_02_07",
+          "model": "dz/plants_bliss/building/ivy_c.p3d",
+          "anchorDayzXYZ": [
+            26313.706681448326,
+            38.44470090589011,
+            19111.87183494121
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.6,
+          "minimumGroundClearanceM": 2.628548441473143
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_03_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26306.895063563075,
+            38.58398565589011,
+            19105.23172573559
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.550203294398905
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_03_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26305.90386638639,
+            38.20470090589011,
+            19103.81040552724
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 0.7314154841781075
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_03_07",
+          "model": "dz/plants_bliss/building/ivy_c.p3d",
+          "anchorDayzXYZ": [
+            26308.254201448348,
+            38.58470090589011,
+            19106.61711494159
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.6,
+          "minimumGroundClearanceM": 2.6352930264405003
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_04_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26303.9984335631,
+            38.72398565589011,
+            19102.44015573524
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.6741579293162729
+        },
+        {
+          "id": "richardstrasse_debe08al3qc0000z_04_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26303.007236386416,
+            38.34470090589011,
+            19101.018835527822
+          ],
+          "yaw": 136.0581221212087,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 0.8720582524914491
+        }
+      ],
+      "sourceWall": {
+        "cityGmlId": "DEBE08AL3qc0000Z",
+        "signedArchive": "berlin_city_lod2_394_5815.pbo",
+        "signedOdolSha256": "e80c98e6303d77376984c56a13fa1853690b63d0eb946b69f0b8145f7faafb5e",
+        "signedWrpObjectId": 33862544,
+        "wallEndpointsUtmEpsg25833": [
+          [
+            394319.402,
+            5815116.807
+          ],
+          [
+            394302.363,
+            5815100.386
+          ]
+        ],
+        "wallLengthM": 23.663828134995132,
+        "distanceRearWallFromOwnProtectedEntryM": 4.358660521199739
+      }
+    },
+    "DEBE08YYF00003qx": {
+      "backedWallAreaM2": 68.65064227825131,
+      "coveredPanelAreaM2": 42.19088741821108,
+      "groupsWithPlants": 3,
+      "plants": [
+        {
+          "id": "richardstrasse_debe08yyf00003qx_01_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26294.794841519673,
+            38.856984543814285,
+            19122.49212529417
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.6801519781570562
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_01_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26295.783712511125,
+            38.47769979381428,
+            19123.91506490577
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 0.8565429191506126
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_01_07",
+          "model": "dz/plants_bliss/building/ivy_c.p3d",
+          "anchorDayzXYZ": [
+            26293.437971539446,
+            38.857699793814284,
+            19121.104514793493
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.6,
+          "minimumGroundClearanceM": 2.7443591824863915
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_02_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26298.53995151969,
+            38.576984543814284,
+            19126.11323529482
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.4246605395389267
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_02_03",
+          "model": "dz/plants_bliss/building/ivy_b.p3d",
+          "anchorDayzXYZ": [
+            26299.095100087347,
+            39.88950259121428,
+            19126.747526678257
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.62,
+          "minimumGroundClearanceM": 3.4594374564873434
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_02_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26299.528822511085,
+            38.19769979381428,
+            19127.536174905486
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 0.674556582916459
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_02_07",
+          "model": "dz/plants_bliss/building/ivy_c.p3d",
+          "anchorDayzXYZ": [
+            26297.183081539406,
+            38.57769979381428,
+            19124.72562479414
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.6,
+          "minimumGroundClearanceM": 2.41110099317315
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_03_01",
+          "model": "dz/plants_bliss/building/ivy_d.p3d",
+          "anchorDayzXYZ": [
+            26302.405871519702,
+            38.716984543814284,
+            19129.851155294105
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.75,
+          "minimumGroundClearanceM": 0.6939640724529781
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_03_04",
+          "model": "dz/plants_bliss/building/ivy_dry_b.p3d",
+          "anchorDayzXYZ": [
+            26303.394742511096,
+            38.33769979381428,
+            19131.274094905704
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 0,
+          "scale": 0.64,
+          "minimumGroundClearanceM": 0.9561089075197486
+        },
+        {
+          "id": "richardstrasse_debe08yyf00003qx_03_07",
+          "model": "dz/plants_bliss/building/ivy_c.p3d",
+          "anchorDayzXYZ": [
+            26301.049001539417,
+            38.71769979381428,
+            19128.463544793427
+          ],
+          "yaw": -44.03559686081297,
+          "pitch": 90,
+          "scale": 0.6,
+          "minimumGroundClearanceM": 2.67289948160267
+        }
+      ],
+      "sourceWall": {
+        "cityGmlId": "DEBE08YYF00003qx",
+        "signedArchive": "berlin_city_lod2_394_5815.pbo",
+        "signedOdolSha256": "a3ac9e7fe7d02a060c35cf669183461cd2f0b67c721d30aada585d6fea824209",
+        "signedWrpObjectId": 33862598,
+        "wallEndpointsUtmEpsg25833": [
+          [
+            394292.381,
+            5815120.637
+          ],
+          [
+            394304.462,
+            5815132.318
+          ]
+        ],
+        "wallLengthM": 16.804651796362872,
+        "distanceRearWallFromOwnProtectedEntryM": 3.0395460329727317
+      }
+    }
+  },
+  "draftGeometrySha256": "7f4ea91e6a472c38a86860399d44ea070f060723208eba8713e915098593e32b",
+  "draftGeneratorSha256": "10b57773f8817bc9765e2bda98283c0865758e4d7a7c227412c1e79a2f7fadf1",
+  "workspaceBatchSubdirectory": "pankow-neukoelln-rear-wall-source-audit.bByy6PRd",
+  "surveyedRearWallCandidatesFromStreetWindow": 23,
+  "courtyardDesignLink": {
+    "linkLengthM": 19.330288488886687,
+    "noSelectedBuildingOrOfficialTrafficPolygonCrossed": true,
+    "unofficialDesignConnectionUtm": {
+      "coordinates": [
+        [
+          394310.01508962654,
+          5815109.496555134
+        ],
+        [
+          394299.29038143693,
+          5815125.578864897
+        ]
+      ],
+      "type": "LineString"
+    }
+  }
+}

@@ -50,9 +50,11 @@ Der erste vollständige Lauf prüfte 25.089 native Quellen, 6.608 Gebäude aus b
 
 `extend_huth_ivy.py` ergänzt neun Wandranken aus sechs Formen und bindet sie an die vorhandenen beiden Wachstumskerne. Ein separater, vermessener Wandabschnitt im Osten erhält sechs weitere Ranken. Der signierte private Kartenstand mit 306.097 Objekten übernimmt damit 23 Ranken am Haus Huth und sechs an der Ostfassade. Die Rücklesung aus der zugehörigen editierbaren WRP prüft Modellpfade, Orientierungen und Koordinaten. Dachformen brauchen eine vermessene Dachkante. Die visuelle Spielprüfung steht aus. [Prüfbeleg](proofs/berlin-306097-overgrowth-placement-inventory.json)
 
-Am Bremer Weg umfasst die Erweiterung 192 Platzierungen in sieben Formen. 11 Bäume stehen an amtlich erfassten Standorten, 181 Sträucher bilden stellenweise dichte Gruppen. Der geprüfte Wegkorridor bleibt frei. Weitere 15 Sträucher stehen an zwei Tiergartenrändern. Die Bestandsprüfung erfasst gezielte Ergänzungen an diesen Standorten. Bereits vorhandene Vegetation zählt sie separat vom Entwurf.
+Am Bremer Weg umfasst die Erweiterung 192 Platzierungen in sieben Formen. 11 Bäume stehen an amtlich erfassten Standorten, 181 Sträucher bilden stellenweise dichte Gruppen. Der geprüfte Wegkorridor bleibt frei. Weitere 15 Sträucher stehen an zwei Tiergartenrändern. Die Bestandsprüfung zählt die gezielten Ergänzungen an diesen Standorten.
 
 Die Dichte richtet sich nach dem Ort. An Gebäuden konzentriert sich der Bewuchs auf Fassadenpartien und Gebäudeecken. In Höfen und an Parkrändern können Sträucher und Jungbäume dichter zusammenwachsen. An Hauptstraßen begrenzen die amtlich erfassten Fahrbahnen, Radwege und Fußwege die Platzierung. Bestehende Berliner Gebäude, Bäume und Verkehrsflächen liefern dafür die Ausgangsgeometrie.
+
+Für einen zusammenhängenden Hof an der Richardstraße sind an den signierten Gebäuden sieben Gruppen mit 22 Ranken entworfen. Die Hüllen liegen auf den modellierten Wandflächen und halten mindestens 42 cm Abstand zum abgetasteten Gelände unter der Pflanze. Vor dem Import folgen die Prüfung gegen vorhandene Objekte und die Absicherung der echten Fensterpositionen. [Entwurf und Positionen](proofs/berlin-306097-richardstrasse-ivy-design.json)
 
 Hashima dient als gestalterische Referenz für verwilderte Gebäude und Wege. Der Workshop-Eintrag nennt für die eigenen umtexturierten Assets ein Weiterpackverbot. [Hashima Islands Assets](https://steamcommunity.com/sharedfiles/filedetails/?id=3001202420)
 
