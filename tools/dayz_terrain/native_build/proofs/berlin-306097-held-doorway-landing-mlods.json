@@ -1,0 +1,93 @@
+{
+  "combinedPlacementProofSha256": "2e6a86b5a66b730062a066b8a5f785c092e7eb9109bb869e5d5755fe0e47b658",
+  "editableWrpSha256": "f433cd58239b42791344498a7de6ac987eed89963a31de981531d160a46a1c50",
+  "exporterSha256": "1c9f72499f1f4df52890d1b1b6bbc3c83026e1223183b9fb43ae93a4bb0c8789",
+  "format": "berlin-held-doorway-landing-mlods-1",
+  "landingDesignProofSha256": "90130650a3a91619eefc513962ef799479ee3b4673408368f7ca54b41f5beac5",
+  "models": {
+    "DEBE08YYF00005PH": {
+      "closedCollisionComponents": 2,
+      "dayzXYZ": [
+        26527.998822077352,
+        34.922000000000004,
+        19348.6841732366
+      ],
+      "geometrySourceSha256": "c6d063d2067130f983981c95dd2b5b2236a5731b8065a3bd412c9a2425f25666",
+      "model": "berlin_entrance_landing_debe08yyf00005ph/models/berlin_entrance_landing_debe08yyf00005ph.p3d",
+      "modelSha256": "265a957ef3ddceeb3619d6f9526e6f2a98f48b383884fc50d99138b80524d38a",
+      "nativeMeshReadbackSha256": "af7829a1165ddd1cb8e267f875738b02cb354315663b26149b412f4f3419b075",
+      "roadwaySourceFaces": 2,
+      "scopeClearance": {
+        "clearForNativeLandingModelTest": false,
+        "insideOriginalScreenedApproach": true,
+        "officialTrafficFootprintOverlapsM2": {
+          "sidewalk:cl_gehweg.403303": 1.7145142896225751,
+          "sidewalk:cl_gehweg.673573": 0.3849857109042325
+        },
+        "officialWaterContactsInLargerApproach": []
+      }
+    },
+    "DEBE08YYF00009rq": {
+      "closedCollisionComponents": 2,
+      "dayzXYZ": [
+        26434.732126771996,
+        35.612,
+        19036.236635063775
+      ],
+      "geometrySourceSha256": "579cca4135c80e648d65439a0c1b9453adb4f4b288e5346a4b06e839f3537f54",
+      "model": "berlin_entrance_landing_debe08yyf00009rq/models/berlin_entrance_landing_debe08yyf00009rq.p3d",
+      "modelSha256": "82db6ed3e662bf91e132b7b0832faf85e9a9a17d068cb8781438172ce959d26a",
+      "nativeMeshReadbackSha256": "a096234a0eb7c6bfe262d7137077d887a69a1f9d96ea9666bac4aab06d6bd603",
+      "roadwaySourceFaces": 2,
+      "scopeClearance": {
+        "clearForNativeLandingModelTest": true,
+        "insideOriginalScreenedApproach": true,
+        "officialTrafficFootprintOverlapsM2": {},
+        "officialWaterContactsInLargerApproach": []
+      }
+    },
+    "DEBE08YYF0000CBQ": {
+      "closedCollisionComponents": 2,
+      "dayzXYZ": [
+        25376.44846622122,
+        40.359,
+        19863.127093800344
+      ],
+      "geometrySourceSha256": "d751fc3a14fb194019e327bdfae995bde8897b7187425d5fc7bb54c4af2677e5",
+      "model": "berlin_entrance_landing_debe08yyf0000cbq/models/berlin_entrance_landing_debe08yyf0000cbq.p3d",
+      "modelSha256": "b5ea36e0da1de2660d438c3c6cdfe2327797036df7331317d19e5a297a6b3809",
+      "nativeMeshReadbackSha256": "826174b84ac21f7c963b8dcd44e1501121dc3ce8728c44f11cc522c4dfa65de2",
+      "roadwaySourceFaces": 2,
+      "scopeClearance": {
+        "clearForNativeLandingModelTest": true,
+        "insideOriginalScreenedApproach": true,
+        "officialTrafficFootprintOverlapsM2": {},
+        "officialWaterContactsInLargerApproach": []
+      }
+    },
+    "DEBE08YYF0000CqZ": {
+      "closedCollisionComponents": 2,
+      "dayzXYZ": [
+        26468.352373419853,
+        35.478,
+        19314.360695687123
+      ],
+      "geometrySourceSha256": "805c636034e1028e503ffa3cd1ea509ad44258d85524f92e4392d630db601194",
+      "model": "berlin_entrance_landing_debe08yyf0000cqz/models/berlin_entrance_landing_debe08yyf0000cqz.p3d",
+      "modelSha256": "24454e6169d59ba147094086888eff2b7d04616d19c9507e76a5b0164bd78cdd",
+      "nativeMeshReadbackSha256": "02d243e9a61c259f27b422f0246d5686026f245b8b78f5d5973b2406ae330c88",
+      "roadwaySourceFaces": 2,
+      "scopeClearance": {
+        "clearForNativeLandingModelTest": true,
+        "insideOriginalScreenedApproach": true,
+        "officialTrafficFootprintOverlapsM2": {},
+        "officialWaterContactsInLargerApproach": []
+      }
+    }
+  },
+  "nativeRoadwayAndEntranceTraversalPending": true,
+  "officialSourceScreenSha256": "5e643edcc3bb6df3da9d3a7d457a334a6b578fa832f2436fb2e4f4ec3a9c1e9a",
+  "releaseApproval": false,
+  "solidTopBelowRoadwayM": 0.004,
+  "worldPlacementWritten": false
+}
