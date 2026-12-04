@@ -51,5 +51,19 @@
     "queuedInputBatches": 6,
     "nativeCompilation": "pending"
   },
+  "surveyedSiteScreen": {
+    "nativeModelExtentAtlasSha256": "3801d2ebe1315a158026cda27f6c746f6de97590744faa5b12f457a07ec348e3",
+    "screenSha256": "5e643edcc3bb6df3da9d3a7d457a334a6b578fa832f2436fb2e4f4ec3a9c1e9a",
+    "priorityReviewSha256": "0bd29df4daaa0141046576f36a093fdefd078e4f39326b030f5077d5bb77ae8a",
+    "existingWorldPlacementsChecked": 305337,
+    "nativeModelPathsChecked": 17287,
+    "byteIdenticalModelBoundsReused": 16103,
+    "newlyReadNativeModelBounds": 1184,
+    "surveyedSitesChecked": 5403,
+    "candidatesForDetailedNativeReview": 882,
+    "candidateSitesByDistrict": {"Pankow": 277, "Neukölln": 605},
+    "otherwiseEligibleSitesWithConservativeNativeEnvelopeContact": 766,
+    "placementApproved": false
+  },
   "placementAndGameplayValidation": "pending"
 }
