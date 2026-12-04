@@ -303,6 +303,19 @@
       "combinedSurveyedFloorSlots": 26066,
       "mergedCeNativeStartupVerified": false
     },
+    "nativeSparseNavigationPilot": {
+      "waveEvidenceSha256": "61023ccf47cc2d9c54b35f7744bc2496db2072a1868632b5dda25b7753436294",
+      "epochAReadbackSha256": "f3522a97747484ed19fa95285459365cb6167d5ab39b649a876c4f483c93ce41",
+      "epochBReadbackSha256": "277d4e2972f1cd5954d9b79133b3d4f9b1003e4ae127a06707e741300caf2dd2",
+      "nativeHeaderPrecheckSha256": "8dd39f08a9ad15ea60d5c46462591b168e36aa5203c4fe1d6819d4005aef7188",
+      "navigationDiagnosticTerrainArchiveSha256": "a3aaf23ef34275ddb5804da611292cb635c6f91cdfbcf52d924b3db117040e82",
+      "capturedTiles": 4,
+      "waveBandM": [0.5, 1.0],
+      "rawSeaSamplesM": [0.8731818199157715, 0.8152104020118713],
+      "authenticRawEpochsVerified": true,
+      "combinedMeshReplayVerified": false,
+      "nativeAiTraversalVerified": false
+    },
     "windowsClientVerified": false
   },
   "overgrowthPilot": {
