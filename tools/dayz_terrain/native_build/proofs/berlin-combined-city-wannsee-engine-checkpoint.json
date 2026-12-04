@@ -152,7 +152,15 @@
     "easternOnlyCeExportSha256": "894f25c74aed87afaf31f56957556688279ac8ef8d1bf42029d7c4b52f930e4c",
     "eastAndInheritedCeMergeProofSha256": "cbd97eceff0679d6dc7a15e000fdb9a0aa73016b8a74d51d52d311eb2f36847d",
     "eastAndInheritedMergedCeGroups": 14033,
-    "eastAndInheritedCeSpawnVerified": false,
+    "eastAndInheritedCeStartupProofSha256": "882516717bafb069209fd2e9964c502d0bc35e3adf3713cf6a30b64acffd801d",
+    "eastAndInheritedCeSpawnProofSha256": "6e00c48869a0d1b0a00954e277c58909ad7b05c47849c866b6f1386b4a6ef08c",
+    "eastAndInheritedCeSpawnVerified": true,
+    "eastAndInheritedCeGroupsLoaded": 14033,
+    "eastAndInheritedCeGroupFailures": 0,
+    "eastAndInheritedInitialLootItems": 12112,
+    "eastAndInheritedNominalLootItems": 13559,
+    "eastAndInheritedNativeNavmeshLoadFailure": true,
+    "eastAndInheritedWindowsItemPickupVerified": false,
     "placementsInCombinedWorldVerified": false
   },
   "tiergartenRoute": {
@@ -164,7 +172,10 @@
     "routeLengthM": 813.32193,
     "editableBremerVegetationSuccessorProofSha256": "6e642efebcc9d0f90717f8751e7c0a8685bf280ea0fef14ff64abcec9698f8b2",
     "editableBremerVegetationPlacementCount": 192,
-    "nativeTraversalVerified": false
+    "baseNativeTraversalProofSha256": "aa81384ca4ceae1ac6bda671712b35e3abb1574bafbbee769d6e2f09d97c45fd",
+    "baseNativeGroundControlCount": 133,
+    "baseNativeWalkInBothDirectionsVerified": true,
+    "nativeTraversalWithNewBremerFoliageVerified": false
   },
   "heerstrasseAndBremerSuccessor": {
     "editableWorldProofSha256": "23e22073559e99a1bf538bfd7025b83b291312ab4caf225e39a3d9e39ce9e0bc",
@@ -173,7 +184,21 @@
     "realRoadwayJoinedSpanM": 251.273,
     "rigidPhysicsSourceCandidateSpanM": 166.273,
     "westApproachHeldFromStationM": -15,
+    "nativeRoadAndBridgeAssetAcceptanceSha256": "45bb057dd91ac7c04cc76a7684529dd773e995139372a879e996630ab488a15e",
+    "verifiedCompiledRoadAndBridgeModels": 4,
+    "nativeDrivePlanOnFiveDistrictSuccessorSha256": "0e9c9b78f39ae86daef51c0a3602ba7deecc888d7d63e49be57352133a068c27",
+    "nativeDrivePlanStaticControls": 433,
+    "nativeDrivePlanLengthEachDirectionM": 221.27279,
     "nativeVehicleTraversalVerified": false
+  },
+  "fiveDistrictAdditionalCityPlacements": {
+    "editableWorldProofSha256": "2feb28d8adeffa3004f891b8d1eccbf21843254e94c4a61e2e144bfa75b8ca2f",
+    "editableWrpSha256": "605722c5739010b2fdbedb73e9b4fab07fbb0a4b78e5d329debfc60ad622e9ed",
+    "editableWorldPlacements": 304153,
+    "additionalSurveyedBuildingPlacements": 520,
+    "inheritedRawWorldRecordsPreserved": 303633,
+    "samePrefixReplacementCityArchivesStaged": 5,
+    "nativeTerrainCompilationVerified": false
   },
   "overgrowthPilot": {
     "location": "Haus Huth",
