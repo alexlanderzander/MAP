@@ -298,6 +298,9 @@
       "buildingsWithoutApprovedFloorSlots": 9,
       "verifiedPredecessorCeGroups": 15217,
       "expectedCombinedCeGroups": 15953,
+      "combinedCeExportProofSha256": "3b69f696027e50b6663740eb6343d45e4adec7348ceef8498ecba5556d673257",
+      "combinedCeGroupsWrittenAndReadBack": 15953,
+      "combinedSurveyedFloorSlots": 26066,
       "mergedCeNativeStartupVerified": false
     },
     "windowsClientVerified": false
