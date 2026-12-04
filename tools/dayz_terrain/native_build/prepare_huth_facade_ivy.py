@@ -49,10 +49,15 @@ def facade_panel(photo, mlod, pose):
     return panel.difference(cutouts).buffer(-0.02), origin, tangent, outward
 
 
+def ivy_panel_box(native, scale, along, lower):
+    low, high, _ = native
+    return box(along + low[0]*scale, lower, along + high[0]*scale, lower + (high[2]-low[2])*scale)
+
+
 def ivy_patch(name, scale, along, lower, panel, origin, tangent, outward, building_y, native):
-    low, high, centre = native
+    low, _, centre = native
     require(centre == (0, 0, 0), f'Unexpected stock ivy origin: {name}')
-    projected = box(along + low[0]*scale, lower, along + high[0]*scale, lower + (high[2]-low[2])*scale)
+    projected = ivy_panel_box(native, scale, along, lower)
     require(panel.covers(projected), f'Ivy {name} overlaps an opening or leaves the surveyed wall')
     # Stock ivy lies along local X/Z. Pitch it up and align X with the facade.
     # Its innermost leaves reach the facade, while its Geometry LOD stays empty.
