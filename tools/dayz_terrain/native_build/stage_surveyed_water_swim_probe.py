@@ -11,7 +11,7 @@ from package_catalog import TERRAIN, require_new, write_json
 from verify_city_wrp import digest, require
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "native_water"))
-from verify_surveyed_water_swim import MAX_INIT_BYTES, read_document, reviewed_routes
+from verify_surveyed_water_swim import MAX_INIT_BYTES, read_document, retained_window_binding, reviewed_routes
 
 
 def vector(values):
@@ -41,7 +41,10 @@ def stage(args):
     world, world_hash = read_document(args.world_proof)
     plan, plan_hash = read_document(args.plan)
     routes = reviewed_routes(plan, args.output.name)
-    if "nativeReviewedWaterModels" in plan:
+    if "retainedReviewedWaterModels" in plan:
+        require("nativeReviewedWaterModels" not in plan, "A swim plan cannot mix water proof modes")
+        combined = retained_window_binding(package, package_hash, plan, world, world_hash)
+    elif "nativeReviewedWaterModels" in plan:
         require(plan["waterWorldProofSha256"] == world_hash
                 and plan["editableWrpSha256"] == world["editableWrpSha256"] == package["editableWrpSha256"]
                 and world["releaseApproval"] is False and package["releaseApproval"] is False
@@ -63,7 +66,7 @@ def stage(args):
     for row in routes:
         label = row["reach"]
         bank, deep = (vector(row[field]) for field in ("bankDayzXYZ", "targetDayzXYZ"))
-        extended = ", true" if combined.get("extendedSwimTargets") else ""
+        extended = ", true" if combined.get("extendedSwimTargets") or combined.get("reviewedTargetSwim") else ""
         branches.append(f'        case {len(branches)}: BerlinSurveyedSwimActive.Begin("{label}", {bank}, {deep}{extended}); break;')
     text = source + f'''
 ref BerlinSwimProbe BerlinSurveyedSwimActive;

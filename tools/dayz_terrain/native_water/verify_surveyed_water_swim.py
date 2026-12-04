@@ -96,6 +96,32 @@ def reviewed_routes(plan, mission):
     return reviewed
 
 
+def retained_window_binding(package, package_hash, plan, world, world_hash):
+    models = world["modelAssetsSha256"]
+    objects = world["retainedWaterObjects"]
+    route = world["swimRoute"]
+    deep_start = route.get("deepStartOffsetM")
+    require(world["format"] == "berlin-retained-surveyed-water-window-1"
+            and world["world"] == WORLD
+            and plan["waterWorldProofSha256"] == world_hash
+            and valid_sha(package["editableWrpSha256"])
+            and plan["editableWrpSha256"] == world["editableWrpSha256"] == package["editableWrpSha256"]
+            and world["compiledWrpSha256"] == package["wrp_sha256"]
+            and world["terrainArchiveSha256"] == package["archives_sha256"][TERRAIN]
+            and world["parentSignedPackageProofSha256"] == package_hash
+            and world["releaseApproval"] is package["releaseApproval"] is False
+            and models and models.keys() == objects.keys()
+            and all(name.endswith(".p3d") and valid_sha(digest) and objects[name]["modelSha256"] == digest
+                    for name, digest in models.items())
+            and plan["retainedReviewedWaterModels"] == sorted(models)
+            and plan["cases"] == [route]
+            and type(deep_start) in (float, int)
+            and 0 < deep_start < horizontal_distance(route["bankDayzXYZ"], route["targetDayzXYZ"]) - 3.5,
+            "The retained water window must match the exact signed package, editable terrain and swim plan")
+    return {"reviewedTargetSwim": True, "editableSwimWorldSha256": world["editableWrpSha256"],
+            "retainedWaterWindowProofSha256": world_hash}
+
+
 def read_bindings(args):
     package, package_hash = read_document(args.package_proof)
     probe, probe_hash = read_document(args.probe)
@@ -121,12 +147,18 @@ def read_bindings(args):
         "stagedRoutes": len(reviewed),
     }
     if "nativeReviewedWaterModels" in routes:
+        require("retainedReviewedWaterModels" not in routes, "A swim plan cannot mix water proof modes")
         require(valid_sha(routes.get("waterWorldProofSha256")) and valid_sha(routes.get("editableWrpSha256"))
                 and routes["editableWrpSha256"] == package["editableWrpSha256"]
                 and routes["nativeReviewedWaterModels"] == sorted(package["surveyedWaterModelsSha256"]),
                 "The extended swim plan does not match the signed water geometry and exact Berlin edition")
         expected["extendedSwimTargets"] = True
         expected["editableSwimWorldSha256"] = package["editableWrpSha256"]
+    elif "retainedReviewedWaterModels" in routes:
+        world_path = getattr(args, "retained_world_proof", None)
+        require(world_path is not None, "A retained swim plan requires the local water window proof")
+        world, world_hash = read_document(world_path)
+        expected.update(retained_window_binding(package, package_hash, routes, world, world_hash))
     elif mission != MISSION:
         require(valid_sha(routes.get("editableWrpSha256")) and valid_sha(routes.get("waterWorldProofSha256"))
                 and routes["waterWorldProofSha256"] == package.get("waterWorldProofSha256"),
@@ -280,7 +312,7 @@ def parse_trace(records, terrain_hash, routes):
     return cases
 
 
-def seam_evidence(console, routes):
+def deep_swim_evidence(console, routes, *, verify_seams):
     observed = {}
     targets = {}
     for line in console:
@@ -298,29 +330,36 @@ def seam_evidence(console, routes):
         bank, target = route["bankDayzXYZ"], route["targetDayzXYZ"]
         length = horizontal_distance(bank, target)
         dx, dz = (target[0]-bank[0])/length, (target[2]-bank[2])/length
-        start = route["deepStartOffsetM"]
+        start = route.get("deepStartOffsetM")
+        require(type(start) in (float, int) and 0 < start < length - 3.5,
+                f"Invalid start of the deep swimming section: {name}")
         samples = []
         for point, swimming, pond, depth in observed.get(name, []):
             along = (point[0]-bank[0])*dx + (point[2]-bank[2])*dz
             if along < start:
                 continue
-            samples.append((along, swimming in ("1", "true") and pond in ("1", "true")
-                            and depth >= 1.35 and distance_from_route(point, bank, target) <= 1.65))
+            samples.append((along, swimming in ("1", "true")
+                            and (not verify_seams or (pond in ("1", "true") and depth >= 1.35))
+                            and distance_from_route(point, bank, target) <= 1.65))
         reached = targets.get(name, [])
         target_ok = len(reached) == 1 and horizontal_distance(reached[0], target) <= 1.47
         progress = [value for value, good in samples if good]
         complete = (target_ok and len(progress) == len(samples) and len(progress) > 1
                     and progress[0] <= start + 3.3 and progress[-1] >= length - 3.5
                     and all(-.12 <= b-a <= 3.3 for a,b in zip(progress, progress[1:])))
-        sections = route["modelSectionProgressM"]
-        entered = sorted(model for model, (a,b) in sections.items() if any(a <= point <= b for point in progress))
-        require(set(sections) == set(route["nativeWaterModelsInDeepSection"]) and len(sections) >= 3,
-                "The extended swim route is missing its exact reviewed native model spans")
-        evidence.append({"reach": name, "deepTargetReachedWhileSwimming": target_ok,
-                         "supportedDeepSwimSamples": len(progress), "recordedDeepSamples": len(samples),
-                         "nativeSwimProgressMetres": round(progress[-1]-progress[0], 4) if progress else 0,
-                         "nativeModelsWithSwimSamples": entered, "allDeepSwimmingSamplesPassed": complete,
-                         "nativeSwimAcrossModelSeams": complete and len(entered) >= 3})
+        record = {"reach": name, "deepTargetReachedWhileSwimming": target_ok,
+                  "supportedDeepSwimSamples": len(progress), "recordedDeepSamples": len(samples),
+                  "nativeSwimProgressMetres": round(progress[-1]-progress[0], 4) if progress else 0,
+                  "allDeepSwimmingSamplesPassed": complete}
+        if verify_seams:
+            sections = route["modelSectionProgressM"]
+            require(set(sections) == set(route["nativeWaterModelsInDeepSection"]) and len(sections) >= 3,
+                    "The extended swim route is missing its exact reviewed native model spans")
+            entered = sorted(model for model, (a, b) in sections.items()
+                             if any(a <= point <= b for point in progress))
+            record.update(nativeModelsWithSwimSamples=entered,
+                          nativeSwimAcrossModelSeams=complete and len(entered) >= 3)
+        evidence.append(record)
     return evidence
 
 
@@ -364,10 +403,14 @@ def verify(args):
     passed = all(case["dryBankReturnConfirmed"] for case in cases)
     seam_verified = False
     if launch.get("extendedSwimTargets"):
-        evidence = seam_evidence(console, routes)
+        evidence = deep_swim_evidence(console, routes, verify_seams=True)
         cases = [case | extra for case, extra in zip(cases, evidence, strict=True)]
         seam_verified = passed and all(row["nativeSwimAcrossModelSeams"] for row in cases)
         passed = seam_verified
+    elif launch.get("reviewedTargetSwim"):
+        evidence = deep_swim_evidence(console, routes, verify_seams=False)
+        cases = [case | extra for case, extra in zip(cases, evidence, strict=True)]
+        passed = passed and all(case["allDeepSwimmingSamplesPassed"] for case in cases)
     return {"format": "berlin-surveyed-water-swim-verification-1", "evidenceKind": "native_engine",
             "mission": mission, "world": WORLD, "allReviewedRoutesPassed": passed,
             "allThreeRoutesPassed": mission == MISSION and passed, "cases": cases, "nativeLoadedArchives": loaded,
@@ -385,6 +428,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("package-proof", "probe", "init", "routes", "launch", "result"):
         parser.add_argument("--" + arg, required=True, type=Path)
+    parser.add_argument("--retained-world-proof", type=Path)
     parser.add_argument("--output", type=Path, help="Write the verification JSON to a new file")
     args = parser.parse_args()
     try:

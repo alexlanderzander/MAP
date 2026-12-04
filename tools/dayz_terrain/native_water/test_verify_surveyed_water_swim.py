@@ -5,7 +5,10 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from verify_surveyed_water_swim import CASES, HELD, MISSION, TERRAIN, archive_loads, markers, parse_trace, reviewed_routes, verify
+from verify_surveyed_water_swim import (
+    CASES, HELD, MISSION, TERRAIN, archive_loads, deep_swim_evidence, markers, parse_trace, retained_window_binding,
+    reviewed_routes, verify,
+)
 
 
 TERRAIN_HASH = "1" * 64
@@ -100,6 +103,40 @@ def sealed_fixture(root, *, mission=MISSION, routes=ROUTES, lines=None, mount_mi
 
 
 class SwimEvidenceTest(unittest.TestCase):
+    def test_retained_water_proof_binds_the_package_model_and_route(self):
+        editable, baked, terrain, package_hash, world_hash = ("a" * 64, "b" * 64, "c" * 64, "d" * 64, "e" * 64)
+        name, odol = "riffy/water/tegeler_see.p3d", "f" * 64
+        route = TEGEL | {"deepStartOffsetM": 14}
+        package = {"releaseApproval": False, "editableWrpSha256": editable, "wrp_sha256": baked,
+                   "archives_sha256": {TERRAIN: terrain}}
+        world = {"format": "berlin-retained-surveyed-water-window-1", "world": "berlinfull", "releaseApproval": False,
+                 "editableWrpSha256": editable, "compiledWrpSha256": baked, "terrainArchiveSha256": terrain,
+                 "parentSignedPackageProofSha256": package_hash, "modelAssetsSha256": {name: odol},
+                 "retainedWaterObjects": {name: {"modelSha256": odol}}, "swimRoute": route}
+        plan = {"editableWrpSha256": editable, "waterWorldProofSha256": world_hash,
+                "retainedReviewedWaterModels": [name], "cases": [route]}
+        self.assertEqual(retained_window_binding(package, package_hash, plan, world, world_hash), {
+            "reviewedTargetSwim": True, "editableSwimWorldSha256": editable, "retainedWaterWindowProofSha256": world_hash})
+        for change in ({"retainedReviewedWaterModels": ["other.p3d"]}, {"cases": ROUTES},
+                       {"waterWorldProofSha256": terrain}, {"editableWrpSha256": baked}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                retained_window_binding(package, package_hash, plan | change, world, world_hash)
+
+    def test_retained_lake_requires_continuous_native_swim_to_the_target(self):
+        route = {"reach": "tegeler_see", "bankDayzXYZ": [0, 0, 0], "targetDayzXYZ": [35, 0, 0],
+                 "deepStartOffsetM": 14}
+        samples = [f"[Berlin Swim Route] id=tegeler_see position=<{x}, 0, 0> swimming=1 pond=0 depth=0"
+                   for x in range(14, 35, 2)]
+        target = "[Berlin Swim Route] id=tegeler_see targetReached=<34, 0, 0>"
+        good = deep_swim_evidence([*samples, target], [route], verify_seams=False)[0]
+        self.assertTrue(good["allDeepSwimmingSamplesPassed"])
+        self.assertEqual(good["nativeSwimProgressMetres"], 20)
+        for incomplete in (samples, [*samples[:3], *samples[4:], target],
+                           [samples[0].replace("swimming=1", "swimming=0"), *samples[1:], target]):
+            with self.subTest(incomplete=incomplete):
+                result = deep_swim_evidence(incomplete, [route], verify_seams=False)[0]
+                self.assertFalse(result["allDeepSwimmingSamplesPassed"])
+
     def test_native_swim_distance_water_and_dry_return(self):
         cases = parse_trace(markers(trace()), TERRAIN_HASH, ROUTES)
         self.assertEqual([case["reach"] for case in cases], list(CASES))

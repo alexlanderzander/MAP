@@ -228,6 +228,19 @@
     "nativeTerrainCompilationVerified": true,
     "signatureVerifiedArchives": 59
   },
+  "tegelerRetainedSwimWindow": {
+    "signedParentPackageProofSha256": "309a193045e6176504f5f65a8107876d3d8c8e7d3dd338e538bf9351a59fce76",
+    "retainedLocalWorldProofSha256": "e558df4a05c39604556d28235bfec6bd31eaacf2275b59945655c25b2309f5f9",
+    "swimRoutePlanSha256": "10aed6ff69fd9c0362e03a089bb6133ddc246a5917b8760df00df9a95530f464",
+    "stagedProbeInputSha256": "12a85c706936c3aa3fd971cfdfe20d140e481938a48e52a914be6d034b474385",
+    "historicalNativeSwimAndDryBankProofSha256": "837b3ee354b3d901e58d75de8276abdbbd0df78fe8506fb6d7a21533a51b0f79",
+    "retainedNativeWaterModels": 9,
+    "checkedUnchangedTerrainHeightWords": 484,
+    "plannedSwimRouteLengthM": 35,
+    "continuousDeepSegmentM": 21,
+    "minimumSharedSurveyAndNativeTerrainDepthM": 1.5,
+    "nativeSwimToTargetInSignedParentVerified": false
+  },
   "overgrowthPilot": {
     "location": "Haus Huth",
     "stockReferenceReadbackSha256": "0032f850177b455f481aa18bbc42e35c87c54969d507a276d3275a232b655723",
@@ -240,6 +253,18 @@
     "clusteredFacadeAdditionalIvyPlacements": 12,
     "clusteredFacadePanelEnvelopeM2": 54.14302,
     "clusteredFacadeEditablePlacementsVerified": 14,
+    "broaderStockIvyScreenProofSha256": "dcd354d2b4f918d42e9a68107dc5a29ce4e2c91a7fc9613ddd08a5f186d0dff8",
+    "broaderStockIvyFormsWithoutNonemptyCollisionLods": [
+      "ivy_b",
+      "ivy_c",
+      "ivy_d",
+      "ivy_f",
+      "ivy_roof_a",
+      "ivy_roof_b",
+      "ivy_dry_b",
+      "ivy_dry_f"
+    ],
+    "broaderStockIvyFormsPlacedInWorld": false,
     "easternTiergartenEditableShrubPlacementsVerified": 5,
     "mergedEditableSuccessorWrpSha256": "f09124ce37a083b4fd5c58ea67bda99637649aaf2fdae6e73f8fe44800591e02",
     "verifiedTerrainAndExistingRecordBytesUnchanged": 301772,
