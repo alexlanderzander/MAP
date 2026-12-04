@@ -301,7 +301,14 @@
       "combinedCeExportProofSha256": "3b69f696027e50b6663740eb6343d45e4adec7348ceef8498ecba5556d673257",
       "combinedCeGroupsWrittenAndReadBack": 15953,
       "combinedSurveyedFloorSlots": 26066,
-      "mergedCeNativeStartupVerified": false
+      "mergedCeNativeStartupVerified": true,
+      "nativeStartupVerificationSha256": "ba5e57c42e6d14791234e247b77e6a8e6c4cb5cb70ac3c159edc4bf4f622d934",
+      "nativeInitialLootVerificationSha256": "0c2ad8c4c581578eaca6108f06ba1f1f359ac924cff3d8bc9f1c2ac86ccf7b52",
+      "nativeLootGroupsLoaded": 15953,
+      "nativeGroupFailures": 0,
+      "nativeInitialLootItems": 12111,
+      "nativeInitialLootElapsedSeconds": 12,
+      "nativeLootPickupAndAiTraversalPending": true
     },
     "nativeSparseNavigationPilot": {
       "waveEvidenceSha256": "61023ccf47cc2d9c54b35f7744bc2496db2072a1868632b5dda25b7753436294",
