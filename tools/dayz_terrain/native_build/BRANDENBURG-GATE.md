@@ -1,6 +1,6 @@
 # Brandenburger Tor als DayZ-Modell
 
-Die Konvertierung erzeugt drei editierbare Modelle für Haupttor, Nord- und Südflügel. Die Vorlage ist Codrivers prozedurales Modell mit vereinfachter Quadriga, Reliefs und Dachprofilen. Der Export enthält alle 33.936 Dreiecke und fünf Grundfarben. Die Kollision besteht aus getrennten Wänden, Säulen, Decken und geschlossenen Wachhäusern. Der Berliner Denkmalbestand dokumentiert fünf Durchgänge. [Codriver-Modell](https://github.com/codriver-io/codriver-3d-assets/blob/main/docs/assets/top-cities-brandenburg-gate.md), [Berliner Denkmaldatenbank](https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065019)
+Die Konvertierung erzeugt sieben editierbare Modelle. Das Haupttor besteht aus dem südlichen und nördlichen Stützenabschnitt, dem Fries, der Attika und der Quadriga. Alle fünf Teile verwenden denselben Aufstellpunkt. Der Nord- und Südflügel behalten jeweils ihr eigenes Modell. Die Vorlage ist Codrivers prozedurales Modell mit vereinfachter Quadriga, Reliefs und Dachprofilen. Der Export enthält alle 33.936 Dreiecke und fünf Grundfarben. Der Berliner Denkmalbestand dokumentiert fünf Durchgänge. [Codriver-Modell](https://github.com/codriver-io/codriver-3d-assets/blob/main/docs/assets/top-cities-brandenburg-gate.md), [Berliner Denkmaldatenbank](https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065019)
 
 ## Eingaben und Reproduktion
 
@@ -35,11 +35,17 @@ Für die Prüfung eines bestehenden Exports übergib dessen Verzeichnis an `--ed
 | Meshoptimizer Decoder | `cb08bf53ad8ad9693d8bb759b2dbade350eb38bcce63d005385e225b564c5f6a` |
 | Dekomprimiertes GLB | `525efcb388792f85bc2dde13c1d8e1ec55e92823baed65819d4a6a642cdfa6fa` |
 | Geoportal LoD2-Archiv | `86084bf012830c373bbcb4ac1ca2814153430bb9a1eb6d8271b1f7fc8ccecd17` |
-| Geometrie beim Wiederholungstest | `bb99f40c266351dc818c96055892a38ff22ac187b702ef257b03f132faffe220` |
+| Geometrie mit sieben Modellen | `14c6e73806ab0b1651012cc0aceb72e6d465a9c2344bcac6ded853e05c0c0d90` |
 
 ## Prüfergebnis und Einbau
 
-Die wiederholte Dekompression und Geometrieerstellung ergaben dieselben Bytes wie der erste Export. Der unabhängige Leser prüfte die drei bestehenden P3D-Dateien und ihre Float32-Positionen. Alle fünf Korridore mit 1,8 m Breite und 16 m Länge sind in den geprüften Sicht- und Kollisionsstufen frei. Der Leser prüft sowohl die Flächen als auch die räumlichen Hüllen der benannten Kollisionskörper. Der Korridor reicht bis 2,2 m über seine jeweils höchste Geländeprobe. Der native Geländeboden dient als Lauffläche.
+Der erste native Compilerlauf erzeugte ODOLs für beide Außenflügel und meldete für das Haupttor mit 33.429 Sichtpunkten `Too many vertices`. Die Konvertierung begrenzt jetzt jede Sichtstufe vorsorglich auf 12.000 Punkte und 24.576 Flächenecken. Die größte neue Sichtstufe hat 11.712 Punkte und 23.916 Flächenecken. Die exakte Grenze dieses Compilerfehlers wurde nicht gemessen.
+
+Der Vergleich mit der ersten Geometrie bestätigt identische Dreiecke, Originalfarben und Aufstellpunkte. Nur der bisher gemeinsame Kollisionskörper von Attika und Sockel ist in zwei direkt aneinandergrenzende Körper geteilt. Ihr gemeinsamer Umfang stimmt mit dem ursprünglichen Körper überein. Beide P3D-Dateien der Außenflügel bleiben bytegleich.
+
+Der unabhängige Leser prüfte sieben P3D-Dateien und ihre Float32-Positionen. Alle fünf Korridore mit 1,8 m Breite und 16 m Länge sind in den geprüften Sicht- und Kollisionsstufen frei. Der Leser prüft sowohl die Flächen als auch die räumlichen Hüllen der benannten Kollisionskörper. Der Korridor reicht bis 2,2 m über seine jeweils höchste Geländeprobe. Der native Geländeboden dient als Lauffläche.
+
+Die drei Prüfungen für vollständige Dreieckszuordnung, Kollisionsgrenzen und Größenbudget laufen mit `"$GEO_PYTHON" "$native/test_brandenburg_gate_split.py"`.
 
 Die Mitte liegt bei DayZ X 21.917,9362 und Z 23.699,1263. Sie liegt 0,43 m vom amtlichen LoD2-Anker `DEBE01YYK0001xqy` entfernt. Die Platzierungsdrehung beträgt null Grad, da die Vorlage bereits ausgerichtet ist. Das Modell steht auf einer gemeinsamen Höhe von 34,6104 m. Am Mitteltor kann das Gelände dadurch bis zu 32 cm des Sockels verdecken. Eine spätere optische Anpassung kann die Fundamente einzeln an die Platzhöhe anpassen und die Architekturhöhe erhalten.
 
@@ -49,7 +55,7 @@ Die Prüfsummen ordnen den Befund dem gleichen editierbaren Weltstand zu. Die WR
 
 ## Nativer Modelltest
 
-Der isolierte Compiler-Eingang enthält die drei geprüften P3D-Dateien und die Ressourcen des erfolgreichen Innenstadt-Compilers. Sein `gate-native-input-proof.json` bindet die Eingabedateien, die bestehenden Kollisionsnachweise, den Platzhalterbefund und den ODOL-Prüfer an denselben Quellenstand. `GATE_BUILD` bezeichnet den vorbereiteten Ordner `native-input`. `GATE_MLOD_MANIFEST` bezeichnet `editable-cohort/LoD2_389_5819/manifest.json` desselben Staging-Verzeichnisses.
+Der isolierte Compiler-Eingang enthält die sieben geprüften P3D-Dateien und die Ressourcen des erfolgreichen Innenstadt-Compilers. Sein `gate-native-input-proof.json` bindet die Eingabedateien, den Geometrievergleich, den Platzhalterbefund und den ODOL-Prüfer an denselben Quellenstand. `GATE_BUILD` bezeichnet den vorbereiteten Ordner `native-input`. `GATE_MLOD_MANIFEST` bezeichnet `editable-cohort/LoD2_389_5819/manifest.json` desselben Staging-Verzeichnisses.
 
 ```bash
 RIFFY_PROTON_HOST=1 bash "$native/binarize-linux.sh" --city-batch "$GATE_BUILD"
@@ -57,7 +63,7 @@ RIFFY_PROTON_HOST=1 bash "$native/binarize-linux.sh" --city-batch "$GATE_BUILD"
   > "$GATE_BUILD/gate-native-geometry.jsonl"
 ```
 
-Nach einem erfolgreichen ODOL-Test kann der genaue Platzhalterdatensatz in einem getrennten WRP-Kandidaten entfernt werden. Danach folgen der erneute Korridorabgleich, die signierte Welt und der Spieltest aller fünf Routen in beiden Richtungen. Die Gegenprobe ist eine geschlossene Mauer. Sichtbarkeit am Platz und Pfadfindung von KI gehören zur Abnahme. Für das Tor stehen Binarisierung, Weltintegration, Spieltest und Freigabe noch aus.
+Nach einem erfolgreichen ODOL-Test kann der genaue Platzhalterdatensatz in einem getrennten WRP-Kandidaten entfernt werden. Danach folgen der erneute Korridorabgleich, die signierte Welt und der Spieltest aller fünf Routen in beiden Richtungen. Die Gegenprobe ist eine geschlossene Mauer. Sichtbarkeit am Platz, Schatten und Pfadfindung von KI gehören zur Abnahme. Die Binarisierung der sieben Teile, Weltintegration und Spielabnahme stehen aus.
 
 ## Weitergabe
 

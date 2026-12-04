@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the audited Codriver Brandenburg Gate as three open-passage static DayZ parts."""
+"""Stage the audited Codriver Brandenburg Gate as bounded open-passage DayZ parts."""
 
 import argparse
 import hashlib
@@ -21,8 +21,15 @@ sys.path.insert(0, str(TERRAIN_TOOLS / 'dayz_assets'))
 from native_ground import NativeGround
 
 TILE = 'LoD2_389_5819'
-PARTS = ('mitte', 'nord', 'sued')
-PIVOTS = {'mitte': (0, 0), 'nord': (25, 5), 'sued': (-25, 5)}
+CENTRAL_PARTS = ('mitte_sued', 'mitte_nord', 'mitte_fries', 'mitte_attika', 'mitte_quadriga')
+PIVOTS = {**dict.fromkeys(CENTRAL_PARTS, (0, 0)), 'nord': (25, 5), 'sued': (-25, 5)}
+PARTS = tuple(PIVOTS)
+SOUTH_SEAM, NORTH_SEAM = -17.0375, 16.925
+FRIEZE_TOP = 16.8
+PEDESTAL_BASE = 19.76
+# Conservative editable limits after the native compiler rejected 33,429 visual points.
+MAX_VISUAL_POINTS = 12_000
+MAX_VISUAL_CORNERS = 24_576
 PUBLISHER = 'https://github.com/codriver-io/codriver-3d-assets'
 SOURCE = PUBLISHER + '/tree/main/src/peregrine/landmarks/top-cities/brandenburg-gate'
 PUBLISHER_TREE = 'e9619339dd3d74d81cb87302e4692082e0c3dbff'
@@ -111,6 +118,32 @@ def glb_primitives(path, expected_sha):
     return output, extra
 
 
+def triangle_partitions(triangles):
+    """Assign complete source faces once, keeping the five center pivots identical."""
+    lane = triangles[:, :, 0].mean(axis=1)
+    heights = triangles[:, :, 2]
+    south_wing = lane < SOUTH_SEAM
+    north_wing = lane > NORTH_SEAM
+    central = ~(south_wing | north_wing)
+    elevated = heights.min(axis=1) >= 13.48
+    attic = heights.mean(axis=1) >= FRIEZE_TOP
+    quadriga = heights.min(axis=1) >= 20.
+    return {
+        'mitte_sued': central & ~elevated & (lane < 0.),
+        'mitte_nord': central & ~elevated & (lane >= 0.),
+        'mitte_fries': central & elevated & ~attic,
+        'mitte_attika': central & elevated & attic & ~quadriga,
+        'mitte_quadriga': central & elevated & quadriga,
+        'nord': north_wing,
+        'sued': south_wing,
+    }
+
+
+def require_visual_budget(name, points, corners):
+    require(0 < points <= MAX_VISUAL_POINTS and 0 < corners <= MAX_VISUAL_CORNERS,
+            f'{name} visual LOD has {points} points and {corners} face corners; exceeds native input budget')
+
+
 def authored_collision(columns):
     """Use each visible structural member’s metric coordinates, not its footprint fill."""
     solids = {part: [] for part in PARTS}
@@ -129,14 +162,17 @@ def authored_collision(columns):
         solid(part, label + '-abacus', u, d, radius * 2.55, radius * 2.55, height * .975, height * 1.005)
 
     for i, u in enumerate(columns):
-        solid('mitte', f'wall-{i}', u, 0, 2.5 if i in (0, 5) else 1.8, 6.9, -.2, 13.3)
+        support = 'mitte_sued' if u < 0. else 'mitte_nord'
+        solid(support, f'wall-{i}', u, 0, 2.5 if i in (0, 5) else 1.8, 6.9, -.2, 13.3)
         for depth in (-4.25, 4.25):
-            column('mitte', f'column-{i}-{depth}', u, depth, .87, 13.5)
-    solid('mitte', 'architrave', 0, 0, 32.45, 11.9, 13.5, 14.3)
-    solid('mitte', 'frieze_and_cornice', 0, 0, 33.8, 12.7, 14.3, 16.8)
+            column(support, f'column-{i}-{depth}', u, depth, .87, 13.5)
+    solid('mitte_fries', 'architrave', 0, 0, 32.45, 11.9, 13.5, 14.3)
+    solid('mitte_fries', 'frieze_and_cornice', 0, 0, 33.8, 12.7, 14.3, FRIEZE_TOP)
     for side in (-1, 1):
-        solid('mitte', f'attic-wing-{side}', side * 10.45 - .55, 0, 12.05, 6.55, 16.8, 19.2)
-    solid('mitte', 'attic_and_pedestal', -.55, 0, 9.3, 12.1, 16.8, 20.)
+        solid('mitte_attika', f'attic-wing-{side}', side * 10.45 - .55, 0, 12.05, 6.55, FRIEZE_TOP, 19.2)
+    # These adjoining volumes reproduce the original single attic/pedestal prism.
+    solid('mitte_attika', 'attic_below_pedestal', -.55, 0, 9.3, 12.1, FRIEZE_TOP, PEDESTAL_BASE)
+    solid('mitte_quadriga', 'pedestal', -.55, 0, 9.3, 12.1, PEDESTAL_BASE, 20.)
     for side, part in ((-1, 'sued'), (1, 'nord')):
         cx, left, gx = (24.85, 17.7, 25.15) if side > 0 else (-24.95, -32.05, -25.95)
         for k in range(5):
@@ -203,24 +239,22 @@ def prepare(args):
     envelopes = {part: [] for part in PARTS}
     all_triangles = []
     cross_partition = 0
-    south_seam, north_seam = -17.0375, 16.925
     for vertices, faces, color in primitives:
         original_plan = vertices[:, :2] @ rotate
         u = original_plan[:, 0][faces]
         triangles = np.column_stack((original_plan, vertices[:, 2]))[faces]
         all_triangles.append(triangles)
-        center = u.mean(axis=1)
         cross_partition += sum(np.count_nonzero((u.min(axis=1) < split) & (u.max(axis=1) > split))
-                               for split in (south_seam, north_seam))
-        choose = {'mitte': (center >= south_seam) & (center <= north_seam),
-                  'nord': center > north_seam, 'sued': center < south_seam}
+                               for split in (SOUTH_SEAM, NORTH_SEAM))
+        choose = triangle_partitions(triangles)
+        require(np.all(np.sum(list(choose.values()), axis=0) == 1), 'Gate source face was lost or assigned twice')
         for part, selected in choose.items():
             selected_faces = faces[selected]
             if len(selected_faces):
                 shift = [*(rotate @ PIVOTS[part]), 0]
                 model_surfaces[part].append(compact_surface(vertices, selected_faces, color, shift))
                 envelopes[part].append(vertices[np.unique(selected_faces), :2])
-    require(cross_partition == 0, 'One or more visual triangles cross a part seam')
+    require(cross_partition == 0, 'One or more visual triangles cross an outer-wing seam')
 
     def world(u, d):
         e, n = rotate @ (u, d)
@@ -244,7 +278,7 @@ def prepare(args):
         contact_vertices = {part: [h for _, ring, (low, _) in records if low < 0
                                    for h in surface_intersection_heights(ring)]
                             for part, records in solids.items()}
-        height = min(min(heights) for heights in contact_vertices.values())
+        height = min(min(heights) for heights in contact_vertices.values() if heights)
         triangles = np.concatenate(all_triangles)
         min_tri, max_tri = triangles.min(axis=1), triangles.max(axis=1)
         passage_tests = []
@@ -268,10 +302,14 @@ def prepare(args):
                                   'protectedLocalBox': [low, high], 'visualTriangleAabbHits': visual_hits,
                                   'editableConvexHits': collision_hits, 'dayzXYZWaypoints': waypoints})
 
-    feature_source = {}
+    feature_source, visual_size = {}, {}
     rows = []
     for part in PARTS:
         name = f'berlin_brandenburger_tor_{part}'
+        points = sum(len(mesh['vertices']) for mesh in model_surfaces[part])
+        corners = sum(len(face) for mesh in model_surfaces[part] for face in mesh['faces'])
+        require_visual_budget(name, points, corners)
+        visual_size[part] = (points, corners)
         path = f'riffy/berlinfull/models/city/{TILE.lower()}/{name}.p3d'
         require(path not in world_paths, f'Identical landmark P3D is already loaded: {path}')
         pe, pn = world(*PIVOTS[part])
@@ -288,16 +326,18 @@ def prepare(args):
                              for r in nearby[:12] if (area := float(envelope.intersection(shape(r['footprintUtm'])).area)) > .01),
                             key=lambda row: -row['visualEnvelopeIntersectM2'])
         feature_source[part] = source_ref
-        ground_cover = unary_union([Polygon(ring) for ring, (_, _, span) in zip(rotated_solids, solids[part])
-                                    if span[0] < 0])
-        ground_cover = affinity.translate(ground_cover, pe, pn)
+        ground_bearing = [Polygon(ring) for ring, (_, _, span) in zip(rotated_solids, solids[part]) if span[0] < 0]
+        footprint = affinity.translate(unary_union(ground_bearing or [Polygon(ring) for ring in rotated_solids]), pe, pn)
+        footprint_basis = ('publisher_structural_ground_supports_not_surveyed_ALKIS_outline' if ground_bearing else
+                           'elevated_member_projection_without_ground_support')
         rows.append({'name': name, 'tile': TILE, 'cityGmlId': f'codriver_brandenburg_gate_{part}',
                      'className': 'Land_' + name, 'nativeModelPath': path.replace('/', '\\'),
                      'dayzXYZ': xyz, 'originUtm': origin, 'visualSurfaces': model_surfaces[part],
-                     'collisionBottom': -.2, 'collisionTop': max(span[1] for _, _, span in solids[part]),
+                     'collisionBottom': min(span[0] for _, _, span in solids[part]),
+                     'collisionTop': max(span[1] for _, _, span in solids[part]),
                      'collisionComponents': rotated_solids, 'collisionLimits': [span for _, _, span in solids[part]],
-                     'footprintUtm': mapping(ground_cover), 'footprintAreaMetresSquared': ground_cover.area,
-                     'footprintBasis': 'publisher_structural_ground_supports_not_surveyed_ALKIS_outline',
+                     'footprintUtm': mapping(footprint), 'footprintAreaMetresSquared': footprint.area,
+                     'footprintBasis': footprint_basis,
                      'groundHeightRangeM': max(foot_samples) - height,
                      'interior': {'status': 'exterior_only', 'reason': 'landmark_open_ground_passages'}})
 
@@ -311,12 +351,13 @@ def prepare(args):
     args.output.mkdir()
     geometry_path = args.output / 'geometry.json'
     geometry_path.write_text(json.dumps(geometry, separators=(',', ':'), ensure_ascii=False, allow_nan=False) + '\n')
-    proof = {'format': 'berlin-brandenburg-gate-editable-source-1', 'geometrySha256': sha(geometry_path.read_bytes()),
+    terrain_ceiling = max(max(values) for values in contact_vertices.values() if values)
+    proof = {'format': 'berlin-brandenburg-gate-editable-source-2', 'geometrySha256': sha(geometry_path.read_bytes()),
              'publisher': {'repository': PUBLISHER, 'source': SOURCE, 'gitTreeSha': PUBLISHER_TREE,
                            'verifiedJsBlobs': PUBLISHER_BLOBS, 'manifestSha256': PUBLISHER_MANIFEST_SHA,
                            'publisherCompressedGlbSha256': SOURCE_GLB_SHA, 'glbSha256': DECODED_GLB_SHA,
                            'license': LICENSE, 'geographicAttribution': '© OpenStreetMap contributors',
-                           'changes': ['Decoded compression; split along native center/wing seams',
+                           'changes': ['Decoded compression and assigned complete faces to seven bounded parts',
                                        'Converted material base colors, axes and model pivots',
                                        'Authored simplified separate structural collision components']},
              'official': {'heritage': HERITAGE, 'sourceZipSha256': surveyed['tile']['sourceSha256'],
@@ -327,20 +368,21 @@ def prepare(args):
                        readback['editableWrpSha256'], 'worldModelListSha256Verified': readback['worldModelsSha256'],
                        'sampling': 'read-only native 12 m terrain grid. No full model record or collision scan.',
                        'worldBaseDayzXYZ': [east - frame[0], height, north - frame[1]],
-                       'gridHeightAtCenterM': anchor_ground, 'terrainContactRangeM': [height, max(max(values) for values in contact_vertices.values())],
+                       'gridHeightAtCenterM': anchor_ground, 'terrainContactRangeM': [height, terrain_ceiling],
                        'terrainContactSamples': len(foot_samples),
                        'perPartTerrainContactRangeM': {part: [min(values), max(values)]
-                                                       for part, values in contacts.items()},
+                                                       for part, values in contacts.items() if values},
                        'exactFootprintToTerrainBounds': {part: {'vertices': len(heights),
                                                               'groundYRangeM': [min(heights), max(heights)]}
-                                                          for part, heights in contact_vertices.items()},
-                       'commonGradeContactVariationAbove20cm':
-                       max(max(values) for values in contact_vertices.values()) - height > .20},
+                                                          for part, heights in contact_vertices.items() if heights},
+                       'commonGradeContactVariationAbove20cm': terrain_ceiling - height > .20},
              'placementApproval': False, 'nativeEngineVerified': False, 'releaseApproval': False,
-             'visualTriangles': extras['triangles'], 'crossPartTriangleCount': int(cross_partition),
+             'visualTriangles': extras['triangles'], 'outerSeamTriangleCrossings': int(cross_partition),
+             'nativeInputBudget': {'visualPoints': MAX_VISUAL_POINTS, 'visualFaceCorners': MAX_VISUAL_CORNERS},
              'sourceModelAxisDegBaked': license_source['axisDeg'], 'placementYawDeg': 0,
              'modelParts': [{'name': row['name'], 'dayzXYZ': row['dayzXYZ'], 'visualTriangles':
-                             sum(len(m['faces']) for m in row['visualSurfaces']), 'collisionParts':
+                             sum(len(m['faces']) for m in row['visualSurfaces']), 'visualPoints': visual_size[part][0],
+                             'visualFaceCorners': visual_size[part][1], 'collisionParts':
                              [name for name, _, _ in solids[part]], 'nativeWorldPath': row['nativeModelPath']}
                             for row, part in zip(rows, PARTS)],
              'passages': passage_tests,

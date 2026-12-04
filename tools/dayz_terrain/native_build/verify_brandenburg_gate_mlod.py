@@ -9,7 +9,10 @@ import struct
 
 import numpy as np
 
-from prepare_brandenburg_gate import pin_small_file, read_json, require, sha
+from prepare_brandenburg_gate import (
+    CENTRAL_PARTS, MAX_VISUAL_CORNERS, MAX_VISUAL_POINTS, PARTS,
+    pin_small_file, read_json, require, require_visual_budget, sha,
+)
 
 
 LOD_TYPES = {'visual': 1., 'visual_far': 3., 'solid': 1e13, 'roadway': 3e15, 'view': 6e15, 'fire': 7e15}
@@ -72,7 +75,7 @@ def lods(path, expected_sha):
             require(np.array_equal(
                 np.sort(np.concatenate([faces for _, faces in selections.values()])), np.arange(len(polygons))),
                 'Collision selections must cover every stored face exactly once')
-        found[label] = polygons, {name: points for name, (points, _) in selections.items()}
+        found[label] = polygons, {name: points for name, (points, _) in selections.items()}, vertices
     require(at == len(data), 'Unexpected trailing or unparsed MLOD data')
     return found
 
@@ -82,10 +85,16 @@ def verify(args):
     source = read_json(args.source_proof)
     manifest_path = args.editable / 'manifest.json'
     manifest = read_json(manifest_path)
-    require(source['format'] == 'berlin-brandenburg-gate-editable-source-1'
+    names = [f'berlin_brandenburger_tor_{part}' for part in PARTS]
+    require(source['format'] == 'berlin-brandenburg-gate-editable-source-2'
             and manifest['format'] == 'berlin-city-direct-mlod-1' and manifest['world'] == 'berlinfull'
             and source['geometrySha256'] == manifest['sourceGeometrySha256']
-            and len(manifest['buildings']) == len(source['modelParts']) == 3, 'Incorrect MLOD source binding')
+            and [part['name'] for part in source['modelParts']] == names
+            and [part['name'] for part in manifest['buildings']] == names
+            and sum(part['visualTriangles'] for part in source['modelParts']) == source['visualTriangles'] == 33_936,
+            'Incorrect MLOD source binding')
+    require(source['nativeInputBudget'] == {'visualPoints': MAX_VISUAL_POINTS,
+                                            'visualFaceCorners': MAX_VISUAL_CORNERS}, 'Changed native input budget')
     pin_small_file(args.geometry, source['geometrySha256'])
     require(source['placementYawDeg'] == 0 and [p['passage'] for p in source['passages']] == list(range(1, 6)),
             'Expected the five Gate corridors at the baked orientation')
@@ -98,11 +107,13 @@ def verify(args):
     rotate = np.array([[cos, sin], [sin, -cos]])
     origin = np.asarray(source['world']['worldBaseDayzXYZ'])
     result = []
-    for expected, model in zip(source['modelParts'], manifest['buildings'], strict=True):
+    for part, expected, model in zip(PARTS, source['modelParts'], manifest['buildings'], strict=True):
         actual_pose = np.asarray(model['dayzXYZ'], dtype='f4')
         source_pose = np.asarray(expected['dayzXYZ'], dtype='f4')
         require(expected['name'] == model['name'] and np.array_equal(actual_pose, source_pose),
                 'Wrong Gate part or float32 WRP origin')
+        require(part not in CENTRAL_PARTS or np.array_equal(actual_pose, origin.astype('f4')),
+                'Split Gate center lost its shared placement pivot')
         model_file = f"models/{expected['name']}.p3d"
         require(model['file'] == model_file, 'Unexpected relative Gate model file')
         path = args.editable / model_file
@@ -110,7 +121,7 @@ def verify(args):
         require(set(layers) - {'visual_far'} == {'visual', 'solid', 'view', 'fire'}, 'Unexpected Gate MLOD set')
         require(len(layers['visual'][0]) == expected['visualTriangles'], 'MLOD visual count changed')
         pose = actual_pose.astype('f8')
-        face_hits, solid_hits, bounds_by_lod = {}, {}, {}
+        face_hits, solid_hits, bounds_by_lod, visual_budget = {}, {}, {}, {}
 
         def in_gate_frame(points):
             xyz = points + (pose - origin)
@@ -123,20 +134,26 @@ def verify(args):
                     for low, high in boxes]
             return hits, [minimum.min(axis=0).tolist(), maximum.max(axis=0).tolist()]
 
-        for label, (polygons, components) in layers.items():
+        for label, (polygons, components, points) in layers.items():
             if label in {'solid', 'view', 'fire'}:
                 require(len(components) == len(expected['collisionParts']), f'Wrong stored component count for {label}')
                 solid_hits[label], _ = envelope_hits([in_gate_frame(points) for points in components.values()])
                 require(not any(solid_hits[label]), f"{model['name']} {label} has a solid overlapping a protected passage")
             else:
                 require(not components, 'Visual LOD has unexpected collision selections')
+                face_corners = sum(map(len, polygons))
+                require_visual_budget(f"{model['name']} {label}", points, face_corners)
+                if label == 'visual':
+                    require(points == expected['visualPoints'] and face_corners == expected['visualFaceCorners'],
+                            'Native source visual size differs from the partition proof')
+                visual_budget[label] = {'points': points, 'faceCorners': face_corners}
             face_hits[label], bounds_by_lod[label] = envelope_hits([in_gate_frame(face) for face in polygons])
             require(not any(face_hits[label]), f"{model['name']} {label} blocks a protected passage")
         result.append({'name': model['name'], 'sha256': model['sha256'], 'poseF32DayzXYZ': pose.tolist(),
                        'maximumPlacementRoundingM': float(np.max(np.abs(pose - model['dayzXYZ']))),
                        'passageFaceAabbHitsByLod': face_hits, 'passageSolidAabbHitsByLod': solid_hits,
-                       'boundsByLodInGateFrame': bounds_by_lod})
-    proof = {'format': 'berlin-brandenburg-gate-independent-mlod-readback-1', 'manifestSha256': sha(manifest_path.read_bytes()),
+                       'boundsByLodInGateFrame': bounds_by_lod, 'visualBudgetByLod': visual_budget})
+    proof = {'format': 'berlin-brandenburg-gate-independent-mlod-readback-2', 'manifestSha256': sha(manifest_path.read_bytes()),
              'sourceProofSha256': sha(args.source_proof.read_bytes()), 'readbackModels': result,
              'passagesVerifiedGeometrically': len(source['passages']), 'runtimeVerified': False, 'releaseApproval': False}
     with args.output.open('x') as document:
