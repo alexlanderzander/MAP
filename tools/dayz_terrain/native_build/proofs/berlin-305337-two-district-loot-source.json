@@ -62,7 +62,7 @@
       "surveyedGroups": 3469,
       "surveyedSlots": 18873,
       "previousLootXmlPreserved": true,
-      "nativeStartupVerification": "pending"
+      "nativeStartupVerification": "verified_with_reviewed_encounters"
     }
   },
   "sameRevisionNavigation": {
@@ -72,7 +72,8 @@
     "nonemptyTiles": 99,
     "polygons": 1989,
     "offMeshConnections": 30,
-    "signedMeshLoadAndAiEgressVerification": "pending"
+    "nativeStartupWithSignedEmbeddedMesh": "verified",
+    "nativeAiEgressPathVerification": "pending"
   },
   "sameRevisionEncounterPreflight": {
     "missionPreflightSha256": "6b5b07ab14da6cba42309705224531458ff3daaedd59f1ecd264e2fc64495df1",
@@ -83,7 +84,17 @@
     "plannedActiveEvents": ["AnimalRoeDeer", "InfectedCity", "Loot"],
     "populatedTilesIntersectingZones": 4,
     "creatureZoneCircleSamplesPassed": 324,
-    "nativeStartupWithEncounters": "pending",
+    "nativeStartupWithEncounters": {
+      "nativeReviewSha256": "94885da5d4c6fda34df552fb2ded63971a99a0e58fe29ec885244afcdca3c0ce",
+      "nativeLootGroupsLoaded": 15217,
+      "nativeGroupFailures": 0,
+      "nativeDynamicEventsLoaded": 3,
+      "nativeHiveInitFinished": true,
+      "nativeInitialLootItems": 12127,
+      "nativeNominalLootItems": 13559,
+      "nativeArchiveLoadsIncludingRiffySurvivors": 62,
+      "playerJoined": false
+    },
     "observedCreaturePopulationAndMovement": "pending"
   },
   "centralEconomyStartupAndItemSpawningVerification": {

@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 from hashlib import sha256
+from math import isfinite
 from mmap import ACCESS_READ, mmap
 from pathlib import Path
 import struct
@@ -53,28 +54,53 @@ def bound_asset(stage, relative, expected):
             "compilerPath": relative.as_posix()}, None
 
 
-def index_world(stage, target):
+def index_world(stage, target, *, package=None, reuse_atlas=None):
     require_new(target)
     require(not target.is_relative_to(stage), "Write the extent proof outside the compiler inputs")
     stage_proof = read_json(stage / "stage-proof.json")
     pins = compiler_inputs(stage)
+    ledger_sha = sha(stage / "inputs.sha256")
     wrp = stage / WORLD
     wrp_sha = sha(wrp)
-    require(stage_proof["format"] == RECEIPT and stage_proof["releaseApproval"] is False
+    require(stage_proof["releaseApproval"] is False
             and stage_proof["compilerInputCount"] == len(pins)
+            and stage_proof["compilerInputLedgerSha256"] == ledger_sha
             and stage_proof["editableWrpSha256"] == pins.get(WORLD) == wrp_sha,
             "The reviewed editable world differs from the sealed compiler stage")
+    if package is None:
+        require(stage_proof["format"] == RECEIPT, "Supply the signed package for this compiler receipt")
+    else:
+        signed = read_json(package / "package-proof.json")
+        require(signed["releaseApproval"] is False and signed["compilerStageProofSha256"] == sha(stage / "stage-proof.json")
+                and signed["editableWrpSha256"] == wrp_sha and signed["nativeObjectCount"] == stage_proof["editableObjectCount"]
+                and signed["physicalCheckOutput"], "The signed package does not match the reviewed editable world")
+    baseline = {}
+    if reuse_atlas is not None:
+        atlas = read_json(reuse_atlas)
+        require(atlas["globalModelBoundsComplete"] is True and not atlas["unresolvedModels"],
+                "Only a complete native model atlas may supply reusable bounds")
+        baseline = atlas["models"]
     with checked_file(wrp).open("rb") as stream, mmap(stream.fileno(), 0, access=ACCESS_READ) as data:
         by_model = Counter(model for _, model, _, _ in objects(data, prefix_end(data)))
     require(sum(by_model.values()) == stage_proof["editableObjectCount"]
             and len(by_model) == stage_proof["nativeReferencesIncludingStock"],
             "The editable world model inventory differs from the reviewed placement proof")
     declarations = pinned_models(pins)
-    models, unresolved = {}, {}
+    models, unresolved, reused = {}, {}, 0
     # Read in compiler-path order so models in a shard stay together on disk.
     for name in sorted(by_model, key=lambda model: str(declarations[model][0]) if model in declarations else model):
         if name in declarations:
-            value, error = bound_asset(stage, *declarations[name])
+            relative, digest = declarations[name]
+            old = baseline.get(name)
+            if old and old["sha256"] == digest:
+                bounds = old["bounds"]
+                require(len(bounds) == 3 and all(len(row) == 3 and all(map(isfinite, row)) for row in bounds)
+                        and all(lower <= upper for lower, upper in zip(bounds[0], bounds[1], strict=True)),
+                        f"Invalid cached native model bounds: {name}")
+                value, error = {"bounds": bounds, "sha256": digest, "compilerPath": relative.as_posix()}, None
+                reused += 1
+            else:
+                value, error = bound_asset(stage, relative, digest)
         else:
             value, error = None, "no_pinned_compiler_model"
         count = by_model[name]
@@ -86,10 +112,13 @@ def index_world(stage, target):
     result = {
         "format": FORMAT, "diagnosticOnly": True, "releaseApproval": False,
         "editableWrpSha256": wrp_sha, "compilerStageProofSha256": sha(stage / "stage-proof.json"),
-        "compilerInputLedgerSha256": sha(stage / "inputs.sha256"),
+        "compilerInputLedgerSha256": ledger_sha,
+        "signedPackageProofSha256": sha(package / "package-proof.json") if package else None,
+        "reusedAtlasSha256": sha(reuse_atlas) if reuse_atlas else None,
         "globalModelBoundsComplete": complete,
         "counts": {"worldObjects": sum(by_model.values()), "referencedModels": len(by_model),
                    "verifiedModels": len(models), "unresolvedModels": len(unresolved),
+                   "reusedByteIdenticalModels": reused,
                    "unresolvedWorldObjects": sum(row["instances"] for row in unresolved.values())},
         "models": models, "unresolvedModels": unresolved,
     }
@@ -106,10 +135,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--package", type=Path)
+    parser.add_argument("--reuse-atlas", type=Path)
     args = parser.parse_args()
     try:
         target = args.output.parent.resolve(strict=True) / args.output.name
-        stats = index_world(args.stage.resolve(strict=True), target)
+        stats = index_world(args.stage.resolve(strict=True), target, package=args.package, reuse_atlas=args.reuse_atlas)
     except (BuildError, KeyError, TypeError, ValueError, OSError, struct.error) as error:
         parser.exit(1, f"Cannot index native Berlin model extents: {error}\n")
     print(f"{stats['verifiedModels']}/{stats['referencedModels']} pinned native models: {target / 'proof.json'}")
