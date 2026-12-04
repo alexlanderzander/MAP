@@ -17,8 +17,8 @@ from stage_reviewed_city_world import require, sha
 from stage_wannsee_water_world import WORLD, verify_asset
 
 
-def catalog_with_roads(parent, catalog, stage, wrp, road_files):
-    manifest = copy_catalog_with_world(parent / "catalog", catalog, stage, wrp)
+def catalog_with_roads(parent, catalog, stage, wrp, road_files, *, config=None):
+    manifest = copy_catalog_with_world(parent / "catalog", catalog, stage, wrp, config=config)
     for model in road_files:
         relative = Path(model).relative_to(ROOT)
         require(relative.parent.as_posix() == "models/streets"
@@ -87,7 +87,7 @@ def assemble(args):
     assemble_verified(args, validate_package_inputs(args.stage, args.parent))
 
 
-def assemble_verified(args, verified, additional_receipt=None):
+def assemble_verified(args, verified, additional_receipt=None, *, config=None):
     stage, parent, target = args.stage, args.parent, args.output
     require_new(target)
     require(not any(target.is_relative_to(path) for path in (stage, parent)),
@@ -119,6 +119,10 @@ def assemble_verified(args, verified, additional_receipt=None):
         terrain = output / "compiled" / "terrain"
         terrain.parent.mkdir(parents=True)
         copy_tree(parent / "compiled" / "terrain", terrain)
+        if config is not None:
+            verify_asset(terrain / "config.bin", proof["inheritedWorldConfigMemberSha256"], b"\x00raP")
+            (terrain / "config.bin").unlink()
+            copy_tree(config, terrain / "config.bin")
         verify_asset(terrain / "config.bin", proof["worldConfigMemberSha256"], b"\x00raP")
         verify_asset(terrain / wrp.name, parent_proof["wrp_sha256"], b"OPRW")
         (terrain / wrp.name).unlink()
@@ -128,7 +132,7 @@ def assemble_verified(args, verified, additional_receipt=None):
             dest = new_model_destination(terrain, Path(model).relative_to(ROOT))
             copy_tree(asset, dest)
         catalog = output / "catalog"
-        manifest = catalog_with_roads(parent, catalog, stage, wrp, files)
+        manifest = catalog_with_roads(parent, catalog, stage, wrp, files, config=terrain / "config.bin" if config else None)
         require(manifest["city_model_indexes"] == proof["modelIndexSha256s"],
                 "The road catalog must retain all parent city indexes")
         report = pack(catalog, terrain.parent, args.private_key, args.public_key,

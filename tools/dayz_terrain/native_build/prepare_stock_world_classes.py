@@ -40,7 +40,7 @@ def class_rows(dayzmake, server, name, scratch):
     return rows, digest(native)
 
 
-def prepare(wrp, server, dayzmake, target):
+def prepare(wrp, server, dayzmake, target, *, extra_classes=""):
     require_new(target)
     placements = stock_placements(wrp)
     require(placements, "No stock structures found in the WRP")
@@ -77,7 +77,7 @@ def prepare(wrp, server, dayzmake, target):
 
     target.mkdir()
     config = target / "config.cpp"
-    config.write_text("class CfgVehicles {\n    class Static;\n" + "".join(definitions) + "};\n", encoding="utf-8")
+    config.write_text("class CfgVehicles {\n    class Static;\n" + "".join(definitions) + extra_classes + "};\n", encoding="utf-8")
     write_json(target / "proof.json", {
         "format": "berlin-stock-world-compiler-classes-1",
         "editableWrpSha256": digest(wrp), "configSha256": digest(config), "binarizedSourceConfigSha256": configs,

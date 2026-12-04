@@ -8,6 +8,8 @@ Der Helfer bereitet den Terrain-Builder-Import vor und erstellt nach dem WRP-Exp
 
 `prepare_stock_world_classes.py` liest die im WRP verwendeten Stock-Gebäude, holt ihre exakten Klassen aus den installierten DayZ-PBOs und ergänzt die zugehörigen Basisklassen. Der Heerstraßen-Stager legt diese Konfiguration und die Originalmaterialien für Durchschlag im lokalen, versiegelten Compilerprojekt ab. Der Launcher lädt `project/riffy-world-classes/config.cpp` anhand der Prüfsummenliste. Die Stock-Dateien verbleiben im lokalen Compilerprojekt. [DayZ-Gebäudeklassen](https://community.bohemia.net/wiki/DayZ:Doors_on_buildings)
 
+Für die älteren Berliner Prototypen erzeugt `build_reviewed_road_cut.py` aus den genau verwendeten Modellpfaden zusätzlich eigene `CfgVehicles`-Einträge. Dieselben Klassennamen stehen im Compilerprojekt und im binären Config-Teil des späteren Spielfeldpakets. Der Stager liest den neuen binären Config-Teil zurück und vergleicht den geerbten Rest mit dem Original. Die Klassen verwenden die vorhandenen Modelle und deren vorhandene Kollision.
+
 ## Compiler-Eingaben nach dem Modellexport vorbereiten
 
 Der Stager liest den vollständigen Geometrieplan und den dazugehörigen MLOD-Bericht. Er prüft für jede Kachel die Modellzahl, Dateiformate und Prüfsummen. Eine fehlende oder fehlerhafte Kachel hält die Vorbereitung an. Bei einer vollständig exportierten Stadtfläche schreibt er standardmäßig Gruppen von bis zu acht Kacheln für den vorhandenen Compiler- und Signierablauf. `--reflink` nutzt Copy-on-Write auf demselben Dateisystem.
@@ -31,6 +33,14 @@ python3 "$native/stage_city_door.py" "$DOOR_SOURCE" "$COMPILER_SEED" "$BASE_BUIL
 bash "$native/binarize-linux.sh" --city-model "$BASE_BUILD" lod2_389_5818 berlin_debe01yyk0002lw7.p3d
 bash "$native/binarize-linux.sh" --city-model "$DOOR_BUILD" lod2_389_5818 berlin_debe01yyk0002lw7.p3d
 ```
+
+## Signierte Gebäudekacheln gemeinsam prüfen und übernehmen
+
+`screen_city_building_cohort.py` verarbeitet den nativen Bericht je Kachel und liest sämtliche vorhandenen WRP-Objekte in einem Durchgang. Es prüft die geplanten Grundrisse und Türwege gegen konservative dreidimensionale Modellgrenzen und die amtlich erfasste Fahrbahn. Kacheln mit einem vorhandenen PBO werden als Paket-Zusammenführung ausgewiesen. `--water-manifest` ergänzt die amtliche Gewässerkontur. Der Bericht hält jeden Prüffall bis zur späteren Übernahme fest.
+
+`append_screened_city_cohort.py` prüft für die freien Kandidaten den Wasserüberlapp und die Geländehöhen vom Türanschlag bis 1,9 m vor der Tür. Es übernimmt die bestehenden ODOL-Modelle an den amtlichen Positionen. Die unabhängige Rückleseprüfung vergleicht alle unveränderten WRP-Bytes und die neuen Float32-Transformationen. `sign_bulk_city_subset.py` bündelt genau diese Modelle in ihren Kacheln und prüft Signaturen, Mitglieder und die ursprünglichen nativen Physikbelege.
+
+Der erste vollständige Lauf prüfte 25.089 native Quellen, 6.608 Gebäude aus bisher freien Kacheln und 300.997 vorhandene Weltobjekte. Nach den Wasser- und Eingangsprüfungen liegen **673 zusätzliche Gebäude** in der editierbaren WRP und in **22 signierten Modell-PBOs** vor. Der kombinierte Kartenbuild, die tatsächlichen Tür- und Lootprüfungen sowie die Ortstests folgen auf demselben Kandidaten. [Prüfbeleg](fixtures/berlin-bulk-native-checkpoint.json)
 
 ## Wannsee-Wassermodelle in eine Testwelt übernehmen
 

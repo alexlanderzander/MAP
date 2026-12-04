@@ -3,6 +3,7 @@
 
 import argparse
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -26,6 +27,44 @@ NATIVE = Path("receipts/reviewed-road-cut-native-model.json")
 STOCK_CLASSES = Path("project/riffy-world-classes")
 STOCK_PROOF = STOCK_CLASSES / "proof.json"
 STOCK_CONFIG = STOCK_CLASSES / "config.cpp"
+PILOT_CONFIG = Path("receipts/pilot-terrain-config.bin")
+PILOT_PREFIX = Path("riffy/berlinfull/models/pilot")
+PILOT_MODEL = re.compile(r"riffy/berlinfull/models/pilot/(berlin_[a-z0-9_]+)\.p3d")
+PILOT_DECLARATION = re.compile(r'^    class (Land_berlin_[a-z0-9_]+): HouseNoDestruct \{\n?'
+                               r'(?:        [^\n]*\n)*?        model = "([^"\n]+)";', re.MULTILINE)
+
+
+def pilot_classes(models):
+    paths = [name for name in sorted(models) if Path(name).parent == PILOT_PREFIX]
+    require(len(paths) == len(set(paths)) and all(PILOT_MODEL.fullmatch(name) for name in paths),
+            "The prototype building paths must be unique and canonical")
+    entries = {"Land_" + Path(name).stem: "\\" + name.replace("/", "\\") for name in paths}
+    require(entries, "No prototype buildings in the editable terrain")
+    declarations = "".join(f'    class {name}: HouseNoDestruct {{\n        scope = 1;\n        model = "{model}";\n    }};\n'
+                           for name, model in entries.items())
+    return entries, declarations
+
+
+def pilot_terrain_config(tool, original, target, classes, definitions):
+    original_text, update_text, readback = (target.with_suffix(suffix) for suffix in (".old.cpp", ".cpp", ".check.cpp"))
+    subprocess.run([tool, "derapify", original, original_text], check=True)
+    before = original_text.read_text(encoding="utf-8")
+    old_classes = dict(PILOT_DECLARATION.findall(before))
+    if not old_classes:
+        require("class CfgVehicles {" not in before, "Review the original terrain CfgVehicles before adding pilot classes")
+        update_text.write_text(before + "\nclass CfgVehicles {\n    class HouseNoDestruct;\n" + definitions + "};\n",
+                               encoding="utf-8")
+        subprocess.run([tool, "rapify", update_text, target], check=True)
+    else:
+        require(old_classes == classes, "Unexpected inherited prototype class or model path")
+        copy_tree(original, target)
+    subprocess.run([tool, "derapify", target, readback], check=True)
+    after = readback.read_text(encoding="utf-8")
+    require(dict(PILOT_DECLARATION.findall(after)) == classes
+            and before.split("class CfgVehicles {")[0].strip() == after.split("class CfgVehicles {")[0].strip(),
+            "Packaged prototype classes do not match the terrain model paths or changed the inherited config")
+    for scratch in (original_text, update_text, readback):
+        scratch.unlink(missing_ok=True)
 
 
 def stage(args):
@@ -75,6 +114,7 @@ def stage(args):
             and native["sourceManifestSha256"] == compiler.inputs[manifest_path] == sha(manifest_path)
             and compiler.outputs == {odol: model["odolSha256"]}, "The road compiler input or output receipts changed")
     original_models = set(model_paths(base / MODEL_LIST))
+    classes, compiler_declarations = pilot_classes(original_models)
     require(model["model"] not in original_models
             and set(model_paths(candidate / MODEL_LIST)) == original_models | {model["model"]}
             and verified["worldModelsSha256"] == sha(candidate / MODEL_LIST)
@@ -97,12 +137,17 @@ def stage(args):
             pins[path] = sha(output / path)
         if (output / STOCK_CLASSES).is_dir():
             shutil.rmtree(output / STOCK_CLASSES)
-        prepare_stock_classes(output / WORLD, args.server, args.dayzmake, output / STOCK_CLASSES)
+        prepare_stock_classes(output / WORLD, args.server, args.dayzmake, output / STOCK_CLASSES,
+                              extra_classes=compiler_declarations)
         for path in (STOCK_PROOF, STOCK_CONFIG):
             pins[path] = sha(output / path)
         for relative_surface in stage_surfaces(args.server, args.dayzmake, output / "project"):
             path = Path("project") / relative_surface
             pins[path] = sha(output / path)
+        original_config = parent / "compiled/terrain/config.bin"
+        verify_asset(original_config, previous["worldConfigMemberSha256"], b"\x00raP")
+        pilot_terrain_config(args.dayzmake, original_config, output / PILOT_CONFIG, classes, compiler_declarations)
+        pins[PILOT_CONFIG] = sha(output / PILOT_CONFIG)
         write_json(output / "stage-proof.json", {
             "format": FORMAT, "diagnosticOnly": True, "releaseApproval": False, "worldCompilerStagingRun": True,
             "parentCompilerStageProofSha256": sha(base / "stage-proof.json"),
@@ -114,7 +159,8 @@ def stage(args):
             "editableObjectCount": verified["editableObjectCount"], "customModelPaths": verified["customModelCount"],
             "nativeReferencesIncludingStock": previous["nativeReferencesIncludingStock"] + 1,
             "expectedNonTerrainArchivesSha256": inherited, "expectedArchiveCountWithNewTerrain": len(inherited) + 1,
-            "worldConfigMemberSha256": previous["worldConfigMemberSha256"],
+            "inheritedWorldConfigMemberSha256": previous["worldConfigMemberSha256"],
+            "worldConfigMemberSha256": pins[PILOT_CONFIG], "configuredPrototypeClasses": classes,
             "stockWorldClassProofSha256": pins[STOCK_PROOF],
             "modelIndexSha256s": previous["modelIndexSha256s"], "heldCityGmlIds": previous["heldCityGmlIds"],
             "compilerInputCount": len(pins),
@@ -134,9 +180,12 @@ def sign(args):
         stage_file, parent_file, catalog_file, build / APPEND, build / READBACK, build / NATIVE))
     pins = compiler_inputs(build)
     stock = read_json(build / STOCK_PROOF)
+    classes, _ = pilot_classes(model_paths(build / MODEL_LIST))
     require(pins[STOCK_PROOF] == sha(build / STOCK_PROOF) == proof["stockWorldClassProofSha256"]
             and stock["editableWrpSha256"] == proof["editableWrpSha256"]
             and stock["configSha256"] == pins[STOCK_CONFIG] == sha(build / STOCK_CONFIG)
+            and proof["configuredPrototypeClasses"] == classes
+            and pins[PILOT_CONFIG] == proof["worldConfigMemberSha256"] == sha(build / PILOT_CONFIG)
             and (build / "binarize-world-class-errors.txt").read_bytes() == b"",
             "The complete build must resolve the pinned original stock classes")
     model, = native["models"]
@@ -178,7 +227,8 @@ def sign(args):
                 "roadCutReadbackSha256": proof["roadCutReadbackSha256"], "roadCutAppendSha256": proof["roadCutAppendSha256"],
                 "retainedSurveyedWaterModelsSha256": old.get("surveyedWaterModelsSha256", {})}
 
-    assemble_verified(args, (proof, old, inherited, {model["model"]: build / asset}), placement_receipt)
+    assemble_verified(args, (proof, old, inherited, {model["model"]: build / asset}), placement_receipt,
+                      config=build / PILOT_CONFIG)
 
 
 def main():

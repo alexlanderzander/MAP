@@ -1,0 +1,61 @@
+{
+  "centralCity": {
+    "additionalSignedModels": 673,
+    "allOriginalWorldRecordsAndTerrainBytesPreserved": true,
+    "appendProofSha256": "4ee87cf6a09fb60a4d2fc683dc5c8e376fedbe1e0c521dbb74c7fd57a0aa3d88",
+    "clearBeforeWaterAndFinalDoorApproach": 675,
+    "editableWrpSha256": "d4cc0ddb8e807f4bf29ef027ccc69af5780826db810c460289a617cfc5b39195",
+    "existingWorldRecordsRead": 300997,
+    "heldAtDoorway": 2,
+    "interiorModeCounts": {
+      "entry_room": 11,
+      "ground_floor": 662
+    },
+    "maxAxisPlacementErrorM": 0.0009687499987194315,
+    "nativeSourceModels": 25089,
+    "nativeWorldOrGameplayTestDone": false,
+    "newVerifiedShardPbos": 22,
+    "preflightSha256": "0b61c8ae3b63a932ef7721611c694a6f525facfa020de35add66e56f652c33f7",
+    "signedModelProofSha256": "9cf9cc6795d71418ddcfe8f92608ad9773cfafc462d8460aeac96e023c27ed1d",
+    "sourceCandidates": 6608,
+    "sourceTilesRequiringPackageMerge": 8
+  },
+  "checkedDate": "2026-12-04",
+  "format": "berlin-bulk-native-checkpoint-1",
+  "releaseApproval": false,
+  "wannseeEast": {
+    "auditedPondPlacementsAfterAppend": 50,
+    "editablePlacementReadbackSha256": "6534147edd3bb3bdf5f3cbc96ac643f42349884f2610923978752ad73c7fa4e3",
+    "nativeModelReadbackSha256": "ec5fde5c121a21023d25e2ff703a1092a0ac751c4b0bb6aa77af414ce4df3ce7",
+    "nativeWorldOrGameplayTestDone": false,
+    "newVerifiedNativePondModels": 12,
+    "readback": {
+      "continuousDeepProbeMetres": 6.000000000044318,
+      "deepThroughCrossingMetres": 879.8783154834696,
+      "exactInheritedWetSeamMetres": 95.98250847009693,
+      "sameDeepComponent": true,
+      "unchangedLocalTerrainWords": {
+        "bytes": 7636,
+        "col0SouthRow0": [
+          610,
+          1173
+        ],
+        "col1SouthRow1Inclusive": [
+          692,
+          1195
+        ],
+        "encoding": "row-major south to north little-endian Float32",
+        "sha256": "3839b4c3e68950ab74f89b853baf9f8b130c42e3d0e10cf744c51746cd190a86"
+      }
+    }
+  },
+  "worldClassResolution": {
+    "completePackageOrGameplayVerified": false,
+    "nativeFirstPassLogSha256": "c215515233554d4dfd6e9d9e164dcae8c5390f03489cf6284c0813c0654ba0d3",
+    "nativePrototypePhysicalReadback": "16777216 native elevations, 1048576 material cells, 731 ordered terrain materials, 6 object IDs/transforms and 6 indexed model paths match the source WRP",
+    "newPilotClasses": 38,
+    "worldClassErrorMessagesInFirstPass": 0,
+    "worldFirstPassCompilerSucceeded": true,
+    "worldRecordsInFirstPass": 300997
+  }
+}
