@@ -30,6 +30,22 @@ def verify_engine(args, package, plan):
     launch, process, startup, initial = (read_json(engine / name) for name in files)
     launch_hash, process_hash, startup_hash, initial_hash = (sha(engine / name) for name in files)
     console = sha(engine / "engine.log")
+    if initial.get("format") == "berlin-306097-native-initial-city-loot-1":
+        require(initial["carryProofSha256"] == sha(baseline / "proof.json")
+                and initial["cePlanSha256"] == launch["cePlanSha256"]
+                and initial["compiledWrpSha256"] == launch["compiledWrpSha256"]
+                and initial["terrainArchiveSha256"] == launch["terrainArchiveSha256"]
+                and initial["nativeHiveInitFinished"] is True and initial["nativeGroupFailures"] == 0,
+                "The initial-loot verification differs from the carried CE launch")
+        initial_process = initial["processResultSha256"]
+        initial_startup = initial["startupVerificationSha256"]
+        initial_console = initial["consoleSha256"]
+        initial_groups = initial["nativeLootGroupsLoaded"]
+    else:
+        initial_process = initial["nativeProcessProofSha256"]
+        initial_startup = initial["nativeStartupVerificationSha256"]
+        initial_console = initial["engineConsoleSha256"]
+        initial_groups = initial["nativeLootGroups"]
     require(launch["networkIsolated"] is True and process["outcome"] == "probe_reported_done"
             and startup["nativeHiveInitFinished"] is True and startup["nativeGroupFailures"] == 0
             and launch["packageProofSha256"] == sha(args.prior_package / "package-proof.json")
@@ -37,11 +53,10 @@ def verify_engine(args, package, plan):
             and launch["terrainArchiveSha256"] == package["archives_sha256"][TERRAIN]
             and launch["cePlanSha256"] == startup["cePlanSha256"] == sha(baseline / PLAN)
             and process["launchSha256"] == startup["launchSha256"] == initial["launchSha256"] == launch_hash
-            and initial["nativeProcessProofSha256"] == process_hash
-            and initial["nativeStartupVerificationSha256"] == startup_hash
-            and initial["engineConsoleSha256"] == startup["consoleSha256"] == process["logSha256"]["engine.log"] == console
+            and initial_process == process_hash and initial_startup == startup_hash
+            and initial_console == startup["consoleSha256"] == process["logSha256"]["engine.log"] == console
             and plan["selectedGroups"] == launch["expectedLootGroups"]
-            == startup["nativeLootGroupsLoaded"] == initial["nativeLootGroups"]
+            == startup["nativeLootGroupsLoaded"] == initial_groups
             and initial["nativeInitialLootItems"] > 0, "Previous native CE startup and item-spawn evidence do not bind")
     return launch, initial, initial_hash
 
