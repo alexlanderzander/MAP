@@ -28,6 +28,9 @@ FINISH = re.compile(rf"status=(spawn_failed|incomplete|returned_to_bank)\s+"
                     rf"waded=(0|1|false|true)\s+swam=(0|1|false|true)\s+"
                     rf"swimMetres=({NUMBER})\s+final={VECTOR}")
 MARKER = re.compile(r"\bSCRIPT\s*:\s*\[Berlin (Surveyed Swim|Swim Actor)\] (.*)$")
+ROUTE_SAMPLE = re.compile(rf"\[Berlin Swim Route\] id=([a-z0-9_]+) position={VECTOR}\s+"
+                          rf"swimming=(0|1|false|true)\s+pond=(0|1|false|true)\s+depth=({NUMBER})$")
+ROUTE_TARGET = re.compile(rf"\[Berlin Swim Route\] id=([a-z0-9_]+) targetReached={VECTOR}$")
 PBO_LOAD = re.compile(r"\bENGINE\s*:\s*PBO Load '([^']+)'\s*$", re.IGNORECASE)
 PBO_LOADED = re.compile(r"\bENGINE\s*:\s*Loaded\s*$", re.IGNORECASE)
 MISSION_MOUNT = re.compile(r"\bENGINE\s*:\s*FileSystem: Adding relative directory '([^']+)' to filesystem under name mission\s*$")
@@ -117,7 +120,14 @@ def read_bindings(args):
         "packageProofSha256": package_hash,
         "stagedRoutes": len(reviewed),
     }
-    if mission != MISSION:
+    if "nativeReviewedWaterModels" in routes:
+        require(valid_sha(routes.get("waterWorldProofSha256")) and valid_sha(routes.get("editableWrpSha256"))
+                and routes["editableWrpSha256"] == package["editableWrpSha256"]
+                and routes["nativeReviewedWaterModels"] == sorted(package["surveyedWaterModelsSha256"]),
+                "The extended swim plan does not match the signed water geometry and exact Berlin edition")
+        expected["extendedSwimTargets"] = True
+        expected["editableSwimWorldSha256"] = package["editableWrpSha256"]
+    elif mission != MISSION:
         require(valid_sha(routes.get("editableWrpSha256")) and valid_sha(routes.get("waterWorldProofSha256"))
                 and routes["waterWorldProofSha256"] == package.get("waterWorldProofSha256"),
                 "The scoped swim plan does not match the signed water world proof")
@@ -270,6 +280,50 @@ def parse_trace(records, terrain_hash, routes):
     return cases
 
 
+def seam_evidence(console, routes):
+    observed = {}
+    targets = {}
+    for line in console:
+        if sample := ROUTE_SAMPLE.search(line):
+            name, *position, swimming, pond, depth = sample.groups()
+            observed.setdefault(name, []).append((xyz(position), swimming, pond, float(depth)))
+        if target := ROUTE_TARGET.search(line):
+            name, *position = target.groups()
+            targets.setdefault(name, []).append(xyz(position))
+    require(observed.keys() | targets.keys() <= {row["reach"] for row in routes},
+            "Unexpected route in sealed swim samples")
+    evidence = []
+    for route in routes:
+        name = route["reach"]
+        bank, target = route["bankDayzXYZ"], route["targetDayzXYZ"]
+        length = horizontal_distance(bank, target)
+        dx, dz = (target[0]-bank[0])/length, (target[2]-bank[2])/length
+        start = route["deepStartOffsetM"]
+        samples = []
+        for point, swimming, pond, depth in observed.get(name, []):
+            along = (point[0]-bank[0])*dx + (point[2]-bank[2])*dz
+            if along < start:
+                continue
+            samples.append((along, swimming in ("1", "true") and pond in ("1", "true")
+                            and depth >= 1.35 and distance_from_route(point, bank, target) <= 1.65))
+        reached = targets.get(name, [])
+        target_ok = len(reached) == 1 and horizontal_distance(reached[0], target) <= 1.47
+        progress = [value for value, good in samples if good]
+        complete = (target_ok and len(progress) == len(samples) and len(progress) > 1
+                    and progress[0] <= start + 3.3 and progress[-1] >= length - 3.5
+                    and all(-.12 <= b-a <= 3.3 for a,b in zip(progress, progress[1:])))
+        sections = route["modelSectionProgressM"]
+        entered = sorted(model for model, (a,b) in sections.items() if any(a <= point <= b for point in progress))
+        require(set(sections) == set(route["nativeWaterModelsInDeepSection"]) and len(sections) >= 3,
+                "The extended swim route is missing its exact reviewed native model spans")
+        evidence.append({"reach": name, "deepTargetReachedWhileSwimming": target_ok,
+                         "supportedDeepSwimSamples": len(progress), "recordedDeepSamples": len(samples),
+                         "nativeSwimProgressMetres": round(progress[-1]-progress[0], 4) if progress else 0,
+                         "nativeModelsWithSwimSamples": entered, "allDeepSwimmingSamplesPassed": complete,
+                         "nativeSwimAcrossModelSeams": complete and len(entered) >= 3})
+    return evidence
+
+
 def verify(args):
     launch, result, archives, routes = read_bindings(args)
     logs = read_logs(args.result, result)
@@ -308,6 +362,12 @@ def verify(args):
     cases = parse_trace(trace, launch["terrainArchiveSha256"], routes)
     require(result.get("outcome") == "probe_reported_done", "Native process ended without acknowledging probe completion")
     passed = all(case["dryBankReturnConfirmed"] for case in cases)
+    seam_verified = False
+    if launch.get("extendedSwimTargets"):
+        evidence = seam_evidence(console, routes)
+        cases = [case | extra for case, extra in zip(cases, evidence, strict=True)]
+        seam_verified = passed and all(row["nativeSwimAcrossModelSeams"] for row in cases)
+        passed = seam_verified
     return {"format": "berlin-surveyed-water-swim-verification-1", "evidenceKind": "native_engine",
             "mission": mission, "world": WORLD, "allReviewedRoutesPassed": passed,
             "allThreeRoutesPassed": mission == MISSION and passed, "cases": cases, "nativeLoadedArchives": loaded,
@@ -318,7 +378,7 @@ def verify(args):
             "sourceRuntimeOutcome": result.get("outcome"), "engineProcessExitCode": result["engineProcessExitCode"],
             "launchSha256": result["launchSha256"], "logSha256": result["logSha256"],
             "actorTraceLogs": sorted(traces), "bufferedActorTraceLogs": sorted(buffered),
-            "seamSwimVerified": False, "citywidePlayabilityVerified": False}
+            "seamSwimVerified": seam_verified, "citywidePlayabilityVerified": False}
 
 
 def main():

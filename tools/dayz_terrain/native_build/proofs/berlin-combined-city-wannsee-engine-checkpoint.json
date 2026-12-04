@@ -5,6 +5,14 @@
   "combinedTerrainSha256": "8303aba60d29d5b14d02c43c93e4065566e50941473986115026290b0231b481",
   "nativeWorldPlacements": 301682,
   "signedArchiveCount": 57,
+  "gateCityWaterAndVegetationSuccessor": {
+    "packageProofSha256": "60407fa123d297bc608a145d9da9746717b4bc1e17781e1fbc8e58c57cd46ea6",
+    "compiledTerrainPboSha256": "4601e63111dbf78f02f7ca0e0627f5dfe7d8047fd1b1fb85ffc01210fa00e5aa",
+    "compiledWrpSha256": "e8cd2297d73312b665c55eef4542d0f78027f0a7130168b51232a357eace6a9c",
+    "nativeWorldPlacements": 301784,
+    "nativeWorldPaths": 13942,
+    "signedArchiveCount": 57
+  },
   "centralEconomy": {
     "exportProofSha256": "46ce548df2d4e9f2c4646f70c60cc27dfb53dff3d6a407e0459486a049a786d5",
     "engineProofSha256": "e90dabee6c0600580616a41b30645908826cccd9e613b65568a81aa2536d81cc",
@@ -39,6 +47,15 @@
     "plannedDepthSamples": 262,
     "plannedPondInteriorControls": 60,
     "plannedWetSeamPairs": 101,
+    "repeatNativeWaterLevelProofSha256": "7b46cd46140bbe23efc7d3ae79178bce12c5dd4981f45b1bf146c80af809f89f",
+    "repeatedNativeObservations": 1048,
+    "pondRecognizedAtAllRepeatedObservations": true,
+    "physicallyStableWaterSurfaceVerified": true,
+    "maximumTemporalVisibleWaveVariationMetres": 0.2445,
+    "nativeSeamTraversalPlanSha256": "e8940731076159b475bcabe277d1cae80578f0af3b8b9f53c163bb511d8a95a8",
+    "nativeSeamRoutePlannedLengthMetres": 77,
+    "nativeSeamRoutePlannedContinuousDeepMetres": 50,
+    "nativeSeamRoutePlannedModelCount": 4,
     "wholeEastShoreWorldSwimVerified": false
   },
   "gateSuccessor": {
@@ -100,6 +117,7 @@
     "screenedEditablePlacements": 1637,
     "mergedEditableSuccessorProofSha256": "9aa9df3b5d952eed2e30fb218b231f2842f24641f4cd98578206b2570cecfa49",
     "mergedEditableSuccessorObjectCount": 303438,
+    "successorNativeCompilerStageSha256": "216db059986e1c7331590b57291020fb5fc20e70bff93068ef7ce108105f731f",
     "placementsInCombinedWorldVerified": false
   },
   "overgrowthPilot": {

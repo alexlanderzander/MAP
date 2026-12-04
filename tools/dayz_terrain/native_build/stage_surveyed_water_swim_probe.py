@@ -41,11 +41,19 @@ def stage(args):
     world, world_hash = read_document(args.world_proof)
     plan, plan_hash = read_document(args.plan)
     routes = reviewed_routes(plan, args.output.name)
-    require(plan["waterWorldProofSha256"] == world_hash == package["waterWorldProofSha256"]
-            and plan["editableWrpSha256"] == world["editableWrpSha256"]
-            and package["surveyedWaterModelsSha256"] == world["modelAssetsSha256"],
-            "The routes must match the exact compiled and signed water world")
-    combined = combined_binding(getattr(args, "combined_world_proof", None), package, world_hash, world)
+    if "nativeReviewedWaterModels" in plan:
+        require(plan["waterWorldProofSha256"] == world_hash
+                and plan["editableWrpSha256"] == world["editableWrpSha256"] == package["editableWrpSha256"]
+                and world["releaseApproval"] is False and package["releaseApproval"] is False
+                and plan["nativeReviewedWaterModels"] == sorted(package["surveyedWaterModelsSha256"]),
+                "The extended water routes must match the exact signed successor and surveyed pond meshes")
+        combined = {"extendedSwimTargets": True, "editableSwimWorldSha256": world["editableWrpSha256"]}
+    else:
+        require(plan["waterWorldProofSha256"] == world_hash == package["waterWorldProofSha256"]
+                and plan["editableWrpSha256"] == world["editableWrpSha256"]
+                and package["surveyedWaterModelsSha256"] == world["modelAssetsSha256"],
+                "The routes must match the exact compiled and signed water world")
+        combined = combined_binding(getattr(args, "combined_world_proof", None), package, world_hash, world)
     terrain_sha = verified_terrain_archive(args.package, package, args.dayzmake)
     source = args.probe.read_text(encoding="utf-8")
     require(source.count("class BerlinSwimProbe") == 1 and "void main(" not in source,
@@ -55,7 +63,8 @@ def stage(args):
     for row in routes:
         label = row["reach"]
         bank, deep = (vector(row[field]) for field in ("bankDayzXYZ", "targetDayzXYZ"))
-        branches.append(f'        case {len(branches)}: BerlinSurveyedSwimActive.Begin("{label}", {bank}, {deep}); break;')
+        extended = ", true" if combined.get("extendedSwimTargets") else ""
+        branches.append(f'        case {len(branches)}: BerlinSurveyedSwimActive.Begin("{label}", {bank}, {deep}{extended}); break;')
     text = source + f'''
 ref BerlinSwimProbe BerlinSurveyedSwimActive;
 int BerlinSurveyedSwimIndex;
