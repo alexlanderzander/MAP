@@ -5,6 +5,22 @@
   "editablePlacements": 305337,
   "editableWrpSha256": "5d41ddd52288c9eeef3810160329782447674aeb719a291d5836a7e304fc8e4f",
   "editablePlacementProofSha256": "5a5989e3e69c789cc31863a6b13ff029e8f3ce282023adb0e2dc84972915b750",
+  "privateSignedPackage": {
+    "proofSha256": "309a193045e6176504f5f65a8107876d3d8c8e7d3dd338e538bf9351a59fce76",
+    "compiledWrpSha256": "b77882c5728ff8889080e5d1dec7499055c67c82049b3db4c8070088da339d11",
+    "terrainPboSha256": "11ab65873048fc60de067c50ff3a4d726933923cba9ce4d55a466fe6599a957a",
+    "verifiedPbosAndSignatures": 61,
+    "inheritedNonTerrainPbosUnchanged": 58
+  },
+  "inheritedNativeCentralEconomy": {
+    "carryProofSha256": "c88acf3b933e354651af09ea6f7caa58d6913f66973d8ebd38e5cc135a300fe3",
+    "carriedCePlanSha256": "4ae4a3ebe266f291feacbff12d20b84890551438e73233a8d6291866f97c3f76",
+    "groupsWithUnchangedWorldRecords": 14033,
+    "stockGroups": 11748,
+    "surveyedGroupsWithUnchangedModels": 2285,
+    "inheritedSurveyedLootSlots": 12909,
+    "runtimeStartupOnNewRevision": "pending"
+  },
   "newSignedModelIndexSha256": "67e0e4b6f2a9d50c1646f4df2c3a693fdd0aeb3332ef0ffab066fb6b0828583c",
   "bindingProofSha256": "676ab2ea7372b66316b8452e11c8e1c514de21c1a66ad6872d2feadfe08f1476",
   "batchManifestSha256": "e504a4eacb7b87ee701e44e423aa00214f5f0442a3bcf84c0029e25fe78678c0",
@@ -27,7 +43,11 @@
     "capturedTiles": 78,
     "generatedNonEmptyTiles": 78,
     "polygons": 862,
-    "nativeAiPathVerification": "pending",
+    "nativeAiPathReviewSha256": "58b7a9f088738b738ddc5664ce1c76fbcfee14470105b031004486da1ec3884c",
+    "nativeMeshLoadedAndQueryable": true,
+    "nativePositivePathChecksPassed": 11,
+    "nativePositivePathChecksTotal": 13,
+    "nativeActorMovementTested": false,
     "nativeDriveProofSha256": "a8b410211e2586de0e7e77123255708a29e43de7bc37aed8b103501ad7798656",
     "nativeCarRoadwayAndRigidChecksPassed": 433,
     "nativePoweredCrossingVerified": false

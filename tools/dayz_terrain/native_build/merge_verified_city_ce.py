@@ -216,20 +216,24 @@ def copy_type_base(prior_survey, checked, target, eastern_proto, newer_surveys):
         shutil.copyfile(source, destination)
         require(sha(destination) == checksum, f"Base CE copy changed: {filename}")
         inventory[filename] = checksum
+    return inventory, check_type_vocabulary(target, eastern_proto, newer_surveys), sha(checked / "ce-startup-verification.json")
+
+
+def check_type_vocabulary(mission, prototypes, surveyed):
     vocab = defaultdict(set)
     for name in ("cfglimitsdefinition.xml", "cfglimitsdefinitionuser.xml"):
-        root = ET.parse(target / name).getroot()
+        root = ET.parse(mission / name).getroot()
         for section in root:
             for row in section:
                 if "name" in row.attrib:
                     vocab[row.tag].add(row.attrib["name"])
-    used = {family: {node.attrib["name"] for key in newer_surveys for node in eastern_proto[key].iter(family)}
+    used = {family: {node.attrib["name"] for key in surveyed for node in prototypes[key].iter(family)}
             for family in ("category", "tag", "usage", "value")}
     require(all(names <= vocab[family] for family, names in used.items()), "An added CE group uses an undefined base type category")
-    types = ET.parse(target / "db/types.xml").getroot()
+    types = ET.parse(mission / "db/types.xml").getroot()
     require(types.tag == "types" and len({row.attrib["name"] for row in types.findall("type")}) == len(types.findall("type")) > 0,
             "The native type database is missing or duplicate")
-    return inventory, {family: sorted(names) for family, names in used.items()}, sha(checked / "ce-startup-verification.json")
+    return {family: sorted(names) for family, names in used.items()}
 
 
 def append_xml(before, additions, out, tag):

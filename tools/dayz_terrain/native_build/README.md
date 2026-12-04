@@ -125,6 +125,8 @@ Für den Kartenstand mit 305.337 Objekten prüft `prepare_two_district_loot.py` 
 
 Der Ausgabeordner enthält die Bindungen für 6.210 vorbereitete Bodenpunkte in 1.184 Gebäuden und zwei native Prüflisten. `prepare-loot-survey-set.py` im Riffy-Repository verknüpft die Prüflisten anschließend mit der vollständig signierten Karte. Den Eintrag in die Central Economy entscheidet die DayZ-Bodenprüfung.
 
+`carry_verified_city_ce.py` übernimmt die bereits von DayZ geladenen Lootgruppen in eine neue signierte Kartenrevision. Der Import prüft den bisherigen nativen Start und die initiale Gegenstandsverteilung. Für jede Gruppe müssen Gelände, Objektkennung, Modell und Transformation übereinstimmen. Änderungen an Modellarchiven erfordern zusätzlich einen Vergleich der betroffenen kompilierten Klassen. Mit `--new-floor-run` übernimmt das Skript auch neue Gruppen, sobald alle Rohmessungen zur signierten Zielkarte nachgewiesen sind. Die daraus erzeugte Central Economy erhält einen eigenen DayZ-Starttest.
+
 Für die vermessene Ostzufahrt der Heerstraße kann `stage_measured_road_append.py` die beiden Platzierungen in einer isolierten editierbaren WRP vorbereiten. Der Lauf prüft die Roadway-Fläche gegen die Ausdehnungen aller vorhandenen Modelle im referenzierten Weltstand. Die Binarisierung muss für beide Modelle den Mittelpunkt `[0, 0, 0]` und die zuvor geprüften Roadway-Flächen bestätigen.
 
 ```bash
