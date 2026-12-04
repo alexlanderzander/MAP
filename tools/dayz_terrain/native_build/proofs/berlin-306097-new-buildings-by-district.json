@@ -1,0 +1,107 @@
+{
+  "appendedBuildings": 745,
+  "crs": "EPSG:25833",
+  "districtBoundariesSha256": "fedf7e00b9655c69e7b7edfb1073584ccc09666d85f3cb61be3eaf6d6daa2266",
+  "districts": {
+    "11000001": {
+      "appendedBuildings": 1,
+      "districtName": "Mitte",
+      "finalHeldSites": {},
+      "interiorModes": {
+        "ground_floor": 1
+      },
+      "sourceFloorProposals": 18
+    },
+    "11000002": {
+      "appendedBuildings": 0,
+      "districtName": "Friedrichshain-Kreuzberg",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000003": {
+      "appendedBuildings": 173,
+      "districtName": "Pankow",
+      "finalHeldSites": {},
+      "interiorModes": {
+        "ground_floor": 173
+      },
+      "sourceFloorProposals": 751
+    },
+    "11000004": {
+      "appendedBuildings": 0,
+      "districtName": "Charlottenburg-Wilmersdorf",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000005": {
+      "appendedBuildings": 0,
+      "districtName": "Spandau",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000006": {
+      "appendedBuildings": 0,
+      "districtName": "Steglitz-Zehlendorf",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000007": {
+      "appendedBuildings": 0,
+      "districtName": "Tempelhof-Sch\u00f6neberg",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000008": {
+      "appendedBuildings": 571,
+      "districtName": "Neuk\u00f6lln",
+      "finalHeldSites": {
+        "doorway_threshold_or_approach_requires_grading": 4
+      },
+      "interiorModes": {
+        "entry_room": 6,
+        "ground_floor": 565
+      },
+      "sourceFloorProposals": 7064
+    },
+    "11000009": {
+      "appendedBuildings": 0,
+      "districtName": "Treptow-K\u00f6penick",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000010": {
+      "appendedBuildings": 0,
+      "districtName": "Marzahn-Hellersdorf",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000011": {
+      "appendedBuildings": 0,
+      "districtName": "Lichtenberg",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    },
+    "11000012": {
+      "appendedBuildings": 0,
+      "districtName": "Reinickendorf",
+      "finalHeldSites": {},
+      "interiorModes": {},
+      "sourceFloorProposals": 0
+    }
+  },
+  "editableAppendProofSha256": "74f25c3153f1e30d84e76eb1ee7d6312da43711647a3f2de8346b606c61cc411",
+  "editableWrpSha256": "5fcd380d423e30852733e26b78e1142f1d18cb168ccb86f5acf1ffdf50b6c757",
+  "finalHeldSites": 4,
+  "format": "berlin-native-city-append-by-official-district-1",
+  "releaseApproval": false,
+  "scope": "The additional cohort only. Authored interior and loot proposals await native runtime verification.",
+  "screenProofSha256": "67787fee7689bb53d4635fc4dfc75db0c4afde749731c7288936e3e42fedcccc"
+}
