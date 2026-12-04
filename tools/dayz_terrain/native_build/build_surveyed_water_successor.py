@@ -17,6 +17,7 @@ from stage_reviewed_city_world import SCREENED_RECEIPT, copy_compiler_base, requ
 from stage_wannsee_water_world import REGISTRIES, WORLD, verify_asset
 
 FORMAT = "berlin-surveyed-water-world-compiler-input-1"
+REVIEWED_ROAD_CUT_FORMAT = "berlin-reviewed-road-cut-compiler-input-1"
 HANDOFF = Path("receipts/surveyed-water-handoff.json")
 PLACEMENT = Path("receipts/surveyed-water-world-proof.json")
 MODEL = re.compile(r"riffy/berlinfull/models/water/([a-z0-9_]+)/berlin_water_\1_[0-9]{4}_[0-9]{4}\.p3d")
@@ -62,7 +63,8 @@ def stage(base, parent, candidate, handoff, target):
     require_new(target)
     require(not any(target.is_relative_to(path) for path in (base, parent, candidate)),
             "Place the water compiler stage outside its inputs")
-    previous, package, inherited, pins = predecessor(base, parent, additional_formats=(FORMAT, SCREENED_RECEIPT))
+    previous, package, inherited, pins = predecessor(
+        base, parent, additional_formats=(FORMAT, SCREENED_RECEIPT, REVIEWED_ROAD_CUT_FORMAT))
     proposed = water_additions(base, previous, pins, candidate, handoff)
     models = proposed["modelAssetsSha256"]
     with TemporaryDirectory(prefix="surveyed-water-stage-", dir=target.parent) as temp:

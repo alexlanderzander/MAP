@@ -147,6 +147,28 @@ python3 "$build/stage_surveyed_water_swim_probe.py" --package "$WATER_SIGNED_PAC
   --output "$ISOLATED_MISSIONS/compoundSwim.berlinfull"
 ~~~
 
+## Zwölf Modelle am Ostufer des Großen Wannsees
+
+Der Helfer für das Ostufer prüft die tatsächlichen IDs und Float32-Transformationen der bisherigen 38 Wannsee-Objekte in der editierbaren Vorgänger-WRP. Die signierte Wasserdatei, die amtliche Gewässerkontur und der örtliche Höhenrasterabgleich müssen übereinstimmen. `prepare` versiegelt den Anschluss und die zwölf Compiler-Quellen für denjenigen Weltbau, dessen Stage-Beleg exakt zur signierten Vorgängerkarte passt.
+
+~~~bash
+water=tools/dayz_terrain/native_water
+build=tools/dayz_terrain/native_build
+"$GEO_PYTHON" "$water/compose_wannsee_east_world.py" prepare \
+  --stage "$SIGNED_PREDECESSOR_STAGE" --package "$SIGNED_PREDECESSOR_PACKAGE" \
+  --prior-wannsee "$ORIGINAL_WANNSEE_RECEIPTS" \
+  --pilot-proof "$build/proofs/berlin-havel25-wannsee-static-water-deployment.json" \
+  --source "$EAST_SHORE_SOURCE" --route-proof "$EAST_SHORE_ROUTE_REBIND" \
+  --official "$OFFICIAL_OPEN_WATER_WFS_PAGE" --group "$EAST_SHORE_COMPILER_INPUT" \
+  --output "$EAST_WANNSEE_HANDOFF"
+
+"$GEO_PYTHON" "$water/compose_wannsee_east_world.py" compose \
+  --handoff "$EAST_WANNSEE_HANDOFF" --native-proof "$EAST_SHORE_VERIFIED_ODOL" \
+  --importer "$CITY_IMPORTER" --output "$EAST_WANNSEE_EDITABLE_WORLD"
+~~~
+
+`compose` übernimmt die zwölf Modelle erst nach vollständiger nativer ODOL-Rückleseprüfung. Es erstellt eine neue editierbare WRP und vergleicht alle geerbten Bytes gegen den Vorgänger. Eine weitere Prüfung liest die 50 jetzt vorhandenen Wannsee-Objekte sowie die neue tiefe Verbindung aus der fertigen WRP. Die Ergebnisse stehen in `wannsee-east-world-readback.json`. `wannsee-east-swim-plan.json` bindet den einzelnen Uferweg an genau diesen Kartenstand. Nach Weltkompilierung und Signatur übernimmt der bestehende Missions-Stager den Plan für `wannseeEastSwim.berlinfull`.
+
 
 Alle sieben Höhenkorrekturen des früher modellierten Brücken-Prüfbetts
 sind in Havel-25 bereits vorhanden. Setzt man im Abgleich nur diese sieben
