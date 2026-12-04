@@ -1,0 +1,40 @@
+{
+  "format": "riffy-berlin-pankow-neukoelln-geometry-source-checkpoint-1",
+  "world": "berlinfull",
+  "releaseApproval": false,
+  "parentEditableWrpSha256": "5d41ddd52288c9eeef3810160329782447674aeb719a291d5836a7e304fc8e4f",
+  "parentSignedPackageProofSha256": "309a193045e6176504f5f65a8107876d3d8c8e7d3dd338e538bf9351a59fce76",
+  "nativeBuildingCensusProofSha256": "c5011036eff3acc4e4ee2e937deadf15c5d9a496f73e378915016f89f0eb6794",
+  "nativeBuildingPlacementsInOfficialBerlinBoundaries": 15300,
+  "parentSignedPlacementsByDistrict": {
+    "Mitte": 880,
+    "Friedrichshain-Kreuzberg": 579,
+    "Pankow": 11,
+    "Charlottenburg-Wilmersdorf": 1298,
+    "Spandau": 2021,
+    "Steglitz-Zehlendorf": 7285,
+    "Tempelhof-Schöneberg": 223,
+    "Neukölln": 178,
+    "Treptow-Köpenick": 742,
+    "Marzahn-Hellersdorf": 895,
+    "Lichtenberg": 467,
+    "Reinickendorf": 721
+  },
+  "reboundGeometryProofSha256": "805be399a651191660b130db37fbd7e3b51d4fd099ba31704d994c9b6c817053",
+  "reboundBatchPlanSha256": "548049179c9a8e46eeeecf46b0a11eb8f45ec13daa9a9333c3a62413d9a93dcb",
+  "terrainVertexComparisonsIncludingOverlappingAprons": 71286,
+  "terrainVertexComparisonsByteExact": true,
+  "sourceBuildingCount": 5403,
+  "sourceInteriorCandidates": 4543,
+  "tiles": {
+    "LoD2_392_5821": {"priorityDistrict": "Pankow", "sourceBuildings": 1047, "interiorCandidates": 908},
+    "LoD2_393_5821": {"priorityDistrict": "Pankow", "sourceBuildings": 1010, "interiorCandidates": 900},
+    "LoD2_393_5822": {"priorityDistrict": "Pankow", "sourceBuildings": 491, "interiorCandidates": 379},
+    "LoD2_393_5815": {"priorityDistrict": "Neukölln", "sourceBuildings": 1000, "interiorCandidates": 807},
+    "LoD2_394_5814": {"priorityDistrict": "Neukölln", "sourceBuildings": 926, "interiorCandidates": 760},
+    "LoD2_394_5815": {"priorityDistrict": "Neukölln", "sourceBuildings": 929, "interiorCandidates": 789}
+  },
+  "editableModelExport": "pending",
+  "nativeModelCompilation": "pending",
+  "placementAndGameplayValidation": "pending"
+}

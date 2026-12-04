@@ -48,6 +48,14 @@
     "pointsHeldForFloorHeight": 257,
     "buildingsWithoutAcceptedPoint": 7
   },
+  "separateCorrectedFloorReplay": {
+    "nativeReceiptSha256": "76185a120292b61e4d3e7322257d2e762124a4b45b4608cc697b0e1a991eef8c",
+    "acceptedPointsSha256": "de48099bb887a28883aafec8f8ab04c5dac915d857bcb604b8f81c3e7523a166",
+    "earlierAcceptedPointsSha256": "78fed57b6511e5ef680eab3dff6800b16331fa3feb416e5eccf51a22525158be",
+    "buildings": 7,
+    "acceptedCorrectedPoints": 11,
+    "alreadyInTheVerifiedCombinedCentralEconomy": false
+  },
   "centralEconomyStartupAndItemSpawningVerification": {
     "mergedProofSha256": "266a142220075a5d1485de7a39de2d8d563b282b3f34ebe23fe766f433fcda13",
     "mergedPlanSha256": "1e4bbc20fb4c9d4c56f07519f25b60f8a5ce2e48b8fb3c6a90d8aa36a2ab1377",

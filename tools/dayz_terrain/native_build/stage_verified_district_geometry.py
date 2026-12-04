@@ -41,15 +41,14 @@ def compare_ground(before, after, scope):
     return (b[0]-a[0]) * (b[1]-a[1])
 
 
-def tile_source(name, source, prior, cache, current):
+def tile_source(name, source, prior, cache, current, source_plan, prior_sha):
     require(re.fullmatch(r"LoD2_[0-9]{3}_[0-9]{4}", name), f"Invalid Berlin tile name: {name}")
-    path = source / "batch-plan.json"
-    plan = read_json(path)
+    plan, plan_sha = source_plan
     state_path = source / name / "tile-state.json"
     state = read_json(state_path)
     tile = state["tile"]
     require(plan["format"] == "berlin-city-building-batch" and plan["version"] == 1
-            and plan["mode"] == "geometry" and plan["terrainWrpSha256"] == digest(prior)
+            and plan["mode"] == "geometry" and plan["terrainWrpSha256"] == prior_sha
             and tile["tile"] == name and state["sha256"].keys() == STANDARD_FILES,
             f"Missing terrain-pinned official tile state: {name}")
     entries = [row for row in plan["tiles"] if row["id"] == name]
@@ -72,7 +71,7 @@ def tile_source(name, source, prior, cache, current):
     with NativeGround(prior, FRAME) as old:
         vertices = compare_ground(old, current, check)
     return plan, entries[0], source_folder, {
-        "tile": name, "tileStateSha256": digest(state_path), "previousPlanSha256": digest(path),
+        "tile": name, "tileStateSha256": digest(state_path), "previousPlanSha256": plan_sha,
         "previousFeedSha256": plan["feedSha256"],
         "officialLoD2Sha256": tile["sourceSha256"], "formerTerrainSha256": plan["terrainWrpSha256"],
         "worldWindowUtm": check, "terrainVerticesComparedByteExact": vertices, "sourceBuildingCounts": tile["counts"],
@@ -85,9 +84,13 @@ def stage(args):
     new_sha = digest(args.world)
     require(staged["releaseApproval"] is False and staged["editableWrpSha256"] == new_sha,
             "Expected the exact reviewed editable Berlin terrain")
+    tiles = [(name, Path(source).resolve(), Path(prior).resolve()) for name, source, prior in sorted(args.tile)]
+    plan_paths = {source: source / "batch-plan.json" for _, source, _ in tiles}
+    plans = {source: (read_json(path), digest(path)) for source, path in plan_paths.items()}
+    prior_digests = {prior: digest(prior) for prior in {row[2] for row in tiles}}
     with NativeGround(args.world, FRAME) as current:
-        prepared = [tile_source(name, Path(source), Path(prior), args.cache, current)
-                    for name, source, prior in sorted(args.tile)]
+        prepared = [tile_source(name, source, prior, args.cache, current, plans[source], prior_digests[prior])
+                    for name, source, prior in tiles]
     baseline = prepared[0][0]
     require(len({row[1]["id"] for row in prepared}) == len(prepared)
             and all(all(plan[key] == baseline[key] for key in COMMON_PLAN_FIELDS) for plan, *_ in prepared),
