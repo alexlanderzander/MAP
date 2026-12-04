@@ -1,0 +1,47 @@
+{
+  "format": "berlin-combined-city-wannsee-engine-checkpoint-1",
+  "releaseApproval": false,
+  "combinedPackageProofSha256": "19bd76f1843b39ab2c635be7d58536d50b3cb0ebded0a5a5ac78cb3d59e3e901",
+  "combinedTerrainSha256": "8303aba60d29d5b14d02c43c93e4065566e50941473986115026290b0231b481",
+  "nativeWorldPlacements": 301682,
+  "signedArchiveCount": 57,
+  "centralEconomy": {
+    "exportProofSha256": "46ce548df2d4e9f2c4646f70c60cc27dfb53dff3d6a407e0459486a049a786d5",
+    "engineProofSha256": "e90dabee6c0600580616a41b30645908826cccd9e613b65568a81aa2536d81cc",
+    "consoleSha256": "e53d264d0b5d2ede80ab4e77348f5e6ec5bd4bdfc841e9dd2e84048b9dc4eaa2",
+    "previousStandardGroupsAtVerifiedTransforms": 11748,
+    "nativeGroupsLoaded": 12411,
+    "nativeGroupFailures": 0,
+    "surveyedBuildings": 663,
+    "surveyedSlots": 4426,
+    "initialLootItems": 12113,
+    "nominalItems": 13559,
+    "initialLootSearchTimeoutsObserved": true,
+    "nativeNavmeshFailureReported": true,
+    "hausHuthNativeFloorRecheckPending": true,
+    "itemPickupVerified": false
+  },
+  "wannseeEast": {
+    "nativeVerificationSha256": "cbeee8efbfdb9988f29900b5ebbd750f9f0c4669c1407fd795232a4f9acf7918",
+    "swimPassed": false,
+    "modeledDepthAtTargetM": 1.82827,
+    "nativeWaterAtActor": false,
+    "sameGeometryRecenteredControlPending": true
+  },
+  "gateSuccessor": {
+    "packageProofSha256": "888c45641b5d8dbf6a017ca25a4683ffd7202b45c0e771a05ec6db19bede9697",
+    "nativeWorldPlacements": 301688,
+    "changedArchives": [
+      "berlin_city_lod2_389_5819.pbo",
+      "berlinfull.pbo"
+    ],
+    "retiredStockRecordId": 33672217,
+    "nativePassageTraversalVerified": false
+  },
+  "navigation": {
+    "scopeProofSha256": "46d1a83effe200577a0a05ccd5fa23c2ec75b5c288c9b1e7d19006a7f34b5091",
+    "batchPlanSha256": "00587fcc28dd9fd6808cc3ec1e152665426f7ec8d15541dfe6400f7ce7f634c8",
+    "uniqueTilesPlanned": 5066,
+    "captureOfThisWorldCompleted": false
+  }
+}
