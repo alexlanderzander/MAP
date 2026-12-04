@@ -56,6 +56,12 @@
     "nativeSeamRoutePlannedLengthMetres": 77,
     "nativeSeamRoutePlannedContinuousDeepMetres": 50,
     "nativeSeamRoutePlannedModelCount": 4,
+    "nativeSeamSwimVerificationSha256": "4fe3b2d27fb8b55d8c43baaa6975ad494b88b04b79f6ed464466dbf023ab320e",
+    "nativeSeamRouteConfirmedSwimDisplacementMetres": 60.8276,
+    "nativeSeamRouteConfirmedContinuousDeepMetres": 47.0709,
+    "nativeSeamRouteConfirmedDistinctWaterModels": 4,
+    "nativeSeamRouteDryBankReturnVerified": true,
+    "nativeSeamRouteWindowsClientVerified": false,
     "wholeEastShoreWorldSwimVerified": false
   },
   "gateSuccessor": {
@@ -132,6 +138,8 @@
     "editableTerrainAndModelProofSha256": "0f76653711a64837ae008106f09d1c6b7301f00c77e933ce912ee54a27f2689b",
     "stockCollisionProofSha256": "c0b556ff1183a233a7634888864c0208c2bd1352c96fe45a89b68f4096a96abc",
     "nativeTraversalPlanSha256": "a2bf881778c33adcec1f632cfd1be6a3257c054766c9ae69cb64b6bd6c7bf86d",
+    "westernPlazaOrthophotoSurveySha256": "eb93c289b10abd164f637f7d2fb11ade60d8a7a3942ecfac0823ea4d9cbdecea",
+    "unsurveyedPlazaSidewalkAxisLengthM": 76.65667,
     "routeLengthM": 813.32193,
     "nativeTraversalVerified": false
   },
