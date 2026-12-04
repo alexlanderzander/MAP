@@ -18,6 +18,22 @@ def vector(values):
     return "Vector(" + ", ".join(f"{value:.4f}" for value in values) + ")"
 
 
+def combined_binding(path, package, world_hash, world):
+    expected = package.get("combinedPlacementProofSha256")
+    if expected is None:
+        require(path is None, "A water-only package does not have a combined placement proof")
+        return {}
+    require(path is not None, "The combined city and Wannsee package requires its exact placement proof")
+    combined, checksum = read_document(path)
+    require(combined["format"] == "berlin-combined-city-wannsee-editable-world-1"
+            and checksum == expected and combined["waterPlacementProofSha256"] == world_hash
+            and combined["inheritedTerrainAndCityPlacementBytesIdentical"] is True
+            and combined["editableWrpSha256"] == package["editableWrpSha256"]
+            and combined["appendedWannseeObjects"].keys() == world["modelAssetsSha256"].keys(),
+            "The staged swim uses exactly the reviewed water geometry on the combined signed world")
+    return {"combinedPlacementProofSha256": checksum, "editableCombinedWrpSha256": combined["editableWrpSha256"]}
+
+
 def stage(args):
     require_new(args.output)
     package_file = args.package / "package-proof.json"
@@ -29,6 +45,7 @@ def stage(args):
             and plan["editableWrpSha256"] == world["editableWrpSha256"]
             and package["surveyedWaterModelsSha256"] == world["modelAssetsSha256"],
             "The routes must match the exact compiled and signed water world")
+    combined = combined_binding(getattr(args, "combined_world_proof", None), package, world_hash, world)
     terrain_sha = verified_terrain_archive(args.package, package, args.dayzmake)
     source = args.probe.read_text(encoding="utf-8")
     require(source.count("class BerlinSwimProbe") == 1 and "void main(" not in source,
@@ -95,6 +112,7 @@ Mission CreateCustomMission(string path)
             "routePlanSha256": plan_hash, "packageProofSha256": package_hash,
             "initSha256": digest(init), "stagedRoutes": len(routes),
             "reviewedRouteIds": [row["reach"] for row in routes], "nativeGameRun": False,
+            **combined,
         })
         require_new(args.output)
         mission.rename(args.output)
@@ -104,6 +122,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("package", "world-proof", "plan", "probe", "dayzmake", "output"):
         parser.add_argument("--" + name, type=lambda value: Path(value).resolve(), required=True)
+    parser.add_argument("--combined-world-proof", type=lambda value: Path(value).resolve())
     stage(parser.parse_args())
 
 

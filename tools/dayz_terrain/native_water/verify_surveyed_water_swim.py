@@ -123,6 +123,11 @@ def read_bindings(args):
                 "The scoped swim plan does not match the signed water world proof")
     if mission != MISSION or "reviewedRouteIds" in probe:
         expected["reviewedRouteIds"] = [row["reach"] for row in reviewed]
+    if "combinedPlacementProofSha256" in package:
+        require(valid_sha(package["combinedPlacementProofSha256"]) and valid_sha(package["editableWrpSha256"]),
+                "Invalid combined city and Wannsee placement proof")
+        expected["combinedPlacementProofSha256"] = package["combinedPlacementProofSha256"]
+        expected["editableCombinedWrpSha256"] = package["editableWrpSha256"]
     require(probe.get("format") == "berlin-surveyed-water-swim-probe-1" and
             probe.get("nativeGameRun") is False and all(probe.get(k) == v for k, v in expected.items()),
             "Staged probe does not match package, WRP, mission init or route-plan inputs")

@@ -123,6 +123,8 @@ def package(args):
             "diagnosticOnly": True, "releaseApproval": False, "compilerStageProofSha256": sha(stage_file),
             "parentPackageProofSha256": stage["parentPackageProofSha256"],
             "combinedPlacementProofSha256": stage["combinedPlacementProofSha256"], "physicalCheckOutput": physical,
+            "editableWrpSha256": stage["editableWrpSha256"],
+            "waterWorldProofSha256": stage["waterPlacementProofSha256"], "surveyedWaterModelsSha256": plan["waterAssets"],
             "addedCityBuildings": len(city_models), "addedWannseeWaterObjects": len(water),
             "nativeCityAndWaterGameplayAcceptancePending": True,
             **({"native_compiler_recovery": recovery} if recovery else {}),
