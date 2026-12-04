@@ -1,0 +1,142 @@
+{
+  "editableParentWrpSha256": "5d41ddd52288c9eeef3810160329782447674aeb719a291d5836a7e304fc8e4f",
+  "format": "riffy-berlin-305337-native-party-wall-pair-audit-receipt-1",
+  "nativeGameRun": false,
+  "nativeReaderSha256": "9ed3352827d08d23cbfb8707e63d1ac92fc63b36a326d422f9a28e97d8b65842",
+  "negativeGeometryControls": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/party-wall-source-audit.rzcR54CU/negative-controls.json",
+    "sha256": "ff7c82af53dc813495b78fd9712232d4bb6684ac4aa9fa6be0124ceb54930517"
+  },
+  "nextGate": "Audit other retained neighbor guards for each proposed placement. Pair evidence cannot clear a different edge or authorize a placement.",
+  "parentSignedProofSha256": "309a193045e6176504f5f65a8107876d3d8c8e7d3dd338e538bf9351a59fce76",
+  "placementApproved": false,
+  "previousStockClearSourcePreflightSha256": "dc4ad3a010d6a96151179d28e48d4df8d293cadb56ef7aae7e9074009e96ca0a",
+  "reproducer": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/party-wall-source-audit.rzcR54CU/audit_party_walls.py",
+    "sha256": "7d45a79b4645cd633fd985363ed07958153ada693e7910ad1757aa6bd1efc847"
+  },
+  "sameShardSoleBufferEligiblePairs": 7,
+  "selectableNewWorldPlacementNow": 0,
+  "selectedPairGeometryGoCount": 4,
+  "selectedPairs": [
+    {
+      "bothNativeWallsCoverFullStandingBand": true,
+      "minimumDoorSwingStandingAndWallDistanceM": 1.4090361680331844,
+      "nativeModelHashes": {
+        "LoD2_392_5821:DEBE03YY60000DVf": "ce43640c73987d576810d7a60fa1cdb0445d81f27efb5bfc9109a154b9d8cf5a",
+        "LoD2_392_5821:DEBE03YY60000DfJ": "14607fb326cf104f21fdf5ebb7cce95756ce6b1e047ea0bfe151088791d50074"
+      },
+      "numericPairStripHalfWidthM": 0.0017105388058397076,
+      "otherNeighborHolds": {
+        "LoD2_392_5821:DEBE03YY60000DVf": [
+          "LoD2_392_5821:DEBE03YY600001E6",
+          "LoD2_392_5821:DEBE03YY600003Wb",
+          "LoD2_392_5821:DEBE03YY600005Un",
+          "LoD2_392_5821:DEBE03YY60000B4n"
+        ],
+        "LoD2_392_5821:DEBE03YY60000DfJ": [
+          "LoD2_392_5821:DEBE03YY600005Un"
+        ]
+      },
+      "physicalOverlapM2ConfinedToStrip": 0.029227355166361064,
+      "sharedOfficialEdgeM": 21.78789631859134,
+      "sites": [
+        "LoD2_392_5821:DEBE03YY60000DVf",
+        "LoD2_392_5821:DEBE03YY60000DfJ"
+      ],
+      "upperVisualOverlapM2ConfinedToStrip": 0.02922735718172494
+    },
+    {
+      "bothNativeWallsCoverFullStandingBand": true,
+      "minimumDoorSwingStandingAndWallDistanceM": 6.920727686318688,
+      "nativeModelHashes": {
+        "LoD2_394_5815:DEBE08YYF00002dG": "1ffdfb0b8ebeeedcb2d4e7dbd0f6bd95a8316a6644167c9d48a49cb443c99757",
+        "LoD2_394_5815:DEBE08YYF0000B2X": "6f8c7870d66352d60c7ad6b1193d5c86104495f8ed3912aa1b63a8ffd9ac213d"
+      },
+      "numericPairStripHalfWidthM": 0.0019343544421472297,
+      "otherNeighborHolds": {
+        "LoD2_394_5815:DEBE08YYF00002dG": [
+          "LoD2_394_5815:DEBE08YYF00002uI",
+          "LoD2_394_5815:DEBE08YYF0000AUv"
+        ],
+        "LoD2_394_5815:DEBE08YYF0000B2X": [
+          "LoD2_394_5815:DEBE08YYF00000t0",
+          "LoD2_394_5815:DEBE08YYF00002uI",
+          "LoD2_394_5815:DEBE08YYF0000CTW"
+        ]
+      },
+      "physicalOverlapM2ConfinedToStrip": 0.012403265534494778,
+      "sharedOfficialEdgeM": 15.409402324392216,
+      "sites": [
+        "LoD2_394_5815:DEBE08YYF00002dG",
+        "LoD2_394_5815:DEBE08YYF0000B2X"
+      ],
+      "upperVisualOverlapM2ConfinedToStrip": 0.012403265087321185
+    },
+    {
+      "bothNativeWallsCoverFullStandingBand": true,
+      "minimumDoorSwingStandingAndWallDistanceM": 1.738851923167118,
+      "nativeModelHashes": {
+        "LoD2_393_5821:DEBE03YY600006yj": "1b12694bd2270a0ae4c52bb5750a137d0501a89ad66929490848d3e1183b1fbd",
+        "LoD2_393_5821:DEBE03YY600008BX": "1343c4774a6ef882ff619e3b15fb989fb11c4580a154378a3926b3123e34484b"
+      },
+      "numericPairStripHalfWidthM": 0.0016213281066499792,
+      "otherNeighborHolds": {
+        "LoD2_393_5821:DEBE03YY600006yj": [
+          "LoD2_393_5821:DEBE03YY600006gG",
+          "LoD2_393_5821:DEBE03YY60000A9v",
+          "LoD2_393_5821:DEBE03YY60000Crh",
+          "LoD2_393_5821:DEBE03YY60001s2i"
+        ],
+        "LoD2_393_5821:DEBE03YY600008BX": [
+          "LoD2_393_5821:DEBE03YY600006gG"
+        ]
+      },
+      "physicalOverlapM2ConfinedToStrip": 0.0,
+      "sharedOfficialEdgeM": 6.020585021931488,
+      "sites": [
+        "LoD2_393_5821:DEBE03YY600006yj",
+        "LoD2_393_5821:DEBE03YY600008BX"
+      ],
+      "upperVisualOverlapM2ConfinedToStrip": 0.0
+    },
+    {
+      "bothNativeWallsCoverFullStandingBand": true,
+      "minimumDoorSwingStandingAndWallDistanceM": 0.18413253488803766,
+      "nativeModelHashes": {
+        "LoD2_392_5821:DEBE03YY60000297": "5da45ded8f28d847e3c1e4099c708f7bc18b92233e4b4ae5f1e8e0fef0c435ed",
+        "LoD2_392_5821:DEBE03YY600008Iq": "672bcf53a93ad17096d7603691fb017bcb54bf15c95206a398830b471c93b9f6"
+      },
+      "numericPairStripHalfWidthM": 0.0012607011266687704,
+      "otherNeighborHolds": {
+        "LoD2_392_5821:DEBE03YY60000297": [
+          "LoD2_392_5821:DEBE03YY600006r0",
+          "LoD2_392_5821:DEBE03YY60000Ara"
+        ],
+        "LoD2_392_5821:DEBE03YY600008Iq": [
+          "LoD2_392_5821:DEBE03YY600006r0"
+        ]
+      },
+      "physicalOverlapM2ConfinedToStrip": 0.0,
+      "sharedOfficialEdgeM": 5.903939870808661,
+      "sites": [
+        "LoD2_392_5821:DEBE03YY60000297",
+        "LoD2_392_5821:DEBE03YY600008Iq"
+      ],
+      "upperVisualOverlapM2ConfinedToStrip": 0.0
+    }
+  ],
+  "shadowCoverage": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/party-wall-source-audit.rzcR54CU/shadow.json",
+    "sha256": "66559487acd3d32c8bbef770622b9dc1fcae78102ce1750197c9927b5a034e0f"
+  },
+  "shadowOfficialContactSites": 98,
+  "shadowPairs": 177,
+  "signedPairEvidence": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/party-wall-source-audit.rzcR54CU/pair-proof.json",
+    "sha256": "f6d5f5e9e1295a3f1f3ca0486ba2ea28fdd4d66500ac620444b7f3b92cf73541"
+  },
+  "stockRetirementApproved": false,
+  "world": "berlinfull",
+  "worldChanged": false
+}
