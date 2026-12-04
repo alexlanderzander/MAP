@@ -80,14 +80,19 @@ class BerlinTiergartenWalker
         vector segment = target - start;
         segment[1] = 0;
         float distance = segment.Length();
-        vector along = segment / distance;
-        float projection = Math.Clamp(BerlinGateXZDot(position - start, along), 0, distance);
+        vector along = segment.Normalized();
+        float projection = BerlinGateXZDot(position - start, along);
+        if (projection < 0.0)
+            projection = 0.0;
+        if (projection > distance)
+            projection = distance;
         float displacement = FlatDistance(position, m_Previous);
         m_MaxStep = Math.Max(m_MaxStep, displacement);
         m_MaxDrift = Math.Max(m_MaxDrift, FlatDistance(position, start + along * projection));
         float support = g_Game.SurfaceY(position[0], position[2]);
-        if (m_MaxStep > 0.85 || m_MaxDrift > 0.82 || Math.AbsFloat(position[1] - support) > 0.55 ||
-            m_Actor.IsInWater() || m_Actor.IsInTransport())
+        bool lostSupport = Math.AbsFloat(position[1] - support) > 0.55;
+        bool outsideCorridor = m_MaxStep > 0.85 || m_MaxDrift > 0.82;
+        if (lostSupport || outsideCorridor || m_Actor.IsInWater() || m_Actor.IsInTransport())
         {
             Finish("LEFT_DRY_PATH");
             return;

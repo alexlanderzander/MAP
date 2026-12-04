@@ -5,6 +5,18 @@
   "combinedTerrainSha256": "8303aba60d29d5b14d02c43c93e4065566e50941473986115026290b0231b481",
   "nativeWorldPlacements": 301682,
   "signedArchiveCount": 57,
+  "latestDistrictInventory": {
+    "nativePlacementsByDistrictProofSha256": "4f81a211be0f2070d1d53f1f45ad5947c8250f105496fae21a6994ab8244b6ef",
+    "surveyedNativeCityBuildingsWithinBerlin": 13596,
+    "districtsWithSurveyedNativeCityBuildings": 11,
+    "lichtenbergSurveyedNativeBuildings": 0,
+    "reinickendorfSurveyedNativeBuildings": 4,
+    "pankowSurveyedNativeBuildings": 1,
+    "lichtenbergReinickendorfGeometryProofSha256": "86415d4f3a04358eaaf2cac713cea7fbda6884f8782f6c4bad54a79dfe9d3ed5",
+    "sourceGeometriesInBothDistrictTiles": 4048,
+    "sourceInteriorCandidatesInBothDistrictTiles": 2349,
+    "newDistrictNativePlacementsVerified": false
+  },
   "gateCityWaterAndVegetationSuccessor": {
     "packageProofSha256": "60407fa123d297bc608a145d9da9746717b4bc1e17781e1fbc8e58c57cd46ea6",
     "compiledTerrainPboSha256": "4601e63111dbf78f02f7ca0e0627f5dfe7d8047fd1b1fb85ffc01210fa00e5aa",
@@ -131,7 +143,16 @@
     "nativeWrpPlacementReadbackVerified": true,
     "lootSourceProofSha256": "ec833acbce7f7a5d67057946be679ffd504009c93b1e77485aed5afdb481a59e",
     "sourceCheckedEasternFloorPoints": 8849,
-    "nativeEasternFloorPointsVerified": false,
+    "nativeEasternFloorSurveyCompleted": true,
+    "nativeEasternFloorProofSha256": "5d34399429671c1df8b58a2178584fed55bdb8e3f8796a464db55540a3800ecf",
+    "nativeVerifiedEasternFloorPoints": 8476,
+    "nativeVerifiedEasternFloorBuildings": 1621,
+    "nativeHeldEasternFloorPoints": 373,
+    "nativeEasternBuildingsWithoutApprovedFloorPoints": 16,
+    "easternOnlyCeExportSha256": "894f25c74aed87afaf31f56957556688279ac8ef8d1bf42029d7c4b52f930e4c",
+    "eastAndInheritedCeMergeProofSha256": "cbd97eceff0679d6dc7a15e000fdb9a0aa73016b8a74d51d52d311eb2f36847d",
+    "eastAndInheritedMergedCeGroups": 14033,
+    "eastAndInheritedCeSpawnVerified": false,
     "placementsInCombinedWorldVerified": false
   },
   "tiergartenRoute": {
@@ -141,7 +162,18 @@
     "westernPlazaOrthophotoSurveySha256": "eb93c289b10abd164f637f7d2fb11ade60d8a7a3942ecfac0823ea4d9cbdecea",
     "unsurveyedPlazaSidewalkAxisLengthM": 76.65667,
     "routeLengthM": 813.32193,
+    "editableBremerVegetationSuccessorProofSha256": "6e642efebcc9d0f90717f8751e7c0a8685bf280ea0fef14ff64abcec9698f8b2",
+    "editableBremerVegetationPlacementCount": 192,
     "nativeTraversalVerified": false
+  },
+  "heerstrasseAndBremerSuccessor": {
+    "editableWorldProofSha256": "23e22073559e99a1bf538bfd7025b83b291312ab4caf225e39a3d9e39ce9e0bc",
+    "editableWrpSha256": "17a9092735ffeab8cd93677514b4422ec94538ebb87f37006a98ea2466e4c855",
+    "editableWorldPlacements": 303633,
+    "realRoadwayJoinedSpanM": 251.273,
+    "rigidPhysicsSourceCandidateSpanM": 166.273,
+    "westApproachHeldFromStationM": -15,
+    "nativeVehicleTraversalVerified": false
   },
   "overgrowthPilot": {
     "location": "Haus Huth",
