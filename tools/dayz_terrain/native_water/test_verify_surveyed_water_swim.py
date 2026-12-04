@@ -60,7 +60,8 @@ def write_document(path, value):
 
 
 def sealed_fixture(root, *, mission=MISSION, routes=ROUTES, lines=None, mount_mission=None,
-                   extra_mount=None, probe_ids=None, result_outcome="probe_reported_done"):
+                   extra_mount=None, probe_ids=None, result_outcome="probe_reported_done",
+                   survivors_hash="5" * 64):
     artifacts = SimpleNamespace(**{name: root / name for name in
                                    ("package_proof", "probe", "init", "routes", "launch", "result")})
     case_archive = "berlin_city_lod2_371_5809.pbo"
@@ -81,12 +82,13 @@ def sealed_fixture(root, *, mission=MISSION, routes=ROUTES, lines=None, mount_mi
     launch = {**probe, "format": "berlin-surveyed-water-swim-runtime-1", "evidenceKind": "native_engine",
               "swimProbeInputProofSha256": write_document(artifacts.probe, probe), "world": "berlinfull",
               "cases": len(ids), "dayzServerSha256": "4" * 64, "addonRoot": ROOT, "networkIsolated": True,
-              "survivorsArchiveSha256": "5" * 64}
+              "survivorsArchiveSha256": survivors_hash}
     result = {"format": "berlin-surveyed-water-swim-process-result-1", "outcome": result_outcome,
               "engineProcessExitCode": 0, "launchSha256": write_document(artifacts.launch, launch), "logSha256": {}}
-    console_lines = (archive_log("berlinfull") + archive_log(Path(case_archive).stem) +
-                     archive_log("riffy_survivors", str(Path(ROOT).parent / "@riffysurvivors")) +
-                     [mount(mount_mission or mission)])
+    console_lines = archive_log("berlinfull") + archive_log(Path(case_archive).stem)
+    if survivors_hash is not None:
+        console_lines += archive_log("riffy_survivors", str(Path(ROOT).parent / "@riffysurvivors"))
+    console_lines.append(mount(mount_mission or mission))
     if extra_mount:
         console_lines.append(mount(extra_mount))
     for name, records in (("engine.log", console_lines), ("script_example.log", trace() if lines is None else lines)):
@@ -157,6 +159,11 @@ class SwimEvidenceTest(unittest.TestCase):
             (root / "engine.log").write_text("Different run\n")
             with self.assertRaisesRegex(ValueError, "log hash mismatch"):
                 verify(artifacts)
+
+    def test_existing_stock_only_launch_without_companion_can_be_verified(self):
+        with TemporaryDirectory() as directory:
+            artifacts = sealed_fixture(Path(directory), survivors_hash=None)
+            self.assertEqual(verify(artifacts)["nativeLoadedCompanionArchives"], {})
 
     def test_scoped_one_and_multiple_routes_use_generic_pass_result(self):
         for approved in ([TEGEL], [TEGEL, ROUTES[0]]):

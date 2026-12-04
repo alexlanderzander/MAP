@@ -282,8 +282,8 @@ def verify(args):
         raise ValueError(f"Native engine loaded {len(loaded)}/{len(archives)} Berlin archives; missing: {names}")
     runtime_root = PurePosixPath(launch["addonRoot"]).parent
     companion = {}
-    if "survivorsArchiveSha256" in launch:
-        survivors_hash = launch["survivorsArchiveSha256"]
+    survivors_hash = launch.get("survivorsArchiveSha256")
+    if survivors_hash is not None:
         companion_archives = archive_loads(console, str(runtime_root / "@riffysurvivors"), {"riffy_survivors.pbo"})
         require(valid_sha(survivors_hash) and companion_archives == ["riffy_survivors.pbo"],
                 "Missing native load record for the pinned Riffy Survivors archive")
