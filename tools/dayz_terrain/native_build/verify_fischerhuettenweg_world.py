@@ -20,7 +20,7 @@ from prepare_potsdamer_survey import triangle_height
 from verify_city_wrp import IDENTITY, objects, prefix_end, require
 
 
-def binary_lods(path, pose):
+def binary_lods(path, pose, *, include_visual=False):
     with path.open("rb") as file, mmap(file.fileno(), 0, access=ACCESS_READ) as data:
         require(data[:4] == b"MLOD", f"Expected editable MLOD: {path.name}")
         at = 12
@@ -59,7 +59,9 @@ def binary_lods(path, pose):
                 if name == b"#EndOfFile#":
                     break
             resolution = unpack_from("<f", data, at)[0]
-            if isclose(resolution, 1e13, rel_tol=1e-7):
+            if include_visual and isclose(resolution, 1.0, rel_tol=1e-7):
+                captured["visual"] = faces
+            elif isclose(resolution, 1e13, rel_tol=1e-7):
                 captured["geometry"] = faces
             elif isclose(resolution, 3e15, rel_tol=1e-7):
                 require(textures == {"dz\\surfaces\\data\\roadway\\concrete_ext.paa"}, f"Unexpected roadway texture: {path.name}")

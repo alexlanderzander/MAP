@@ -44,6 +44,12 @@ Mit `--review-pair-overlaps` prüft der Standortfilter überlappende Kandidaten 
 
 Der erste vollständige Lauf prüfte 25.089 native Quellen, 6.608 Gebäude aus bisher freien Kacheln und 300.997 vorhandene Weltobjekte. Nach den Wasser- und Eingangsprüfungen liegen **673 zusätzliche Gebäude** in der editierbaren WRP und in **22 signierten Modell-PBOs** vor. Der kombinierte Kartenbuild, die tatsächlichen Tür- und Lootprüfungen sowie die Ortstests folgen auf demselben Kandidaten. [Prüfbeleg](fixtures/berlin-bulk-native-checkpoint.json)
 
+## Überwachsene Fassaden
+
+`prepare_huth_facade_ivy.py` verwendet die tatsächliche Berliner Fassadenfläche, die fotografisch vermessenen Öffnungen und die amtlichen Verkehrsflächen. Zwei Efeuformen aus dem DayZ-Grundspiel werden aufgerichtet und an unterschiedliche Stellen am Haus Huth gesetzt. Der WRP-Import prüft Höhe, Drehung und unveränderte Bestandsobjekte. Die Modelle besitzen eine leere Kollisionsgeometrie. Das Terrain referenziert die installierten Modelle über `DZ_Plants_Bliss`. Die native Ansicht der Platziervariante ist eine eigene Spielprüfung.
+
+Hashima dient als gestalterische Referenz für verwilderte Gebäude und Wege. Der Workshop-Eintrag nennt für die eigenen umtexturierten Assets ein Weiterpackverbot. [Hashima Islands Assets](https://steamcommunity.com/sharedfiles/filedetails/?id=3001202420)
+
 ## Wannsee-Wassermodelle in eine Testwelt übernehmen
 
 Der Wannsee-Stager übernimmt die geprüfte editierbare WRP, 13 native Wassermodelle und die bisherigen Prüfsummen in ein separates Compiler-Projekt. Der Launcher prüft die vollständige Eingabeliste vor der Kompilierung. Fehlende Standardmaterialien werden im lokalen Arbeitslaufwerk ergänzt. `GEO_PYTHON` verweist auf die Python-Umgebung mit Shapely.

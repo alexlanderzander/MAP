@@ -32,7 +32,10 @@
     "recenteredRuntimeVerificationSha256": "5050bdb19b5176cd47115dcd27a308b217d17cf8d35ab05999a7d0287ec60803",
     "recenteredNativeDepthAtOuterControlM": 1.81808,
     "recenteredNativeSwimDistanceM": 11.4033,
-    "recenteredDryBankReturnVerified": true
+    "recenteredDryBankReturnVerified": true,
+    "remainingEastShoreNativeModelProofSha256": "112fa2df5feaa09a5e65c0a7fd5f74dbd3d22bbcfe9cb0fa4130d55d1f2309e9",
+    "remainingEastShoreNativeModelsVerified": 59,
+    "wholeEastShoreWorldSwimVerified": false
   },
   "gateSuccessor": {
     "packageProofSha256": "888c45641b5d8dbf6a017ca25a4683ffd7202b45c0e771a05ec6db19bede9697",
@@ -82,6 +85,16 @@
     "sourceIssues": 12,
     "editableModelReportSha256": "ad3c9d20a0adccab914a28bc092eb1dcf04bd5d578913d02455e80876f9b2f1a",
     "verifiedEditableModels": 4577,
-    "nativeValidationPending": true
+    "nativeSignedModelProofSha256": "741a43a85ddc237d41bffeae912816036a77aaaf4c248ce4d4daf9ef65bf6ad5",
+    "verifiedSignedNativeModels": 4577,
+    "placementsInCombinedWorldVerified": false
+  },
+  "overgrowthPilot": {
+    "location": "Haus Huth",
+    "stockReferenceReadbackSha256": "0032f850177b455f481aa18bbc42e35c87c54969d507a276d3275a232b655723",
+    "editablePlacementProofSha256": "1eddda66cdffa783d0d9374cab70d2632c71e68ea71a6a1cc93d6e596272ff3e",
+    "stockIvyPlacements": 2,
+    "verifiedTerrainAndExistingRecordBytesUnchanged": 301772,
+    "nativeVisualCheckPending": true
   }
 }
