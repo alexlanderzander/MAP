@@ -239,7 +239,13 @@
     "plannedSwimRouteLengthM": 35,
     "continuousDeepSegmentM": 21,
     "minimumSharedSurveyAndNativeTerrainDepthM": 1.5,
-    "nativeSwimToTargetInSignedParentVerified": false
+    "nativeSwimToTargetInSignedParentVerified": true,
+    "nativeSwimVerificationSha256": "055ff7fb4debcb7e2818658578770bf8197f9616661e9b8ceaa4a9827cbe4db4",
+    "nativeSwimDisplacementMetres": 20.4735,
+    "continuousDeepNativeSwimSamplesPassed": 10,
+    "nativeReturnToDryBankVerified": true,
+    "nativeLoadedBerlinArchives": 61,
+    "riffySurvivorsLoaded": true
   },
   "pankowNeukoellnSignedAssetBatches": {
     "nativeBuildProofSha256": "f9fd68ac231f6eb36382f05c308f4159df990ddd2ed6aa669bdeef311b5670c1",
