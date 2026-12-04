@@ -114,7 +114,7 @@ def fit(model, record, ground):
     if roof_margin < MODEL_MARGIN:
         return 'surveyed_roof_headroom', results, None
 
-    slots = loot_slots(model['name'], room, center, inward, elevation)
+    slots = loot_slots(model['name'], room, center, inward, floor)
     if not slots:
         return 'no_verified_loot_slots', results, None
     east, up, north = model['dayzXYZ']

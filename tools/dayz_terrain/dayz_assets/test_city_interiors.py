@@ -7,8 +7,9 @@ import unittest
 import shapely
 from shapely.geometry import LineString, Point, Polygon, box
 
-from city_interiors import DOOR_HEIGHT, DOOR_WIDTH, FLOOR_Y, generate, rectangle
+from city_interiors import DOOR_HEIGHT, DOOR_WIDTH, FLOOR_Y, generate, loot_slots, rectangle, roadway_elevation
 from native_ground import NativeGround
+from native_room_fit import affine_height
 
 
 def model_for(footprint):
@@ -92,6 +93,53 @@ class InteriorTest(unittest.TestCase):
                 for slot in result["interior"]["lootSlots"]:
                     x, z, y = slot["localXYZ"]
                     self.assertAlmostEqual(y, terrain.height(8 + x, 8 + z) - 35 + FLOOR_Y + 0.05, places=4)
+
+    def test_loot_uses_the_exported_floor_over_a_clamped_terrain_slope(self):
+        cases = ((box(0, 0, 13, 9), 35.8, "ground_floor", "0002", (3, 3)),
+                 (box(0, 0, 50, 20), 37.55, "entry_room", "0003", (27, 3)))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "fixture.wrp"
+            heights = [35.0 + 0.9 * column for _ in range(8) for column in range(8)]
+            path.write_bytes(struct.pack("<4s4If64f", b"1WZD", 1, 1, 8, 8, 96, *heights))
+            with NativeGround(path, [0, 0, 96, 96]) as terrain:
+                for footprint, base, mode, suffix, position in cases:
+                    with self.subTest(mode=mode):
+                        model = model_for(footprint)
+                        model["originUtm"] = (8, 8, base)
+                        result, reason = generate(model, footprint, lambda _: False, lambda point: abs(point.y), terrain)
+                        self.assertIsNone(reason)
+                        self.assertEqual(result["interior"]["mode"], mode)
+                        slot = next(s for s in result["interior"]["lootSlots"] if s["id"].endswith(suffix))
+                        self.assertEqual(tuple(slot["localXYZ"][:2]), position)
+                        x, z = position
+                        floor = result["roadway"]
+                        faces = [[floor["vertices"][i] for i in indices] for indices in floor["faces"]]
+                        hits = [face for face in faces if Polygon([p[:2] for p in face]).covers(Point(x, z))]
+                        self.assertTrue(hits)
+                        for face in hits:
+                            plane = affine_height([p[:2] for p in face], [p[2] for p in face])
+                            self.assertAlmostEqual(slot["localXYZ"][2], plane(x, z) + 0.05, delta=0.00006)
+                        old_y = max(FLOOR_Y, terrain.height(8 + x, 8 + z) - base + FLOOR_Y) + 0.05
+                        self.assertGreater(slot["localXYZ"][2] - old_y, 0.02)
+
+    def test_roadway_sampling_accepts_shared_edges_but_not_gaps_or_conflicting_surfaces(self):
+        floor = {"vertices": [(0, 0, 0.10), (6, 0, 0.34), (0, 6, 0.16), (6, 6, 0.60)],
+                 "faces": [(0, 1, 2), (1, 3, 2)]}
+        elevation = roadway_elevation(floor)
+        self.assertAlmostEqual(elevation(3, 3), 0.25)
+        self.assertIsNone(elevation(6.001, 3))
+        raised = [(x, z, y + 3) for x, z, y in floor["vertices"][:3]]
+        overlap = {"vertices": floor["vertices"] + raised, "faces": floor["faces"] + [(4, 5, 6)]}
+        self.assertIsNone(roadway_elevation(overlap)(2, 2))
+
+    def test_unsupported_slot_does_not_shift_remaining_ids_or_positions(self):
+        floor = {"vertices": [(0, 0, FLOOR_Y), (8, 0, FLOOR_Y), (0, 8, FLOOR_Y), (8, 8, FLOOR_Y)],
+                 "faces": [(0, 1, 2), (1, 3, 2)]}
+        slots = loot_slots("building", box(0, 0, 12, 8), (6, 0), (0, 1), floor)
+        self.assertEqual([(slot["id"], slot["localXYZ"][:2]) for slot in slots], [
+            ("building_floor_0001", [6., 4.]), ("building_floor_0002", [3., 3.]),
+            ("building_floor_0004", [3., 6.]), ("building_floor_0005", [6., 6.]),
+        ])
 
     def test_large_true_footprint_can_have_a_local_entrance_room(self):
         footprint = box(0, 0, 50, 20)

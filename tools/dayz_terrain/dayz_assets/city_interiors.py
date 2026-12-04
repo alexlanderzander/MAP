@@ -1,6 +1,7 @@
 """Generate an explicit, traversable ground-floor candidate inside surveyed exterior geometry."""
 
 import math
+from struct import pack, unpack
 
 import shapely
 from shapely.geometry import Point, Polygon, box
@@ -148,10 +149,36 @@ def cut_facade(surfaces, center, axis, inward, bottom, head):
     return output
 
 
-def loot_slots(name, room, center, inward, elevation):
+def roadway_elevation(floor):
+    """Interpolate a containing Roadway face in its serialized float32 coordinates."""
+    vertices = [unpack("<3f", pack("<3f", *vertex)) for vertex in floor["vertices"]]
+    triangles = [[vertices[index] for index in face] for face in floor["faces"]]
+    index = shapely.STRtree([Polygon([point[:2] for point in triangle]) for triangle in triangles])
+
+    def elevation(x, z):
+        x, z = unpack("<2f", pack("<2f", x, z))
+        heights = []
+        for face in index.query(Point(x, z), predicate="covered_by"):
+            (ax, az, ay), (bx, bz, by), (cx, cz, cy) = triangles[face]
+            determinant = (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
+            if not determinant:
+                continue
+            b = ((x - ax) * (cz - az) - (z - az) * (cx - ax)) / determinant
+            c = ((bx - ax) * (z - az) - (bz - az) * (x - ax)) / determinant
+            heights.append(ay + b * (by - ay) + c * (cy - ay))
+        # A conforming shared edge yields the same height from either face.
+        if heights and max(heights) - min(heights) <= 1e-6:
+            return min(heights)
+        return None
+
+    return elevation
+
+
+def loot_slots(name, room, center, inward, floor):
     safe = room.buffer(-0.45)
     if safe.is_empty:
         return []
+    elevation = roadway_elevation(floor)
     cx, cz = center
     nx, nz = inward
     candidates = [safe.representative_point()]
@@ -166,8 +193,12 @@ def loot_slots(name, room, center, inward, elevation):
         if distance < 1.55 or not safe.covers(point) or any(other.distance(point) < 1.45 for other in used):
             continue
         used.append(point)
-        result.append({"id": f"{name}_floor_{len(result) + 1:04d}",
-                       "localXYZ": [round(point.x, 4), round(point.y, 4), round(elevation(point.x, point.y) + 0.05, 4)],
+        x, z = round(point.x, 4), round(point.y, 4)
+        height = elevation(x, z)
+        if height is None:
+            continue
+        result.append({"id": f"{name}_floor_{len(used):04d}",
+                       "localXYZ": [x, z, round(height + 0.05, 4)],
                        "usage": "floor"})
     return result
 
@@ -265,7 +296,7 @@ def generate(model, footprint, approach_blocked, road_distance, terrain=None):
             continue
         walls = footprint.difference(room).difference(portal)
         wall_triangles = triangulated(walls)
-        slots = loot_slots(model["name"], room, center, inward, elevation)
+        slots = loot_slots(model["name"], room, center, inward, floor)
         if not slots or not wall_triangles:
             continue
         ceiling = triangulated(room)
