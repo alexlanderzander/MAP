@@ -1,0 +1,105 @@
+{
+  "disjointPreliminarySitesExcluded": 882,
+  "editableWrpSha256": "5d41ddd52288c9eeef3810160329782447674aeb719a291d5836a7e304fc8e4f",
+  "exactCityGmlIdsAndCaseInsensitiveClassesDisjointFrom882": true,
+  "exactNeighborProjection": {
+    "maximumUnbufferedOverlapM2": 0.0009929455873353144,
+    "maximumUnbufferedProjectedPhysicalOverlapM2": 0.0009929455873353144,
+    "sitesHeldOnlyByNeighborBuffer": 100,
+    "sitesWithAtLeastOneExactSurveyedSharedEdge": 98,
+    "sitesWithSeparationBufferContactsOnly": 110
+  },
+  "format": "riffy-berlin-305337-pankow-neukoelln-stock-clear-source-preflight-receipt-1",
+  "nativeGameRun": false,
+  "nativePhysicsModelReadbacksVerified": 113,
+  "nonexclusiveHoldCounts": {
+    "held_exact_body_or_entry_requires_adjacent_tile_review": 3,
+    "held_missing_or_shifted_roadway_under_sill": 3,
+    "held_neighbor_body_or_entry_buffer_contact": 110,
+    "held_official_transport_buffer_contact": 4
+  },
+  "normativeSourceChecks": {
+    "maximumExteriorSillDeltaM": 0.28,
+    "projectedOfficialAndNeighborGuardM": 0.005,
+    "roadwaySillAndLootFloorToleranceM": 0.02,
+    "standingHalfWidthM": 0.25,
+    "standingNominalHeightM": 1.8
+  },
+  "officialStreetReceiptSha256": "5338359ddfa6529af0507894f1aa3ae4e38484d5d89aed867543ad76c2d8d807",
+  "officialWaterManifestSha256": "806c60779ca7dfab155b1f880d1a921a5a19bf5d097d371f195a98f39c99cedc",
+  "parentSignedPackageProofSha256": "309a193045e6176504f5f65a8107876d3d8c8e7d3dd338e538bf9351a59fce76",
+  "placementApproved": false,
+  "previousSiteScreenSha256": "5e643edcc3bb6df3da9d3a7d457a334a6b578fa832f2436fb2e4f4ec3a9c1e9a",
+  "previousStockFollowUpSha256": "1ff1d8bf1117c04b631bcbc5a15f8ff20dceb560a0a8eb040f6670f6a64ca69c",
+  "releaseApproval": false,
+  "reproducer": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/stock-clear-source-preflight.PG5cDUwa/preflight.py",
+    "sha256": "dc8e951f01e9a7dc08645dd938076bd55da67c215ee273525eeae2ee2a782a9b"
+  },
+  "requiredForUse": [
+    "Stage only these signed model members and bind the actual final combined WRP and archive receipts.",
+    "Check final f32 placements plus native Geometry and Roadway against all retained current-world and actual incoming placements.",
+    "Keep the 5 mm buffer holds. Resolve shared walls through a measured paired source and native contact review.",
+    "Verify same-package threshold, standing floor, ingress, egress and loot controls in the engine."
+  ],
+  "sealedNativeCohortProof": {
+    "nativeModels": 5403,
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/current-exporter-recovery.i8olkdjZ/private-native-runner.tdlJCLS2/run-private-native/proof.json",
+    "sha256": "f9fd68ac231f6eb36382f05c308f4159df990ddd2ed6aa669bdeef311b5670c1",
+    "signedArchives": 6
+  },
+  "selectedCases": [
+    {
+      "className": "Land_berlin_debe03yy6000005j",
+      "expectedF32PlacementTransformSha256": "7092ff444381b4044a3ef4fdad3fa8f63f51303cd476f3a97e8e5d5fdf86a61c",
+      "nativeModelPath": "riffy/berlinfull/models/city/lod2_393_5821/berlin_debe03yy6000005j.p3d",
+      "nativeOdolSha256": "ae3eb22b9cb0bb9de7853ecbb38f97a4d62a98070e50614cb7373d35bda8302e",
+      "officialSite": "LoD2_393_5821:DEBE03YY6000005j",
+      "sourceMlodSha256": "f9b8e3bd29910a479522e3871b351979c6a6e57a4cf5feedf1d463f20d317136",
+      "sourceRoadwayProbeDayzXYZ": [
+        25196.6955,
+        40.21541264984575,
+        25019.6015
+      ]
+    },
+    {
+      "className": "Land_berlin_debe03yy600005c8_89611070296b0e1c",
+      "expectedF32PlacementTransformSha256": "5280c8fbdeac05bcc4ffe55f6c2f392b007df612e005ec19bc3cc890ee4400bd",
+      "nativeModelPath": "riffy/berlinfull/models/city/lod2_393_5822/berlin_debe03yy600005c8_89611070296b0e1c.p3d",
+      "nativeOdolSha256": "c5d43f60ce264dc07b227bfa0ad8d6c2bfcec24cca5411b68f3b8f444d08fa1e",
+      "officialSite": "LoD2_393_5822:DEBE03YY600005c8",
+      "sourceMlodSha256": "91313eba60756f206c3cf45d88e9c974a44e2b7ab02f3118d7358f706d16d11c",
+      "sourceRoadwayProbeDayzXYZ": [
+        25016.765,
+        53.14286501608644,
+        26076.0732
+      ]
+    },
+    {
+      "className": "Land_berlin_debe08yyf000034j",
+      "expectedF32PlacementTransformSha256": "6ba8dc6ecd2bf76256a2f475f244f147b204d99c9e94f454972931c4ce7a608e",
+      "nativeModelPath": "riffy/berlinfull/models/city/lod2_394_5814/berlin_debe08yyf000034j.p3d",
+      "nativeOdolSha256": "dc13c530081096e865d6a22c019d1c922b88882689c020fb701ab746b40caef1",
+      "officialSite": "LoD2_394_5814:DEBE08YYF000034j",
+      "sourceMlodSha256": "392e761315973fee6c86c363b42a9786cb1ae7b7b864c88f68b0f41516f95ab5",
+      "sourceRoadwayProbeDayzXYZ": [
+        26130.5181,
+        36.78583765882002,
+        18925.1526
+      ]
+    }
+  ],
+  "selectedForSeparatePlacementReadback": 3,
+  "sourceBatchPlanSha256": "669c462367adf03204f2c8e5dc82d0f1dd05a5c78a4da53eb6eed65fa23dd09b",
+  "sourceCaseReceipt": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-source.BJ6KDUT7/stock-clear-source-preflight.PG5cDUwa/source-preflight-final.json",
+    "sha256": "dc4ad3a010d6a96151179d28e48d4df8d293cadb56ef7aae7e9074009e96ca0a"
+  },
+  "sourceRoadwayControlWithoutLootSlot": 23,
+  "standingSourceControlsVerified": 110,
+  "stockClearSitesExamined": 113,
+  "stockRetirementApproved": false,
+  "world": "berlinfull",
+  "worldChanged": false,
+  "worldObjectCount": 305337
+}
