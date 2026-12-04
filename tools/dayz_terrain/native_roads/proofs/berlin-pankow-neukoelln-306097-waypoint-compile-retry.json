@@ -1,0 +1,54 @@
+{
+  "archivedControllerComparison": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/compile-retry.FfC9gZNK/compile-correction-checks.json",
+    "sha256": "a14258489171249c2b653b8844f8537d75b45bedc11fb9680984cb960075542f"
+  },
+  "boundCompiledWrpSha256": "16c4914cb3bf0f8c587ecc02728b755224583f4049071894f8c64eb2fe050ebf",
+  "boundTerrainArchiveSha256": "4134093a0db2d4bef63a5afb25800a7bf228eb993ce78d78853b34fbccad9b02",
+  "engineSignal": 11,
+  "failedEngineLog": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/private-waypoint-run/engine.log",
+    "sha256": "32fbe603189a9309fb0f9fb7cf6033d6e40fd49928d3af6ac5dae7b5f9c0e1ce"
+  },
+  "failedEngineResult": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/private-waypoint-run/result.json",
+    "sha256": "a10848c3457e893625565b5257512b1a224cf870d2a7e20da3209a907ea72de4"
+  },
+  "failedInvocation": "56588e3d245540c3b41d398219d50fe1",
+  "failedRuntimeModule": "World",
+  "failedScriptLog": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/private-waypoint-run/runtime/profiles/script_2026-12-04_07-07-35.log",
+    "sha256": "2c28f9ec53c761898038bd43cf2cdb4b2bdd401e5b785c28f2e04a27c7edb59c"
+  },
+  "firstControllerDiagnostic": "Expected ')' not a 'centreGuard'",
+  "firstControllerDiagnosticLine": 147,
+  "format": "riffy-berlin-306097-waypoint-compile-retry-receipt-1",
+  "guardFloat32EquivalenceSamples": 735,
+  "nativeCompilationRetested": false,
+  "nativeCrashAddressWasNull": true,
+  "nativeCrashModuleOffsetHex": "0x75844a",
+  "nativeDriveRetested": false,
+  "nativeRetryLaunched": false,
+  "observedSequence": "Enforce rejected the field expression in the waypoint guard, the World entities script failed to load, and the isolated server segfaulted at address zero before the waypoint mission logged a record.",
+  "offlineStageFilesAndStockVerified": true,
+  "operation": "Read the centre guard into local scalar variables and evaluate the same three rejecting comparisons independently.",
+  "releaseApproval": false,
+  "retryInvocation": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/compile-retry.FfC9gZNK/retry-invocation.json",
+    "sha256": "42e280226d04c53a2c5bf3462f220623f2c027427826bae1ec06d8c76beadafa"
+  },
+  "retryServerOnlyAddon": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/compile-retry.FfC9gZNK/staged/@RiffyDistrictVehicleProbe/addons/riffy_district_vehicle_probe.pbo",
+    "sha256": "e6cfb4bb51c2634003576dede9368c8c9c7131f372d55b308cfc2bab7a2ce13c"
+  },
+  "retryStage": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/compile-retry.FfC9gZNK/staged/stage-proof.json",
+    "sha256": "d725805387989bf9247375560dcd346a33865a380a229946800892fc572402af"
+  },
+  "routeAndMissionInputsByteIdentical": true,
+  "stockPackageChanged": false,
+  "syntheticTelemetryChecks": {
+    "pathRelativeToBerlinNative": "test-prep/berlin-2026-city-batch/pankow-neukoelln-305337-native-site-screen.bl0n7xH5/road-ingress-preflight.rrbTOvmK/waypoint-probe.0Tvgk3VW/compile-retry.FfC9gZNK/offline-checks.json",
+    "sha256": "3d209ceb75e108cc1bf7119ec36a3c37067f5196c48bff0c46120d9f48ef9ac0"
+  }
+}

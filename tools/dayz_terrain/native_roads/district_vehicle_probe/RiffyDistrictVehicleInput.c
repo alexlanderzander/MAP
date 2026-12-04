@@ -144,8 +144,13 @@ modded class Hatchback_02
                 bestStation = a.station + (b.station - a.station) * fraction;
             }
         }
-        if (best > m_RiffyDistrictLeg.centreGuard * m_RiffyDistrictLeg.centreGuard
-            || bestStation + 1.0 < m_RiffyDistrictStation || bestStation > m_RiffyDistrictStation + 2.5)
+        float guard = m_RiffyDistrictLeg.centreGuard;
+        float guardSquared = guard * guard;
+        if (best > guardSquared)
+            return false;
+        if (bestStation + 1.0 < m_RiffyDistrictStation)
+            return false;
+        if (bestStation > m_RiffyDistrictStation + 2.5)
             return false;
         m_RiffyDistrictStation = bestStation;
         m_RiffyDistrictSegment = bestSegment;
