@@ -1,7 +1,7 @@
 mod mesh;
 
 use anyhow::{Context, Result, bail, ensure};
-use dayzmake_core::p3d::{LOD, P3D};
+use dayzmake_core::p3d::{Face, LOD, P3D, Point, Vertex};
 use mesh::{FIRE, GEOMETRY, Mesh, Position, ROADWAY, VIEW};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -15,6 +15,7 @@ use std::{
 };
 
 const ROADWAY_TEXTURE: &str = r"dz\surfaces\data\roadway\concrete_ext.paa";
+const PLINTH_TEXTURE: &str = "#(argb,8,8,3)color(0.420,0.400,0.380,1.000,co)";
 const SOURCE_AXES: &str = "x_east_y_north_z_up_metres";
 const ORIGIN: [f64; 2] = [368_000., 5_796_000.];
 
@@ -216,6 +217,58 @@ impl Building {
         ensure!(
             !visual.faces.is_empty(),
             "Missing visible building surfaces"
+        );
+        // Foundation plinth: the footprint extruded 2.5 m below the lowest wall edge, so a
+        // building on uneven ground never shows a gap or floats. Visual only; collision unchanged.
+        const PLINTH_DEPTH: f32 = 2.5;
+        if std::env::var_os("BERLIN_NO_PLINTH").is_none() && !self.collision_components.is_empty() {
+            let plinth_limits =
+                vec![[self.collision_bottom - PLINTH_DEPTH, self.collision_bottom + 0.02]; self.collision_components.len()];
+            if let Ok(parts) = mesh::collision_parts(&self.collision_components, &plinth_limits) {
+                for solid in &parts.solids {
+                    solid.append(&mut visual, PLINTH_TEXTURE, false)?;
+                }
+            }
+        }
+        // Inner faces: duplicate every near-LOD face with reversed winding, so the walls are not
+        // see-through from inside. Skipped when the model would exceed the native LOD capacity.
+        if std::env::var_os("BERLIN_SINGLE_SIDED").is_none()
+            && visual.faces.len() * 2 <= u16::MAX as usize
+            && visual.points.len() * 2 <= u16::MAX as usize
+        {
+            let point_count = visual.points.len();
+            for i in 0..point_count {
+                let mut copy = Point::new();
+                copy.coords = visual.points[i].coords;
+                copy.flags = visual.points[i].flags;
+                visual.points.push(copy);
+            }
+            let mut inward = Vec::with_capacity(visual.faces.len());
+            let mut flipped = Vec::with_capacity(visual.faces.len());
+            for face in &visual.faces {
+                let mut back = Face::new();
+                back.flags = face.flags;
+                back.texture = face.texture.clone();
+                back.material = face.material.clone();
+                // the back face points the opposite way: negate the outward face normal
+                let (x, y, z) = visual.face_normals[face.vertices[0].normal_index as usize];
+                let normal_index = (visual.face_normals.len() + flipped.len()) as u32;
+                flipped.push((-x, -y, -z));
+                for vertex in face.vertices.iter().rev() {
+                    let mut v = Vertex::new();
+                    v.point_index = vertex.point_index + point_count as u32;
+                    v.normal_index = normal_index;
+                    v.uv = vertex.uv;
+                    back.vertices.push(v);
+                }
+                inward.push(back);
+            }
+            visual.face_normals.extend(flipped);
+            visual.faces.extend(inward);
+        }
+        ensure!(
+            visual.faces.len() <= u16::MAX as usize && visual.points.len() <= u16::MAX as usize,
+            "Building with plinth and inner faces exceeds native LOD capacity"
         );
         ensure!(
             visual.faces.len() <= u16::MAX as usize && visual.points.len() <= u16::MAX as usize,
