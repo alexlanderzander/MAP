@@ -1,0 +1,21 @@
+name: DayZ mapped building
+on:
+  push:
+    branches: [experiment/dayz-mapped-building-cpu]
+    paths:
+      - '.github/workflows/dayz-mapped-building.yml'
+      - 'tools/dayz_pipeline/**'
+      - 'tools/dayz_terrain/dayz_assets/native_export/**'
+      - 'DataSources/berlin_dayz_area.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  building:
+    name: Generate and check the mapped building on CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the DayZ model writer
+        run: cargo test --locked --manifest-path tools/dayz_terrain/dayz_assets/native_export/Cargo.toml --bin berlin-city-mlod
