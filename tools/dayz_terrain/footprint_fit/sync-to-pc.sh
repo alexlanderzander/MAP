@@ -1,6 +1,6 @@
 #!/bin/bash
 # Resumable copy of the whole project (laser scans excluded) from the laptop to the Windows PC.
-# Compares file lists (size), sends only missing/different files in ~1 GB tar batches, retries after
+# Compares file lists, sends only files missing on the PC (never overwrites; repos excluded) in ~1 GB tar batches, retries after
 # network drops until nothing is missing.  Usage: sync-to-pc.sh   (run as a systemd --user unit)
 set -u
 BASE=/home/elixio/Documents/Codex/2026-11-30
@@ -23,9 +23,11 @@ pc_list() {
 
 for round in $(seq 1 10); do
   log "round $round: laptop list"
-  find $PROJ -path "$PROJ/work/berlin-native/staging/whole-city-source-inventory/ALS" -prune -o -type f -printf '%s\t%p\n' > $W/laptop-files.tsv 2>/dev/null
+  if [ "$round" = 1 ] && [ -n "$(find $W/laptop-files.tsv -mmin -240 2>/dev/null)" ]; then log "reuse recent laptop list"; else
+  find $PROJ -path "$PROJ/work/berlin-native/staging/whole-city-source-inventory/ALS" -prune -o -type f -printf '%s\t%p\n' > $W/laptop-files.tsv 2>/dev/null; fi
   log "round $round: pc list"
-  pc_list || { log "pc unreachable"; sleep 300; continue; }
+  if [ "$round" = 1 ] && [ -n "$(find $W/pc-files.tsv -mmin -240 2>/dev/null)" ]; then log "reuse recent pc list"; else
+  pc_list || { log "pc unreachable"; sleep 300; continue; }; fi
   python3 - "$W" <<'EOF'
 import sys
 w = sys.argv[1]
@@ -33,13 +35,29 @@ pc = {}
 for l in open(f"{w}/pc-files.tsv", encoding="utf-8", errors="replace"):
     s, p = l.rstrip("\n").split("\t", 1)
     pc[p] = int(s)
-miss, size, batch, batches = [], 0, [], []
+# only MISSING files: never overwrite what exists on the PC (repos and build state are newer there);
+# git repos are synced with git, not copied. Small/important folders first, old test builds last.
+SKIP = ("/work/berlin-native/MAP/", "/work/berlin-native/riffy/")
+import os
+# ChatGPT's per-test duplicates (98 DayZ server copies, 187 binarize copies, old test builds): not copied unless SYNC_FULL=1
+JUNK = ("/test-prep/", "-offline-acceptance", "-loot-diagnostics", "-loot-checks", "/compat/pfx/", "/compat/",
+        "/DayZServer/", "/dta/", "native-compiler", "/previous-", "/Binarize/bin", "/server-files/")
+FULL = os.environ.get("SYNC_FULL") == "1"
+def prio(p):
+    if "/test-prep/" in p: return 3
+    if "/staging/" in p: return 2
+    return 1
+todo = []
 for l in open(f"{w}/laptop-files.tsv", encoding="utf-8", errors="surrogateescape"):
     s, p = l.rstrip("\n").split("\t", 1)
-    if pc.get(p) != int(s):
-        batch.append(p); size += int(s)
-        if size > 1_000_000_000:
-            batches.append(batch); batch, size = [], 0
+    if p not in pc and not any(k in p for k in SKIP) and (FULL or not any(k in p for k in JUNK)):
+        todo.append((prio(p), p, int(s)))
+todo.sort(key=lambda t: (t[0], t[1]))
+size, batch, batches = 0, [], []
+for _, p, n in todo:
+    batch.append(p); size += n
+    if size > 1_000_000_000:
+        batches.append(batch); batch, size = [], 0
 if batch:
     batches.append(batch)
 for i, b in enumerate(batches):
