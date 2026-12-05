@@ -31,7 +31,8 @@ def main():
     ap.add_argument("--rate", type=float, default=0.07)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-height", type=float, default=11.0)
-    ap.add_argument("--per-building", type=int, default=10, help="max ivy objects per building")
+    ap.add_argument("--per-building", type=int, default=999, help="max ivy objects per building")
+    ap.add_argument("--sparse", action="store_true", help="gaps between columns (default: dense, closed cover)")
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     prefix, heights, head, objects, tail = read_wrp(Path(a.wrp_in))
@@ -100,7 +101,7 @@ def main():
                     new.append((mat + (px, py, pz, next_id, 0, 0), IVY_DIR + kk + ".p3d"))
                     next_id += 1
                     budget -= 1
-                    z += (hi[2] - lo[2]) * s * 1.05
+                    z += (hi[2] - lo[2]) * s * (1.05 if a.sparse else 0.8)
                 if dry and budget > 0 and rnd.random() < 0.35:                 # a hanging dry strand next to the column
                     kd = rnd.choice(dry)
                     lo, hi = box(kd)
@@ -114,7 +115,7 @@ def main():
                     new.append((mat + (px, py, pz, next_id, 0, 0), IVY_DIR + kd + ".p3d"))
                     next_id += 1
                     budget -= 1
-                t += width * rnd.uniform(1.1, 1.8)        # gaps between columns look natural
+                t += width * (rnd.uniform(1.1, 1.8) if a.sparse else 0.85)
     write_wrp(Path(a.wrp_out), prefix, heights, head, objects + new, tail)
     print(json.dumps({"buildings_with_ivy": buildings, "ivy_objects": len(new), "objects_total": len(objects) + len(new)}))
 
