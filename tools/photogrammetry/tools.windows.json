@@ -1,0 +1,12 @@
+{
+ "ffmpeg": "E:\\riffy-photogrammetry\\tools\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe",
+ "colmap": "E:\\riffy-photogrammetry\\tools\\colmap\\bin\\colmap.exe",
+ "openmvs_dir": "E:\\riffy-photogrammetry\\tools\\openmvs\\vc17\\x64\\Release",
+ "blender": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe",
+ "a3ob": "E:\\riffy-photogrammetry\\pipeline",
+ "image_to_paa": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\DayZ Tools\\Bin\\ImageToPAA\\ImageToPAA.exe",
+ "video": "E:\\riffy-photogrammetry\\dronefootageforeinstein.webm",
+ "work": "E:\\riffy-photogrammetry\\runs",
+ "landmarks": "E:\\riffy-photogrammetry\\landmarks",
+ "gpu": false
+}

@@ -1,0 +1,7 @@
+{
+ "rotes_rathaus":        {"start": "0:12:15", "duration": 32, "fps": 3},
+ "brandenburger_tor":    {"start": "0:00:06", "duration": 16, "fps": 4},
+ "gedaechtniskirche":    {"start": "0:32:40", "duration": 15, "fps": 5},
+ "frankfurter_tor_nord": {"start": "0:02:48", "duration": 38, "fps": 3},
+ "berliner_dom":         {"start": "0:22:16", "duration": 30, "fps": 3}
+}
