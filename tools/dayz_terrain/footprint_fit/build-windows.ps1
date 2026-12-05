@@ -23,7 +23,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $tools = 'C:\Program Files (x86)\Steam\steamapps\common\DayZ Tools\Bin'
-$addonBuilder = "$tools\AddonBuilder\AddonBuilder.exe"
+$fileBank = "$tools\PboUtils\FileBank.exe"   # AddonBuilder hangs headless (scheduled task); FileBank is pure CLI
 $signFile = "$tools\DsUtils\DSSignFile.exe"
 $checkSig = "$tools\DsUtils\DSCheckSignatures.exe"
 $keyName = [IO.Path]::GetFileNameWithoutExtension($Key)
@@ -33,9 +33,9 @@ function Step($text) { Write-Host "[$(Get-Date -Format HH:mm:ss)] $text" }
 function Pack-Signed([string]$Source, [string]$Prefix, [string]$PboPath) {
     $tmp = Join-Path $env:TEMP ("riffy-pack-" + [guid]::NewGuid())
     New-Item -ItemType Directory $tmp | Out-Null
-    & $addonBuilder $Source $tmp -clear -packonly "-prefix=$Prefix" | Out-Null
+    & $fileBank -property "prefix=$Prefix" -dst $tmp $Source | Out-Null
     $built = Get-ChildItem $tmp -Filter *.pbo | Select-Object -First 1
-    if (-not $built) { throw "AddonBuilder produced no PBO for $Source" }
+    if (-not $built) { throw "FileBank produced no PBO for $Source" }
     Remove-Item "$PboPath", "$PboPath.*.bisign" -ErrorAction SilentlyContinue
     Move-Item $built.FullName $PboPath
     & $signFile $Key $PboPath | Out-Null
