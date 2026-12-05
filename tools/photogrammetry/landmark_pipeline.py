@@ -12,7 +12,7 @@ SEGMENTS.json  {"rotes_rathaus": {"start": "0:12:15", "duration": 32, "fps": 3},
 Steps (each skipped when its output exists, unless --from names it or an earlier step):
   frames   ffmpeg: fps sampling, bottom 16 % cropped away (watermark), 2560 px wide
   sparse   COLMAP features + sequential matching + mapper; the model with most images is used
-  dense    COLMAP undistort -> OpenMVS densify (level 2) -> mesh -> texture (OBJ)
+  dense    COLMAP undistort -> OpenMVS densify (level 1) -> mesh -> texture (OBJ)
   align    align.py (up/ground/scale/heading from footprint) + parts.py (collision boxes)
   export   Blender: crop, LOD0-2 with baked texture, glTF + P3D; check render
   paa      DayZ ImageToPAA (Windows) for the texture
@@ -93,11 +93,18 @@ def main():
                 p.unlink()
         (w / "sparse").mkdir()
         run([t["colmap"], "feature_extractor", "--database_path", db, "--image_path", w / "images",
-             "--ImageReader.single_camera", "1", "--FeatureExtraction.use_gpu", gpu], log)
+             "--ImageReader.single_camera", "1", "--FeatureExtraction.use_gpu", gpu,
+             "--FeatureExtraction.max_image_size", "1600", "--SiftExtraction.max_num_features", "4096"], log)
         run([t["colmap"], "sequential_matcher", "--database_path", db, "--FeatureMatching.use_gpu", gpu,
              "--SequentialMatching.overlap", "15"], log)
-        run([t["colmap"], "mapper", "--database_path", db, "--image_path", w / "images",
-             "--output_path", w / "sparse"], log)
+        try:      # global SfM (GLOMAP in COLMAP 4): minutes instead of incremental bundle adjustment
+            run([t["colmap"], "global_mapper", "--database_path", db, "--image_path", w / "images",
+                 "--output_path", w / "sparse"], log)
+            state["mapper"] = "global"
+        except SystemExit:
+            run([t["colmap"], "mapper", "--database_path", db, "--image_path", w / "images",
+                 "--output_path", w / "sparse"], log)
+            state["mapper"] = "incremental"
         models = [d for d in (w / "sparse").iterdir() if (d / "images.bin").exists()]
         if not models:
             raise SystemExit("COLMAP reconstructed nothing")
@@ -113,10 +120,12 @@ def main():
         run([t["colmap"], "image_undistorter", "--image_path", w / "images", "--input_path", w / "sparse" / best,
              "--output_path", d, "--output_type", "COLMAP"], log)
         run([mvs / f"InterfaceCOLMAP{ext}", "-i", ".", "-o", "scene.mvs", "--image-folder", "images"], log, cwd=d)
-        run([mvs / f"DensifyPointCloud{ext}", "scene.mvs", "--resolution-level", "2"], log, cwd=d)
+        run([mvs / f"DensifyPointCloud{ext}", "scene.mvs", "--resolution-level", str(seg.get("dense_level", 1))], log, cwd=d)
         run([mvs / f"ReconstructMesh{ext}", "scene_dense.mvs"], log, cwd=d)
         run([mvs / f"TextureMesh{ext}", "scene_dense.mvs", "-m", "scene_dense_mesh.ply", "-o", "scene_textured.mvs",
-             "--export-type", "obj"], log, cwd=d)
+             "--export-type", "obj",
+             # seam leveling in the OpenMVS 2.4 Windows build blacks out every chart: keep it off
+             "--global-seam-leveling", "0", "--local-seam-leveling", "0"], log, cwd=d)
         if not (d / "scene_textured.obj").exists():
             raise SystemExit("OpenMVS produced no textured mesh")
 

@@ -45,6 +45,12 @@ bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 report["faces_in"] = len(obj.data.polygons)
+# OpenMVS writes OBJ texture coordinates with V pointing down; flip them to the OBJ/Blender convention
+_uv = obj.data.uv_layers.active
+_c = np.empty(len(_uv.data) * 2)
+_uv.data.foreach_get("uv", _c)
+_c[1::2] = 1.0 - _c[1::2]
+_uv.data.foreach_set("uv", _c)
 
 # --- crop to the footprint (+ buffer) and the plausible height range ------------------------------------------
 rings = [np.array(r) for r in parts["footprint_rings"]]
