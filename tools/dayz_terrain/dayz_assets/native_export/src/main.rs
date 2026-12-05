@@ -112,6 +112,10 @@ struct ModelAdjustments {
 
 #[derive(Deserialize)]
 struct ColoredMesh {
+    #[serde(default, rename = "tileFacade")]
+    tile_facade: bool,
+    #[serde(rename = "roofBoundsLocal")]
+    roof_bounds: Option<[f32; 4]>,
     color: [f32; 4],
     #[serde(flatten)]
     raw: RawMesh,
@@ -196,7 +200,13 @@ impl Building {
             .into_iter()
             .enumerate()
         {
-            let material = texture(surface.color)?;
+            let material = if surface.tile_facade {
+                format!("{}_co.paa", self.native_model_path.trim_end_matches(".p3d"))
+            } else if surface.roof_bounds.is_some() {
+                format!("{}_roof_co.paa", self.native_model_path.trim_end_matches(".p3d"))
+            } else {
+                texture(surface.color)?
+            };
             let (mesh, omitted) = surface
                 .raw
                 .visual_mesh()
@@ -207,11 +217,11 @@ impl Building {
                     source_face_index,
                 }
             }));
-            mesh.append(&mut visual, &material, false)?;
+            mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds)?;
             if far_candidate {
                 let coarse = mesh.coalesce_planar_pairs();
                 exact_pairs += mesh.faces.len() - coarse.faces.len();
-                coarse.append(&mut far_source, &material, false)?;
+                coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds)?;
             }
         }
         ensure!(

@@ -16,3 +16,7 @@ sha2 = "0.10"
 [profile.release]
 opt-level = 2
 strip = true
+
+[[bin]]
+name = "berlin-runner-door"
+path = "../../native_doors/export_door_source.rs"

@@ -86,6 +86,11 @@ impl Mesh {
     }
 
     pub fn append(&self, lod: &mut LOD, texture: &str, upward_native: bool) -> Result<()> {
+        self.append_mapped(lod, texture, upward_native, None)
+    }
+
+    pub fn append_mapped(&self, lod: &mut LOD, texture: &str, upward_native: bool,
+                         roof_bounds: Option<[f32; 4]>) -> Result<()> {
         let offset = lod.points.len() as u32;
         lod.points.extend(self.points.iter().map(|&[x, y, z]| {
             let mut point = Point::new();
@@ -109,6 +114,18 @@ impl Mesh {
                 let mut vertex = Vertex::new();
                 vertex.normal_index = normal_index;
                 vertex.point_index = offset + index as u32;
+                if let Some([west, south, east, north]) = roof_bounds {
+                    ensure!(east > west && north > south, "Invalid roof image bounds");
+                    let [x, _, z] = self.points[index];
+                    vertex.uv = ((x - west) / (east - west), (north - z) / (north - south));
+                } else if texture.ends_with("_co.paa") && !upward_native {
+                    // Tile in metres along the surveyed facade and vertically, including the far LOD.
+                    let [east, height, north] = self.points[index];
+                    let horizontal = x.hypot(z);
+                    ensure!(horizontal > 0.5, "Facade mapping expects a vertical wall");
+                    vertex.uv = (((east as f64 * z - north as f64 * x) / horizontal / 2.) as f32,
+                                 -height / 2.);
+                }
                 face.vertices.push(vertex);
             }
             lod.faces.push(face);

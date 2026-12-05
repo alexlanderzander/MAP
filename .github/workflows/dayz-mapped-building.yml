@@ -3,19 +3,48 @@ on:
   push:
     branches: [experiment/dayz-mapped-building-cpu]
     paths:
-      - '.github/workflows/dayz-mapped-building.yml'
+      - '.github/workflows/dayz-*.yml'
       - 'tools/dayz_pipeline/**'
-      - 'tools/dayz_terrain/dayz_assets/native_export/**'
+      - 'tools/dayz_terrain/dayz_assets/**'
+      - 'tools/dayz_terrain/native_doors/**'
       - 'DataSources/berlin_dayz_area.json'
   workflow_dispatch:
+    inputs:
+      offset:
+        description: First building index in the sorted survey snapshots
+        default: '0'
+      count:
+        description: Buildings in this batch (1–64)
+        default: '1'
 permissions:
   contents: read
+
 jobs:
-  building:
-    name: Generate and check the mapped building on CPU
+  queue:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    outputs:
+      buildings: ${{ steps.queue.outputs.buildings }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check the DayZ model writer
-        run: cargo test --locked --manifest-path tools/dayz_terrain/dayz_assets/native_export/Cargo.toml --bin berlin-city-mlod
+      - id: queue
+        env:
+          OFFSET: ${{ inputs.offset || '0' }}
+          COUNT: ${{ inputs.count || '1' }}
+        run: |
+          buildings=$(python3 tools/dayz_pipeline/run.py queue --start "$OFFSET" --limit "$COUNT")
+          echo "buildings=$buildings" >> "$GITHUB_OUTPUT"
+
+  house:
+    needs: queue
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.queue.outputs.buildings) }}
+    uses: ./.github/workflows/dayz-one-building.yml
+    with:
+      id: ${{ matrix.id }}
+    secrets:
+      DAYZ_TOOLS_BUNDLE_URL: ${{ secrets.DAYZ_TOOLS_BUNDLE_URL }}
+      DAYZ_TOOLS_BUNDLE_SHA256: ${{ secrets.DAYZ_TOOLS_BUNDLE_SHA256 }}
+      DAYZ_ENGINE_BUNDLE_URL: ${{ secrets.DAYZ_ENGINE_BUNDLE_URL }}
+      DAYZ_ENGINE_BUNDLE_SHA256: ${{ secrets.DAYZ_ENGINE_BUNDLE_SHA256 }}

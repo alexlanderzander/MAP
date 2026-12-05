@@ -1,0 +1,27 @@
+{
+  "building_id": "DEBE01YYK00005P3",
+  "geometry_archive_sha256": "ed927ae9ab86d06815eaa9e95e4a7abf328a876e7e680986192314155e203a08",
+  "crs": "EPSG:25833",
+  "axis": "north-up",
+  "bounds": [
+    391544.2,
+    5820633.4,
+    391569.8,
+    5820659.0
+  ],
+  "size": 128,
+  "pixel_metres": 0.2,
+  "source": {
+    "title": "Digitale farbige TrueOrthophotos Sommer 2025 (TrueDOP20RGBI)",
+    "metadata": "https://daten.berlin.de/datensaetze/digitale-farbige-trueorthophotos-sommer-2025-truedop20rgbi-687d0f2e",
+    "service": "https://gdi.berlin.de/services/wms/truedop_2025_sommer",
+    "layer": "truedop_2025_sommer_rgb",
+    "wmsVersion": "1.3.0",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "attribution": "Geoportal Berlin, dl-de/zero-2-0",
+    "sourcePixelMetres": 0.2,
+    "request": "https://gdi.berlin.de/services/wms/truedop_2025_sommer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=truedop_2025_sommer_rgb&STYLES=&CRS=EPSG%3A25833&BBOX=391544.2%2C5820633.4%2C391569.8%2C5820659.0&WIDTH=128&HEIGHT=128&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+  },
+  "sha256": "21c937ae17d6e8e79dd143ca0d00f8a1a7ff6d31621fc3401ee832637256f18a",
+  "file": "DEBE01YYK00005P3-roof-21c937ae17d6e8e7.png"
+}

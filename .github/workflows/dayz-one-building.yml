@@ -1,0 +1,164 @@
+name: Generate one DayZ building
+on:
+  workflow_call:
+    inputs:
+      id:
+        required: true
+        type: string
+    secrets:
+      DAYZ_TOOLS_BUNDLE_URL:
+        required: false
+      DAYZ_TOOLS_BUNDLE_SHA256:
+        required: false
+      DAYZ_ENGINE_BUNDLE_URL:
+        required: false
+      DAYZ_ENGINE_BUNDLE_SHA256:
+        required: false
+permissions:
+  contents: read
+jobs:
+  enrich:
+    name: Fill missing data / ${{ inputs.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/dayz_pipeline/requirements.txt
+      - run: python -m pip install -r tools/dayz_pipeline/requirements.txt
+      - name: Check spatial evidence matching
+        run: python -m unittest discover -s tools/dayz_pipeline -p 'test_*.py' -v
+      - name: Fill survey gaps using roof imagery, mapped evidence and a CPU model
+        env:
+          BUILDING: ${{ inputs.id }}
+        run: |
+          python tools/dayz_pipeline/run.py enrich --source "tools/dayz_pipeline/fixtures/$BUILDING.json" --cache "$RUNNER_TEMP/models" --out "$RUNNER_TEMP/evidence"
+          cat "$RUNNER_TEMP/evidence/timing.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ inputs.id }}
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+  asset:
+    name: Build textured house and verify source PBO / ${{ inputs.id }}
+    needs: enrich
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/dayz_pipeline/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidence-${{ inputs.id }}
+          path: ${{ runner.temp }}/evidence
+      - run: python -m pip install -r tools/dayz_pipeline/requirements.txt
+      - name: Build and test native file writers
+        run: |
+          manifest=tools/dayz_terrain/dayz_assets/native_export/Cargo.toml
+          cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod
+          cargo build --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door --bin berlin-building-pbo
+      - name: Generate model, door action, collision, local placement and preview
+        run: |
+          export BERLIN_MLOD_BIN="$PWD/tools/dayz_terrain/dayz_assets/native_export/target/debug/berlin-city-mlod"
+          python tools/dayz_pipeline/run.py build --input "$RUNNER_TEMP/evidence" --out "$RUNNER_TEMP/asset"
+          cat "$RUNNER_TEMP/asset/timing.json"
+      - name: Prepare the in-engine acceptance mission
+        run: python tools/dayz_pipeline/runtime/accept.py --asset-dir "$RUNNER_TEMP/asset" --out "$RUNNER_TEMP/mission-test" --prepare-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: house-${{ inputs.id }}
+          path: ${{ runner.temp }}/asset
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-mission-${{ inputs.id }}
+          path: ${{ runner.temp }}/mission-test
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+  native:
+    name: Compile native DayZ model / ${{ inputs.id }}
+    needs: asset
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: house-${{ inputs.id }}
+          path: ${{ runner.temp }}/asset
+      - name: Compile the editable model, including its door skeleton
+        env:
+          DAYZ_TOOLS_BUNDLE_URL: ${{ secrets.DAYZ_TOOLS_BUNDLE_URL }}
+          DAYZ_TOOLS_BUNDLE_SHA256: ${{ secrets.DAYZ_TOOLS_BUNDLE_SHA256 }}
+        run: ./tools/dayz_pipeline/native_build.ps1 -Addon "$env:RUNNER_TEMP/asset/door/addon" -Out "$env:RUNNER_TEMP/native" -TrySteam -RequireNative
+      - name: Pack the ODOL and inspect door bindings, geometry layers and texture entries
+        run: |
+          $manifest = 'tools/dayz_terrain/dayz_assets/native_export/Cargo.toml'
+          $source = Get-Content "$env:RUNNER_TEMP/asset/report.json" -Raw | ConvertFrom-Json
+          cargo run --quiet --locked --manifest-path $manifest --bin berlin-building-pbo -- "$env:RUNNER_TEMP/native/addon" "$env:RUNNER_TEMP/release/@BerlinBuilding/Addons/berlin_building.pbo" $source.native_source.class_name ODOL
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "$env:RUNNER_TEMP/asset/berlin-building-spawner.json" "$env:RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: native-mod-${{ inputs.id }}
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compiler-report-${{ inputs.id }}
+          path: ${{ runner.temp }}/native/native-build.json
+          if-no-files-found: warn
+          overwrite: true
+
+  engine:
+    name: Test spawn, floor and door in the DayZ engine / ${{ inputs.id }}
+    needs: [asset, native]
+    if: ${{ !cancelled() && needs.asset.result == 'success' }}
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: house-${{ inputs.id }}
+          path: ${{ runner.temp }}/asset
+      - uses: actions/download-artifact@v4
+        if: needs.native.result == 'success'
+        with:
+          name: native-mod-${{ inputs.id }}
+          path: ${{ runner.temp }}/release
+      - name: Run the acceptance mission against the generated native model
+        env:
+          DAYZ_ENGINE_BUNDLE_URL: ${{ secrets.DAYZ_ENGINE_BUNDLE_URL }}
+          DAYZ_ENGINE_BUNDLE_SHA256: ${{ secrets.DAYZ_ENGINE_BUNDLE_SHA256 }}
+        run: |
+          ./tools/dayz_pipeline/runtime/ci.ps1 -AssetDir "$env:RUNNER_TEMP/asset" -Pbo "$env:RUNNER_TEMP/release/@BerlinBuilding/Addons/berlin_building.pbo" -Out "$env:RUNNER_TEMP/engine"
+          $result = Get-Content "$env:RUNNER_TEMP/engine/engine-result.json" -Raw | ConvertFrom-Json
+          if ($result.status -ne 'passed') { throw "Engine acceptance: $($result.status) $($result.reason)" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-report-${{ inputs.id }}
+          path: ${{ runner.temp }}/engine/engine-result.json
+          if-no-files-found: warn
+          overwrite: true
