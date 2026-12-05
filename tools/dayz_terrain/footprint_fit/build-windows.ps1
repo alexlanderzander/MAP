@@ -48,17 +48,13 @@ if (-not $SkipWorld) {
     $out = Join-Path $Stage 'output'
     if (Test-Path $out) { Remove-Item $out -Recurse -Force }
     New-Item -ItemType Directory $out | Out-Null
-    subst P: /d 2>$null | Out-Null
-    subst P: (Join-Path $Stage 'project')
-    try {
-        # binarize finds binarize\bin\config.cpp relative to its process working directory; Push-Location
-        # only changes PowerShell's location, so set the process directory explicitly.
-        $prevCwd = [Environment]::CurrentDirectory
-        [Environment]::CurrentDirectory = 'P:\'
-        & (Join-Path $Stage 'Binarize\binarize.exe') -silent -norecurse -always -maxProcesses=0 `
-            -addon=riffy-world-classes 'P:\riffy\berlinfull' $out berlinfull.wrp
-        [Environment]::CurrentDirectory = $prevCwd
-    } finally { subst P: /d | Out-Null }
+    # run binarize from cmd with P: as working directory: binarize resolves binarize\bin\config.cpp relative to
+    # its process directory, which PowerShell's Push-Location does not set (works identically in cmd).
+    $proj = Join-Path $Stage 'project'
+    $bin = Join-Path $Stage 'Binarize\binarize.exe'
+    $cmdLine = "subst P: /d >nul 2>&1 & subst P: `"$proj`" & cd /d P:\ & `"$bin`" -silent -norecurse -always " +
+               "-maxProcesses=0 -addon=riffy-world-classes P:\riffy\berlinfull `"$out`" berlinfull.wrp & subst P: /d"
+    cmd /c $cmdLine
     $magic = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$out\berlinfull.wrp")[0..3])
     if ($magic -ne 'OPRW') { throw "Binarize did not produce an OPRW world" }
     Copy-Item "$out\berlinfull.wrp" (Join-Path $Terrain 'berlinfull.wrp') -Force
