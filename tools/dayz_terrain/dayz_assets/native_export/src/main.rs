@@ -113,8 +113,32 @@ struct ModelAdjustments {
 #[derive(Deserialize)]
 struct ColoredMesh {
     color: [f32; 4],
+    #[serde(default)]
+    image: Option<SurfaceImage>,
     #[serde(flatten)]
     raw: RawMesh,
+}
+
+#[derive(Deserialize)]
+struct SurfaceImage {
+    filename: String,
+    uv: Vec<[f32; 2]>,
+}
+
+fn append_visual(mesh: &Mesh, lod: &mut LOD, material: &str, image: Option<&SurfaceImage>) -> Result<()> {
+    let start = lod.faces.len();
+    mesh.append(lod, material, false)?;
+    if let Some(image) = image {
+        ensure!(image.uv.len() == mesh.points.len() && image.uv.iter().flatten().all(|v| v.is_finite()),
+            "A textured visual needs one finite UV pair per source vertex");
+        for (face, indices) in lod.faces[start..].iter_mut().zip(&mesh.faces) {
+            for (vertex, &index) in face.vertices.iter_mut().zip(indices) {
+                let [u, v] = image.uv[index];
+                vertex.uv = (u, v);
+            }
+        }
+    }
+    Ok(())
 }
 
 #[derive(Deserialize)]
@@ -196,7 +220,15 @@ impl Building {
             .into_iter()
             .enumerate()
         {
-            let material = texture(surface.color)?;
+            let material = if let Some(image) = &surface.image {
+                let stem = image.filename.strip_suffix(".paa").context("Expected a PAA texture")?;
+                ensure!(!stem.is_empty() && stem.len() < 80 && stem.bytes().all(|c|
+                    c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_'), "Invalid texture basename");
+                let (directory, _) = self.native_model_path.rsplit_once('\\').context("Missing model directory")?;
+                format!(r"{directory}\{}", image.filename)
+            } else {
+                texture(surface.color)?
+            };
             let (mesh, omitted) = surface
                 .raw
                 .visual_mesh()
@@ -207,11 +239,15 @@ impl Building {
                     source_face_index,
                 }
             }));
-            mesh.append(&mut visual, &material, false)?;
+            append_visual(&mesh, &mut visual, &material, surface.image.as_ref())?;
             if far_candidate {
-                let coarse = mesh.coalesce_planar_pairs();
-                exact_pairs += mesh.faces.len() - coarse.faces.len();
-                coarse.append(&mut far_source, &material, false)?;
+                if surface.image.is_some() {
+                    append_visual(&mesh, &mut far_source, &material, surface.image.as_ref())?;
+                } else {
+                    let coarse = mesh.coalesce_planar_pairs();
+                    exact_pairs += mesh.faces.len() - coarse.faces.len();
+                    coarse.append(&mut far_source, &material, false)?;
+                }
             }
         }
         ensure!(

@@ -1,0 +1,54 @@
+{
+  "cityGmlId": "DEBE01YYK0002LW7",
+  "wikidata": "Q1250918",
+  "title": "Berlin-Tiergarten - Haus Huth, Linkstraße.jpg",
+  "photographer": "Andreas Steinhoff",
+  "captured": "2006-06-07",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Berlin-Tiergarten_-_Haus_Huth,_Linkstra%C3%9Fe.jpg",
+  "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Berlin-Tiergarten_-_Haus_Huth%2C_Linkstra%C3%9Fe.jpg",
+  "permission": "Attribution only (Andreas Steinhoff); commercial use and derivatives allowed.",
+  "credit": "Photo: Andreas Steinhoff, 7 June 2006, via Wikimedia Commons.",
+  "expectedBytes": 702325,
+  "expectedSha256": "2150628c704b99bd871f7f0b2c84e6dc694318333fdb89a9639fefbce4125d2d",
+  "commonsSha1": "3b6f4404803889b9d63281f7c8fa2f27d3f598ce",
+  "sourceDimensions": [
+    1352,
+    1711
+  ],
+  "coverage": "Upper rear facade facing Fontaneplatz; other walls and interiors unobserved.",
+  "modifications": "Cropped and perspective-rectified using the four surveyed image points.",
+  "wallStartUtm25833": [
+    389712.188,
+    5818800.006
+  ],
+  "wallEndUtm25833": [
+    389720.131,
+    5818820.173
+  ],
+  "wallTopM": 22.942,
+  "estimatedStripLowerHeightM": 15.5,
+  "photoControlPixels": [
+    [
+      40.64556962025316,
+      271.62125
+    ],
+    [
+      1298.5189873417721,
+      314.39625
+    ],
+    [
+      1302.7974683544303,
+      720.75875
+    ],
+    [
+      29.949367088607595,
+      688.6775
+    ]
+  ],
+  "texture": "haus-huth-fontaneplatz-upper.jpg",
+  "textureDimensions": [
+    1024,
+    352
+  ],
+  "textureSha256": "3939972a82d69c5bd593371ffda967a326e55ce1fefd27ae51fa6c0402af1fef"
+}

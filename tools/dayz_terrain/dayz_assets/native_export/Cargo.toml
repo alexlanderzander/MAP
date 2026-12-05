@@ -6,6 +6,10 @@ license = "GPL-2.0-or-later"
 publish = false
 default-run = "berlin-city-mlod"
 
+[[bin]]
+name = "berlin-building-door"
+path = "../../native_doors/export_door_source.rs"
+
 [dependencies]
 anyhow = "1"
 dayzmake-core = { version = "=0.4.0", default-features = false }
