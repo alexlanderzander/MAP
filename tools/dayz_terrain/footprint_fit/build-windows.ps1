@@ -51,10 +51,13 @@ if (-not $SkipWorld) {
     subst P: /d 2>$null | Out-Null
     subst P: (Join-Path $Stage 'project')
     try {
-        Push-Location 'P:\'
+        # binarize finds binarize\bin\config.cpp relative to its process working directory; Push-Location
+        # only changes PowerShell's location, so set the process directory explicitly.
+        $prevCwd = [Environment]::CurrentDirectory
+        [Environment]::CurrentDirectory = 'P:\'
         & (Join-Path $Stage 'Binarize\binarize.exe') -silent -norecurse -always -maxProcesses=0 `
             -addon=riffy-world-classes 'P:\riffy\berlinfull' $out berlinfull.wrp
-        Pop-Location
+        [Environment]::CurrentDirectory = $prevCwd
     } finally { subst P: /d | Out-Null }
     $magic = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$out\berlinfull.wrp")[0..3])
     if ($magic -ne 'OPRW') { throw "Binarize did not produce an OPRW world" }

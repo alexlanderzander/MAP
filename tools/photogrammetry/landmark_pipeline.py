@@ -136,7 +136,10 @@ def main():
         run([py, HERE / "parts.py", d / "scene_dense.ply", landmark, w / "align.json", w / "parts.json"], log)
         al = json.loads((w / "align.json").read_text())
         state["fit"] = {k: al[k] for k in ("score", "iou", "wall_fit", "height_m", "heading_deg")}
-        state["status"] = "ok" if al["score"] >= 0.35 else "needs_review"
+        exp = al.get("expected_height_m")
+        height_ok = exp is None or abs(al["height_m"] - exp) <= 0.25 * exp
+        state["status"] = "ok" if al["score"] >= 0.35 and height_ok and exp is not None else "needs_review"
+        state["fit"]["expected_height_m"] = exp
 
     def export():
         prefix = f"riffy\\berlinfull\\models\\landmarks\\{a.name}"

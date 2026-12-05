@@ -280,17 +280,51 @@ def main():
             wall = np.count_nonzero(band[iy[ok], ix[ok]]) / len(q)
         else:
             wall = 0.0
-        return 0.5 * iou + 0.5 * wall, iou, wall
+        recall = inter / (fp_area + 1e-9)
+        return 0.45 * wall + 0.35 * recall + 0.2 * iou, iou, wall
 
     spread = float(np.sqrt(np.mean(np.sum(bxy ** 2, 1))))
     fc = np.array([fp.centroid.x, fp.centroid.y])
     ring = np.array(fp.exterior.coords if fp.geom_type == "Polygon" else max(fp.geoms, key=lambda g: g.area).exterior.coords)
     fp_rms = math.sqrt(np.mean(np.sum((ring - fc) ** 2, 1)))
     s0 = fp_rms / spread * 0.8
+    # known real height (landmark json "height_m"): fixes the scale to +-20 %, the most robust cue we have
+    expected_h = lm.get("height_m")
+    top_near = float(np.percentile(h[near & (h > 0)], 99.5)) if np.any(near & (h > 0)) else top
+    if expected_h:
+        s_h = expected_h / top_near
+        scales = s_h * np.geomspace(0.8, 1.25, 7)
+        s_lo, s_hi = s_h * 0.78, s_h * 1.28
+    else:
+        scales = s0 * np.geomspace(0.45, 2.2, 16)
+        s_lo, s_hi = 0.0, float("inf")
+    # heading candidates from the dominant wall direction of the scan vs. the footprint edges (mod 90 deg)
+    def dominant(angles, weights):
+        a4 = np.exp(4j * np.asarray(angles))
+        return float(np.angle((a4 * weights).sum()) / 4)
+    if normals is not None and len(wxy) > 200:
+        wn = (normals[keep] @ rot.T)[nz < 0.25][:, :2]
+        phi_w = dominant(np.arctan2(wn[:, 1], wn[:, 0]) + math.pi / 2, np.ones(len(wn)))
+    else:
+        phi_w = None
+    edges = []
+    for g in getattr(fp, "geoms", [fp]):
+        cs = np.array(g.exterior.coords)
+        d = np.diff(cs, axis=0)
+        edges.append((np.arctan2(d[:, 1], d[:, 0]), np.hypot(d[:, 0], d[:, 1])))
+    phi_f = dominant(np.concatenate([e[0] for e in edges]), np.concatenate([e[1] for e in edges]))
+    if phi_w is not None:
+        base = phi_f - phi_w
+        headings = [base + k * math.pi / 2 + math.radians(dd) for k in range(4) for dd in (-6, -3, 0, 3, 6)]
+    else:
+        headings = [math.radians(d) for d in range(0, 360, 3)]
     coarse = []
-    for s in s0 * np.geomspace(0.5, 2.0, 17):
-        for deg in range(0, 360, 3):
-            coarse.append((score(math.radians(deg), s, fc[0], fc[1])[0], [math.radians(deg), s, fc[0], fc[1]]))
+    span = fp_size * 0.35
+    for th in headings:
+        for s in scales:
+            for dx in np.linspace(-span, span, 3):
+                for dy in np.linspace(-span, span, 3):
+                    coarse.append((score(th, s, fc[0] + dx, fc[1] + dy)[0], [th, s, fc[0] + dx, fc[1] + dy]))
     coarse.sort(key=lambda t: -t[0])
     # translation search around the best few (the scene may extend beyond the building on one side)
     best = coarse[0]
@@ -312,10 +346,51 @@ def main():
                 for sgn in (1, -1):
                     y = list(x)
                     y[i] = x[i] + sgn * (steps[i] * (x[1] if i == 1 else 1))
+                    if not s_lo <= y[1] <= s_hi:
+                        continue
                     v = score(*y)[0]
                     if v > val + 1e-4:
                         x, val, improved = y, v, True
         steps = [st_ / 2 for st_ in steps]
+    # ICP refinement: wall points onto the footprint outline (2D similarity, Umeyama), shrinking match radius
+    if len(wxy) > 200:
+        rng = np.random.default_rng(3)
+        wsub = wxy[rng.choice(len(wxy), min(len(wxy), 4000), replace=False)]
+        outline = []
+        for g in getattr(fp, "geoms", [fp]):
+            for ring in [g.exterior, *g.interiors]:
+                L = ring.length
+                outline += [ring.interpolate(d).coords[0] for d in np.arange(0, L, 0.5)]
+        outline = np.array(outline)
+        cand = list(x)
+        best_icp = score(*cand)[0]
+        for radius in (6.0, 4.0, 3.0, 2.0, 1.5, 1.5, 1.0, 1.0):
+            q = place(wsub, *cand)
+            d2 = ((q[:, None, :] - outline[None, :, :]) ** 2).sum(-1)
+            j = d2.argmin(1)
+            dist = np.sqrt(d2[np.arange(len(q)), j])
+            m_ = dist < radius
+            if m_.sum() < 50:
+                break
+            src, dst = wsub[m_], outline[j[m_]]
+            ms, md = src.mean(0), dst.mean(0)
+            cs, cd = src - ms, dst - md
+            u, sv, vt = np.linalg.svd(cd.T @ cs)
+            r = u @ vt
+            if np.linalg.det(r) < 0:
+                u[:, -1] *= -1
+                r = u @ vt
+            sc = sv.sum() / (cs ** 2).sum()
+            th = math.atan2(r[1, 0], r[0, 0])
+            t = md - sc * (r @ ms)
+            trial = [th, sc, t[0], t[1]]
+            if not s_lo <= sc <= s_hi:
+                break
+            v = score(*trial)[0]
+            if v >= best_icp - 0.01:
+                cand, best_icp = trial, max(v, best_icp)
+        if best_icp >= val - 0.01:
+            x, val = cand, best_icp
     _, iou_v, wall_v = score(*x)
     theta, s, tx, ty = x
 
@@ -330,9 +405,9 @@ def main():
     m_sim[:2, :2] = s * np.array([[ct, -st], [st, ct]])
     m_sim[:2, 3] = [tx, ty]
     m = m_sim @ m_centre @ m_ground
-    height = top * s
+    height = top_near * s
     result = {"matrix": m.tolist(), "origin_utm": origin.tolist(), "score": round(val, 3), "iou": round(iou_v, 3), "wall_fit": round(wall_v, 3), "scale": s,
-              "heading_deg": math.degrees(theta) % 360, "height_m": round(height, 1), "ground_inliers": round(frac, 3),
+              "heading_deg": math.degrees(theta) % 360, "expected_height_m": expected_h, "height_m": round(height, 1), "ground_inliers": round(frac, 3),
               "footprint_area_m2": round(fp.area, 1), "points": int(len(pts)), "building_points": int(len(bld))}
     Path(a.out).write_text(json.dumps(result, indent=1))
     print(json.dumps({k: v for k, v in result.items() if k != "matrix"}))

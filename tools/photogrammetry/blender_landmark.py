@@ -29,7 +29,7 @@ out = Path(out_dir)
 out.mkdir(parents=True, exist_ok=True)
 align = json.loads(Path(align_path).read_text())
 parts = json.loads(Path(parts_path).read_text())
-LOD_TRIS = (60000, 16000, 4000)          # DayZ: keep each LOD well under 65k vertices
+LOD_TRIS = (30000, 10000, 3000)          # DayZ binarize rejects LODs with too many points (60k tris failed)
 CROP_BUFFER, TEX_SIZE = 2.0, 4096
 t0 = time.time()
 report = {"name": name}
@@ -45,13 +45,6 @@ bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 report["faces_in"] = len(obj.data.polygons)
-# OpenMVS writes OBJ texture coordinates with V pointing down; flip them to the OBJ/Blender convention
-_uv = obj.data.uv_layers.active
-_c = np.empty(len(_uv.data) * 2)
-_uv.data.foreach_get("uv", _c)
-_c[1::2] = 1.0 - _c[1::2]
-_uv.data.foreach_set("uv", _c)
-
 # --- crop to the footprint (+ buffer) and the plausible height range ------------------------------------------
 rings = [np.array(r) for r in parts["footprint_rings"]]
 height = float(align["height_m"])
@@ -98,6 +91,34 @@ bmesh.ops.delete(bm, geom=small, context="FACES")
 bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
 bm.to_mesh(me)
 bm.free()
+
+# drop sky: upper faces whose photo colour is sky blue / white-blue (ReconstructMesh closes surfaces into the sky)
+_img = next((n.image for m in me.materials if m and m.node_tree for n in m.node_tree.nodes
+             if n.type == "TEX_IMAGE" and n.image), None)
+if _img is not None:
+    W, H = _img.size
+    px = np.array(_img.pixels[:], np.float32).reshape(H, W, 4)[..., :3]
+    uvl = me.uv_layers.active.data
+    uv = np.empty(len(uvl) * 2)
+    uvl.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    starts = np.empty(len(me.polygons), int)
+    me.polygons.foreach_get("loop_start", starts)
+    counts = np.empty(len(me.polygons), int)
+    me.polygons.foreach_get("loop_total", counts)
+    fuv = np.add.reduceat(uv, starts) / counts[:, None]
+    col = px[np.clip((fuv[:, 1] * H).astype(int), 0, H - 1), np.clip((fuv[:, 0] * W).astype(int), 0, W - 1)]
+    zc = np.empty(len(me.polygons) * 3)
+    me.polygons.foreach_get("center", zc)
+    zc = zc.reshape(-1, 3)[:, 2]
+    sky = (col[:, 2] > col[:, 0] + 0.12) & (col[:, 2] > 0.45) & (zc > 0.3 * height)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[f for f, s in zip(bm.faces, sky) if s], context="FACES")
+    bm.to_mesh(me)
+    bm.free()
+    report["sky_faces_removed"] = int(sky.sum())
 report["faces_cropped"] = len(me.polygons)
 report["islands_removed"] = sum(1 for isl in islands if len(isl) < 0.02 * total)
 
@@ -179,6 +200,10 @@ for i, t in enumerate(LOD_TRIS[1:], 1):
     decimate(o, t)
     lods.append(o)
 bpy.data.objects.remove(obj)
+for o in lods:
+    # smooth shading shares vertex normals; flat shading makes DayZ split every triangle into 3 vertices
+    # (30k tris -> 90k vertices, which binarize refuses to load)
+    o.data.shade_smooth()
 report["lod_faces"] = [len(o.data.polygons) for o in lods]
 
 # --- collision boxes ---------------------------------------------------------------------------------------------
