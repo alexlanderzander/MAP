@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--rate", type=float, default=0.07)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-height", type=float, default=11.0)
+    ap.add_argument("--per-building", type=int, default=10, help="max ivy objects per building")
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     prefix, heights, head, objects, tail = read_wrp(Path(a.wrp_in))
@@ -68,6 +69,7 @@ def main():
         if not walls:
             continue
         buildings += 1
+        budget = rnd.randint(max(3, a.per_building // 2), a.per_building)
         for (wx, wz), u, n, length in rnd.sample(walls, k=min(len(walls), rnd.choice((1, 1, 2)))):
             u = np.array(u) / np.linalg.norm(u)
             n = np.array(n) / np.linalg.norm(n)
@@ -75,13 +77,13 @@ def main():
             start = rnd.uniform(-length / 2, length / 2 - span)
             height = rnd.uniform(3.0, top)
             t = start
-            while t < start + span:
+            while t < start + span and budget > 0:
                 k = rnd.choice(leafy)
                 s = rnd.uniform(0.45, 0.85)
                 lo, hi = box(k)
                 width = (hi[0] - lo[0]) * s
                 z = 0.2
-                while z < height:
+                while z < height and budget > 0:
                     kk = k if z == 0.2 else rnd.choice(leafy)
                     lo, hi = box(kk)
                     s = rnd.uniform(0.45, 0.85)
@@ -97,8 +99,9 @@ def main():
                     mat = tuple((ax * s).tolist() + (ay * s).tolist() + (az * s).tolist())
                     new.append((mat + (px, py, pz, next_id, 0, 0), IVY_DIR + kk + ".p3d"))
                     next_id += 1
-                    z += (hi[2] - lo[2]) * s * 0.8
-                if dry and rnd.random() < 0.35:                 # a hanging dry strand next to the column
+                    budget -= 1
+                    z += (hi[2] - lo[2]) * s * 1.05
+                if dry and budget > 0 and rnd.random() < 0.35:                 # a hanging dry strand next to the column
                     kd = rnd.choice(dry)
                     lo, hi = box(kd)
                     s = rnd.uniform(0.6, 1.0)
@@ -110,7 +113,8 @@ def main():
                     mat = tuple((ax * s).tolist() + (ay * s).tolist() + (az * s).tolist())
                     new.append((mat + (px, py, pz, next_id, 0, 0), IVY_DIR + kd + ".p3d"))
                     next_id += 1
-                t += width * 0.85
+                    budget -= 1
+                t += width * rnd.uniform(1.1, 1.8)        # gaps between columns look natural
     write_wrp(Path(a.wrp_out), prefix, heights, head, objects + new, tail)
     print(json.dumps({"buildings_with_ivy": buildings, "ivy_objects": len(new), "objects_total": len(objects) + len(new)}))
 
