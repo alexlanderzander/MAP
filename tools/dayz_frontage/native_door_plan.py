@@ -66,10 +66,12 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
     axis = f.axes[j]
     outward = f.outward[j]
     pivot = f.point(pivot_u, -.16, BOTTOM)[:2]
-    corners = [pivot-outward*THICKNESS/2,
-               pivot+outward*THICKNESS/2,
-               pivot+axis*WIDTH+outward*THICKNESS/2,
-               pivot+axis*WIDTH-outward*THICKNESS/2]
+    # DayZ converts east/north/up to east/up/north, which flips handedness.
+    # Bohemia's moving convex slab requires this ordering (inward first).
+    corners = [pivot+outward*THICKNESS/2,
+               pivot-outward*THICKNESS/2,
+               pivot+axis*WIDTH-outward*THICKNESS/2,
+               pivot+axis*WIDTH+outward*THICKNESS/2]
     leaf = Polygon(corners)
     if not leaf.is_valid or leaf.area < .03:
         raise ValueError("Door panel has invalid planar geometry")
