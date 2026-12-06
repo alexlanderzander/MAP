@@ -406,7 +406,7 @@ class MeshMaker:
         self.prism(u0-.17,u0+.11,-.28,.19,z0,z1+.22,"portal_jamb","trim")
         self.prism(u1-.11,u1+.17,-.28,.19,z0,z1+.22,"portal_jamb","trim")
         self.prism(u0-.15,u1+.15,-.28,.20,z1-.18,z1+.23,"portal_head","trim")
-        self.prism(u0+.12,u1-.12,-.22,-.07,z0+.035,z1-.22,"static_wood_door","wood",collision=True)
+        self.prism(u0+.12,u1-.12,-.22,-.07,z0+.035,z1-.22,"static_wood_door","wood",collision=False)
         self.prism(u0+.19,u1-.19,-.03,.095,z0+.20,z0+.32,"door_kickplate","metal")
         center=(u0+u1)/2
         self.prism(center+.35,center+.43,-.04,.145,1.01,1.13,"door_handle","metal")
@@ -454,6 +454,25 @@ class MeshMaker:
             finish=NATIVE_FINISH[mat]
             if finish=="facade":target["tileFacade"]=True
             else:target["detailFinish"]=finish
+            # The preview retains the closed leaf. DayZ adds one animated
+            # collision/visual door in the next verified MLOD stage instead.
+            if kind in ("static_wood_door","door_kickplate","door_handle"):
+                continue
+            # Reuse identical vertex coordinates in the native source, while
+            # preserving independent per-face UV seams in the preview GLB.
+            mapping={}; points=[]; faces=[]
+            for face in rec["faces"]:
+                indices=[]
+                for index in face:
+                    position=rec["vertices"][index]
+                    key=tuple(round(float(c),6) for c in position)
+                    if key not in mapping:
+                        mapping[key]=len(points)
+                        points.append(position)
+                    indices.append(mapping[key])
+                faces.append(indices)
+            target["vertices"]=points
+            target["faces"]=faces
             surfaces.append(target)
         glb=artifact/"sophienstrasse5-real-geometry.glb"
         scene.export(glb)
@@ -526,6 +545,23 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     if abs((front_area+opening_area)-visible_area)>.025:
         raise ValueError(f"Real wall opening coverage error {front_area+opening_area-visible_area:.4f} m2")
     parts,glb=maker.result(out)
+    # Use the surveyed downward-facing ground triangles as DayZ Roadway.
+    # This is not a fabricated apartment layout; only a basic entry floor.
+    roadway_vertices=[]; roadway_faces=[]
+    for face in source.faces:
+        pts=source.vertices[face]
+        if max(abs(float(p[2])) for p in pts) > .005:
+            continue
+        normal=np.cross(pts[1]-pts[0],pts[2]-pts[0])
+        if normal[2] >= -.00001:
+            raise ValueError("Survey foundation has unexpected Roadway source winding")
+        start=len(roadway_vertices)
+        roadway_vertices.extend([[float(p[0]),float(p[1]),.04] for p in pts])
+        roadway_faces.append([start,start+1,start+2])
+    if len(roadway_faces)<2:
+        raise ValueError("No surveyed ground surface to support the entry Roadway")
+    roadway={"surface":r"dz\surfaces\data\roadway\concrete_ext.paa",
+             "vertices":roadway_vertices,"faces":roadway_faces}
     # All model data are explicitly anchored to the survey origin and its actual
     # north/east axis. The mesh contains true surface apertures (not photo quads).
     data={
@@ -539,12 +575,13 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
             "nativeModelPath":r"riffy\berlinfull\models\city\lod2_391_5820\berlin_debe01yyk00006af_exterior.p3d",
             "originUtm":ORIGIN.tolist(),"dayzXYZ":[round(ORIGIN[0]-368000,6),float(ORIGIN[2]),round(ORIGIN[1]-5796000,6)],
             "visualSurfaces":parts,
+            "roadway":roadway,
             "collisionBottom":-.20,"collisionTop":float(max(source.vertices[:,2].max(),STREET_EAVE)),
             "collisionComponents":[c["plan"] for c in maker.collision],
             "collisionLimits":[c["limits"] for c in maker.collision],
             "roofCollisionSlabs":maker.source_collision_roof_slabs(source),
             "interior":{"status":"EXTERIOR_ONLY","windows_have_real_apertures":True,
-                        "doors":"static_wooden_placeholder","roadway":"not_present",
+                        "doors":"native_animated_leaf_pending","roadway":"surveyed_ground_0_04m",
                         "photo_texture_used":False}
         }]
     }
@@ -565,6 +602,9 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "visual_mesh_groups":len(parts),"visual_triangles":sum(len(s["faces"]) for s in parts),
         "real_window_apertures":18,"shop_window_apertures":4,"door_apertures":1,
         "opening_scheme":window_schedule,
+        "native_visual_unique_vertices":sum(len(s["vertices"]) for s in parts),
+        "roadway_triangles":len(roadway_faces),
+        "native_static_leaf_collision":False,
         "wall_collision_components":len(maker.collision),
         "roof_collision_triangles":len(data["buildings"][0]["roofCollisionSlabs"]),
         "procedural_materials":list(MATERIALS),"material_maps":textures,
