@@ -104,8 +104,18 @@ def acquire_tile(out):
     with ZipFile(BytesIO(archive)) as z:
         if z.testzip() is not None:
             raise ValueError("CityGML archive CRC mismatch")
-        if not any(n.lower().endswith(".gml") for n in z.namelist()):
-            raise ValueError("No CityGML document")
+        names = z.namelist()
+        # Berlin currently has ZIP tiles with either XML or GML suffixes.
+        if not any(n.lower().endswith((".gml", ".xml")) for n in names):
+            nested = [n for n in names if n.lower().endswith(".zip")]
+            if len(nested) == 1:
+                archive = z.read(nested[0])
+                with ZipFile(BytesIO(archive)) as inside:
+                    if not any(n.lower().endswith((".gml", ".xml")) for n in inside.namelist()):
+                        raise ValueError(f"Nested ZIP has no CityGML: {inside.namelist()[:10]}")
+                hash_value = sha256(archive)
+            else:
+                raise ValueError(f"No CityGML XML/GML inside source ZIP: {names[:12]}")
     path.write_bytes(archive)
     return path, hash_value
 
@@ -247,6 +257,8 @@ def photo_review(out):
             rights = str(meta.get("LicenseShortName",{}).get("value",""))
             credits = str(meta.get("Artist",{}).get("value",""))
             url = item.get("thumburl") or item.get("url")
+            if urllib.parse.urlparse(url).hostname not in ("thumb.wikimedia.org", "upload.wikimedia.org"):
+                url = None
             rec = {"title":page.get("title"),"license":rights,"author_html":credits,
                    "sha1":item.get("sha1"),"file_page":"https://commons.wikimedia.org/wiki/" +
                    urllib.parse.quote(page["title"].replace(" ","_"),safe=":"),
@@ -293,6 +305,7 @@ def main():
         "osm_street_entrance_id":way["entrances"][0]["id"],
         "osm_street_entrance_utm":list(entrance.coords[0]),
         "osm_node":identity,
+        "address_verified": identity.get("address_5_verified_in_osm", False),
         "source_url":TILE_URL,
         "source_crs":"EPSG:25833",
         "geometry_sha256":None,
