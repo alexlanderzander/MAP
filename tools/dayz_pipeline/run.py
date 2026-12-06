@@ -38,6 +38,7 @@ def verify(folder):
 
 def enrich(args, stage):
     import evidence
+    import facade_index
     import inference
     import neighbors
     import roof_evidence
@@ -57,12 +58,14 @@ def enrich(args, stage):
     write(stage / "neighbors.json", context)
     house["facade_edge_survey"] = context.get("facade_edge_survey", [])
     facade_review = src.with_name(house["id"] + "-facade-review.json")
+    review = None
     if facade_review.exists():
         review = json.loads(facade_review.read_bytes())
         if (review["building_id"] != house["id"]
                 or review["geometry_archive_sha256"] != house["source"]["archive_sha256"]):
             raise ValueError("Facade evidence review does not match the surveyed building")
         write(stage / "facade-review.json", review)
+    write(stage / "facades.json", facade_index.generate(house, context, review))
     copy2(src, stage / "survey.json")
     roof = Path(house["roof_image"])
     if not roof.is_absolute():
@@ -119,6 +122,8 @@ def build(args, stage):
     copy2(args.input / "facade.png", stage / "facade.png")
     if (args.input / "neighbors.json").is_file():
         copy2(args.input / "neighbors.json", stage / "neighbors.json")
+    if (args.input / "facades.json").is_file():
+        copy2(args.input / "facades.json", stage / "facades.json")
     if design.get("normal_map"):
         copy2(args.input / design["normal_map"], stage / design["normal_map"])
     metrics = mesh.build(house, design, stage)
@@ -141,6 +146,8 @@ def build(args, stage):
               "native_source": metrics, "packed_source": package,
               "portable_preview": preview_materials(stage / "preview.glb", bool(design.get("normal_map"))),
               "game_runtime": "unverified", "commit": os.environ.get("GITHUB_SHA"), "runner": os.environ.get("RUNNER_NAME")}
+    if (stage / "facades.json").is_file():
+        report["facade_quality_gate"] = json.loads((stage / "facades.json").read_bytes())["quality_gate"]
     write(stage / "report.json", report)
     print(json.dumps(report, ensure_ascii=False))
 
