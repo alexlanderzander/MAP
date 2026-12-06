@@ -50,6 +50,13 @@ def stage(model_dir: Path):
         "scale":1.0, "enableCEPersistency":False,
     }]}
     (model_dir/"berlin-building-spawner.json").write_text(json.dumps(spawner,indent=2)+"\n")
+    # The existing DayZServer acceptance harness requires geometry.json.
+    # Preserve the original byte-for-byte JSON so its SHA-256 matches the
+    # source hash recorded in the verified door plan.
+    original_geometry = model_dir/"dayz-native-source.json"
+    if sha(original_geometry) != door_plan["baseGeometrySha256"]:
+        raise ValueError("Mission source JSON does not match the door plan")
+    shutil.copyfile(original_geometry, model_dir/"geometry.json")
     files = [f for f in path.rglob("*") if f.is_file()]
     receipt = {
         "stage":"ANIMATED_MLOD_ADDON_READY_NOT_ODOL",
