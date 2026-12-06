@@ -67,12 +67,25 @@ jobs:
         run: |
           manifest=tools/dayz_terrain/dayz_assets/native_export/Cargo.toml
           cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod
-          cargo build --locked --manifest-path "$manifest" --bin berlin-city-mlod
-      - name: Export Resolution, Geometry, View and Fire LODs to editable source P3D
+          cargo build --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door --bin berlin-building-pbo
+      - name: Export Resolution, Roadway, Geometry, View and Fire LODs to editable P3D
         run: |
           bin=tools/dayz_terrain/dayz_assets/native_export/target/debug/berlin-city-mlod
           "$bin" export "$RUNNER_TEMP/real-model/dayz-native-source.json" "$RUNNER_TEMP/real-model/native"
           "$bin" audit "$RUNNER_TEMP/real-model/dayz-native-source.json"
+      - name: Prove a safe inward door sweep on the measured entry floor
+        run: python tools/dayz_frontage/native_door_plan.py --asset-dir "$RUNNER_TEMP/frontage-pilot" --model-dir "$RUNNER_TEMP/real-model"
+      - name: Install animated Door1 into Resolution and collision LODs, add Memory LOD
+        run: |
+          native=tools/dayz_terrain/dayz_assets/native_export/target/debug
+          asset="$RUNNER_TEMP/real-model"
+          "$native/berlin-runner-door" "$asset/native/models/berlin_debe01yyk00006af_exterior.p3d" "$asset/door-plan.json" "$asset/door" --mapped "$asset/dayz-native-source.json" "$asset/native/manifest.json"
+      - name: Stage material textures and verify packed MLOD PBO
+        run: |
+          native=tools/dayz_terrain/dayz_assets/native_export/target/debug
+          asset="$RUNNER_TEMP/real-model"
+          python tools/dayz_frontage/stage_native.py --model-dir "$asset"
+          "$native/berlin-building-pbo" "$asset/door/addon" "$asset/source-pbo/berlin_building.pbo" "Land_berlin_debe01yyk00006af_exterior" MLOD | tee "$asset/source-pbo/report.json"
       - name: Upload source model and audit even if native export is blocked
         uses: actions/upload-artifact@v4
         if: always()
