@@ -101,6 +101,11 @@ def house_numbers(text):
 
 
 def classify(title, description):
+    subject = normalized(title + " " + description)
+    if "stolperstein" in subject:
+        return "non_facade_subject", "Memorial pavement stone, not an architectural facade", -10
+    if "handwerkervereinshaus" in subject or "sophiensaele" in subject:
+        return "different_building", "Handwerkervereinshaus / Sophiensaele is at Sophienstrasse 18", -5
     nums = house_numbers(title) | house_numbers(description)
     if nums and 5 not in nums:
         return "other_address", "The photo describes a different street number", 0
@@ -158,8 +163,12 @@ def font(size):
 
 
 def make_sheet(rows, target, house):
+    # Keep irrelevant results in JSON for audit, but don't waste the photo sheet
+    # on Stolpersteine, unrelated landmarks or wrong street numbers.
+    display = [r for r in rows if r["status"] not in
+               ("non_facade_subject", "different_building", "other_address")]
     cell_w, cell_h, columns = 340, 335, 4
-    nrows = max(1, math.ceil(min(8, len(rows)) / columns))
+    nrows = max(1, math.ceil(min(8, len(display)) / columns))
     im = Image.new("RGB", (1400, 122 + nrows * cell_h + 48), "#f2f1ec")
     draw = ImageDraw.Draw(im)
     title, body = font(25), font(15)
@@ -168,7 +177,7 @@ def make_sheet(rows, target, house):
     draw.text((22, 80), "Street address and camera location are NOT proof of the selected courtyard wall.",
               fill="#33434a", font=body)
     fetched = 0
-    for i, row in enumerate(rows[:8]):
+    for i, row in enumerate(display[:8]):
         x, y = 16 + (i % columns) * (cell_w + 6), 118 + (i // columns) * cell_h
         draw.rounded_rectangle((x, y, x + cell_w, y + cell_h - 10), radius=9,
                                fill="#fff", outline="#c1c6c4")
@@ -232,6 +241,8 @@ def run(building, audit, output):
         "geometry_sha256": building["source"]["archive_sha256"],
         "search": {"provider": "Wikimedia Commons", "radius_m": 180, "seeds": SEED},
         "summary": {"candidates": len(candidates), "thumbnails": visible,
+                    "architectural_review_candidates": sum(1 for c in candidates if c["status"] not in
+                                                          ("non_facade_subject", "different_building", "other_address")),
                     "verified_wall_photos": 0, "wall_geometry_updated": False,
                     "status": "retrieved_unverified" if candidates else "no_results"},
         "acquisition_errors": errors, "candidates": candidates,
