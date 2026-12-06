@@ -565,6 +565,12 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         raise ValueError("No surveyed ground surface to support the entry Roadway")
     roadway={"surface":r"dz\surfaces\data\roadway\concrete_ext.paa",
              "vertices":roadway_vertices,"faces":roadway_faces}
+    # World-space direction of the mapped entrance (for a later real engine
+    # raycast/floor/door check). The shell is still EXTERIOR_ONLY.
+    entry_op, = [op for op in window_schedule if op["kind"] == "door"]
+    entry_u=(entry_op["u0"]+entry_op["u1"])/2
+    entry_normal=-f.outward[f.segment(entry_u)]
+    entry_xyz=f.xyz(entry_u,.13,-.155)
     # All model data are explicitly anchored to the survey origin and its actual
     # north/east axis. The mesh contains true surface apertures (not photo quads).
     data={
@@ -585,6 +591,10 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
             "roofCollisionSlabs":maker.source_collision_roof_slabs(source),
             "interior":{"status":"EXTERIOR_ONLY","windows_have_real_apertures":True,
                         "doors":"native_animated_leaf_pending","roadway":"surveyed_ground_0_04m",
+                        "entrance":{"localXYZ":[float(x) for x in entry_xyz],
+                                    "inwardXY":[float(x) for x in entry_normal],
+                                    "widthM":float(entry_op["u1"]-entry_op["u0"]),
+                                    "clearHeightM":float(entry_op["z1"]-entry_op["z0"])},
                         "photo_texture_used":False}
         }]
     }
