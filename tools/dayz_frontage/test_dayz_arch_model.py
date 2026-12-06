@@ -42,8 +42,11 @@ class Actual3DModelTests(unittest.TestCase):
     def test_window_reveals_glass_and_pediments_are_3d_meshes(self):
         kinds={part["kind"] for part in self.source["visualSurfaces"]}
         for kind in ("window_jamb","window_sash","glass_pane","shop_mullion",
-                     "continuous_cornice","pediment_left","pediment_right","static_wood_door"):
+                     "continuous_cornice","pediment_left","pediment_right"):
             self.assertIn(kind,kinds)
+        for name in ("static_wood_door","door_kickplate","door_handle"):
+            self.assertNotIn(name,kinds)  # dynamic door added after MLOD source export
+        self.assertFalse(self.metrics["native_static_leaf_collision"])
         self.assertNotIn("photo_skin",kinds)
         self.assertFalse(self.metrics["source_photo_used_as_texture"])
         self.assertFalse(self.metrics["native_game_runtime_validated"])
@@ -64,6 +67,29 @@ class Actual3DModelTests(unittest.TestCase):
             self.assertTrue(all(0<=c<=1 for c in surface["color"]))
             self.assertTrue(all(0<=k<len(surface["vertices"])
                                 for face in surface["faces"] for k in face))
+
+    def test_roadway_and_native_vertex_budget(self):
+        floor=self.source["roadway"]
+        self.assertEqual(floor["surface"],r"dz\surfaces\data\roadway\concrete_ext.paa")
+        self.assertGreaterEqual(len(floor["faces"]),12)
+        self.assertTrue(all(abs(p[2]-.04)<1e-5 for p in floor["vertices"]))
+        before=3*self.metrics["visual_triangles"]
+        actual=sum(len(mesh["vertices"]) for mesh in self.source["visualSurfaces"])
+        self.assertLess(actual,before*.35)
+        self.assertEqual(actual,self.metrics["native_visual_unique_vertices"])
+
+    def test_openings_are_not_filled_by_wall_collision(self):
+        from shapely.geometry import Point, Polygon
+        info=arch.load_manifest(Path(__file__).with_name("sophienstrasse5_architecture.json"))
+        _,_,front,_,_=arch.validate_input(PILOT)
+        facade=arch.GeoFacade(front)
+        for op in info["opening_features"]:
+            u=(op["u0"]+op["u1"])/2
+            z=(op["z0"]+op["z1"])/2
+            probe=facade.xyz(u,z,-.11)[:2]
+            for polygon,limits in zip(self.source["collisionComponents"],self.source["collisionLimits"]):
+                if limits[0] < z < limits[1] and Polygon(polygon).buffer(-.001).covers(Point(probe)):
+                    self.fail(f"Collision blocks {op['kind']} opening at {u:.3f}m, height {z:.3f}m")
 
     def test_architecture_evidence_is_separate_and_checked(self):
         info=arch.load_manifest(Path(__file__).with_name("sophienstrasse5_architecture.json"))
