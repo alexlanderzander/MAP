@@ -131,7 +131,11 @@ def classify_pages(pages, max_candidates=12):
             reason += "; open image license was not established"
         thumbnail = ii.get("thumburl", "")
         if urlparse(thumbnail).scheme != "https" or urlparse(thumbnail).hostname != "upload.wikimedia.org":
-            thumbnail = None
+            # Commons sometimes supplies no thumbnail URL in imageinfo. The
+            # canonical Special:FilePath endpoint can request a reduced image.
+            # This URL is a public Wikimedia URL, not a third-party image host.
+            filename = quote(title.removeprefix("File:").replace(" ", "_"), safe="")
+            thumbnail = "https://commons.wikimedia.org/wiki/Special:FilePath/" + filename + "?width=420"
         result.append({
             "title": title,
             "page_url": "https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_"), safe=":"),
