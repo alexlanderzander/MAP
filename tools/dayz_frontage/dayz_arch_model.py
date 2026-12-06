@@ -215,8 +215,16 @@ class MeshMaker:
             # RH local axes: street tangent, outward, up
             pts=[P(a,d0,z0),P(b,d0,z0),P(b,d1,z0),P(a,d1,z0),
                  P(a,d0,z1),P(b,d0,z1),P(b,d1,z1),P(a,d1,z1)]
-            for k in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(3,7,6,2),(0,4,7,3),(1,2,6,5)):
-                self.quad([pts[i] for i in k],kind,mat)
+            faces=((0,3,2,1),(4,5,6,7),(0,1,5,4),
+                   (3,7,6,2),(0,4,7,3),(1,2,6,5))
+            for index,k in enumerate(faces):
+                # The installed P3D exporter accepts its photo_facade UV mode
+                # only on vertical exterior wall faces, not a masonry prism's
+                # horizontal caps, depth returns, or interior back face.
+                use_brick = kind=="masonry" and mat=="brick" and index==3
+                face_kind = "masonry_return" if kind=="masonry" and mat=="brick" and not use_brick else kind
+                face_mat = "plaster" if face_kind=="masonry_return" else mat
+                self.quad([pts[i] for i in k],face_kind,face_mat)
             if collision:
                 self.collision.append({"plan":[p[:2].tolist() for p in (pts[0],pts[1],pts[2],pts[3])],
                                        "limits":[float(z0),float(z1)],"kind":kind})
