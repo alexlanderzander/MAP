@@ -105,5 +105,53 @@
         ]
       ]
     }
+  ],
+  "facade_edge_survey": [
+    {
+      "edge_index": 0,
+      "outward_grid_bearing_deg": 205.4,
+      "samples": 11,
+      "adjacent_samples": 0,
+      "neighbor_ids": [],
+      "roof_height_samples": 0,
+      "adjacent_roof_sample_range_m": null
+    },
+    {
+      "edge_index": 1,
+      "outward_grid_bearing_deg": 116.1,
+      "samples": 11,
+      "adjacent_samples": 11,
+      "neighbor_ids": [
+        "DEBE01YYK00006AF"
+      ],
+      "roof_height_samples": 11,
+      "adjacent_roof_sample_range_m": [
+        21.78,
+        22.86
+      ]
+    },
+    {
+      "edge_index": 2,
+      "outward_grid_bearing_deg": 24.9,
+      "samples": 11,
+      "adjacent_samples": 0,
+      "neighbor_ids": [],
+      "roof_height_samples": 0,
+      "adjacent_roof_sample_range_m": null
+    },
+    {
+      "edge_index": 3,
+      "outward_grid_bearing_deg": 298.5,
+      "samples": 11,
+      "adjacent_samples": 11,
+      "neighbor_ids": [
+        "DEBE01YYK0000EqD"
+      ],
+      "roof_height_samples": 11,
+      "adjacent_roof_sample_range_m": [
+        17.11,
+        18.95
+      ]
+    }
   ]
 }

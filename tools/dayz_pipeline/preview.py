@@ -42,7 +42,8 @@ def triangles(model, door):
     for surf in all_meshes:
         points = np.asarray(surf["vertices"], dtype=np.float64)
         kind = surf.get("kind", "floor" if points[:,2].max()<.1 else "ceiling")
-        material = (kind, tuple(surf["color"]))
+        texture = surf.get("detailFinish") or ("wall" if surf.get("tileFacade") else "roof" if "roofBoundsLocal" in surf else None)
+        material = (kind, tuple(surf["color"]), texture, bool(surf.get("interiorDetail")))
         for face in surf["faces"]:
             xyz = points[list(face)]
             normal = np.cross(xyz[1]-xyz[0],xyz[2]-xyz[0])
@@ -51,7 +52,11 @@ def triangles(model, door):
                 continue
             normal /= norm
             uv = np.zeros((3,2))
-            if surf.get("tileFacade"):
+            if surf.get("detailFinish"):
+                dominant = int(np.argmax(np.abs(normal)))
+                uv = xyz[:, (1, 2) if dominant == 0 else (0, 2) if dominant == 1 else (0, 1)].copy()
+                uv *= [.5, -.5]
+            elif surf.get("tileFacade"):
                 horizontal = np.linalg.norm(normal[:2])
                 # The native source exchanges north and height; its face normal reverses.
                 uv[:,0] = (-normal[1]*xyz[:,0] + normal[0]*xyz[:,1]) / (2*horizontal)
@@ -89,19 +94,34 @@ def glb(path, surfaces, textures):
     groups = defaultdict(list)
     for key,xyz,normal,uv in surfaces:
         groups[key].append((xyz,normal,uv))
-    for (kind,color), rows in groups.items():
+    for (kind,color,texture,_inside), rows in groups.items():
         xyz = np.concatenate([r[0] for r in rows])
         normals = np.repeat(np.stack([r[1] for r in rows]), 3, axis=0)
         uv = np.concatenate([r[2] for r in rows])
         pbr = {"baseColorFactor":list(color), "metallicFactor":0., "roughnessFactor":.9}
-        if kind in textures:
-            pbr.update(baseColorTexture={"index":list(textures).index(kind)}, baseColorFactor=[1,1,1,1])
+        if texture in textures:
+            pbr.update(baseColorTexture={"index":list(textures).index(texture)}, baseColorFactor=[1,1,1,1])
+        if texture == "glass" or kind == "pane":
+            pbr.update(roughnessFactor=.19, metallicFactor=.18)
+        elif texture == "metal":
+            pbr.update(roughnessFactor=.46, metallicFactor=.55)
         data["materials"].append({"name":kind, "pbrMetallicRoughness":pbr, "doubleSided":True})
+        # Index only identical position/normal/UV triples; edges and UV seams stay sharp.
+        vertices, indices = np.unique(np.concatenate((xyz, normals, uv), axis=1).astype("<f4"),
+                                      return_inverse=True, axis=0)
+        small = len(vertices) <= 65535
+        index_view = view(indices.astype("<u2" if small else "<u4").tobytes(),34963)
+        index_accessor = len(data["accessors"])
+        data["accessors"].append({"bufferView":index_view,"componentType":5123 if small else 5125,
+                                  "count":int(indices.size),"type":"SCALAR"})
+        mat = data["materials"][-1]
+        if texture == "wall" and "wall_normal" in textures:
+            mat["normalTexture"] = {"index": list(textures).index("wall_normal")}
         data["meshes"][0]["primitives"].append({
-            "attributes":{"POSITION":attr(xyz[:,[0,2,1]]*[1,1,-1],"VEC3"),
-                          "NORMAL":attr(normals[:,[0,2,1]]*[1,1,-1],"VEC3"),
-                          "TEXCOORD_0":attr(uv,"VEC2")},
-            "material":len(data["materials"])-1})
+            "attributes":{"POSITION":attr(vertices[:,[0,2,1]]*[1,1,-1],"VEC3"),
+                          "NORMAL":attr(vertices[:,[3,5,4]]*[1,1,-1],"VEC3"),
+                          "TEXCOORD_0":attr(vertices[:,6:8],"VEC2")},
+            "indices":index_accessor, "material":len(data["materials"])-1})
     binary.extend(bytes(-len(binary)%4))
     data["buffers"] = [{"byteLength":len(binary)}]
     metadata = json.dumps(data,separators=(",",":")).encode()
@@ -124,7 +144,7 @@ def render(rows, textures, eye, width=680, height=660):
     canvas = np.full((height,width,3),[234,233,225], dtype=np.uint8)
     depth = np.full((height,width),-np.inf)
     light = np.array([-.28,-.43,.86])
-    for (kind,color), xyz, normal, uv in rows:
+    for (kind,color,texture,_inside), xyz, normal, uv in rows:
         projected = xyz @ transform
         px = projected[:,:2]*scale + center
         x0,y0 = np.maximum(np.floor(px.min(axis=0)),[0,0]).astype(int)
@@ -145,9 +165,9 @@ def render(rows, textures, eye, width=680, height=660):
         if not visible.any():
             continue
         block[visible] = z[visible]
-        if kind in textures:
+        if texture in textures:
             coords = a[visible,None]*uv[0]+b[visible,None]*uv[1]+c[visible,None]*uv[2]
-            tex = textures[kind]
+            tex = textures[texture]
             tx,ty = (coords*[tex.shape[1],tex.shape[0]]).astype(int).T
             colors = tex[ty%tex.shape[0],tx%tex.shape[1]]
         else:
@@ -157,9 +177,11 @@ def render(rows, textures, eye, width=680, height=660):
     return Image.fromarray(canvas)
 
 
-def previews(out, model, door, facade, roof):
+def previews(out, model, door, facade, roof, finishes=None):
     rows = list(triangles(model, door))
-    files = {"wall":facade}
+    files = {"wall":facade, **(finishes or {})}
+    if (out / "facade_normal.png").is_file():
+        files["wall_normal"] = out / "facade_normal.png"
     if roof:
         files["roof"] = roof
     glb(out/"preview.glb", rows, files)
@@ -169,14 +191,14 @@ def previews(out, model, door, facade, roof):
     # View the door and the most exposed side. Shared party walls retain their blank face.
     def exposed_bays(direction):
         score = 0.
-        for (kind,_), xyz, normal, _ in rows:
+        for (kind,_,_,_), xyz, normal, _ in rows:
             if kind == "pane":
                 outward = normal[:2] * np.sign(normal[:2] @ xyz[:,:2].mean(axis=0))
                 score += max(0., outward @ direction[:2])
         return score
     eye = max(eyes, key=exposed_bays)
     exterior = render(rows, textures, eye)
-    ground = [r for r in rows if r[0][0] in {"floor","partition","table","bench","door"}]
+    ground = [r for r in rows if (r[0][3] and r[0][0] != "ceiling") or r[0][0].startswith("door_") or r[0][0] in {"floor","partition","table","bench","door"}]
     interior = render(ground,textures,[eye[0],eye[1],1.8])
     page = Image.new("RGB",(1360,720),(234,233,225))
     page.paste(exterior,(0,50))

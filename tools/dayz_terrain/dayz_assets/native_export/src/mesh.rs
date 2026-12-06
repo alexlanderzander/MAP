@@ -86,11 +86,11 @@ impl Mesh {
     }
 
     pub fn append(&self, lod: &mut LOD, texture: &str, upward_native: bool) -> Result<()> {
-        self.append_mapped(lod, texture, upward_native, None)
+        self.append_mapped(lod, texture, upward_native, None, "")
     }
 
     pub fn append_mapped(&self, lod: &mut LOD, texture: &str, upward_native: bool,
-                         roof_bounds: Option<[f32; 4]>) -> Result<()> {
+                         roof_bounds: Option<[f32; 4]>, shader: &str) -> Result<()> {
         let offset = lod.points.len() as u32;
         lod.points.extend(self.points.iter().map(|&[x, y, z]| {
             let mut point = Point::new();
@@ -110,6 +110,7 @@ impl Mesh {
             lod.face_normals.push((x as f32, y as f32, z as f32));
             let mut face = Face::new();
             face.texture = texture.to_owned();
+            face.material = shader.to_owned();
             for &index in indices {
                 let mut vertex = Vertex::new();
                 vertex.normal_index = normal_index;
@@ -118,6 +119,15 @@ impl Mesh {
                     ensure!(east > west && north > south, "Invalid roof image bounds");
                     let [x, _, z] = self.points[index];
                     vertex.uv = ((x - west) / (east - west), (north - z) / (north - south));
+                } else if texture.contains("_finish_") || texture.contains("_door_") {
+                    let [east, up, north] = self.points[index];
+                    vertex.uv = if y.abs() >= x.abs().max(z.abs()) {
+                        (east / 2., -north / 2.)
+                    } else if x.abs() >= z.abs() {
+                        (north / 2., -up / 2.)
+                    } else {
+                        (east / 2., -up / 2.)
+                    };
                 } else if texture.ends_with("_co.paa") && !upward_native {
                     // Tile in metres along the surveyed facade and vertically, including the far LOD.
                     let [east, height, north] = self.points[index];

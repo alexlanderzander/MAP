@@ -70,6 +70,7 @@ fn read_mlod(bytes: &[u8]) -> Result<P3D> {
 }
 
 struct Door {
+    detail_textures: BTreeSet<String>,
     vertices: [Coord; 8],
     memory: [Coord; 4],
 }
@@ -140,7 +141,17 @@ impl Door {
             (width - 1.266).abs() < 1e-4 && (thickness - 0.055).abs() < 1e-4,
             "Door slab dimensions differ from the checked geometry"
         );
-        let door = Self { vertices, memory };
+        let mut detail_textures = BTreeSet::new();
+        if let Some(textures) = plan.get("movingDoorTextures") {
+            let stem = native_path.trim_end_matches(".p3d");
+            for raw in textures.as_array().context("Invalid door detail textures")? {
+                let path = raw.as_str().context("Invalid door texture name")?;
+                ensure!(["wood", "metal", "glass"].iter().any(|key| path == format!("{stem}_door_{key}_co.paa")),
+                        "Door detail outside approved leaf material slots");
+                detail_textures.insert(path.to_string());
+            }
+        }
+        let door = Self { vertices, memory, detail_textures };
         door.verify_convex()?;
         Ok(door)
     }
@@ -187,6 +198,29 @@ impl Door {
             .max()
             .context("Source collision LOD has no existing components")?;
         Ok(format!("component{:02}", largest + 1))
+    }
+
+    fn selection(&self, base_faces: &[Face], base_points: usize, visible: bool) -> Result<Vec<u8>> {
+        let mut points = vec![0; base_points];
+        let mut faces = vec![0; base_faces.len()];
+        let mut used = BTreeSet::new();
+        if visible && !self.detail_textures.is_empty() {
+            for (i, face) in base_faces.iter().enumerate() {
+                if self.detail_textures.contains(&face.texture) {
+                    used.insert(face.texture.clone());
+                    faces[i] = 1;
+                    for vertex in &face.vertices {
+                        points[vertex.point_index as usize] = 1;
+                    }
+                }
+            }
+            ensure!(used == self.detail_textures, "Missing moving hardware/door panels in visual LOD");
+            for (i,face) in base_faces.iter().enumerate() {
+                ensure!(faces[i] == 1 || face.vertices.iter().all(|v| points[v.point_index as usize] == 0),
+                        "Door detail shares moving vertices with static building");
+            }
+        }
+        Ok([points, vec![1; 8], faces, vec![1; 6]].concat())
     }
 
     fn append(&self, lod: &mut LOD) -> Result<()> {
@@ -245,7 +279,7 @@ impl Door {
             }
             lod.faces.push(face);
         }
-        let weight = [vec![0; n_points], vec![1; 8], vec![0; n_faces], vec![1; 6]].concat();
+        let weight = self.selection(&lod.faces[..n_faces], n_points, visible)?;
         lod.taggs.push(Tagg::new(1, SELECTION, weight.clone()));
         if let Some(component) = component {
             lod.taggs.push(Tagg::new(1, component, weight));
@@ -361,7 +395,7 @@ impl Door {
                     .iter()
                     .find(|tag| tag.name == SELECTION)
                     .context("Door lost its bone")?;
-                let weight = [vec![0; n_points], vec![1; 8], vec![0; n_faces], vec![1; 6]].concat();
+                let weight = self.selection(&old.faces, n_points, old.resolution < 1_000.)?;
                 ensure!(selection.data == weight, "Wrong exported door membership");
                 if [GEOMETRY, VIEW, FIRE].contains(&lod.resolution) {
                     let name = Self::component(old)?;
@@ -700,6 +734,7 @@ mod tests {
     #[test]
     fn winding_forms_a_convex_slab_and_rejects_a_moved_corner() {
         let mut door = Door {
+            detail_textures: BTreeSet::new(),
             vertices: [
                 [0., 0., 0.],
                 [1., 0., 0.],

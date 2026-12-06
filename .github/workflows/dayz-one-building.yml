@@ -89,6 +89,50 @@ jobs:
           retention-days: 30
           overwrite: true
 
+  review:
+    name: Render the exported GLB at pedestrian and room scale / ${{ inputs.id }}
+    needs: asset
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: house-${{ inputs.id }}
+          path: ${{ runner.temp }}/asset
+      - name: Install the pinned CPU renderer
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 3 -fsSLo blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  blender.tar.xz' | sha256sum -c
+          mkdir blender
+          tar -xJf blender.tar.xz --strip-components=1 -C blender
+          python -m pip install Pillow==11.3.0
+      - name: Render both versions with the same cameras, lighting and scale
+        env:
+          BUILDING: ${{ inputs.id }}
+        run: |
+          tool=tools/dayz_pipeline
+          source="$RUNNER_TEMP/asset"
+          views="$RUNNER_TEMP/views"
+          render=("$RUNNER_TEMP/blender/blender" -b -t 4 --python-exit-code 1 -P "$tool/review_views.py" -- "$source")
+          "${render[@]}" "$views"
+          baseline="Documentation~/Previews/${BUILDING}-v1.glb"
+          if test -f "$baseline"; then
+            "${render[@]}" "$views/before" --mesh-file "$PWD/$baseline"
+          fi
+          python "$tool/review_sheet.py" "$source" "$views"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: views-${{ inputs.id }}
+          path: ${{ runner.temp }}/views
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
   native:
     name: Compile native DayZ model / ${{ inputs.id }}
     needs: asset

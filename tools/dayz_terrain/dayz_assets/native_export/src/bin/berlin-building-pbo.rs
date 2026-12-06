@@ -5,6 +5,7 @@ use dayzmake_core::{
     odol::Odol,
     p3d::P3D,
     pbo::{PBO, PackOptions},
+    paa::Paa,
     warning::Warnings,
 };
 use serde_json::json;
@@ -47,22 +48,51 @@ fn main() -> Result<()> {
     let relative = path.strip_prefix(&prefix_slash).context("model path outside addon prefix")?;
     let model_data = archive.file_data(relative)?.context("missing packed house")?;
     ensure!(model_data.get(..4) == Some(format.as_bytes()), "expected {format} in packed model");
-    let textures: BTreeSet<String>;
+    let mut textures: BTreeSet<String>;
+    let materials: BTreeSet<String>;
     let lods: Vec<f32>;
     if format == "MLOD" {
         let model = P3D::read(&mut model_data.as_slice())?;
         let model_cfg = format!("{}\\model.cfg", relative.rsplit_once('\\').context("missing tile")?.0);
         ensure!(archive.file_data(&model_cfg)?.is_some(), "editable skeleton config missing");
         textures = model.textures().keys().map(|p| p.to_lowercase()).collect();
+        materials = model.materials().keys().filter(|p| !p.is_empty()).map(|p| p.to_lowercase()).collect();
         lods = model.lods.iter().map(|l| l.resolution).collect();
     } else {
         let model = Odol::read(&mut Cursor::new(model_data))?;
         ensure!(model.bone_count > 0 && model.animations.iter().any(|a| a.source.eq_ignore_ascii_case("door1") && a.kind <= 3), "compiled door animation missing");
         textures = model.lods.iter().flat_map(|l| l.textures.iter().map(|p| p.to_lowercase())).collect();
+        materials = model.lods.iter().flat_map(|l| l.materials.iter().filter(|m| !m.name.is_empty())
+            .map(|m| m.name.to_lowercase())).collect();
+        textures.extend(model.lods.iter().flat_map(|l| l.materials.iter()).flat_map(|m| m.textures.iter())
+            .map(|path| path.to_lowercase()));
         lods = model.lods.iter().map(|l| l.resolution).collect();
     }
     for resolution in [1e13f32, 1e15, 3e15, 6e15, 7e15] {
         ensure!(lods.contains(&resolution), "missing collision, roadway or memory LOD {resolution}");
+    }
+    let mut staged_normals = Vec::new();
+    for material in &materials {
+        let relative = material.trim_start_matches('\\').strip_prefix(&prefix_slash)
+            .context("Unresolved external face material")?;
+        let mat = archive.file_data(relative)?.with_context(|| format!("Missing packed material {relative}"))?;
+        let material_config = Config::read(&mut Cursor::new(mat), None, &[], &mut Warnings::new())?;
+        let stage = class(material_config.root(), "Stage1")?;
+        let Some(ConfigEntry::StringEntry(texture)) = stage.get("texture") else {
+            anyhow::bail!("Material {relative} has no normal map");
+        };
+        ensure!(texture.to_lowercase().ends_with("_nohq.paa"), "Expected NOHQ normal map");
+        let normal = texture.to_lowercase();
+        if format == "ODOL" {
+            ensure!(textures.contains(&normal), "Compiled material lost its normal map");
+        }
+        textures.insert(normal.clone());
+        staged_normals.push(normal);
+    }
+    let expected_normal = format!("{}_nohq.paa", relative.trim_end_matches(".p3d"));
+    if archive.file_data(&expected_normal)?.is_some() {
+        ensure!(staged_normals.iter().any(|p| p == &format!("{prefix_slash}{expected_normal}")),
+                "Normal texture was packaged but is absent from the model's material stages");
     }
     let mut custom = Vec::new();
     for texture in textures.iter().filter(|t| t.ends_with(".paa")) {
@@ -70,14 +100,19 @@ fn main() -> Result<()> {
         if normalized.starts_with("dz\\") { continue; } // Vanilla roadway surface.
         let entry = normalized.strip_prefix(&prefix_slash).context("texture outside declared dependencies")?;
         let bytes = archive.file_data(entry)?.with_context(|| format!("missing texture {entry}"))?;
-        ensure!(bytes.len() > 128, "empty PAA {entry}");
+        let paa = Paa::read(&mut Cursor::new(bytes))?;
+        ensure!(paa.width() >= 4 && paa.mipmap_count() >= 2, "Incomplete PAA {entry}");
+        if entry.ends_with("_nohq.paa") {
+            ensure!(paa.compression() == "DXT5" && paa.tagg("GGATZIWS") == Some(&[5,4,2,3]),
+                    "Invalid NOHQ block format or channel layout");
+        }
         custom.push(entry);
     }
     ensure!(!custom.is_empty(), "house does not use a packed facade texture");
     fs::write(output, encoded)?;
     println!("{}", serde_json::to_string_pretty(&json!({
         "format": format, "bytes": fs::metadata(output)?.len(), "prefix": prefix, "class": house_name,
-        "model_entry": relative, "texture_entries": custom, "lod_count": lods.len(), "pbo_checksum_validated": true
+        "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "lod_count": lods.len(), "pbo_checksum_validated": true
     }))?);
     Ok(())
 }

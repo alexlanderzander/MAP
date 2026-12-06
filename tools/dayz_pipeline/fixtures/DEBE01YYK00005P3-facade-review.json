@@ -1,0 +1,30 @@
+{
+  "building_id": "DEBE01YYK00005P3",
+  "geometry_archive_sha256": "ed927ae9ab86d06815eaa9e95e4a7abf328a876e7e680986192314155e203a08",
+  "reviewed": "2026-12-06",
+  "registered_facade_images": [],
+  "rendering": "Roof pixels are survey imagery. Courtyard wall materials and openings are generated. No reviewed image was registered to either exposed wall.",
+  "property_context": {
+    "address": "Sophienstraße 5, Berlin-Mitte",
+    "evidence": "OSM address node lies within way 23816446. This larger outline covers 99.72% of the LoD2 footprint; the LoD2 footprint covers only 26.42% of the OSM outline.",
+    "address_node": "https://www.openstreetmap.org/node/1552075065",
+    "larger_outline": "https://www.openstreetmap.org/way/23816446/history/10",
+    "heritage_record": "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09080176",
+    "scope": "The heritage register describes the 1894 property and its decorated clinker street facade. The selected section is behind the street frontage. The facade materials and floor count of this section remain unverified."
+  },
+  "image_review": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Golem_Kollektion,_Hackesche_H%C3%B6fe,_Berlin.jpg",
+      "decision": "Subject belongs to the showroom in Hof VI. A nearby camera coordinate is insufficient to identify an exterior wall of the selected building.",
+      "identification": "https://www.hackesche-hoefe.de/de/shops/golem-baukeramik-166"
+    },
+    {
+      "source": "https://bauforumstahl.de/wp-content/uploads/2024/02/150301_Typologienkatalog_Onlineausgabe_k.pdf#page=160",
+      "decision": "Architectural documentation includes the street frontage and redesigned roof at this address. The photographs do not identify the two courtyard elevations of the selected LoD2 section."
+    },
+    {
+      "source": "https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+      "decision": "The 2025 textured mesh has provider-specific terms. The public download portal displayed a maintenance notice at review time; no tile or redistribution license was verified for this export."
+    }
+  ]
+}

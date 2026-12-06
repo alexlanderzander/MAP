@@ -114,6 +114,12 @@ struct ModelAdjustments {
 struct ColoredMesh {
     #[serde(default, rename = "tileFacade")]
     tile_facade: bool,
+    #[serde(default, rename = "doorPart")]
+    door_part: bool,
+    #[serde(default, rename = "facadeNormal")]
+    facade_normal: bool,
+    #[serde(rename = "detailFinish")]
+    finish: Option<String>,
     #[serde(rename = "roofBoundsLocal")]
     roof_bounds: Option<[f32; 4]>,
     color: [f32; 4],
@@ -200,7 +206,13 @@ impl Building {
             .into_iter()
             .enumerate()
         {
-            let material = if surface.tile_facade {
+            let stem = self.native_model_path.trim_end_matches(".p3d");
+            let material = if let Some(key) = &surface.finish {
+                ensure!(matches!(key.as_str(), "wood"|"parquet"|"stone"|"paint"|"glass"|"metal"|"tile"|"fabric"|"rug"),
+                        "Unknown mapped building finish {key}");
+                let group = if surface.door_part { "door" } else { "finish" };
+                format!("{stem}_{group}_{key}_co.paa")
+            } else if surface.tile_facade {
                 format!("{}_co.paa", self.native_model_path.trim_end_matches(".p3d"))
             } else if surface.roof_bounds.is_some() {
                 format!("{}_roof_co.paa", self.native_model_path.trim_end_matches(".p3d"))
@@ -217,11 +229,15 @@ impl Building {
                     source_face_index,
                 }
             }));
-            mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds)?;
+            let shader = if surface.facade_normal {
+                ensure!(surface.tile_facade, "Facade normal map on a different surface");
+                format!("{stem}_facade.rvmat")
+            } else { String::new() };
+            mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
             if far_candidate {
                 let coarse = mesh.coalesce_planar_pairs();
                 exact_pairs += mesh.faces.len() - coarse.faces.len();
-                coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds)?;
+                coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds, &shader)?;
             }
         }
         ensure!(

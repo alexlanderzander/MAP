@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from shutil import copy2
 import subprocess
+import struct
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
@@ -54,6 +55,14 @@ def enrich(args, stage):
     house["mapped_entrances"] = [[p["utm"][0]-e, p["utm"][1]-n] for p in osm["entrances"]]
     write(stage / "osm-match.json", osm)
     write(stage / "neighbors.json", context)
+    house["facade_edge_survey"] = context.get("facade_edge_survey", [])
+    facade_review = src.with_name(house["id"] + "-facade-review.json")
+    if facade_review.exists():
+        review = json.loads(facade_review.read_bytes())
+        if (review["building_id"] != house["id"]
+                or review["geometry_archive_sha256"] != house["source"]["archive_sha256"]):
+            raise ValueError("Facade evidence review does not match the surveyed building")
+        write(stage / "facade-review.json", review)
     copy2(src, stage / "survey.json")
     roof = Path(house["roof_image"])
     if not roof.is_absolute():
@@ -67,10 +76,34 @@ def enrich(args, stage):
         "roof_image": house["roof_evidence"], "facade_material": design["material_source"],
         "facade_color": design["color_source"], "facade_pixels": design["texture_method"],
         "exterior_entrance_candidates": "osm-match.json", "obstructed_sides": "neighbors.json",
+        "facade_image_review": "facade-review.json" if facade_review.exists() else None,
+        "adjacent_roof_heights": "neighbors.json: 11 samples taken 5 cm outward per footprint edge, relative to the model foundation",
         "window_positions": "procedural spacing clipped to surveyed walls and usable sides",
         "interior_and_furniture": "fictional ground-floor layout fitted to the surveyed footprint",
         "game_behavior": "DayZ HouseNoDestruct; generated door bone, action point, clearance, roadway and collision LODs"
     })
+
+
+def preview_materials(path, expect_normal):
+    with path.open("rb") as glb:
+        magic, version, length, json_bytes, chunk_type = struct.unpack("<4sIII4s", glb.read(20))
+        if (magic, version, length, chunk_type) != (b"glTF", 2, path.stat().st_size, b"JSON"):
+            raise ValueError("Invalid review GLB header")
+        model = json.loads(glb.read(json_bytes))
+    uses = {p["material"] for mesh in model["meshes"] for p in mesh["primitives"]}
+    materials = [model["materials"][index] for index in uses]
+    albedos = {m["pbrMetallicRoughness"]["baseColorTexture"]["index"] for m in materials
+               if "baseColorTexture" in m["pbrMetallicRoughness"]}
+    normals = {m["normalTexture"]["index"] for m in materials if "normalTexture" in m}
+    images = model["images"]
+    for index in albedos | normals:
+        image = images[model["textures"][index]["source"]]
+        if "bufferView" not in image:
+            raise ValueError("The portable model needs embedded surface images")
+    if expect_normal and not normals:
+        raise ValueError("The facade normal map is missing from the exported GLB")
+    return {"bytes": path.stat().st_size, "sha256": checksum(path),
+            "bound_albedo_images": len(albedos), "bound_normal_images": len(normals)}
 
 
 def build(args, stage):
@@ -84,6 +117,10 @@ def build(args, stage):
         raise ValueError("Design and measured building IDs differ")
     house["roof_image"] = str((args.input / "roof.png").resolve())
     copy2(args.input / "facade.png", stage / "facade.png")
+    if (args.input / "neighbors.json").is_file():
+        copy2(args.input / "neighbors.json", stage / "neighbors.json")
+    if design.get("normal_map"):
+        copy2(args.input / design["normal_map"], stage / design["normal_map"])
     metrics = mesh.build(house, design, stage)
     door = json.loads((stage / "door/door-source-proof.json").read_bytes())
     if math.dist(door["world_anchor"], house["dayz_xyz"]) > 0.001:
@@ -102,6 +139,7 @@ def build(args, stage):
               "facade_material": design["material"], "model": design["model"], "model_revision": design["revision"],
               "inference_seconds": design["inference_seconds"], "provider": design["provider"],
               "native_source": metrics, "packed_source": package,
+              "portable_preview": preview_materials(stage / "preview.glb", bool(design.get("normal_map"))),
               "game_runtime": "unverified", "commit": os.environ.get("GITHUB_SHA"), "runner": os.environ.get("RUNNER_NAME")}
     write(stage / "report.json", report)
     print(json.dumps(report, ensure_ascii=False))

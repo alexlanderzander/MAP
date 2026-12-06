@@ -14,8 +14,13 @@ from urllib.request import urlopen
 
 import numpy as np
 import onnxruntime as ort
-from PIL import Image, ImageColor
+from PIL import ImageColor
 from tokenizers import Tokenizer
+
+if __package__:
+    from .finishes import facade_textures
+else:
+    from finishes import facade_textures
 
 
 MODEL = "Xenova/all-MiniLM-L6-v2"
@@ -97,30 +102,6 @@ def rank_materials(query, tokenizer, session, presets):
     return dict(sorted(zip(PRESETS, map(float, scores)), key=lambda pair: -pair[1]))
 
 
-def material_tile(material, rgb, feature_id, output):
-    size = 128
-    seed = hashlib.sha256(f"facade-v1/{feature_id}/{material}".encode()).digest()
-    rng = np.random.default_rng(int.from_bytes(seed[:8], "big"))
-    y, x = np.indices((size, size))
-    noise = rng.normal(0, 2.5, x.shape) + 1.5 * np.cos(2 * np.pi * (x + y) / size)
-    if material in ("brick", "stone"):
-        h, w = (8, 32) if material == "brick" else (16, 32)
-        row = y // h
-        col = (x + (row % 2) * (w // 2)) % size
-        noise += rng.normal(0, 5, (size // h, size // w))[row, col // w]
-        noise += np.where((col % w == 0) | (y % h == 0), 26, 0)
-    elif material == "concrete":
-        noise += np.where((x % 64 < 2) | (y % 64 < 2), -19, 0)
-    elif material == "metal":
-        noise += 13 * np.cos(2 * np.pi * x / 8)
-    elif material == "timber":
-        noise += 3 * np.sin(2 * np.pi * x / 8 + np.cos(2 * np.pi * y / size)) - 21 * (x % 16 == 0)
-    elif material == "glass":
-        noise += 9 * np.cos(2 * np.pi * (x + y) / size) - 22 * ((x % 32 < 2) | (y % 64 < 2))
-    pixels = np.clip(np.asarray(rgb) + noise[..., None], 0, 255).astype(np.uint8)
-    Image.fromarray(pixels).save(output)
-
-
 def design(building, out_dir, cache_dir):
     """Return the selected parameters, with facade.png and a provenance report in out_dir."""
     out_dir = Path(out_dir)
@@ -158,7 +139,7 @@ def design(building, out_dir, cache_dir):
         except ValueError:
             pass
     texture = out_dir / "facade.png"
-    material_tile(material, rgb, building["id"], texture)
+    textures = facade_textures(material, rgb, texture)
     result = {
         "building_id": building["id"], "query": query, "model": MODEL, "revision": REVISION,
         "model_file_sha256": FILES, "engine": f"onnxruntime {ort.__version__}", "provider": session.get_providers()[0],
@@ -167,7 +148,7 @@ def design(building, out_dir, cache_dir):
         "material_source": "mapped building:material" if mapped in PRESETS else "model-ranked preset",
         "description": description, "facade_rgb": list(rgb), "color_source": color_source,
         "bay_width_m": spacing, "texture": texture.name, "texture_sha256": sha256(texture),
-        "texture_method": "seeded periodic procedural tile", "texture_size_px": [128, 128],
+        **textures,
         "encoder_load_seconds": round(loaded - start, 4), "inference_seconds": round(scored - loaded, 4),
     }
     (out_dir / "inference.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
