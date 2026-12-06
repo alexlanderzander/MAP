@@ -51,6 +51,9 @@ def courtyard_context(survey, model):
             ring = front_cut(neighbor["rings"][0], entry["localXYZ"], entry["inwardXY"])
             if len(ring) < 3:
                 continue
+            signed_area = sum(a[0]*b[1] - b[0]*a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
+            if signed_area < 0:
+                ring.reverse()
             z = sum(heights[neighbor["id"]]) / len(heights[neighbor["id"]])
             vertices = [(x,y,level) for level in (0.,z) for x,y in ring]
             count = len(ring)
