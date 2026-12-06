@@ -1,0 +1,35 @@
+name: Front house photo-to-LoD2 identification
+on:
+  push:
+    branches: [experiment/dayz-mapped-building-cpu]
+    paths:
+      - 'tools/dayz_frontage/**'
+      - '.github/workflows/front-house-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identify-street-building:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geometry and image dependencies
+        run: python -m pip install Pillow==11.3.0 pyproj==3.7.2 shapely==2.1.2
+      - name: Test separation of street house from rear pilot
+        run: |
+          cd tools/dayz_frontage
+          python -m unittest -v test_frontage.py
+      - name: Fetch official tile, find street-front LoD2 pieces, and stage the source photo
+        run: python tools/dayz_frontage/frontage_probe.py --out "$RUNNER_TEMP/frontage-pilot"
+      - name: Upload geometry and licensed-photo review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-house-sophienstrasse-5
+          path: ${{ runner.temp }}/frontage-pilot
+          if-no-files-found: warn
+          retention-days: 30
