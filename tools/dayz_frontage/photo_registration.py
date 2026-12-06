@@ -146,7 +146,8 @@ def build(artifact, spec_file):
     base=trimesh.load(original,force="mesh",process=False)
     if base.faces.shape[0] < 80:
         raise ValueError("Unreasonably few source LoD2 triangles")
-    base.visual.face_colors=np.array([203,205,202,255],dtype=np.uint8)
+    # Vertex colors avoid trimesh's optional scipy.sparse dependency on slim GitHub CPU runners.
+    base.visual.vertex_colors=np.tile(np.array([203,205,202,255],dtype=np.uint8),(len(base.vertices),1))
     origin= np.asarray(report["frontage_candidates"][0]["ground_utm"][0]+
                        [spec["ground_z_m_assumption"]],dtype=np.float64)
     # Native OBJ is relative to the first official selected ground vertex;
