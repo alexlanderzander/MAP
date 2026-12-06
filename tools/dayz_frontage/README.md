@@ -42,3 +42,34 @@ Die verifizierte LoD2-Straßenfront (Gebäudeteil **DEBE01YYK00006AF**, zur Adre
 - `photo-projection-proof.json`: Adress- und ID-Abgleich, Quellen-Hashes, Bildrechte, manuelle Punkte, georeferenzierte Wandlinie, explizit ungemessener Reprojektionsfehler.
 
 Der erzeugte GLB ist ein **technischer Fotoprojektions-Prototyp**, kein bereits auf **Spielbarkeit, Materialrechte, Augenhöhe oder historisch korrekte Ladenfront** geprüfter DayZ-Mod. Personen und Schilder aus dem historischen Foto sind noch im Atlas; die Obergeschosse sind nur teilweise fotografiert. Vor einem öffentlichen Spielmod müssen die Pixel auf die tatsächlich beobachteten Mauerfelder beschränkt, Öffnungen als Geometrie konstruiert, LODs/physische Kollisionen geprüft, Nutzungsrechte und Bohemias nativer Compiler bestätigt werden.
+
+
+## Neue Stufe: echte DayZ-Bauteile statt Foto auf einer Wand
+
+Ab \`dayz_arch_model.py\` wird die fotografische Folie **komplett verworfen**. Der Generator verwendet die geprüfte amtliche LoD2-Gebäude-ID \`DEBE01YYK00006AF\`, 15,032 m Straßenfront, ca. 14,65 m Traufhöhe sowie dieselbe Lage/gesamte Dachform wie zuvor. Der Generator ersetzt exakt acht ungeteilte Frontwand-Dreiecke durch **echte Wandgeometrie mit Aussparungen**. Die Wandmasse und jede Öffnung sind innerhalb 0,025 Quadratmetern flächengleich mit der vermessenen Straßenwand.
+
+### Getrennte Daten und Schritte
+
+1. **Amtlich/verortet:** \`result.json\`, \`front-house-lod2.obj\`. Aus der amtlichen Geometrie werden keine Maße frei erfunden.
+2. **Beobachtet, aber noch manuell geschätzt:** \`sophienstrasse5_architecture.json\` enthält für alle 23 Öffnungen einen Typ, die ungefähren Fensterachsen, relative Höhen, Herkunft und Unsicherheit. Die Fotos dienen ausschließlich als Stil- und Proportionenvorlage – ihre Pixel werden **nicht** als Textur übernommen.
+3. **Echte Geometrie:** \`dayz_arch_model.py\` erzeugt Mauerzellen, 18 physische Fensteröffnungen mit zurückliegenden Scheiben, 4 Schaufensteröffnungen, 1 Portal, 3D-Laibungen, Fenstersprossen, Fensterbänke, profilierten Gesimse, Reliefpfeiler und Ziergiebel. Das Dach und die Rück-/Seitengeometrie stammen unverändert aus dem amtlichen LoD2. Die Architektur der nicht fotografisch sichtbaren Seiten bleibt noch detailarm.
+4. **Originale Materialbibliothek:** 9 wiederholbare, eigenständig prozedural erzeugte Materialien (off-weiße Klinker, Putz, Stein, Zierstein, Holz, Glas, Metall, Dach, Boden), jeweils Farb-, Normal-, Rauheits- und für glTF gepackte Metallic-Roughness-Karte. Es befinden sich **keine Commons-Fotopixel** im Spielmaterial. \`native_materials.py\` schreibt zusätzlich native PAA-Quelltexturen, PBO-Präfix und eine einfache statische Hauskonfiguration.
+5. **DayZ-Export / QA:** \`real-geometry-house-sophienstrasse-5\` enthält das **echte** \`sophienstrasse5-real-geometry.glb\`, \`dayz-native-source.json\`, PAA-Texturen, Designmanifest, \`validation.json\` und, wenn der Rust-Exporter erfolgreich war, ein editierbares MLOD-P3D mit Resolution-, Geometry-, View- und Fire-LODs. Tests prüfen Wandflächenbilanz, Fensterkörper, Koordinaten, 3D-Teilgruppen, Materialdateien und Kollisionszerlegung.
+
+### Ausführung
+
+\`\`\`bash
+python tools/dayz_frontage/dayz_arch_model.py \
+  --asset-dir /tmp/frontage-pilot \
+  --manifest tools/dayz_frontage/sophienstrasse5_architecture.json \
+  --out /tmp/dayz-real-house
+cd tools/dayz_frontage
+FRONTAGE_TEST_PILOT=/tmp/frontage-pilot FRONTAGE_TEST_OUTPUT=/tmp/dayz-real-house \
+  python -m unittest -v test_dayz_arch_model.py
+cd ../..
+python tools/dayz_frontage/native_materials.py --model-dir /tmp/dayz-real-house
+cargo run --locked --manifest-path tools/dayz_terrain/dayz_assets/native_export/Cargo.toml \
+  --bin berlin-city-mlod -- export /tmp/dayz-real-house/dayz-native-source.json /tmp/dayz-real-house/native
+\`\`\`
+
+**Grenzen (keine Freigabe behauptet):** Es ist eine technisch aufgebaute Fassadenrekonstruktion, keine nachgeprüfte historische Vermessung der Fenster. Das Erdgeschoss enthält bislang eine **statische** Tür; es fehlen animierte Türen, begehbare Obergeschosse, Roadway/AI-Pfade und der native ODOL/Binarize/DayZServer-Abnahmelauf. Die aktuellen Quellen müssen als MLOD-Kandidaten behandelt werden, bis ein offizieller Compiler und die BerlinFull-Testwelt sie prüfen. Die Renderings der neuen GLB-Datei sind **keine Ingame-Screenshots**.

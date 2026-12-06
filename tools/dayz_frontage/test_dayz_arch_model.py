@@ -1,0 +1,85 @@
+"""Acceptance checks that distinguish DayZ geometry from a facade photograph."""
+import json
+import os
+from pathlib import Path
+import unittest
+
+import trimesh
+import dayz_arch_model as arch
+
+ROOT = Path(__file__).resolve().parents[2]
+PILOT = Path(os.environ.get("FRONTAGE_TEST_PILOT", str(ROOT / "facade_rebuild" / "pilot")))
+OUT = Path(os.environ.get("FRONTAGE_TEST_OUTPUT", str(ROOT / "facade_rebuild" / "new_model")))
+
+
+class Actual3DModelTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not (OUT / "validation.json").exists():
+            arch.build(PILOT, OUT)
+        cls.metrics = json.loads((OUT / "validation.json").read_text(encoding="utf-8"))
+        cls.source = json.loads((OUT / "dayz-native-source.json").read_text(encoding="utf-8"))["buildings"][0]
+
+    def test_surveyed_geometry_not_moved(self):
+        r=self.metrics
+        self.assertEqual(r["survey_citygml_id"], "DEBE01YYK00006AF")
+        self.assertEqual(r["source_lod2_triangles"], 136)
+        self.assertEqual(r["source_street_wall_triangles_removed"], 8)
+        self.assertAlmostEqual(r["street_frontage_m"], 15.0318, places=3)
+        self.assertEqual(r["survey_height_m"], 22.593)
+        self.assertEqual(r["dayz_xyz"], [23565.897,35.886,24657.231])
+
+    def test_apertures_are_real_empty_surveyed_wall_regions(self):
+        r=self.metrics
+        self.assertEqual(r["real_window_apertures"],18)
+        self.assertEqual(r["shop_window_apertures"],4)
+        self.assertEqual(r["door_apertures"],1)
+        self.assertLess(abs(r["area_conservation_error_m2"]),.025)
+        self.assertAlmostEqual(r["remaining_masonry_area_m2"]+r["real_opening_area_m2"],
+                               r["surveyed_street_wall_area_m2"],places=2)
+        self.assertLess(r["wall_collision_components"],180)
+
+    def test_window_reveals_glass_and_pediments_are_3d_meshes(self):
+        kinds={part["kind"] for part in self.source["visualSurfaces"]}
+        for kind in ("window_jamb","window_sash","glass_pane","shop_mullion",
+                     "continuous_cornice","pediment_left","pediment_right","static_wood_door"):
+            self.assertIn(kind,kinds)
+        self.assertNotIn("photo_skin",kinds)
+        self.assertFalse(self.metrics["source_photo_used_as_texture"])
+        self.assertFalse(self.metrics["native_game_runtime_validated"])
+
+    def test_full_pbr_texture_set_is_generated(self):
+        for material in arch.MATERIALS:
+            for suffix in ("_co.png","_nohq.png","_roughness.png","_metallic_roughness.png"):
+                self.assertTrue((OUT/"materials"/(material+suffix)).is_file())
+
+    def test_native_source_has_separate_collision_and_roof(self):
+        b=self.source
+        self.assertEqual(len(b["collisionComponents"]),len(b["collisionLimits"]))
+        self.assertGreater(len(b["roofCollisionSlabs"]),10)
+        for limits in b["collisionLimits"]:
+            self.assertLess(limits[0],limits[1])
+        for surface in b["visualSurfaces"]:
+            self.assertTrue(surface["faces"] and len(surface["color"])==4)
+            self.assertTrue(all(0<=c<=1 for c in surface["color"]))
+            self.assertTrue(all(0<=k<len(surface["vertices"])
+                                for face in surface["faces"] for k in face))
+
+    def test_architecture_evidence_is_separate_and_checked(self):
+        info=arch.load_manifest(Path(__file__).with_name("sophienstrasse5_architecture.json"))
+        self.assertEqual(info["building_id"],arch.ID)
+        self.assertEqual(len(info["opening_features"]),23)
+        self.assertTrue(arch.validate_openings(info["opening_features"],self.metrics["street_frontage_m"]))
+
+    def test_glb_contains_3d_parts_not_a_wallpaper_quad(self):
+        scene=trimesh.load(OUT/"sophienstrasse5-real-geometry.glb",
+                           force="scene",process=False)
+        self.assertGreaterEqual(len(scene.geometry),30)
+        for kind in ("masonry_brick","window_jamb_stone","window_sash_wood",
+                     "glass_pane_glass","pediment_left_stone"):
+            self.assertIn(kind,scene.geometry)
+        self.assertGreater(sum(len(g.faces) for g in scene.geometry.values()),4000)
+
+
+if __name__=="__main__":
+    unittest.main()

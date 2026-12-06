@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "building_id": "DEBE01YYK00006AF",
+  "survey_source_sha256": "ed927ae9ab86d06815eaa9e95e4a7abf328a876e7e680986192314155e203a08",
+  "geometry_basis": "Geoportal Berlin LoD2, DHHN2016, EPSG:25833",
+  "reference_photo": {
+    "file_title": "Berlin-Mitte,Sophienstraße 5.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Berlin-Mitte%2CSophienstra%C3%9Fe_5.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Kvikk",
+    "use": "visual architectural observation only; pixels not used as textures"
+  },
+  "street_wall_height_m": 14.65,
+  "street_frontage_m_expected": 15.0318,
+  "wall_thickness_m_design": 0.27,
+  "bay_centers_m": [
+    1.86,
+    4.21,
+    6.56,
+    8.91,
+    11.26,
+    13.61
+  ],
+  "surface_style": {
+    "ground": "molded_stone_shopfront",
+    "floors_1_and_2": "pale_offwhite_brick",
+    "top": "light_plaster",
+    "roof": "dark_slate"
+  },
+  "opening_features": [
+    {
+      "kind": "window",
+      "storey": 1,
+      "bay": 0,
+      "u0": 1.275,
+      "u1": 2.445,
+      "z0": 4.66,
+      "z1": 7.13,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 1,
+      "bay": 1,
+      "u0": 3.625,
+      "u1": 4.795,
+      "z0": 4.66,
+      "z1": 7.13,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 1,
+      "bay": 2,
+      "u0": 5.975,
+      "u1": 7.145,
+      "z0": 4.66,
+      "z1": 7.13,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 1,
+      "bay": 3,
+      "u0": 8.325,
+      "u1": 9.495,
+      "z0": 4.66,
+      "z1": 7.13,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 1,
+      "bay": 4,
+      "u0": 10.675,
+      "u1": 11.845,
+      "z0": 4.66,
+      "z1": 7.13,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 1,
+      "bay": 5,
+      "u0": 13.025,
+      "u1": 14.195,
+      "z0": 4.66,
+      "z1": 7.13,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 2,
+      "bay": 0,
+      "u0": 1.275,
+      "u1": 2.445,
+      "z0": 8.03,
+      "z1": 10.36,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 2,
+      "bay": 1,
+      "u0": 3.625,
+      "u1": 4.795,
+      "z0": 8.03,
+      "z1": 10.36,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 2,
+      "bay": 2,
+      "u0": 5.975,
+      "u1": 7.145,
+      "z0": 8.03,
+      "z1": 10.36,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 2,
+      "bay": 3,
+      "u0": 8.325,
+      "u1": 9.495,
+      "z0": 8.03,
+      "z1": 10.36,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 2,
+      "bay": 4,
+      "u0": 10.675,
+      "u1": 11.845,
+      "z0": 8.03,
+      "z1": 10.36,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 2,
+      "bay": 5,
+      "u0": 13.025,
+      "u1": 14.195,
+      "z0": 8.03,
+      "z1": 10.36,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 3,
+      "bay": 0,
+      "u0": 1.29,
+      "u1": 2.43,
+      "z0": 11.55,
+      "z1": 13.77,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 3,
+      "bay": 1,
+      "u0": 3.64,
+      "u1": 4.78,
+      "z0": 11.55,
+      "z1": 13.77,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 3,
+      "bay": 2,
+      "u0": 5.99,
+      "u1": 7.13,
+      "z0": 11.55,
+      "z1": 13.77,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 3,
+      "bay": 3,
+      "u0": 8.34,
+      "u1": 9.48,
+      "z0": 11.55,
+      "z1": 13.77,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 3,
+      "bay": 4,
+      "u0": 10.69,
+      "u1": 11.83,
+      "z0": 11.55,
+      "z1": 13.77,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "window",
+      "storey": 3,
+      "bay": 5,
+      "u0": 13.04,
+      "u1": 14.18,
+      "z0": 11.55,
+      "z1": 13.77,
+      "confidence": "layout_inferred_from_2012_photo"
+    },
+    {
+      "kind": "shop",
+      "bay": 0,
+      "u0": 1.32,
+      "u1": 3.79,
+      "z0": 0.44,
+      "z1": 3.44,
+      "confidence": "historic_street_photo_estimate"
+    },
+    {
+      "kind": "shop",
+      "bay": 1,
+      "u0": 4.1,
+      "u1": 6.33,
+      "z0": 0.44,
+      "z1": 3.44,
+      "confidence": "historic_street_photo_estimate"
+    },
+    {
+      "kind": "shop",
+      "bay": 2,
+      "u0": 8.92,
+      "u1": 11.04,
+      "z0": 0.44,
+      "z1": 3.44,
+      "confidence": "historic_street_photo_estimate"
+    },
+    {
+      "kind": "shop",
+      "bay": 3,
+      "u0": 11.4,
+      "u1": 14.38,
+      "z0": 0.44,
+      "z1": 3.44,
+      "confidence": "historic_street_photo_estimate"
+    },
+    {
+      "kind": "door",
+      "bay": 0,
+      "u0": 6.94,
+      "u1": 8.43,
+      "z0": 0.065,
+      "z1": 3.39,
+      "confidence": "OSM_entrance_location_plus_photo_estimate"
+    }
+  ],
+  "status": {
+    "source_geometry": "surveyed",
+    "floor_and_window_details": "inferred_from_old_photograph",
+    "door_locations": "OSM entrance plus photo approximate",
+    "interior": "not modeled",
+    "DayZ_engine": "not validated"
+  },
+  "provenance": "Architectural semantics manually selected using visual photo; not a photogrammetry measurement"
+}

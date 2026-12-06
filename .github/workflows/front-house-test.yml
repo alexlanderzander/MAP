@@ -35,3 +35,49 @@ jobs:
           path: ${{ runner.temp }}/frontage-pilot
           if-no-files-found: warn
           retention-days: 30
+
+  model-exterior:
+    name: Generate true 3D windows, PBR facade materials and DayZ MLOD source
+    needs: identify-street-building
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: front-house-sophienstrasse-5
+          path: ${{ runner.temp }}/frontage-pilot
+      - name: Install CPU mesh and material libraries
+        run: python -m pip install numpy==2.2.6 Pillow==11.3.0 trimesh==4.11.1 shapely==2.1.2
+      - name: Rebuild surveyed house with physical window cutouts and relief geometry
+        run: python tools/dayz_frontage/dayz_arch_model.py --asset-dir "$RUNNER_TEMP/frontage-pilot" --manifest tools/dayz_frontage/sophienstrasse5_architecture.json --out "$RUNNER_TEMP/real-model"
+      - name: Check window geometry, area conservation, anchor and PBR textures
+        env:
+          FRONTAGE_TEST_PILOT: ${{ runner.temp }}/frontage-pilot
+          FRONTAGE_TEST_OUTPUT: ${{ runner.temp }}/real-model
+        run: |
+          cd tools/dayz_frontage
+          python -m unittest -v test_dayz_arch_model.py
+      - name: Prepare original procedural materials as native DayZ PAA sources
+        run: python tools/dayz_frontage/native_materials.py --model-dir "$RUNNER_TEMP/real-model"
+      - name: Compile and test the existing Rust DayZ MLOD exporter
+        run: |
+          manifest=tools/dayz_terrain/dayz_assets/native_export/Cargo.toml
+          cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod
+          cargo build --locked --manifest-path "$manifest" --bin berlin-city-mlod
+      - name: Export Resolution, Geometry, View and Fire LODs to editable source P3D
+        run: |
+          bin=tools/dayz_terrain/dayz_assets/native_export/target/debug/berlin-city-mlod
+          "$bin" export "$RUNNER_TEMP/real-model/dayz-native-source.json" "$RUNNER_TEMP/real-model/native"
+          "$bin" audit "$RUNNER_TEMP/real-model/dayz-native-source.json"
+      - name: Upload source model and audit even if native export is blocked
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-geometry-house-sophienstrasse-5
+          path: ${{ runner.temp }}/real-model
+          if-no-files-found: warn
+          retention-days: 30
