@@ -10,7 +10,7 @@ Writes into OUT_DIR:
   library-<layer>.tml           Terrain Builder template library (template name -> model path) per layer
   layers.json                   counts per layer and template
 Layers: trees, stock_buildings (dz\\structures), city_lod2 (riffy LoD2 shells), landmarks (scans, tower, bridges),
-other. Import order in Terrain Builder: libraries first (Library -> Import), then objects per layer
+ivy (dz\\plants_bliss\\building, from place_ivy.py), other. Import order in Terrain Builder: libraries first (Library -> Import), then objects per layer
 (File -> Import -> Objects, "absolute height"), then the heightmap (File -> Import -> Terrain).
 """
 
@@ -18,6 +18,7 @@ import argparse
 import json
 import math
 import re
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -26,7 +27,7 @@ from fit import CELL, CELLS, read_wrp
 TEMPLATE = """    <Template>
         <Name>{name}</Name>
         <File>{file}</File>
-        <Date>12/05/26 12:00:00</Date>
+        <Date>Sat Dec  5 12:00:00 2026</Date>
         <Archive />
         <Fill>{fill}</Fill>
         <Outline>-1</Outline>
@@ -57,11 +58,13 @@ TEMPLATE = """    <Template>
         <Placement />
     </Template>
 """
-FILL = {"trees": -16744448, "stock_buildings": -6908266, "city_lod2": -3355444, "landmarks": -65536, "other": -16776961}
+FILL = {"trees": -16744448, "stock_buildings": -6908266, "city_lod2": -3355444, "landmarks": -65536, "other": -16776961, "ivy": -14513374}
 
 
 def layer_of(model):
     m = model.lower()
+    if m.startswith("dz\\plants_bliss\\building\\"):
+        return "ivy"
     if "\\plants\\" in m:
         return "trees"
     if m.startswith("dz\\structures\\"):
@@ -111,9 +114,9 @@ def main():
     for layer in files:
         models = sorted({m for m, n in names.items() if layer_of(m) == layer}, key=lambda m: names[m])
         with (out / f"library-{layer}.tml").open("w", encoding="utf-8") as f:
-            f.write("<?xml version='1.0' encoding='utf-8'?>\n<Library>\n")
+            f.write(f'<?xml version="1.0" ?>\n<Library name="riffy_{layer}" shape="rectangle" default_fill="{FILL[layer]}" default_outline="-1" tex="0">\n')
             for m in models:
-                f.write(TEMPLATE.format(name=names[m], file=m, fill=FILL[layer], hash=abs(hash(m)) % 2_000_000_000))
+                f.write(TEMPLATE.format(name=names[m], file=m, fill=FILL[layer], hash=zlib.crc32(m.encode()) % 2_000_000_000))
             f.write("</Library>\n")
 
     with (out / "heightmap.asc").open("w", encoding="ascii", newline="\r\n") as f:
