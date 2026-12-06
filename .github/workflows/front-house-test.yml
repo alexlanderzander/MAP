@@ -124,7 +124,7 @@ jobs:
         shell: pwsh
         run: |
           $manifest = 'tools/dayz_terrain/dayz_assets/native_export/Cargo.toml'
-          $release = Join-Path $env:RUNNER_TEMP 'release/@BerlinBuilding/Addons'
+          $release = Join-Path $env:RUNNER_TEMP 'release/@BerlinBuilding/addons'
           New-Item -ItemType Directory -Path $release -Force | Out-Null
           cargo run --quiet --locked --manifest-path $manifest --bin berlin-building-pbo -- "$env:RUNNER_TEMP/native/addon" (Join-Path $release 'berlin_building.pbo') 'Land_berlin_debe01yyk00006af_exterior' ODOL
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -168,7 +168,7 @@ jobs:
           DAYZ_ENGINE_BUNDLE_URL: ${{ secrets.DAYZ_ENGINE_BUNDLE_URL }}
           DAYZ_ENGINE_BUNDLE_SHA256: ${{ secrets.DAYZ_ENGINE_BUNDLE_SHA256 }}
         run: |
-          ./tools/dayz_pipeline/runtime/ci.ps1 -AssetDir "$env:RUNNER_TEMP/real-model" -Pbo "$env:RUNNER_TEMP/release/@BerlinBuilding/Addons/berlin_building.pbo" -Out "$env:RUNNER_TEMP/engine"
+          ./tools/dayz_pipeline/runtime/ci.ps1 -AssetDir "$env:RUNNER_TEMP/real-model" -Pbo "$env:RUNNER_TEMP/release/@BerlinBuilding/addons/berlin_building.pbo" -Out "$env:RUNNER_TEMP/engine"
           $result = Get-Content "$env:RUNNER_TEMP/engine/engine-result.json" -Raw | ConvertFrom-Json
           if ($result.status -ne 'passed') { throw "Not game native verified: $($result.status) $($result.reason)" }
       - uses: actions/upload-artifact@v4
