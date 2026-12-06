@@ -22,6 +22,14 @@ class FacadePhotoDiscoveryTests(unittest.TestCase):
     def test_multiple_house_numbers(self):
         self.assertEqual(house_numbers("Sophienstrasse No 3 and 5 Berlin Mitte"), {3, 5})
 
+    def test_memorial_stones_are_not_facade_evidence(self):
+        status, _, points = classify("File:Stolperstein Sophienstr 5 (Mitte) Alfred Koh.jpg", "")
+        self.assertEqual((status, points), ("non_facade_subject", -10))
+
+    def test_other_landmark_is_not_facade_evidence(self):
+        status, _, points = classify("File:Handwerkervereinshaus in der Sophienstraße.jpeg", "")
+        self.assertEqual((status, points), ("different_building", -5))
+
     def test_source_license_not_game_license(self):
         example = [{"title": "File:Berlin-Mitte,Sophienstraße 5.JPG",
                     "imageinfo": [{"mime": "image/jpeg", "sha1": "a" * 40,
