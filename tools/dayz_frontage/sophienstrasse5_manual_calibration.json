@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "building_id": "DEBE01YYK00006AF",
+  "source_survey_tile": "LoD2_391_5820",
+  "photo_source_title": "Berlin-Mitte,Sophienstraße 5.JPG",
+  "photo_file": "street-photo-source.jpg",
+  "author": "Kvikk",
+  "photo_page": "https://commons.wikimedia.org/wiki/File:Berlin-Mitte%2CSophienstra%C3%9Fe_5.JPG",
+  "photo_license": "CC BY-SA 3.0",
+  "image_dimensions_px": [
+    1050,
+    1575
+  ],
+  "upper_quad_tl_tr_br_bl": [
+    [
+      80,
+      600
+    ],
+    [
+      832,
+      218
+    ],
+    [
+      895,
+      851
+    ],
+    [
+      50,
+      1047
+    ]
+  ],
+  "ground_quad_tl_tr_br_bl": [
+    [
+      47,
+      1045
+    ],
+    [
+      910,
+      865
+    ],
+    [
+      925,
+      1510
+    ],
+    [
+      15,
+      1412
+    ]
+  ],
+  "ground_z_m_assumption": 35.886,
+  "photo_landmarks_source": "manual visual inspection of a 2012 Commons photo; not surveyed 2D-to-3D correspondences",
+  "auto_photo_registration_passed": false,
+  "native_game_approved": false
+}

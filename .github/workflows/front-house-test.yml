@@ -18,13 +18,15 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install geometry and image dependencies
-        run: python -m pip install Pillow==11.3.0 pyproj==3.7.2 shapely==2.1.2
+        run: python -m pip install Pillow==11.3.0 pyproj==3.7.2 shapely==2.1.2 opencv-python-headless==4.12.0.88 trimesh==4.11.1
       - name: Test separation of street house from rear pilot
         run: |
           cd tools/dayz_frontage
-          python -m unittest -v test_frontage.py
+          python -m unittest -v test_frontage.py test_photo_registration.py
       - name: Fetch official tile, find street-front LoD2 pieces, and stage the source photo
         run: python tools/dayz_frontage/frontage_probe.py --out "$RUNNER_TEMP/frontage-pilot"
+      - name: Project historical photo on real street-front geometry (manual evidence-gated draft)
+        run: python tools/dayz_frontage/photo_registration.py --asset-dir "$RUNNER_TEMP/frontage-pilot"
       - name: Upload geometry and licensed-photo review
         if: always()
         uses: actions/upload-artifact@v4

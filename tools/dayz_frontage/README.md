@@ -31,3 +31,14 @@ Only after photo evidence and 3D geometry are matched should facade mesh/UV and 
 - Commons photo: https://commons.wikimedia.org/wiki/File:Berlin-Mitte,Sophienstra%C3%9Fe_5.JPG
 - Wider street view: https://commons.wikimedia.org/wiki/File:Sophienstrasse_No_3_and_5_Berlin_Mitte.jpg
 - Existing OSM snapshots: tools/dayz_pipeline/fixtures/DEBE01YYK00005P3-osm.json
+
+## 3D-Fotoprojektion als überprüfbarer Prototyp
+
+Der zusätzliche CI-Schritt `photo_registration.py` verwendet eine **manuell markierte 2012er Aufnahme** (Kvikk, Wikimedia Commons, CC BY-SA 3.0). Die vier ungeprüften Bild-Eckpunkte je Fassadenstreifen stehen reproduzierbar in `sophienstrasse5_manual_calibration.json`. Es ist **keine** automatische Kamera- oder Bildpunktregistrierung.
+
+Die verifizierte LoD2-Straßenfront (Gebäudeteil **DEBE01YYK00006AF**, zur Adresse Sophienstraße 5) wird durch Projektion der Fotos in zwei `PNG`-Atlanten visualisiert. Der CI-Job exportiert eine `GLB` der **vollständigen amtlichen Außenhülle**, plus zwei dünne, fotografisch texturierte Flächen vor der Straßenfront. Nicht fotografisch belegte Dach- und Hofbereiche bleiben neutral. Der Export enthält außerdem:
+- `photo-projection-review.png`: echte Fotovorlage und rechteckig projizierte Bildbereiche;
+- `front-house-photo-projection-draft.glb`: vollständige Geometrie und die zwei texturierten Foto-Layer;
+- `photo-projection-proof.json`: Adress- und ID-Abgleich, Quellen-Hashes, Bildrechte, manuelle Punkte, georeferenzierte Wandlinie, explizit ungemessener Reprojektionsfehler.
+
+Der erzeugte GLB ist ein **technischer Fotoprojektions-Prototyp**, kein bereits auf **Spielbarkeit, Materialrechte, Augenhöhe oder historisch korrekte Ladenfront** geprüfter DayZ-Mod. Personen und Schilder aus dem historischen Foto sind noch im Atlas; die Obergeschosse sind nur teilweise fotografiert. Vor einem öffentlichen Spielmod müssen die Pixel auf die tatsächlich beobachteten Mauerfelder beschränkt, Öffnungen als Geometrie konstruiert, LODs/physische Kollisionen geprüft, Nutzungsrechte und Bohemias nativer Compiler bestätigt werden.
