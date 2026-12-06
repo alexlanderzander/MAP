@@ -282,6 +282,13 @@ def photo_review(out):
                     grid.save(out/"street-photo-grid.png")
                 except Exception as exc:
                     rec["download_error"]=f"{type(exc).__name__}: {exc}"
+            if "Sophienstrasse No 3 and 5 Berlin Mitte" in page.get("title","") and url:
+                try:
+                    photo = Image.open(BytesIO(get(url, 8_000_000))).convert("RGB")
+                    photo.thumbnail((1440, 1440), Image.Resampling.LANCZOS)
+                    photo.save(out/"street-photo-context.jpg", quality=91)
+                except Exception as exc:
+                    rec["download_error"]=f"{type(exc).__name__}: {exc}"
     except Exception as exc:
         data["error"]=f"{type(exc).__name__}: {exc}"
     (out/"photo-metadata.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
