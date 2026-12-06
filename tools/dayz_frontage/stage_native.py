@@ -36,13 +36,17 @@ def stage(model_dir: Path):
     pref.write_text("riffy\\berlinfull\\models\\city", encoding="ascii")
 
     textures = sorted((source/"lod2_391_5820").glob("*.paa"))
-    if len(textures) != 9:
-        raise ValueError(f"Expected nine procedural material textures, got {len(textures)}")
+    if len(textures) != 10:
+        raise ValueError(f"Expected nine CO textures and one BC3 NOHQ, got {len(textures)}")
     output = path/"lod2_391_5820"
     for src in textures:
-        if not src.name.startswith(door_plan["name"]) or src.name.endswith("_nohq.paa"):
+        if not src.name.startswith(door_plan["name"]):
             raise ValueError("Unexpected addon texture filename")
         shutil.copy2(src, output/src.name)
+    rvmat = source/"lod2_391_5820"/(door_plan["name"]+"_facade.rvmat")
+    if not rvmat.is_file():
+        raise ValueError("Facade Super shader RVMAT not staged")
+    shutil.copy2(rvmat, output/rvmat.name)
     if not (output/"model.cfg").exists() or not (path/"config.cpp").exists():
         raise ValueError("Native door animation configurations were lost")
     spawner = {"Objects":[{
@@ -63,6 +67,7 @@ def stage(model_dir: Path):
         "model_id":door_plan["id"],
         "animated_model":door_plan["name"],
         "textures":len(textures),
+        "facade_rvmat_sha256":sha(rvmat),
         "roadway_present_in_source":True,
         "door_source_proof_sha256":sha(model_dir/"door/door-source-proof.json"),
         "game_runtime_verified":False,
