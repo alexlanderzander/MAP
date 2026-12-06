@@ -85,9 +85,19 @@ def normalized(value):
 
 
 def house_numbers(text):
-    found = re.search(r"sophienstrasse\s*(?:no[.]?\s*)?(\d+)(?:\s+and\s+(\d+))?",
-                      normalized(text))
-    return {int(n) for n in found.groups() if n} if found else set()
+    value = normalized(text)
+    # Restrict house numbers to 1–3 digits: "Sophienstraße 2026" is an image
+    # timestamp, not address 2026. A digit beyond 3 positions invalidates it.
+    after = re.search(r"sophienstrasse\s*(?:no[.]?\s*)?(\d{1,3})(?!\d)(?:\s+and\s+(\d{1,3})(?!\d))?",
+                      value)
+    # Many Commons captions put the number before the street ("No. 8 in
+    # Sophienstrasse"), so resolve both word orders.
+    before = re.search(r"\b(?:no[.]?|nr[.]?|number)\s*(\d{1,3})(?!\d)\s+(?:in|at)\s+(?:der\s+)?sophienstrasse\b",
+                       value)
+    numbers = {int(n) for n in after.groups() if n} if after else set()
+    if before:
+        numbers.add(int(before.group(1)))
+    return numbers
 
 
 def classify(title, description):
