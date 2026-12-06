@@ -1,0 +1,154 @@
+"""Build a collision-checked DayZ door plan for a surveyed street-front house.
+
+Reuses the existing Rust MLOD door exporter, instead of treating a closed
+preview mesh as a usable game door. Do not claim engine acceptance here.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from shapely.affinity import rotate
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+from dayz_arch_model import ID, ORIGIN, SURVEY_HASH, GeoFacade, load_manifest
+
+WIDTH = 1.266     # verified dimension required by existing Rust MLOD door exporter
+THICKNESS = .055
+BOTTOM, TOP = .13, 2.21
+OPEN_ANGLE = 90
+STEP = .5
+GAP = .013
+
+
+def hash_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def generate(pilot: Path, model: Path, config: Path) -> dict:
+    report = json.loads((pilot / "result.json").read_text(encoding="utf-8"))
+    native_file = model / "dayz-native-source.json"
+    native = json.loads(native_file.read_text(encoding="utf-8"))
+    entry, = native["buildings"]
+    model_manifest_file = model / "native/manifest.json"
+    exported = json.loads(model_manifest_file.read_text(encoding="utf-8"))
+    native_manifest_entry, = exported["buildings"]
+    expected_name = "berlin_debe01yyk00006af_exterior"
+    if (report.get("selected_lo_d2_ids") != [ID]
+            or report.get("geometry_sha256") != SURVEY_HASH
+            or not report.get("address_verified")
+            or entry["cityGmlId"] != ID
+            or entry["name"] != expected_name
+            or exported["sourceGeometrySha256"] != hash_file(native_file)
+            or native_manifest_entry["cityGmlId"] != ID
+            or native_manifest_entry["sha256"] != hash_file(model / "native" / native_manifest_entry["file"])):
+        raise ValueError("Measured house, source P3D and native export manifest disagree")
+    lods = native_manifest_entry["lods"]
+    if not all(name in lods for name in ("Resolution 1", "Geometry", "Roadway", "View Geometry", "Fire Geometry")):
+        raise ValueError("Missing essential native building LOD before door insertion")
+
+    arch = load_manifest(config)
+    door, = [op for op in arch["opening_features"] if op["kind"] == "door"]
+    if (door["u1"] - door["u0"] < WIDTH + .12 or door["z0"] >= BOTTOM or
+            door["z1"] < TOP + .15):
+        raise ValueError("Surveyed front opening cannot accept the verified moving door")
+    row, = [p for p in report["frontage_candidates"] if p["frontage_candidate"]]
+    points = np.asarray(row["ground_utm"], dtype=float)
+    front = points[5:10]
+    f = GeoFacade(front)
+    pivot_u = (door["u0"] + door["u1"] - WIDTH) / 2
+    j = f.segment(pivot_u)
+    axis = f.axes[j]
+    outward = f.outward[j]
+    pivot = f.point(pivot_u, -.16, BOTTOM)[:2]
+    corners = [pivot-outward*THICKNESS/2,
+               pivot+outward*THICKNESS/2,
+               pivot+axis*WIDTH+outward*THICKNESS/2,
+               pivot+axis*WIDTH-outward*THICKNESS/2]
+    leaf = Polygon(corners)
+    if not leaf.is_valid or leaf.area < .03:
+        raise ValueError("Door panel has invalid planar geometry")
+
+    hinge_origin = tuple(map(float, pivot))
+    positions = [rotate(leaf, -i*STEP, origin=hinge_origin) for i in range(round(OPEN_ANGLE/STEP)+1)]
+    padded_sweep = unary_union(positions).buffer(GAP, quad_segs=12)
+    obstacles = []
+    for polygon, (lo, hi) in zip(entry["collisionComponents"], entry["collisionLimits"], strict=True):
+        if lo < TOP and hi > BOTTOM:
+            part = Polygon(polygon)
+            if not part.is_valid:
+                raise ValueError("Invalid source geometry obstacle")
+            obstacles.append(part)
+    if not obstacles:
+        raise ValueError("Building has no Geometry LOD wall obstacles")
+    min_distance = min(padded_sweep.distance(poly) for poly in obstacles)
+    if min_distance <= .009:
+        raise ValueError(f"Door swing hits a static collision component: {min_distance:.4f}m")
+
+    road = entry["roadway"]
+    if road["surface"].lower() != r"dz\surfaces\data\roadway\concrete_ext.paa":
+        raise ValueError("Roadway uses an unapproved texture")
+    floor_triangles = [Polygon([road["vertices"][i][:2] for i in face]) for face in road["faces"]]
+    ground = unary_union(floor_triangles)
+    supported = float(padded_sweep.intersection(ground).area)
+    if supported < .60:
+        raise ValueError(f"Opening door does not swing over surveyed floor (covered {supported:.3f}m2)")
+
+    # The game native exporter uses local east, north, up. The door hinge is
+    # vertical and its sound and action points are separate memory selections.
+    center_point = lambda u, d, z: [float(t) for t in f.point(u, d, z)]
+    hinge_low = [float(pivot[0]), float(pivot[1]), BOTTOM]
+    hinge_high = [float(pivot[0]), float(pivot[1]), TOP]
+    result = {
+        "version": 1,
+        "id": ID,
+        "name": entry["name"],
+        "className": entry["className"],
+        "nativeModelPath": entry["nativeModelPath"],
+        "dayzXYZ": entry["dayzXYZ"],
+        "tile": entry["tile"].lower(),
+        "localAxisOrder": "east_north_up_m",
+        "baseGeometrySha256": hash_file(native_file),
+        "baseMlodSha256": native_manifest_entry["sha256"],
+        "modelManifestSha256": hash_file(model_manifest_file),
+        "selection": "door1",
+        "bounds": [BOTTOM, TOP],
+        "slabCornersHorizontal": [list(map(float, xy)) for xy in corners],
+        "hinge": [hinge_low, hinge_high],
+        "sound": center_point(pivot_u+WIDTH*.83, -.155, 1.18),
+        "widget": center_point(pivot_u+WIDTH*.89, -.185, 1.2),
+        "openRadians": math.pi / 2,
+        "movingDoorTextures": [],
+        "proof": {
+            "widthM": WIDTH,
+            "heightM": TOP-BOTTOM,
+            "thicknessM": THICKNESS,
+            "sweptWallClearanceM": round(min_distance, 6),
+            "sweptFloorCoverageM2": round(supported, 5),
+            "conservativeSweepPaddingM": GAP,
+            "swingSamplingDegrees": STEP,
+            "nativeAnimationTested": False
+        }
+    }
+    (model/"door-plan.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    print(json.dumps({"door_source_ready": True, "sweep_clearance_m": result["proof"]["sweptWallClearanceM"],
+                      "supported_floor_m2": result["proof"]["sweptFloorCoverageM2"]}))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--asset-dir", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("sophienstrasse5_architecture.json"))
+    args = parser.parse_args()
+    generate(args.asset_dir, args.model_dir, args.manifest)
+
+
+if __name__ == "__main__":
+    main()
