@@ -432,6 +432,16 @@ class MeshMaker:
         for u in np.arange(.2,L-.18,.29):
             # dentil cornice repeats as physical small stone teeth
             self.prism(u,u+.13,-.018,.29,10.94,11.08,"dentil","trim")
+        # Rainwater pipes are actual, separate low-polygon 3D metal objects.
+        # Their locations are plausible inferred exterior details, not
+        # claimed to be measured in the archival facade photo.
+        for u in (.57, L-.48):
+            self.prism(u-.046,u+.046,.165,.265,.48,14.28,
+                       "rainwater_pipe","metal")
+            for z in (1.4,4.35,7.3,10.25,13.2):
+                self.prism(u-.072,u+.072,.138,.285,z,z+.053,
+                           "rainwater_bracket","metal")
+        self.proofs["inferred_metal_downpipes"]=2
         self.proofs["modeled_relief_bands"]+=5
 
     def result(self,artifact):

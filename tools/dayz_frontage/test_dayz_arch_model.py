@@ -47,6 +47,9 @@ class Actual3DModelTests(unittest.TestCase):
         for name in ("static_wood_door","door_kickplate","door_handle"):
             self.assertNotIn(name,kinds)  # dynamic door added after MLOD source export
         self.assertFalse(self.metrics["native_static_leaf_collision"])
+        self.assertIn("rainwater_pipe",kinds)
+        self.assertIn("rainwater_bracket",kinds)
+        self.assertEqual(self.metrics["inferred_metal_downpipes"],2)
         self.assertNotIn("photo_skin",kinds)
         self.assertFalse(self.metrics["source_photo_used_as_texture"])
         self.assertFalse(self.metrics["native_game_runtime_validated"])
