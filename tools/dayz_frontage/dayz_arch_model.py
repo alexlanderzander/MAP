@@ -452,7 +452,9 @@ class MeshMaker:
             rgb=[round(v/255,5) for v in s["rgb"]]+[1.]
             target={"kind":kind,"materialName":mat,"vertices":rec["vertices"],"faces":rec["faces"],"color":rgb}
             finish=NATIVE_FINISH[mat]
-            if finish=="facade":target["tileFacade"]=True
+            if finish=="facade":
+                target["tileFacade"]=True
+                target["facadeNormal"]=True  # bind brick NOHQ using the native RVMAT
             else:target["detailFinish"]=finish
             # The preview retains the closed leaf. DayZ adds one animated
             # collision/visual door in the next verified MLOD stage instead.
