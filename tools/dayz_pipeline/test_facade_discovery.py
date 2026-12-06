@@ -30,6 +30,10 @@ class FacadePhotoDiscoveryTests(unittest.TestCase):
         status, _, points = classify("File:Handwerkervereinshaus in der Sophienstraße.jpeg", "")
         self.assertEqual((status, points), ("different_building", -5))
 
+    def test_geotagged_interior_is_not_façade_evidence(self):
+        status, _, points = classify("File:Anne Frank Centre Library.jpg", "Books on shelves")
+        self.assertEqual((status, points), ("no_building_identity", -10))
+
     def test_source_license_not_game_license(self):
         example = [{"title": "File:Berlin-Mitte,Sophienstraße 5.JPG",
                     "imageinfo": [{"mime": "image/jpeg", "sha1": "a" * 40,
