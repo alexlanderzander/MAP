@@ -1,5 +1,7 @@
 # Ein vermessenes Berliner Haus für DayZ
 
+[Vorher und Nachher sowie vier Einzelansichten des Pilotgebäudes](../../Documentation~/Previews/DayZ-Hof.md)
+
 Der Pilot baut den amtlichen Gebäudeteil `DEBE01YYK00005P3` am Hackeschen Markt auf GitHub-gehosteten CPUs. Er verarbeitet einen streng konvexen Grundriss mit ebener Gründung und einem betretbaren Erdgeschoss. Die folgenden Stufen haben eigene Jobs und überprüfbare Ausgaben.
 
 | Stufe | Eingabe und Ergebnis |
