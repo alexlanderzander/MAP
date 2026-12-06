@@ -85,6 +85,8 @@ jobs:
           native=tools/dayz_terrain/dayz_assets/native_export/target/debug
           asset="$RUNNER_TEMP/real-model"
           python tools/dayz_frontage/stage_native.py --model-dir "$asset"
+          mkdir -p "$asset/source-pbo"
+          set -o pipefail
           "$native/berlin-building-pbo" "$asset/door/addon" "$asset/source-pbo/berlin_building.pbo" "Land_berlin_debe01yyk00006af_exterior" MLOD | tee "$asset/source-pbo/report.json"
       - name: Upload source model and audit even if native export is blocked
         uses: actions/upload-artifact@v4
