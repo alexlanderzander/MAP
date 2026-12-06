@@ -557,7 +557,10 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
             raise ValueError("Survey foundation has unexpected Roadway source winding")
         start=len(roadway_vertices)
         roadway_vertices.extend([[float(p[0]),float(p[1]),.04] for p in pts])
-        roadway_faces.append([start,start+1,start+2])
+        # DayZ's x/east, y/up, z/north transform flips winding. Export the
+        # reverse order so its Roadway face normal points down in MLOD source
+        # (the native Binarize step turns it upward in the engine).
+        roadway_faces.append([start+2,start+1,start])
     if len(roadway_faces)<2:
         raise ValueError("No surveyed ground surface to support the entry Roadway")
     roadway={"surface":r"dz\surfaces\data\roadway\concrete_ext.paa",
