@@ -10,7 +10,11 @@ import io
 import json
 from pathlib import Path
 import struct
+import sys
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dayz_pipeline"))
+from normal_map import facade_rvmat
 
 from dayz_arch_model import NATIVE_FINISH, ID
 
@@ -61,6 +65,15 @@ def bundle(model_dir: Path):
         dst=stem.with_name(stem.name+suffix)
         write_paa(model_dir/"materials"/(key+"_co.png"),dst)
         files[key]=dst.name
+    # Native DayZ Super shader: add a genuine BC3/DXT5 NOHQ tangent-space
+    # normal map, swizzle metadata and its staged .rvmat material.
+    facade_rvmat(model_dir/"materials"/"brick_nohq.png",stem,building["nativeModelPath"])
+    rvmat=stem.with_name(stem.name+"_facade.rvmat")
+    nohq=stem.with_name(stem.name+"_nohq.paa")
+    if not rvmat.is_file() or not nohq.is_file():
+        raise ValueError("Missing game-native facade material and normal maps")
+    files["brick_nohq"]=nohq.name
+    files["brick_rvmat"]=rvmat.name
     config=(
         "class CfgPatches {\n"
         "  class BerlinFull_Sophienstrasse5_Exterior {\n"
@@ -84,8 +97,9 @@ def bundle(model_dir: Path):
     manifest={"citygml_id":ID,"game_native_compilation":"NOT_PROVEN",
               "textures":files,"photo_pixels_included":False,
               "source_p3d_virtual_path":path,
-              "required_lods":["Resolution","Geometry","View Geometry","Fire Geometry"],
-              "missing":["native ODOL Binarize","DayZ engine acceptance","animated door skeleton"]}
+              "required_lods":["Resolution","Geometry","View Geometry","Fire Geometry","Roadway","Memory"],
+              "missing":["native ODOL Binarize","DayZ engine acceptance"],
+              "native_facade_shader":"Super / NOHQ stage1 (untested by Binarize)"}
     (target/"material_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     return manifest
 
