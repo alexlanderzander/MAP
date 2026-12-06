@@ -113,7 +113,9 @@ def classify(title, description):
         return "same_address_unmatched", "Street frontage is not the selected courtyard LoD2 piece", 20
     if "sophienstrasse" in normalized(title + " " + description):
         return "nearby_street_unmatched", "Nearby street is not a wall match", 5
-    return "nearby_location_unmatched", "Camera location does not identify pictured wall", 1
+    # Arbitrary photos geotagged within 180m may portray an interior, artwork,
+    # restaurant or person. Keep them in audit JSON, not in the facade review.
+    return "no_building_identity", "GPS vicinity alone does not establish an architectural subject", -10
 
 
 def classify_pages(pages, max_candidates=12):
@@ -165,8 +167,8 @@ def font(size):
 def make_sheet(rows, target, house):
     # Keep irrelevant results in JSON for audit, but don't waste the photo sheet
     # on Stolpersteine, unrelated landmarks or wrong street numbers.
-    display = [r for r in rows if r["status"] not in
-               ("non_facade_subject", "different_building", "other_address")]
+    display = [r for r in rows if r["status"] in
+               ("same_address_unmatched", "nearby_street_unmatched")]
     cell_w, cell_h, columns = 340, 335, 4
     nrows = max(1, math.ceil(min(8, len(display)) / columns))
     im = Image.new("RGB", (1400, 122 + nrows * cell_h + 48), "#f2f1ec")
@@ -241,8 +243,8 @@ def run(building, audit, output):
         "geometry_sha256": building["source"]["archive_sha256"],
         "search": {"provider": "Wikimedia Commons", "radius_m": 180, "seeds": SEED},
         "summary": {"candidates": len(candidates), "thumbnails": visible,
-                    "architectural_review_candidates": sum(1 for c in candidates if c["status"] not in
-                                                          ("non_facade_subject", "different_building", "other_address")),
+                    "architectural_review_candidates": sum(1 for c in candidates if c["status"] in
+                                                          ("same_address_unmatched", "nearby_street_unmatched")),
                     "verified_wall_photos": 0, "wall_geometry_updated": False,
                     "status": "retrieved_unverified" if candidates else "no_results"},
         "acquisition_errors": errors, "candidates": candidates,
