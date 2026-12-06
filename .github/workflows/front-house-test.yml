@@ -88,11 +88,93 @@ jobs:
           mkdir -p "$asset/source-pbo"
           set -o pipefail
           "$native/berlin-building-pbo" "$asset/door/addon" "$asset/source-pbo/berlin_building.pbo" "Land_berlin_debe01yyk00006af_exterior" MLOD | tee "$asset/source-pbo/report.json"
+      - name: Prepare and cross-check DayZServer door, collision and Roadway mission
+        run: |
+          asset="$RUNNER_TEMP/real-model"
+          python tools/dayz_pipeline/runtime/accept.py --asset-dir "$asset" --out "$asset/mission-proof" --prepare-only --unavailable-reason "Native ODOL/engine test is a separate Windows job"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["status"] == "not_run"; assert len(p["checks"]) >= 5; print("Mission checks prepared:",p["checks"])' "$asset/mission-proof/engine-result.json"
       - name: Upload source model and audit even if native export is blocked
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: real-geometry-house-sophienstrasse-5
           path: ${{ runner.temp }}/real-model
+          if-no-files-found: warn
+          retention-days: 30
+
+  native:
+    name: Official DayZ Binarize ODOL (license-gated)
+    needs: model-exterior
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-geometry-house-sophienstrasse-5
+          path: ${{ runner.temp }}/real-model
+      - name: Compile animated source model with official DayZ Tools
+        shell: pwsh
+        env:
+          DAYZ_TOOLS_BUNDLE_URL: ${{ secrets.DAYZ_TOOLS_BUNDLE_URL }}
+          DAYZ_TOOLS_BUNDLE_SHA256: ${{ secrets.DAYZ_TOOLS_BUNDLE_SHA256 }}
+        run: |
+          ./tools/dayz_pipeline/native_build.ps1 -Addon "$env:RUNNER_TEMP/real-model/door/addon" -Out "$env:RUNNER_TEMP/native" -RequireNative
+      - name: Pack compiled ODOL and verify native door, textures, materials and LODs
+        shell: pwsh
+        run: |
+          $manifest = 'tools/dayz_terrain/dayz_assets/native_export/Cargo.toml'
+          $release = Join-Path $env:RUNNER_TEMP 'release/@BerlinBuilding/Addons'
+          New-Item -ItemType Directory -Path $release -Force | Out-Null
+          cargo run --quiet --locked --manifest-path $manifest --bin berlin-building-pbo -- "$env:RUNNER_TEMP/native/addon" (Join-Path $release 'berlin_building.pbo') 'Land_berlin_debe01yyk00006af_exterior' ODOL
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "$env:RUNNER_TEMP/real-model/berlin-building-spawner.json" (Join-Path $env:RUNNER_TEMP 'release/berlin-building-spawner.json')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: front-house-native-compiler-report
+          path: ${{ runner.temp }}/native/native-build.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: front-house-native-ODOL
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          retention-days: 30
+
+  engine:
+    name: DayZServer acceptance - placement, closed/open door, Roadway and physics
+    needs: [model-exterior, native]
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-geometry-house-sophienstrasse-5
+          path: ${{ runner.temp }}/real-model
+      - uses: actions/download-artifact@v4
+        with:
+          name: front-house-native-ODOL
+          path: ${{ runner.temp }}/release
+      - name: Start authorized BerlinFull DayZServer and demand observed real-world actions
+        shell: pwsh
+        env:
+          DAYZ_ENGINE_BUNDLE_URL: ${{ secrets.DAYZ_ENGINE_BUNDLE_URL }}
+          DAYZ_ENGINE_BUNDLE_SHA256: ${{ secrets.DAYZ_ENGINE_BUNDLE_SHA256 }}
+        run: |
+          ./tools/dayz_pipeline/runtime/ci.ps1 -AssetDir "$env:RUNNER_TEMP/real-model" -Pbo "$env:RUNNER_TEMP/release/@BerlinBuilding/Addons/berlin_building.pbo" -Out "$env:RUNNER_TEMP/engine"
+          $result = Get-Content "$env:RUNNER_TEMP/engine/engine-result.json" -Raw | ConvertFrom-Json
+          if ($result.status -ne 'passed') { throw "Not game native verified: $($result.status) $($result.reason)" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: front-house-DayZServer-acceptance
+          path: ${{ runner.temp }}/engine/engine-result.json
           if-no-files-found: warn
           retention-days: 30
