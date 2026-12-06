@@ -118,6 +118,8 @@ struct ColoredMesh {
     door_part: bool,
     #[serde(default, rename = "facadeNormal")]
     facade_normal: bool,
+    #[serde(default, rename = "finishNormal")]
+    finish_normal: bool,
     #[serde(rename = "detailFinish")]
     finish: Option<String>,
     #[serde(rename = "roofBoundsLocal")]
@@ -229,10 +231,26 @@ impl Building {
                     source_face_index,
                 }
             }));
-            let shader = if surface.facade_normal {
-                ensure!(surface.tile_facade, "Facade normal map on a different surface");
-                format!("{stem}_facade.rvmat")
-            } else { String::new() };
+            // Bind a DayZ-native NOHQ RVMAT to every independently
+            // generated finish. GLB metallic/roughness maps do not automatically
+            // become DayZ materials, so each finish needs an explicit shader.
+            let shader = match (surface.facade_normal, surface.finish_normal) {
+                (true, false) => {
+                    ensure!(surface.tile_facade && surface.finish.is_none(),
+                            "Facade normal map on a non-facade surface");
+                    format!("{stem}_facade.rvmat")
+                },
+                (false, true) => {
+                    ensure!(!surface.tile_facade && !surface.door_part,
+                            "Finish normal must refer to a static native finish");
+                    let key = surface.finish.as_deref().context("Mapped normal lacks a finish")?;
+                    ensure!(matches!(key, "wood"|"parquet"|"stone"|"paint"|"glass"|"metal"|"tile"|"fabric"|"rug"),
+                            "Mapped normal finish not supported");
+                    format!("{stem}_finish_{key}_facade.rvmat")
+                },
+                (false, false) => String::new(),
+                (true, true) => bail!("A face cannot use two normal-map shaders"),
+            };
             mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
             if far_candidate {
                 let coarse = mesh.coalesce_planar_pairs();

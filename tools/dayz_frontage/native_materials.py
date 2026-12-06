@@ -74,6 +74,18 @@ def bundle(model_dir: Path):
         raise ValueError("Missing game-native facade material and normal maps")
     files["brick_nohq"]=nohq.name
     files["brick_rvmat"]=rvmat.name
+    # All DayZ native material finishes now receive a real NOHQ Stage1
+    # (BC3 + SWIZ) and separate Super RVMAT, not merely a flat albedo PAA.
+    for key, finish in NATIVE_FINISH.items():
+        if key == "brick":
+            continue
+        family = stem.with_name(stem.name+"_finish_"+finish)
+        facade_rvmat(model_dir/"materials"/(key+"_nohq.png"),family,
+                     building["nativeModelPath"].removesuffix(".p3d")+"_finish_"+finish+".p3d")
+        files[key+"_nohq"]=family.name+"_nohq.paa"
+        files[key+"_rvmat"]=family.name+"_facade.rvmat"
+        if not family.with_name(family.name+"_nohq.paa").is_file() or not family.with_name(family.name+"_facade.rvmat").is_file():
+            raise ValueError(f"Incomplete DayZ native normal map for {key}")
     config=(
         "class CfgPatches {\n"
         "  class BerlinFull_Sophienstrasse5_Exterior {\n"
@@ -99,7 +111,7 @@ def bundle(model_dir: Path):
               "source_p3d_virtual_path":path,
               "required_lods":["Resolution","Geometry","View Geometry","Fire Geometry","Roadway","Memory"],
               "missing":["native ODOL Binarize","DayZ engine acceptance"],
-              "native_facade_shader":"Super / NOHQ stage1 (untested by Binarize)"}
+              "native_facade_shader":"Super / NOHQ Stage1 for all 9 materials (ODOL validation pending)"}
     (target/"material_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     return manifest
 

@@ -36,17 +36,20 @@ def stage(model_dir: Path):
     pref.write_text("riffy\\berlinfull\\models\\city", encoding="ascii")
 
     textures = sorted((source/"lod2_391_5820").glob("*.paa"))
-    if len(textures) != 10:
-        raise ValueError(f"Expected nine CO textures and one BC3 NOHQ, got {len(textures)}")
+    if len(textures) != 18:
+        raise ValueError(f"Expected 9 CO and 9 DXT5/NOHQ material textures, got {len(textures)}")
     output = path/"lod2_391_5820"
     for src in textures:
         if not src.name.startswith(door_plan["name"]):
             raise ValueError("Unexpected addon texture filename")
         shutil.copy2(src, output/src.name)
-    rvmat = source/"lod2_391_5820"/(door_plan["name"]+"_facade.rvmat")
-    if not rvmat.is_file():
-        raise ValueError("Facade Super shader RVMAT not staged")
-    shutil.copy2(rvmat, output/rvmat.name)
+    rvmat_files = sorted((source/"lod2_391_5820").glob("*_facade.rvmat"))
+    if len(rvmat_files) != 9:
+        raise ValueError(f"Missing native finish shaders: expected 9 RVMATs, got {len(rvmat_files)}")
+    for rvmat in rvmat_files:
+        if not rvmat.name.startswith(door_plan["name"]) or "Stage1" not in rvmat.read_text(encoding="ascii"):
+            raise ValueError(f"Unexpected DayZ shader source: {rvmat.name}")
+        shutil.copy2(rvmat, output/rvmat.name)
     if not (output/"model.cfg").exists() or not (path/"config.cpp").exists():
         raise ValueError("Native door animation configurations were lost")
     spawner = {"Objects":[{
@@ -67,7 +70,8 @@ def stage(model_dir: Path):
         "model_id":door_plan["id"],
         "animated_model":door_plan["name"],
         "textures":len(textures),
-        "facade_rvmat_sha256":sha(rvmat),
+        "rvmat_shader_count":len(rvmat_files),
+        "rvmat_shader_sha256":{p.name:sha(p) for p in rvmat_files},
         "roadway_present_in_source":True,
         "door_source_proof_sha256":sha(model_dir/"door/door-source-proof.json"),
         "game_runtime_verified":False,

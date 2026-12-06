@@ -56,6 +56,15 @@ class Actual3DModelTests(unittest.TestCase):
             for suffix in ("_co.png","_nohq.png","_roughness.png","_metallic_roughness.png"):
                 self.assertTrue((OUT/"materials"/(material+suffix)).is_file())
 
+    def test_every_native_material_has_normal_mapping(self):
+        finishes=[p for p in self.source["visualSurfaces"] if "detailFinish" in p]
+        facades=[p for p in self.source["visualSurfaces"] if p.get("tileFacade")]
+        self.assertTrue(finishes and facades)
+        self.assertTrue(all(p.get("finishNormal") for p in finishes))
+        self.assertTrue(all(p.get("facadeNormal") for p in facades))
+        self.assertFalse(any(p.get("finishNormal") for p in facades))
+        self.assertFalse(any(p.get("facadeNormal") for p in finishes))
+
     def test_native_source_has_separate_collision_and_roof(self):
         b=self.source
         self.assertEqual(len(b["collisionComponents"]),len(b["collisionLimits"]))

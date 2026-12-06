@@ -455,7 +455,9 @@ class MeshMaker:
             if finish=="facade":
                 target["tileFacade"]=True
                 target["facadeNormal"]=True  # bind brick NOHQ using the native RVMAT
-            else:target["detailFinish"]=finish
+            else:
+                target["detailFinish"]=finish
+                target["finishNormal"]=True
             # The preview retains the closed leaf. DayZ adds one animated
             # collision/visual door in the next verified MLOD stage instead.
             if kind in ("static_wood_door","door_kickplate","door_handle"):
