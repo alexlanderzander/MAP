@@ -630,6 +630,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "real_window_apertures":18,"shop_window_apertures":4,"door_apertures":1,
         "opening_scheme":window_schedule,
         "native_visual_unique_vertices":sum(len(s["vertices"]) for s in parts),
+        "inferred_metal_downpipes":maker.proofs["inferred_metal_downpipes"],
         "roadway_triangles":len(roadway_faces),
         "native_static_leaf_collision":False,
         "wall_collision_components":len(maker.collision),
@@ -643,8 +644,8 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "native_p3d_validated":False,"native_game_runtime_validated":False,
         "notes":["Architectural photo provides style and approximate window pattern, not a measured facade plane.",
                  "Upper floors and actual window dimensions remain inferred.",
-                 "Glass, frames and doors are 3D objects; static door is not yet a DayZ interaction.",
-                 "Geometry, View and Fire LODs are planned for separate official native export."]
+                 "Static preview-door mesh is omitted from the native export; a separate animated door is installed in its Memory and collision LODs.",
+                 "Rust MLOD export, material dependency checks and prepared engine probes do not replace official Binarize/DayZServer acceptance."]
     }
     (out/"validation.json").write_text(json.dumps(measures,ensure_ascii=False,indent=2)+"\n")
     return measures
