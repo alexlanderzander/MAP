@@ -128,6 +128,18 @@ class Actual3DModelTests(unittest.TestCase):
             self.assertTrue(all(p[2]>=20-.0001 for p in s["front"]))
             self.assertAlmostEqual(s["thickness"],.27,places=4)
 
+    def test_visual_lod_policy_keeps_all_exterior_geometry(self):
+        self.assertEqual(self.source["visualLodPolicy"],
+                         {"explicitFoundation":True,"mergeNearCoplanar":True})
+        selected={s["kind"] for s in self.source["visualSurfaces"] if s.get("omitInFarLod")}
+        self.assertEqual(selected,{"interior_baseboard","shop_counter_trim",
+                         "interior_shelf_side","interior_shelf_back","interior_shelf_board",
+                         "interior_bench_seat","interior_bench_support"})
+        self.assertTrue(self.source["floorCollisionSlabs"])
+        self.assertFalse(any(s.get("omitInFarLod") for s in self.source["visualSurfaces"]
+                             if s["kind"] in {"masonry","wall_original","roof_original","window_sash",
+                                              "courtyard_glass","interior_ground_floor","interior_ceiling"}))
+
     def test_native_source_has_separate_collision_and_roof(self):
         b=self.source
         self.assertEqual(len(b["collisionComponents"]),len(b["collisionLimits"]))

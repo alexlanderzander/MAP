@@ -42,6 +42,8 @@ struct Building {
     #[serde(rename = "dayzXYZ")]
     dayz_xyz: [f64; 3],
     visual_surfaces: Vec<ColoredMesh>,
+    #[serde(default)]
+    visual_lod_policy: VisualLodPolicy,
     roadway: Option<Roadway>,
     collision_bottom: f32,
     collision_top: f32,
@@ -54,6 +56,16 @@ struct Building {
     #[serde(default)]
     wall_collision_slabs: Vec<WallCollisionSlab>,
     interior: Value,
+}
+
+/// Opt-in policy; legacy city exports retain their previous behavior.
+#[derive(Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct VisualLodPolicy {
+    #[serde(default)]
+    explicit_foundation: bool,
+    #[serde(default)]
+    merge_near_coplanar: bool,
 }
 
 #[derive(Deserialize)]
@@ -119,6 +131,10 @@ struct OmittedVisualFace {
 struct ModelAdjustments {
     collision: mesh::CollisionChanges,
     omitted_visual_faces: Vec<OmittedVisualFace>,
+    near_merged_faces: usize,
+    far_omitted_surfaces: usize,
+    far_omitted_source_faces: usize,
+    automatic_plinth_faces: usize,
 }
 
 #[derive(Deserialize)]
@@ -131,6 +147,8 @@ struct ColoredMesh {
     facade_normal: bool,
     #[serde(default, rename = "finishNormal")]
     finish_normal: bool,
+    #[serde(default, rename = "omitInFarLod")]
+    omit_in_far_lod: bool,
     #[serde(rename = "detailFinish")]
     finish: Option<String>,
     #[serde(rename = "roofBoundsLocal")]
@@ -208,7 +226,15 @@ impl Building {
         let mut visual = LOD::new(1.);
         let mut far_source = LOD::new(3.);
         let mut exact_pairs = 0;
+        let mut near_merged_faces = 0;
+        let mut far_omitted_surfaces = 0;
+        let mut far_omitted_source_faces = 0;
+        let mut automatic_plinth_faces = 0;
         let mut omitted_visual_faces = Vec::new();
+        if self.visual_lod_policy.explicit_foundation {
+            ensure!(self.roadway.is_some() && !self.floor_collision_slabs.is_empty(),
+                    "Explicit foundation needs physical floor slabs and Roadway");
+        }
         let far_candidate = self
             .visual_surfaces
             .iter()
@@ -262,11 +288,27 @@ impl Building {
                 (false, false) => String::new(),
                 (true, true) => bail!("A face cannot use two normal-map shaders"),
             };
-            mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
+            // Exact coplanar quad merging preserves the boundary, plane and
+            // planar material UV mapping; never decimate the measured shell.
+            if self.visual_lod_policy.merge_near_coplanar {
+                let merged = mesh.coalesce_planar_pairs();
+                near_merged_faces += mesh.faces.len() - merged.faces.len();
+                merged.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
+            } else {
+                mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
+            }
+            ensure!(!surface.omit_in_far_lod || (!surface.door_part
+                    && self.visual_lod_policy.merge_near_coplanar),
+                    "Far-only omission must be explicit, never a moving door");
             if far_candidate {
-                let coarse = mesh.coalesce_planar_pairs();
-                exact_pairs += mesh.faces.len() - coarse.faces.len();
-                coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds, &shader)?;
+                if surface.omit_in_far_lod {
+                    far_omitted_surfaces += 1;
+                    far_omitted_source_faces += mesh.faces.len();
+                } else {
+                    let coarse = mesh.coalesce_planar_pairs();
+                    exact_pairs += mesh.faces.len() - coarse.faces.len();
+                    coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds, &shader)?;
+                }
             }
         }
         ensure!(
@@ -276,11 +318,16 @@ impl Building {
         // Foundation plinth: the footprint extruded 2.5 m below the lowest wall edge, so a
         // building on uneven ground never shows a gap or floats. Visual only; collision unchanged.
         const PLINTH_DEPTH: f32 = 2.5;
-        if std::env::var_os("BERLIN_NO_PLINTH").is_none() && !self.collision_components.is_empty() {
+        // A finished house has explicit floors; extruding each furniture
+        // collider beneath the building is not a valid terrain foundation.
+        if !self.visual_lod_policy.explicit_foundation
+            && std::env::var_os("BERLIN_NO_PLINTH").is_none()
+            && !self.collision_components.is_empty() {
             let plinth_limits =
                 vec![[self.collision_bottom - PLINTH_DEPTH, self.collision_bottom + 0.02]; self.collision_components.len()];
             if let Ok(parts) = mesh::collision_parts(&self.collision_components, &plinth_limits) {
                 for solid in &parts.solids {
+                    automatic_plinth_faces += solid.faces.len();
                     solid.append(&mut visual, PLINTH_TEXTURE, false)?;
                 }
             }
@@ -378,7 +425,12 @@ impl Building {
             "Building collision exceeds the per-model selection capacity"
         );
         let mut p3d = P3D::new(0x101);
-        let add_far = exact_pairs >= 8 && exact_pairs * 5 >= visual.faces.len();
+        let add_far = if self.visual_lod_policy.merge_near_coplanar {
+            far_candidate && !far_source.faces.is_empty()
+                && far_source.faces.len() < visual.faces.len()
+        } else {
+            exact_pairs >= 8 && exact_pairs * 5 >= visual.faces.len()
+        };
         p3d.lods.push(visual);
         if add_far {
             p3d.lods.push(far_source);
@@ -406,6 +458,10 @@ impl Building {
             ModelAdjustments {
                 collision: changes,
                 omitted_visual_faces,
+                near_merged_faces,
+                far_omitted_surfaces,
+                far_omitted_source_faces,
+                automatic_plinth_faces,
             },
         ))
     }
@@ -663,7 +719,14 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
                 - changes.collision.covered_collapses.len(),
             "coveredDegenerateCollision":collapsed_records(&changes.collision.covered_collapses),
             "normalizedCollisionWinding":changes.collision.reversed_rings,
-            "lods": lod_statistics(&reread)});
+            "lods": lod_statistics(&reread),
+            "visualLodPolicy": building.visual_lod_policy,
+            "visualOptimization": {
+                "nearMergedFaces": changes.near_merged_faces,
+                "farOmittedSurfaces": changes.far_omitted_surfaces,
+                "farOmittedSourceFaces": changes.far_omitted_source_faces,
+                "automaticPlinthFaces": changes.automatic_plinth_faces
+            }});
         if !changes.omitted_visual_faces.is_empty() {
             record["omittedDegenerateVisualFaces"] = json!(changes.omitted_visual_faces);
         }

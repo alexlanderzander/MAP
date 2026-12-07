@@ -414,6 +414,13 @@ class MeshMaker:
             scene.add_geometry(geom,geom_name=kind+"_"+mat)
             rgb=[round(v/255,5) for v in s["rgb"]]+[1.]
             target={"kind":kind,"materialName":mat,"vertices":rec["vertices"],"faces":rec["faces"],"color":rgb}
+            # Interior furnishing details are omitted only from Resolution 3;
+            # exterior openings, masonry, floor/ceiling and room walls remain.
+            target["omitInFarLod"]=kind in {
+                "interior_baseboard","shop_counter_trim",
+                "interior_shelf_side","interior_shelf_back","interior_shelf_board",
+                "interior_bench_seat","interior_bench_support"
+            }
             finish=NATIVE_FINISH[mat]
             if finish=="facade":
                 target["tileFacade"]=True
@@ -534,6 +541,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
             "nativeModelPath":r"riffy\berlinfull\models\city\lod2_391_5820\berlin_debe01yyk00006af_exterior.p3d",
             "originUtm":ORIGIN.tolist(),"dayzXYZ":[round(ORIGIN[0]-368000,6),float(ORIGIN[2]),round(ORIGIN[1]-5796000,6)],
             "visualSurfaces":parts,
+            "visualLodPolicy":{"explicitFoundation":True,"mergeNearCoplanar":True},
             "roadway":roadway,
             "collisionBottom":-.20,"collisionTop":float(max(source.vertices[:,2].max(),STREET_EAVE)),
             "collisionComponents":[c["plan"] for c in maker.collision],
@@ -553,7 +561,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     }
     (out/"dayz-native-source.json").write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     measures={
-        "stage":"GEOMETRY_FIRST_V3_GROUND_FLOOR_EXACT_WALL_COLLISION",
+        "stage":"GEOMETRY_FIRST_V4_OPTIMIZED_LODS_REFERENCE_GATE",
         "status":"MLOD_SOURCE_READY_ENGINE_NOT_VALIDATED",
         "survey_citygml_id":ID,
         "survey_hash":SURVEY_HASH,

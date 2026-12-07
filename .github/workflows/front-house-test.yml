@@ -22,7 +22,7 @@ jobs:
       - name: Test separation of street house from rear pilot
         run: |
           cd tools/dayz_frontage
-          python -m unittest -v test_frontage.py test_photo_registration.py
+          python -m unittest -v test_frontage.py test_photo_registration.py test_video_reference.py
       - name: Fetch official tile, find street-front LoD2 pieces, and stage the source photo
         run: python tools/dayz_frontage/frontage_probe.py --out "$RUNNER_TEMP/frontage-pilot"
       - name: Project historical photo on real street-front geometry (manual evidence-gated draft)
@@ -94,6 +94,8 @@ jobs:
           asset="$RUNNER_TEMP/real-model"
           python tools/dayz_pipeline/runtime/accept.py --asset-dir "$asset" --out "$asset/mission-proof" --prepare-only --unavailable-reason "Native ODOL/engine test is a separate Windows job"
           python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["status"] == "not_run"; assert len(p["checks"]) >= 5; print("Mission checks prepared:",p["checks"])' "$asset/mission-proof/engine-result.json"
+      - name: Enforce reference source quality and write blocked 2 km rollout plan
+        run: python tools/dayz_frontage/reference_quality.py --asset-dir "$RUNNER_TEMP/real-model" --area DataSources/berlin_dayz_area.json
       - name: Upload source model and audit even if native export is blocked
         uses: actions/upload-artifact@v4
         if: always()
