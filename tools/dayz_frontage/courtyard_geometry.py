@@ -82,6 +82,7 @@ def _polys(geometry):
 
 def build(maker, plans, origin):
     receipts=[]
+    wall_slabs=[]
     for plan in plans:
         a,axis,n,L=plan["a"],plan["axis"],plan["normal"],plan["length"]
         wall=plan["polygon"]
@@ -106,32 +107,37 @@ def build(maker, plans, origin):
                 for (u,z),(v,w) in zip(points[:-1],points[1:]):
                     maker.quad([P(u,0,z),P(v,0,w),P(v,-THICKNESS,w),P(u,-THICKNESS,z)],
                                "courtyard_reveal","plaster")
-        # Convex rectangular collision strips with actual opening gaps.
-        # The sloping top is conservatively under-filled at each strip;
-        # original roof collision slabs remain independent and unchanged.
+        # The complete lower rectangle is proven during selection. Keep the
+        # inexpensive convex strips for the window-bearing lower 20m, and
+        # add exact extruded triangular collision wedges along the roofline.
+        common_top=20.0
         cuts=sorted(set([0.,L]+[v for h in holes for v in (h.bounds[0],h.bounds[2])]))
-        guard=wall.buffer(.00003)
-        tops=[]
+        covered=[]
         for u,v in zip(cuts[:-1],cuts[1:]):
             if v-u<.008:continue
-            low,high=0.,wall.bounds[3]
-            for _ in range(25):
-                mid=(low+high)*.5
-                if guard.covers(box(u+.000001,.000001,v-.000001,mid)):
-                    low=mid
-                else:high=mid
-            top=low-.001
-            if top<20.0:raise ValueError("Courtyard collision strip lost its complete lower wall")
-            tops.append(top)
             z=0.
             spans=sorted((h.bounds[1],h.bounds[3]) for h in holes
                          if h.bounds[0]<(u+v)*.5<h.bounds[2])
-            for lo,hi in spans+[(top,top)]:
+            for lo,hi in spans+[(common_top,common_top)]:
                 if lo-z>.008:
                     corners=[P(u,-THICKNESS,z),P(v,-THICKNESS,z),P(v,0,z),P(u,0,z)]
                     maker.collision.append({"plan":[p[:2].tolist() for p in corners],
                                             "limits":[float(z),float(lo)],"kind":"courtyard_masonry"})
+                    covered.append(box(u,z,v,lo))
                 z=hi
+        top=wall.intersection(box(0.,common_top,L,wall.bounds[3]+.001))
+        top_tris=[]
+        if not top.is_empty and top.area>.00001:
+            for t in _polys(constrained_delaunay_triangles(top)):
+                if t.area<.000001:continue
+                xy=list(orient(t,sign=1).exterior.coords)[:3]
+                wall_slabs.append({"front":[P(u,0,z).tolist() for u,z in xy],
+                                   "inward":(-n).tolist(),"thickness":THICKNESS})
+                top_tris.append(t)
+        cover=union_all(covered+top_tris)
+        collision_delta=cover.symmetric_difference(solid).area
+        if collision_delta>.005:
+            raise ValueError(f"Courtyard collision misses or exceeds actual wall by {collision_delta:.5f}m2")
         # Reuse the established wall-aligned geometry writer. Each opening
         # receives recessed jambs, sash, separate glass and projected stone sill.
         original=maker.facade
@@ -160,6 +166,8 @@ def build(maker, plans, origin):
             "wall_area_m2":round(wall.area,5),
             "masonry_area_m2":round(solid.area,5),
             "opening_area_m2":round(sum(h.area for h in holes),5),
-            "collision_top_underfill_upper_bound_m":round(wall.bounds[3]-min(tops),3),
+            "collision_top_underfill_upper_bound_m":0.0,
+            "collision_cross_section_error_m2":round(collision_delta,7),
+            "exact_roofline_collision_triangles":len(top_tris),
             "evidence":"surveyed wall and free ground corridor; all window placement and joinery inferred"})
-    return receipts
+    return receipts,wall_slabs

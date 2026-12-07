@@ -54,7 +54,7 @@ jobs:
         run: python -m pip install numpy==2.2.6 Pillow==11.3.0 trimesh==4.11.1 shapely==2.1.2
       - name: Rebuild surveyed house with physical window cutouts and relief geometry
         run: python tools/dayz_frontage/dayz_arch_model.py --asset-dir "$RUNNER_TEMP/frontage-pilot" --manifest tools/dayz_frontage/sophienstrasse5_architecture.json --out "$RUNNER_TEMP/real-model"
-      - name: Check window geometry, area conservation, anchor and PBR textures
+      - name: Check real openings, ground floor routes, exact wall collision and PBR textures
         env:
           FRONTAGE_TEST_PILOT: ${{ runner.temp }}/frontage-pilot
           FRONTAGE_TEST_OUTPUT: ${{ runner.temp }}/real-model

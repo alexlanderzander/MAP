@@ -49,12 +49,23 @@ struct Building {
     collision_limits: Option<Vec<[f32; 2]>>,
     #[serde(default)]
     roof_collision_slabs: Vec<RoofCollisionSlab>,
+    #[serde(default)]
+    floor_collision_slabs: Vec<RoofCollisionSlab>,
+    #[serde(default)]
+    wall_collision_slabs: Vec<WallCollisionSlab>,
     interior: Value,
 }
 
 #[derive(Deserialize)]
 struct RoofCollisionSlab {
     top: [Position; 3],
+    thickness: f32,
+}
+
+#[derive(Deserialize)]
+struct WallCollisionSlab {
+    front: [Position; 3],
+    inward: [f32; 2],
     thickness: f32,
 }
 
@@ -325,7 +336,8 @@ impl Building {
             .unwrap_or_else(|| vec![range; self.collision_components.len()]);
         ensure!(
             limits.len() == self.collision_components.len()
-                && (!limits.is_empty() || !self.roof_collision_slabs.is_empty()),
+                && (!limits.is_empty() || !self.roof_collision_slabs.is_empty()
+                    || !self.floor_collision_slabs.is_empty() || !self.wall_collision_slabs.is_empty()),
             "Collision limits do not match the convex component list"
         );
         ensure!(
@@ -338,7 +350,7 @@ impl Building {
             solids: mut components,
             changes,
         } = mesh::collision_parts(&self.collision_components, &limits)?;
-        for (index, slab) in self.roof_collision_slabs.iter().enumerate() {
+        for (index, slab) in self.roof_collision_slabs.iter().chain(self.floor_collision_slabs.iter()).enumerate() {
             ensure!(
                 slab.top.iter().all(|point| point[2] <= range[1] + 0.00015
                     && point[2] - slab.thickness >= range[0] - 0.00015),
@@ -348,6 +360,13 @@ impl Building {
                 mesh::sloped_roof_slab(slab.top, slab.thickness)
                     .with_context(|| format!("Roof collision slab {index}"))?,
             );
+        }
+        for (index, slab) in self.wall_collision_slabs.iter().enumerate() {
+            ensure!(slab.front.iter().all(|p| p[2] >= range[0] - 0.00015
+                    && p[2] <= range[1] + 0.00015),
+                    "Wall collision wedge exceeds surveyed shell height");
+            components.push(mesh::extruded_wall_triangle(slab.front, slab.inward, slab.thickness)
+                            .with_context(|| format!("Wall collision wedge {index}"))?);
         }
         let selection_weights: usize = components
             .iter()
@@ -640,6 +659,7 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
             "tile":building.tile, "originUtm":building.origin_utm, "file": file, "sha256": file_sha(&path)?,
             "interior":building.interior,
             "collisionComponents":building.collision_components.len() + building.roof_collision_slabs.len()
+                + building.floor_collision_slabs.len() + building.wall_collision_slabs.len()
                 - changes.collision.covered_collapses.len(),
             "coveredDegenerateCollision":collapsed_records(&changes.collision.covered_collapses),
             "normalizedCollisionWinding":changes.collision.reversed_rings,

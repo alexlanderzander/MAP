@@ -23,6 +23,7 @@ import trimesh
 from shapely.geometry import LineString, Point, Polygon
 import weathered_materials
 import courtyard_geometry
+import interior_ground
 
 ID = "DEBE01YYK00006AF"
 SURVEY_HASH = "ed927ae9ab86d06815eaa9e95e4a7abf328a876e7e680986192314155e203a08"
@@ -501,7 +502,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     court_plans=courtyard_geometry.select(source,report,front,ORIGIN)
     replaced_court={i for plan in court_plans for i in plan["source_faces"]}
     maker.roof_and_other_walls(source,front,replaced_court)
-    court_receipts=courtyard_geometry.build(maker,court_plans,ORIGIN)
+    court_receipts,wall_slabs=courtyard_geometry.build(maker,court_plans,ORIGIN)
     maker.process_openings(window_schedule)
     for op in window_schedule:
         if op["kind"]=="window":maker.create_window(op)
@@ -513,33 +514,13 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     front_area=maker.proofs["front_wall_area_m2"]
     if abs((front_area+opening_area)-visible_area)>.025:
         raise ValueError(f"Real wall opening coverage error {front_area+opening_area-visible_area:.4f} m2")
-    parts,glb=maker.result(out)
-    # Use the surveyed downward-facing ground triangles as DayZ Roadway.
-    # This is not a fabricated apartment layout; only a basic entry floor.
-    roadway_vertices=[]; roadway_faces=[]
-    for face in source.faces:
-        pts=source.vertices[face]
-        if max(abs(float(p[2])) for p in pts) > .005:
-            continue
-        normal=np.cross(pts[1]-pts[0],pts[2]-pts[0])
-        if normal[2] >= -.00001:
-            raise ValueError("Survey foundation has unexpected Roadway source winding")
-        start=len(roadway_vertices)
-        roadway_vertices.extend([[float(p[0]),float(p[1]),.04] for p in pts])
-        # DayZ's x/east, y/up, z/north transform flips winding. Export the
-        # reverse order so its Roadway face normal points down in MLOD source
-        # (the native Binarize step turns it upward in the engine).
-        roadway_faces.append([start+2,start+1,start])
-    if len(roadway_faces)<2:
-        raise ValueError("No surveyed ground surface to support the entry Roadway")
-    roadway={"surface":r"dz\surfaces\data\roadway\concrete_ext.paa",
-             "vertices":roadway_vertices,"faces":roadway_faces}
-    # World-space direction of the mapped entrance (for a later real engine
-    # raycast/floor/door check). The shell is still EXTERIOR_ONLY.
     entry_op, = [op for op in window_schedule if op["kind"] == "door"]
     entry_u=(entry_op["u0"]+entry_op["u1"])/2
     entry_normal=-f.outward[f.segment(entry_u)]
     entry_xyz=f.xyz(entry_u,.13,-.155)
+    exterior_collision_count=len(maker.collision)
+    roadway,floor_slabs,fitout=interior_ground.build(maker,source,report,ORIGIN,entry_xyz,entry_normal)
+    parts,glb=maker.result(out)
     # All model data are explicitly anchored to the survey origin and its actual
     # north/east axis. The mesh contains true surface apertures (not photo quads).
     data={
@@ -558,7 +539,10 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
             "collisionComponents":[c["plan"] for c in maker.collision],
             "collisionLimits":[c["limits"] for c in maker.collision],
             "roofCollisionSlabs":maker.source_collision_roof_slabs(source),
-            "interior":{"status":"EXTERIOR_ONLY","windows_have_real_apertures":True,
+            "wallCollisionSlabs":wall_slabs,
+            "floorCollisionSlabs":floor_slabs,
+            "interior":{"status":"INFERRED_GROUND_FLOOR_FITOUT_SOURCE_ONLY","windows_have_real_apertures":True,
+                        "groundFloor":fitout,"walkableProbeXYZ":fitout["walkableProbeXYZ"],
                         "doors":"native_animated_leaf_pending","roadway":"surveyed_ground_0_04m",
                         "entrance":{"localXYZ":[float(x) for x in entry_xyz],
                                     "inwardXY":[float(x) for x in entry_normal],
@@ -569,7 +553,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     }
     (out/"dayz-native-source.json").write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     measures={
-        "stage":"GEOMETRY_FIRST_EXTERIOR_V2_WEATHERED_COURTYARDS",
+        "stage":"GEOMETRY_FIRST_V3_GROUND_FLOOR_EXACT_WALL_COLLISION",
         "status":"MLOD_SOURCE_READY_ENGINE_NOT_VALIDATED",
         "survey_citygml_id":ID,
         "survey_hash":SURVEY_HASH,
@@ -589,9 +573,13 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "opening_scheme":window_schedule,
         "native_visual_unique_vertices":sum(len(s["vertices"]) for s in parts),
         "inferred_metal_downpipes":maker.proofs["inferred_metal_downpipes"],
-        "roadway_triangles":len(roadway_faces),
+        "roadway_triangles":len(roadway["faces"]),
+        "ground_floor_fitout":fitout,
+        "floor_and_ceiling_collision_triangles":len(floor_slabs),
+        "exact_upper_wall_collision_triangles":len(wall_slabs),
         "native_static_leaf_collision":False,
-        "wall_collision_components":len(maker.collision),
+        "wall_collision_components":exterior_collision_count,
+        "static_prism_collision_components":len(maker.collision),
         "roof_collision_triangles":len(data["buildings"][0]["roofCollisionSlabs"]),
         "procedural_materials":list(MATERIALS),"material_maps":textures,
         "source_photo_used_as_texture":False,
@@ -601,6 +589,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "glb_sha256":digest(glb),
         "native_p3d_validated":False,"native_game_runtime_validated":False,
         "notes":["Architectural photo provides style and approximate window pattern, not a measured facade plane.",
+                 "The front ground-floor corridor and shop fitout are designed for gameplay, not surveyed interiors.",
                  "Upper floors and actual window dimensions remain inferred.",
                  "Static preview-door mesh is omitted from the native export; a separate animated door is installed in its Memory and collision LODs.",
                  "Rust MLOD export, material dependency checks and prepared engine probes do not replace official Binarize/DayZServer acceptance."]

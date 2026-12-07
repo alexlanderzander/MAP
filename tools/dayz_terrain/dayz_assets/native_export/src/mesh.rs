@@ -312,6 +312,33 @@ pub fn sloped_roof_slab(top: [Position; 3], thickness: f32) -> Result<Mesh> {
     Ok(shell)
 }
 
+/// A convex prism extruded horizontally from a surveyed vertical triangle.
+pub fn extruded_wall_triangle(mut front: [Position;3], inward: [f32;2], thickness: f32) -> Result<Mesh> {
+    let n = [f64::from(inward[0]), f64::from(inward[1]), 0.];
+    ensure!(n.iter().all(|x| x.is_finite())
+            && (dot(n,n)-1.).abs() < 1e-5
+            && thickness.is_finite() && thickness > 0.01 && thickness <= 1.,
+            "Invalid wall collision extrusion");
+    let face_normal = cross(difference(front[1],front[0]),difference(front[2],front[0]));
+    let area2 = dot(face_normal,face_normal).sqrt();
+    ensure!(area2 > 1e-6 && (dot(face_normal,n).abs()/area2-1.).abs() < 1e-4,
+            "Wall wedge triangle is not perpendicular to extrusion");
+    if dot(face_normal,n)>0. { front.swap(1,2); }
+    let mut points = front.to_vec();
+    points.extend(front.iter().map(|p| [p[0]+inward[0]*thickness,p[1]+inward[1]*thickness,p[2]]));
+    let faces = vec![vec![0,1,2],vec![3,5,4],
+                     vec![0,3,4],vec![0,4,1],vec![1,4,5],vec![1,5,2],
+                     vec![2,5,3],vec![2,3,0]];
+    let mesh = Mesh::from_source(points,faces)?;
+    // Source winding is outward; the engine's axis exchange reverses it.
+    for face in &mesh.faces {
+        let normal=mesh.normal(face)?;
+        ensure!(mesh.points.iter().all(|&p| dot(normal,difference(p,mesh.points[face[0]])) >= -0.0001),
+                "Wall wedge is not a closed convex solid");
+    }
+    Ok(mesh)
+}
+
 fn exact_collinear(points: [[f32; 2]; 3]) -> bool {
     // Power-of-two scaling is lossless for finite f32 coordinates. Admit
     // only integral results bounded by 2^50, so the i128 determinant is
@@ -554,6 +581,22 @@ pub fn signatures(lod: &LOD) -> Result<Vec<FaceSignature>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn surveyed_upper_wall_wedge_is_convex_and_has_slope() {
+        let front=[[0.,0.,20.],[4.,0.,20.],[4.,0.,21.]];
+        let slab=extruded_wall_triangle(front,[0.,1.],0.27).unwrap();
+        assert_eq!(slab.points.len(),6);
+        assert_eq!(slab.faces.len(),8);
+        let mut edges=BTreeMap::new();
+        for f in &slab.faces {
+            for (&a,&b) in f.iter().zip(f.iter().cycle().skip(1)) {
+                *edges.entry([a.min(b),a.max(b)]).or_insert(0)+=1;
+            }
+        }
+        assert!(edges.values().all(|&n|n==2));
+        assert!(extruded_wall_triangle(front,[1.,0.],0.27).is_err());
+    }
 
     #[test]
     fn far_quad_has_same_boundary_and_never_joins_folded_triangles() {

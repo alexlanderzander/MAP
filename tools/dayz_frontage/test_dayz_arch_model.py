@@ -102,6 +102,32 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertTrue(np.all(glass[:,:,2]==255))
         self.assertLess(self.metrics["wall_collision_components"],180)
 
+    def test_ground_floor_is_a_real_fitted_walkable_interior(self):
+        fit=self.metrics["ground_floor_fitout"]
+        self.assertEqual(fit["ground_part_count"],3)
+        self.assertAlmostEqual(fit["surveyed_ground_area_m2"],329.53955,places=3)
+        self.assertAlmostEqual(fit["surveyed_ground_area_m2"],fit["ground_support_area_m2"],places=4)
+        self.assertLess(fit["source_footprint_difference_m2"],.005)
+        self.assertEqual(fit["open_internal_doorways"],4)
+        self.assertEqual(len(fit["verified_ground_routes"]),5)
+        self.assertGreater(fit["connected_clear_centre_area_m2"],75)
+        self.assertEqual(len(self.source["floorCollisionSlabs"]),fit["floor_slab_triangles"]+fit["ceiling_slab_triangles"])
+        self.assertEqual(self.source["interior"]["walkableProbeXYZ"],fit["walkableProbeXYZ"])
+        kinds={part["kind"] for part in self.source["visualSurfaces"]}
+        self.assertTrue({"interior_ground_floor","interior_ceiling","interior_partition","shop_counter_body",
+                         "interior_door_frame","interior_shelf_board","interior_bench_seat"}<=kinds)
+        self.assertGreaterEqual(fit["interior_collision_parts"],20)
+
+    def test_exact_courtyard_upper_collision(self):
+        self.assertGreater(len(self.source["wallCollisionSlabs"]),0)
+        self.assertEqual(len(self.source["wallCollisionSlabs"]),self.metrics["exact_upper_wall_collision_triangles"])
+        for w in self.metrics["courtyard_facades"]:
+            self.assertLess(w["collision_cross_section_error_m2"],.005)
+            self.assertEqual(w["collision_top_underfill_upper_bound_m"],0)
+        for s in self.source["wallCollisionSlabs"]:
+            self.assertTrue(all(p[2]>=20-.0001 for p in s["front"]))
+            self.assertAlmostEqual(s["thickness"],.27,places=4)
+
     def test_native_source_has_separate_collision_and_roof(self):
         b=self.source
         self.assertEqual(len(b["collisionComponents"]),len(b["collisionLimits"]))

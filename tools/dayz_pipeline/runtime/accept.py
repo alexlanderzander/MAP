@@ -48,6 +48,15 @@ def mission(asset, prefix):
         a, b, c = t
         return abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))
     centre = [sum(values)/3 for values in zip(*max(triangles, key=area))]
+    # A furnished floor may have furniture above a large triangle centroid.
+    # Use the separately checked clear corridor point, when supplied.
+    if "walkableProbeXYZ" in model["interior"]:
+        centre = model["interior"]["walkableProbeXYZ"]
+        vector(centre)
+        if not any(all(abs(p[2]-centre[2])<.001 for p in t) and
+                   abs(sum(area([centre,t[i],t[(i+1)%3]]) for i in range(3))-area(t))<.0001
+                   for t in triangles):
+            raise ValueError("Interior walkable probe does not lie on a source Roadway triangle")
     points = {"POS": obj["pos"], "DOOR": door, "FLOOR": [x+centre[0], y+centre[2], z+centre[1]],
               "OUTSIDE": [door[0]-nx*.44, door[1], door[2]-nz*.44],
               "INSIDE": [door[0]+nx*.44, door[1], door[2]+nz*.44]}
