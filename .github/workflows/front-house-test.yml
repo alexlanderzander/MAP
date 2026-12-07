@@ -88,7 +88,7 @@ jobs:
           mkdir -p "$asset/source-pbo"
           set -o pipefail
           "$native/berlin-building-pbo" "$asset/door/addon" "$asset/source-pbo/berlin_building.pbo" "Land_berlin_debe01yyk00006af_exterior" MLOD | tee "$asset/source-pbo/report.json"
-          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["pbo_checksum_validated"]; assert p["lod_count"]>=7; assert len(p["normal_maps"])==9, p["normal_maps"]; assert len(p["materials"])==9, p["materials"]; print("Native DayZ material audit:",len(p["materials"]),"RVMATs,",len(p["normal_maps"]),"NOHQ maps,",p["lod_count"],"LODs")' "$asset/source-pbo/report.json"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["pbo_checksum_validated"]; assert p["lod_count"]>=7; assert len(p["normal_maps"])==9, p["normal_maps"]; assert len(p["materials"])==9, p["materials"]; assert len(p["specular_maps"])==9, p["specular_maps"]; print("Native DayZ material audit:",len(p["materials"]),"RVMATs,",len(p["normal_maps"]),"NOHQ maps,",len(p["specular_maps"]),"SMDI maps,",p["lod_count"],"LODs")' "$asset/source-pbo/report.json"
       - name: Prepare and cross-check DayZServer door, collision and Roadway mission
         run: |
           asset="$RUNNER_TEMP/real-model"

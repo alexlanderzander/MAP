@@ -11,12 +11,41 @@ import json
 from pathlib import Path
 import struct
 import sys
+import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dayz_pipeline"))
 from normal_map import facade_rvmat
 
 from dayz_arch_model import NATIVE_FINISH, ID
+
+# The RV engine's Super shader Stage5 expects SMDI: R=1,
+# G=specular strength, B=glossiness (inverse roughness).
+# These are original, inferred game-art settings, not measured reflectance.
+SPECULAR_STRENGTH = {
+    "brick": .14, "plaster": .10, "stone": .17, "trim": .16,
+    "wood": .30, "glass": .64, "metal": .55, "roof": .18, "floor": .13,
+}
+
+
+def stage_specular(model_dir, key, family, native_model_path):
+    roughness = np.array(Image.open(model_dir/"materials"/(key+"_roughness.png")).convert("L"), dtype=np.float32)/255
+    smdi = np.empty((*roughness.shape,3), dtype=np.uint8)
+    smdi[:,:,0] = 255
+    smdi[:,:,1] = np.uint8(np.rint(SPECULAR_STRENGTH[key]*(1-.30*roughness)*255))
+    smdi[:,:,2] = np.uint8(np.rint((1-roughness)*255))
+    png = model_dir/"materials"/(key+"_smdi.png")
+    Image.fromarray(smdi).save(png)
+    paa = family.with_name(family.name+"_smdi.paa")
+    write_paa(png,paa)
+    rvmat = family.with_name(family.name+"_facade.rvmat")
+    content = rvmat.read_text(encoding="ascii")
+    old = '#(argb,8,8,3)color(1,0.12,0.02,1,SMDI)'
+    if content.count(old)!=1:
+        raise ValueError(f"{key}: expected one procedural Stage5 SMDI")
+    texture = native_model_path.removesuffix(".p3d")+"_smdi.paa"
+    rvmat.write_text(content.replace(old,texture),encoding="ascii")
+    return paa.name
 
 
 def write_paa(source: Path, target: Path):
@@ -74,6 +103,7 @@ def bundle(model_dir: Path):
         raise ValueError("Missing game-native facade material and normal maps")
     files["brick_nohq"]=nohq.name
     files["brick_rvmat"]=rvmat.name
+    files["brick_smdi"]=stage_specular(model_dir,"brick",stem,building["nativeModelPath"])
     # All DayZ native material finishes now receive a real NOHQ Stage1
     # (BC3 + SWIZ) and separate Super RVMAT, not merely a flat albedo PAA.
     for key, finish in NATIVE_FINISH.items():
@@ -84,6 +114,8 @@ def bundle(model_dir: Path):
                      building["nativeModelPath"].removesuffix(".p3d")+"_finish_"+finish+".p3d")
         files[key+"_nohq"]=family.name+"_nohq.paa"
         files[key+"_rvmat"]=family.name+"_facade.rvmat"
+        files[key+"_smdi"]=stage_specular(model_dir,key,family,
+                       building["nativeModelPath"].removesuffix(".p3d")+"_finish_"+finish+".p3d")
         if not family.with_name(family.name+"_nohq.paa").is_file() or not family.with_name(family.name+"_facade.rvmat").is_file():
             raise ValueError(f"Incomplete DayZ native normal map for {key}")
     config=(
@@ -111,7 +143,7 @@ def bundle(model_dir: Path):
               "source_p3d_virtual_path":path,
               "required_lods":["Resolution","Geometry","View Geometry","Fire Geometry","Roadway","Memory"],
               "missing":["native ODOL Binarize","DayZ engine acceptance"],
-              "native_facade_shader":"Super / NOHQ Stage1 for all 9 materials (ODOL validation pending)"}
+              "native_facade_shader":"Super / NOHQ Stage1 + SMDI Stage5 for all 9 materials (ODOL validation pending)"}
     (target/"material_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     return manifest
 

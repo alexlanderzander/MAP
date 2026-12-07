@@ -36,8 +36,8 @@ def stage(model_dir: Path):
     pref.write_text("riffy\\berlinfull\\models\\city", encoding="ascii")
 
     textures = sorted((source/"lod2_391_5820").glob("*.paa"))
-    if len(textures) != 18:
-        raise ValueError(f"Expected 9 CO and 9 DXT5/NOHQ material textures, got {len(textures)}")
+    if len(textures) != 27:
+        raise ValueError(f"Expected 9 CO, 9 DXT5/NOHQ and 9 SMDI material textures, got {len(textures)}")
     output = path/"lod2_391_5820"
     for src in textures:
         if not src.name.startswith(door_plan["name"]):
@@ -47,7 +47,9 @@ def stage(model_dir: Path):
     if len(rvmat_files) != 9:
         raise ValueError(f"Missing native finish shaders: expected 9 RVMATs, got {len(rvmat_files)}")
     for rvmat in rvmat_files:
-        if not rvmat.name.startswith(door_plan["name"]) or "Stage1" not in rvmat.read_text(encoding="ascii"):
+        shader=rvmat.read_text(encoding="ascii")
+        if (not rvmat.name.startswith(door_plan["name"]) or "Stage1" not in shader
+                or "Stage5" not in shader or "_smdi.paa" not in shader):
             raise ValueError(f"Unexpected DayZ shader source: {rvmat.name}")
         shutil.copy2(rvmat, output/rvmat.name)
     if not (output/"model.cfg").exists() or not (path/"config.cpp").exists():

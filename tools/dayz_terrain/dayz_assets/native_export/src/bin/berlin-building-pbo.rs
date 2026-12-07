@@ -72,6 +72,7 @@ fn main() -> Result<()> {
         ensure!(lods.contains(&resolution), "missing collision, roadway or memory LOD {resolution}");
     }
     let mut staged_normals = Vec::new();
+    let mut staged_specular = Vec::new();
     for material in &materials {
         let relative = material.trim_start_matches('\\').strip_prefix(&prefix_slash)
             .context("Unresolved external face material")?;
@@ -88,6 +89,23 @@ fn main() -> Result<()> {
         }
         textures.insert(normal.clone());
         staged_normals.push(normal);
+        // DayZ Super Stage5 accepts either a procedural constant or an
+        // actual SMDI texture. For the latter, verify the dependency and
+        // demand that native compilation preserves the material stage.
+        if let Some(ConfigEntry::ClassEntry(specular)) = material_config.root().get("Stage5") {
+            if let Some(ConfigEntry::StringEntry(texture)) = specular.get("texture") {
+                let specular_path = texture.to_lowercase();
+                if specular_path.ends_with("_smdi.paa") {
+                    ensure!(specular_path.trim_start_matches('\\').starts_with(&prefix_slash),
+                            "Unresolved external SMDI map");
+                    if format == "ODOL" {
+                        ensure!(textures.contains(&specular_path), "Compiled material lost its SMDI map");
+                    }
+                    textures.insert(specular_path.clone());
+                    staged_specular.push(specular_path);
+                }
+            }
+        }
     }
     let expected_normal = format!("{}_nohq.paa", relative.trim_end_matches(".p3d"));
     if archive.file_data(&expected_normal)?.is_some() {
@@ -106,13 +124,16 @@ fn main() -> Result<()> {
             ensure!(paa.compression() == "DXT5" && paa.tagg("GGATZIWS") == Some(&[5,4,2,3]),
                     "Invalid NOHQ block format or channel layout");
         }
+        if entry.ends_with("_smdi.paa") {
+            ensure!(paa.compression() == "DXT1", "Expected BC1 SMDI map");
+        }
         custom.push(entry);
     }
     ensure!(!custom.is_empty(), "house does not use a packed facade texture");
     fs::write(output, encoded)?;
     println!("{}", serde_json::to_string_pretty(&json!({
         "format": format, "bytes": fs::metadata(output)?.len(), "prefix": prefix, "class": house_name,
-        "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "lod_count": lods.len(), "pbo_checksum_validated": true
+        "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "specular_maps": staged_specular, "lod_count": lods.len(), "pbo_checksum_validated": true
     }))?);
     Ok(())
 }
