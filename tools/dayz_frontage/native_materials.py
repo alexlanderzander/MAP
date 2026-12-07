@@ -9,6 +9,7 @@ import argparse
 import io
 import json
 from pathlib import Path
+import re
 import struct
 import sys
 import numpy as np
@@ -48,7 +49,20 @@ def stage_specular(model_dir, key, family, native_model_path):
     return paa.name
 
 
-def write_paa(source: Path, target: Path):
+def mip_downsample(image: Image.Image, *, srgb: bool) -> Image.Image:
+    """Filter CO in linear light; SMDI channels are linear material data."""
+    if not srgb:
+        return image.resize((image.width//2, image.height//2), Image.Resampling.BOX)
+    pixels = np.asarray(image, dtype=np.float64) / 255.
+    linear = np.where(pixels <= .04045, pixels / 12.92,
+                      ((pixels + .055) / 1.055) ** 2.4)
+    average = linear.reshape(image.height//2, 2, image.width//2, 2, 3).mean(axis=(1, 3))
+    encoded = np.where(average <= .0031308, average * 12.92,
+                       1.055 * average ** (1/2.4) - .055)
+    return Image.fromarray(np.uint8(np.clip(np.rint(encoded * 255), 0, 255)))
+
+
+def write_paa(source: Path, target: Path, *, srgb: bool = False):
     image = Image.open(source).convert("RGB")
     if any(n < 4 or n > 1024 or n & (n-1) for n in image.size):
         raise ValueError("PAA requires power-of-two 4..1024 inputs")
@@ -61,7 +75,7 @@ def write_paa(source: Path, target: Path):
             raise ValueError("DDS/BC1 encode failed")
         pixels = raw[128:]
         mips.append(struct.pack("<HH",*image.size)+len(pixels).to_bytes(3,"little")+pixels)
-        image = image.resize((image.width//2,image.height//2),Image.Resampling.BOX)
+        image = mip_downsample(image, srgb=srgb)
     pointer = 2+12+64+2
     offsets=[]
     for mip in mips:
@@ -72,7 +86,109 @@ def write_paa(source: Path, target: Path):
     target.write_bytes(b"\x01\xff"+tag+b"\0\0"+b"".join(mips)+bytes(6))
 
 
+def audit_paa(data: bytes, *, normal: bool) -> dict:
+    """Validate the complete generated PAA source container, not engine acceptance."""
+    expected_magic = b"\x05\xff" if normal else b"\x01\xff"
+    if data[:2] != expected_magic:
+        raise ValueError("Wrong PAA compression format")
+    cursor = 2
+    tags = {}
+    while data[cursor:cursor+4] == b"GGAT":
+        if cursor + 12 > len(data):
+            raise ValueError("Truncated PAA tag")
+        tag = data[cursor:cursor+8]
+        size = struct.unpack_from("<I", data, cursor+8)[0]
+        cursor += 12
+        if tag in tags or cursor + size > len(data):
+            raise ValueError("Duplicate or truncated PAA tag")
+        tags[tag] = data[cursor:cursor+size]
+        cursor += size
+    expected_tags = {b"GGATSFFO", b"GGATZIWS"} if normal else {b"GGATSFFO"}
+    if set(tags) != expected_tags or len(tags[b"GGATSFFO"]) != 64:
+        raise ValueError("Invalid generated PAA tag set or mip table")
+    if normal and tags[b"GGATZIWS"] != bytes([5,4,2,3]):
+        raise ValueError("Wrong NOHQ swizzle")
+    if data[cursor:cursor+2] != b"\0\0":
+        raise ValueError("Expected unpaletted PAA")
+    cursor += 2
+    offsets = struct.unpack("<16I", tags[b"GGATSFFO"])
+    active = [offset for offset in offsets if offset]
+    if not active or tuple(active + [0]*(16-len(active))) != offsets:
+        raise ValueError("Invalid PAA mip offset ordering")
+    dimensions = []
+    for offset in active:
+        if offset != cursor or cursor + 7 > len(data):
+            raise ValueError("PAA mip pointer outside its expected record")
+        width, height = struct.unpack_from("<HH", data, cursor)
+        if any(n < 4 or n > 2048 or n & (n-1) for n in (width, height)):
+            raise ValueError("Invalid PAA mip dimensions")
+        if dimensions and (width, height) != tuple(n//2 for n in dimensions[-1]):
+            raise ValueError("PAA mip sequence does not halve")
+        length = int.from_bytes(data[cursor+4:cursor+7], "little")
+        expected = width*height if normal else width*height//2
+        if length != expected or cursor+7+length > len(data):
+            raise ValueError("Invalid PAA compressed mip length")
+        dimensions.append((width,height))
+        cursor += 7+length
+    if min(dimensions[-1]) != 4 or data[cursor:] != bytes(6):
+        raise ValueError("Incomplete generated mip chain or unexpected trailer")
+    return {"format": "DXT5/NOHQ" if normal else "DXT1",
+            "dimensions": list(dimensions[0]), "mip_count": len(dimensions),
+            "bytes": len(data)}
+
+
+def test_mip_filter_and_audit():
+    """Small deterministic regression checks run before every material build."""
+    tile = Image.fromarray(np.array([[[0]*3,[255]*3],[[255]*3,[0]*3]], dtype=np.uint8))
+    if mip_downsample(tile, srgb=True).getpixel((0,0)) != (188,188,188):
+        raise AssertionError("CO mip filtering must average in linear light")
+    if mip_downsample(tile, srgb=False).getpixel((0,0)) != (128,128,128):
+        raise AssertionError("SMDI mip filtering must preserve linear channel data")
+    # 4x4 BC1 block with a valid offset; deliberately corrupt its pointer,
+    # payload length and terminator to ensure the audit fails closed.
+    offset = 2+12+64+2
+    valid = (b"\x01\xffGGATSFFO" + struct.pack("<I16I", 64, offset, *([0]*15))
+             + b"\0\0" + struct.pack("<HH",4,4) + (8).to_bytes(3,"little")
+             + bytes(8) + bytes(6))
+    if audit_paa(valid, normal=False)["mip_count"] != 1:
+        raise AssertionError("Valid minimal generated PAA rejected")
+    for pos in (14, offset+4, len(valid)-1):
+        damaged = bytearray(valid)
+        damaged[pos] ^= 1
+        try:
+            audit_paa(bytes(damaged), normal=False)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Corrupt PAA accepted")
+
+
+def audit_materials(directory: Path, files: dict, model_path: str) -> dict:
+    audit = {}
+    for key, finish in NATIVE_FINISH.items():
+        virtual = model_path.removesuffix(".p3d")
+        if key != "brick":
+            virtual += "_finish_" + finish
+        rvmat = (directory/files[key+"_rvmat"]).read_text(encoding="ascii")
+        stages = re.findall(r'class Stage(\d+)\s*\{\s*texture="([^"]+)"', rvmat)
+        if len(stages) != 7 or len(dict(stages)) != 7:
+            raise ValueError(f"{key}: incomplete or duplicate shader stages")
+        stages = dict(stages)
+        if (stages.get("1") != virtual+"_nohq.paa"
+                or stages.get("5") != virtual+"_smdi.paa"):
+            raise ValueError(f"{key}: RVMAT references a wrong normal or specular map")
+        for map_key, normal in ((key,False),(key+"_nohq",True),(key+"_smdi",False)):
+            file = directory/files[map_key]
+            audit[file.name] = audit_paa(file.read_bytes(), normal=normal)
+        if len({tuple(audit[files[k]]["dimensions"]) for k in (key,key+"_nohq",key+"_smdi")}) != 1:
+            raise ValueError(f"{key}: inconsistent CO/NOHQ/SMDI resolutions")
+    if len(audit) != 27:
+        raise ValueError("Expected 27 unique and structurally valid PAA files")
+    return audit
+
+
 def bundle(model_dir: Path):
+    test_mip_filter_and_audit()
     report=json.loads((model_dir/"validation.json").read_text(encoding="utf-8"))
     if report["survey_citygml_id"]!=ID or report["source_photo_used_as_texture"]:
         raise ValueError("Refuse unmatched geometry/photo textures")
@@ -92,7 +208,7 @@ def bundle(model_dir: Path):
     for key,finish in NATIVE_FINISH.items():
         suffix="_co.paa" if key=="brick" else "_finish_"+finish+"_co.paa"
         dst=stem.with_name(stem.name+suffix)
-        write_paa(model_dir/"materials"/(key+"_co.png"),dst)
+        write_paa(model_dir/"materials"/(key+"_co.png"),dst,srgb=True)
         files[key]=dst.name
     # Native DayZ Super shader: add a genuine BC3/DXT5 NOHQ tangent-space
     # normal map, swizzle metadata and its staged .rvmat material.
@@ -118,6 +234,7 @@ def bundle(model_dir: Path):
                        building["nativeModelPath"].removesuffix(".p3d")+"_finish_"+finish+".p3d")
         if not family.with_name(family.name+"_nohq.paa").is_file() or not family.with_name(family.name+"_facade.rvmat").is_file():
             raise ValueError(f"Incomplete DayZ native normal map for {key}")
+    paa_audit = audit_materials(directory, files, building["nativeModelPath"])
     config=(
         "class CfgPatches {\n"
         "  class BerlinFull_Sophienstrasse5_Exterior {\n"
@@ -140,6 +257,8 @@ def bundle(model_dir: Path):
     (target/"config.cpp").write_text(config,encoding="utf-8")
     manifest={"citygml_id":ID,"game_native_compilation":"NOT_PROVEN",
               "textures":files,"photo_pixels_included":False,
+              "co_mip_filter":"linear-light sRGB", "smdi_mip_filter":"linear data",
+              "paa_source_audit":paa_audit,
               "source_p3d_virtual_path":path,
               "required_lods":["Resolution","Geometry","View Geometry","Fire Geometry","Roadway","Memory"],
               "missing":["native ODOL Binarize","DayZ engine acceptance"],
