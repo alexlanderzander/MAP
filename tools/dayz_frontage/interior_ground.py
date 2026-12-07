@@ -96,8 +96,10 @@ def build(maker, source, report, origin, entry_xyz, inward):
         for d,e in ((2.4,3.8),(7.8,9.05)):
             part(u,v,d,e,2.30,CEILING,"interior_door_lintel","plaster",True,True)
             for y,w in ((d,d+.045),(e-.045,e)):
-                part(u-.035,v+.035,y,w,FLOOR,2.30,"interior_door_frame","wood",True,True)
-            part(u-.035,v+.035,d,e,2.30,2.39,"interior_door_frame","wood")
+                part(u-.035,v+.035,y,w,FLOOR,2.27,"interior_door_frame","wood",True,True)
+            # Project the wooden header 3 cm below the masonry lintel, so
+            # their undersides are never coplanar in either visible LOD.
+            part(u-.035,v+.035,d,e,2.27,2.39,"interior_door_frame","wood",True,True)
     for u,v in ((-6.25,-3.65),(3.65,6.05)):
         part(u,v,1.8,2.48,FLOOR,.97,"shop_counter_body","wood",True,True)
         part(u-.025,v+.025,1.775,2.505,.97,1.04,"shop_counter_top","stone",True,True)
