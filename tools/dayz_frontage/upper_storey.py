@@ -33,6 +33,8 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
                   P(U+2*WIDTH+DIVIDER,BACK,0)[:2],P(U,BACK,0)[:2]])
     if not front.buffer(-.10).covers(hole):
         raise ValueError("Stairwell does not fit the surveyed building")
+    ground_obstacles=union_all([Polygon(c["plan"]) for c in maker.collision
+                                if c["limits"][0]<GROUND+1.86 and c["limits"][1]>.08])
     old_obstacles=union_all([Polygon(c["plan"]) for c in maker.collision
                              if c["limits"][0]<UPPER and c["limits"][1]>.08])
     if old_obstacles.intersection(hole).area>.000001:
@@ -164,7 +166,8 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     # Prove a safe lower approach and upper exit from the planned stairs.
     # The actual ramp and treads are excluded only for this route-to-ramp
     # test (their physical collision is present in the exported model).
-    base_obstacles=old_obstacles
+    # Door lintels above player height do not obstruct a ground approach.
+    base_obstacles=ground_obstacles
     approach=[(0.,3.10),(3.,3.10),(3.10,2.99),(U+WIDTH/2,2.99),(U+WIDTH/2,D)]
     approach_line=LineString([P(u,d,GROUND)[:2] for u,d in approach])
     if not front.difference(base_obstacles).buffer(-PLAYER_RADIUS).buffer(.00001).covers(approach_line):
