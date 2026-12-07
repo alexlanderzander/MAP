@@ -111,12 +111,41 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertEqual(fit["open_internal_doorways"],4)
         self.assertEqual(len(fit["verified_ground_routes"]),5)
         self.assertGreater(fit["connected_clear_centre_area_m2"],75)
-        self.assertEqual(len(self.source["floorCollisionSlabs"]),fit["floor_slab_triangles"]+fit["ceiling_slab_triangles"])
+        self.assertEqual(len(self.source["floorCollisionSlabs"]),fit["floor_slab_triangles"]+fit["ceiling_slab_triangles"]+fit["upper_storey"]["upper_ceiling_triangles"])
         self.assertEqual(self.source["interior"]["walkableProbeXYZ"],fit["walkableProbeXYZ"])
         kinds={part["kind"] for part in self.source["visualSurfaces"]}
         self.assertTrue({"interior_ground_floor","interior_ceiling","interior_partition","shop_counter_body",
                          "interior_door_frame","interior_shelf_board","interior_bench_seat"}<=kinds)
         self.assertGreaterEqual(fit["interior_collision_parts"],20)
+
+    def test_upper_floor_has_real_opening_and_continuous_roadway(self):
+        import numpy as np
+        from shapely.geometry import Polygon, Point
+        from shapely import union_all
+        u=self.metrics["ground_floor_fitout"]["upper_storey"]
+        self.assertEqual(u["stair_flights"],2)
+        self.assertEqual(u["visual_treads"],26)
+        self.assertLessEqual(u["roadway_grade"],.28)
+        self.assertAlmostEqual(u["floor_top_m"],3.84)
+        self.assertGreater(u["upper_floor_area_m2"],120)
+        hole=Polygon(u["stair_opening_local_xy"])
+        slab=union_all([Polygon([p[:2] for p in s["top"]])
+                        for s in self.source["floorCollisionSlabs"]
+                        if abs(s["top"][0][2]-3.84)<1e-5])
+        self.assertLess(slab.intersection(hole).area,.0001)
+        road=self.source["roadway"]
+        for p in u["route_local_xyz"]:
+            covered=False
+            for face in road["faces"]:
+                pts=np.asarray([road["vertices"][i] for i in face])
+                if not Polygon(pts[:,:2]).buffer(.00001).covers(Point(p[:2])):continue
+                xyz=np.linalg.solve(np.c_[pts[:,:2],np.ones(3)],pts[:,2])
+                if abs(np.dot(xyz,[p[0],p[1],1])-p[2])<.0001:
+                    covered=True
+                    break
+            self.assertTrue(covered,"Stair route point not supported at correct height")
+        kinds={part["kind"] for part in self.source["visualSurfaces"]}
+        self.assertTrue({"stair_tread","stair_mid_landing","stair_guard_wall","upper_room_ceiling"}<=kinds)
 
     def test_exact_courtyard_upper_collision(self):
         self.assertGreater(len(self.source["wallCollisionSlabs"]),0)
@@ -156,7 +185,8 @@ class Actual3DModelTests(unittest.TestCase):
         floor=self.source["roadway"]
         self.assertEqual(floor["surface"],r"dz\surfaces\data\roadway\concrete_ext.paa")
         self.assertGreaterEqual(len(floor["faces"]),12)
-        self.assertTrue(all(abs(p[2]-.04)<1e-5 for p in floor["vertices"]))
+        self.assertTrue(any(abs(p[2]-.04)<1e-5 for p in floor["vertices"]))
+        self.assertTrue(any(abs(p[2]-3.84)<1e-5 for p in floor["vertices"]))
         before=3*self.metrics["visual_triangles"]
         actual=sum(len(mesh["vertices"]) for mesh in self.source["visualSurfaces"])
         self.assertLess(actual,before*.35)

@@ -5,6 +5,7 @@ import numpy as np
 from shapely import constrained_delaunay_triangles, union_all
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
+import upper_storey
 
 FLOOR=.04
 CEILING=3.64
@@ -104,7 +105,8 @@ def build(maker, source, report, origin, entry_xyz, inward):
         part(u,v,1.8,2.48,FLOOR,.97,"shop_counter_body","wood",True,True)
         part(u-.025,v+.025,1.775,2.505,.97,1.04,"shop_counter_top","stone",True,True)
         part(u+.10,v-.10,1.77,1.8,.14,.22,"shop_counter_trim","metal")
-    for u,v,d,e in ((-5.3,-4.8,4.90,7.5),(5.0,5.55,4.6,7.40)):
+    # The right-hand shelf is replaced with the measured-fit stairwell.
+    for u,v,d,e in ((-5.3,-4.8,4.90,7.5),):
         part(u,v,d,d+.035,FLOOR,1.95,"interior_shelf_side","wood",True,True)
         part(u,v,e-.035,e,FLOOR,1.95,"interior_shelf_side","wood",True,True)
         part(u,u+.035,d+.035,e-.035,FLOOR,1.95,"interior_shelf_back","wood",True,True)
@@ -151,4 +153,6 @@ def build(maker, source, report, origin, entry_xyz, inward):
         "fitted_rooms":"Front section: entrance corridor, adjoining open shop areas, counters and shelves. Rear rooms and upper storeys not furnished.",
         "evidence":"Designed gameplay layout within the measured footprint, no survey of actual interior.",
     }
+    receipt=upper_storey.extend(maker,source,footprint,front,P,roadway,slabs,receipt)
+    receipt["interior_collision_parts"]=len(maker.collision)-len(old)
     return roadway,slabs,receipt

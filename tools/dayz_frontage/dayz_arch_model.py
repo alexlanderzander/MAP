@@ -551,6 +551,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
             "floorCollisionSlabs":floor_slabs,
             "interior":{"status":"INFERRED_GROUND_FLOOR_FITOUT_SOURCE_ONLY","windows_have_real_apertures":True,
                         "groundFloor":fitout,"walkableProbeXYZ":fitout["walkableProbeXYZ"],
+                        "upperFloors":[fitout["upper_storey"]],
                         "doors":"native_animated_leaf_pending","roadway":"surveyed_ground_0_04m",
                         "entrance":{"localXYZ":[float(x) for x in entry_xyz],
                                     "inwardXY":[float(x) for x in entry_normal],
@@ -561,7 +562,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     }
     (out/"dayz-native-source.json").write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     measures={
-        "stage":"GEOMETRY_FIRST_V4_OPTIMIZED_LODS_REFERENCE_GATE",
+        "stage":"GEOMETRY_FIRST_V5_STAIR_AND_UPPER_STOREY",
         "status":"MLOD_SOURCE_READY_ENGINE_NOT_VALIDATED",
         "survey_citygml_id":ID,
         "survey_hash":SURVEY_HASH,

@@ -57,7 +57,7 @@ def inspect(root):
     # Source-level proof is a milestone, not permission for mass production.
     pending=["real DayZ Tools ODOL compiler receipt bound to this animated P3D",
              "packed ODOL plus DayZServer and client-side visual/gameplay acceptance",
-             "stairs, accessible upper storeys and valid loot/AI behavior for the chosen gameplay profile",
+             "client-tested staircase and upper storey plus valid loot/AI behavior for the chosen gameplay profile",
              "approved street/courtyard visual reference review and terrain fit",
              "measured client and server performance in dense building scenes",
              "generalized building recipes validated on representative non-pilot houses"]
