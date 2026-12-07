@@ -331,6 +331,11 @@ def main():
         pilot = PILOT_ID
         rows = candidates(path, osm_shape, entrance, street, pilot)
         result["frontage_candidates"] = rows[:20]
+        # The human shortlist is truncated. The model generator needs all
+        # nearby polygons, including other parts of the SAME CityGML ID,
+        # to conservatively exclude party walls from facade openings.
+        result["neighbor_ground_context"] = rows
+        result["ground_context_search_radius_m"] = 60
         selected = [r for r in rows if r["frontage_candidate"]]
         ids = sorted({r["citygml_id"] for r in selected})
         result["selected_lo_d2_ids"] = ids

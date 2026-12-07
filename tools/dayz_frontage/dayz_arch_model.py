@@ -21,6 +21,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 import trimesh
 from shapely.geometry import LineString, Point, Polygon
+import weathered_materials
+import courtyard_geometry
 
 ID = "DEBE01YYK00006AF"
 SURVEY_HASH = "ed927ae9ab86d06815eaa9e95e4a7abf328a876e7e680986192314155e203a08"
@@ -73,68 +75,7 @@ def validate_input(pilot: Path):
 
 
 def create_material_maps(out: Path, size=512):
-    """Deterministic original procedural textures, no photographs in PBO."""
-    out.mkdir(parents=True, exist_ok=True)
-    rng=np.random.default_rng(20261206)
-    yy,xx=np.mgrid[0:size,0:size]
-    for key, spec in MATERIALS.items():
-        base=np.array(spec["rgb"],dtype=float)
-        fine=rng.normal(0,2.7,(size,size,1))
-        large=np.sin(xx*.029+yy*.013)[...,None]*2.1
-        rgba=base[None,None,:]+fine+large
-        if key == "brick":
-            # Staggered off-white masonry. Approximately 0.27m x 0.072m bricks.
-            course=24; brickw=79; mortar=3
-            rows=yy//course
-            shifted=(xx + (rows%2)*(brickw//2))%brickw
-            joints=(yy%course<mortar)|(shifted<mortar)
-            streaks=np.sin(xx*.11+yy*.031)*3.2+rng.normal(0,2,(size,size))
-            rgba+=streaks[...,None]
-            rgba[joints]=np.array([136,136,127])+rng.normal(0,3,(np.count_nonzero(joints),1))
-            # Subtle brick-to-brick color shifts, but no deep saturated noise.
-            masonry_r=((xx+(rows%2)*(brickw//2))//brickw)
-            shading=rng.uniform(-6,7,(size//course+2, size//brickw+4))
-            rgba+=shading[np.minimum(rows,size//course+1),np.minimum(masonry_r,size//brickw+3)][...,None]
-        elif key == "roof":
-            slatew=92; slateh=63
-            seam=((yy%slateh)<3)|(((xx+(yy//slateh%2)*slatew//2)%slatew)<2)
-            rgba[seam]*=.58
-            rgba+=np.sin(xx*.043+yy*.11)[...,None]*3
-        elif key == "wood":
-            grain=(np.sin(xx*.10+np.sin(yy*.031)*2)+.32*np.sin(xx*.43))*6.4
-            rgba+=grain[...,None]
-            rgba+=rng.normal(0,2,(size,size,1))
-        elif key == "stone" or key == "trim":
-            rgba+=np.sin(xx*.014+np.sin(yy*.02))[...,None]*4.2
-            rgba+=np.sin((xx+yy)*.21)[...,None]*1.3
-        elif key == "plaster":
-            rgba+=rng.normal(0,4,(size,size,1))
-            rgba-=((yy/size)*6)[...,None]
-        elif key == "glass":
-            # Understated sky gradient/vertical reflection, no photographic reflection.
-            rgba+=np.sin(xx*.019)[...,None]*9
-            rgba+=((1-yy/size)*7)[...,None]
-        elif key == "metal":
-            rgba+=np.sin(xx*.063)[...,None]*7
-        else:
-            rgba+=rng.normal(0,3,(size,size,1))
-        rgb=np.uint8(np.clip(rgba,0,255))
-        Image.fromarray(rgb,"RGB").save(out / (key+"_co.png"))
-        # Bump height from luminance differences for a verifiable normal map.
-        height=np.mean(rgb.astype(float),axis=2)
-        dx=np.gradient(height,axis=1); dy=np.gradient(height,axis=0)
-        normal=np.dstack((-dx*.032,-dy*.032,np.ones_like(dx)))
-        normal/=np.maximum(np.linalg.norm(normal,axis=2,keepdims=True),1e-6)
-        Image.fromarray(np.uint8(np.clip(normal*127+128,0,255)),"RGB").save(out/(key+"_nohq.png"))
-        # Roughness is PBR parameter; grayscale map retained for downstream RVMAT.
-        r=np.clip(spec["roughness"]*255+rng.normal(0,5,(size,size)),0,255)
-        Image.fromarray(r.astype("uint8"),"L").save(out / (key+"_roughness.png"))
-        orm=np.empty((size,size,3),dtype=np.uint8)
-        orm[:,:,0]=255
-        orm[:,:,1]=r.astype(np.uint8)
-        orm[:,:,2]=np.uint8(round(spec["metallic"]*255))
-        Image.fromarray(orm,"RGB").save(out/(key+"_metallic_roughness.png"))
-    return [str(p.name) for p in out.glob("*.png")]
+    return weathered_materials.generate(out,MATERIALS,size)
 
 
 class GeoFacade:
@@ -181,12 +122,21 @@ class MeshMaker:
         group=self.groups[(kind,mat)]; start=len(group["vertices"])
         for p in (a,b,c):
             group["vertices"].append(p.tolist())
-            if kind in ("roof_original","wall_original","ground_original"):
-                uv=[(p[0]+p[1])*.16,p[2]*.55] if kind!="roof_original" else [p[0]*.15,p[1]*.15]
+            # Match the native Rust writer's physical 2-metre UV repeat.
+            # GLTF uses upward V here, the native writer negates V.
+            n=np.cross(b-a,c-a)
+            nx,ny,nz=n/np.linalg.norm(n)
+            e,no,z=p
+            if mat=="brick" and kind=="masonry":
+                h=math.hypot(nx,ny)
+                if h<.5:raise ValueError("Masonry UV must be vertical")
+                uv=[(-e*ny+no*nx)/h/2.,z/2.]
+            elif abs(nz)>=max(abs(nx),abs(ny)):
+                uv=[e/2.,no/2.]
+            elif abs(nx)>=abs(ny):
+                uv=[no/2.,z/2.]
             else:
-                u=self.facade_u(p[:2]);uv=[u*.34,p[2]*.80]
-                if mat=="wood":uv=[u*.58,p[2]*.32]
-                if mat=="glass":uv=[u*.20,p[2]*.12]
+                uv=[e/2.,z/2.]
             group["uv"].append(uv)
         group["faces"].append([start,start+1,start+2])
         self.proofs[kind+"_triangles"]+=1
@@ -242,11 +192,13 @@ class MeshMaker:
                 self.tri(left[0],left[i+1],left[i],kind,mat)
                 self.tri(right[0],right[i],right[i+1],kind,mat)
 
-    def roof_and_other_walls(self,source:trimesh.Trimesh,front):
+    def roof_and_other_walls(self,source:trimesh.Trimesh,front,replace_courtyard=()):
         street=LineString(front)
         dropped=0; original_wall=0
         seen={}
         for face_idx,face in enumerate(source.faces):
+            if face_idx in replace_courtyard:
+                continue
             pts=source.vertices[face]
             zs=pts[:,2]
             normal=source.face_normals[face_idx]
@@ -455,7 +407,7 @@ class MeshMaker:
                 name="PROCEDURAL_"+mat,baseColorTexture=tex,
                 normalTexture=Image.open(self.tex_dir/(mat+"_nohq.png")).convert("RGB"),
                 metallicRoughnessTexture=Image.open(self.tex_dir/(mat+"_metallic_roughness.png")).convert("RGB"),
-                metallicFactor=s["metallic"],roughnessFactor=s["roughness"],
+                metallicFactor=1.0,roughnessFactor=1.0,
                 baseColorFactor=[255,255,255,255],doubleSided=True)
             geom.visual=trimesh.visual.TextureVisuals(uv=np.array(rec["uv"],dtype=float),material=material)
             scene.add_geometry(geom,geom_name=kind+"_"+mat)
@@ -546,7 +498,10 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     matdir=out/"materials"
     textures=create_material_maps(matdir)
     maker=MeshMaker(f,matdir)
-    maker.roof_and_other_walls(source,front)
+    court_plans=courtyard_geometry.select(source,report,front,ORIGIN)
+    replaced_court={i for plan in court_plans for i in plan["source_faces"]}
+    maker.roof_and_other_walls(source,front,replaced_court)
+    court_receipts=courtyard_geometry.build(maker,court_plans,ORIGIN)
     maker.process_openings(window_schedule)
     for op in window_schedule:
         if op["kind"]=="window":maker.create_window(op)
@@ -614,7 +569,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     }
     (out/"dayz-native-source.json").write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     measures={
-        "stage":"GEOMETRY_FIRST_EXTERIOR_V1",
+        "stage":"GEOMETRY_FIRST_EXTERIOR_V2_WEATHERED_COURTYARDS",
         "status":"MLOD_SOURCE_READY_ENGINE_NOT_VALIDATED",
         "survey_citygml_id":ID,
         "survey_hash":SURVEY_HASH,
@@ -628,6 +583,9 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "area_conservation_error_m2":round((front_area+opening_area)-visible_area,5),
         "visual_mesh_groups":len(parts),"visual_triangles":sum(len(s["faces"]) for s in parts),
         "real_window_apertures":18,"shop_window_apertures":4,"door_apertures":1,
+        "courtyard_window_apertures_inferred":sum(c["inferred_windows"] for c in court_receipts),
+        "courtyard_facades":court_receipts,
+        "weathering_manifest":"materials/weathering.json",
         "opening_scheme":window_schedule,
         "native_visual_unique_vertices":sum(len(s["vertices"]) for s in parts),
         "inferred_metal_downpipes":maker.proofs["inferred_metal_downpipes"],

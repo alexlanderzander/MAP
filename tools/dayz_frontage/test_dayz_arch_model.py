@@ -68,6 +68,40 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertFalse(any(p.get("finishNormal") for p in facades))
         self.assertFalse(any(p.get("facadeNormal") for p in finishes))
 
+    def test_courtyard_windows_have_real_holes_and_exposure(self):
+        import numpy as np
+        from shapely.geometry import Point, Polygon
+        self.assertEqual(len(self.metrics["courtyard_facades"]),2)
+        self.assertEqual(self.metrics["courtyard_window_apertures_inferred"],24)
+        kinds={part["kind"] for part in self.source["visualSurfaces"]}
+        self.assertTrue({"courtyard_masonry","courtyard_reveal","courtyard_sash",
+                         "courtyard_glass","courtyard_sill"}<=kinds)
+        for wall in self.metrics["courtyard_facades"]:
+            self.assertAlmostEqual(wall["wall_area_m2"],
+                                   wall["masonry_area_m2"]+wall["opening_area_m2"],places=3)
+            a,b=np.asarray(wall["wall_outer_edge_local_m"]);axis=(b-a)/np.linalg.norm(b-a)
+            normal=np.asarray(wall["outward_local_xy"])
+            for u,lo,v,hi in wall["opening_boxes_local_uz"]:
+                xy=a+axis*(u+v)*.5-normal*.11
+                z=(lo+hi)*.5
+                for poly,limits in zip(self.source["collisionComponents"],self.source["collisionLimits"]):
+                    if limits[0]<z<limits[1]:
+                        self.assertFalse(Polygon(poly).buffer(-.001).covers(Point(xy)),
+                                         "Court aperture filled by an old wall collider")
+
+    def test_weathering_uses_independent_relief_and_gloss(self):
+        import numpy as np
+        from PIL import Image
+        data=json.loads((OUT/"materials/weathering.json").read_text())
+        self.assertEqual(data["version"],2)
+        self.assertEqual(data["brick_width_mm"],250)
+        self.assertGreater(data["materials"]["brick"]["albedo_stddev"],10)
+        self.assertEqual(data["materials"]["glass"]["relief_range_mm"],0)
+        self.assertGreater(data["materials"]["plaster"]["relief_range_mm"],0)
+        glass=np.asarray(Image.open(OUT/"materials/glass_nohq.png"))
+        self.assertTrue(np.all(glass[:,:,2]==255))
+        self.assertLess(self.metrics["wall_collision_components"],180)
+
     def test_native_source_has_separate_collision_and_roof(self):
         b=self.source
         self.assertEqual(len(b["collisionComponents"]),len(b["collisionLimits"]))

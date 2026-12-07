@@ -1,0 +1,165 @@
+"""Evidence-gated non-street facade reconstruction.
+
+Only complete, exposed, surveyed wall polygons are opened. Exact outer
+envelope/roof planes are retained. Architectural details are inferred and
+not promoted to observations. Other walls remain the source geometry.
+"""
+from collections import defaultdict
+import math
+
+import numpy as np
+from shapely import constrained_delaunay_triangles, union_all
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry.polygon import orient
+
+THICKNESS=.27
+MAX_WALLS=2
+
+
+def select(source,report,front,origin):
+    context=report.get("neighbor_ground_context",report["frontage_candidates"])
+    own=union_all([Polygon(np.array(row["ground_utm"])-origin[:2])
+                   for row in context if row["citygml_id"] in report["selected_lo_d2_ids"]])
+    other=union_all([Polygon(np.array(row["ground_utm"])-origin[:2])
+                     for row in context if row["citygml_id"] not in report["selected_lo_d2_ids"]])
+    if own.is_empty or not own.is_valid:
+        raise ValueError("Missing complete same-building ground context")
+    street=LineString(front-origin[:2])
+    groups=defaultdict(list)
+    for i,tri in enumerate(source.triangles):
+        if abs(source.face_normals[i,2])>=.08 or np.ptp(tri[:,2])<=1:
+            continue
+        xy=np.unique(np.round(tri[:,:2],4),axis=0)
+        if len(xy)!=2 or max(street.distance(Point(p)) for p in xy)<.018:
+            continue
+        groups[tuple(xy.ravel())].append(i)
+    choices=[]
+    own_guard=own.buffer(.003)
+    other_guard=other.buffer(.035)
+    for key,indices in groups.items():
+        a,b=np.asarray(key).reshape(2,2)
+        length=float(np.linalg.norm(b-a))
+        if length<5.5:continue
+        axis=(b-a)/length; n=np.array([-axis[1],axis[0]])
+        # Require a full surveyed exterior boundary, interior on one side,
+        # and a clear corridor beyond it. Don't add windows through party walls.
+        samples=[a+t*axis for t in np.linspace(.25,length-.25,21)]
+        directions=[]
+        for sign in (-1,1):
+            normal=sign*n
+            if (all(own_guard.covers(Point(p-.15*normal)) for p in samples)
+                    and all(not own_guard.covers(Point(p+d*normal))
+                            and not other_guard.covers(Point(p+d*normal))
+                            for p in samples for d in (.10,.30,.70))):
+                directions.append(sign)
+        if len(directions)!=1:continue
+        if directions[0]<0:
+            a,b=b,a;axis=-axis;n=-n
+        polys=[Polygon(np.c_[(source.triangles[i][:,:2]-a)@axis,source.triangles[i][:,2]])
+               for i in indices]
+        surface=union_all(polys,grid_size=.000001)
+        if surface.geom_type!="Polygon" or not surface.is_valid or surface.interiors:
+            continue
+        if abs(surface.area-sum(p.area for p in polys))>.003:
+            continue
+        # Limit openings to the complete rectangular portion of each wall.
+        guard=surface.buffer(.00002)
+        if not guard.covers(box(.001,.001,length-.001,20.02)):continue
+        bays=[length*.29,length*.71]
+        holes=[box(u-.50,z,u+.50,z+1.57) for u in bays
+               for z in (1.15,4.55,7.95,11.35,14.75,18.15)]
+        if not all(surface.buffer(-.15).covers(hole) for hole in holes):
+            continue
+        choices.append({"a":a,"b":b,"axis":axis,"normal":n,"length":length,
+                        "source_faces":indices,"polygon":surface,"holes":holes})
+    choices.sort(key=lambda c:(-c["length"],tuple(c["a"])))
+    return choices[:MAX_WALLS]
+
+
+def _polys(geometry):
+    return list(geometry.geoms) if hasattr(geometry,"geoms") else [geometry]
+
+
+def build(maker, plans, origin):
+    receipts=[]
+    for plan in plans:
+        a,axis,n,L=plan["a"],plan["axis"],plan["normal"],plan["length"]
+        wall=plan["polygon"]
+        holes=plan["holes"]
+        solid=wall.difference(union_all(holes))
+        P=lambda u,d,z: np.r_[a+u*axis+n*d,z]
+        triangles=_polys(constrained_delaunay_triangles(solid))
+        if abs(sum(t.area for t in triangles)-solid.area)>.001:
+            raise ValueError("Courtyard surface triangulation lost area")
+        # Replace the actual original faces, rather than put a second wall
+        # in front of them. Back face and aperture reveals give genuine depth.
+        for triangle in triangles:
+            xy=list(orient(triangle,sign=1).exterior.coords)[:3]
+            front=[P(u,0,z) for u,z in xy]
+            back=[P(u,-THICKNESS,z) for u,z in xy]
+            maker.tri(front[0],front[2],front[1],"courtyard_masonry","plaster")
+            maker.tri(*back,"courtyard_inner_wall","plaster")
+        for poly in _polys(solid):
+            poly=orient(poly,sign=1)
+            for loop in [poly.exterior,*poly.interiors]:
+                points=list(loop.coords)
+                for (u,z),(v,w) in zip(points[:-1],points[1:]):
+                    maker.quad([P(u,0,z),P(v,0,w),P(v,-THICKNESS,w),P(u,-THICKNESS,z)],
+                               "courtyard_reveal","plaster")
+        # Convex rectangular collision strips with actual opening gaps.
+        # The sloping top is conservatively under-filled at each strip;
+        # original roof collision slabs remain independent and unchanged.
+        cuts=sorted(set([0.,L]+[v for h in holes for v in (h.bounds[0],h.bounds[2])]))
+        guard=wall.buffer(.00003)
+        tops=[]
+        for u,v in zip(cuts[:-1],cuts[1:]):
+            if v-u<.008:continue
+            low,high=0.,wall.bounds[3]
+            for _ in range(25):
+                mid=(low+high)*.5
+                if guard.covers(box(u+.000001,.000001,v-.000001,mid)):
+                    low=mid
+                else:high=mid
+            top=low-.001
+            if top<20.0:raise ValueError("Courtyard collision strip lost its complete lower wall")
+            tops.append(top)
+            z=0.
+            spans=sorted((h.bounds[1],h.bounds[3]) for h in holes
+                         if h.bounds[0]<(u+v)*.5<h.bounds[2])
+            for lo,hi in spans+[(top,top)]:
+                if lo-z>.008:
+                    corners=[P(u,-THICKNESS,z),P(v,-THICKNESS,z),P(v,0,z),P(u,0,z)]
+                    maker.collision.append({"plan":[p[:2].tolist() for p in corners],
+                                            "limits":[float(z),float(lo)],"kind":"courtyard_masonry"})
+                z=hi
+        # Reuse the established wall-aligned geometry writer. Each opening
+        # receives recessed jambs, sash, separate glass and projected stone sill.
+        original=maker.facade
+        maker.facade=type(original)(np.stack([plan["a"],plan["b"]])+origin[:2])
+        try:
+            for h in holes:
+                u,v,w,z=h.bounds;c=(u+w)*.5
+                for l,r in ((u,u+.075),(w-.075,w)):
+                    maker.prism(l,r,-.25,.04,v,z,"courtyard_jamb","stone")
+                for lo,hi in ((v,v+.075),(z-.075,z)):
+                    maker.prism(u+.07,w-.07,-.24,.035,lo,hi,"courtyard_sash","wood")
+                for l,r in ((u+.075,u+.13),(c-.035,c+.035),(w-.13,w-.075)):
+                    maker.prism(l,r,-.22,.025,v+.075,z-.075,"courtyard_sash","wood")
+                for l,r in ((u+.13,c-.035),(c+.035,w-.13)):
+                    maker.prism(l,r,-.218,-.207,v+.075,z-.075,"courtyard_glass","glass")
+                maker.prism(u-.09,w+.09,-.09,.135,v-.12,v+.012,"courtyard_sill","stone")
+                maker.prism(u-.06,w+.06,-.035,.065,z+.015,z+.09,"courtyard_lintel","trim")
+            maker.prism(.20,L-.20,-.018,.06,.12,.46,"courtyard_base","stone")
+        finally:
+            maker.facade=original
+        receipts.append({
+            "source_faces":plan["source_faces"],"exposed_length_m":round(L,4),
+            "wall_outer_edge_local_m":[plan["a"].tolist(),plan["b"].tolist()],
+            "outward_local_xy":n.tolist(),"inferred_windows":len(holes),
+            "opening_boxes_local_uz":[list(h.bounds) for h in holes],
+            "wall_area_m2":round(wall.area,5),
+            "masonry_area_m2":round(solid.area,5),
+            "opening_area_m2":round(sum(h.area for h in holes),5),
+            "collision_top_underfill_upper_bound_m":round(wall.bounds[3]-min(tops),3),
+            "evidence":"surveyed wall and free ground corridor; all window placement and joinery inferred"})
+    return receipts

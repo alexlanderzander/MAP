@@ -1,0 +1,146 @@
+"""Original repeatable, metre-scaled surface materials for the DayZ frontage pilot.
+
+All weathering is an inferred game-art choice. Surface height is generated
+independently from discoloration. No reference photograph is used as a texture.
+"""
+from pathlib import Path
+import json
+
+import numpy as np
+from PIL import Image
+
+
+def noise(rng, size, nx, ny):
+    """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
+    lattice=rng.uniform(-1,1,(ny,nx))
+    x=np.arange(size)*nx/size
+    y=np.arange(size)*ny/size
+    ix=np.floor(x).astype(int); iy=np.floor(y).astype(int)
+    fx=x-ix; fy=y-iy
+    fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy)
+    a=lattice[iy[:,None]%ny,ix[None,:]%nx]
+    b=lattice[iy[:,None]%ny,(ix[None,:]+1)%nx]
+    c=lattice[(iy[:,None]+1)%ny,ix[None,:]%nx]
+    d=lattice[(iy[:,None]+1)%ny,(ix[None,:]+1)%nx]
+    return (a*(1-fx)+b*fx)*(1-fy[:,None])+(c*(1-fx)+d*fx)*fy[:,None]
+
+
+def relief_normal(height, metres=2.0):
+    pixel=metres/height.shape[0]
+    dx=(np.roll(height,-1,axis=1)-np.roll(height,1,axis=1))/(2*pixel)
+    dy=(np.roll(height,-1,axis=0)-np.roll(height,1,axis=0))/(2*pixel)
+    n=np.stack((-dx,dy,np.ones_like(height)),axis=-1)
+    n/=np.linalg.norm(n,axis=2,keepdims=True)
+    return np.uint8(np.clip(np.rint((n+1)*127.5),0,255))
+
+
+def rgb8(a):
+    return np.uint8(np.clip(np.rint(a),0,255))
+
+
+def generate(out, materials, size=512):
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    yy,xx=np.mgrid[0:size,0:size]
+    u=(xx+.5)/size; v=(yy+.5)/size
+    metrics={}
+    for index,(key,spec) in enumerate(materials.items()):
+        rng=np.random.default_rng(20261207+index*1009)
+        broad=noise(rng,size,4,4)
+        medium=noise(rng,size,16,16)
+        fine=noise(rng,size,110,110)
+        # Directional mineral deposits and running rain; broad stains remain
+        # independent of micro-relief (a darker brick isn't necessarily deeper).
+        runoff=np.clip(noise(rng,size,27,3)-.15,0,1)
+        damp=np.clip(.72*broad+.28*noise(rng,size,9,6)-.12,0,1)
+        base=np.asarray(spec["rgb"],dtype=float)
+        color=base[None,None,:]+(broad*7+medium*3+fine*2)[...,None]
+        height=.00018*fine+.00032*medium
+        rough=spec["roughness"]+.025*medium+.018*fine
+        if key=="brick":
+            # 2 m UV repeat: eight 250 mm bricks, 28 courses of 71.4 mm.
+            # Even row count makes the running bond continuous in both axes.
+            rows=np.floor(v*28).astype(int)
+            bu=u*8+(rows%2)*.5
+            columns=np.floor(bu).astype(int)%8
+            xphase=bu%1; yphase=(v*28)%1
+            dist=np.minimum(np.minimum(xphase,1-xphase)*.25,
+                            np.minimum(yphase,1-yphase)*(2/28))
+            # ~10 mm joints. Rounded/eroded brick edges instead of pixel lines.
+            mortar=np.clip((dist-.004)/.004,0,1)
+            mortar=mortar*mortar*(3-2*mortar)
+            brickvar=rng.uniform(-17,11,(28,8))[rows,columns]
+            tone=rng.uniform(-1,1,(28,8))[rows,columns]
+            brick=base+(brickvar+5*medium+3*fine)[...,None]+tone[...,None]*np.array([6,3,-2])
+            joint=np.array([151,149,137])+6*medium[...,None]+3*fine[...,None]
+            color=joint*(1-mortar[...,None])+brick*mortar[...,None]
+            color-=runoff[...,None]*np.array([20,19,16])
+            color-=damp[...,None]*np.array([24,20,16])
+            height=-.0038*(1-mortar)+mortar*(.00045*medium+.00034*fine)
+            rough=.83+.10*(1-mortar)+.045*damp+.025*fine
+        elif key=="plaster":
+            # Pitted render with discolored damp patches; small spalled areas.
+            chips=np.clip(noise(rng,size,31,29)+medium*.40-.61,0,1)
+            color-=runoff[...,None]*np.array([25,24,20])+damp[...,None]*np.array([30,26,21])
+            color=color*(1-chips[...,None]*.7)+np.array([148,143,128])*chips[...,None]*.7
+            height=.001*medium+.00032*fine-.0025*chips
+            rough=.88+.07*damp+.04*fine
+        elif key in ("stone","trim"):
+            vein=noise(rng,size,9,17)+.25*noise(rng,size,23,11)
+            color+=(vein*6)[...,None]
+            color-=runoff[...,None]*np.array([26,23,18])+damp[...,None]*np.array([17,16,14])
+            height=.00075*medium+.00033*fine
+            rough=.80+.09*damp+.03*medium
+        elif key=="wood":
+            grain=noise(rng,size,82,5)*.8+noise(rng,size,23,3)*.2
+            worn=np.clip(noise(rng,size,16,4)+broad*.35-.36,0,1)
+            color=base+(grain*14+medium*4)[...,None]
+            color=color*(1-worn[...,None]*.38)+np.array([125,110,92])*worn[...,None]*.38
+            height=.00035*grain+.00013*fine
+            rough=.53+.24*worn+.04*medium
+        elif key=="roof":
+            # Staggered slate-like roofing seams and lichen; no photographic sky.
+            rows=np.floor(v*9).astype(int)
+            p=(u*10+(rows%2)*.5)%1
+            seam=np.minimum(np.minimum(p,1-p)*.2,np.minimum(v*9%1,1-v*9%1)*(2/9))
+            joint=np.clip(seam/.006,0,1)
+            patch=np.clip(noise(rng,size,22,17)+broad*.4-.5,0,1)
+            color=base+(broad*9+medium*7+fine*2)[...,None]
+            color-=((1-joint)*23)[...,None]
+            color=color*(1-patch[...,None]*.5)+np.array([122,129,103])*patch[...,None]*.5
+            height=-.0028*(1-joint)+.00045*medium
+            rough=.78+.10*patch+.04*medium
+        elif key=="metal":
+            oxide=np.clip(noise(rng,size,12,7)+.4*broad-.32,0,1)
+            color=base+(broad*7+medium*4+fine*2)[...,None]
+            color=color*(1-oxide[...,None]*.52)+np.array([119,89,61])*oxide[...,None]*.52
+            height=.00014*fine+.00031*oxide
+            rough=.34+.37*oxide+.03*medium
+        elif key=="glass":
+            # A flat normal; clouded glass and streaks are optical, not bumps.
+            dirt=np.clip(runoff*.65+damp*.45,0,1)
+            color=base+(2*broad+medium)[...,None]-dirt[...,None]*np.array([13,15,12])
+            height=np.zeros((size,size),dtype=float)
+            rough=.12+.27*dirt+.01*fine
+        else:
+            color-=damp[...,None]*np.array([18,16,12])
+            height=.0005*medium+.00025*fine
+            rough=.84+.08*damp+.03*medium
+        rough=np.clip(rough,.06,.98)
+        rgb=rgb8(color)
+        normal=relief_normal(height)
+        orm=np.empty((size,size,3),dtype=np.uint8)
+        orm[:,:,0]=255;orm[:,:,1]=rgb8(rough*255);orm[:,:,2]=round(spec["metallic"]*255)
+        Image.fromarray(rgb).save(out/(key+"_co.png"))
+        Image.fromarray(normal).save(out/(key+"_nohq.png"))
+        Image.fromarray(orm[:,:,1]).save(out/(key+"_roughness.png"))
+        Image.fromarray(orm).save(out/(key+"_metallic_roughness.png"))
+        metrics[key]={"albedo_stddev":round(float(rgb.astype(float).std(axis=(0,1)).mean()),3),
+                      "roughness_range":[int(orm[:,:,1].min()),int(orm[:,:,1].max())],
+                      "relief_range_mm":round(float(np.ptp(height))*1000,3),
+                      "normal_sha_is_separate_from_color":True}
+    (out/"weathering.json").write_text(json.dumps({
+        "version":2,"texture_resolution":size,"uv_repeat_m":2.0,
+        "brick_width_mm":250,"brick_course_height_mm":round(2000/28,2),
+        "weathering":"inferred, original procedural material art; not an observed building condition",
+        "materials":metrics},indent=2)+"\n")
+    return sorted(p.name for p in out.glob("*.png"))
