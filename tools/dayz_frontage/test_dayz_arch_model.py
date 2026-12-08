@@ -147,6 +147,30 @@ class Actual3DModelTests(unittest.TestCase):
         kinds={part["kind"] for part in self.source["visualSurfaces"]}
         self.assertTrue({"stair_tread","stair_mid_landing","stair_guard_wall","upper_room_ceiling"}<=kinds)
 
+    def test_runtime_stairway_samples_cover_both_flights_and_upper_floor(self):
+        import copy
+        import importlib.util
+        spec=importlib.util.spec_from_file_location("mapped_accept",ROOT/"tools/dayz_pipeline/runtime/accept.py")
+        accept=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(accept)
+        road=self.source["roadway"]
+        triangles=[[road["vertices"][i] for i in face] for face in road["faces"]]
+        samples=accept.upper_roadway_samples(self.source,triangles)
+        self.assertGreater(len(samples),30)
+        self.assertAlmostEqual(samples[0][2],.04)
+        self.assertAlmostEqual(samples[-1][2],3.84)
+        self.assertTrue(all(accept.supported_roadway(p,triangles) for p in samples))
+        broken=copy.deepcopy(self.source)
+        broken["interior"]["upperFloors"][0]["route_local_xyz"][2][2]+=.5
+        with self.assertRaises(ValueError):
+            accept.upper_roadway_samples(broken,triangles)
+        with self.assertRaises(ValueError):
+            accept.upper_roadway_samples(self.source,[t for t in triangles if max(p[2] for p in t)<1])
+        # A slope is not a flat floor: the same XY at the wrong height fails.
+        ramp=[[[0,0,0],[2,0,1],[0,2,0]]]
+        self.assertTrue(accept.supported_roadway([1,.5,.5],ramp))
+        self.assertFalse(accept.supported_roadway([1,.5,0],ramp))
+
     def test_exact_courtyard_upper_collision(self):
         self.assertGreater(len(self.source["wallCollisionSlabs"]),0)
         self.assertEqual(len(self.source["wallCollisionSlabs"]),self.metrics["exact_upper_wall_collision_triangles"])

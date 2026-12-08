@@ -89,11 +89,19 @@ jobs:
           set -o pipefail
           "$native/berlin-building-pbo" "$asset/door/addon" "$asset/source-pbo/berlin_building.pbo" "Land_berlin_debe01yyk00006af_exterior" MLOD | tee "$asset/source-pbo/report.json"
           python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["pbo_checksum_validated"]; assert p["lod_count"]>=7; assert len(p["normal_maps"])==9, p["normal_maps"]; assert len(p["materials"])==9, p["materials"]; assert len(p["specular_maps"])==9, p["specular_maps"]; print("Native DayZ material audit:",len(p["materials"]),"RVMATs,",len(p["normal_maps"]),"NOHQ maps,",len(p["specular_maps"]),"SMDI maps,",p["lod_count"],"LODs")' "$asset/source-pbo/report.json"
+      - name: Record authorized bundle availability without exposing credentials
+        env:
+          DAYZ_TOOLS_BUNDLE_URL: ${{ secrets.DAYZ_TOOLS_BUNDLE_URL }}
+          DAYZ_TOOLS_BUNDLE_SHA256: ${{ secrets.DAYZ_TOOLS_BUNDLE_SHA256 }}
+          DAYZ_ENGINE_BUNDLE_URL: ${{ secrets.DAYZ_ENGINE_BUNDLE_URL }}
+          DAYZ_ENGINE_BUNDLE_SHA256: ${{ secrets.DAYZ_ENGINE_BUNDLE_SHA256 }}
+        run: |
+          python -c 'import json,os; from pathlib import Path; names=("DAYZ_TOOLS_BUNDLE_URL","DAYZ_TOOLS_BUNDLE_SHA256","DAYZ_ENGINE_BUNDLE_URL","DAYZ_ENGINE_BUNDLE_SHA256"); result={name:bool(os.environ.get(name)) for name in names}; print(json.dumps(result)); (Path(os.environ["RUNNER_TEMP"])/"real-model"/"bundle-availability.json").write_text(json.dumps(result,indent=2)+"\n")'
       - name: Prepare and cross-check DayZServer door, collision and Roadway mission
         run: |
           asset="$RUNNER_TEMP/real-model"
           python tools/dayz_pipeline/runtime/accept.py --asset-dir "$asset" --out "$asset/mission-proof" --prepare-only --unavailable-reason "Native ODOL/engine test is a separate Windows job"
-          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["status"] == "not_run"; assert len(p["checks"]) >= 5; print("Mission checks prepared:",p["checks"])' "$asset/mission-proof/engine-result.json"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["status"] == "not_run"; assert "UPPER_ROADWAY_SUPPORTED" in p["checks"]; assert p["upper_roadway_sample_count"] > 30; print("Mission checks prepared:",p["checks"],"upper Roadway samples:",p["upper_roadway_sample_count"])' "$asset/mission-proof/engine-result.json"
       - name: Enforce reference source quality and write blocked 2 km rollout plan
         run: python tools/dayz_frontage/reference_quality.py --asset-dir "$RUNNER_TEMP/real-model" --area DataSources/berlin_dayz_area.json
       - name: Upload source model and audit even if native export is blocked

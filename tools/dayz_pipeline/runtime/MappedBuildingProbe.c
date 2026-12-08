@@ -19,16 +19,16 @@ bool BerlinProbeDoorway(bool blocked)
     return hit && hits.Find(g_BerlinProbeHouse) >= 0 && vector.Distance(position, PROBE_DOOR) < 0.18;
 }
 
-bool BerlinProbeFloor()
+bool BerlinProbeRoadwayAt(vector point)
 {
     SurfaceDetectionParameters query = new SurfaceDetectionParameters();
     SurfaceDetectionResult result = new SurfaceDetectionResult();
     query.type = SurfaceDetectionType.Roadway;
     query.rsd = RoadSurfaceDetection.UNDER;
-    query.position = PROBE_FLOOR + "0 0.5 0";
+    query.position = point + "0 0.5 0";
     if (!g_Game.GetSurface(query, result))
         return false;
-    return result.object == g_BerlinProbeHouse && Math.AbsFloat(result.height - PROBE_FLOOR[1]) <= 0.08;
+    return result.object == g_BerlinProbeHouse && Math.AbsFloat(result.height - point[1]) <= 0.08;
 }
 
 void BerlinProbeReclosed()
@@ -62,12 +62,21 @@ void BerlinProbeClosed()
         return;
     }
     BerlinProbeLog("CLOSED_BLOCKED");
-    if (!BerlinProbeFloor())
+    if (!BerlinProbeRoadwayAt(PROBE_FLOOR))
     {
         BerlinProbeLog("FAIL_ROADWAY");
         return;
     }
     BerlinProbeLog("ROADWAY_SUPPORTED");
+    if (PROBE_HAS_UPPER)
+    {
+        if (!BerlinProbeUpperRoadways())
+        {
+            BerlinProbeLog("FAIL_UPPER_ROADWAY");
+            return;
+        }
+        BerlinProbeLog("UPPER_ROADWAY_SUPPORTED");
+    }
     g_BerlinProbeHouse.OpenDoor(0);
     g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(BerlinProbeOpen, 3000, false);
 }

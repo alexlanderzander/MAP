@@ -28,6 +28,58 @@ def vector(point):
     return '"' + " ".join(f"{n:.6f}" for n in point) + '"'
 
 
+def supported_roadway(point, triangles, tolerance=.001):
+    """Check a point on a source Roadway triangle using XY barycentric weights."""
+    vector(point)
+    x, y, z = point
+    for a, b, c in triangles:
+        ux, uy = b[0]-a[0], b[1]-a[1]
+        vx, vy = c[0]-a[0], c[1]-a[1]
+        det = ux*vy-uy*vx
+        if abs(det) < 1e-10:
+            continue
+        w1 = ((x-a[0])*vy-(y-a[1])*vx)/det
+        w2 = (ux*(y-a[1])-uy*(x-a[0]))/det
+        if min(1-w1-w2,w1,w2) < -1e-7:
+            continue
+        if abs(a[2]+w1*(b[2]-a[2])+w2*(c[2]-a[2])-z) <= tolerance:
+            return True
+    return False
+
+
+def upper_roadway_samples(model, triangles):
+    """Sample the source-checked staircase route at no more than 0.5 m intervals.
+
+    This proves source support at probe positions, not actual player traversal.
+    Older generic houses without a detailed route keep the ground-only probe.
+    """
+    upper = model["interior"].get("upperFloors", [])
+    routes = [floor for floor in upper if "route_local_xyz" in floor]
+    if model["cityGmlId"] == "DEBE01YYK00006AF" and len(routes) != 1:
+        raise ValueError("Reference house requires its staircase acceptance route")
+    samples = []
+    for floor in routes:
+        route = floor["route_local_xyz"]
+        if len(route) < 2:
+            raise ValueError("Incomplete upper Roadway route")
+        for point in route:
+            vector(point)
+        if abs(route[-1][2]-floor["floor_top_m"]) > .001 or route[-1][2]-route[0][2] < 2:
+            raise ValueError("Staircase route does not connect lower and upper levels")
+        for a,b in zip(route,route[1:]):
+            distance = math.dist(a,b)
+            if distance < 1e-6 or distance > 30:
+                raise ValueError("Invalid staircase route segment")
+            intervals = math.ceil(distance/.5)
+            for i in range(intervals):
+                sample = [p+(q-p)*i/intervals for p,q in zip(a,b)]
+                samples.append(sample)
+        samples.append(route[-1])
+    if len(samples) > 256 or any(not supported_roadway(p,triangles) for p in samples):
+        raise ValueError("Upper route has unsupported source Roadway samples")
+    return samples
+
+
 def mission(asset, prefix):
     plan = json.loads((asset / "door-plan.json").read_bytes())
     model, = json.loads((asset / "geometry.json").read_bytes())["buildings"]
@@ -53,16 +105,23 @@ def mission(asset, prefix):
     if "walkableProbeXYZ" in model["interior"]:
         centre = model["interior"]["walkableProbeXYZ"]
         vector(centre)
-        if not any(all(abs(p[2]-centre[2])<.001 for p in t) and
-                   abs(sum(area([centre,t[i],t[(i+1)%3]]) for i in range(3))-area(t))<.0001
-                   for t in triangles):
+        if not supported_roadway(centre, triangles):
             raise ValueError("Interior walkable probe does not lie on a source Roadway triangle")
     points = {"POS": obj["pos"], "DOOR": door, "FLOOR": [x+centre[0], y+centre[2], z+centre[1]],
               "OUTSIDE": [door[0]-nx*.44, door[1], door[2]-nz*.44],
               "INSIDE": [door[0]+nx*.44, door[1], door[2]+nz*.44]}
-    controls = [f'const string PROBE_CLASS = "{obj["name"]}";', f'const string PROBE_PREFIX = "{prefix}";']
+    upper_points = upper_roadway_samples(model, triangles)
+    for i, p in enumerate(upper_points):
+        points[f"UPPER_{i:03d}"] = [x+p[0], y+p[2], z+p[1]]
+    controls = [f'const string PROBE_CLASS = "{obj["name"]}";', f'const string PROBE_PREFIX = "{prefix}";',
+                "const bool PROBE_HAS_UPPER = " + ("true;" if upper_points else "false;")]
     controls += [f"const vector PROBE_{key} = {vector(point)};" for key, point in points.items()]
-    return "\n".join(controls) + "\n\n" + (HERE / "MappedBuildingProbe.c").read_text(), obj, points
+    upper_checks = ["bool BerlinProbeUpperRoadways()", "{"]
+    for i in range(len(upper_points)):
+        upper_checks.append(f"    if (!BerlinProbeRoadwayAt(PROBE_UPPER_{i:03d})) return false;")
+    upper_checks += ["    return true;", "}"]
+    return ("\n".join(controls) + "\n\n" + (HERE / "MappedBuildingProbe.c").read_text()
+            + "\n" + "\n".join(upper_checks) + "\n"), obj, points
 
 
 def observed(profiles, prefix):
@@ -85,7 +144,12 @@ def run(args):
     script, obj, points = mission(args.asset_dir, prefix)
     artifact = out / "init.c"
     artifact.write_text(script, encoding="utf-8")
-    report = dict(status="prepared", checks=STEPS[:-1], classname=obj["name"], points=points,
+    steps = list(STEPS)
+    upper_count = sum(key.startswith("UPPER_") for key in points)
+    if upper_count:
+        steps.insert(steps.index("ROADWAY_SUPPORTED")+1,"UPPER_ROADWAY_SUPPORTED")
+    report = dict(status="prepared", checks=steps[:-1], classname=obj["name"], points=points,
+                  upper_roadway_sample_count=upper_count,
                   mission_sha256=sha(artifact), object_spawner_sha256=sha(args.asset_dir / "berlin-building-spawner.json"))
     status = out / "engine-result.json"
     def save():
@@ -123,10 +187,10 @@ def run(args):
                 while time.monotonic() < deadline:
                     events = observed(profiles, prefix)
                     report["observed"] = events
-                    if events == STEPS:
+                    if events == steps:
                         report["status"] = "passed"
                         break
-                    if events != STEPS[:len(events)]:
+                    if events != steps[:len(events)]:
                         raise RuntimeError("DayZ reported a failed or out-of-order observation: " + str(events))
                     if proc.poll() is not None:
                         raise RuntimeError(f"DayZ server exited with code {proc.returncode} before completing the probe")
