@@ -4,6 +4,10 @@ on:
     branches: [experiment/dayz-mapped-building-cpu]
     paths:
       - 'tools/dayz_frontage/**'
+      - 'tools/dayz_pipeline/**'
+      - 'tools/dayz_terrain/dayz_assets/native_export/**'
+      - 'tools/dayz_terrain/native_doors/**'
+      - 'DataSources/berlin_dayz_area.json'
       - '.github/workflows/front-house-test.yml'
   workflow_dispatch:
 permissions:
@@ -66,7 +70,7 @@ jobs:
       - name: Compile and test the existing Rust DayZ MLOD exporter
         run: |
           manifest=tools/dayz_terrain/dayz_assets/native_export/Cargo.toml
-          cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod
+          cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door
           cargo build --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door --bin berlin-building-pbo
       - name: Export Resolution, Roadway, Geometry, View and Fire LODs to editable P3D
         run: |
@@ -137,14 +141,29 @@ jobs:
           $manifest = 'tools/dayz_terrain/dayz_assets/native_export/Cargo.toml'
           $release = Join-Path $env:RUNNER_TEMP 'release/@BerlinBuilding/addons'
           New-Item -ItemType Directory -Path $release -Force | Out-Null
-          cargo run --quiet --locked --manifest-path $manifest --bin berlin-building-pbo -- "$env:RUNNER_TEMP/native/addon" (Join-Path $release 'berlin_building.pbo') 'Land_berlin_debe01yyk00006af_exterior' ODOL
+          $report = & cargo run --quiet --locked --manifest-path $manifest --bin berlin-building-pbo -- "$env:RUNNER_TEMP/native/addon" (Join-Path $release 'berlin_building.pbo') 'Land_berlin_debe01yyk00006af_exterior' ODOL
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $reportPath = Join-Path $env:RUNNER_TEMP 'native/odol-pbo-report.json'
+          $report | Set-Content -LiteralPath $reportPath -Encoding utf8
+          $compiled = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
+          $source = Get-Content "$env:RUNNER_TEMP/real-model/source-pbo/report.json" -Raw | ConvertFrom-Json
+          if ($compiled.format -ne 'ODOL' -or -not $compiled.pbo_checksum_validated -or $compiled.lod_count -ne $source.lod_count -or $compiled.class -ne $source.class) {
+              throw 'Compiled PBO does not preserve the validated source format, class or LOD count'
+          }
+          foreach ($key in @('materials', 'normal_maps', 'specular_maps', 'texture_entries')) {
+              if (Compare-Object -ReferenceObject @($source.$key | Sort-Object -Unique) -DifferenceObject @($compiled.$key | Sort-Object -Unique)) {
+                  throw "Compiled PBO dependency mismatch: $key"
+              }
+          }
+          Write-Host "ODOL dependency parity: $($compiled.lod_count) LODs, $($compiled.materials.Count) materials, $($compiled.texture_entries.Count) textures"
           Copy-Item "$env:RUNNER_TEMP/real-model/berlin-building-spawner.json" (Join-Path $env:RUNNER_TEMP 'release/berlin-building-spawner.json')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: front-house-native-compiler-report
-          path: ${{ runner.temp }}/native/native-build.json
+          path: |
+            ${{ runner.temp }}/native/native-build.json
+            ${{ runner.temp }}/native/odol-pbo-report.json
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
