@@ -20,7 +20,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 import trimesh
+from shapely import constrained_delaunay_triangles
 from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry.polygon import orient
 import weathered_materials
 import courtyard_geometry
 import interior_ground
@@ -119,14 +121,15 @@ class MeshMaker:
 
     def tri(self,p0,p1,p2,kind,mat):
         a=np.asarray(p0,float);b=np.asarray(p1,float);c=np.asarray(p2,float)
-        if np.linalg.norm(np.cross(b-a,c-a))<1e-7:return
+        n=np.cross(b-a,c-a)
+        magnitude=np.linalg.norm(n)
+        if magnitude<1e-7:return
+        nx,ny,nz=n/magnitude
         group=self.groups[(kind,mat)]; start=len(group["vertices"])
         for p in (a,b,c):
             group["vertices"].append(p.tolist())
             # Match the native Rust writer's physical 2-metre UV repeat.
             # GLTF uses upward V here, the native writer negates V.
-            n=np.cross(b-a,c-a)
-            nx,ny,nz=n/np.linalg.norm(n)
             e,no,z=p
             if mat=="brick" and kind=="masonry":
                 h=math.hypot(nx,ny)
@@ -181,17 +184,27 @@ class MeshMaker:
                                        "limits":[float(z0),float(z1)],"kind":kind})
 
     def profile(self,u0,u1,zd,kind,mat):
-        """Extrude a (outward depth, height) material profile along surveyed wall."""
+        """Extrude a simple (outward depth, height) profile along surveyed wall."""
+        polygon=Polygon(zd)
+        if not polygon.is_valid or polygon.area<=1e-8:
+            raise ValueError("Invalid cornice cross section")
+        polygon=orient(polygon,sign=1)
+        zd=list(polygon.exterior.coords)[:-1]
+        # Concave moldings cannot be capped with a fan from one corner:
+        # that creates overlapping triangles outside the actual profile.
+        caps=[list(orient(t,sign=1).exterior.coords)[:3]
+              for t in constrained_delaunay_triangles(polygon).geoms]
+        if len(caps)!=len(zd)-2:
+            raise ValueError("Unexpected cornice cap triangulation")
         for j,a,b in self.facade.spans(u0,u1):
             P=lambda u,v: self.facade.point(u,v[0],v[1],j)
             left=[P(a,v) for v in zd];right=[P(b,v) for v in zd]
             for i in range(len(zd)):
                 k=(i+1)%len(zd)
                 self.quad([left[i],left[k],right[k],right[i]],kind,mat)
-            # Caps as triangle fans, do not assume convex profile beyond simple shape.
-            for i in range(1,len(zd)-1):
-                self.tri(left[0],left[i+1],left[i],kind,mat)
-                self.tri(right[0],right[i],right[i+1],kind,mat)
+            for triangle in caps:
+                self.tri(*(P(a,v) for v in triangle[::-1]),kind,mat)
+                self.tri(*(P(b,v) for v in triangle),kind,mat)
 
     def roof_and_other_walls(self,source:trimesh.Trimesh,front,replace_courtyard=()):
         street=LineString(front)

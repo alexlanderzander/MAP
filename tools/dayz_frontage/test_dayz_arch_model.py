@@ -82,6 +82,45 @@ class PedimentMeshTests(unittest.TestCase):
                 self.assertTrue(np.all(recessed[:,1]<-.999))
 
 
+class CorniceMeshTests(unittest.TestCase):
+    def test_concave_cornices_have_exact_caps_and_outward_winding(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+        from shapely import union_all
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        for projection in (.14,.18,.25,.31,.42):
+            profile=[(-.07,-.18),(.01,-.18),(.01,-.10),(projection,-.05),
+                     (projection,.09),(.03,.17),(-.07,.17)]
+            expected=Polygon(profile)
+            for coords in (profile,profile[::-1]):
+                with self.subTest(projection=projection, reversed=coords!=profile):
+                    maker=arch.MeshMaker(facade,None)
+                    maker.profile(0.,4.,coords,"cornice_test","stone")
+                    raw=maker.groups[("cornice_test","stone")]
+                    mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+                    self.assertTrue(mesh.is_volume)
+                    self.assertEqual(len(mesh.faces),24)
+                    self.assertAlmostEqual(mesh.volume,4.*expected.area,places=7)
+                    for x,sign in ((0.,-1),(4.,1)):
+                        caps=mesh.triangles[np.isclose(mesh.triangles_center[:,0],x)]
+                        self.assertEqual(len(caps),5)
+                        polygons=[Polygon(t[:,1:]) for t in caps]
+                        self.assertAlmostEqual(sum(p.area for p in polygons),expected.area,places=9)
+                        self.assertLess(union_all(polygons).symmetric_difference(expected).area,1e-9)
+                        normals=mesh.face_normals[np.isclose(mesh.triangles_center[:,0],x)]
+                        self.assertTrue(np.all(normals[:,0]*sign>.999))
+
+    def test_invalid_profile_is_rejected(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        maker=arch.MeshMaker(facade,None)
+        with self.assertRaises(ValueError):
+            maker.profile(0,4,[(0,0),(1,1),(1,0),(0,1)],"cornice_test","stone")
+        self.assertFalse(maker.groups)
+
+
 class Actual3DModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
