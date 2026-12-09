@@ -214,10 +214,18 @@ def audit_super_rvmat(rvmat: str, virtual: str):
         "#(argb,8,8,3)color(0,0,0,0,MC)", "#(argb,8,8,3)color(1,1,1,1,AS)",
         virtual+"_smdi.paa", "#(ai,64,64,1)fresnel(0.9,0.13)",
         "#(argb,8,8,3)color(0,0,0,1,CO)")
+    compact = re.sub(r"\s+", "", rvmat)
     for number, texture, uv in stages:
         i = int(number)
         if texture != expected[i-1] or uv != ("none" if i == 6 else "tex"):
             raise ValueError(f"Super Stage{i}: unexpected texture or UV source")
+        # Inspect the complete generated stage, including the nested transform.
+        # A missing, duplicated or shifted transform can pass a header-only audit.
+        matrix = ("classuvTransform{aside[]={1,0,0};up[]={0,1,0};"
+                  "dir[]={0,0,0};pos[]={0,0,0};};") if uv == "tex" else ""
+        canonical = f'classStage{i}{{texture="{texture}";uvSource="{uv}";{matrix}}};'
+        if compact.count(canonical) != 1:
+            raise ValueError(f"Super Stage{i}: invalid generated UV transform or stage body")
 
 
 def test_super_rvmat_audit():
@@ -231,7 +239,9 @@ def test_super_rvmat_audit():
     valid = 'PixelShaderID="Super"; VertexShaderID="Super";\n'
     for i, texture in enumerate(textures, 1):
         uv = "none" if i == 6 else "tex"
-        valid += f'class Stage{i} {{ texture="{texture}"; uvSource="{uv}"; }};\n'
+        matrix = ("class uvTransform { aside[]={1,0,0}; up[]={0,1,0}; "
+                  "dir[]={0,0,0}; pos[]={0,0,0}; };") if uv == "tex" else ""
+        valid += f'class Stage{i} {{ texture="{texture}"; uvSource="{uv}"; {matrix} }};\n'
     audit_super_rvmat(valid, virtual)
     for damaged in (
         valid.replace("Stage7", "Stage8"),
@@ -241,6 +251,12 @@ def test_super_rvmat_audit():
         valid.replace(textures[3], textures[2]),
         valid.replace(textures[0], "other/nohq.paa"),
         valid+'class Stage8 {};',
+        valid.replace("aside[]={1,0,0}", "aside[]={2,0,0}", 1),
+        valid.replace("pos[]={0,0,0}", "pos[]={0.1,0,0}", 1),
+        valid.replace("class uvTransform { aside[]={1,0,0}; up[]={0,1,0}; "
+                      "dir[]={0,0,0}; pos[]={0,0,0}; };", "", 1),
+        valid.replace('uvSource="none";', 'uvSource="none"; class uvTransform {};'),
+        valid.replace('uvSource="tex";', 'uvSource="tex"; uvSource="none";', 1),
     ):
         try:
             audit_super_rvmat(damaged, virtual)
