@@ -160,7 +160,7 @@ class MeshMaker:
         self.tri(points[0],points[1],points[2],kind,mat)
         self.tri(points[0],points[2],points[3],kind,mat)
 
-    def prism(self,u0,u1,d0,d1,z0,z1,kind,mat,collision=False,face_sink=None):
+    def prism(self,u0,u1,d0,d1,z0,z1,kind,mat,collision=False,face_sink=None,edge_sink=None):
         if u1-u0<.008 or z1-z0<.008 or d1-d0<.003:return
         for j,a,b in self.facade.spans(u0,u1):
             if kind=="masonry":
@@ -179,7 +179,18 @@ class MeshMaker:
                 face_kind = "masonry_return" if kind=="masonry" and mat=="brick" and not use_brick else kind
                 face_mat = "plaster" if face_kind=="masonry_return" else mat
                 quad=[pts[i] for i in k]
-                if face_sink is None:
+                if edge_sink is not None and index in (0,1,4,5):
+                    # Axis-aligned cross-section edges in the exact local
+                    # survey segment. No rounded world-plane matching.
+                    if index in (0,1):
+                        plane=(j,"z",z0 if index==0 else z1,d0,d1)
+                        interval=(a,b)
+                    else:
+                        plane=(j,"u",a if index==4 else b,d0,d1)
+                        interval=(z0,z1)
+                    sign=-1 if index in (0,4) else 1
+                    edge_sink.append((plane,sign,*interval,face_kind,face_mat))
+                elif face_sink is None:
                     self.quad(quad,face_kind,face_mat)
                 else:
                     face_sink.append((quad,face_kind,face_mat))
@@ -285,6 +296,59 @@ class MeshMaker:
                 self.quad(quad,kind,mat)
         self.proofs["internal_masonry_triangles_removed"]+=2*len(omitted)
 
+    def emit_exposed_masonry_edges(self, edges, faces):
+        """Trim hidden parts of wall-box edge quads in their survey segment.
+
+        Front/back faces and collision boxes are unchanged. Where edge
+        subtraction would increase the quad count, retain the previous exact
+        seam policy. Do not compare across survey segments or wall depths.
+        """
+        planes=defaultdict(list)
+        for plane,sign,lo,hi,kind,mat in edges:
+            planes[plane].append((sign,lo,hi,kind,mat))
+        for (j,axis,fixed,d0,d1), records in planes.items():
+            same_interval=defaultdict(list)
+            for i,(sign,lo,hi,kind,mat) in enumerate(records):
+                same_interval[(lo,hi)].append(i)
+            exact=set()
+            for ids in same_interval.values():
+                if len(ids)==2 and records[ids[0]][0]!=records[ids[1]][0]:
+                    exact.update(ids)
+            baseline=[r for i,r in enumerate(records) if i not in exact]
+            sides={sign:sorted((lo,hi) for s,lo,hi,_,_ in records if s==sign)
+                   for sign in (-1,1)}
+            # Same-facing overlap is ambiguous; retain the exact seam policy.
+            valid=all(all(b<=c for (_,b),(c,_) in zip(row,row[1:]))
+                      for row in sides.values())
+            candidate=[]
+            if valid:
+                for sign,lo,hi,kind,mat in records:
+                    cursor=lo
+                    for a,b in sides[-sign]:
+                        if b<=cursor:
+                            continue
+                        if a>=hi:
+                            break
+                        if a>cursor:
+                            candidate.append((sign,cursor,min(a,hi),kind,mat))
+                        cursor=max(cursor,b)
+                        if cursor>=hi:
+                            break
+                    if cursor<hi:
+                        candidate.append((sign,cursor,hi,kind,mat))
+            chosen=candidate if valid and len(candidate)<=len(baseline) else baseline
+            self.proofs["internal_masonry_triangles_removed"]+=2*(len(records)-len(chosen))
+            self.proofs["partial_masonry_triangles_removed"]+=2*(len(baseline)-len(chosen))
+            P=lambda u,d,z: self.facade.point(u,d,z,j)
+            for sign,lo,hi,kind,mat in chosen:
+                if axis=="z":
+                    quad=[P(lo,d0,fixed),P(hi,d0,fixed),P(hi,d1,fixed),P(lo,d1,fixed)]
+                else:
+                    quad=[P(fixed,d0,lo),P(fixed,d1,lo),P(fixed,d1,hi),P(fixed,d0,hi)]
+                if sign<0:
+                    quad=quad[::-1]
+                faces.append((quad,kind,mat))
+
     def process_openings(self,openings):
         # Partition every surveyed wall segment into actually solid masonry and
         # physically empty apertures. Merge grid cells into convex wall boxes
@@ -298,6 +362,7 @@ class MeshMaker:
                 v for op in openings for v in (op["z0"],op["z1"]) if 0<v<top]))
             active={}
             wall_faces=[]
+            wall_edges=[]
             for z0,z1 in zip(zts[:-1],zts[1:]):
                 current=[]
                 for x0,x1 in zip(uts[:-1],uts[1:]):
@@ -319,10 +384,11 @@ class MeshMaker:
                     else:
                         nextactive[key]=(z0,z1)
                 for (u0,u1,material),(low,high) in active.items():
-                    self.prism(u0,u1,-THICKNESS,0,low,high,"masonry",material,collision=True,face_sink=wall_faces)
+                    self.prism(u0,u1,-THICKNESS,0,low,high,"masonry",material,collision=True,face_sink=wall_faces,edge_sink=wall_edges)
                 active=nextactive
             for (u0,u1,material),(low,high) in active.items():
-                self.prism(u0,u1,-THICKNESS,0,low,high,"masonry",material,collision=True,face_sink=wall_faces)
+                self.prism(u0,u1,-THICKNESS,0,low,high,"masonry",material,collision=True,face_sink=wall_faces,edge_sink=wall_edges)
+            self.emit_exposed_masonry_edges(wall_edges,wall_faces)
             self.emit_masonry_boundary(wall_faces)
         self.proofs["actual_cut_openings"] = len(openings)
         self.proofs["collision_solids_front"] = sum(c["kind"]=="masonry" for c in self.collision)
@@ -622,6 +688,7 @@ def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
         "area_conservation_error_m2":round((front_area+opening_area)-visible_area,5),
         "visual_mesh_groups":len(parts),"visual_triangles":sum(len(s["faces"]) for s in parts),
         "internal_masonry_triangles_removed":maker.proofs["internal_masonry_triangles_removed"],
+        "partial_masonry_triangles_removed":maker.proofs["partial_masonry_triangles_removed"],
         "real_window_apertures":18,"shop_window_apertures":4,"door_apertures":1,
         "courtyard_window_apertures_inferred":sum(c["inferred_windows"] for c in court_receipts),
         "courtyard_facades":court_receipts,

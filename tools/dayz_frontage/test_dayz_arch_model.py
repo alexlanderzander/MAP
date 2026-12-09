@@ -141,6 +141,48 @@ class MasonryBoundaryTests(unittest.TestCase):
         self.assertAlmostEqual(mesh.area,2*(5*arch.THICKNESS+5*arch.STREET_EAVE+
                                            arch.THICKNESS*arch.STREET_EAVE),places=7)
 
+    def test_window_seams_trim_only_hidden_edge_intervals(self):
+        import numpy as np
+        from shapely.geometry import box
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        maker=arch.MeshMaker(facade,None)
+        opening={"u0":1.,"u1":4.,"z0":5.,"z1":6.}
+        maker.process_openings([opening])
+        solid=box(0,0,5,arch.STREET_EAVE).difference(box(1,5,4,6))
+        expected=2*solid.area+arch.THICKNESS*solid.length
+        mesh=trimesh.util.concatenate([
+            trimesh.Trimesh(vertices=g["vertices"],faces=g["faces"],process=False)
+            for g in maker.groups.values()])
+        self.assertAlmostEqual(mesh.area,expected,places=7)
+        self.assertGreater(maker.proofs["partial_masonry_triangles_removed"],0)
+        self.assertAlmostEqual(maker.proofs["front_wall_area_m2"],solid.area,places=7)
+        # Collision solids retain the exact full wall minus the window.
+        self.assertAlmostEqual(sum(
+            abs(np.cross(np.subtract(c["plan"][1],c["plan"][0]),
+                         np.subtract(c["plan"][3],c["plan"][0]))) *
+            (c["limits"][1]-c["limits"][0]) for c in maker.collision),
+            solid.area*arch.THICKNESS,places=7)
+
+    def test_partial_seam_never_increases_face_count(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        maker=arch.MeshMaker(facade,None)
+        plane=(0,"z",2.,-.27,0.)
+        # A small middle contact splits one large quad into two, while
+        # removing the opposing quad. Exactly the same face budget.
+        edges=[(plane,1,0.,5.,"masonry","trim"),
+               (plane,-1,2.,3.,"masonry_return","plaster")]
+        faces=[]
+        maker.emit_exposed_masonry_edges(edges,faces)
+        self.assertEqual(len(faces),2)
+        for quad,kind,mat in faces:
+            x=[p[0] for p in quad]
+            self.assertTrue(max(x)<=2. or min(x)>=3.)
+            self.assertEqual(mat,"trim")
+        self.assertEqual(maker.proofs["partial_masonry_triangles_removed"],0)
+
     def test_partial_or_ambiguous_faces_are_not_removed(self):
         import numpy as np
         origin=arch.ORIGIN[:2]
