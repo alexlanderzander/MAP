@@ -49,17 +49,24 @@ def stage_specular(model_dir, key, family, native_model_path):
     return paa.name
 
 
-def mip_downsample(image: Image.Image, *, srgb: bool) -> Image.Image:
-    """Filter CO in linear light; SMDI channels are linear material data."""
-    if not srgb:
-        return image.resize((image.width//2, image.height//2), Image.Resampling.BOX)
-    pixels = np.asarray(image, dtype=np.float64) / 255.
-    linear = np.where(pixels <= .04045, pixels / 12.92,
-                      ((pixels + .055) / 1.055) ** 2.4)
-    average = linear.reshape(image.height//2, 2, image.width//2, 2, 3).mean(axis=(1, 3))
-    encoded = np.where(average <= .0031308, average * 12.92,
-                       1.055 * average ** (1/2.4) - .055)
-    return Image.fromarray(np.uint8(np.clip(np.rint(encoded * 255), 0, 255)))
+def _color_mips(image: Image.Image, *, srgb: bool):
+    """Keep unquantized area means; encode only the emitted mip level."""
+    yield image
+    mean = np.asarray(image, dtype=np.float64)
+    if srgb:
+        mean /= 255.
+        mean = np.where(mean <= .04045, mean / 12.92,
+                        ((mean + .055) / 1.055) ** 2.4)
+    while min(mean.shape[:2]) > 4:
+        height, width = mean.shape[:2]
+        mean = mean.reshape(height//2, 2, width//2, 2, 3).mean(axis=(1, 3))
+        if srgb:
+            encoded = np.where(mean <= .0031308, mean * 12.92,
+                               1.055 * mean ** (1/2.4) - .055)
+            pixels = np.rint(encoded * 255)
+        else:
+            pixels = np.floor(mean + .5)
+        yield Image.fromarray(np.uint8(np.clip(pixels, 0, 255)))
 
 
 def write_paa(source: Path, target: Path, *, srgb: bool = False):
@@ -67,7 +74,7 @@ def write_paa(source: Path, target: Path, *, srgb: bool = False):
     if any(n < 4 or n > 1024 or n & (n-1) for n in image.size):
         raise ValueError("PAA requires power-of-two 4..1024 inputs")
     mips = []
-    while min(image.size) >= 4:
+    for image in _color_mips(image, srgb=srgb):
         buff = io.BytesIO()
         image.save(buff, format="DDS", pixel_format="DXT1")
         raw = buff.getvalue()
@@ -75,7 +82,6 @@ def write_paa(source: Path, target: Path, *, srgb: bool = False):
             raise ValueError("DDS/BC1 encode failed")
         pixels = raw[128:]
         mips.append(struct.pack("<HH",*image.size)+len(pixels).to_bytes(3,"little")+pixels)
-        image = mip_downsample(image, srgb=srgb)
     pointer = 2+12+64+2
     offsets=[]
     for mip in mips:
@@ -139,11 +145,40 @@ def audit_paa(data: bytes, *, normal: bool) -> dict:
 
 def test_mip_filter_and_audit():
     """Small deterministic regression checks run before every material build."""
-    tile = Image.fromarray(np.array([[[0]*3,[255]*3],[[255]*3,[0]*3]], dtype=np.uint8))
-    if mip_downsample(tile, srgb=True).getpixel((0,0)) != (188,188,188):
+    tile = Image.fromarray(np.tile(np.array([[[0]*3,[255]*3],[[255]*3,[0]*3]], dtype=np.uint8),(4,4,1)))
+    if list(_color_mips(tile, srgb=True))[-1].getpixel((0,0)) != (188,188,188):
         raise AssertionError("CO mip filtering must average in linear light")
-    if mip_downsample(tile, srgb=False).getpixel((0,0)) != (128,128,128):
+    if list(_color_mips(tile, srgb=False))[-1].getpixel((0,0)) != (128,128,128):
         raise AssertionError("SMDI mip filtering must preserve linear channel data")
+    # Two 2x2 subblocks have means of 0.5. Rounding them early would
+    # produce a false value of 1 in the 4x4 average (true mean 0.25).
+    pixels = np.zeros((16,16,3), dtype=np.uint8)
+    pixels[0,0] = 2
+    pixels[0,2] = 2
+    if list(_color_mips(Image.fromarray(pixels), srgb=False))[-1].getpixel((0,0)) != (0,0,0):
+        raise AssertionError("SMDI mip levels must not accumulate rounding errors")
+    # Check every emitted rectangular mip against a direct average of the
+    # full-resolution source instead of a previously quantized level.
+    pixels = np.random.default_rng(42).integers(0,256,(16,32,3),dtype=np.uint8)
+    for srgb in (False,True):
+        levels = list(_color_mips(Image.fromarray(pixels), srgb=srgb))
+        if [m.size for m in levels] != [(32,16),(16,8),(8,4)]:
+            raise AssertionError("Unexpected rectangular mip dimensions")
+        original = pixels.astype(np.float64)
+        if srgb:
+            original /= 255.
+            original = np.where(original <= .04045, original / 12.92,
+                                ((original + .055) / 1.055) ** 2.4)
+        for i,mip in enumerate(levels[1:],1):
+            factor = 2**i
+            h,w = pixels.shape[:2]
+            avg = original.reshape(h//factor,factor,w//factor,factor,3).mean(axis=(1,3))
+            if srgb:
+                expected = np.rint(np.where(avg <= .0031308, avg * 12.92,
+                                           1.055 * avg ** (1/2.4) - .055) * 255)
+            else:
+                expected = np.floor(avg + .5)
+            np.testing.assert_array_equal(np.asarray(mip),expected.astype(np.uint8))
     # 4x4 BC1 block with a valid offset; deliberately corrupt its pointer,
     # payload length and terminator to ensure the audit fails closed.
     offset = 2+12+64+2
