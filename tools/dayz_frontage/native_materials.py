@@ -52,11 +52,15 @@ def stage_specular(model_dir, key, family, native_model_path):
 def _color_mips(image: Image.Image, *, srgb: bool):
     """Keep unquantized area means; encode only the emitted mip level."""
     yield image
-    mean = np.asarray(image, dtype=np.float64)
+    # RGB source channels are uint8, so decode the 256 possible sRGB
+    # values once instead of evaluating a power for every source pixel.
     if srgb:
-        mean /= 255.
-        mean = np.where(mean <= .04045, mean / 12.92,
-                        ((mean + .055) / 1.055) ** 2.4)
+        codes = np.arange(256, dtype=np.float64) / 255.
+        linear = np.where(codes <= .04045, codes / 12.92,
+                          ((codes + .055) / 1.055) ** 2.4)
+        mean = linear[np.asarray(image, dtype=np.uint8)]
+    else:
+        mean = np.asarray(image, dtype=np.float64)
     while min(mean.shape[:2]) > 4:
         height, width = mean.shape[:2]
         mean = mean.reshape(height//2, 2, width//2, 2, 3).mean(axis=(1, 3))
@@ -157,6 +161,20 @@ def test_mip_filter_and_audit():
     pixels[0,2] = 2
     if list(_color_mips(Image.fromarray(pixels), srgb=False))[-1].getpixel((0,0)) != (0,0,0):
         raise AssertionError("SMDI mip levels must not accumulate rounding errors")
+    # Exercise every possible source code in a deterministic 16x16 image.
+    # This compares the LUT-based implementation with the original per-pixel
+    # transfer function, not another lookup table.
+    ramp = np.arange(256,dtype=np.uint8).reshape(16,16)
+    rgb = np.stack((ramp,255-ramp,np.roll(ramp,13)),axis=-1)
+    original = rgb.astype(np.float64) / 255.
+    original = np.where(original <= .04045, original / 12.92,
+                        ((original + .055) / 1.055) ** 2.4)
+    for i, mip in enumerate(list(_color_mips(Image.fromarray(rgb),srgb=True))[1:],1):
+        factor = 2**i
+        avg = original.reshape(16//factor,factor,16//factor,factor,3).mean(axis=(1,3))
+        expected = np.rint(np.where(avg <= .0031308,avg * 12.92,
+                                    1.055 * avg ** (1/2.4) - .055) * 255)
+        np.testing.assert_array_equal(np.asarray(mip),expected.astype(np.uint8))
     # Check every emitted rectangular mip against a direct average of the
     # full-resolution source instead of a previously quantized level.
     pixels = np.random.default_rng(42).integers(0,256,(16,32,3),dtype=np.uint8)
