@@ -53,6 +53,17 @@ fn lod_signature(lods: &[f32]) -> Result<Vec<String>> {
     Ok(bits.iter().map(|v| format!("{v:08x}")).collect())
 }
 
+// The surveyed pilot explicitly exports Resolution 1 and 3. Generic LOD
+// validity alone permits a different distance or an extra visual LOD.
+fn building_lod_signature(house_name: &str, lods: &[f32]) -> Result<Vec<String>> {
+    let signature = lod_signature(lods)?;
+    if house_name.eq_ignore_ascii_case("Land_berlin_debe01yyk00006af_exterior") {
+        let expected = lod_signature(&[1., 3., 1e13, 1e15, 3e15, 6e15, 7e15])?;
+        ensure!(signature == expected, "Sophienstrasse 5 requires exact Resolution 1/3 and five special LODs");
+    }
+    Ok(signature)
+}
+
 fn class<'a>(parent: &'a ConfigClass, name: &str) -> Result<&'a ConfigClass> {
     match parent.get(name) {
         Some(ConfigEntry::ClassEntry(entry)) => Ok(entry),
@@ -111,7 +122,7 @@ fn main() -> Result<()> {
             .map(|path| canonical_path(path)));
         lods = model.lods.iter().map(|l| l.resolution).collect();
     }
-    let lod_resolution_bits = lod_signature(&lods)?;
+    let lod_resolution_bits = building_lod_signature(house_name, &lods)?;
     let mut packed_asset_sha256 = BTreeMap::new();
     let mut source_asset_sha256 = BTreeMap::new();
     let mut staged_normals = Vec::new();
@@ -224,6 +235,29 @@ mod tests {
         let mut changed = baseline.clone();
         changed[1] = 4.;
         assert_ne!(lod_signature(&baseline).unwrap(), lod_signature(&changed).unwrap());
+    }
+
+    #[test]
+    fn surveyed_pilot_requires_exact_visual_lod_resolutions() {
+        let house = "Land_berlin_debe01yyk00006af_exterior";
+        let baseline = vec![1., 3., 1e13, 1e15, 3e15, 6e15, 7e15];
+        let expected = building_lod_signature(house, &baseline).unwrap();
+        let mut reordered = baseline.clone();
+        reordered.reverse();
+        assert_eq!(building_lod_signature(house, &reordered).unwrap(), expected);
+
+        let mut shifted = baseline.clone();
+        shifted[1] = 4.;
+        assert!(lod_signature(&shifted).is_ok());
+        assert!(building_lod_signature(house, &shifted).is_err());
+        assert!(building_lod_signature("OtherHouse", &shifted).is_ok());
+
+        let mut missing = baseline.clone();
+        missing.remove(1);
+        assert!(building_lod_signature(house, &missing).is_err());
+        let mut extra = baseline;
+        extra.push(5.);
+        assert!(building_lod_signature(house, &extra).is_err());
     }
 
     #[test]
