@@ -113,6 +113,36 @@ fn shared_visual_mesh(mesh: &Mesh, merge_near: bool, keep_far: bool) -> Option<M
     (merge_near || keep_far).then(|| mesh.coalesce_planar_pairs())
 }
 
+/// Drop unreferenced resolution points left by exact face removal/merging.
+/// No welding: distinct points, UVs, winding, normals and material seams stay intact.
+/// Run before #SharpEdges# or animation selections introduce point-indexed tags.
+fn compact_visual_points(lod: &mut LOD) -> Result<usize> {
+    ensure!(lod.taggs.is_empty() && lod.resolution < 1000.,
+            "Point compaction is restricted to untagged resolution LODs");
+    let mut used = vec![false; lod.points.len()];
+    for vertex in lod.faces.iter().flat_map(|face| &face.vertices) {
+        *used.get_mut(vertex.point_index as usize)
+            .context("Invalid resolution vertex index")? = true;
+    }
+    let removed = used.iter().filter(|&&keep| !keep).count();
+    if removed == 0 {
+        return Ok(0);
+    }
+    let mut remap = vec![0u32; used.len()];
+    let mut points = Vec::with_capacity(used.len() - removed);
+    for (index, point) in std::mem::take(&mut lod.points).into_iter().enumerate() {
+        if used[index] {
+            remap[index] = points.len() as u32;
+            points.push(point);
+        }
+    }
+    for vertex in lod.faces.iter_mut().flat_map(|face| &mut face.vertices) {
+        vertex.point_index = remap[vertex.point_index as usize];
+    }
+    lod.points = points;
+    Ok(removed)
+}
+
 fn zero_area_visual_triangle(vertices: &[Position], face: &[usize]) -> bool {
     let &[a, b, c] = face else {
         return false;
@@ -140,6 +170,8 @@ struct ModelAdjustments {
     far_omitted_surfaces: usize,
     far_omitted_source_faces: usize,
     automatic_plinth_faces: usize,
+    near_unused_points_removed: usize,
+    far_unused_points_removed: usize,
 }
 
 #[derive(Deserialize)]
@@ -342,12 +374,21 @@ impl Building {
                 }
             }
         }
+        // Only the explicit optimized policy opts in. Keep legacy city exports
+        // byte-compatible and never compact collision/roadway selections.
+        let (mut near_unused_points_removed, far_unused_points_removed) =
+            if self.visual_lod_policy.merge_near_coplanar {
+                (compact_visual_points(&mut visual)?, compact_visual_points(&mut far_source)?)
+            } else {
+                (0, 0)
+            };
         // Inner faces: duplicate every near-LOD face with reversed winding, so the walls are not
         // see-through from inside. Skipped when the model would exceed the native LOD capacity.
         if std::env::var_os("BERLIN_SINGLE_SIDED").is_none()
             && visual.faces.len() * 2 <= u16::MAX as usize
             && visual.points.len() * 2 <= u16::MAX as usize
         {
+            near_unused_points_removed *= 2; // avoided orphan points on both sides
             let point_count = visual.points.len();
             for i in 0..point_count {
                 let mut copy = Point::new();
@@ -472,6 +513,8 @@ impl Building {
                 far_omitted_surfaces,
                 far_omitted_source_faces,
                 automatic_plinth_faces,
+                near_unused_points_removed,
+                far_unused_points_removed,
             },
         ))
     }
@@ -735,7 +778,9 @@ fn output_stage(tile: Tile, source: &Path, out: &Path) -> Result<()> {
                 "nearMergedFaces": changes.near_merged_faces,
                 "farOmittedSurfaces": changes.far_omitted_surfaces,
                 "farOmittedSourceFaces": changes.far_omitted_source_faces,
-                "automaticPlinthFaces": changes.automatic_plinth_faces
+                "automaticPlinthFaces": changes.automatic_plinth_faces,
+                "nearUnusedPointsRemoved": changes.near_unused_points_removed,
+                "farUnusedPointsRemoved": changes.far_unused_points_removed
             }});
         if !changes.omitted_visual_faces.is_empty() {
             record["omittedDegenerateVisualFaces"] = json!(changes.omitted_visual_faces);
@@ -913,6 +958,50 @@ mod visual_tests {
         }
         // Opt-out still preserves the unmerged source faces.
         assert_eq!(mesh.faces.len(), 2);
+    }
+
+    #[test]
+    fn resolution_compaction_keeps_exact_corner_payload_and_distinct_points() {
+        let mesh = RawMesh {
+            vertices: vec![[8.,8.,8.], [0.,0.,0.], [1.,0.,0.], [0.,1.,0.],
+                           [0.,0.,0.], [9.,9.,9.]],
+            faces: vec![vec![1,2,3], vec![4,3,2]],
+        }.mesh().unwrap();
+        let mut lod = LOD::new(1.);
+        mesh.append_mapped(&mut lod, "test_finish_wood_co.paa", false, None, "test.rvmat").unwrap();
+        let snapshot = |lod: &LOD| lod.faces.iter().map(|face| {
+            (face.texture.clone(), face.material.clone(), face.flags,
+             face.vertices.iter().map(|v| {
+                 let p = &lod.points[v.point_index as usize];
+                 (p.coords, p.flags, v.normal_index, v.uv)
+             }).collect::<Vec<_>>())
+        }).collect::<Vec<_>>();
+        let before = snapshot(&lod);
+        let normals = lod.face_normals.clone();
+        assert_eq!(compact_visual_points(&mut lod).unwrap(), 2);
+        assert_eq!(lod.points.len(), 4);
+        assert_eq!(snapshot(&lod), before);
+        assert_eq!(lod.face_normals, normals);
+        // Coincident but distinct points must not be welded.
+        assert_ne!(lod.faces[0].vertices[0].point_index, lod.faces[1].vertices[0].point_index);
+        assert_eq!(compact_visual_points(&mut lod).unwrap(), 0);
+        mesh::flat_shading(&mut lod);
+        assert!(compact_visual_points(&mut lod).is_err());
+    }
+
+    #[test]
+    fn resolution_compaction_rejects_bad_indices_and_collision_lods() {
+        let mesh = RawMesh {
+            vertices: vec![[0.,0.,0.],[1.,0.,0.],[0.,1.,0.]],
+            faces: vec![vec![0,1,2]],
+        }.mesh().unwrap();
+        let mut lod = LOD::new(3.);
+        mesh.append(&mut lod, "", false).unwrap();
+        lod.faces[0].vertices[0].point_index = 99;
+        assert!(compact_visual_points(&mut lod).is_err());
+        assert_eq!(lod.points.len(), 3);
+        assert_eq!(lod.faces[0].vertices[0].point_index, 99);
+        assert!(compact_visual_points(&mut LOD::new(GEOMETRY)).is_err());
     }
 
     #[test]
