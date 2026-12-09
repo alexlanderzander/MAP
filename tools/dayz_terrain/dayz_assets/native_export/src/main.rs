@@ -108,6 +108,11 @@ impl RawMesh {
     }
 }
 
+/// Both resolution LODs use the identical deterministic coplanar merge.
+fn shared_visual_mesh(mesh: &Mesh, merge_near: bool, keep_far: bool) -> Option<Mesh> {
+    (merge_near || keep_far).then(|| mesh.coalesce_planar_pairs())
+}
+
 fn zero_area_visual_triangle(vertices: &[Position], face: &[usize]) -> bool {
     let &[a, b, c] = face else {
         return false;
@@ -290,8 +295,13 @@ impl Building {
             };
             // Exact coplanar quad merging preserves the boundary, plane and
             // planar material UV mapping; never decimate the measured shell.
-            if self.visual_lod_policy.merge_near_coplanar {
-                let merged = mesh.coalesce_planar_pairs();
+            let merge_near = self.visual_lod_policy.merge_near_coplanar;
+            let keep_far = far_candidate && !surface.omit_in_far_lod;
+            // Reuse the merged geometry rather than repeating the same
+            // adjacency analysis for every surface present in both LODs.
+            let shared = shared_visual_mesh(&mesh, merge_near, keep_far);
+            if merge_near {
+                let merged = shared.as_ref().context("Missing shared near mesh")?;
                 near_merged_faces += mesh.faces.len() - merged.faces.len();
                 merged.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
             } else {
@@ -305,7 +315,7 @@ impl Building {
                     far_omitted_surfaces += 1;
                     far_omitted_source_faces += mesh.faces.len();
                 } else {
-                    let coarse = mesh.coalesce_planar_pairs();
+                    let coarse = shared.as_ref().context("Missing shared far mesh")?;
                     exact_pairs += mesh.faces.len() - coarse.faces.len();
                     coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds, &shader)?;
                 }
@@ -885,6 +895,24 @@ mod visual_tests {
         let (mesh, omitted) = collinear.visual_mesh().unwrap();
         assert_eq!(omitted, [0]);
         assert_eq!(mesh.faces, [vec![0, 1, 2]]);
+    }
+
+    #[test]
+    fn shared_resolution_merge_matches_independent_near_and_far_meshes() {
+        let mesh = RawMesh {
+            vertices: vec![[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.]],
+            faces: vec![vec![0, 1, 2], vec![0, 2, 3]],
+        }.mesh().unwrap();
+        let expected = mesh.coalesce_planar_pairs();
+        assert_eq!(expected.faces.len(), 1);
+        assert!(shared_visual_mesh(&mesh, false, false).is_none());
+        for (near, far) in [(true, false), (false, true), (true, true)] {
+            let shared = shared_visual_mesh(&mesh, near, far).unwrap();
+            assert_eq!(shared.faces, expected.faces);
+            assert_eq!(shared.points, expected.points);
+        }
+        // Opt-out still preserves the unmerged source faces.
+        assert_eq!(mesh.faces.len(), 2);
     }
 
     #[test]
