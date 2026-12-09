@@ -12,7 +12,49 @@ PILOT = Path(os.environ.get("FRONTAGE_TEST_PILOT", str(ROOT / "facade_rebuild" /
 OUT = Path(os.environ.get("FRONTAGE_TEST_OUTPUT", str(ROOT / "facade_rebuild" / "new_model")))
 
 
+def face_components(mesh):
+    """Split welded source faces by shared edges without optional graph engines.
+
+    Keep original winding and do not fill holes or repair invalid components.
+    """
+    neighbors=[[] for _ in mesh.faces]
+    for a,b in mesh.face_adjacency:
+        neighbors[a].append(b)
+        neighbors[b].append(a)
+    unseen=set(range(len(mesh.faces)))
+    while unseen:
+        start=min(unseen)
+        unseen.remove(start)
+        stack=[start]; indices=[]
+        while stack:
+            face=stack.pop(); indices.append(face)
+            for other in neighbors[face]:
+                if other in unseen:
+                    unseen.remove(other); stack.append(other)
+        part=trimesh.Trimesh(vertices=mesh.vertices.copy(),
+                             faces=mesh.faces[sorted(indices)],process=False)
+        part.remove_unreferenced_vertices()
+        yield part
+
+
 class PedimentMeshTests(unittest.TestCase):
+    def test_face_component_audit_rejects_inverted_and_open_mesh(self):
+        boxes=[]
+        for i in range(6):
+            beam=trimesh.creation.box(extents=[1,.275,.11])
+            beam.apply_translation([i*2,0,0])
+            boxes.append(beam)
+        mesh=trimesh.util.concatenate(boxes)
+        parts=list(face_components(mesh))
+        self.assertEqual(len(parts),6)
+        self.assertTrue(all(p.is_volume and len(p.faces)==12 for p in parts))
+        boxes[2].invert()
+        damaged=trimesh.util.concatenate(boxes)
+        self.assertEqual(sum(not p.is_volume for p in face_components(damaged)),1)
+        mesh.update_faces(list(range(1,len(mesh.faces))))
+        self.assertFalse(mesh.is_watertight)
+        self.assertTrue(any(not p.is_volume for p in face_components(mesh)))
+
     def test_sloped_pediment_beam_is_closed_and_outward(self):
         import numpy as np
         # Survey-aligned straight edge, both ascending and descending
@@ -87,8 +129,10 @@ class Actual3DModelTests(unittest.TestCase):
             surfaces=[part for part in self.source["visualSurfaces"] if part["kind"]==kind]
             self.assertEqual(len(surfaces),1)
             surface=surfaces[0]
-            mesh=trimesh.Trimesh(vertices=surface["vertices"],faces=surface["faces"],process=True)
-            components=mesh.split(only_watertight=False)
+            mesh=trimesh.Trimesh(vertices=surface["vertices"],faces=surface["faces"],process=False)
+            self.assertTrue(mesh.is_watertight, f"{kind} has open or non-manifold edges")
+            self.assertTrue(mesh.is_winding_consistent, f"{kind} has inconsistent winding")
+            components=list(face_components(mesh))
             self.assertEqual(len(components),6)
             for beam in components:
                 self.assertEqual(len(beam.faces),12)
