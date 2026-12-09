@@ -13,6 +13,8 @@ import json
 import math
 from pathlib import Path
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from zipfile import ZipFile
@@ -95,9 +97,29 @@ def osm_address():
                 "error": f"{type(exc).__name__}: {exc}"}
 
 
+def download_official_tile():
+    """Retry transient tile transport failures only; never retry invalid geometry."""
+    for attempt in range(3):
+        try:
+            return get(TILE_URL, 90_000_000)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 500, 502, 503, 504) or attempt == 2:
+                raise
+            error = exc
+        except (TimeoutError, urllib.error.URLError) as exc:
+            reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+            if not isinstance(reason, TimeoutError) or attempt == 2:
+                raise
+            error = exc
+        delay = 2 ** (attempt + 1)
+        print(f"Official LoD2 tile transport failed (attempt {attempt + 1}/3, "
+              f"{type(error).__name__}); retrying in {delay}s", file=sys.stderr)
+        time.sleep(delay)
+
+
 def acquire_tile(out):
     path = out / (TILE + ".zip")
-    archive = get(TILE_URL, 90_000_000)
+    archive = download_official_tile()
     if not archive[:2] == b"PK":
         raise ValueError("Official source is not ZIP")
     hash_value = sha256(archive)

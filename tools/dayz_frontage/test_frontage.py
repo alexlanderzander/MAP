@@ -1,7 +1,8 @@
 """Synthetic tests for front-house location without relying on live networks."""
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from urllib.error import HTTPError, URLError
+from unittest.mock import call, patch
 from xml.etree import ElementTree as ET
 
 import frontage_probe as front
@@ -17,6 +18,43 @@ def mock_building(ident, polygon):
     vertices = polygon + [polygon[0]]
     p.text = " ".join(f"{x} {y} 35.9" for x, y in vertices)
     return f
+
+
+class TileTransportTests(unittest.TestCase):
+    def test_timeout_recovers_without_changing_source(self):
+        with patch.object(front, "get", side_effect=[URLError(TimeoutError("timed out")), b"PK data"]) as get, \
+                patch.object(front.time, "sleep") as sleep:
+            self.assertEqual(front.download_official_tile(), b"PK data")
+        self.assertEqual(get.call_args_list, [call(front.TILE_URL, 90_000_000)] * 2)
+        sleep.assert_called_once_with(2)
+
+    def test_persistent_timeout_is_bounded_and_fails(self):
+        with patch.object(front, "get", side_effect=TimeoutError("timed out")) as get, \
+                patch.object(front.time, "sleep") as sleep:
+            with self.assertRaises(TimeoutError):
+                front.download_official_tile()
+        self.assertEqual(get.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(2), call(4)])
+
+    def test_http_503_retries_but_404_does_not(self):
+        def error(code):
+            return HTTPError(front.TILE_URL, code, "test", {}, None)
+        with patch.object(front, "get", side_effect=[error(503), error(404)]) as get, \
+                patch.object(front.time, "sleep") as sleep:
+            with self.assertRaises(HTTPError) as raised:
+                front.download_official_tile()
+        self.assertEqual(raised.exception.code, 404)
+        self.assertEqual(get.call_count, 2)
+        sleep.assert_called_once_with(2)
+
+    def test_invalid_payload_and_non_timeout_url_error_are_not_retried(self):
+        for exc in (ValueError("oversize response"), URLError("certificate error")):
+            with self.subTest(exc=exc), patch.object(front, "get", side_effect=exc) as get, \
+                    patch.object(front.time, "sleep") as sleep:
+                with self.assertRaises(type(exc)):
+                    front.download_official_tile()
+                get.assert_called_once()
+                sleep.assert_not_called()
 
 
 class LocationTests(unittest.TestCase):
