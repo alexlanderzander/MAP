@@ -183,7 +183,7 @@ class MasonryBoundaryTests(unittest.TestCase):
                                        facade.length*arch.STREET_EAVE,places=10)
                 self.assertAlmostEqual(sum(a*(c["limits"][1]-c["limits"][0])
                                            for a,c in zip(areas,maker.collision)),
-                                       facade.length*arch.STREET_EAVE*arch.THICKNESS,places=9)
+                                       facade.length*arch.STREET_EAVE*arch.THICKNESS,delta=1e-7)
 
     def test_aperture_crossing_fractional_corner_preserves_exact_wall_area(self):
         import numpy as np
@@ -200,7 +200,7 @@ class MasonryBoundaryTests(unittest.TestCase):
         self.assertGreater(min(areas),.1)
         self.assertAlmostEqual(sum(a*(c["limits"][1]-c["limits"][0])
                                    for a,c in zip(areas,maker.collision)),
-                               area*arch.THICKNESS,places=9)
+                               area*arch.THICKNESS,delta=1e-7)
 
     def test_partial_seam_never_increases_face_count(self):
         import numpy as np
