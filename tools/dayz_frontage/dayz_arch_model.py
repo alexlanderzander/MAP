@@ -356,8 +356,11 @@ class MeshMaker:
         top=float(STREET_EAVE)
         for j in range(len(self.facade.lengths)):
             ua,ub=self.facade.cumulative[j:j+2]
-            uts=sorted(set([round(ua,5),round(ub,5)]+[
-                round(v,5) for op in openings for v in (op["u0"],op["u1"]) if ua<v<ub]))
+            # Keep the actual survey segment endpoints. Rounding the cuts
+            # before prism() re-clips them can spill a micrometre-wide box
+            # into an adjacent angled segment or leave a gap at the end.
+            uts=sorted({float(ua),float(ub)} | {
+                float(v) for op in openings for v in (op["u0"],op["u1"]) if ua<v<ub})
             zts=sorted(set([0.,4.18,7.65,11.03,top]+[
                 v for op in openings for v in (op["z0"],op["z1"]) if 0<v<top]))
             active={}
@@ -377,7 +380,8 @@ class MeshMaker:
                         current.append((x0,x1,mat))
                 nextactive={}
                 for x0,x1,mat in current:
-                    key=(round(x0,5),round(x1,5),mat)
+                    # Each row uses the same canonical cut coordinates.
+                    key=(x0,x1,mat)
                     if key in active:
                         lo,_=active.pop(key)
                         nextactive[key]=(lo,z1)

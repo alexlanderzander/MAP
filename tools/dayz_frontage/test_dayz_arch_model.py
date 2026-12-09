@@ -164,6 +164,44 @@ class MasonryBoundaryTests(unittest.TestCase):
             (c["limits"][1]-c["limits"][0]) for c in maker.collision),
             solid.area*arch.THICKNESS,places=7)
 
+    def test_fractional_survey_corners_do_not_create_sliver_colliders(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+        origin=arch.ORIGIN[:2]
+        for corner in (5.123456,5.123454):
+            with self.subTest(corner=corner):
+                facade=arch.GeoFacade(np.array([origin,origin+[corner,0.],
+                                                origin+[corner+3.654324,1.123457]]))
+                maker=arch.MeshMaker(facade,None)
+                maker.process_openings([])
+                # Three material bands per straight segment, no extra
+                # convex components from rounding past the corner.
+                self.assertEqual(len(maker.collision),6)
+                areas=[Polygon(c["plan"]).area for c in maker.collision]
+                self.assertGreater(min(areas),.1)
+                self.assertAlmostEqual(maker.proofs["front_wall_area_m2"],
+                                       facade.length*arch.STREET_EAVE,places=10)
+                self.assertAlmostEqual(sum(a*(c["limits"][1]-c["limits"][0])
+                                           for a,c in zip(areas,maker.collision)),
+                                       facade.length*arch.STREET_EAVE*arch.THICKNESS,places=9)
+
+    def test_aperture_crossing_fractional_corner_preserves_exact_wall_area(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.123456,0.],
+                                        origin+[8.777780,1.123457]]))
+        maker=arch.MeshMaker(facade,None)
+        opening={"u0":4.111113,"u1":6.222227,"z0":5.,"z1":6.}
+        maker.process_openings([opening])
+        area=facade.length*arch.STREET_EAVE-(opening["u1"]-opening["u0"])
+        self.assertAlmostEqual(maker.proofs["front_wall_area_m2"],area,places=10)
+        areas=[Polygon(c["plan"]).area for c in maker.collision]
+        self.assertGreater(min(areas),.1)
+        self.assertAlmostEqual(sum(a*(c["limits"][1]-c["limits"][0])
+                                   for a,c in zip(areas,maker.collision)),
+                               area*arch.THICKNESS,places=9)
+
     def test_partial_seam_never_increases_face_count(self):
         import numpy as np
         origin=arch.ORIGIN[:2]
