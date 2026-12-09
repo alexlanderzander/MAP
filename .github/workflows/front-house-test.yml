@@ -70,7 +70,7 @@ jobs:
       - name: Compile and test the existing Rust DayZ MLOD exporter
         run: |
           manifest=tools/dayz_terrain/dayz_assets/native_export/Cargo.toml
-          cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door
+          cargo test --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door --bin berlin-building-pbo
           cargo build --locked --manifest-path "$manifest" --bin berlin-city-mlod --bin berlin-runner-door --bin berlin-building-pbo
       - name: Export Resolution, Roadway, Geometry, View and Fire LODs to editable P3D
         run: |
@@ -92,7 +92,7 @@ jobs:
           mkdir -p "$asset/source-pbo"
           set -o pipefail
           "$native/berlin-building-pbo" "$asset/door/addon" "$asset/source-pbo/berlin_building.pbo" "Land_berlin_debe01yyk00006af_exterior" MLOD | tee "$asset/source-pbo/report.json"
-          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["pbo_checksum_validated"]; assert p["lod_count"]>=7; assert len(p["normal_maps"])==9, p["normal_maps"]; assert len(p["materials"])==9, p["materials"]; assert len(p["specular_maps"])==9, p["specular_maps"]; print("Native DayZ material audit:",len(p["materials"]),"RVMATs,",len(p["normal_maps"]),"NOHQ maps,",len(p["specular_maps"]),"SMDI maps,",p["lod_count"],"LODs")' "$asset/source-pbo/report.json"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["pbo_checksum_validated"]; assert p["lod_count"]==7; assert len(p["lod_resolution_bits"])==7; assert len(p["packed_asset_sha256"])==36; assert len(p["normal_maps"])==9, p["normal_maps"]; assert len(p["materials"])==9, p["materials"]; assert len(p["specular_maps"])==9, p["specular_maps"]; print("Native DayZ material audit:",len(p["materials"]),"RVMATs,",len(p["normal_maps"]),"NOHQ maps,",len(p["specular_maps"]),"SMDI maps,",p["lod_count"],"LODs")' "$asset/source-pbo/report.json"
       - name: Record authorized bundle availability without exposing credentials
         env:
           DAYZ_TOOLS_BUNDLE_URL: ${{ secrets.DAYZ_TOOLS_BUNDLE_URL }}
@@ -150,13 +150,21 @@ jobs:
           if ($compiled.format -ne 'ODOL' -or -not $compiled.pbo_checksum_validated -or $compiled.lod_count -ne $source.lod_count -or $compiled.class -ne $source.class) {
               throw 'Compiled PBO does not preserve the validated source format, class or LOD count'
           }
-          foreach ($key in @('materials', 'normal_maps', 'specular_maps', 'texture_entries')) {
+          foreach ($key in @('materials', 'normal_maps', 'specular_maps', 'texture_entries', 'lod_resolution_bits')) {
               if (Compare-Object -ReferenceObject @($source.$key | Sort-Object -Unique) -DifferenceObject @($compiled.$key | Sort-Object -Unique)) {
                   throw "Compiled PBO dependency mismatch: $key"
               }
           }
+          if (($compiled.packed_asset_sha256 | ConvertTo-Json -Compress) -ne ($source.packed_asset_sha256 | ConvertTo-Json -Compress)) {
+              throw 'Compiled PBO does not preserve the source PAA/RVMAT bytes'
+          }
+          $compiler = Get-Content "$env:RUNNER_TEMP/native/native-build.json" -Raw | ConvertFrom-Json
+          if ($compiled.model_sha256 -ne $compiler.odol_sha256 -or $source.model_sha256 -ne $compiler.source_p3d_sha256) {
+              throw 'PBO model bytes do not match the compiler receipt'
+          }
           Write-Host "ODOL dependency parity: $($compiled.lod_count) LODs, $($compiled.materials.Count) materials, $($compiled.texture_entries.Count) textures"
           Copy-Item "$env:RUNNER_TEMP/real-model/berlin-building-spawner.json" (Join-Path $env:RUNNER_TEMP 'release/berlin-building-spawner.json')
+          Copy-Item $reportPath (Join-Path $env:RUNNER_TEMP 'release/odol-pbo-report.json')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -201,6 +209,8 @@ jobs:
           ./tools/dayz_pipeline/runtime/ci.ps1 -AssetDir "$env:RUNNER_TEMP/real-model" -Pbo "$env:RUNNER_TEMP/release/@BerlinBuilding/addons/berlin_building.pbo" -Out "$env:RUNNER_TEMP/engine"
           $result = Get-Content "$env:RUNNER_TEMP/engine/engine-result.json" -Raw | ConvertFrom-Json
           if ($result.status -ne 'passed') { throw "Not game native verified: $($result.status) $($result.reason)" }
+          $release = Get-Content "$env:RUNNER_TEMP/release/odol-pbo-report.json" -Raw | ConvertFrom-Json
+          if ($result.pbo_sha256 -ne $release.pbo_sha256) { throw 'DayZServer did not test the audited ODOL PBO' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

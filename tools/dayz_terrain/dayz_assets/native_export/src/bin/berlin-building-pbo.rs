@@ -9,7 +9,30 @@ use dayzmake_core::{
     warning::Warnings,
 };
 use serde_json::json;
-use std::{collections::BTreeSet, env, fs, io::Cursor, path::Path};
+use sha2::{Digest, Sha256};
+use std::{collections::{BTreeMap, BTreeSet}, env, fs, io::Cursor, path::Path};
+
+// Virtual DayZ paths can differ in slash direction, case and leading root
+// separator between source and Binarize output. Compare the same namespace.
+fn canonical_path(path: &str) -> String {
+    path.replace('/', "\\").trim_start_matches('\\').to_ascii_lowercase()
+}
+
+fn digest(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+
+fn lod_signature(lods: &[f32]) -> Result<Vec<String>> {
+    ensure!(lods.iter().all(|v| v.is_finite() && *v >= 0.0), "invalid LOD resolution");
+    let mut bits = lods.iter().map(|v| v.to_bits()).collect::<Vec<_>>();
+    bits.sort_unstable();
+    ensure!(bits.windows(2).all(|pair| pair[0] != pair[1]), "duplicate LOD resolution");
+    for resolution in [1e13f32, 1e15, 3e15, 6e15, 7e15] {
+        ensure!(bits.contains(&resolution.to_bits()), "missing collision, roadway or memory LOD {resolution}");
+    }
+    ensure!(lods.iter().any(|v| *v < 1000.0), "missing visual Resolution LOD");
+    Ok(bits.iter().map(|v| format!("{v:08x}")).collect())
+}
 
 fn class<'a>(parent: &'a ConfigClass, name: &str) -> Result<&'a ConfigClass> {
     match parent.get(name) {
@@ -35,7 +58,7 @@ fn main() -> Result<()> {
     pbo.write(&mut encoded)?;
     let archive = PBO::read(&mut encoded.as_slice())?;
     ensure!(archive.checksum().is_some() && archive.checksum() == archive.computed_checksum(), "PBO checksum mismatch");
-    let prefix = archive.prefix().context("PBO prefix missing")?.replace('/', "\\").to_lowercase();
+    let prefix = canonical_path(archive.prefix().context("PBO prefix missing")?);
     let config = archive.file_data("config.bin")?.context("missing config.bin")?;
     let cfg = Config::read_rapified(&mut Cursor::new(config))?;
     let house = class(class(cfg.root(), "CfgVehicles")?, house_name)?;
@@ -43,11 +66,12 @@ fn main() -> Result<()> {
     let door = class(class(house, "Doors")?, "door1")?;
     ensure!(matches!(door.get("component"), Some(ConfigEntry::StringEntry(name)) if name == "door1"), "door action missing");
     let Some(ConfigEntry::StringEntry(path)) = house.get("model") else { anyhow::bail!("missing model path") };
-    let path = path.trim_start_matches('\\').to_lowercase();
+    let path = canonical_path(path);
     let prefix_slash = format!("{prefix}\\");
     let relative = path.strip_prefix(&prefix_slash).context("model path outside addon prefix")?;
     let model_data = archive.file_data(relative)?.context("missing packed house")?;
     ensure!(model_data.get(..4) == Some(format.as_bytes()), "expected {format} in packed model");
+    let model_sha256 = digest(&model_data);
     let mut textures: BTreeSet<String>;
     let materials: BTreeSet<String>;
     let lods: Vec<f32>;
@@ -55,35 +79,35 @@ fn main() -> Result<()> {
         let model = P3D::read(&mut model_data.as_slice())?;
         let model_cfg = format!("{}\\model.cfg", relative.rsplit_once('\\').context("missing tile")?.0);
         ensure!(archive.file_data(&model_cfg)?.is_some(), "editable skeleton config missing");
-        textures = model.textures().keys().map(|p| p.to_lowercase()).collect();
-        materials = model.materials().keys().filter(|p| !p.is_empty()).map(|p| p.to_lowercase()).collect();
+        textures = model.textures().keys().map(|p| canonical_path(p)).collect();
+        materials = model.materials().keys().filter(|p| !p.is_empty()).map(|p| canonical_path(p)).collect();
         lods = model.lods.iter().map(|l| l.resolution).collect();
     } else {
         let model = Odol::read(&mut Cursor::new(model_data))?;
         ensure!(model.bone_count > 0 && model.animations.iter().any(|a| a.source.eq_ignore_ascii_case("door1") && a.kind <= 3), "compiled door animation missing");
-        textures = model.lods.iter().flat_map(|l| l.textures.iter().map(|p| p.to_lowercase())).collect();
+        textures = model.lods.iter().flat_map(|l| l.textures.iter().map(|p| canonical_path(p))).collect();
         materials = model.lods.iter().flat_map(|l| l.materials.iter().filter(|m| !m.name.is_empty())
-            .map(|m| m.name.to_lowercase())).collect();
+            .map(|m| canonical_path(&m.name))).collect();
         textures.extend(model.lods.iter().flat_map(|l| l.materials.iter()).flat_map(|m| m.textures.iter())
-            .map(|path| path.to_lowercase()));
+            .map(|path| canonical_path(path)));
         lods = model.lods.iter().map(|l| l.resolution).collect();
     }
-    for resolution in [1e13f32, 1e15, 3e15, 6e15, 7e15] {
-        ensure!(lods.contains(&resolution), "missing collision, roadway or memory LOD {resolution}");
-    }
+    let lod_resolution_bits = lod_signature(&lods)?;
+    let mut packed_asset_sha256 = BTreeMap::new();
     let mut staged_normals = Vec::new();
     let mut staged_specular = Vec::new();
     for material in &materials {
         let relative = material.trim_start_matches('\\').strip_prefix(&prefix_slash)
             .context("Unresolved external face material")?;
         let mat = archive.file_data(relative)?.with_context(|| format!("Missing packed material {relative}"))?;
+        packed_asset_sha256.insert(relative.to_owned(), digest(&mat));
         let material_config = Config::read(&mut Cursor::new(mat), None, &[], &mut Warnings::new())?;
         let stage = class(material_config.root(), "Stage1")?;
         let Some(ConfigEntry::StringEntry(texture)) = stage.get("texture") else {
             anyhow::bail!("Material {relative} has no normal map");
         };
         ensure!(texture.to_lowercase().ends_with("_nohq.paa"), "Expected NOHQ normal map");
-        let normal = texture.to_lowercase();
+        let normal = canonical_path(texture);
         if format == "ODOL" {
             ensure!(textures.contains(&normal), "Compiled material lost its normal map");
         }
@@ -94,7 +118,7 @@ fn main() -> Result<()> {
         // demand that native compilation preserves the material stage.
         if let Some(ConfigEntry::ClassEntry(specular)) = material_config.root().get("Stage5") {
             if let Some(ConfigEntry::StringEntry(texture)) = specular.get("texture") {
-                let specular_path = texture.to_lowercase();
+                let specular_path = canonical_path(texture);
                 if specular_path.ends_with("_smdi.paa") {
                     ensure!(specular_path.trim_start_matches('\\').starts_with(&prefix_slash),
                             "Unresolved external SMDI map");
@@ -118,6 +142,7 @@ fn main() -> Result<()> {
         if normalized.starts_with("dz\\") { continue; } // Vanilla roadway surface.
         let entry = normalized.strip_prefix(&prefix_slash).context("texture outside declared dependencies")?;
         let bytes = archive.file_data(entry)?.with_context(|| format!("missing texture {entry}"))?;
+        packed_asset_sha256.insert(entry.to_owned(), digest(&bytes));
         let paa = Paa::read(&mut Cursor::new(bytes))?;
         ensure!(paa.width() >= 4 && paa.mipmap_count() >= 2, "Incomplete PAA {entry}");
         if entry.ends_with("_nohq.paa") {
@@ -130,10 +155,53 @@ fn main() -> Result<()> {
         custom.push(entry);
     }
     ensure!(!custom.is_empty(), "house does not use a packed facade texture");
+    let pbo_sha256 = digest(&encoded);
     fs::write(output, encoded)?;
+    ensure!(digest(&fs::read(output)?) == pbo_sha256, "written PBO differs from validated bytes");
     println!("{}", serde_json::to_string_pretty(&json!({
         "format": format, "bytes": fs::metadata(output)?.len(), "prefix": prefix, "class": house_name,
-        "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "specular_maps": staged_specular, "lod_count": lods.len(), "pbo_checksum_validated": true
+        "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "specular_maps": staged_specular, "lod_count": lods.len(), "pbo_checksum_validated": true,
+        "lod_resolution_bits": lod_resolution_bits, "model_sha256": model_sha256,
+        "pbo_sha256": pbo_sha256, "packed_asset_sha256": packed_asset_sha256
     }))?);
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn canonicalizes_dayz_virtual_paths() {
+        assert_eq!(canonical_path(r"\Riffy/BerlinFull/Models/City/TILE.PAA"),
+                   r"riffy\berlinfull\models\city\tile.paa");
+        assert_eq!(canonical_path(r"dz\surfaces\data\roadway\concrete_ext.paa"),
+                   r"dz\surfaces\data\roadway\concrete_ext.paa");
+    }
+
+    #[test]
+    fn verifies_unique_lod_types_not_only_count() {
+        let baseline = vec![1., 3., 1e13, 1e15, 3e15, 6e15, 7e15];
+        let mut reordered = baseline.clone();
+        reordered.reverse();
+        assert_eq!(lod_signature(&baseline).unwrap(), lod_signature(&reordered).unwrap());
+        let mut duplicate = baseline.clone();
+        duplicate[1] = 1.;
+        assert!(lod_signature(&duplicate).is_err());
+        let mut wrong = baseline.clone();
+        wrong[6] = 9e15;
+        assert!(lod_signature(&wrong).is_err());
+        let mut invalid = baseline.clone();
+        invalid[0] = f32::NAN;
+        assert!(lod_signature(&invalid).is_err());
+        let mut changed = baseline.clone();
+        changed[1] = 4.;
+        assert_ne!(lod_signature(&baseline).unwrap(), lod_signature(&changed).unwrap());
+    }
+
+    #[test]
+    fn packed_bytes_have_stable_sha256() {
+        assert_eq!(digest(b"abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        assert_ne!(digest(b"abc"), digest(b"abd"));
+    }
 }
