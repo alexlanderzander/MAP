@@ -25,6 +25,16 @@ def packed_source_checks(addon, animated, source_pbo, report):
                     if p.is_file() and p.suffix.lower() in (".paa", ".rvmat"))
     expected = {p.relative_to(addon).as_posix().replace("/", "\\").lower(): sha(p)
                 for p in assets}
+    packed = report.get("packed_asset_sha256")
+    # The Rust packer checks every RVMAT against its exact rapified source
+    # and every PAA byte-for-byte, before recording both digest maps.
+    packed_matches = (
+        isinstance(packed, dict) and packed.keys() == expected.keys()
+        and all(isinstance(value, str) and len(value) == 64
+                and all(c in "0123456789abcdef" for c in value)
+                for value in packed.values())
+        and all(packed[k] == v for k, v in expected.items() if k.endswith(".paa"))
+    )
     return {
         "packed_pbo_hash": report.get("pbo_sha256") == sha(source_pbo),
         "packed_model_hash": report.get("model_sha256") == sha(animated),
@@ -32,7 +42,8 @@ def packed_source_checks(addon, animated, source_pbo, report):
             sum(p.suffix.lower() == ".paa" for p in assets) == 27
             and sum(p.suffix.lower() == ".rvmat" for p in assets) == 9
             and len(expected) == 36
-            and report.get("packed_asset_sha256") == expected
+            and report.get("source_asset_sha256") == expected
+            and packed_matches
         ),
     }
 

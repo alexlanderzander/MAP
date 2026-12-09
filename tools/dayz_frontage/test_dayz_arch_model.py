@@ -58,9 +58,13 @@ class PackedSourceReceiptTests(unittest.TestCase):
                 path = tile / f"material_{i}.{suffix}"
                 path.write_bytes(path.name.encode("ascii"))
                 assets[f"{tile.name}\\{path.name}"] = quality.sha(path)
+        # RVMAT bytes change on rapification; PAA bytes do not.
+        packed = {key: ("a" * 64 if key.endswith(".rvmat") else value)
+                  for key, value in assets.items()}
         self.report = {"model_sha256": quality.sha(self.animated),
                        "pbo_sha256": quality.sha(self.pbo),
-                       "packed_asset_sha256": assets}
+                       "source_asset_sha256": assets,
+                       "packed_asset_sha256": packed}
 
     def checks(self):
         return self.quality.packed_source_checks(
@@ -92,7 +96,12 @@ class PackedSourceReceiptTests(unittest.TestCase):
         self.assertFalse(self.checks()["packed_material_hashes"])
         extra.unlink()
         self.assertTrue(all(self.checks().values()))
-        self.report["packed_asset_sha256"].pop("lod2_391_5820\\material_0.paa")
+        key = "lod2_391_5820\\material_0.paa"
+        self.report["packed_asset_sha256"][key] = "0" * 64
+        self.assertFalse(self.checks()["packed_material_hashes"])
+        self.report["packed_asset_sha256"][key] = self.report["source_asset_sha256"][key]
+        self.assertTrue(all(self.checks().values()))
+        self.report["packed_asset_sha256"].pop(key)
         self.assertFalse(self.checks()["packed_material_hashes"])
 
 

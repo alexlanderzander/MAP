@@ -1,7 +1,7 @@
 //! Pack a single generated building and check the actual PBO entries after reopening it.
 use anyhow::{Context, Result, ensure};
 use dayzmake_core::{
-    config::{Config, ConfigClass, ConfigEntry},
+    config::{Config, ConfigClass, ConfigEntry, is_rapified},
     odol::Odol,
     p3d::P3D,
     pbo::{PBO, PackOptions},
@@ -20,6 +20,25 @@ fn canonical_path(path: &str) -> String {
 
 fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
+}
+
+// PackOptions::build rapifies textual RVMATs, unlike PAA files. Check the
+// exact expected serialized material, not the unrelated text-file digest.
+fn verify_material_bytes(source: &[u8], packed: &[u8]) -> Result<()> {
+    if is_rapified(source) {
+        ensure!(source == packed, "pre-rapified material changed");
+    } else {
+        let config = Config::read(&mut Cursor::new(source), None, &[], &mut Warnings::new())?;
+        let mut expected = Vec::new();
+        config.write_rapified(&mut expected)?;
+        ensure!(expected == packed, "packed RVMAT differs from rapified source");
+    }
+    Ok(())
+}
+
+fn source_asset(folder: &Path, relative: &str) -> Result<Vec<u8>> {
+    let path = relative.split('\\').fold(folder.to_path_buf(), |p, part| p.join(part));
+    fs::read(&path).with_context(|| format!("Missing staged asset {}", path.display()))
 }
 
 fn lod_signature(lods: &[f32]) -> Result<Vec<String>> {
@@ -94,12 +113,16 @@ fn main() -> Result<()> {
     }
     let lod_resolution_bits = lod_signature(&lods)?;
     let mut packed_asset_sha256 = BTreeMap::new();
+    let mut source_asset_sha256 = BTreeMap::new();
     let mut staged_normals = Vec::new();
     let mut staged_specular = Vec::new();
     for material in &materials {
         let relative = material.trim_start_matches('\\').strip_prefix(&prefix_slash)
             .context("Unresolved external face material")?;
         let mat = archive.file_data(relative)?.with_context(|| format!("Missing packed material {relative}"))?;
+        let staged = source_asset(folder, relative)?;
+        verify_material_bytes(&staged, &mat).with_context(|| format!("Material {relative}"))?;
+        source_asset_sha256.insert(relative.to_owned(), digest(&staged));
         packed_asset_sha256.insert(relative.to_owned(), digest(&mat));
         let material_config = Config::read(&mut Cursor::new(mat), None, &[], &mut Warnings::new())?;
         let stage = class(material_config.root(), "Stage1")?;
@@ -142,6 +165,9 @@ fn main() -> Result<()> {
         if normalized.starts_with("dz\\") { continue; } // Vanilla roadway surface.
         let entry = normalized.strip_prefix(&prefix_slash).context("texture outside declared dependencies")?;
         let bytes = archive.file_data(entry)?.with_context(|| format!("missing texture {entry}"))?;
+        let staged = source_asset(folder, entry)?;
+        ensure!(staged == bytes, "packed PAA differs from staged source {entry}");
+        source_asset_sha256.insert(entry.to_owned(), digest(&staged));
         packed_asset_sha256.insert(entry.to_owned(), digest(&bytes));
         let paa = Paa::read(&mut Cursor::new(bytes))?;
         ensure!(paa.width() >= 4 && paa.mipmap_count() >= 2, "Incomplete PAA {entry}");
@@ -162,7 +188,8 @@ fn main() -> Result<()> {
         "format": format, "bytes": fs::metadata(output)?.len(), "prefix": prefix, "class": house_name,
         "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "specular_maps": staged_specular, "lod_count": lods.len(), "pbo_checksum_validated": true,
         "lod_resolution_bits": lod_resolution_bits, "model_sha256": model_sha256,
-        "pbo_sha256": pbo_sha256, "packed_asset_sha256": packed_asset_sha256
+        "pbo_sha256": pbo_sha256, "packed_asset_sha256": packed_asset_sha256,
+        "source_asset_sha256": source_asset_sha256
     }))?);
     Ok(())
 }
@@ -197,6 +224,23 @@ mod tests {
         let mut changed = baseline.clone();
         changed[1] = 4.;
         assert_ne!(lod_signature(&baseline).unwrap(), lod_signature(&changed).unwrap());
+    }
+
+    #[test]
+    fn textual_material_must_match_exact_rapification() {
+        let src = b"class Stage1 { texture = \"example_nohq.paa\"; };";
+        let config = Config::read(&mut Cursor::new(src), None, &[], &mut Warnings::new()).unwrap();
+        let mut packed = Vec::new();
+        config.write_rapified(&mut packed).unwrap();
+        assert_ne!(digest(src), digest(&packed));
+        assert!(verify_material_bytes(src, &packed).is_ok());
+        assert!(verify_material_bytes(&packed, &packed).is_ok());
+        let changed = b"class Stage1 { texture = \"wrong_nohq.paa\"; };";
+        assert!(verify_material_bytes(changed, &packed).is_err());
+        let mut damaged = packed.clone();
+        damaged[0] ^= 1;
+        assert!(verify_material_bytes(src, &damaged).is_err());
+        assert!(verify_material_bytes(&packed, &damaged).is_err());
     }
 
     #[test]
