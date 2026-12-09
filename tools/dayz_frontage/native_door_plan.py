@@ -24,6 +24,7 @@ BOTTOM, TOP = .13, 2.21
 OPEN_ANGLE = 90
 STEP = .5
 GAP = .013
+MAX_UNSUPPORTED_SWEEP_M2 = .001  # numerical/mesh seam allowance, not a partial-floor exemption
 
 
 def hash_file(path: Path) -> str:
@@ -42,6 +43,16 @@ def ground_roadway_coverage(road, floor_z, sweep):
     return float(sweep.intersection(unary_union(triangles)).area)
 
 
+def require_sweep_support(sweep, supported):
+    area = float(sweep.area)
+    if not math.isfinite(area) or area <= 0 or not math.isfinite(supported) or supported < 0 or supported > area + 1e-8:
+        raise ValueError("Invalid Roadway sweep area")
+    uncovered = max(0., area - supported)
+    if uncovered > MAX_UNSUPPORTED_SWEEP_M2:
+        raise ValueError(f"Opening door has unsupported swept floor: {uncovered:.6f}m2 of {area:.6f}m2")
+    return uncovered
+
+
 def test_ground_roadway_coverage():
     sweep = Polygon([(0, 0), (1, 0), (1, 1), (0, 1)])
     vertices = [[x, y, z] for z in (.04, 3.2) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]
@@ -52,7 +63,16 @@ def test_ground_roadway_coverage():
         actual = ground_roadway_coverage({"vertices": vertices, "faces": faces}, .04, sweep)
         if not math.isclose(actual, expected, abs_tol=1e-9):
             raise AssertionError(f"Door floor coverage {actual} != {expected}")
-    print("Ground Roadway coverage regression: 4 cases passed")
+    # A large unsupported region used to pass the fixed 0.60 m2 threshold.
+    for supported, expected in ((1., True), (.9995, True), (.75, False), (float("nan"), False), (1.01, False)):
+        try:
+            require_sweep_support(sweep, supported)
+            accepted = True
+        except ValueError:
+            accepted = False
+        if accepted != expected:
+            raise AssertionError(f"Sweep support acceptance {supported}: {accepted} != {expected}")
+    print("Ground Roadway coverage regression: 9 cases passed")
 
 
 def generate(pilot: Path, model: Path, config: Path) -> dict:
@@ -122,8 +142,7 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
         raise ValueError("Roadway uses an unapproved texture")
     floor_z = entry["interior"]["groundFloor"]["floor_top_m"]
     supported = ground_roadway_coverage(road, floor_z, padded_sweep)
-    if supported < .60:
-        raise ValueError(f"Opening door does not swing over surveyed floor (covered {supported:.3f}m2)")
+    uncovered = require_sweep_support(padded_sweep, supported)
 
     # The game native exporter uses local east, north, up. The door hinge is
     # vertical and its sound and action points are separate memory selections.
@@ -156,6 +175,8 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
             "thicknessM": THICKNESS,
             "sweptWallClearanceM": round(min_distance, 6),
             "sweptFloorCoverageM2": round(supported, 5),
+            "sweptFloorAreaM2": round(float(padded_sweep.area), 6),
+            "sweptFloorUnsupportedM2": round(uncovered, 6),
             "conservativeSweepPaddingM": GAP,
             "swingSamplingDegrees": STEP,
             "nativeAnimationTested": False
@@ -163,7 +184,9 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
     }
     (model/"door-plan.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps({"door_source_ready": True, "sweep_clearance_m": result["proof"]["sweptWallClearanceM"],
-                      "supported_floor_m2": result["proof"]["sweptFloorCoverageM2"]}))
+                      "supported_floor_m2": result["proof"]["sweptFloorCoverageM2"],
+                      "sweep_area_m2": result["proof"]["sweptFloorAreaM2"],
+                      "unsupported_floor_m2": result["proof"]["sweptFloorUnsupportedM2"]}))
     return result
 
 
