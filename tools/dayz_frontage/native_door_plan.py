@@ -30,6 +30,31 @@ def hash_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def ground_roadway_coverage(road, floor_z, sweep):
+    """Only horizontal triangles at the actual entry-floor elevation support the door."""
+    if not math.isfinite(floor_z):
+        raise ValueError("Invalid ground-floor elevation")
+    triangles = []
+    for face in road["faces"]:
+        vertices = [road["vertices"][i] for i in face]
+        if all(abs(p[2] - floor_z) <= .001 for p in vertices):
+            triangles.append(Polygon([p[:2] for p in vertices]))
+    return float(sweep.intersection(unary_union(triangles)).area)
+
+
+def test_ground_roadway_coverage():
+    sweep = Polygon([(0, 0), (1, 0), (1, 1), (0, 1)])
+    vertices = [[x, y, z] for z in (.04, 3.2) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    vertices += [[0, 0, .04], [1, 0, .04], [1, 1, .2]]
+    ground = [[0, 1, 2], [0, 2, 3]]
+    upper = [[4, 5, 6], [4, 6, 7]]
+    for faces, expected in ((ground, 1.), (upper, 0.), (ground[:1]+upper, .5), ([[8, 9, 10]], 0.)):
+        actual = ground_roadway_coverage({"vertices": vertices, "faces": faces}, .04, sweep)
+        if not math.isclose(actual, expected, abs_tol=1e-9):
+            raise AssertionError(f"Door floor coverage {actual} != {expected}")
+    print("Ground Roadway coverage regression: 4 cases passed")
+
+
 def generate(pilot: Path, model: Path, config: Path) -> dict:
     report = json.loads((pilot / "result.json").read_text(encoding="utf-8"))
     native_file = model / "dayz-native-source.json"
@@ -95,9 +120,8 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
     road = entry["roadway"]
     if road["surface"].lower() != r"dz\surfaces\data\roadway\concrete_ext.paa":
         raise ValueError("Roadway uses an unapproved texture")
-    floor_triangles = [Polygon([road["vertices"][i][:2] for i in face]) for face in road["faces"]]
-    ground = unary_union(floor_triangles)
-    supported = float(padded_sweep.intersection(ground).area)
+    floor_z = entry["interior"]["groundFloor"]["floor_top_m"]
+    supported = ground_roadway_coverage(road, floor_z, padded_sweep)
     if supported < .60:
         raise ValueError(f"Opening door does not swing over surveyed floor (covered {supported:.3f}m2)")
 
@@ -149,6 +173,7 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("sophienstrasse5_architecture.json"))
     args = parser.parse_args()
+    test_ground_roadway_coverage()
     generate(args.asset_dir, args.model_dir, args.manifest)
 
 
