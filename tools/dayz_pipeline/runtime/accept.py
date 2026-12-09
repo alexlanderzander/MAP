@@ -129,6 +129,10 @@ def observed(profiles, prefix):
     best = []
     for log in (*profiles.glob("*.RPT"), *profiles.glob("*.rpt"), *profiles.glob("script*.log")):
         text = log.read_bytes().decode("utf-8", errors="replace")
+        # A running server can be observed between writes of a single event.
+        # Never interpret a partial trailing record as an out-of-order event.
+        if text and not text.endswith(("\n", "\r")):
+            text = text[:max(text.rfind("\n"), text.rfind("\r")) + 1]
         events = re.findall(re.escape(prefix) + r"([A-Z_]+)\b", text)
         if any(event.startswith("FAIL_") for event in events):
             return events
@@ -137,7 +141,31 @@ def observed(profiles, prefix):
     return best
 
 
+def test_observed_partial_log():
+    """Run a deterministic log-reader regression without launching a server."""
+    with tempfile.TemporaryDirectory() as directory:
+        profiles = Path(directory)
+        prefix = "[MappedBuilding:regression] "
+        log = profiles / "DayZServer.RPT"
+        log.write_bytes((prefix+"WORLD\n"+prefix+"PLACED\n"+prefix+"CLOSED_B").encode())
+        if observed(profiles, prefix) != ["WORLD", "PLACED"]:
+            raise AssertionError("Partial trailing event must not fail the probe")
+        log.write_bytes((prefix+"WORLD\r\n"+prefix+"PLACED\r\n"+prefix+"CLOSED_BLOCKED\r\n").encode())
+        expected = ["WORLD", "PLACED", "CLOSED_BLOCKED"]
+        if observed(profiles, prefix) != expected:
+            raise AssertionError("Complete CRLF event must be observed")
+        other = profiles / "script.log"
+        other.write_bytes((prefix+"FAIL_CLO").encode())
+        if observed(profiles, prefix) != expected:
+            raise AssertionError("Incomplete failure event must not override complete observations")
+        other.write_bytes((prefix+"FAIL_CLOSED\n").encode())
+        if observed(profiles, prefix) != ["FAIL_CLOSED"]:
+            raise AssertionError("Complete failure event must override other logs")
+
+
 def run(args):
+    if args.prepare_only:
+        test_observed_partial_log()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     prefix = "[MappedBuilding:" + secrets.token_hex(8) + "] "
