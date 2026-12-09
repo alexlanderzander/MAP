@@ -121,6 +121,40 @@ class CorniceMeshTests(unittest.TestCase):
         self.assertFalse(maker.groups)
 
 
+class MasonryBoundaryTests(unittest.TestCase):
+    def test_exact_internal_seams_removed_without_changing_shell_or_collision(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        maker=arch.MeshMaker(facade,None)
+        maker.process_openings([])
+        self.assertEqual(len(maker.collision),3)
+        self.assertEqual(maker.proofs["internal_masonry_triangles_removed"],8)
+        self.assertAlmostEqual(maker.proofs["front_wall_area_m2"],5*arch.STREET_EAVE)
+        mesh=trimesh.util.concatenate([
+            trimesh.Trimesh(vertices=g["vertices"],faces=g["faces"],process=False)
+            for g in maker.groups.values()])
+        mesh.merge_vertices()
+        self.assertEqual(len(mesh.faces),28)
+        self.assertTrue(mesh.is_volume)
+        self.assertAlmostEqual(mesh.volume,5*arch.THICKNESS*arch.STREET_EAVE,places=7)
+        self.assertAlmostEqual(mesh.area,2*(5*arch.THICKNESS+5*arch.STREET_EAVE+
+                                           arch.THICKNESS*arch.STREET_EAVE),places=7)
+
+    def test_partial_or_ambiguous_faces_are_not_removed(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        q=[(0,0,0),(1,0,0),(1,1,0),(0,1,0)]
+        p=[(x*.5,y,z) for x,y,z in q]
+        for faces in ([q,p[::-1]],[q,q],[q,q[::-1],q]):
+            with self.subTest(faces=faces):
+                maker=arch.MeshMaker(facade,None)
+                maker.emit_masonry_boundary([(f,"masonry","stone") for f in faces])
+                self.assertEqual(maker.proofs["internal_masonry_triangles_removed"],0)
+                self.assertEqual(len(maker.groups[("masonry","stone")]["faces"]),2*len(faces))
+
+
 class Actual3DModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -147,6 +181,7 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertAlmostEqual(r["remaining_masonry_area_m2"]+r["real_opening_area_m2"],
                                r["surveyed_street_wall_area_m2"],places=2)
         self.assertLess(r["wall_collision_components"],180)
+        self.assertGreater(r["internal_masonry_triangles_removed"],0)
 
     def test_window_reveals_glass_and_pediments_are_3d_meshes(self):
         kinds={part["kind"] for part in self.source["visualSurfaces"]}
