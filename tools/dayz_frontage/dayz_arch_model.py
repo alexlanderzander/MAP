@@ -324,14 +324,17 @@ class MeshMaker:
         if d<.01:return
         nx=-(z1-z0)/d*width*.5; nz=(u1-u0)/d*width*.5
         outline=[(u0-nx,z0-nz),(u1-nx,z1-nz),(u1+nx,z1+nz),(u0+nx,z0+nz)]
-        self.profile(min(u0,u1),max(u0,u1),[( -.015, z0)],kind,mat) if False else None
         # Segment chosen by the slope midpoint; window must be inside one surveyed edge.
         center=(u0+u1)/2
         j=self.facade.segment(center)
         front=[self.facade.point(u,.22,z,j) for u,z in outline]
         back=[self.facade.point(u,-.055,z,j) for u,z in outline]
-        self.quad(front,kind,mat)
-        self.quad(back[::-1],kind,mat)
+        # The outline is CCW in (street distance, height). Since the
+        # facade's outward direction is left of the street tangent, this
+        # ordering points INWARD in 3D. Reverse the exposed cap, not the
+        # side quads. This matters for single-sided Resolution 3 and NOHQ.
+        self.quad(front[::-1],kind,mat)
+        self.quad(back,kind,mat)
         for i in range(4):
             k=(i+1)%4
             self.quad([front[i],front[k],back[k],back[i]],kind,mat)

@@ -12,6 +12,34 @@ PILOT = Path(os.environ.get("FRONTAGE_TEST_PILOT", str(ROOT / "facade_rebuild" /
 OUT = Path(os.environ.get("FRONTAGE_TEST_OUTPUT", str(ROOT / "facade_rebuild" / "new_model")))
 
 
+class PedimentMeshTests(unittest.TestCase):
+    def test_sloped_pediment_beam_is_closed_and_outward(self):
+        import numpy as np
+        # Survey-aligned straight edge, both ascending and descending
+        # beams, and both endpoint orders.
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        for endpoints in ((1.,2.,2.,2.5),(2.,2.5,3.,2.),(2.,2.5,1.,2.)):
+            with self.subTest(endpoints=endpoints):
+                maker=arch.MeshMaker(facade,None)
+                maker.beam2(*endpoints,"pediment_test","stone")
+                raw=maker.groups[("pediment_test","stone")]
+                mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+                self.assertEqual(len(mesh.faces),12)
+                self.assertTrue(mesh.is_watertight)
+                self.assertTrue(mesh.is_winding_consistent)
+                self.assertTrue(mesh.is_volume)
+                u0,z0,u1,z1=endpoints
+                self.assertAlmostEqual(mesh.volume,np.hypot(u1-u0,z1-z0)*.11*.275,places=7)
+                centers=mesh.triangles_center
+                exposed=mesh.face_normals[np.isclose(centers[:,1],.22)]
+                recessed=mesh.face_normals[np.isclose(centers[:,1],-.055)]
+                self.assertEqual(len(exposed),2)
+                self.assertEqual(len(recessed),2)
+                self.assertTrue(np.all(exposed[:,1]>.999))
+                self.assertTrue(np.all(recessed[:,1]<-.999))
+
+
 class Actual3DModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -53,6 +81,18 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertNotIn("photo_skin",kinds)
         self.assertFalse(self.metrics["source_photo_used_as_texture"])
         self.assertFalse(self.metrics["native_game_runtime_validated"])
+
+    def test_exported_pediments_have_consistent_outward_winding(self):
+        for kind in ("pediment_left","pediment_right"):
+            surfaces=[part for part in self.source["visualSurfaces"] if part["kind"]==kind]
+            self.assertEqual(len(surfaces),1)
+            surface=surfaces[0]
+            mesh=trimesh.Trimesh(vertices=surface["vertices"],faces=surface["faces"],process=True)
+            components=mesh.split(only_watertight=False)
+            self.assertEqual(len(components),6)
+            for beam in components:
+                self.assertEqual(len(beam.faces),12)
+                self.assertTrue(beam.is_volume, f"{kind} has inverted or open faces")
 
     def test_full_pbr_texture_set_is_generated(self):
         for material in arch.MATERIALS:
