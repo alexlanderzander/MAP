@@ -198,6 +198,58 @@ def test_mip_filter_and_audit():
             raise AssertionError("Corrupt PAA accepted")
 
 
+def audit_super_rvmat(rvmat: str, virtual: str):
+    """Check the generated Super shader contract before packaging source."""
+    for shader in ("PixelShaderID", "VertexShaderID"):
+        if re.findall(r'\b'+shader+r'\s*=\s*"([^"]+)"\s*;', rvmat) != ["Super"]:
+            raise ValueError(f"{shader}: expected exactly one Super shader")
+    declared = re.findall(r'\bclass\s+Stage(\d+)\b', rvmat)
+    stages = re.findall(
+        r'\bclass\s+Stage(\d+)\s*\{\s*texture\s*=\s*"([^"]+)"\s*;'
+        r'\s*uvSource\s*=\s*"([^"]+)"\s*;', rvmat)
+    if sorted(declared) != list("1234567") or len(stages) != 7:
+        raise ValueError("Expected exactly Super stages 1 through 7")
+    expected = (
+        virtual+"_nohq.paa", "#(argb,8,8,3)color(0.5,0.5,0.5,1,DT)",
+        "#(argb,8,8,3)color(0,0,0,0,MC)", "#(argb,8,8,3)color(1,1,1,1,AS)",
+        virtual+"_smdi.paa", "#(ai,64,64,1)fresnel(0.9,0.13)",
+        "#(argb,8,8,3)color(0,0,0,1,CO)")
+    for number, texture, uv in stages:
+        i = int(number)
+        if texture != expected[i-1] or uv != ("none" if i == 6 else "tex"):
+            raise ValueError(f"Super Stage{i}: unexpected texture or UV source")
+
+
+def test_super_rvmat_audit():
+    # Minimal source fixture, independent of the material generator.
+    virtual = "pilot/model"
+    textures = (
+        virtual+"_nohq.paa", "#(argb,8,8,3)color(0.5,0.5,0.5,1,DT)",
+        "#(argb,8,8,3)color(0,0,0,0,MC)", "#(argb,8,8,3)color(1,1,1,1,AS)",
+        virtual+"_smdi.paa", "#(ai,64,64,1)fresnel(0.9,0.13)",
+        "#(argb,8,8,3)color(0,0,0,1,CO)")
+    valid = 'PixelShaderID="Super"; VertexShaderID="Super";\n'
+    for i, texture in enumerate(textures, 1):
+        uv = "none" if i == 6 else "tex"
+        valid += f'class Stage{i} {{ texture="{texture}"; uvSource="{uv}"; }};\n'
+    audit_super_rvmat(valid, virtual)
+    for damaged in (
+        valid.replace("Stage7", "Stage8"),
+        valid.replace("Stage7", "Stage6"),
+        valid.replace('PixelShaderID="Super"', 'PixelShaderID="Normal"'),
+        valid.replace('uvSource="none"', 'uvSource="tex"'),
+        valid.replace(textures[3], textures[2]),
+        valid.replace(textures[0], "other/nohq.paa"),
+        valid+'class Stage8 {};',
+    ):
+        try:
+            audit_super_rvmat(damaged, virtual)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid Super material accepted")
+
+
 def audit_materials(directory: Path, files: dict, model_path: str) -> dict:
     audit = {}
     for key, finish in NATIVE_FINISH.items():
@@ -205,13 +257,10 @@ def audit_materials(directory: Path, files: dict, model_path: str) -> dict:
         if key != "brick":
             virtual += "_finish_" + finish
         rvmat = (directory/files[key+"_rvmat"]).read_text(encoding="ascii")
-        stages = re.findall(r'class Stage(\d+)\s*\{\s*texture="([^"]+)"', rvmat)
-        if len(stages) != 7 or len(dict(stages)) != 7:
-            raise ValueError(f"{key}: incomplete or duplicate shader stages")
-        stages = dict(stages)
-        if (stages.get("1") != virtual+"_nohq.paa"
-                or stages.get("5") != virtual+"_smdi.paa"):
-            raise ValueError(f"{key}: RVMAT references a wrong normal or specular map")
+        try:
+            audit_super_rvmat(rvmat, virtual)
+        except ValueError as exc:
+            raise ValueError(f"{key}: {exc}") from exc
         for map_key, normal in ((key,False),(key+"_nohq",True),(key+"_smdi",False)):
             file = directory/files[map_key]
             audit[file.name] = audit_paa(file.read_bytes(), normal=normal)
@@ -224,6 +273,7 @@ def audit_materials(directory: Path, files: dict, model_path: str) -> dict:
 
 def bundle(model_dir: Path):
     test_mip_filter_and_audit()
+    test_super_rvmat_audit()
     report=json.loads((model_dir/"validation.json").read_text(encoding="utf-8"))
     if report["survey_citygml_id"]!=ID or report["source_photo_used_as_texture"]:
         raise ValueError("Refuse unmatched geometry/photo textures")
