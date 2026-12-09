@@ -37,6 +37,65 @@ def face_components(mesh):
         yield part
 
 
+class PackedSourceReceiptTests(unittest.TestCase):
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+        import reference_quality as quality
+        self.quality = quality
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.addon = root / "addon"
+        tile = self.addon / "lod2_391_5820"
+        tile.mkdir(parents=True)
+        self.animated = tile / "house.p3d"
+        self.pbo = root / "house.pbo"
+        self.animated.write_bytes(b"MLOD fixture")
+        self.pbo.write_bytes(b"source fixture")
+        assets = {}
+        for suffix, count in (("paa", 27), ("rvmat", 9)):
+            for i in range(count):
+                path = tile / f"material_{i}.{suffix}"
+                path.write_bytes(path.name.encode("ascii"))
+                assets[f"{tile.name}\\{path.name}"] = quality.sha(path)
+        self.report = {"model_sha256": quality.sha(self.animated),
+                       "pbo_sha256": quality.sha(self.pbo),
+                       "packed_asset_sha256": assets}
+
+    def checks(self):
+        return self.quality.packed_source_checks(
+            self.addon, self.animated, self.pbo, self.report)
+
+    def test_exact_receipt_and_same_size_model_or_pbo_tampering(self):
+        self.assertTrue(all(self.checks().values()))
+        for path, key in ((self.animated, "packed_model_hash"),
+                          (self.pbo, "packed_pbo_hash")):
+            with self.subTest(key=key):
+                original = path.read_bytes()
+                path.write_bytes(b"x" + original[1:])
+                self.assertEqual(len(path.read_bytes()), len(original))
+                self.assertFalse(self.checks()[key])
+                path.write_bytes(original)
+        self.assertTrue(all(self.checks().values()))
+
+    def test_material_receipt_rejects_replaced_missing_or_extra_assets(self):
+        path = self.animated.parent / "material_0.paa"
+        original = path.read_bytes()
+        path.write_bytes(b"x" + original[1:])
+        self.assertFalse(self.checks()["packed_material_hashes"])
+        path.write_bytes(original)
+        path.unlink()
+        self.assertFalse(self.checks()["packed_material_hashes"])
+        path.write_bytes(original)
+        extra = self.animated.parent / "unexpected.rvmat"
+        extra.write_bytes(b"extra")
+        self.assertFalse(self.checks()["packed_material_hashes"])
+        extra.unlink()
+        self.assertTrue(all(self.checks().values()))
+        self.report["packed_asset_sha256"].pop("lod2_391_5820\\material_0.paa")
+        self.assertFalse(self.checks()["packed_material_hashes"])
+
+
 class PedimentMeshTests(unittest.TestCase):
     def test_face_component_audit_rejects_inverted_and_open_mesh(self):
         boxes=[]

@@ -19,6 +19,24 @@ def sha(path):
 def read(path):return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def packed_source_checks(addon, animated, source_pbo, report):
+    """Bind the packer's receipt to the exact staged model and material bytes."""
+    assets = sorted(p for p in animated.parent.iterdir()
+                    if p.is_file() and p.suffix.lower() in (".paa", ".rvmat"))
+    expected = {p.relative_to(addon).as_posix().replace("/", "\\").lower(): sha(p)
+                for p in assets}
+    return {
+        "packed_pbo_hash": report.get("pbo_sha256") == sha(source_pbo),
+        "packed_model_hash": report.get("model_sha256") == sha(animated),
+        "packed_material_hashes": (
+            sum(p.suffix.lower() == ".paa" for p in assets) == 27
+            and sum(p.suffix.lower() == ".rvmat" for p in assets) == 9
+            and len(expected) == 36
+            and report.get("packed_asset_sha256") == expected
+        ),
+    }
+
+
 def inspect(root):
     root=Path(root)
     validation=read(root/"validation.json")
@@ -41,6 +59,7 @@ def inspect(root):
         "mlod_header":model.open("rb").read(4)==b"MLOD" and animated.open("rb").read(4)==b"MLOD",
         "pbo_checksum_and_class":pbo["pbo_checksum_validated"] is True and pbo["class"]==source["className"]
                                  and pbo["format"]=="MLOD" and pbo["bytes"]==source_pbo.stat().st_size,
+        **packed_source_checks(root/"door/addon", animated, source_pbo, pbo),
         "material_dependencies":all(len(pbo[k])==9 for k in ("materials","normal_maps","specular_maps")),
         "lods":pbo["lod_count"]==7 and all(k in record["lods"] for k in
                 ("Geometry","View Geometry","Fire Geometry","Roadway")),
