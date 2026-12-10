@@ -10,6 +10,19 @@ import numpy as np
 from PIL import Image
 
 
+ROOF_COLUMNS = 10
+ROOF_COURSES = 10
+
+
+def roof_seam_distance(u, v):
+    """Metre-scaled staggered joints; even course count preserves tile parity."""
+    rows = np.floor(v * ROOF_COURSES).astype(int)
+    xphase = (u * ROOF_COLUMNS + (rows % 2) * .5) % 1
+    yphase = (v * ROOF_COURSES) % 1
+    return np.minimum(np.minimum(xphase, 1-xphase) * (2/ROOF_COLUMNS),
+                      np.minimum(yphase, 1-yphase) * (2/ROOF_COURSES))
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -99,9 +112,7 @@ def generate(out, materials, size=512):
             rough=.53+.24*worn+.04*medium
         elif key=="roof":
             # Staggered slate-like roofing seams and lichen; no photographic sky.
-            rows=np.floor(v*9).astype(int)
-            p=(u*10+(rows%2)*.5)%1
-            seam=np.minimum(np.minimum(p,1-p)*.2,np.minimum(v*9%1,1-v*9%1)*(2/9))
+            seam=roof_seam_distance(u,v)
             joint=np.clip(seam/.006,0,1)
             patch=np.clip(noise(rng,size,22,17)+broad*.4-.5,0,1)
             color=base+(broad*9+medium*7+fine*2)[...,None]
@@ -139,7 +150,8 @@ def generate(out, materials, size=512):
                       "relief_range_mm":round(float(np.ptp(height))*1000,3),
                       "normal_sha_is_separate_from_color":True}
     (out/"weathering.json").write_text(json.dumps({
-        "version":2,"texture_resolution":size,"uv_repeat_m":2.0,
+        "version":3,"texture_resolution":size,"uv_repeat_m":2.0,
+        "roof_columns":ROOF_COLUMNS,"roof_courses":ROOF_COURSES,
         "brick_width_mm":250,"brick_course_height_mm":round(2000/28,2),
         "weathering":"inferred, original procedural material art; not an observed building condition",
         "materials":metrics},indent=2)+"\n")

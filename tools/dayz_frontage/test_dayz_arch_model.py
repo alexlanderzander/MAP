@@ -37,6 +37,26 @@ def face_components(mesh):
         yield part
 
 
+class RoofMaterialTests(unittest.TestCase):
+    def test_roof_seams_tile_in_both_axes(self):
+        import numpy as np
+        from weathered_materials import roof_seam_distance
+        u = np.linspace(.005, .995, 100)[None, :]
+        v = np.linspace(.015, .985, 97)[:, None]
+        reference = roof_seam_distance(u, v)
+        for du, dv in ((1, 0), (0, 1), (-1, -1)):
+            np.testing.assert_allclose(roof_seam_distance(u+du, v+dv), reference, atol=1e-12, rtol=0)
+
+    def test_stagger_continues_across_tile_edge(self):
+        import numpy as np
+        from weathered_materials import roof_seam_distance
+        x = np.array([0., .05])
+        for row in range(-1, 11):
+            v = (row+.5)/10
+            expected = [0., .1] if row % 2 == 0 else [.1, 0.]
+            np.testing.assert_allclose(roof_seam_distance(x, v), expected, atol=1e-12, rtol=0)
+
+
 class PackedSourceReceiptTests(unittest.TestCase):
     def setUp(self):
         from tempfile import TemporaryDirectory
