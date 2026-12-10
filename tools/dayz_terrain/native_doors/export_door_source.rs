@@ -373,14 +373,22 @@ impl Door {
                 );
                 if changed && a.is_selection() {
                     ensure!(
-                        b.data[..n_points] == a.data[..n_points]
-                            && b.data[n_points + 8..n_points + 8 + n_faces] == a.data[n_points..],
-                        "Original components did not retain their memberships"
+                        a.data.len() == n_points + n_faces
+                            && b.data.len() == n_points + 8 + n_faces + 6
+                            && b.data[..n_points] == a.data[..n_points]
+                            && b.data[n_points..n_points + 8].iter().all(|&w| w == 0)
+                            && b.data[n_points + 8..n_points + 8 + n_faces] == a.data[n_points..]
+                            && b.data[n_points + 8 + n_faces..].iter().all(|&w| w == 0),
+                        "Original components did not retain their memberships or include moving door geometry"
                     );
                 } else if changed && a.name == "#Mass#" {
                     ensure!(
-                        b.data.starts_with(&a.data) && b.data.len() == a.data.len() + 32,
-                        "Original mass buffer changed"
+                        a.data.len() == n_points * 4
+                            && b.data.starts_with(&a.data)
+                            && b.data.len() == a.data.len() + 32
+                            && b.data[a.data.len()..].chunks_exact(4)
+                                .all(|bytes| bytes == 2_f32.to_le_bytes().as_slice()),
+                        "Original mass buffer or moving door mass changed"
                     );
                 } else {
                     ensure!(
@@ -730,6 +738,61 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn readback_rejects_static_selection_leaks_and_changed_door_mass() {
+        let door = Door {
+            detail_textures: BTreeSet::new(),
+            vertices: [
+                [0., 0., 0.], [1., 0., 0.], [1., 0., 1.], [0., 0., 1.],
+                [0., 2., 0.], [1., 2., 0.], [1., 2., 1.], [0., 2., 1.],
+            ],
+            memory: [[0.; 3]; 4],
+        };
+        let baseline = || {
+            let mut lod = LOD::new(GEOMETRY);
+            lod.points.extend([[3., 0., 0.], [4., 0., 0.], [3., 1., 0.]].map(point));
+            let mut face = Face::new();
+            for index in 0..3 {
+                let mut v = Vertex::new();
+                v.point_index = index;
+                face.vertices.push(v);
+            }
+            lod.faces.push(face);
+            lod.taggs.push(Tagg::new(1, "component01", vec![1; 4]));
+            lod.taggs.push(Tagg::new(1, "#Mass#", 2_f32.to_le_bytes().repeat(3)));
+            let mut p3d = P3D::new(0x101);
+            p3d.lods.push(lod);
+            p3d
+        };
+        let base = baseline();
+        let mut model = baseline();
+        door.append(&mut model.lods[0]).unwrap();
+        let mut memory = LOD::new(MEMORY);
+        memory.points.extend(door.memory.map(point));
+        memory.taggs.extend([
+            Tagg::new(1, AXIS, vec![1, 1, 0, 0]),
+            Tagg::new(1, SOUND, vec![0, 0, 1, 0]),
+            Tagg::new(1, SELECTION, vec![0, 0, 0, 1]),
+        ]);
+        model.lods.push(memory);
+        door.verify(&base, &model).unwrap();
+        // Both point and face padding in static selections must remain zero.
+        for index in [3, 12] {
+            model.lods[0].taggs[0].data[index] = 1;
+            let error = door.verify(&base, &model).unwrap_err();
+            assert!(error.to_string().contains("memberships"));
+            model.lods[0].taggs[0].data[index] = 0;
+        }
+        let removed = model.lods[0].taggs[0].data.pop().unwrap();
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[0].taggs[0].data.push(removed);
+        model.lods[0].taggs[1].data[12..16].copy_from_slice(&0_f32.to_le_bytes());
+        let error = door.verify(&base, &model).unwrap_err();
+        assert!(error.to_string().contains("door mass"));
+        model.lods[0].taggs[1].data[12..16].copy_from_slice(&2_f32.to_le_bytes());
+        door.verify(&base, &model).unwrap();
+    }
 
     #[test]
     fn winding_forms_a_convex_slab_and_rejects_a_moved_corner() {
