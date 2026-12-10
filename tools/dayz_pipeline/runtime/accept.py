@@ -178,6 +178,11 @@ def observed(profiles, prefix):
         events = re.findall(re.escape(prefix) + r"([A-Z_]+)\b", text)
         if any(event.startswith("FAIL_") for event in events):
             return events
+        # Mirrored fresh logs may lag, but their observations must agree.
+        # A longer successful log must not hide a contradictory shorter log.
+        shared = min(len(events), len(best))
+        if events[:shared] != best[:shared]:
+            return ["FAIL_LOG_SEQUENCE"]
         if len(events) > len(best):
             best = events
     return best
@@ -203,6 +208,22 @@ def test_observed_partial_log():
         other.write_bytes((prefix+"FAIL_CLOSED\n").encode())
         if observed(profiles, prefix) != ["FAIL_CLOSED"]:
             raise AssertionError("Complete failure event must override other logs")
+
+        complete = STEPS
+        log.write_text("".join(prefix + event + "\n" for event in complete), encoding="utf-8")
+        other.write_text("".join(prefix + event + "\n" for event in complete[:2]), encoding="utf-8")
+        if observed(profiles, prefix) != complete:
+            raise AssertionError("A lagging mirrored log may be a valid prefix")
+        other.write_text(prefix + "WORLD\n" + prefix + "OPEN_CLEAR\n", encoding="utf-8")
+        if observed(profiles, prefix) != ["FAIL_LOG_SEQUENCE"]:
+            raise AssertionError("A contradictory shorter log must veto apparent success")
+        other.write_text("".join(prefix + event + "\n" for event in complete[:-1] + ["PLACED"]), encoding="utf-8")
+        if observed(profiles, prefix) != ["FAIL_LOG_SEQUENCE"]:
+            raise AssertionError("Equal-length contradictory logs must veto apparent success")
+        other.write_text("".join(prefix + event + "\n" for event in complete), encoding="utf-8")
+        if observed(profiles, prefix) != complete:
+            raise AssertionError("Identical mirrored logs must not duplicate events")
+        print("Mission log regression: 8 cases passed")
 
 
 def run(args):
