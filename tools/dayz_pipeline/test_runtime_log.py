@@ -12,13 +12,38 @@ class RuntimeObservations(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             current = "[MappedBuilding:current] "
-            (root / "old.RPT").write_text("\n".join("[MappedBuilding:old] " + s for s in STEPS))
+
+            def write(path, events, prefix=current):
+                path.write_text("".join(prefix + s + "\n" for s in events), encoding="utf-8")
+
+            write(root / "old.RPT", STEPS, "[MappedBuilding:old] ")
             script = root / "script_test.log"
-            script.write_text("\n".join(current + s for s in STEPS[:3]))
+            server = root / "server.RPT"
+            write(script, STEPS[:3])
             self.assertEqual(observed(root, current), STEPS[:3])
-            (root / "server.RPT").write_text("\n".join(current + s for s in STEPS[3:]))
-            self.assertNotEqual(observed(root, current), STEPS)
-            script.write_text("\n".join(current + s for s in STEPS))
+            write(server, STEPS[3:])
+            self.assertEqual(observed(root, current), ["FAIL_LOG_SEQUENCE"])
+            write(script, STEPS)
+            self.assertEqual(observed(root, current), ["FAIL_LOG_SEQUENCE"])
+            write(server, STEPS[:3])
             self.assertEqual(observed(root, current), STEPS)
-            (root / "server.RPT").write_text(current + "FAIL_ROADWAY")
+            write(server, STEPS)
+            self.assertEqual(observed(root, current), STEPS)
+            write(server, ["FAIL_ROADWAY"])
+            self.assertIn("FAIL_ROADWAY", observed(root, current))
+
+    def test_unterminated_records_do_not_count(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            current = "[MappedBuilding:current] "
+            script = root / "script_test.log"
+            full = "".join(current + s + "\r\n" for s in STEPS)
+            script.write_bytes(full.rstrip("\r\n").encode())
+            self.assertEqual(observed(root, current), STEPS[:-1])
+            script.write_bytes(full.encode())
+            self.assertEqual(observed(root, current), STEPS)
+            server = root / "server.RPT"
+            server.write_bytes((current + "FAIL_ROADWAY").encode())
+            self.assertEqual(observed(root, current), STEPS)
+            server.write_bytes((current + "FAIL_ROADWAY\n").encode())
             self.assertIn("FAIL_ROADWAY", observed(root, current))
