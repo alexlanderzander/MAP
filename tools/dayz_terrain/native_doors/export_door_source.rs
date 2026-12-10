@@ -363,7 +363,8 @@ impl Door {
                         .iter()
                         .zip(&lod.faces)
                         .all(|(a, b)| same_face(a, b))
-                    && lod.face_normals.starts_with(&old.face_normals),
+                    && lod.face_normals.starts_with(&old.face_normals)
+                    && lod.face_normals.len() == old.face_normals.len() + if changed { 6 } else { 0 },
                 "Original building buffers did not survive"
             );
             for (a, b) in old.taggs.iter().zip(&lod.taggs) {
@@ -404,32 +405,44 @@ impl Door {
                     .find(|tag| tag.name == SELECTION)
                     .context("Door lost its bone")?;
                 let weight = self.selection(&old.faces, n_points, old.resolution < 1_000.)?;
-                ensure!(selection.data == weight, "Wrong exported door membership");
+                ensure!(selection.active == 1 && selection.data == weight, "Wrong exported door membership");
                 if [GEOMETRY, VIEW, FIRE].contains(&lod.resolution) {
                     let name = Self::component(old)?;
                     ensure!(
                         lod.taggs
                             .iter()
-                            .any(|tag| tag.name == name && tag.data == weight),
+                            .any(|tag| tag.name == name && tag.active == 1 && tag.data == weight),
                         "Lost dedicated moving collision component"
                     );
                 }
                 ensure!(
                     lod.points[n_points..]
                         .iter()
-                        .map(|p| p.coords)
-                        .eq(self.vertices.iter().map(|&p| point(p).coords)),
+                        .map(|p| (p.coords, p.flags))
+                        .eq(self.vertices.iter().map(|&p| { let p = point(p); (p.coords, p.flags) })),
                     "Door vertices changed after export"
                 );
                 let mut edges = BTreeSet::new();
-                for (face, expected) in lod.faces[n_faces..].iter().zip(Self::face_order()) {
-                    let actual: Vec<_> = face
-                        .vertices
-                        .iter()
-                        .map(|vertex| vertex.point_index as usize - n_points)
-                        .collect();
-                    ensure!(actual == expected, "Door slab face changed after export");
-                    for (&a, &b) in actual.iter().zip(actual.iter().cycle().skip(1)) {
+                for (i, (face, expected)) in lod.faces[n_faces..].iter().zip(Self::face_order()).enumerate() {
+                    let normal_index = old.face_normals.len() + i;
+                    let normal = normalized(self.vertices[expected[0]], self.vertices[expected[1]], self.vertices[expected[2]])?;
+                    ensure!(
+                        lod.face_normals[normal_index] == normal,
+                        "Door slab normal changed after export"
+                    );
+                    let mut expected_face = Face::new();
+                    if lod.resolution < 1_000. {
+                        expected_face.texture = COLOR.to_owned();
+                    }
+                    for (index, uv) in expected.into_iter().zip([(0., 0.), (0., 1.), (1., 1.), (1., 0.)]) {
+                        let mut vertex = Vertex::new();
+                        vertex.point_index = (n_points + index) as u32;
+                        vertex.normal_index = normal_index as u32;
+                        vertex.uv = uv;
+                        expected_face.vertices.push(vertex);
+                    }
+                    ensure!(same_face(face, &expected_face), "Door slab face changed after export");
+                    for (&a, &b) in expected.iter().zip(expected.iter().cycle().skip(1)) {
                         ensure!(edges.insert((a, b)), "Door slab repeats a directed edge");
                     }
                 }
@@ -446,6 +459,8 @@ impl Door {
             .context("Missing door memory")?;
         ensure!(
             memory.faces.is_empty()
+                && memory.face_normals.is_empty()
+                && memory.taggs.iter().all(|tag| tag.active == 1)
                 && memory
                     .taggs
                     .iter()
@@ -458,8 +473,8 @@ impl Door {
                 && memory
                     .points
                     .iter()
-                    .map(|p| p.coords)
-                    .eq(self.memory.iter().map(|&p| point(p).coords)),
+                    .map(|p| (p.coords, p.flags))
+                    .eq(self.memory.iter().map(|&p| { let p = point(p); (p.coords, p.flags) })),
             "The original hinge, sound and action coordinates did not survive"
         );
         Ok(())
@@ -791,6 +806,53 @@ mod tests {
         let error = door.verify(&base, &model).unwrap_err();
         assert!(error.to_string().contains("door mass"));
         model.lods[0].taggs[1].data[12..16].copy_from_slice(&2_f32.to_le_bytes());
+        door.verify(&base, &model).unwrap();
+    }
+
+    #[test]
+    fn readback_rejects_changed_door_surface_normals_and_inactive_memory() {
+        let door = Door {
+            detail_textures: BTreeSet::new(),
+            vertices: [
+                [0., 0., 0.], [1., 0., 0.], [1., 0., 1.], [0., 0., 1.],
+                [0., 2., 0.], [1., 2., 0.], [1., 2., 1.], [0., 2., 1.],
+            ],
+            memory: [[0.; 3]; 4],
+        };
+        let baseline = || {
+            let mut p3d = P3D::new(0x101);
+            p3d.lods.push(LOD::new(1.));
+            p3d
+        };
+        let base = baseline();
+        let mut model = baseline();
+        door.append(&mut model.lods[0]).unwrap();
+        let mut memory = LOD::new(MEMORY);
+        memory.points.extend(door.memory.map(point));
+        memory.taggs.extend([
+            Tagg::new(1, AXIS, vec![1, 1, 0, 0]),
+            Tagg::new(1, SOUND, vec![0, 0, 1, 0]),
+            Tagg::new(1, SELECTION, vec![0, 0, 0, 1]),
+        ]);
+        model.lods.push(memory);
+        door.verify(&base, &model).unwrap();
+        // Keep the topology identical while corrupting shading, UVs or texture.
+        let normal = model.lods[0].face_normals[0];
+        model.lods[0].face_normals[0] = (0., 0., 0.);
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[0].face_normals[0] = normal;
+        model.lods[0].faces[0].vertices[0].normal_index = 99;
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[0].faces[0].vertices[0].normal_index = 0;
+        model.lods[0].faces[0].vertices[0].uv = (0.5, 0.5);
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[0].faces[0].vertices[0].uv = (0., 0.);
+        model.lods[0].faces[0].texture.clear();
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[0].faces[0].texture = COLOR.to_owned();
+        model.lods[1].taggs[0].active = 0;
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[1].taggs[0].active = 1;
         door.verify(&base, &model).unwrap();
     }
 
