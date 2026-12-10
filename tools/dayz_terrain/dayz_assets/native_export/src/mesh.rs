@@ -621,6 +621,16 @@ pub fn collision(resolution: f32, components: &[Mesh]) -> Result<LOD> {
         }
         ensure!(edges.values().all(|&(count, direction)| count == 2 && direction == 0),
                 "Collision component {index} is not a closed consistently wound shell");
+        // Source outward winding becomes inward-facing after the E/N/H
+        // to E/H/N axis swap. Every face must support the entire convex
+        // component on its positive side (within f32 coordinate roundoff).
+        // Closed, consistently wound meshes alone can still be concave.
+        for face in &mesh.faces {
+            let normal = mesh.normal(face)?;
+            let origin = mesh.points[face[0]];
+            ensure!(mesh.points.iter().all(|&p| dot(normal, difference(p, origin)) >= -0.0001),
+                    "Collision component {index} is nonconvex or has reversed shell winding");
+        }
         mesh.append(&mut lod, "", false)?;
     }
     let (mut vertex_offset, mut face_offset) = (0, lod.points.len());
@@ -877,6 +887,29 @@ mod tests {
                 vec![[0.,0.,0.], [2.,0.,0.], [0.,2.,0.]], vec![vec![0,1,2]]
             ).unwrap();
             assert!(collision(resolution, &[triangle]).is_err());
+        }
+    }
+
+    #[test]
+    fn collision_lods_reject_concave_and_globally_reversed_shells() {
+        for resolution in [GEOMETRY, VIEW, FIRE] {
+            let (mut solid, _) = prism(&[[0.,0.], [2.,0.], [2.,2.], [0.,2.]], [0.,2.]).unwrap();
+            assert!(collision(resolution, std::slice::from_ref(&solid)).is_ok());
+            // Reversing every face preserves the closed edge topology.
+            for face in &mut solid.faces { face.reverse(); }
+            assert!(collision(resolution, std::slice::from_ref(&solid)).is_err());
+            for face in &mut solid.faces { face.reverse(); }
+
+            // Replace the top with a downward-pointing, closed indentation.
+            // These are already native E/H/N coordinates.
+            solid.points.push([1.,1.,1.]);
+            solid.faces.retain(|face| !face.iter().all(|&i| i >= 4));
+            solid.faces.extend([vec![4,5,8], vec![5,6,8], vec![6,7,8], vec![7,4,8]]);
+            let error = match collision(resolution, &[solid]) {
+                Ok(_) => panic!("accepted a concave collision component"),
+                Err(error) => error,
+            };
+            assert!(error.to_string().contains("nonconvex"), "{error}");
         }
     }
 
