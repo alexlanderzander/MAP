@@ -71,6 +71,7 @@ fn read_mlod(bytes: &[u8]) -> Result<P3D> {
 
 struct Door {
     detail_textures: BTreeSet<String>,
+    surface: Option<(String, String)>,
     vertices: [Coord; 8],
     memory: [Coord; 4],
 }
@@ -151,9 +152,26 @@ impl Door {
                 detail_textures.insert(path.to_string());
             }
         }
-        let door = Self { vertices, memory, detail_textures };
+        // Only this mapped pilot stages the full wood CO/NOHQ/SMDI family.
+        // Keep the other legacy fixtures independent of these asset paths.
+        let surface = (id == "DEBE01YYK00006AF").then(|| Self::wood_surface(&native_path));
+        let door = Self { vertices, memory, detail_textures, surface };
         door.verify_convex()?;
         Ok(door)
+    }
+
+    fn wood_surface(native_path: &str) -> (String, String) {
+        let stem = native_path.trim_end_matches(".p3d");
+        (format!("{stem}_finish_wood_co.paa"), format!("{stem}_finish_wood_facade.rvmat"))
+    }
+
+    fn apply_surface(&self, face: &mut Face) {
+        if let Some((texture, material)) = &self.surface {
+            face.texture = texture.clone();
+            face.material = material.clone();
+        } else {
+            face.texture = COLOR.to_owned();
+        }
     }
 
     fn face_order() -> [[usize; 4]; 6] {
@@ -265,7 +283,7 @@ impl Door {
             lod.face_normals.push(normal);
             let mut face = Face::new();
             if visible {
-                face.texture = COLOR.to_owned();
+                self.apply_surface(&mut face);
             }
             for (index, uv) in order
                 .into_iter()
@@ -432,7 +450,7 @@ impl Door {
                     );
                     let mut expected_face = Face::new();
                     if lod.resolution < 1_000. {
-                        expected_face.texture = COLOR.to_owned();
+                        self.apply_surface(&mut expected_face);
                     }
                     for (index, uv) in expected.into_iter().zip([(0., 0.), (0., 1.), (1., 1.), (1., 0.)]) {
                         let mut vertex = Vertex::new();
@@ -758,6 +776,7 @@ mod tests {
     fn readback_rejects_static_selection_leaks_and_changed_door_mass() {
         let door = Door {
             detail_textures: BTreeSet::new(),
+            surface: None,
             vertices: [
                 [0., 0., 0.], [1., 0., 0.], [1., 0., 1.], [0., 0., 1.],
                 [0., 2., 0.], [1., 2., 0.], [1., 2., 1.], [0., 2., 1.],
@@ -811,8 +830,13 @@ mod tests {
 
     #[test]
     fn readback_rejects_changed_door_surface_normals_and_inactive_memory() {
+        let native_path = r"riffy\berlinfull\models\city\lod2_391_5820\berlin_debe01yyk00006af_exterior.p3d";
+        let (texture, material) = Door::wood_surface(native_path);
+        assert_eq!(texture, r"riffy\berlinfull\models\city\lod2_391_5820\berlin_debe01yyk00006af_exterior_finish_wood_co.paa");
+        assert_eq!(material, r"riffy\berlinfull\models\city\lod2_391_5820\berlin_debe01yyk00006af_exterior_finish_wood_facade.rvmat");
         let door = Door {
             detail_textures: BTreeSet::new(),
+            surface: Some((texture.clone(), material.clone())),
             vertices: [
                 [0., 0., 0.], [1., 0., 0.], [1., 0., 1.], [0., 0., 1.],
                 [0., 2., 0.], [1., 2., 0.], [1., 2., 1.], [0., 2., 1.],
@@ -836,6 +860,11 @@ mod tests {
         ]);
         model.lods.push(memory);
         door.verify(&base, &model).unwrap();
+        assert!(model.lods[0].faces.iter().all(|f| f.texture == texture && f.material == material));
+        let mut collision = LOD::new(GEOMETRY);
+        collision.taggs.push(Tagg::new(1, "component01", vec![]));
+        door.append(&mut collision).unwrap();
+        assert!(collision.faces.iter().all(|f| f.texture.is_empty() && f.material.is_empty()));
         // Keep the topology identical while corrupting shading, UVs or texture.
         let normal = model.lods[0].face_normals[0];
         model.lods[0].face_normals[0] = (0., 0., 0.);
@@ -849,7 +878,10 @@ mod tests {
         model.lods[0].faces[0].vertices[0].uv = (0., 0.);
         model.lods[0].faces[0].texture.clear();
         assert!(door.verify(&base, &model).is_err());
-        model.lods[0].faces[0].texture = COLOR.to_owned();
+        model.lods[0].faces[0].texture = texture;
+        model.lods[0].faces[0].material.clear();
+        assert!(door.verify(&base, &model).is_err());
+        model.lods[0].faces[0].material = material;
         model.lods[1].taggs[0].active = 0;
         assert!(door.verify(&base, &model).is_err());
         model.lods[1].taggs[0].active = 1;
@@ -860,6 +892,7 @@ mod tests {
     fn winding_forms_a_convex_slab_and_rejects_a_moved_corner() {
         let mut door = Door {
             detail_textures: BTreeSet::new(),
+            surface: None,
             vertices: [
                 [0., 0., 0.],
                 [1., 0., 0.],
