@@ -149,6 +149,19 @@ impl Mesh {
                 .all(|&index| dot(unit, difference(self.points[index], first)).abs() <= 1e-4),
             "Source quad is not planar"
         );
+        // A planar quad can still be concave, self-intersecting or have a
+        // collapsed corner. A single normal is not enough to validate it.
+        if face.len() == 4 {
+            ensure!(
+                (0..4).all(|i| {
+                    let a = self.points[face[i]];
+                    let b = self.points[face[(i + 1) % 4]];
+                    let c = self.points[face[(i + 2) % 4]];
+                    dot(unit, cross(difference(b, a), difference(c, b))) > 1e-10
+                }),
+                "Source quad is not strictly convex or consistently wound"
+            );
+        }
         Ok(unit)
     }
 
@@ -787,6 +800,23 @@ mod tests {
                 .len(),
             2
         );
+    }
+
+    #[test]
+    fn source_quads_reject_invalid_planar_boundary() {
+        let face = vec![vec![0, 1, 2, 3]];
+        for points in [
+            // Bow tie, concave arrow, and a collapsed fourth corner.
+            vec![[0.,0.,0.], [2.,2.,0.], [0.,2.,0.], [2.,0.,0.]],
+            vec![[0.,0.,0.], [2.,0.,0.], [0.5,0.5,0.], [0.,2.,0.]],
+            vec![[0.,0.,0.], [2.,0.,0.], [2.,2.,0.], [2.,1.,0.]],
+        ] {
+            assert!(Mesh::from_source(points, face.clone()).is_err());
+        }
+        let square = vec![[0.,0.,0.], [2.,0.,0.], [2.,2.,0.], [0.,2.,0.]];
+        for winding in [face, vec![vec![3,2,1,0]]] {
+            assert!(Mesh::from_source(square.clone(), winding).is_ok());
+        }
     }
 
     #[test]
