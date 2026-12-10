@@ -89,6 +89,34 @@ def test_source_roadway():
     print("Mission Roadway regression: 10 cases passed")
 
 
+def ground_roadway_elevation(model):
+    """Use the declared entry-floor height, never the height of an arbitrary upper LOD."""
+    elevation = model["interior"].get("groundFloor", {}).get("floor_top_m")
+    if elevation is None and model["cityGmlId"] != "DEBE01YYK00006AF":
+        return None  # Older generic houses have no declared fitout elevation.
+    if type(elevation) not in (int, float) or not math.isfinite(elevation):
+        raise ValueError("Invalid or missing ground-floor Roadway elevation")
+    return elevation
+
+
+def ground_roadway_probe(model, triangles):
+    elevation = ground_roadway_elevation(model)
+    ground = [t for t in triangles if elevation is None or all(abs(p[2]-elevation) <= .001 for p in t)]
+    if not ground:
+        raise ValueError("No horizontal source Roadway at ground-floor elevation")
+    if "walkableProbeXYZ" in model["interior"]:
+        centre = model["interior"]["walkableProbeXYZ"]
+        vector(centre)
+        if (elevation is not None and abs(centre[2]-elevation) > .001) or not supported_roadway(centre, ground):
+            raise ValueError("Interior walkable probe does not lie on ground-floor source Roadway")
+        return centre
+    # Prefer the interior of the largest ground triangle, not an upper floor.
+    def area(t):
+        a, b, c = t
+        return abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))
+    return [sum(values)/3 for values in zip(*max(ground, key=area))]
+
+
 def upper_roadway_samples(model, triangles):
     """Sample the source-checked staircase route at no more than 0.5 m intervals.
 
@@ -106,7 +134,10 @@ def upper_roadway_samples(model, triangles):
             raise ValueError("Incomplete upper Roadway route")
         for point in route:
             vector(point)
-        if abs(route[-1][2]-floor["floor_top_m"]) > .001 or route[-1][2]-route[0][2] < 2:
+        elevation = ground_roadway_elevation(model)
+        if (elevation is not None and abs(route[0][2]-elevation) > .001
+                or abs(route[-1][2]-floor["floor_top_m"]) > .001
+                or route[-1][2]-route[0][2] < 2):
             raise ValueError("Staircase route does not connect lower and upper levels")
         for a,b in zip(route,route[1:]):
             distance = math.dist(a,b)
@@ -122,6 +153,38 @@ def upper_roadway_samples(model, triangles):
     return samples
 
 
+def test_ground_roadway_probe():
+    ground = [[0, 0, .04], [1, 0, .04], [0, 1, .04]]
+    upper = [[0, 0, 3.84], [4, 0, 3.84], [0, 4, 3.84]]
+    ramp = [[0, 0, .04], [4, 0, 3.84], [0, 1, .04]]
+    model = {"cityGmlId": "DEBE01YYK00006AF", "interior": {
+        "groundFloor": {"floor_top_m": .04}, "upperFloors": []}}
+    if abs(ground_roadway_probe(model, [upper, ground])[2]-.04) > 1e-9:
+        raise AssertionError("Larger upper floor must not replace ground probe")
+    model["interior"]["walkableProbeXYZ"] = [.2, .2, .04]
+    if ground_roadway_probe(model, [upper, ground]) != [.2, .2, .04]:
+        raise AssertionError("Explicit supported ground probe must be retained")
+    def rejected(call):
+        try:
+            call()
+        except ValueError:
+            return
+        raise AssertionError("Invalid ground-floor acceptance probe was accepted")
+    model["interior"]["walkableProbeXYZ"] = [.2, .2, 3.84]
+    rejected(lambda: ground_roadway_probe(model, [upper, ground]))
+    del model["interior"]["walkableProbeXYZ"]
+    rejected(lambda: ground_roadway_probe(model, [upper]))
+    model["interior"]["upperFloors"] = [{"floor_top_m": 3.84,
+        "route_local_xyz": [[0, 0, .04], [4, 0, 3.84]]}]
+    if not upper_roadway_samples(model, [ramp]):
+        raise AssertionError("Valid ramp from ground to upper floor must be sampled")
+    model["interior"]["upperFloors"][0]["route_local_xyz"][0] = [1, 0, .99]
+    rejected(lambda: upper_roadway_samples(model, [ramp]))
+    del model["interior"]["groundFloor"]
+    rejected(lambda: ground_roadway_probe(model, [ground]))
+    print("Mission ground-level regression: 7 cases passed")
+
+
 def mission(asset, prefix):
     plan = json.loads((asset / "door-plan.json").read_bytes())
     model, = json.loads((asset / "geometry.json").read_bytes())["buildings"]
@@ -135,20 +198,8 @@ def mission(asset, prefix):
     nx, nz = entry["inwardXY"]
     corners = plan["slabCornersHorizontal"]
     door = [x + sum(c[0] for c in corners) / 4, y + sum(plan["bounds"]) / 2, z + sum(c[1] for c in corners) / 4]
-    # The largest roadway triangle's centroid is strictly inside the navigable polygon.
-    floor = model["roadway"]
-    triangles = validated_roadway_triangles(floor)
-    def area(t):
-        a, b, c = t
-        return abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))
-    centre = [sum(values)/3 for values in zip(*max(triangles, key=area))]
-    # A furnished floor may have furniture above a large triangle centroid.
-    # Use the separately checked clear corridor point, when supplied.
-    if "walkableProbeXYZ" in model["interior"]:
-        centre = model["interior"]["walkableProbeXYZ"]
-        vector(centre)
-        if not supported_roadway(centre, triangles):
-            raise ValueError("Interior walkable probe does not lie on a source Roadway triangle")
+    triangles = validated_roadway_triangles(model["roadway"])
+    centre = ground_roadway_probe(model, triangles)
     points = {"POS": obj["pos"], "DOOR": door, "FLOOR": [x+centre[0], y+centre[2], z+centre[1]],
               "OUTSIDE": [door[0]-nx*.44, door[1], door[2]-nz*.44],
               "INSIDE": [door[0]+nx*.44, door[1], door[2]+nz*.44]}
@@ -230,6 +281,7 @@ def run(args):
     if args.prepare_only:
         test_observed_partial_log()
         test_source_roadway()
+        test_ground_roadway_probe()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     prefix = "[MappedBuilding:" + secrets.token_hex(8) + "] "
