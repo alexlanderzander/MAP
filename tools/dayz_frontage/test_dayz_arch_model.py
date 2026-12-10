@@ -67,6 +67,18 @@ class RoofMaterialTests(unittest.TestCase):
                 for p,uv in zip(rec["vertices"],rec["uv"]):
                     np.testing.assert_allclose(uv,expected[points.index(tuple(p))],atol=1e-8,rtol=0)
 
+    def test_finish_uv_frame_is_computed_once_per_triangle(self):
+        import numpy as np
+        from unittest.mock import patch
+        maker=arch.MeshMaker(None,None)
+        points=[(0.,0.,0.),(3.,4.,0.),(3.,4.,2.)]
+        with patch.object(arch.np,"cross",wraps=np.cross) as cross:
+            maker.tri(*points,"trim","stone")
+        # One cross for the face normal and one for the UV frame.
+        self.assertEqual(cross.call_count,2)
+        np.testing.assert_allclose(maker.groups[("trim","stone")]["uv"],
+                                   [(0.,0.),(2.5,0.),(2.5,1.)],atol=1e-8,rtol=0)
+
     def test_finish_uv_near_diagonal_shared_edge_is_not_mirrored(self):
         import numpy as np
         p=np.array([4.,2.,0.]); q=p+[0.,0.,2.]

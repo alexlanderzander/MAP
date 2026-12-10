@@ -67,7 +67,7 @@ fn roof_tile_uv([east, up, north]: Position, mut normal: [f64; 3]) -> Result<(f3
 
 // Keep the dominant-axis texture orientation, but project its basis onto
 // the actual face plane to retain physical scale on rotated walls and trim.
-fn finish_tile_uv(p: Position, normal: [f64; 3]) -> (f32, f32) {
+fn finish_tile_frame(normal: [f64; 3]) -> ([f64; 3], [f64; 3]) {
     let [x, y, z] = normal;
     // Match the source preview's deterministic priority near component ties.
     // Tiny normal perturbations must not mirror a nearly coplanar finish.
@@ -83,6 +83,10 @@ fn finish_tile_uv(p: Position, normal: [f64; 3]) -> (f32, f32) {
     let u = u.map(|x| x / dot(u, u).sqrt());
     let v = cross(normal, u);
     let v = if dot(v, v_axis) < 0. { v.map(|x| -x) } else { v };
+    (u, v)
+}
+
+fn finish_tile_uv(p: Position, (u, v): ([f64; 3], [f64; 3])) -> (f32, f32) {
     let p = p.map(f64::from);
     ((dot(p, u) / 2.) as f32, (dot(p, v) / 2.) as f32)
 }
@@ -181,6 +185,10 @@ impl Mesh {
             let mut face = Face::new();
             face.texture = texture.to_owned();
             face.material = shader.to_owned();
+            // The plane basis depends on the face, not the corner.
+            let finish_frame = (roof_bounds.is_none() && !roof_uv
+                && (texture.contains("_finish_") || texture.contains("_door_")))
+                .then(|| finish_tile_frame([x, y, z]));
             for &index in indices {
                 let mut vertex = Vertex::new();
                 vertex.normal_index = normal_index;
@@ -191,8 +199,8 @@ impl Mesh {
                     vertex.uv = ((x - west) / (east - west), (north - z) / (north - south));
                 } else if roof_uv {
                     vertex.uv = roof_tile_uv(self.points[index], [x, y, z])?;
-                } else if texture.contains("_finish_") || texture.contains("_door_") {
-                    vertex.uv = finish_tile_uv(self.points[index], [x, y, z]);
+                } else if let Some(frame) = finish_frame {
+                    vertex.uv = finish_tile_uv(self.points[index], frame);
                 } else if texture.ends_with("_co.paa") && !upward_native {
                     // Tile in metres along the surveyed facade and vertically, including the far LOD.
                     let [east, height, north] = self.points[index];

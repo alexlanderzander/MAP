@@ -125,6 +125,25 @@ class MeshMaker:
         magnitude=np.linalg.norm(n)
         if magnitude<1e-7:return
         nx,ny,nz=n/magnitude
+        # A face shares one orthonormal finish frame across all three corners.
+        if not (mat=="brick" and kind=="masonry") and not (kind=="roof_original" and mat=="roof"):
+            # Match native finish mapping in source coordinates, with
+            # GLTF's opposite V sign. Project the dominant-axis basis
+            # onto the plane instead of dropping a spatial coordinate.
+            normal=np.array([nx,ny,nz])
+            # Stable priority for near-tied normal components: adjacent
+            # survey triangles must not mirror UVs due to float noise.
+            axis_tie=1e-5
+            if abs(nz)+axis_tie>=max(abs(nx),abs(ny)):
+                u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,1.,0.])
+            elif abs(nx)+axis_tie>=abs(ny):
+                u_axis,v_axis=np.array([0.,1.,0.]),np.array([0.,0.,1.])
+            else:
+                u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,0.,1.])
+            u=u_axis-np.dot(u_axis,normal)*normal
+            u/=np.linalg.norm(u)
+            v=np.cross(normal,u)
+            if np.dot(v,v_axis)<0:v=-v
         group=self.groups[(kind,mat)]; start=len(group["vertices"])
         for p in (a,b,c):
             group["vertices"].append(p.tolist())
@@ -150,23 +169,6 @@ class MeshMaker:
                     ge,gn=-rx/h,-ry/h
                     uv=[(gn*e-ge*no)/2.,(rz*(ge*e+gn*no)+h*z)/2.]
             else:
-                # Match native finish mapping in source coordinates, with
-                # GLTF's opposite V sign. Project the dominant-axis basis
-                # onto the plane instead of dropping a spatial coordinate.
-                normal=np.array([nx,ny,nz])
-                # Stable priority for near-tied normal components: adjacent
-                # survey triangles must not mirror UVs due to float noise.
-                axis_tie=1e-5
-                if abs(nz)+axis_tie>=max(abs(nx),abs(ny)):
-                    u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,1.,0.])
-                elif abs(nx)+axis_tie>=abs(ny):
-                    u_axis,v_axis=np.array([0.,1.,0.]),np.array([0.,0.,1.])
-                else:
-                    u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,0.,1.])
-                u=u_axis-np.dot(u_axis,normal)*normal
-                u/=np.linalg.norm(u)
-                v=np.cross(normal,u)
-                if np.dot(v,v_axis)<0:v=-v
                 uv=[np.dot(p,u)/2.,np.dot(p,v)/2.]
             group["uv"].append(uv)
         group["faces"].append([start,start+1,start+2])
