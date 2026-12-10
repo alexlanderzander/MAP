@@ -53,6 +53,43 @@ def require_sweep_support(sweep, supported):
     return uncovered
 
 
+def conservative_door_sweep(leaf, origin, angle, step, padding):
+    """Cover the continuous rotation, including the unsampled angular intervals."""
+    if not all(math.isfinite(v) and v > 0 for v in (angle, step, padding)) or angle > 180:
+        raise ValueError("Invalid door sweep parameters")
+    intervals = math.ceil(angle / step)
+    actual_step = angle / intervals
+    radius = max(math.dist(origin, p) for p in leaf.exterior.coords)
+    # Every intermediate point is within this chord distance of its nearest
+    # sampled pose. Account for the inscribed polygon of the GEOS round buffer.
+    unsampled = 2 * radius * math.sin(math.radians(actual_step) / 4)
+    quad_segs = 12
+    margin = padding * math.cos(math.pi / (4 * quad_segs)) - unsampled
+    if margin <= 0:
+        raise ValueError("Door sweep padding does not cover unsampled rotation")
+    positions = [rotate(leaf, -i * actual_step, origin=origin) for i in range(intervals + 1)]
+    return unary_union(positions).buffer(padding, quad_segs=quad_segs), unsampled, margin
+
+
+def test_continuous_door_sweep():
+    leaf = Polygon([(0, -THICKNESS/2), (0, THICKNESS/2),
+                    (WIDTH, THICKNESS/2), (WIDTH, -THICKNESS/2)])
+    for angle, step, padding in ((OPEN_ANGLE, STEP, GAP), (89., 2., .03)):
+        sweep, unsampled, margin = conservative_door_sweep(leaf, (0, 0), angle, step, padding)
+        if not (0 < unsampled < padding and margin > 0):
+            raise AssertionError("Invalid continuous rotation bound")
+        for i in range(1001):
+            if not sweep.covers(rotate(leaf, -angle*i/1000, origin=(0, 0))):
+                raise AssertionError(f"Door pose escaped conservative sweep: {i}")
+    try:
+        conservative_door_sweep(leaf, (0, 0), 90., 10., GAP)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Unsafe coarse angular sampling was accepted")
+    print("Continuous door sweep regression: 2002 poses and unsafe padding checked")
+
+
 def test_ground_roadway_coverage():
     sweep = Polygon([(0, 0), (1, 0), (1, 1), (0, 1)])
     vertices = [[x, y, z] for z in (.04, 3.2) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]
@@ -122,8 +159,8 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
         raise ValueError("Door panel has invalid planar geometry")
 
     hinge_origin = tuple(map(float, pivot))
-    positions = [rotate(leaf, -i*STEP, origin=hinge_origin) for i in range(round(OPEN_ANGLE/STEP)+1)]
-    padded_sweep = unary_union(positions).buffer(GAP, quad_segs=12)
+    padded_sweep, unsampled, sweep_margin = conservative_door_sweep(
+        leaf, hinge_origin, OPEN_ANGLE, STEP, GAP)
     obstacles = []
     for polygon, (lo, hi) in zip(entry["collisionComponents"], entry["collisionLimits"], strict=True):
         if lo < TOP and hi > BOTTOM:
@@ -178,7 +215,9 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
             "sweptFloorAreaM2": round(float(padded_sweep.area), 6),
             "sweptFloorUnsupportedM2": round(uncovered, 6),
             "conservativeSweepPaddingM": GAP,
-            "swingSamplingDegrees": STEP,
+            "swingSamplingDegrees": OPEN_ANGLE / math.ceil(OPEN_ANGLE / STEP),
+            "maximumUnsampledDisplacementM": round(unsampled, 6),
+            "continuousSweepPaddingMarginM": round(sweep_margin, 6),
             "nativeAnimationTested": False
         }
     }
@@ -197,6 +236,7 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("sophienstrasse5_architecture.json"))
     args = parser.parse_args()
     test_ground_roadway_coverage()
+    test_continuous_door_sweep()
     generate(args.asset_dir, args.model_dir, args.manifest)
 
 
