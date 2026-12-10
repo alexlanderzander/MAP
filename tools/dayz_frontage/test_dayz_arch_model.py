@@ -51,6 +51,22 @@ class RoofMaterialTests(unittest.TestCase):
             for p,uv in zip(rec["vertices"],rec["uv"]):
                 np.testing.assert_allclose(uv,expected[tuple(p)],atol=1e-8,rtol=0)
 
+    def test_finish_uv_preserves_metric_scale_on_rotated_wall_and_trim(self):
+        import numpy as np
+        for points, expected in (
+            ([(0.,0.,0.),(3.,4.,0.),(3.,4.,2.),(0.,0.,2.)],
+             [(0.,0.),(2.5,0.),(2.5,1.),(0.,1.)]),
+            ([(0.,0.,0.),(2.,0.,0.),(2.,4.,3.),(0.,4.,3.)],
+             [(0.,0.),(1.,0.),(1.,2.5),(0.,2.5)]),
+        ):
+            for faces in (((0,1,2),(0,2,3)),((2,1,0),(3,2,0))):
+                maker=arch.MeshMaker(None,None)
+                for face in faces:
+                    maker.tri(*(points[i] for i in face),"trim","stone")
+                rec=maker.groups[("trim","stone")]
+                for p,uv in zip(rec["vertices"],rec["uv"]):
+                    np.testing.assert_allclose(uv,expected[points.index(tuple(p))],atol=1e-8,rtol=0)
+
     def test_roof_seams_tile_in_both_axes(self):
         import numpy as np
         from weathered_materials import roof_seam_distance

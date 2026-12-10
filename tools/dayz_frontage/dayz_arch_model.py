@@ -149,12 +149,22 @@ class MeshMaker:
                 else:
                     ge,gn=-rx/h,-ry/h
                     uv=[(gn*e-ge*no)/2.,(rz*(ge*e+gn*no)+h*z)/2.]
-            elif abs(nz)>=max(abs(nx),abs(ny)):
-                uv=[e/2.,no/2.]
-            elif abs(nx)>=abs(ny):
-                uv=[no/2.,z/2.]
             else:
-                uv=[e/2.,z/2.]
+                # Match native finish mapping in source coordinates, with
+                # GLTF's opposite V sign. Project the dominant-axis basis
+                # onto the plane instead of dropping a spatial coordinate.
+                normal=np.array([nx,ny,nz])
+                if abs(nz)>=max(abs(nx),abs(ny)):
+                    u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,1.,0.])
+                elif abs(nx)>=abs(ny):
+                    u_axis,v_axis=np.array([0.,1.,0.]),np.array([0.,0.,1.])
+                else:
+                    u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,0.,1.])
+                u=u_axis-np.dot(u_axis,normal)*normal
+                u/=np.linalg.norm(u)
+                v=np.cross(normal,u)
+                if np.dot(v,v_axis)<0:v=-v
+                uv=[np.dot(p,u)/2.,np.dot(p,v)/2.]
             group["uv"].append(uv)
         group["faces"].append([start,start+1,start+2])
         self.proofs[kind+"_triangles"]+=1

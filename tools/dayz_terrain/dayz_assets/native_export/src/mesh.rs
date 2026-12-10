@@ -65,21 +65,40 @@ fn roof_tile_uv([east, up, north]: Position, mut normal: [f64; 3]) -> Result<(f3
 }
 
 
+// Keep the dominant-axis texture orientation, but project its basis onto
+// the actual face plane to retain physical scale on rotated walls and trim.
+fn finish_tile_uv(p: Position, normal: [f64; 3]) -> (f32, f32) {
+    let [x, y, z] = normal;
+    let (u_axis, v_axis) = if y.abs() >= x.abs().max(z.abs()) {
+        ([1., 0., 0.], [0., 0., -1.])
+    } else if x.abs() >= z.abs() {
+        ([0., 0., 1.], [0., -1., 0.])
+    } else {
+        ([1., 0., 0.], [0., -1., 0.])
+    };
+    let u: [f64; 3] = std::array::from_fn(|i| u_axis[i] - dot(u_axis, normal) * normal[i]);
+    let u = u.map(|x| x / dot(u, u).sqrt());
+    let v = cross(normal, u);
+    let v = if dot(v, v_axis) < 0. { v.map(|x| -x) } else { v };
+    let p = p.map(f64::from);
+    ((dot(p, u) / 2.) as f32, (dot(p, v) / 2.) as f32)
+}
+
 // Validate the actual generated corner UVs, not just the projection formula.
 // All corner pairs (including a merged quad's diagonals) must retain their
 // 3D distance at a two-metre repeat. Allow sub-millimetre f32 roundoff.
-fn check_roof_face_uv(lod: &LOD, face: &Face) -> Result<()> {
+fn check_surface_face_uv(lod: &LOD, face: &Face) -> Result<()> {
     for (i, a) in face.vertices.iter().enumerate() {
-        let pa = lod.points.get(a.point_index as usize).context("Roof UV point index")?.coords;
-        ensure!(a.uv.0.is_finite() && a.uv.1.is_finite(), "Nonfinite roof UV");
+        let pa = lod.points.get(a.point_index as usize).context("Surface UV point index")?.coords;
+        ensure!(a.uv.0.is_finite() && a.uv.1.is_finite(), "Nonfinite surface UV");
         for b in &face.vertices[i + 1..] {
-            let pb = lod.points.get(b.point_index as usize).context("Roof UV point index")?.coords;
+            let pb = lod.points.get(b.point_index as usize).context("Surface UV point index")?.coords;
             let delta = difference([pa.0, pa.1, pa.2], [pb.0, pb.1, pb.2]);
             let metres = dot(delta, delta).sqrt();
             let mapped_metres = 2. * (f64::from(a.uv.0) - f64::from(b.uv.0))
                 .hypot(f64::from(a.uv.1) - f64::from(b.uv.1));
             ensure!((mapped_metres - metres).abs() <= 0.0005,
-                    "Roof UV metric mismatch: {mapped_metres} mapped metres vs {metres} surface metres");
+                    "Surface UV metric mismatch: {mapped_metres} mapped metres vs {metres} surface metres");
         }
     }
     Ok(())
@@ -170,14 +189,7 @@ impl Mesh {
                 } else if roof_uv {
                     vertex.uv = roof_tile_uv(self.points[index], [x, y, z])?;
                 } else if texture.contains("_finish_") || texture.contains("_door_") {
-                    let [east, up, north] = self.points[index];
-                    vertex.uv = if y.abs() >= x.abs().max(z.abs()) {
-                        (east / 2., -north / 2.)
-                    } else if x.abs() >= z.abs() {
-                        (north / 2., -up / 2.)
-                    } else {
-                        (east / 2., -up / 2.)
-                    };
+                    vertex.uv = finish_tile_uv(self.points[index], [x, y, z]);
                 } else if texture.ends_with("_co.paa") && !upward_native {
                     // Tile in metres along the surveyed facade and vertically, including the far LOD.
                     let [east, height, north] = self.points[index];
@@ -188,8 +200,8 @@ impl Mesh {
                 }
                 face.vertices.push(vertex);
             }
-            if roof_uv {
-                check_roof_face_uv(lod, &face)?;
+            if roof_uv || (roof_bounds.is_none() && (texture.contains("_finish_") || texture.contains("_door_"))) {
+                check_surface_face_uv(lod, &face)?;
             }
             lod.faces.push(face);
         }
@@ -668,16 +680,43 @@ mod tests {
         let mut lod = LOD::new(3.);
         mesh.append_mapped_with_roof_uv(&mut lod, "roof_co.paa", false, None, "roof.rvmat", true).unwrap();
         let mut face = lod.faces.pop().unwrap();
-        check_roof_face_uv(&lod, &face).unwrap();
+        check_surface_face_uv(&lod, &face).unwrap();
         let saved = face.vertices[0].uv;
         face.vertices[0].uv.0 = f32::NAN;
-        assert!(check_roof_face_uv(&lod, &face).is_err());
+        assert!(check_surface_face_uv(&lod, &face).is_err());
         face.vertices[0].uv = saved;
         for vertex in &mut face.vertices {
             let (east, _, north) = lod.points[vertex.point_index as usize].coords;
             vertex.uv = (east / 2., -north / 2.);
         }
-        assert!(check_roof_face_uv(&lod, &face).is_err());
+        assert!(check_surface_face_uv(&lod, &face).is_err());
+    }
+
+    #[test]
+    fn finish_uv_retains_metres_on_rotated_walls_and_sloped_trim() {
+        for (points, expected) in [
+            (vec![[0.,0.,0.], [3.,4.,0.], [3.,4.,2.], [0.,0.,2.]],
+             [(0.,0.), (2.5,0.), (2.5,-1.), (0.,-1.)]),
+            (vec![[0.,0.,0.], [2.,0.,0.], [2.,4.,3.], [0.,4.,3.]],
+             [(0.,0.), (1.,0.), (1.,-2.5), (0.,-2.5)]),
+        ] {
+            for faces in [vec![vec![0,1,2],vec![0,2,3]], vec![vec![2,1,0],vec![3,2,0]]] {
+                let mesh = Mesh::from_source(points.clone(), faces).unwrap();
+                let merged = mesh.coalesce_planar_pairs();
+                for mesh in [&mesh, &merged] {
+                    let mut lod = LOD::new(1.);
+                    mesh.append_mapped(&mut lod, "house_finish_stone_co.paa", false, None, "stone.rvmat").unwrap();
+                    for face in &lod.faces {
+                        check_surface_face_uv(&lod, face).unwrap();
+                        for vertex in &face.vertices {
+                            let (u,v) = expected[vertex.point_index as usize];
+                            assert!((vertex.uv.0-u).abs() < 1e-6);
+                            assert!((vertex.uv.1-v).abs() < 1e-6);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     #[test]
