@@ -212,14 +212,32 @@ def upper_roadway_samples(model, triangles):
         for point in route:
             vector(point)
         elevation = ground_roadway_elevation(model)
+        upper_elevation = floor.get("floor_top_m")
+        if type(upper_elevation) not in (int, float) or not math.isfinite(upper_elevation):
+            raise ValueError("Invalid or missing upper-floor Roadway elevation")
         if (elevation is not None and abs(route[0][2]-elevation) > .001
-                or abs(route[-1][2]-floor["floor_top_m"]) > .001
+                or abs(route[-1][2]-upper_elevation) > .001
                 or route[-1][2]-route[0][2] < 2):
             raise ValueError("Staircase route does not connect lower and upper levels")
+        if model["cityGmlId"] == "DEBE01YYK00006AF":
+            upper_probe = floor.get("upper_probe_local_xyz")
+            if upper_probe is None:
+                raise ValueError("Reference house requires its upper landing probe")
+            vector(upper_probe)
+            if math.dist(route[-1], upper_probe) > .001:
+                raise ValueError("Staircase route does not reach its declared upper landing")
+            upper_triangles = [t for t in triangles
+                               if all(abs(p[2]-upper_elevation) <= .001 for p in t)]
+            if (abs(route[-2][2]-upper_elevation) > .001
+                    or not roadway_segment_supported(route[-2],route[-1],upper_triangles)):
+                raise ValueError("Staircase route must finish on a horizontal upper-floor landing")
         for a,b in zip(route,route[1:]):
             distance = math.dist(a,b)
             if distance < 1e-6 or distance > 30:
                 raise ValueError("Invalid staircase route segment")
+            horizontal = math.hypot(b[0]-a[0], b[1]-a[1])
+            if horizontal < 1e-6 or abs(b[2]-a[2])/horizontal > .280001:
+                raise ValueError("Staircase route exceeds the source walking grade")
             if not roadway_segment_supported(a,b,triangles):
                 raise ValueError("Staircase route crosses an unsupported source Roadway interval")
             intervals = math.ceil(distance/.5)
@@ -235,7 +253,8 @@ def upper_roadway_samples(model, triangles):
 def test_ground_roadway_probe():
     ground = [[0, 0, .04], [1, 0, .04], [0, 1, .04]]
     upper = [[0, 0, 3.84], [4, 0, 3.84], [0, 4, 3.84]]
-    ramp = [[0, 0, .04], [4, 0, 3.84], [0, 1, .04]]
+    ramp = [[0, 0, .04], [14, 0, 3.84], [0, 1, .04]]
+    landing = [[14, 0, 3.84], [16, 0, 3.84], [14, 1, 3.84]]
     model = {"cityGmlId": "DEBE01YYK00006AF", "interior": {
         "groundFloor": {"floor_top_m": .04}, "upperFloors": []}}
     if abs(ground_roadway_probe(model, [upper, ground])[2]-.04) > 1e-9:
@@ -253,15 +272,32 @@ def test_ground_roadway_probe():
     rejected(lambda: ground_roadway_probe(model, [upper, ground]))
     del model["interior"]["walkableProbeXYZ"]
     rejected(lambda: ground_roadway_probe(model, [upper]))
-    model["interior"]["upperFloors"] = [{"floor_top_m": 3.84,
-        "route_local_xyz": [[0, 0, .04], [4, 0, 3.84]]}]
-    if not upper_roadway_samples(model, [ramp]):
-        raise AssertionError("Valid ramp from ground to upper floor must be sampled")
-    model["interior"]["upperFloors"][0]["route_local_xyz"][0] = [1, 0, .99]
+    floor = {"floor_top_m": 3.84, "upper_probe_local_xyz": [15, 0, 3.84],
+             "route_local_xyz": [[0, 0, .04], [14, 0, 3.84], [15, 0, 3.84]]}
+    model["interior"]["upperFloors"] = [floor]
+    if not upper_roadway_samples(model, [ramp, landing]):
+        raise AssertionError("Valid ramp and upper landing must be sampled")
     rejected(lambda: upper_roadway_samples(model, [ramp]))
+    floor["floor_top_m"] = float("nan")
+    rejected(lambda: upper_roadway_samples(model, [ramp, landing]))
+    floor["floor_top_m"] = 3.84
+    floor["upper_probe_local_xyz"] = [15.1, 0, 3.84]
+    rejected(lambda: upper_roadway_samples(model, [ramp, landing]))
+    floor["upper_probe_local_xyz"] = [15, 0, 3.84]
+    floor["route_local_xyz"] = [[0, 0, .04], [4, 0, 3.84], [5, 0, 3.84]]
+    floor["upper_probe_local_xyz"] = [5, 0, 3.84]
+    steep = [[0, 0, .04], [4, 0, 3.84], [0, 1, .04]]
+    steep_landing = [[4, 0, 3.84], [6, 0, 3.84], [4, 1, 3.84]]
+    rejected(lambda: upper_roadway_samples(model, [steep, steep_landing]))
+    floor["route_local_xyz"] = [[0, 0, .04], [14, 0, 3.84]]
+    floor["upper_probe_local_xyz"] = [14, 0, 3.84]
+    rejected(lambda: upper_roadway_samples(model, [ramp, landing]))
+    floor["route_local_xyz"] = [[1, 0, .99], [14, 0, 3.84], [15, 0, 3.84]]
+    floor["upper_probe_local_xyz"] = [15, 0, 3.84]
+    rejected(lambda: upper_roadway_samples(model, [ramp, landing]))
     del model["interior"]["groundFloor"]
     rejected(lambda: ground_roadway_probe(model, [ground]))
-    print("Mission ground-level regression: 7 cases passed")
+    print("Mission ground/upper-level regression: 12 cases passed")
 
 
 def mission(asset, prefix):
