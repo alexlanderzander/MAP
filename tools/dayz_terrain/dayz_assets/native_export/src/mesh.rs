@@ -611,24 +611,46 @@ pub fn collision(resolution: f32, components: &[Mesh]) -> Result<LOD> {
     for (index, mesh) in components.iter().enumerate() {
         // Every solid must be watertight and consistently wound. Checking
         // individual faces alone admits open shells and reversed triangles.
-        let mut edges = BTreeMap::<[usize; 2], (usize, i32)>::new();
+        let mut edges = BTreeMap::<[usize; 2], (usize, i32, usize)>::new();
+        let mut neighbours = vec![Vec::new(); mesh.faces.len()];
         let mut referenced = vec![false; mesh.points.len()];
-        for face in &mesh.faces {
+        for (face_index, face) in mesh.faces.iter().enumerate() {
             ensure!((3..=4).contains(&face.len())
                     && face.iter().all(|&i| i < mesh.points.len())
                     && face.iter().copied().collect::<BTreeSet<_>>().len() == face.len(),
                     "Collision component {index} has invalid face indices");
             for &i in face { referenced[i] = true; }
             for (&a, &b) in face.iter().zip(face.iter().cycle().skip(1)) {
-                let (count, direction) = edges.entry([a.min(b), a.max(b)]).or_default();
+                let (count, direction, first_face) = edges.entry([a.min(b), a.max(b)])
+                    .or_insert((0, 0, face_index));
+                if *count == 1 {
+                    neighbours[*first_face].push(face_index);
+                    neighbours[face_index].push(*first_face);
+                }
                 *count += 1;
                 *direction += if a < b { 1 } else { -1 };
             }
         }
-        ensure!(edges.values().all(|&(count, direction)| count == 2 && direction == 0),
+        ensure!(edges.values().all(|&(count, direction, _)| count == 2 && direction == 0),
                 "Collision component {index} is not a closed consistently wound shell");
         ensure!(referenced.into_iter().all(|used| used),
                 "Collision component {index} has unreferenced points");
+        // A named convex component must contain exactly one edge-connected
+        // shell. Coincident closed copies otherwise pass the supporting
+        // plane and signed volume checks while doubling the collision mesh.
+        let mut visited = vec![false; mesh.faces.len()];
+        let mut pending = vec![0];
+        visited[0] = true;
+        while let Some(face) = pending.pop() {
+            for &other in &neighbours[face] {
+                if !visited[other] {
+                    visited[other] = true;
+                    pending.push(other);
+                }
+            }
+        }
+        ensure!(visited.into_iter().all(|seen| seen),
+                "Collision component {index} has disconnected shells");
         // Source outward winding becomes inward-facing after the E/N/H
         // to E/H/N axis swap. Every face must support the entire convex
         // component on its positive side (within f32 coordinate roundoff).
@@ -952,6 +974,31 @@ mod tests {
             solid.points.push([0.5, 1., 0.5]);
             let error = collision(resolution, &[solid]).err().expect("accepted an unused point");
             assert!(error.to_string().contains("unreferenced points"), "{error}");
+        }
+    }
+
+    #[test]
+    fn collision_lods_reject_disconnected_coincident_shells() {
+        for resolution in [GEOMETRY, VIEW, FIRE] {
+            let (mut solid, _) = prism(&[[0.,0.], [2.,0.], [0.,2.]], [0.,2.]).unwrap();
+            assert!(collision(resolution, std::slice::from_ref(&solid)).is_ok());
+            // A second independent solid at a different location is legal
+            // when it is exported as its own named component.
+            let (other, _) = prism(&[[4.,0.], [6.,0.], [4.,2.]], [0.,2.]).unwrap();
+            assert!(collision(resolution, &[Mesh {
+                points: solid.points.clone(), faces: solid.faces.clone(),
+            }, other]).is_ok());
+            // Duplicate the original shell with independent point indices.
+            // Every edge has two opposite incidences and both shells have
+            // identical support planes and positive enclosed volume.
+            let offset = solid.points.len();
+            let extra_points = solid.points.clone();
+            let extra_faces: Vec<Vec<usize>> = solid.faces.iter()
+                .map(|face| face.iter().map(|&i| i + offset).collect()).collect();
+            solid.points.extend(extra_points);
+            solid.faces.extend(extra_faces);
+            let error = collision(resolution, &[solid]).err().expect("accepted disconnected shells");
+            assert!(error.to_string().contains("disconnected shells"), "{error}");
         }
     }
 
