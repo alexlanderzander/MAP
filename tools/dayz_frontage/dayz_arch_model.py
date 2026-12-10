@@ -154,9 +154,12 @@ class MeshMaker:
                 # GLTF's opposite V sign. Project the dominant-axis basis
                 # onto the plane instead of dropping a spatial coordinate.
                 normal=np.array([nx,ny,nz])
-                if abs(nz)>=max(abs(nx),abs(ny)):
+                # Stable priority for near-tied normal components: adjacent
+                # survey triangles must not mirror UVs due to float noise.
+                axis_tie=1e-5
+                if abs(nz)+axis_tie>=max(abs(nx),abs(ny)):
                     u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,1.,0.])
-                elif abs(nx)>=abs(ny):
+                elif abs(nx)+axis_tie>=abs(ny):
                     u_axis,v_axis=np.array([0.,1.,0.]),np.array([0.,0.,1.])
                 else:
                     u_axis,v_axis=np.array([1.,0.,0.]),np.array([0.,0.,1.])

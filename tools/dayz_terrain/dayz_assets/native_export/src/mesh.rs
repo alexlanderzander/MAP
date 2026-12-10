@@ -69,9 +69,12 @@ fn roof_tile_uv([east, up, north]: Position, mut normal: [f64; 3]) -> Result<(f3
 // the actual face plane to retain physical scale on rotated walls and trim.
 fn finish_tile_uv(p: Position, normal: [f64; 3]) -> (f32, f32) {
     let [x, y, z] = normal;
-    let (u_axis, v_axis) = if y.abs() >= x.abs().max(z.abs()) {
+    // Match the source preview's deterministic priority near component ties.
+    // Tiny normal perturbations must not mirror a nearly coplanar finish.
+    const AXIS_TIE: f64 = 1e-5;
+    let (u_axis, v_axis) = if y.abs() + AXIS_TIE >= x.abs().max(z.abs()) {
         ([1., 0., 0.], [0., 0., -1.])
-    } else if x.abs() >= z.abs() {
+    } else if x.abs() + AXIS_TIE >= z.abs() {
         ([0., 0., 1.], [0., -1., 0.])
     } else {
         ([1., 0., 0.], [0., -1., 0.])
@@ -716,6 +719,22 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    #[test]
+    fn finish_uv_near_diagonal_shared_edge_is_not_mirrored() {
+        let mesh = Mesh::from_source(
+            vec![[4.,2.,0.], [4.,2.,2.], [5.,0.999999,0.], [3.,2.999999,0.]],
+            vec![vec![0,1,2],vec![1,0,3]],
+        ).unwrap();
+        let mut lod = LOD::new(1.);
+        mesh.append_mapped(&mut lod, "house_finish_stone_co.paa", false, None, "stone.rvmat").unwrap();
+        for (i,j) in [(0,1),(1,0)] {
+            let a = lod.faces[0].vertices[i].uv;
+            let b = lod.faces[1].vertices[j].uv;
+            assert!((a.0-b.0).abs() < 1e-5, "mirrored shared edge: {a:?} {b:?}");
+            assert!((a.1-b.1).abs() < 1e-5);
         }
     }
 
