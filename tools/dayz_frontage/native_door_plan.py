@@ -39,7 +39,12 @@ def ground_roadway_coverage(road, floor_z, sweep):
     for face in road["faces"]:
         vertices = [road["vertices"][i] for i in face]
         if all(abs(p[2] - floor_z) <= .001 for p in vertices):
-            triangles.append(Polygon([p[:2] for p in vertices]))
+            if len(vertices) != 3:
+                raise ValueError("Ground Roadway face must be a triangle")
+            triangle = Polygon([p[:2] for p in vertices])
+            if not triangle.is_valid or triangle.area <= 1e-9 or not triangle.exterior.is_ccw:
+                raise ValueError("Ground Roadway triangle is degenerate or not upward-wound")
+            triangles.append(triangle)
     return float(sweep.intersection(unary_union(triangles)).area)
 
 
@@ -109,7 +114,16 @@ def test_ground_roadway_coverage():
             accepted = False
         if accepted != expected:
             raise AssertionError(f"Sweep support acceptance {supported}: {accepted} != {expected}")
-    print("Ground Roadway coverage regression: 9 cases passed")
+    # A polygon union alone also accepts completely inverted triangles.
+    # In east/north/up source coordinates, positive XY winding is upward.
+    for faces in (([2, 1, 0], [3, 2, 0]), ([0, 1, 1],), ([0, 1, 2, 3],)):
+        try:
+            ground_roadway_coverage({"vertices": vertices, "faces": faces}, .04, sweep)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Invalid ground Roadway faces accepted: {faces}")
+    print("Ground Roadway coverage regression: 12 cases passed")
 
 
 def generate(pilot: Path, model: Path, config: Path) -> dict:
