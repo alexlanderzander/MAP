@@ -419,7 +419,12 @@ class Actual3DModelTests(unittest.TestCase):
         import numpy as np
         from PIL import Image
         data=json.loads((OUT/"materials/weathering.json").read_text())
-        self.assertEqual(data["version"],2)
+        from weathered_materials import ROOF_COLUMNS, ROOF_COURSES
+        self.assertEqual(data["version"],3)
+        self.assertEqual(data["roof_columns"],ROOF_COLUMNS)
+        self.assertEqual(data["roof_courses"],ROOF_COURSES)
+        self.assertEqual(data["roof_courses"] % 2,0)
+        self.assertGreater(data["materials"]["roof"]["relief_range_mm"],0)
         self.assertEqual(data["brick_width_mm"],250)
         self.assertGreater(data["materials"]["brick"]["albedo_stddev"],10)
         self.assertEqual(data["materials"]["glass"]["relief_range_mm"],0)
