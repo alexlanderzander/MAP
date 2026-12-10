@@ -608,7 +608,19 @@ pub fn collision(resolution: f32, components: &[Mesh]) -> Result<LOD> {
     ensure!(!components.is_empty() && components.iter().all(|mesh| !mesh.points.is_empty() && !mesh.faces.is_empty()),
             "Collision LOD requires nonempty solid components");
     let mut lod = LOD::new(resolution);
-    for mesh in components {
+    for (index, mesh) in components.iter().enumerate() {
+        // Every solid must be watertight and consistently wound. Checking
+        // individual faces alone admits open shells and reversed triangles.
+        let mut edges = BTreeMap::<[usize; 2], (usize, i32)>::new();
+        for face in &mesh.faces {
+            for (&a, &b) in face.iter().zip(face.iter().cycle().skip(1)) {
+                let (count, direction) = edges.entry([a.min(b), a.max(b)]).or_default();
+                *count += 1;
+                *direction += if a < b { 1 } else { -1 };
+            }
+        }
+        ensure!(edges.values().all(|&(count, direction)| count == 2 && direction == 0),
+                "Collision component {index} is not a closed consistently wound shell");
         mesh.append(&mut lod, "", false)?;
     }
     let (mut vertex_offset, mut face_offset) = (0, lod.points.len());
@@ -848,6 +860,23 @@ mod tests {
             let empty = Mesh::from_source(vec![], vec![]).unwrap();
             assert!(collision(resolution, &[empty]).is_err());
             assert!(collision(resolution, &valid.solids).is_ok());
+        }
+    }
+
+    #[test]
+    fn collision_lods_reject_open_and_inconsistently_wound_shells() {
+        for resolution in [GEOMETRY, VIEW, FIRE] {
+            let (mut solid, _) = prism(&[[0., 0.], [2., 0.], [0., 2.]], [0., 5.]).unwrap();
+            assert!(collision(resolution, std::slice::from_ref(&solid)).is_ok());
+            solid.faces[0].reverse();
+            assert!(collision(resolution, std::slice::from_ref(&solid)).is_err());
+            solid.faces[0].reverse();
+            solid.faces.pop();
+            assert!(collision(resolution, &[solid]).is_err());
+            let triangle = Mesh::from_source(
+                vec![[0.,0.,0.], [2.,0.,0.], [0.,2.,0.]], vec![vec![0,1,2]]
+            ).unwrap();
+            assert!(collision(resolution, &[triangle]).is_err());
         }
     }
 
