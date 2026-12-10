@@ -496,6 +496,8 @@ pub struct CollisionParts {
 }
 
 pub fn collision_parts(outlines: &[Vec<[f32; 2]>], limits: &[[f32; 2]]) -> Result<CollisionParts> {
+    // zip would silently discard a collision component or height interval.
+    ensure!(outlines.len() == limits.len(), "Collision outline and height counts differ");
     let mut solids = Vec::new();
     let mut solid_indices = Vec::new();
     let mut collapsed = Vec::new();
@@ -603,6 +605,8 @@ pub fn sharp_signatures(lod: &LOD) -> Result<Vec<EdgeSignature>> {
 }
 
 pub fn collision(resolution: f32, components: &[Mesh]) -> Result<LOD> {
+    ensure!(!components.is_empty() && components.iter().all(|mesh| !mesh.points.is_empty() && !mesh.faces.is_empty()),
+            "Collision LOD requires nonempty solid components");
     let mut lod = LOD::new(resolution);
     for mesh in components {
         mesh.append(&mut lod, "", false)?;
@@ -830,6 +834,21 @@ mod tests {
         crossed[1..].reverse();
         assert!(prism(&crossed, [-0.5, 5.]).is_err());
         assert!(prism(&[[0., 0.], [2., 1e-11], [2., 0.]], [-0.5, 5.]).is_err());
+    }
+
+    #[test]
+    fn collision_counts_must_match_and_lods_cannot_be_empty() {
+        let outline = vec![[0., 0.], [2., 0.], [0., 2.]];
+        let height = [0., 5.];
+        assert!(collision_parts(&[outline.clone(), outline.clone()], &[height]).is_err());
+        assert!(collision_parts(&[outline.clone()], &[height, height]).is_err());
+        let valid = collision_parts(&[outline], &[height]).unwrap();
+        for resolution in [GEOMETRY, VIEW, FIRE] {
+            assert!(collision(resolution, &[]).is_err());
+            let empty = Mesh::from_source(vec![], vec![]).unwrap();
+            assert!(collision(resolution, &[empty]).is_err());
+            assert!(collision(resolution, &valid.solids).is_ok());
+        }
     }
 
     #[test]
