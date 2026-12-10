@@ -66,6 +66,82 @@ def supported_roadway(point, triangles, tolerance=.001):
     return False
 
 
+def roadway_segment_supported(start, end, triangles, tolerance=.001):
+    """Cover the entire 3D segment by the union of upward Roadway triangles.
+
+    Barycentric coordinates and vertical error are affine along a straight
+    segment. Clip its parameter interval against each triangle's inequalities,
+    then merge the covered intervals. No finite sampling grid can establish this.
+    """
+    vector(start)
+    vector(end)
+    covered = []
+    for a, b, c in triangles:
+        ux, uy = b[0]-a[0], b[1]-a[1]
+        vx, vy = c[0]-a[0], c[1]-a[1]
+        det = ux*vy-uy*vx
+        if det <= 1e-10:
+            continue
+
+        def margins(p):
+            x, y, z = p
+            w1 = ((x-a[0])*vy-(y-a[1])*vx)/det
+            w2 = (ux*(y-a[1])-uy*(x-a[0]))/det
+            dz = a[2]+w1*(b[2]-a[2])+w2*(c[2]-a[2])-z
+            return (1-w1-w2+1e-7, w1+1e-7, w2+1e-7,
+                    tolerance+dz, tolerance-dz)
+
+        lo, hi = 0., 1.
+        for m0, m1 in zip(margins(start), margins(end)):
+            if m0 < 0 and m1 < 0:
+                lo, hi = 1., 0.
+                break
+            if m0 < 0:
+                lo = max(lo, -m0/(m1-m0))
+            elif m1 < 0:
+                hi = min(hi, m0/(m0-m1))
+            if lo > hi:
+                break
+        if lo <= hi:
+            covered.append((lo, hi))
+    reached = 0.
+    for lo, hi in sorted(covered):
+        if lo > reached + 1e-10:
+            return False
+        reached = max(reached, hi)
+        if reached >= 1.-1e-10:
+            return True
+    return False
+
+
+def test_continuous_roadway():
+    def strip(lo, hi, height=0.):
+        a,b,c,d = [[x,y,height] for x,y in
+                   ((lo,0.),(hi,0.),(hi,1.),(lo,1.))]
+        return [[a,b,c],[a,c,d]]
+
+    start, end = [0.,.5,0.], [1.,.5,0.]
+    full = strip(0.,.5)+strip(.5,1.)
+    gap = strip(0.,.2)+strip(.3,1.)
+    if not all(supported_roadway(p,gap) for p in (start,[.5,.5,0.],end)):
+        raise AssertionError("Gap fixture must fool the old half-metre sampling")
+    if roadway_segment_supported(start,end,gap):
+        raise AssertionError("Unsampled 10 cm Roadway gap was accepted")
+    if not roadway_segment_supported(start,end,full):
+        raise AssertionError("Adjacent triangles must cover a continuous route")
+    if not roadway_segment_supported(end,start,full[::-1]):
+        raise AssertionError("Coverage must be independent of route and triangle order")
+    if roadway_segment_supported(start,end,strip(0.,.5)+strip(.5,1.,.01)):
+        raise AssertionError("Wrong-elevation Roadway must not cover the route")
+    ramp = [[[0.,0.,0.],[1.,0.,.27],[1.,1.,.27]],
+            [[0.,0.,0.],[1.,1.,.27],[0.,1.,0.]]]
+    if not roadway_segment_supported(start,[1.,.5,.27],ramp):
+        raise AssertionError("A sloped continuous Roadway must cover its inclined route")
+    if roadway_segment_supported(start,end,[]):
+        raise AssertionError("Empty Roadway must not cover the route")
+    print("Mission continuous Roadway regression: 6 cases passed")
+
+
 def test_source_roadway():
     vertices = [[0, 0, 0], [1, 0, .3], [0, 1, 0]]
     triangles = validated_roadway_triangles({"vertices": vertices, "faces": [[0, 1, 2]]})
@@ -120,7 +196,8 @@ def ground_roadway_probe(model, triangles):
 def upper_roadway_samples(model, triangles):
     """Sample the source-checked staircase route at no more than 0.5 m intervals.
 
-    This proves source support at probe positions, not actual player traversal.
+    The complete source segment must be supported before generating engine
+    probes. Neither proves actual player traversal.
     Older generic houses without a detailed route keep the ground-only probe.
     """
     upper = model["interior"].get("upperFloors", [])
@@ -143,6 +220,8 @@ def upper_roadway_samples(model, triangles):
             distance = math.dist(a,b)
             if distance < 1e-6 or distance > 30:
                 raise ValueError("Invalid staircase route segment")
+            if not roadway_segment_supported(a,b,triangles):
+                raise ValueError("Staircase route crosses an unsupported source Roadway interval")
             intervals = math.ceil(distance/.5)
             for i in range(intervals):
                 sample = [p+(q-p)*i/intervals for p,q in zip(a,b)]
@@ -281,6 +360,7 @@ def run(args):
     if args.prepare_only:
         test_observed_partial_log()
         test_source_roadway()
+        test_continuous_roadway()
         test_ground_roadway_probe()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
