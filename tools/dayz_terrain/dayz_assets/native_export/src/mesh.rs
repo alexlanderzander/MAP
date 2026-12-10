@@ -44,6 +44,26 @@ fn key(p: Position) -> Key {
     p.map(|x| if x == 0. { 0 } else { x.to_bits() })
 }
 
+// Orthonormal roof frame: U follows the horizontal eave/contour, V runs
+// uphill along the roof plane. Two metres in 3D equals one texture repeat.
+// The handedness change of the source coordinate system does not change UVs.
+fn roof_tile_uv([east, up, north]: Position, mut normal: [f64; 3]) -> Result<(f32, f32)> {
+    if normal[1] < 0. {
+        normal = normal.map(|x| -x);
+    }
+    let [x, y, z] = normal;
+    ensure!(y > 0.17, "Procedural roof mapping expects a roof-facing plane");
+    let h = x.hypot(z);
+    if h <= 1e-6 {
+        return Ok((east / 2., -north / 2.));
+    }
+    let ge = -x / h;
+    let gn = -z / h;
+    let (e, u, n) = (f64::from(east), f64::from(up), f64::from(north));
+    Ok((((gn * e - ge * n) / 2.) as f32,
+        (-(y * (ge * e + gn * n) + h * u) / 2.) as f32))
+}
+
 impl Mesh {
     pub fn from_source(points: Vec<Position>, faces: Vec<Vec<usize>>) -> Result<Self> {
         ensure!(
@@ -91,6 +111,13 @@ impl Mesh {
 
     pub fn append_mapped(&self, lod: &mut LOD, texture: &str, upward_native: bool,
                          roof_bounds: Option<[f32; 4]>, shader: &str) -> Result<()> {
+        self.append_mapped_with_roof_uv(lod, texture, upward_native, roof_bounds, shader, false)
+    }
+
+    pub fn append_mapped_with_roof_uv(&self, lod: &mut LOD, texture: &str, upward_native: bool,
+                         roof_bounds: Option<[f32; 4]>, shader: &str, roof_uv: bool) -> Result<()> {
+        ensure!(!roof_uv || (roof_bounds.is_none() && !upward_native),
+                "Physical roof UVs are only for procedural visual surfaces");
         let offset = lod.points.len() as u32;
         lod.points.extend(self.points.iter().map(|&[x, y, z]| {
             let mut point = Point::new();
@@ -119,6 +146,8 @@ impl Mesh {
                     ensure!(east > west && north > south, "Invalid roof image bounds");
                     let [x, _, z] = self.points[index];
                     vertex.uv = ((x - west) / (east - west), (north - z) / (north - south));
+                } else if roof_uv {
+                    vertex.uv = roof_tile_uv(self.points[index], [x, y, z])?;
                 } else if texture.contains("_finish_") || texture.contains("_door_") {
                     let [east, up, north] = self.points[index];
                     vertex.uv = if y.abs() >= x.abs().max(z.abs()) {
@@ -581,6 +610,30 @@ pub fn signatures(lod: &LOD) -> Result<Vec<FaceSignature>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn procedural_roof_uv_preserves_metric_scale_and_winding() {
+        // 4 m horizontal run, 3 m rise: exactly 5 m along the roof.
+        let points = vec![[0.,0.,0.], [2.,0.,0.], [2.,4.,3.], [0.,4.,3.]];
+        let original = Mesh::from_source(points.clone(), vec![vec![0,1,2],vec![0,2,3]]).unwrap();
+        let reversed = Mesh::from_source(points, vec![vec![2,1,0],vec![3,2,0]]).unwrap();
+        let merged = original.coalesce_planar_pairs();
+        assert_eq!(merged.faces.len(), 1);
+        for mesh in [&original, &reversed, &merged] {
+            let mut lod = LOD::new(1.);
+            mesh.append_mapped_with_roof_uv(&mut lod, "roof_co.paa", false, None, "roof.rvmat", true).unwrap();
+            let expected = [(0.,0.), (1.,0.), (1.,-2.5), (0.,-2.5)];
+            for face in lod.faces {
+                for vertex in face.vertices {
+                    let (u,v) = expected[vertex.point_index as usize];
+                    assert!((vertex.uv.0-u).abs() < 1e-6);
+                    assert!((vertex.uv.1-v).abs() < 1e-6);
+                }
+            }
+        }
+        assert_eq!(roof_tile_uv([2.,0.,4.], [0.,1.,0.]).unwrap(), (1.,-2.));
+        assert!(roof_tile_uv([2.,0.,4.], [1.,0.,0.]).is_err());
+    }
 
     #[test]
     fn surveyed_upper_wall_wedge_is_convex_and_has_slope() {

@@ -38,6 +38,19 @@ def face_components(mesh):
 
 
 class RoofMaterialTests(unittest.TestCase):
+    def test_roof_uv_uses_true_surface_metres_and_is_winding_independent(self):
+        import numpy as np
+        points=[(0.,0.,0.),(2.,0.,0.),(2.,4.,3.),(0.,4.,3.)]
+        expected={(0.,0.,0.):(0.,0.),(2.,0.,0.):(1.,0.),
+                  (2.,4.,3.):(1.,2.5),(0.,4.,3.):(0.,2.5)}
+        for faces in (((0,1,2),(0,2,3)),((2,1,0),(3,2,0))):
+            maker=arch.MeshMaker(None,None)
+            for face in faces:
+                maker.tri(*(points[i] for i in face),"roof_original","roof")
+            rec=maker.groups[("roof_original","roof")]
+            for p,uv in zip(rec["vertices"],rec["uv"]):
+                np.testing.assert_allclose(uv,expected[tuple(p)],atol=1e-8,rtol=0)
+
     def test_roof_seams_tile_in_both_axes(self):
         import numpy as np
         from weathered_materials import roof_seam_distance

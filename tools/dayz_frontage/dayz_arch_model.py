@@ -135,6 +135,20 @@ class MeshMaker:
                 h=math.hypot(nx,ny)
                 if h<.5:raise ValueError("Masonry UV must be vertical")
                 uv=[(-e*ny+no*nx)/h/2.,z/2.]
+            elif kind=="roof_original" and mat=="roof":
+                # Match native roof mapping: U follows the contour, V follows
+                # the uphill tangent (GLTF V is opposite to DayZ V).
+                if nz<0:
+                    rx,ry,rz=-nx,-ny,-nz
+                else:
+                    rx,ry,rz=nx,ny,nz
+                if rz<=.17:raise ValueError("Roof UV expects a roof-facing plane")
+                h=math.hypot(rx,ry)
+                if h<=1e-6:
+                    uv=[e/2.,no/2.]
+                else:
+                    ge,gn=-rx/h,-ry/h
+                    uv=[(gn*e-ge*no)/2.,(rz*(ge*e+gn*no)+h*z)/2.]
             elif abs(nz)>=max(abs(nx),abs(ny)):
                 uv=[e/2.,no/2.]
             elif abs(nx)>=abs(ny):

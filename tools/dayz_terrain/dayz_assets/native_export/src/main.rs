@@ -176,6 +176,8 @@ struct ModelAdjustments {
 
 #[derive(Deserialize)]
 struct ColoredMesh {
+    #[serde(default)]
+    kind: Option<String>,
     #[serde(default, rename = "tileFacade")]
     tile_facade: bool,
     #[serde(default, rename = "doorPart")]
@@ -282,6 +284,10 @@ impl Building {
             .into_iter()
             .enumerate()
         {
+            let roof_uv = surface.kind.as_deref() == Some("roof_original");
+            ensure!(!roof_uv || (surface.finish.as_deref() == Some("rug")
+                    && surface.roof_bounds.is_none()),
+                    "Procedural roof surface must use its tiled roof finish");
             let stem = self.native_model_path.trim_end_matches(".p3d");
             let material = if let Some(key) = &surface.finish {
                 ensure!(matches!(key.as_str(), "wood"|"parquet"|"stone"|"paint"|"glass"|"metal"|"tile"|"fabric"|"rug"),
@@ -335,9 +341,9 @@ impl Building {
             if merge_near {
                 let merged = shared.as_ref().context("Missing shared near mesh")?;
                 near_merged_faces += mesh.faces.len() - merged.faces.len();
-                merged.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
+                merged.append_mapped_with_roof_uv(&mut visual, &material, false, surface.roof_bounds, &shader, roof_uv)?;
             } else {
-                mesh.append_mapped(&mut visual, &material, false, surface.roof_bounds, &shader)?;
+                mesh.append_mapped_with_roof_uv(&mut visual, &material, false, surface.roof_bounds, &shader, roof_uv)?;
             }
             ensure!(!surface.omit_in_far_lod || (!surface.door_part
                     && self.visual_lod_policy.merge_near_coplanar),
@@ -349,7 +355,7 @@ impl Building {
                 } else {
                     let coarse = shared.as_ref().context("Missing shared far mesh")?;
                     exact_pairs += mesh.faces.len() - coarse.faces.len();
-                    coarse.append_mapped(&mut far_source, &material, false, surface.roof_bounds, &shader)?;
+                    coarse.append_mapped_with_roof_uv(&mut far_source, &material, false, surface.roof_bounds, &shader, roof_uv)?;
                 }
             }
         }
