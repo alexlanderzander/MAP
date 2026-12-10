@@ -28,6 +28,25 @@ def vector(point):
     return '"' + " ".join(f"{n:.6f}" for n in point) + '"'
 
 
+def validated_roadway_triangles(roadway):
+    """Validate source east/north/up triangles before any engine probe is staged."""
+    vertices = roadway["vertices"]
+    triangles = []
+    for face in roadway["faces"]:
+        if len(face) != 3 or any(type(i) is not int or not 0 <= i < len(vertices) for i in face):
+            raise ValueError("Invalid source Roadway triangle indices")
+        a, b, c = triangle = [vertices[i] for i in face]
+        for p in triangle:
+            vector(p)
+        det = (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+        if not math.isfinite(det) or det <= 1e-10:
+            raise ValueError("Source Roadway triangle is degenerate or not upward-wound")
+        triangles.append(triangle)
+    if not triangles:
+        raise ValueError("Source Roadway has no triangles")
+    return triangles
+
+
 def supported_roadway(point, triangles, tolerance=.001):
     """Check a point on a source Roadway triangle using XY barycentric weights."""
     vector(point)
@@ -36,7 +55,7 @@ def supported_roadway(point, triangles, tolerance=.001):
         ux, uy = b[0]-a[0], b[1]-a[1]
         vx, vy = c[0]-a[0], c[1]-a[1]
         det = ux*vy-uy*vx
-        if abs(det) < 1e-10:
+        if det <= 1e-10:
             continue
         w1 = ((x-a[0])*vy-(y-a[1])*vx)/det
         w2 = (ux*(y-a[1])-uy*(x-a[0]))/det
@@ -45,6 +64,29 @@ def supported_roadway(point, triangles, tolerance=.001):
         if abs(a[2]+w1*(b[2]-a[2])+w2*(c[2]-a[2])-z) <= tolerance:
             return True
     return False
+
+
+def test_source_roadway():
+    vertices = [[0, 0, 0], [1, 0, .3], [0, 1, 0]]
+    triangles = validated_roadway_triangles({"vertices": vertices, "faces": [[0, 1, 2]]})
+    if not supported_roadway([.5, .25, .15], triangles):
+        raise AssertionError("Upward staircase ramp must support interpolated point")
+    if supported_roadway([.5, .25, .15], [triangles[0][::-1]]):
+        raise AssertionError("Downward staircase ramp cannot support a probe")
+    for faces in ([[0, 2, 1]], [[0, 1, 1]], [[0, 1, -1]], [[0, 1, 3]], [[0, 1, 2, 0]], [[0, 1, True]], []):
+        try:
+            validated_roadway_triangles({"vertices": vertices, "faces": faces})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Invalid source Roadway accepted: {faces}")
+    try:
+        validated_roadway_triangles({"vertices": [*vertices[:2], [0, 1, float("nan")]], "faces": [[0, 1, 2]]})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Nonfinite Roadway vertex accepted")
+    print("Mission Roadway regression: 10 cases passed")
 
 
 def upper_roadway_samples(model, triangles):
@@ -95,7 +137,7 @@ def mission(asset, prefix):
     door = [x + sum(c[0] for c in corners) / 4, y + sum(plan["bounds"]) / 2, z + sum(c[1] for c in corners) / 4]
     # The largest roadway triangle's centroid is strictly inside the navigable polygon.
     floor = model["roadway"]
-    triangles = [[floor["vertices"][i] for i in f] for f in floor["faces"]]
+    triangles = validated_roadway_triangles(floor)
     def area(t):
         a, b, c = t
         return abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))
@@ -166,6 +208,7 @@ def test_observed_partial_log():
 def run(args):
     if args.prepare_only:
         test_observed_partial_log()
+        test_source_roadway()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     prefix = "[MappedBuilding:" + secrets.token_hex(8) + "] "
