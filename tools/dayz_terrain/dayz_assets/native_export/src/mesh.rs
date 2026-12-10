@@ -64,6 +64,27 @@ fn roof_tile_uv([east, up, north]: Position, mut normal: [f64; 3]) -> Result<(f3
         (-(y * (ge * e + gn * n) + h * u) / 2.) as f32))
 }
 
+
+// Validate the actual generated corner UVs, not just the projection formula.
+// All corner pairs (including a merged quad's diagonals) must retain their
+// 3D distance at a two-metre repeat. Allow sub-millimetre f32 roundoff.
+fn check_roof_face_uv(lod: &LOD, face: &Face) -> Result<()> {
+    for (i, a) in face.vertices.iter().enumerate() {
+        let pa = lod.points.get(a.point_index as usize).context("Roof UV point index")?.coords;
+        ensure!(a.uv.0.is_finite() && a.uv.1.is_finite(), "Nonfinite roof UV");
+        for b in &face.vertices[i + 1..] {
+            let pb = lod.points.get(b.point_index as usize).context("Roof UV point index")?.coords;
+            let delta = difference([pa.0, pa.1, pa.2], [pb.0, pb.1, pb.2]);
+            let metres = dot(delta, delta).sqrt();
+            let mapped_metres = 2. * (f64::from(a.uv.0) - f64::from(b.uv.0))
+                .hypot(f64::from(a.uv.1) - f64::from(b.uv.1));
+            ensure!((mapped_metres - metres).abs() <= 0.0005,
+                    "Roof UV metric mismatch: {mapped_metres} mapped metres vs {metres} surface metres");
+        }
+    }
+    Ok(())
+}
+
 impl Mesh {
     pub fn from_source(points: Vec<Position>, faces: Vec<Vec<usize>>) -> Result<Self> {
         ensure!(
@@ -166,6 +187,9 @@ impl Mesh {
                                  -height / 2.);
                 }
                 face.vertices.push(vertex);
+            }
+            if roof_uv {
+                check_roof_face_uv(lod, &face)?;
             }
             lod.faces.push(face);
         }
@@ -633,6 +657,27 @@ mod tests {
         }
         assert_eq!(roof_tile_uv([2.,0.,4.], [0.,1.,0.]).unwrap(), (1.,-2.));
         assert!(roof_tile_uv([2.,0.,4.], [1.,0.,0.]).is_err());
+    }
+
+    #[test]
+    fn roof_metric_audit_rejects_old_horizontal_projection_and_invalid_uv() {
+        let mesh = Mesh::from_source(
+            vec![[0.,0.,0.], [2.,0.,0.], [2.,4.,3.], [0.,4.,3.]],
+            vec![vec![0,1,2],vec![0,2,3]],
+        ).unwrap().coalesce_planar_pairs();
+        let mut lod = LOD::new(3.);
+        mesh.append_mapped_with_roof_uv(&mut lod, "roof_co.paa", false, None, "roof.rvmat", true).unwrap();
+        let mut face = lod.faces.pop().unwrap();
+        check_roof_face_uv(&lod, &face).unwrap();
+        let saved = face.vertices[0].uv;
+        face.vertices[0].uv.0 = f32::NAN;
+        assert!(check_roof_face_uv(&lod, &face).is_err());
+        face.vertices[0].uv = saved;
+        for vertex in &mut face.vertices {
+            let (east, _, north) = lod.points[vertex.point_index as usize].coords;
+            vertex.uv = (east / 2., -north / 2.);
+        }
+        assert!(check_roof_face_uv(&lod, &face).is_err());
     }
 
     #[test]
