@@ -612,7 +612,13 @@ pub fn collision(resolution: f32, components: &[Mesh]) -> Result<LOD> {
         // Every solid must be watertight and consistently wound. Checking
         // individual faces alone admits open shells and reversed triangles.
         let mut edges = BTreeMap::<[usize; 2], (usize, i32)>::new();
+        let mut referenced = vec![false; mesh.points.len()];
         for face in &mesh.faces {
+            ensure!((3..=4).contains(&face.len())
+                    && face.iter().all(|&i| i < mesh.points.len())
+                    && face.iter().copied().collect::<BTreeSet<_>>().len() == face.len(),
+                    "Collision component {index} has invalid face indices");
+            for &i in face { referenced[i] = true; }
             for (&a, &b) in face.iter().zip(face.iter().cycle().skip(1)) {
                 let (count, direction) = edges.entry([a.min(b), a.max(b)]).or_default();
                 *count += 1;
@@ -621,16 +627,32 @@ pub fn collision(resolution: f32, components: &[Mesh]) -> Result<LOD> {
         }
         ensure!(edges.values().all(|&(count, direction)| count == 2 && direction == 0),
                 "Collision component {index} is not a closed consistently wound shell");
+        ensure!(referenced.into_iter().all(|used| used),
+                "Collision component {index} has unreferenced points");
         // Source outward winding becomes inward-facing after the E/N/H
         // to E/H/N axis swap. Every face must support the entire convex
         // component on its positive side (within f32 coordinate roundoff).
         // Closed, consistently wound meshes alone can still be concave.
+        let reference = mesh.points[0];
+        let mut signed_volume_six = 0.0;
         for face in &mesh.faces {
             let normal = mesh.normal(face)?;
             let origin = mesh.points[face[0]];
             ensure!(mesh.points.iter().all(|&p| dot(normal, difference(p, origin)) >= -0.0001),
                     "Collision component {index} is nonconvex or has reversed shell winding");
+            // Triangulate each face about its first corner. Using a local
+            // reference avoids cancellation from distant model coordinates.
+            let a = difference(origin, reference);
+            for triangle in face[1..].windows(2) {
+                let b = difference(mesh.points[triangle[0]], reference);
+                let c = difference(mesh.points[triangle[1]], reference);
+                signed_volume_six += dot(a, cross(b, c));
+            }
         }
+        // Opposite coincident faces can satisfy both edge and plane checks,
+        // but do not enclose a physical solid. Native winding is inward.
+        ensure!(signed_volume_six.is_finite() && signed_volume_six < 0.0,
+                "Collision component {index} does not enclose a positive volume");
         mesh.append(&mut lod, "", false)?;
     }
     let (mut vertex_offset, mut face_offset) = (0, lod.points.len());
@@ -910,6 +932,26 @@ mod tests {
                 Err(error) => error,
             };
             assert!(error.to_string().contains("nonconvex"), "{error}");
+        }
+    }
+
+    #[test]
+    fn collision_lods_reject_zero_volume_and_unreferenced_points() {
+        for resolution in [GEOMETRY, VIEW, FIRE] {
+            let flat = Mesh::from_source(
+                vec![[0.,0.,0.], [2.,0.,0.], [0.,2.,0.]],
+                vec![vec![0,1,2], vec![2,1,0]],
+            ).unwrap();
+            let error = collision(resolution, &[flat]).err().expect("accepted a zero-volume shell");
+            assert!(error.to_string().contains("positive volume"), "{error}");
+
+            let (mut solid, _) = prism(&[[0.,0.], [2.,0.], [0.,2.]], [0.,2.]).unwrap();
+            assert!(collision(resolution, std::slice::from_ref(&solid)).is_ok());
+            // Interior point passes supporting plane checks but is not a
+            // vertex of the shell and must not enter the component or Mass tag.
+            solid.points.push([0.5, 1., 0.5]);
+            let error = collision(resolution, &[solid]).err().expect("accepted an unused point");
+            assert!(error.to_string().contains("unreferenced points"), "{error}");
         }
     }
 
