@@ -14,6 +14,40 @@ ROOF_COLUMNS = 10
 ROOF_COURSES = 10
 
 
+FLOOR_COLUMNS=4
+FLOOR_ROWS=16
+
+def floor_plank_layout(u, v):
+    """Return periodic plank indices and physical distance (metres) to a joint."""
+    row = np.floor(v * FLOOR_ROWS).astype(int)
+    x = u * FLOOR_COLUMNS + (row % 2) * .5
+    col = np.floor(x).astype(int)
+    xphase = x % 1
+    yphase = (v * FLOOR_ROWS) % 1
+    seam = np.minimum(np.minimum(xphase, 1-xphase) * (2/FLOOR_COLUMNS),
+                      np.minimum(yphase, 1-yphase) * (2/FLOOR_ROWS))
+    return row % FLOOR_ROWS, col % FLOOR_COLUMNS, seam
+
+
+def test_floor_plank_layout():
+    u = np.linspace(.003, .997, 99)[None,:]
+    v = np.linspace(.009, .991, 97)[:,None]
+    rows, cols, seam = floor_plank_layout(u,v)
+    for du,dv in ((1,0),(0,1),(-1,-1)):
+        rr,cc,ss = floor_plank_layout(u+du,v+dv)
+        np.testing.assert_array_equal(rr,rows)
+        np.testing.assert_array_equal(cc,cols)
+        np.testing.assert_allclose(ss,seam,atol=1e-12,rtol=0)
+    # Adjacent rows stagger the end joints by half a 500 mm plank.
+    for row in range(-1,FLOOR_ROWS+1):
+        _,_,distance = floor_plank_layout(np.array([0.,.125]),(row+.5)/FLOOR_ROWS)
+        np.testing.assert_allclose(distance,[0.,.0625] if row%2==0 else [.0625,0.],atol=1e-12,rtol=0)
+    # Physical joint width: surface returns to full height 4 mm from the seam.
+    _,_,distance = floor_plank_layout(np.array([0.,.001,.002]),.5/FLOOR_ROWS)
+    np.testing.assert_allclose(distance,[0.,.002,.004],atol=1e-12,rtol=0)
+    print('Parquet layout regression: periodic indices, stagger, physical seam width passed')
+
+
 def roof_seam_distance(u, v):
     """Metre-scaled staggered joints; even course count preserves tile parity."""
     rows = np.floor(v * ROOF_COURSES).astype(int)
@@ -52,6 +86,7 @@ def rgb8(a):
 
 
 def generate(out, materials, size=512):
+    test_floor_plank_layout()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -120,6 +155,20 @@ def generate(out, materials, size=512):
             color=color*(1-patch[...,None]*.5)+np.array([122,129,103])*patch[...,None]*.5
             height=-.0028*(1-joint)+.00045*medium
             rough=.78+.10*patch+.04*medium
+        elif key=="floor":
+            # Inferred worn parquet: 500 x 125 mm boards in a 2 m repeat.
+            # Periodic grain and staggered joints replace the generic flat finish.
+            rows,cols,seam=floor_plank_layout(u,v)
+            board=rng.uniform(-12,12,(FLOOR_ROWS,FLOOR_COLUMNS))[rows,cols]
+            grain=.75*noise(rng,size,5,96)+.25*noise(rng,size,13,35)
+            joint=np.clip(seam/.004,0,1)
+            joint=joint*joint*(3-2*joint)
+            wear=np.clip(.6*broad+.4*medium,0,1)
+            color=base+(board+grain*9+medium*3)[...,None]
+            color-=((1-joint)*23)[...,None]
+            color-=wear[...,None]*np.array([12,10,7])
+            height=-.0012*(1-joint)+joint*(.00016*grain+.00008*fine)
+            rough=.76+.13*wear+.08*(1-joint)+.025*grain
         elif key=="metal":
             oxide=np.clip(noise(rng,size,12,7)+.4*broad-.32,0,1)
             color=base+(broad*7+medium*4+fine*2)[...,None]
@@ -152,6 +201,7 @@ def generate(out, materials, size=512):
     (out/"weathering.json").write_text(json.dumps({
         "version":3,"texture_resolution":size,"uv_repeat_m":2.0,
         "roof_columns":ROOF_COLUMNS,"roof_courses":ROOF_COURSES,
+        "floor_plank_length_mm":2000/FLOOR_COLUMNS,"floor_plank_width_mm":2000/FLOOR_ROWS,
         "brick_width_mm":250,"brick_course_height_mm":round(2000/28,2),
         "weathering":"inferred, original procedural material art; not an observed building condition",
         "materials":metrics},indent=2)+"\n")
