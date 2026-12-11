@@ -174,6 +174,23 @@ impl Door {
         }
     }
 
+    // The mapped facade uses a 2 m physical texture repeat. Preserve the
+    // texel density on the leaf's 55 mm edges instead of squeezing a whole
+    // square wood texture onto every face. The vertical faces have their
+    // second corner above the first, so negative V matches the native facade.
+    fn face_uvs(&self, order: [usize; 4], visible: bool) -> [(f32, f32); 4] {
+        if !visible || self.surface.is_none() {
+            return [(0., 0.), (0., 1.), (1., 1.), (1., 0.)];
+        }
+        let length = |a: usize, b: usize| {
+            (0..3).map(|i| (self.vertices[a][i] - self.vertices[b][i]).powi(2))
+                .sum::<f32>().sqrt() / 2.
+        };
+        let u = length(order[0], order[3]);
+        let v = -length(order[0], order[1]);
+        [(0., 0.), (0., v), (u, v), (u, 0.)]
+    }
+
     fn face_order() -> [[usize; 4]; 6] {
         // MLOD stores the inverse winding from the native collision faces.
         let outward = [
@@ -287,7 +304,7 @@ impl Door {
             }
             for (index, uv) in order
                 .into_iter()
-                .zip([(0., 0.), (0., 1.), (1., 1.), (1., 0.)])
+                .zip(self.face_uvs(order, visible))
             {
                 let mut v = Vertex::new();
                 v.point_index = (n_points + index) as u32;
@@ -452,7 +469,7 @@ impl Door {
                     if lod.resolution < 1_000. {
                         self.apply_surface(&mut expected_face);
                     }
-                    for (index, uv) in expected.into_iter().zip([(0., 0.), (0., 1.), (1., 1.), (1., 0.)]) {
+                    for (index, uv) in expected.into_iter().zip(self.face_uvs(expected, lod.resolution < 1_000.)) {
                         let mut vertex = Vertex::new();
                         vertex.point_index = (n_points + index) as u32;
                         vertex.normal_index = normal_index as u32;
@@ -886,6 +903,47 @@ mod tests {
         assert!(door.verify(&base, &model).is_err());
         model.lods[1].taggs[0].active = 1;
         door.verify(&base, &model).unwrap();
+    }
+
+    #[test]
+    fn mapped_wood_uvs_keep_physical_scale_on_thin_edges_and_both_lods() {
+        let mut door = Door {
+            detail_textures: BTreeSet::new(),
+            surface: Some(Door::wood_surface("pilot.p3d")),
+            vertices: [
+                [0., 0., 0.], [0.055, 0., 0.], [0.055, 0., 1.266], [0., 0., 1.266],
+                [0., 2.1, 0.], [0.055, 2.1, 0.], [0.055, 2.1, 1.266], [0., 2.1, 1.266],
+            ],
+            memory: [[0.; 3]; 4],
+        };
+        let mut near = LOD::new(1.);
+        let mut far = LOD::new(3.);
+        door.append(&mut near).unwrap();
+        door.append(&mut far).unwrap();
+        for (i, face) in near.faces.iter().enumerate() {
+            let uv = |j: usize| face.vertices[j].uv;
+            let (u, v) = match i {
+                0 => (0.633, -0.0275),
+                1 => (0.0275, -0.633),
+                2 | 4 => (0.0275, -1.05),
+                _ => (0.633, -1.05),
+            };
+            // Horizontal cap winding differs, but both axes still preserve
+            // the physical dimensions. Check all four UV corners.
+            for (j, (eu, ev)) in [(0., 0.), (0., v), (u, v), (u, 0.)].into_iter().enumerate() {
+                let (au, av) = uv(j);
+                assert!((au - eu).abs() < 1e-6 && (av - ev).abs() < 1e-6, "face {i}, corner {j}");
+            }
+            assert!(same_face(face, &far.faces[i]));
+        }
+        let mut collision = LOD::new(GEOMETRY);
+        collision.taggs.push(Tagg::new(1, "component01", vec![]));
+        door.append(&mut collision).unwrap();
+        assert_eq!(collision.faces[0].vertices[2].uv, (1., 1.));
+        door.surface = None;
+        let mut legacy = LOD::new(1.);
+        door.append(&mut legacy).unwrap();
+        assert_eq!(legacy.faces[0].vertices[2].uv, (1., 1.));
     }
 
     #[test]
