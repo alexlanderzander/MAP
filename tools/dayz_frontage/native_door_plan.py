@@ -35,12 +35,20 @@ def ground_roadway_coverage(road, floor_z, sweep):
     """Only horizontal triangles at the actual entry-floor elevation support the door."""
     if not math.isfinite(floor_z):
         raise ValueError("Invalid ground-floor elevation")
+    # Validate connectivity before filtering by elevation. Python's negative
+    # indices otherwise alias real vertices, and nonfinite heights can silently
+    # hide broken triangles from the ground-floor support calculation.
+    points = road["vertices"]
+    if any(len(p) != 3 or any(type(c) not in (int, float) or not math.isfinite(c)
+                              for c in p) for p in points):
+        raise ValueError("Roadway vertex must have three finite coordinates")
     triangles = []
     for face in road["faces"]:
-        vertices = [road["vertices"][i] for i in face]
+        if (len(face) != 3 or any(type(i) is not int or not 0 <= i < len(points)
+                                  for i in face) or len(set(face)) != 3):
+            raise ValueError("Roadway face must reference three distinct valid vertices")
+        vertices = [points[i] for i in face]
         if all(abs(p[2] - floor_z) <= .001 for p in vertices):
-            if len(vertices) != 3:
-                raise ValueError("Ground Roadway face must be a triangle")
             triangle = Polygon([p[:2] for p in vertices])
             if not triangle.is_valid or triangle.area <= 1e-9 or not triangle.exterior.is_ccw:
                 raise ValueError("Ground Roadway triangle is degenerate or not upward-wound")
@@ -123,7 +131,24 @@ def test_ground_roadway_coverage():
             pass
         else:
             raise AssertionError(f"Invalid ground Roadway faces accepted: {faces}")
-    print("Ground Roadway coverage regression: 12 cases passed")
+    # A negative index previously aliased vertex zero and fabricated valid
+    # floor support. Invalid connectivity above the entry floor must also fail.
+    for face in ([-len(vertices), 1, 2], [0, 1, len(vertices)],
+                 [False, 1, 2], [0., 1, 2], [4, 5, 6, 7], [4, 5, 5]):
+        try:
+            ground_roadway_coverage({"vertices": vertices, "faces": [face]}, .04, sweep)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Invalid Roadway connectivity accepted: {face}")
+    for invalid in ([0, 0, float("nan")], [0, float("inf"), .04], [0, 0], [0, 0, ".04"]):
+        try:
+            ground_roadway_coverage({"vertices": vertices + [invalid], "faces": ground}, .04, sweep)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Invalid Roadway vertex accepted: {invalid}")
+    print("Ground Roadway coverage regression: 22 cases passed")
 
 
 def generate(pilot: Path, model: Path, config: Path) -> dict:
