@@ -174,21 +174,61 @@ impl Door {
         }
     }
 
-    // The mapped facade uses a 2 m physical texture repeat. Preserve the
-    // texel density on the leaf's 55 mm edges instead of squeezing a whole
-    // square wood texture onto every face. The vertical faces have their
-    // second corner above the first, so negative V matches the native facade.
-    fn face_uvs(&self, order: [usize; 4], visible: bool) -> [(f32, f32); 4] {
+    // Only the mapped pilot's near visual LOD has recessed wooden panels.
+    // The recess stays inside the measured slab and therefore its swept
+    // collision envelope. Far, legacy, and all collision LODs stay boxes.
+    // Each face retains its parent rectangle for continuous material UVs.
+    fn leaf_mesh(&self, resolution: f32) -> Result<(Vec<Coord>, Vec<([usize; 4], [usize; 4])>)> {
+        let mut points = self.vertices.to_vec();
+        let mut faces = Vec::new();
+        for (i, order) in Self::face_order().into_iter().enumerate() {
+            if resolution != 1. || self.surface.is_none() || ![3, 5].contains(&i) {
+                faces.push((order, order));
+                continue;
+            }
+            let [a, b, c, _] = order.map(|j| points[j]);
+            // MLOD winding is inward, so this is a recess, not a protrusion.
+            let (nx, ny, nz) = normalized(a, b, c)?;
+            let n = [nx, ny, nz];
+            let center: Coord = std::array::from_fn(|k| {
+                order.iter().map(|&j| points[j][k]).sum::<f32>() / 4.
+            });
+            let first = points.len();
+            for j in order {
+                let p = points[j];
+                points.push(std::array::from_fn(|k| {
+                    p[k] * 0.82 + center[k] * 0.18 + n[k] * 0.008
+                }));
+            }
+            let inner = [first, first + 1, first + 2, first + 3];
+            for j in 0..4 {
+                let next = (j + 1) % 4;
+                faces.push(([order[j], order[next], inner[next], inner[j]], order));
+            }
+            faces.push((inner, order));
+        }
+        Ok((points, faces))
+    }
+
+    // Project every child of a panel onto the same 2 m parent texture
+    // coordinates, preserving grain continuity across the recessed border.
+    fn face_uvs(&self, points: &[Coord], order: [usize; 4], parent: [usize; 4], visible: bool) -> [(f32, f32); 4] {
         if !visible || self.surface.is_none() {
             return [(0., 0.), (0., 1.), (1., 1.), (1., 0.)];
         }
-        let length = |a: usize, b: usize| {
-            (0..3).map(|i| (self.vertices[a][i] - self.vertices[b][i]).powi(2))
-                .sum::<f32>().sqrt() / 2.
+        let origin = points[parent[0]];
+        let axis = |j: usize| -> Coord {
+            let d: Coord = std::array::from_fn(|k| points[parent[j]][k] - origin[k]);
+            let length = d.iter().map(|v| v * v).sum::<f32>().sqrt();
+            d.map(|v| v / length)
         };
-        let u = length(order[0], order[3]);
-        let v = -length(order[0], order[1]);
-        [(0., 0.), (0., v), (u, v), (u, 0.)]
+        let (u, v) = (axis(3), axis(1));
+        order.map(|j| {
+            let project = |axis: Coord| {
+                (0..3).map(|k| (points[j][k] - origin[k]) * axis[k]).sum::<f32>() / 2.
+            };
+            (project(u), -project(v))
+        })
     }
 
     fn face_order() -> [[usize; 4]; 6] {
@@ -235,7 +275,7 @@ impl Door {
         Ok(format!("component{:02}", largest + 1))
     }
 
-    fn selection(&self, base_faces: &[Face], base_points: usize, visible: bool) -> Result<Vec<u8>> {
+    fn selection(&self, base_faces: &[Face], base_points: usize, visible: bool, leaf_points: usize, leaf_faces: usize) -> Result<Vec<u8>> {
         let mut points = vec![0; base_points];
         let mut faces = vec![0; base_faces.len()];
         let mut used = BTreeSet::new();
@@ -255,13 +295,14 @@ impl Door {
                         "Door detail shares moving vertices with static building");
             }
         }
-        Ok([points, vec![1; 8], faces, vec![1; 6]].concat())
+        Ok([points, vec![1; leaf_points], faces, vec![1; leaf_faces]].concat())
     }
 
     fn append(&self, lod: &mut LOD) -> Result<()> {
         let visible = lod.resolution < 1_000.;
         let component = (!visible).then(|| Self::component(lod)).transpose()?;
         let (n_points, n_faces) = (lod.points.len(), lod.faces.len());
+        let (leaf_points, leaf_faces) = self.leaf_mesh(lod.resolution)?;
         ensure!(
             !lod.selections().contains(&SELECTION),
             "The baseline already has this door"
@@ -276,8 +317,8 @@ impl Door {
                     tag.data.len() == n_points + n_faces,
                     "Original selection has invalid weights"
                 );
-                tag.data.splice(n_points..n_points, [0; 8]);
-                tag.data.extend([0; 6]);
+                tag.data.splice(n_points..n_points, vec![0; leaf_points.len()]);
+                tag.data.extend(vec![0; leaf_faces.len()]);
             }
             if tag.name == "#Mass#" {
                 ensure!(
@@ -289,12 +330,12 @@ impl Door {
                 }
             }
         }
-        lod.points.extend(self.vertices.map(point));
-        for order in Self::face_order() {
+        lod.points.extend(leaf_points.iter().copied().map(point));
+        for &(order, parent) in &leaf_faces {
             let normal = normalized(
-                self.vertices[order[0]],
-                self.vertices[order[1]],
-                self.vertices[order[2]],
+                leaf_points[order[0]],
+                leaf_points[order[1]],
+                leaf_points[order[2]],
             )?;
             let normal_index = lod.face_normals.len() as u32;
             lod.face_normals.push(normal);
@@ -304,7 +345,7 @@ impl Door {
             }
             for (index, uv) in order
                 .into_iter()
-                .zip(self.face_uvs(order, visible))
+                .zip(self.face_uvs(&leaf_points, order, parent, visible))
             {
                 let mut v = Vertex::new();
                 v.point_index = (n_points + index) as u32;
@@ -314,7 +355,7 @@ impl Door {
             }
             lod.faces.push(face);
         }
-        let weight = self.selection(&lod.faces[..n_faces], n_points, visible)?;
+        let weight = self.selection(&lod.faces[..n_faces], n_points, visible, leaf_points.len(), leaf_faces.len())?;
         lod.taggs.push(Tagg::new(1, SELECTION, weight.clone()));
         if let Some(component) = component {
             lod.taggs.push(Tagg::new(1, component, weight));
@@ -369,11 +410,17 @@ impl Door {
                 .context("Lost baseline LOD")?;
             let (n_points, n_faces) = (old.points.len(), old.faces.len());
             let changed = old.resolution != ROADWAY;
+            let (leaf_points, leaf_faces) = if changed {
+                self.leaf_mesh(old.resolution)?
+            } else {
+                (Vec::new(), Vec::new())
+            };
+            let (np, nf) = (leaf_points.len(), leaf_faces.len());
             ensure!(
                 (lod.points.len(), lod.faces.len())
                     == (
-                        n_points + if changed { 8 } else { 0 },
-                        n_faces + if changed { 6 } else { 0 }
+                        n_points + np,
+                        n_faces + nf
                     ),
                 "Unrelated baseline geometry changed"
             );
@@ -399,7 +446,7 @@ impl Door {
                         .zip(&lod.faces)
                         .all(|(a, b)| same_face(a, b))
                     && lod.face_normals.starts_with(&old.face_normals)
-                    && lod.face_normals.len() == old.face_normals.len() + if changed { 6 } else { 0 },
+                    && lod.face_normals.len() == old.face_normals.len() + nf,
                 "Original building buffers did not survive"
             );
             for (a, b) in old.taggs.iter().zip(&lod.taggs) {
@@ -410,11 +457,11 @@ impl Door {
                 if changed && a.is_selection() {
                     ensure!(
                         a.data.len() == n_points + n_faces
-                            && b.data.len() == n_points + 8 + n_faces + 6
+                            && b.data.len() == n_points + np + n_faces + nf
                             && b.data[..n_points] == a.data[..n_points]
-                            && b.data[n_points..n_points + 8].iter().all(|&w| w == 0)
-                            && b.data[n_points + 8..n_points + 8 + n_faces] == a.data[n_points..]
-                            && b.data[n_points + 8 + n_faces..].iter().all(|&w| w == 0),
+                            && b.data[n_points..n_points + np].iter().all(|&w| w == 0)
+                            && b.data[n_points + np..n_points + np + n_faces] == a.data[n_points..]
+                            && b.data[n_points + np + n_faces..].iter().all(|&w| w == 0),
                         "Original components did not retain their memberships or include moving door geometry"
                     );
                 } else if changed && a.name == "#Mass#" {
@@ -439,7 +486,7 @@ impl Door {
                     .iter()
                     .find(|tag| tag.name == SELECTION)
                     .context("Door lost its bone")?;
-                let weight = self.selection(&old.faces, n_points, old.resolution < 1_000.)?;
+                let weight = self.selection(&old.faces, n_points, old.resolution < 1_000., np, nf)?;
                 ensure!(selection.active == 1 && selection.data == weight, "Wrong exported door membership");
                 if [GEOMETRY, VIEW, FIRE].contains(&lod.resolution) {
                     let name = Self::component(old)?;
@@ -454,13 +501,13 @@ impl Door {
                     lod.points[n_points..]
                         .iter()
                         .map(|p| (p.coords, p.flags))
-                        .eq(self.vertices.iter().map(|&p| { let p = point(p); (p.coords, p.flags) })),
+                        .eq(leaf_points.iter().map(|&p| { let p = point(p); (p.coords, p.flags) })),
                     "Door vertices changed after export"
                 );
                 let mut edges = BTreeSet::new();
-                for (i, (face, expected)) in lod.faces[n_faces..].iter().zip(Self::face_order()).enumerate() {
+                for (i, (face, &(expected, parent))) in lod.faces[n_faces..].iter().zip(&leaf_faces).enumerate() {
                     let normal_index = old.face_normals.len() + i;
-                    let normal = normalized(self.vertices[expected[0]], self.vertices[expected[1]], self.vertices[expected[2]])?;
+                    let normal = normalized(leaf_points[expected[0]], leaf_points[expected[1]], leaf_points[expected[2]])?;
                     ensure!(
                         lod.face_normals[normal_index] == normal,
                         "Door slab normal changed after export"
@@ -469,7 +516,7 @@ impl Door {
                     if lod.resolution < 1_000. {
                         self.apply_surface(&mut expected_face);
                     }
-                    for (index, uv) in expected.into_iter().zip(self.face_uvs(expected, lod.resolution < 1_000.)) {
+                    for (index, uv) in expected.into_iter().zip(self.face_uvs(&leaf_points, expected, parent, lod.resolution < 1_000.)) {
                         let mut vertex = Vertex::new();
                         vertex.point_index = (n_points + index) as u32;
                         vertex.normal_index = normal_index as u32;
@@ -920,7 +967,9 @@ mod tests {
         let mut far = LOD::new(3.);
         door.append(&mut near).unwrap();
         door.append(&mut far).unwrap();
-        for (i, face) in near.faces.iter().enumerate() {
+        assert_eq!((near.points.len(), near.faces.len()), (16, 14));
+        assert_eq!((far.points.len(), far.faces.len()), (8, 6));
+        for (i, face) in far.faces.iter().enumerate() {
             let uv = |j: usize| face.vertices[j].uv;
             let (u, v) = match i {
                 0 => (0.633, -0.0275),
@@ -934,16 +983,35 @@ mod tests {
                 let (au, av) = uv(j);
                 assert!((au - eu).abs() < 1e-6 && (av - ev).abs() < 1e-6, "face {i}, corner {j}");
             }
-            assert!(same_face(face, &far.faces[i]));
         }
+        // The extra near geometry must remain within the 55 mm collision
+        // slab. Each panel's shared corners carry identical projected UVs.
+        let (points, faces) = door.leaf_mesh(1.).unwrap();
+        for p in &points[8..] {
+            assert!(p[0] > 0. && p[0] < 0.055);
+            assert!(p[1] > 0. && p[1] < 2.1);
+            assert!(p[2] > 0. && p[2] < 1.266);
+            assert!((p[0] - 0.008).abs() < 1e-6 || (p[0] - 0.047).abs() < 1e-6);
+        }
+        let mut uv_by_corner = std::collections::BTreeMap::new();
+        for (order, parent) in faces {
+            for (j, uv) in order.into_iter().zip(door.face_uvs(&points, order, parent, true)) {
+                if let Some(old) = uv_by_corner.insert((parent, j), uv) {
+                    assert_eq!(old, uv);
+                }
+            }
+        }
+        assert_eq!(near.taggs.last().unwrap().data, vec![1; 30]);
         let mut collision = LOD::new(GEOMETRY);
         collision.taggs.push(Tagg::new(1, "component01", vec![]));
         door.append(&mut collision).unwrap();
         assert_eq!(collision.faces[0].vertices[2].uv, (1., 1.));
+        assert_eq!((collision.points.len(), collision.faces.len()), (8, 6));
         door.surface = None;
         let mut legacy = LOD::new(1.);
         door.append(&mut legacy).unwrap();
         assert_eq!(legacy.faces[0].vertices[2].uv, (1., 1.));
+        assert_eq!((legacy.points.len(), legacy.faces.len()), (8, 6));
     }
 
     #[test]
