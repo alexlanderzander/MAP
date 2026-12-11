@@ -74,11 +74,12 @@ def validate_upper_floor_finish(maker, floor):
     print("Upper floor finish regression: floor top and plaster underside preserve slab area")
 
 
-def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None)):
+def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False):
     """Visual boundary of a box, clipped only at known adjoining tread faces."""
     points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
             P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
-    for f in ((0,3,2,1),(4,5,6,7),(1,2,6,5),(3,0,4,7)):
+    faces=((0,3,2,1),(4,5,6,7),(1,2,6,5),(3,0,4,7))
+    for f in faces[1 if omit_bottom else 0:]:
         yield [points[i] for i in f]
     for depth,neighbor,reverse in ((d,adjacent_d[0],False),(e,adjacent_d[1],True)):
         bottom=lo if neighbor is None else max(lo,neighbor)
@@ -86,6 +87,45 @@ def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None)):
             continue
         quad=[P(u,depth,bottom),P(v,depth,bottom),P(v,depth,hi),P(u,depth,hi)]
         yield quad[::-1] if reverse else quad
+
+
+def bottom_embedded_in_ground(slabs,shape,z):
+    """Only remove a visual face if the entire face lies inside solid ground slabs."""
+    support=[]
+    for slab in slabs:
+        if slab["kind"]!="interior_ground_floor":
+            continue
+        top=np.asarray(slab["top"],dtype=float)
+        thickness=float(slab["thickness"])
+        if top.shape!=(3,3) or not np.isfinite(top).all() or not math.isfinite(thickness):
+            raise ValueError("Invalid ground slab data")
+        if not np.allclose(top[:,2],top[0,2],rtol=0,atol=1e-8) or thickness<=0:
+            raise ValueError("Invalid ground slab height")
+        if top[0,2]-thickness+1e-6<z<top[0,2]-1e-6:
+            support.append(Polygon(top[:,:2]))
+    return bool(support) and union_all(support).covers(shape)
+
+
+def test_embedded_stair_bottom():
+    # A rectangle supported across a triangulation seam is fully buried.
+    P=lambda u,d,z: np.array([u,d,z])
+    slabs=[{"kind":"interior_ground_floor","top":tri,"thickness":.16}
+           for tri in ([[0,0,.04],[2,0,.04],[2,2,.04]],
+                       [[0,0,.04],[2,2,.04],[0,2,.04]])]
+    shape=box(.2,.2,1.8,1.8)
+    if not bottom_embedded_in_ground(slabs,shape,.02):
+        raise AssertionError("Buried stair bottom was not identified")
+    for candidate,z in ((shape,.04),(shape,-.12),(shape,.05),(shape,-.13),
+                        (box(-.1,.2,1.8,1.8),.02)):
+        if bottom_embedded_in_ground(slabs,candidate,z):
+            raise AssertionError("An exposed or partially supported bottom would be removed")
+    if bottom_embedded_in_ground(slabs[:1],shape,.02):
+        raise AssertionError("A gap in ground support would be ignored")
+    baseline=list(block_quads(P,.2,1.8,.2,1.8,.02,1.0))
+    reduced=list(block_quads(P,.2,1.8,.2,1.8,.02,1.0,omit_bottom=True))
+    if len(reduced)!=5 or any(not np.array_equal(a,b) for a,b in zip(reduced,baseline[1:])):
+        raise AssertionError("Removing the bottom changed an exposed face")
+    print("Embedded stair bottom regression: 8 cases passed")
 
 
 def test_stair_tread_seams():
@@ -128,6 +168,7 @@ def test_stair_tread_seams():
 def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_plate_side_winding()
     test_stair_tread_seams()
+    test_embedded_stair_bottom()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -196,14 +237,19 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         add_road([[x,y,UPPER] for x,y in list(orient(t,sign=1).exterior.coords)[:3]])
     ceiling_n=plate(front,UPPER_CEILING,UPPER_CEILING+.16,"upper_room_ceiling","plaster")
 
+    buried_bottoms=0
+
     def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None)):
+        nonlocal buried_bottoms
         if hi-lo<.005: return
         points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
                 P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
         shape=Polygon([p[:2] for p in points[:4]])
         if not front.buffer(-.001).covers(shape):
             raise ValueError(f"{kind} crosses surveyed footprint")
-        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d):
+        omit_bottom=kind in ("stair_tread","stair_mid_landing") and bottom_embedded_in_ground(slabs,shape,lo)
+        buried_bottoms+=int(omit_bottom)
+        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom):
             maker.quad(quad,kind,mat)
         if coll:
             maker.collision.append({"plan":[p[:2].tolist() for p in points[:4]],
@@ -297,6 +343,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         "floor_top_m":UPPER,"ceiling_bottom_m":UPPER_CEILING,
         "stair_flights":2,"visual_treads":2*steps,"stair_width_m":WIDTH,
         "internal_tread_triangles_removed":4*(steps-1),
+        "buried_stair_bottom_triangles_removed":2*buried_bottoms,
         "riser_m":round(dz,5),"tread_depth_m":round(dd,5),
         "flight_run_m":round(RUN,5),"roadway_grade":.27,
         "opening_area_m2":round(hole.area,5),"upper_floor_area_m2":round(upper_area.area,5),
