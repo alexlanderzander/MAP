@@ -74,8 +74,60 @@ def validate_upper_floor_finish(maker, floor):
     print("Upper floor finish regression: floor top and plaster underside preserve slab area")
 
 
+def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None)):
+    """Visual boundary of a box, clipped only at known adjoining tread faces."""
+    points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
+            P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
+    for f in ((0,3,2,1),(4,5,6,7),(1,2,6,5),(3,0,4,7)):
+        yield [points[i] for i in f]
+    for depth,neighbor,reverse in ((d,adjacent_d[0],False),(e,adjacent_d[1],True)):
+        bottom=lo if neighbor is None else max(lo,neighbor)
+        if bottom>=hi:
+            continue
+        quad=[P(u,depth,bottom),P(v,depth,bottom),P(v,depth,hi),P(u,depth,hi)]
+        yield quad[::-1] if reverse else quad
+
+
+def test_stair_tread_seams():
+    # For both ascent directions, the union boundary has one exposed riser
+    # per internal seam. End faces and the four other box faces stay intact.
+    P=lambda u,d,z: np.array([u,d,z])
+    steps=math.ceil((LANDING-GROUND)/.15)
+    dz=(LANDING-GROUND)/steps
+    lo=GROUND-.02
+    for start in (GROUND,LANDING):
+        heights=[start+i*dz for i in range(steps)]
+        for row in (heights,heights[::-1]):
+            quads=[]
+            for i,hi in enumerate(row):
+                adjacent=(row[i-1] if i else None,row[i+1] if i+1<steps else None)
+                emitted=list(block_quads(P,0,WIDTH,i,i+1,lo,hi,adjacent))
+                baseline=list(block_quads(P,0,WIDTH,i,i+1,lo,hi))
+                if any(not np.array_equal(a,b) for a,b in zip(emitted[:4],baseline[:4])):
+                    raise AssertionError("Tread non-seam faces changed")
+                quads.extend(emitted)
+            if len(quads)!=6*steps-(steps-1):
+                raise AssertionError("Unexpected tread seam face count")
+            for i in range(1,steps):
+                seam=[np.asarray(q) for q in quads if all(p[1]==i for p in q)]
+                if len(seam)!=1:
+                    raise AssertionError("Tread seam has hidden or missing faces")
+                q=seam[0]
+                normal=np.cross(q[1]-q[0],q[2]-q[0])
+                if (not np.isclose(q[:,2].min(),min(row[i-1],row[i])) or
+                    not np.isclose(q[:,2].max(),max(row[i-1],row[i])) or
+                    not np.isclose(normal[1],WIDTH*(row[i-1]-row[i]))):
+                    raise AssertionError("Exposed stair riser extent or winding changed")
+            for depth,hi in ((0,row[0]),(steps,row[-1])):
+                end=[np.asarray(q) for q in quads if all(p[1]==depth for p in q)]
+                if len(end)!=1 or end[0][:,2].min()!=lo or end[0][:,2].max()!=hi:
+                    raise AssertionError("Tread end face changed")
+    print("Stair seam regression: 48 internal risers checked in both directions")
+
+
 def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_plate_side_winding()
+    test_stair_tread_seams()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -144,15 +196,15 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         add_road([[x,y,UPPER] for x,y in list(orient(t,sign=1).exterior.coords)[:3]])
     ceiling_n=plate(front,UPPER_CEILING,UPPER_CEILING+.16,"upper_room_ceiling","plaster")
 
-    def block(u,v,d,e,lo,hi,kind,mat,coll=True):
+    def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None)):
         if hi-lo<.005: return
         points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
                 P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
         shape=Polygon([p[:2] for p in points[:4]])
         if not front.buffer(-.001).covers(shape):
             raise ValueError(f"{kind} crosses surveyed footprint")
-        for f in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
-            maker.quad([points[i] for i in f],kind,mat)
+        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d):
+            maker.quad(quad,kind,mat)
         if coll:
             maker.collision.append({"plan":[p[:2].tolist() for p in points[:4]],
                                     "limits":[float(lo),float(hi)],"kind":kind})
@@ -169,7 +221,10 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
             # The continuous Roadway passes over the leading edge of each
             # tread, with at most one riser of visual/physics difference.
             z=z0+i*dz
-            block(a,b,d,e,GROUND-.02,z,"stair_tread","stone")
+            prev=z0+(i-1)*dz if i else None
+            nxt=z0+(i+1)*dz if i+1<steps else None
+            adjacent=(prev,nxt) if flight==0 else (nxt,prev)
+            block(a,b,d,e,GROUND-.02,z,"stair_tread","stone",adjacent_d=adjacent)
         za,zb=(GROUND,LANDING) if flight==0 else (UPPER,LANDING)
         q=[P(a,D,za),P(b,D,za),P(b,D+RUN,zb),P(a,D+RUN,zb)]
         add_road([q[0],q[1],q[2]])
@@ -241,6 +296,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         "status":"SOURCE_GEOMETRY_CHECKED_NATIVE_TEST_PENDING",
         "floor_top_m":UPPER,"ceiling_bottom_m":UPPER_CEILING,
         "stair_flights":2,"visual_treads":2*steps,"stair_width_m":WIDTH,
+        "internal_tread_triangles_removed":4*(steps-1),
         "riser_m":round(dz,5),"tread_depth_m":round(dd,5),
         "flight_run_m":round(RUN,5),"roadway_grade":.27,
         "opening_area_m2":round(hole.area,5),"upper_floor_area_m2":round(upper_area.area,5),
