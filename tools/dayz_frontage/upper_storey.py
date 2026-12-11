@@ -74,7 +74,7 @@ def validate_upper_floor_finish(maker, floor):
     print("Upper floor finish regression: floor top and plaster underside preserve slab area")
 
 
-def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False):
+def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False,front_spans=None):
     """Visual boundary of a box, clipped only at known adjoining tread faces."""
     points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
             P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
@@ -82,11 +82,13 @@ def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False):
     for f in faces[1 if omit_bottom else 0:]:
         yield [points[i] for i in f]
     for depth,neighbor,reverse in ((d,adjacent_d[0],False),(e,adjacent_d[1],True)):
-        bottom=lo if neighbor is None else max(lo,neighbor)
-        if bottom>=hi:
-            continue
-        quad=[P(u,depth,bottom),P(v,depth,bottom),P(v,depth,hi),P(u,depth,hi)]
-        yield quad[::-1] if reverse else quad
+        spans=front_spans if not reverse and front_spans is not None else [(u,v,neighbor)]
+        for a,b,neighbor_top in spans:
+            bottom=lo if neighbor_top is None else max(lo,neighbor_top)
+            if bottom>=hi:
+                continue
+            quad=[P(a,depth,bottom),P(b,depth,bottom),P(b,depth,hi),P(a,depth,hi)]
+            yield quad[::-1] if reverse else quad
 
 
 def bottom_embedded_in_ground(slabs,shape,z):
@@ -165,10 +167,39 @@ def test_stair_tread_seams():
     print("Stair seam regression: 48 internal risers checked in both directions")
 
 
+def test_landing_seam():
+    P=lambda u,d,z: np.array([u,d,z])
+    lo=GROUND-.02
+    steps=math.ceil((LANDING-GROUND)/.15)
+    dz=(LANDING-GROUND)/steps
+    last=GROUND+(steps-1)*dz
+    u=U; v=u+2*WIDTH+DIVIDER; d=10.; e=11.4
+    spans=[(u,u+WIDTH,last),(u+WIDTH,u+WIDTH+DIVIDER,None),(u+WIDTH+DIVIDER,v,LANDING)]
+    baseline=list(block_quads(P,u,v,d,e,lo,LANDING))
+    landing=list(block_quads(P,u,v,d,e,lo,LANDING,front_spans=spans))
+    lower=list(block_quads(P,u,u+WIDTH,d-1,d,lo,last,(None,LANDING)))
+    upper=list(block_quads(P,u+WIDTH+DIVIDER,v,d-1,d,lo,LANDING,(None,LANDING)))
+    if not all(np.array_equal(a,b) for a,b in zip(baseline[:4],landing[:4])) or not np.array_equal(baseline[-1],landing[-1]):
+        raise AssertionError("Non-seam landing face changed")
+    seam=[np.asarray(q) for q in landing+lower+upper if all(p[1]==d for p in q)]
+    if len(seam)!=2:
+        raise AssertionError("Hidden or missing landing seam faces")
+    for q,(a,b,top) in zip(seam,spans[:2]):
+        bottom=lo if top is None else top
+        if not (np.isclose(q[:,0].min(),a) and np.isclose(q[:,0].max(),b)
+                and np.isclose(q[:,2].min(),bottom) and np.isclose(q[:,2].max(),LANDING)
+                and np.isclose(np.cross(q[1]-q[0],q[2]-q[0])[1],-(b-a)*(LANDING-bottom))):
+            raise AssertionError("Landing seam extent or winding changed")
+    if len(landing)+len(lower)+len(upper)!=3*6-1:
+        raise AssertionError("Landing seam face budget changed")
+    print("Landing seam regression: one net quad removed; exposed riser preserved")
+
+
 def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_plate_side_winding()
     test_stair_tread_seams()
     test_embedded_stair_bottom()
+    test_landing_seam()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -239,7 +270,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
 
     buried_bottoms=0
 
-    def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None)):
+    def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None),front_spans=None):
         nonlocal buried_bottoms
         if hi-lo<.005: return
         points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
@@ -249,7 +280,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
             raise ValueError(f"{kind} crosses surveyed footprint")
         omit_bottom=kind in ("stair_tread","stair_mid_landing") and bottom_embedded_in_ground(slabs,shape,lo)
         buried_bottoms+=int(omit_bottom)
-        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom):
+        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom,front_spans=front_spans):
             maker.quad(quad,kind,mat)
         if coll:
             maker.collision.append({"plan":[p[:2].tolist() for p in points[:4]],
@@ -270,13 +301,20 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
             prev=z0+(i-1)*dz if i else None
             nxt=z0+(i+1)*dz if i+1<steps else None
             adjacent=(prev,nxt) if flight==0 else (nxt,prev)
+            if (flight==0 and i==steps-1) or (flight==1 and i==0):
+                adjacent=(adjacent[0],LANDING)
             block(a,b,d,e,GROUND-.02,z,"stair_tread","stone",adjacent_d=adjacent)
         za,zb=(GROUND,LANDING) if flight==0 else (UPPER,LANDING)
         q=[P(a,D,za),P(b,D,za),P(b,D+RUN,zb),P(a,D+RUN,zb)]
         add_road([q[0],q[1],q[2]])
         add_road([q[0],q[2],q[3]])
+    # The landing shares its front face with both flights. Keep the exposed
+    # last riser and conservatively retain the central divider span.
+    landing_front=[(U,U+WIDTH,GROUND+(steps-1)*dz),
+                   (U+WIDTH,U+WIDTH+DIVIDER,None),
+                   (U+WIDTH+DIVIDER,U+2*WIDTH+DIVIDER,LANDING)]
     block(U,U+2*WIDTH+DIVIDER,D+RUN,BACK,GROUND-.02,LANDING,
-          "stair_mid_landing","stone")
+          "stair_mid_landing","stone",front_spans=landing_front)
     q=[P(U,D+RUN,LANDING),P(U+2*WIDTH+DIVIDER,D+RUN,LANDING),
        P(U+2*WIDTH+DIVIDER,BACK,LANDING),P(U,BACK,LANDING)]
     add_road([q[0],q[1],q[2]])
@@ -344,6 +382,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         "stair_flights":2,"visual_treads":2*steps,"stair_width_m":WIDTH,
         "internal_tread_triangles_removed":4*(steps-1),
         "buried_stair_bottom_triangles_removed":2*buried_bottoms,
+        "landing_seam_triangles_removed":2,
         "riser_m":round(dz,5),"tread_depth_m":round(dd,5),
         "flight_run_m":round(RUN,5),"roadway_grade":.27,
         "opening_area_m2":round(hole.area,5),"upper_floor_area_m2":round(upper_area.area,5),
