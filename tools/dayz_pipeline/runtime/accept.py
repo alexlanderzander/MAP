@@ -22,6 +22,36 @@ def sha(path):
         return hashlib.file_digest(src, "sha256").hexdigest()
 
 
+def stage_probe_pbo(pbo, target):
+    """Bind the engine receipt to the bytes actually staged for the server."""
+    expected = sha(pbo)
+    shutil.copyfile(pbo, target)
+    staged = sha(target)
+    if staged != expected:
+        raise ValueError("Staged PBO bytes differ from the audited input")
+    return staged
+
+
+def test_stage_probe_pbo():
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as directory:
+        source = Path(directory) / "input.pbo"
+        target = Path(directory) / "staged.pbo"
+        source.write_bytes(b"audited input")
+        if stage_probe_pbo(source, target) != sha(source) or sha(target) != sha(source):
+            raise AssertionError("Receipt must identify the exact staged bytes")
+        def corrupt(src, dst):
+            dst.write_bytes(b"different bytes")
+        with patch.object(shutil, "copyfile", side_effect=corrupt):
+            try:
+                stage_probe_pbo(source, target)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Changed staged PBO was accepted")
+    print("Mission staged PBO regression: 2 cases passed")
+
+
 def vector(point):
     if len(point) != 3 or not all(math.isfinite(x) for x in point):
         raise ValueError("Expected a finite three-dimensional point")
@@ -416,6 +446,7 @@ def test_observed_partial_log():
 
 def run(args):
     if args.prepare_only:
+        test_stage_probe_pbo()
         test_observed_partial_log()
         test_source_roadway()
         test_continuous_roadway()
@@ -448,7 +479,7 @@ def run(args):
         terrain = args.terrain_mod.resolve(strict=True)
         if not any((terrain / name).is_dir() for name in ("addons", "Addons")) or terrain.name.find(";") >= 0:
             raise ValueError("Expected an installed @BerlinFull mod directory")
-        report.update(pbo_sha256=sha(pbo), server_sha256=sha(server))
+        report.update(server_sha256=sha(server))
         with tempfile.TemporaryDirectory(prefix="mapped_probe_", suffix=".berlinfull", dir=server.parent / "mpmissions") as path:
             staged = Path(path)
             shutil.copyfile(artifact, staged / "init.c")
@@ -456,7 +487,7 @@ def run(args):
             profiles.mkdir()
             addon = staged / "@MappedBuilding"
             (addon / "addons").mkdir(parents=True)
-            shutil.copyfile(pbo, addon / "addons" / pbo.name)
+            report["pbo_sha256"] = stage_probe_pbo(pbo, addon / "addons" / pbo.name)
             config = staged / "serverDZ.cfg"
             config.write_text('hostname="Mapped building CI"; password="' + secrets.token_hex(12) + '";\n'
                               'maxPlayers=1; verifySignatures=2; forceSameBuild=1; disableVoN=1;\n'
@@ -470,7 +501,6 @@ def run(args):
                     events = observed(profiles, prefix)
                     report["observed"] = events
                     if events == steps:
-                        report["status"] = "passed"
                         break
                     if events != steps[:len(events)]:
                         raise RuntimeError("DayZ reported a failed or out-of-order observation: " + str(events))
@@ -487,7 +517,9 @@ def run(args):
                     except subprocess.TimeoutExpired:
                         proc.kill()
                         proc.wait()
+        report["status"] = "passed"
     except Exception as error:
+        report["status"] = "failed"
         report["reason"] = str(error)
         raise
     finally:
