@@ -133,6 +133,27 @@ def floor_plank_grain(u, v, rng):
     return (a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy
 
 
+def floor_plank_roughness(joint, wear, grain):
+    """Fade independent plank grain into the shared joint's roughness."""
+    return .76+.13*wear+.08*(1-joint)+.025*joint*grain
+
+
+def test_floor_plank_roughness():
+    # Opposite grain values on either side of a joint must not cause
+    # a specular/gloss discontinuity in the exported SMDI.
+    seam = np.array([0., .001, .002, .004])
+    joint = np.clip(seam/.004, 0, 1)
+    joint = joint*joint*(3-2*joint)
+    wear = .25
+    a = floor_plank_roughness(joint, wear, 1.)
+    b = floor_plank_roughness(joint, wear, -1.)
+    np.testing.assert_allclose(a-b, .05*joint, atol=1e-12, rtol=0)
+    np.testing.assert_allclose(a[0], b[0], atol=1e-12, rtol=0)
+    np.testing.assert_allclose(a[-1], .76+.13*wear+.025, atol=1e-12, rtol=0)
+    np.testing.assert_allclose(b[-1], .76+.13*wear-.025, atol=1e-12, rtol=0)
+    print('Parquet roughness regression: continuous joints and independent plank finish passed')
+
+
 def test_floor_plank_grain():
     u = np.linspace(.013, .987, 93)[None,:]
     v = np.linspace(.017, .983, 91)[:,None]
@@ -242,6 +263,7 @@ def rgb8(a):
 def generate(out, materials, size=512):
     test_floor_plank_layout()
     test_floor_plank_grain()
+    test_floor_plank_roughness()
     test_brick_layout()
     test_brick_relief()
     test_roof_tile_finish()
@@ -320,7 +342,7 @@ def generate(out, materials, size=512):
             color-=((1-joint)*23)[...,None]
             color-=wear[...,None]*np.array([12,10,7])
             height=-.0012*(1-joint)+joint*(.00016*grain+.00008*fine)
-            rough=.76+.13*wear+.08*(1-joint)+.025*grain
+            rough=floor_plank_roughness(joint,wear,grain)
         elif key=="metal":
             oxide=np.clip(noise(rng,size,12,7)+.4*broad-.32,0,1)
             color=base+(broad*7+medium*4+fine*2)[...,None]
