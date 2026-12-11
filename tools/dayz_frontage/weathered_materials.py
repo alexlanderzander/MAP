@@ -17,6 +17,55 @@ ROOF_COURSES = 10
 FLOOR_COLUMNS=4
 FLOOR_ROWS=16
 
+BRICK_COLUMNS = 8
+BRICK_COURSES = 28
+
+
+def brick_layout(u, v):
+    """Periodic running bond with rounded brick corners in physical metres."""
+    row = np.floor(v * BRICK_COURSES).astype(int)
+    x = u * BRICK_COLUMNS + (row % 2) * .5
+    col = np.floor(x).astype(int)
+    y = v * BRICK_COURSES
+    dx = np.minimum(x % 1, 1-x % 1) * (2/BRICK_COLUMNS)
+    dy = np.minimum(y % 1, 1-y % 1) * (2/BRICK_COURSES)
+    # Signed distance inside a rounded cell: straight edges remain unchanged.
+    radius = .010
+    qx, qy = radius-dx, radius-dy
+    distance = radius-(np.hypot(np.maximum(qx, 0), np.maximum(qy, 0))
+                       + np.minimum(np.maximum(qx, qy), 0))
+    return row % BRICK_COURSES, col % BRICK_COLUMNS, distance
+
+
+def brick_face_weight(distance):
+    weight = np.clip((distance-.004)/.004, 0, 1)
+    return weight*weight*(3-2*weight)
+
+
+def test_brick_layout():
+    u = np.linspace(.003, .997, 97)[None, :]
+    v = np.linspace(.009, .991, 93)[:, None]
+    row, col, distance = brick_layout(u, v)
+    for du, dv in ((1, 0), (0, 1), (-1, -1)):
+        rr, cc, dd = brick_layout(u+du, v+dv)
+        np.testing.assert_array_equal(rr, row)
+        np.testing.assert_array_equal(cc, col)
+        np.testing.assert_allclose(dd, distance, atol=1e-12, rtol=0)
+    # Half-brick shift between neighbouring courses.
+    for r in range(-1, BRICK_COURSES+1):
+        _, _, d = brick_layout(np.array([0., .0625]), (r+.5)/BRICK_COURSES)
+        np.testing.assert_allclose(d, [0., 1/BRICK_COURSES] if r%2==0 else [1/BRICK_COURSES, 0.], atol=1e-12)
+    # The straight mortar profile is unchanged: 4 mm flat, 8 mm full brick.
+    _, _, straight = brick_layout(np.array([.002,.003,.004]), .5/BRICK_COURSES)
+    np.testing.assert_allclose(brick_face_weight(straight), [0., .5, 1.], atol=1e-12)
+    # A corner is rounded rather than the old square min(dx,dy) profile.
+    _, _, corner = brick_layout(.003, .003)
+    assert 0 < brick_face_weight(corner) < brick_face_weight(straight[1])
+    _, _, center = brick_layout(.0625, .5/BRICK_COURSES)
+    assert brick_face_weight(center) == 1
+    print('Brick layout regression: periodic bond, mortar profile and rounded corners passed')
+
+
 def floor_plank_layout(u, v):
     """Return periodic plank indices and physical distance (metres) to a joint."""
     row = np.floor(v * FLOOR_ROWS).astype(int)
@@ -127,6 +176,7 @@ def rgb8(a):
 def generate(out, materials, size=512):
     test_floor_plank_layout()
     test_floor_plank_grain()
+    test_brick_layout()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -147,17 +197,11 @@ def generate(out, materials, size=512):
         if key=="brick":
             # 2 m UV repeat: eight 250 mm bricks, 28 courses of 71.4 mm.
             # Even row count makes the running bond continuous in both axes.
-            rows=np.floor(v*28).astype(int)
-            bu=u*8+(rows%2)*.5
-            columns=np.floor(bu).astype(int)%8
-            xphase=bu%1; yphase=(v*28)%1
-            dist=np.minimum(np.minimum(xphase,1-xphase)*.25,
-                            np.minimum(yphase,1-yphase)*(2/28))
-            # ~10 mm joints. Rounded/eroded brick edges instead of pixel lines.
-            mortar=np.clip((dist-.004)/.004,0,1)
-            mortar=mortar*mortar*(3-2*mortar)
-            brickvar=rng.uniform(-17,11,(28,8))[rows,columns]
-            tone=rng.uniform(-1,1,(28,8))[rows,columns]
+            rows,columns,dist=brick_layout(u,v)
+            # Rounded/eroded brick corners, with an unchanged straight mortar profile.
+            mortar=brick_face_weight(dist)
+            brickvar=rng.uniform(-17,11,(BRICK_COURSES,BRICK_COLUMNS))[rows,columns]
+            tone=rng.uniform(-1,1,(BRICK_COURSES,BRICK_COLUMNS))[rows,columns]
             brick=base+(brickvar+5*medium+3*fine)[...,None]+tone[...,None]*np.array([6,3,-2])
             joint=np.array([151,149,137])+6*medium[...,None]+3*fine[...,None]
             color=joint*(1-mortar[...,None])+brick*mortar[...,None]
@@ -243,7 +287,7 @@ def generate(out, materials, size=512):
         "version":3,"texture_resolution":size,"uv_repeat_m":2.0,
         "roof_columns":ROOF_COLUMNS,"roof_courses":ROOF_COURSES,
         "floor_plank_length_mm":2000/FLOOR_COLUMNS,"floor_plank_width_mm":2000/FLOOR_ROWS,
-        "brick_width_mm":250,"brick_course_height_mm":round(2000/28,2),
+        "brick_width_mm":2000/BRICK_COLUMNS,"brick_course_height_mm":round(2000/BRICK_COURSES,2),
         "weathering":"inferred, original procedural material art; not an observed building condition",
         "materials":metrics},indent=2)+"\n")
     return sorted(p.name for p in out.glob("*.png"))
