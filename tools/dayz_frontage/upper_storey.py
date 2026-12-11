@@ -113,6 +113,33 @@ def bottom_embedded_in_ground(slabs,shape,z,upper=None):
     return bool(support) and union_all(support).covers(shape)
 
 
+def trim_ground_covered_stair_sides(slabs,shape,lo,hi,quads):
+    """Remove residual sides only when the entire tread is strictly inside the slab footprint."""
+    if bottom_embedded_in_ground(slabs,shape.buffer(.00001),lo,hi):
+        return []
+    return quads
+
+
+def test_ground_covered_stair_sides():
+    slabs=[{"kind":"interior_ground_floor","top":tri,"thickness":.16}
+           for tri in ([[0,0,.04],[2,0,.04],[2,2,.04]],
+                       [[0,0,.04],[2,2,.04],[0,2,.04]])]
+    shape=box(.2,.2,1.8,1.8)
+    P=lambda u,d,z: np.array([u,d,z])
+    quads=list(block_quads(P,.2,1.8,.2,1.8,.02,GROUND,omit_bottom=True,omit_top=True))
+    if len(quads)!=4 or trim_ground_covered_stair_sides(slabs,shape,.02,GROUND,quads):
+        raise AssertionError("Buried tread retained redundant side faces")
+    for support,candidate,lo,hi in (
+            (slabs,box(0,.2,1.8,1.8),.02,.04),
+            (slabs,box(.000001,.2,1.8,1.8),.02,.04),
+            (slabs[:1],shape,.02,.04),
+            (slabs,shape,-.121,.04),
+            (slabs,shape,.02,.041)):
+        if trim_ground_covered_stair_sides(support,candidate,lo,hi,quads) is not quads:
+            raise AssertionError("Exposed or boundary-adjacent tread sides removed")
+    print("Buried stair side regression: 6 coverage cases passed")
+
+
 def test_embedded_stair_bottom():
     # A rectangle supported across a triangulation seam is fully buried.
     P=lambda u,d,z: np.array([u,d,z])
@@ -246,6 +273,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_landing_seam()
     test_ground_covered_stair_collision()
     test_flush_stair_top()
+    test_ground_covered_stair_sides()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -317,9 +345,10 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     buried_bottoms=0
     covered_collision=0
     covered_visual_tops=0
+    covered_visual_side_quads=0
 
     def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None),front_spans=None):
-        nonlocal buried_bottoms, covered_collision, covered_visual_tops
+        nonlocal buried_bottoms, covered_collision, covered_visual_tops, covered_visual_side_quads
         if hi-lo<.005: return
         points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
                 P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
@@ -333,13 +362,17 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
                        bottom_embedded_in_ground(slabs,shape,lo,hi))
         buried_bottoms+=int(omit_bottom)
         covered_visual_tops+=int(covered_tread)
-        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom,
-                                front_spans=front_spans,omit_top=covered_tread):
+        quads=list(block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom,
+                              front_spans=front_spans,omit_top=covered_tread))
+        if covered_tread and omit_bottom:
+            trimmed=trim_ground_covered_stair_sides(slabs,shape,lo,hi,quads)
+            covered_visual_side_quads+=len(quads)-len(trimmed)
+            quads=trimmed
+        for quad in quads:
             maker.quad(quad,kind,mat)
         # The first tread can be entirely inside the already exported
-        # solid ground slabs. Keep its visual mesh and Roadway, but do not
-        # create a second coincident collision component when coverage of
-        # the full 3D volume (including the top) has been proved.
+        # solid ground slabs. Preserve Roadway and any unproven visual sides,
+        # but avoid a duplicate collision component after full volume coverage.
         if coll and covered_tread:
             covered_collision+=1
         elif coll:
@@ -445,6 +478,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         "landing_seam_triangles_removed":2,
         "ground_covered_stair_collision_components_removed":covered_collision,
         "ground_covered_stair_top_triangles_removed":2*covered_visual_tops,
+        "ground_covered_stair_side_triangles_removed":2*covered_visual_side_quads,
         "riser_m":round(dz,5),"tread_depth_m":round(dd,5),
         "flight_run_m":round(RUN,5),"roadway_grade":.27,
         "opening_area_m2":round(hole.area,5),"upper_floor_area_m2":round(upper_area.area,5),
