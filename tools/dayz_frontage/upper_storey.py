@@ -50,6 +50,30 @@ def test_plate_side_winding():
     print("Plate side winding regression: 24 outward-facing quads passed")
 
 
+def validate_upper_floor_finish(maker, floor):
+    # Check the emitted visual faces, not just the selected material name.
+    # The upper cap is a walkable floor; the lower cap and slab edges remain plaster.
+    for mat,height,sign in (("floor",UPPER,1),("plaster",3.64,-1)):
+        group=maker.groups[("interior_ceiling",mat)]
+        vertices=np.asarray(group["vertices"])
+        total=0.
+        for face in group["faces"]:
+            tri=vertices[face]
+            if not np.allclose(tri[:,2],height,rtol=0,atol=1e-8):
+                if mat=="floor":
+                    raise ValueError("Floor finish applied to a non-walkable slab face")
+                if np.allclose(tri[:,2],UPPER,rtol=0,atol=1e-8):
+                    raise ValueError("Plaster still covers the upper floor")
+                continue
+            normal=np.cross(tri[1]-tri[0],tri[2]-tri[0])
+            if sign*normal[2]<=0:
+                raise ValueError("Upper slab cap winding changed")
+            total+=abs(normal[2])*.5
+        if abs(total-floor.area)>.001:
+            raise ValueError(f"{mat} cap coverage differs from the slab footprint")
+    print("Upper floor finish regression: floor top and plaster underside preserve slab area")
+
+
 def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_plate_side_winding()
     # This design must remain inside the measured front building part. The
@@ -86,7 +110,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         roadway["vertices"].extend(tri.tolist())
         roadway["faces"].append([i,i+1,i+2])
 
-    def plate(poly,lo,hi,kind,mat,road=False):
+    def plate(poly,lo,hi,kind,mat,road=False,top_mat=None):
         triangles=parts(poly)
         if abs(sum(t.area for t in triangles)-poly.area)>.001:
             raise ValueError("Plate triangulation failed area conservation")
@@ -94,7 +118,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
             xy=list(orient(t,sign=1).exterior.coords)[:3]
             high=[[float(x),float(y),hi] for x,y in xy]
             low=[[float(x),float(y),lo] for x,y in xy]
-            maker.tri(*high,kind,mat)
+            maker.tri(*high,kind,top_mat or mat)
             maker.tri(*low[::-1],kind,mat)
             slabs.append({"top":high,"thickness":hi-lo,"kind":kind})
             if road:add_road(high)
@@ -108,7 +132,8 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     floor=footprint.difference(hole)
     if floor.geom_type!="Polygon" or abs(floor.area+hole.area-footprint.area)>.001:
         raise ValueError("Stair opening changes the measured footprint")
-    receipt["ceiling_slab_triangles"]=plate(floor,3.64,UPPER,"interior_ceiling","plaster")
+    receipt["ceiling_slab_triangles"]=plate(floor,3.64,UPPER,"interior_ceiling","plaster",top_mat="floor")
+    validate_upper_floor_finish(maker,floor)
     # The upper floor's top is already the upper face of that slab.
     # Restrict its Roadway to the front section; block side passages
     # into the as-yet unfurnished rear building parts.
