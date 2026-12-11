@@ -151,6 +151,59 @@ def test_ground_roadway_coverage():
     print("Ground Roadway coverage regression: 22 cases passed")
 
 
+def collision_sweep_clearance(entry, sweep):
+    """Validate all source wall prisms before filtering by the door's height."""
+    obstacles = []
+    for polygon, limits in zip(entry["collisionComponents"], entry["collisionLimits"], strict=True):
+        if (len(limits) != 2 or any(type(z) not in (int, float) or not math.isfinite(z)
+                                    for z in limits) or limits[0] >= limits[1]):
+            raise ValueError("Invalid source collision height interval")
+        if (len(polygon) < 3 or any(len(p) != 2 or any(type(c) not in (int, float)
+                or not math.isfinite(c) for c in p) for p in polygon)):
+            raise ValueError("Invalid source collision footprint coordinates")
+        part = Polygon(polygon)
+        if not part.is_valid or not math.isfinite(part.area) or part.area <= 0:
+            raise ValueError("Invalid source geometry obstacle")
+        lo, hi = limits
+        if lo < TOP and hi > BOTTOM:
+            obstacles.append(part)
+    if not obstacles:
+        raise ValueError("Building has no Geometry LOD wall obstacles")
+    min_distance = min(sweep.distance(poly) for poly in obstacles)
+    if not math.isfinite(min_distance) or min_distance <= .009:
+        raise ValueError(f"Door swing hits a static collision component: {min_distance:.4f}m")
+    return min_distance
+
+
+def test_collision_sweep_clearance():
+    sweep = Polygon([(0, 0), (1, 0), (1, 1), (0, 1)])
+    clear = [[2, 0], [3, 0], [3, 1], [2, 1]]
+    hit = [[.5, .5], [1.5, .5], [1.5, 1.5], [.5, 1.5]]
+    def check(polygon, limits):
+        return collision_sweep_clearance({
+            "collisionComponents": [clear, polygon],
+            "collisionLimits": [[0, 3], limits],
+        }, sweep)
+    if not math.isclose(check(hit, [3, 4]), 1.):
+        raise AssertionError("Wall above the door should not obstruct its sweep")
+    for polygon, limits in (
+        (hit, [0, 3]), (hit, [float("nan"), 3]),
+        (hit, [0, float("inf")]), (hit, [3, 0]), (hit, [3, 3]),
+        (hit, [False, 3]), (hit, [0]),
+        ([[0, 0], [1, 1], [2, 2]], [3, 4]),
+        ([[0, 0], [float("nan"), 1], [2, 0]], [3, 4]),
+        ([[0, 0, 0], [1, 1, 0], [2, 0, 0]], [3, 4]),
+        ([[0, 0], [1, 1], [0, 1], [1, 0]], [3, 4]),
+    ):
+        try:
+            check(polygon, limits)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Invalid or obstructing wall accepted: {polygon}, {limits}")
+    print("Door collision sweep regression: 12 cases passed")
+
+
 def generate(pilot: Path, model: Path, config: Path) -> dict:
     report = json.loads((pilot / "result.json").read_text(encoding="utf-8"))
     native_file = model / "dayz-native-source.json"
@@ -200,18 +253,7 @@ def generate(pilot: Path, model: Path, config: Path) -> dict:
     hinge_origin = tuple(map(float, pivot))
     padded_sweep, unsampled, sweep_margin = conservative_door_sweep(
         leaf, hinge_origin, OPEN_ANGLE, STEP, GAP)
-    obstacles = []
-    for polygon, (lo, hi) in zip(entry["collisionComponents"], entry["collisionLimits"], strict=True):
-        if lo < TOP and hi > BOTTOM:
-            part = Polygon(polygon)
-            if not part.is_valid:
-                raise ValueError("Invalid source geometry obstacle")
-            obstacles.append(part)
-    if not obstacles:
-        raise ValueError("Building has no Geometry LOD wall obstacles")
-    min_distance = min(padded_sweep.distance(poly) for poly in obstacles)
-    if min_distance <= .009:
-        raise ValueError(f"Door swing hits a static collision component: {min_distance:.4f}m")
+    min_distance = collision_sweep_clearance(entry, padded_sweep)
 
     road = entry["roadway"]
     if road["surface"].lower() != r"dz\surfaces\data\roadway\concrete_ext.paa":
@@ -276,6 +318,7 @@ def main():
     args = parser.parse_args()
     test_ground_roadway_coverage()
     test_continuous_door_sweep()
+    test_collision_sweep_clearance()
     generate(args.asset_dir, args.model_dir, args.manifest)
 
 
