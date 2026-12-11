@@ -341,7 +341,18 @@ def observed(profiles, prefix):
         # Never interpret a partial trailing record as an out-of-order event.
         if text and not text.endswith(("\n", "\r")):
             text = text[:max(text.rfind("\n"), text.rfind("\r")) + 1]
-        events = re.findall(re.escape(prefix) + r"([A-Z_]+)\b", text)
+        events = []
+        for line in text.splitlines():
+            if prefix not in line:
+                continue
+            # Print emits exactly one event per record. A valid-looking
+            # prefix of a malformed record (e.g. PASS-FAIL) is not evidence.
+            if line.count(prefix) != 1:
+                return ["FAIL_LOG_RECORD"]
+            payload = line.split(prefix, 1)[1].strip()
+            if not re.fullmatch(r"[A-Z_]+", payload):
+                return ["FAIL_LOG_RECORD"]
+            events.append(payload)
         if any(event.startswith("FAIL_") for event in events):
             return events
         # Mirrored fresh logs may lag, but their observations must agree.
@@ -389,7 +400,18 @@ def test_observed_partial_log():
         other.write_text("".join(prefix + event + "\n" for event in complete), encoding="utf-8")
         if observed(profiles, prefix) != complete:
             raise AssertionError("Identical mirrored logs must not duplicate events")
-        print("Mission log regression: 8 cases passed")
+        for malformed in ("PASS-FAIL", "PASS extra", "PASS123", "", "PASS " + prefix + "PASS"):
+            log.write_text("".join(prefix + event + "\n" for event in complete[:-1])
+                           + prefix + malformed + "\n", encoding="utf-8")
+            # A second log with the full successful sequence must not hide a
+            # malformed record in the first log.
+            if observed(profiles, prefix) != ["FAIL_LOG_RECORD"]:
+                raise AssertionError(f"Malformed event record accepted: {malformed!r}")
+        log.write_text("".join("12:34:56 SCRIPT : " + prefix + event + "  \n"
+                               for event in complete), encoding="utf-8")
+        if observed(profiles, prefix) != complete:
+            raise AssertionError("Timestamped event records with trailing spaces must work")
+        print("Mission log regression: 14 cases passed")
 
 
 def run(args):
