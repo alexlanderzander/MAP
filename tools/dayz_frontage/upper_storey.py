@@ -74,12 +74,14 @@ def validate_upper_floor_finish(maker, floor):
     print("Upper floor finish regression: floor top and plaster underside preserve slab area")
 
 
-def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False,front_spans=None):
+def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False,front_spans=None,omit_top=False):
     """Visual boundary of a box, clipped only at known adjoining tread faces."""
     points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
             P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
     faces=((0,3,2,1),(4,5,6,7),(1,2,6,5),(3,0,4,7))
-    for f in faces[1 if omit_bottom else 0:]:
+    for i,f in enumerate(faces):
+        if (i==0 and omit_bottom) or (i==1 and omit_top):
+            continue
         yield [points[i] for i in f]
     for depth,neighbor,reverse in ((d,adjacent_d[0],False),(e,adjacent_d[1],True)):
         spans=front_spans if not reverse and front_spans is not None else [(u,v,neighbor)]
@@ -157,6 +159,21 @@ def test_ground_covered_stair_collision():
     print("Ground-covered stair collision regression: 7 cases passed")
 
 
+def test_flush_stair_top():
+    # The first tread is flush with the already emitted floor cap. A second
+    # coplanar top with another material would create Z-fighting.
+    P=lambda u,d,z: np.array([u,d,z])
+    baseline=list(block_quads(P,.2,1.8,.2,1.8,.02,GROUND,omit_bottom=True))
+    clipped=list(block_quads(P,.2,1.8,.2,1.8,.02,GROUND,omit_bottom=True,omit_top=True))
+    if len(baseline)!=5 or len(clipped)!=4:
+        raise AssertionError("Unexpected flush stair cap count")
+    if not all(p[2]==GROUND for p in baseline[0]):
+        raise AssertionError("Expected the first face to be the tread cap")
+    if any(not np.array_equal(a,b) for a,b in zip(clipped,baseline[1:])):
+        raise AssertionError("Removing the flush cap changed a side face")
+    print("Flush stair cap regression: coplanar top removed, four side faces preserved")
+
+
 def test_stair_tread_seams():
     # For both ascent directions, the union boundary has one exposed riser
     # per internal seam. End faces and the four other box faces stay intact.
@@ -228,6 +245,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_embedded_stair_bottom()
     test_landing_seam()
     test_ground_covered_stair_collision()
+    test_flush_stair_top()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -298,9 +316,10 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
 
     buried_bottoms=0
     covered_collision=0
+    covered_visual_tops=0
 
     def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None),front_spans=None):
-        nonlocal buried_bottoms, covered_collision
+        nonlocal buried_bottoms, covered_collision, covered_visual_tops
         if hi-lo<.005: return
         points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
                 P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
@@ -308,14 +327,20 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         if not front.buffer(-.001).covers(shape):
             raise ValueError(f"{kind} crosses surveyed footprint")
         omit_bottom=kind in ("stair_tread","stair_mid_landing") and bottom_embedded_in_ground(slabs,shape,lo)
+        # The ground floor already emits the top at GROUND. Only suppress a
+        # tread cap after proving its whole footprint and height are covered.
+        covered_tread=(kind=="stair_tread" and hi<=GROUND and
+                       bottom_embedded_in_ground(slabs,shape,lo,hi))
         buried_bottoms+=int(omit_bottom)
-        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom,front_spans=front_spans):
+        covered_visual_tops+=int(covered_tread)
+        for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom,
+                                front_spans=front_spans,omit_top=covered_tread):
             maker.quad(quad,kind,mat)
         # The first tread can be entirely inside the already exported
         # solid ground slabs. Keep its visual mesh and Roadway, but do not
         # create a second coincident collision component when coverage of
         # the full 3D volume (including the top) has been proved.
-        if coll and kind=="stair_tread" and hi<=GROUND and bottom_embedded_in_ground(slabs,shape,lo,hi):
+        if coll and covered_tread:
             covered_collision+=1
         elif coll:
             maker.collision.append({"plan":[p[:2].tolist() for p in points[:4]],
@@ -419,6 +444,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         "buried_stair_bottom_triangles_removed":2*buried_bottoms,
         "landing_seam_triangles_removed":2,
         "ground_covered_stair_collision_components_removed":covered_collision,
+        "ground_covered_stair_top_triangles_removed":2*covered_visual_tops,
         "riser_m":round(dz,5),"tread_depth_m":round(dd,5),
         "flight_run_m":round(RUN,5),"roadway_grade":.27,
         "opening_area_m2":round(hole.area,5),"upper_floor_area_m2":round(upper_area.area,5),
