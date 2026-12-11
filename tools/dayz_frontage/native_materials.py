@@ -147,6 +147,52 @@ def audit_paa(data: bytes, *, normal: bool) -> dict:
             "bytes": len(data)}
 
 
+def audit_paa_pixels(data: bytes, source: Image.Image, *, normal: bool) -> dict:
+    """Decode the base BC mip independently and compare it with its source PNG.
+
+    Container offsets and byte counts cannot detect a substituted or zeroed
+    compressed payload. These limits are conservative pilot-specific error
+    budgets, not a claim of official engine or general BC codec conformance.
+    """
+    cursor = 2
+    while data[cursor:cursor+4] == b"GGAT":
+        cursor += 12 + struct.unpack_from("<I", data, cursor+8)[0]
+    cursor += 2
+    width, height = struct.unpack_from("<HH", data, cursor)
+    length = int.from_bytes(data[cursor+4:cursor+7], "little")
+    if source.size != (width, height):
+        raise ValueError("PAA base mip does not match source resolution")
+    fourcc = int.from_bytes(b"DXT5" if normal else b"DXT1", "little")
+    # Standard single-level DDS header for Pillow's independent BC decoder.
+    header = b"DDS " + struct.pack(
+        "<31I", 124, 0x81007, height, width, length, 0, 0,
+        *([0]*11), 32, 4, fourcc, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0)
+    actual = np.asarray(Image.open(io.BytesIO(
+        header + data[cursor+7:cursor+7+length])).convert("RGBA"))
+    rgb = np.asarray(source.convert("RGB"), dtype=np.uint8)
+    if normal:
+        vectors = rgb.astype(np.float32)/127.5-1.
+        length = np.linalg.norm(vectors, axis=-1, keepdims=True)
+        if np.any(length <= 1e-6):
+            raise ValueError("Invalid source normal")
+        unit = vectors/length
+        r,g,b = np.moveaxis(np.uint8(np.clip(np.rint((unit+1.)*127.5),0,255)),2,0)
+        expected = np.stack([np.zeros_like(r),255-g,b,255-r],axis=-1)
+        if np.any(actual[:,:,0] != 0):
+            raise ValueError("NOHQ decoded red channel is not zero")
+    else:
+        expected = np.concatenate((rgb,np.full((*rgb.shape[:2],1),255,dtype=np.uint8)),axis=-1)
+        if np.any(actual[:,:,3] != 255):
+            raise ValueError("Opaque CO/SMDI unexpectedly contains transparent pixels")
+    delta = np.abs(actual.astype(np.int16)-expected.astype(np.int16))
+    mae = delta.mean(axis=(0,1))
+    p99 = np.quantile(delta,.99,axis=(0,1))
+    if np.any(mae > 8) or np.any(p99 > 64):
+        raise ValueError(f"PAA decoded base mip differs from source: MAE={mae}, p99={p99}")
+    return {"base_mip_mae_rgba": mae.round(3).tolist(),
+            "base_mip_p99_abs_error_rgba": p99.round(3).tolist()}
+
+
 def test_mip_filter_and_audit():
     """Small deterministic regression checks run before every material build."""
     tile = Image.fromarray(np.tile(np.array([[[0]*3,[255]*3],[[255]*3,[0]*3]], dtype=np.uint8),(4,4,1)))
@@ -205,6 +251,15 @@ def test_mip_filter_and_audit():
              + bytes(8) + bytes(6))
     if audit_paa(valid, normal=False)["mip_count"] != 1:
         raise AssertionError("Valid minimal generated PAA rejected")
+    # A structurally valid all-black BC1 payload must not be accepted as
+    # a white source image: the original container audit alone cannot tell.
+    audit_paa_pixels(valid, Image.new("RGB",(4,4),(0,0,0)), normal=False)
+    try:
+        audit_paa_pixels(valid, Image.new("RGB",(4,4),(255,255,255)), normal=False)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Substituted BC1 payload accepted")
     for pos in (14, offset+4, len(valid)-1):
         damaged = bytearray(valid)
         damaged[pos] ^= 1
@@ -284,7 +339,7 @@ def test_super_rvmat_audit():
             raise AssertionError("Invalid Super material accepted")
 
 
-def audit_materials(directory: Path, files: dict, model_path: str) -> dict:
+def audit_materials(directory: Path, files: dict, model_path: str, source_dir: Path) -> dict:
     audit = {}
     for key, finish in NATIVE_FINISH.items():
         virtual = model_path.removesuffix(".p3d")
@@ -297,7 +352,14 @@ def audit_materials(directory: Path, files: dict, model_path: str) -> dict:
             raise ValueError(f"{key}: {exc}") from exc
         for map_key, normal in ((key,False),(key+"_nohq",True),(key+"_smdi",False)):
             file = directory/files[map_key]
-            audit[file.name] = audit_paa(file.read_bytes(), normal=normal)
+            data = file.read_bytes()
+            audit[file.name] = audit_paa(data, normal=normal)
+            source_name = key+"_co" if map_key == key else map_key
+            with Image.open(source_dir/(source_name+".png")) as source:
+                try:
+                    audit[file.name].update(audit_paa_pixels(data, source, normal=normal))
+                except ValueError as exc:
+                    raise ValueError(f"{file.name}: {exc}") from exc
         if len({tuple(audit[files[k]]["dimensions"]) for k in (key,key+"_nohq",key+"_smdi")}) != 1:
             raise ValueError(f"{key}: inconsistent CO/NOHQ/SMDI resolutions")
     if len(audit) != 27:
@@ -353,7 +415,7 @@ def bundle(model_dir: Path):
                        building["nativeModelPath"].removesuffix(".p3d")+"_finish_"+finish+".p3d")
         if not family.with_name(family.name+"_nohq.paa").is_file() or not family.with_name(family.name+"_facade.rvmat").is_file():
             raise ValueError(f"Incomplete DayZ native normal map for {key}")
-    paa_audit = audit_materials(directory, files, building["nativeModelPath"])
+    paa_audit = audit_materials(directory, files, building["nativeModelPath"], model_dir/"materials")
     config=(
         "class CfgPatches {\n"
         "  class BerlinFull_Sophienstrasse5_Exterior {\n"
