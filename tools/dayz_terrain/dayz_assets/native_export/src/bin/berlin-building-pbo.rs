@@ -36,6 +36,15 @@ fn verify_material_bytes(source: &[u8], packed: &[u8]) -> Result<()> {
     Ok(())
 }
 
+// A valid archive checksum and seven LODs do not prove that the exact
+// animated source (or official compiler output) survived packaging.
+fn verify_model_bytes(source: &[u8], packed: &[u8], format: &str) -> Result<String> {
+    ensure!(source.get(..4) == Some(format.as_bytes()), "expected {format} in staged model");
+    ensure!(packed.get(..4) == Some(format.as_bytes()), "expected {format} in packed model");
+    ensure!(source == packed, "packed P3D differs from staged model");
+    Ok(digest(packed))
+}
+
 fn source_asset(folder: &Path, relative: &str) -> Result<Vec<u8>> {
     let path = relative.split('\\').fold(folder.to_path_buf(), |p, part| p.join(part));
     fs::read(&path).with_context(|| format!("Missing staged asset {}", path.display()))
@@ -100,8 +109,10 @@ fn main() -> Result<()> {
     let prefix_slash = format!("{prefix}\\");
     let relative = path.strip_prefix(&prefix_slash).context("model path outside addon prefix")?;
     let model_data = archive.file_data(relative)?.context("missing packed house")?;
-    ensure!(model_data.get(..4) == Some(format.as_bytes()), "expected {format} in packed model");
-    let model_sha256 = digest(&model_data);
+    let staged_model = source_asset(folder, relative)?;
+    let model_sha256 = verify_model_bytes(&staged_model, &model_data, format)?;
+    let source_model_sha256 = digest(&staged_model);
+    drop(staged_model);
     let mut textures: BTreeSet<String>;
     let materials: BTreeSet<String>;
     let lods: Vec<f32>;
@@ -199,6 +210,7 @@ fn main() -> Result<()> {
         "format": format, "bytes": fs::metadata(output)?.len(), "prefix": prefix, "class": house_name,
         "model_entry": relative, "texture_entries": custom, "materials": materials, "normal_maps": staged_normals, "specular_maps": staged_specular, "lod_count": lods.len(), "pbo_checksum_validated": true,
         "lod_resolution_bits": lod_resolution_bits, "model_sha256": model_sha256,
+        "source_model_sha256": source_model_sha256,
         "pbo_sha256": pbo_sha256, "packed_asset_sha256": packed_asset_sha256,
         "source_asset_sha256": source_asset_sha256
     }))?);
@@ -275,6 +287,20 @@ mod tests {
         damaged[0] ^= 1;
         assert!(verify_material_bytes(src, &damaged).is_err());
         assert!(verify_material_bytes(&packed, &damaged).is_err());
+    }
+
+    #[test]
+    fn model_payload_must_match_staged_bytes_and_requested_format() {
+        for (format, source) in [("MLOD", b"MLOD-test".as_slice()), ("ODOL", b"ODOL-test".as_slice())] {
+            assert_eq!(verify_model_bytes(source, source, format).unwrap(), digest(source));
+            let mut changed = source.to_vec();
+            changed[5] ^= 1;
+            assert!(verify_model_bytes(source, &changed, format).is_err());
+            assert!(verify_model_bytes(&changed, source, format).is_err());
+            assert!(verify_model_bytes(source, &source[..4], format).is_err());
+            assert!(verify_model_bytes(source, source, if format == "MLOD" { "ODOL" } else { "MLOD" }).is_err());
+            assert!(verify_model_bytes(b"", source, format).is_err());
+        }
     }
 
     #[test]
