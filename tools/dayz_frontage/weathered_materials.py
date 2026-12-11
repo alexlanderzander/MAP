@@ -29,6 +29,45 @@ def floor_plank_layout(u, v):
     return row % FLOOR_ROWS, col % FLOOR_COLUMNS, seam
 
 
+
+def floor_plank_grain(u, v, rng):
+    """Independent longitudinal grain for each plank in the repeating tile."""
+    row = np.floor(v * FLOOR_ROWS).astype(int)
+    x = u * FLOOR_COLUMNS + (row % 2) * .5
+    col = np.floor(x).astype(int)
+    # Two intervals along the 500 mm board and twelve across its 125 mm width.
+    # Each board owns its lattice, so fibres cannot continue across end joints.
+    lattice = rng.uniform(-1, 1, (FLOOR_ROWS, FLOOR_COLUMNS, 13, 3))
+    px = (x % 1) * 2
+    py = ((v * FLOOR_ROWS) % 1) * 12
+    ix = np.minimum(np.floor(px).astype(int), 1)
+    iy = np.minimum(np.floor(py).astype(int), 11)
+    fx, fy = px - ix, py - iy
+    fx, fy = fx*fx*(3-2*fx), fy*fy*(3-2*fy)
+    r, c = row % FLOOR_ROWS, col % FLOOR_COLUMNS
+    a = lattice[r,c,iy,ix]
+    b = lattice[r,c,iy,ix+1]
+    d = lattice[r,c,iy+1,ix]
+    e = lattice[r,c,iy+1,ix+1]
+    return (a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy
+
+
+def test_floor_plank_grain():
+    u = np.linspace(.013, .987, 93)[None,:]
+    v = np.linspace(.017, .983, 91)[:,None]
+    sample = lambda x,y: floor_plank_grain(x,y,np.random.default_rng(42))
+    grain = sample(u,v)
+    for du,dv in ((1,0),(0,1),(-1,-1)):
+        np.testing.assert_allclose(sample(u+du,v+dv),grain,rtol=0,atol=1e-12)
+    # Equal local coordinates in successive boards must not share a grain pattern.
+    x = np.linspace(.02,.23,15)[None,:]
+    y = np.linspace(.004,.058,13)[:,None]
+    first, second = sample(x,y), sample(x+.25,y)
+    assert np.mean(np.abs(first-second)) > .1
+    assert np.max(np.abs(grain)) <= 1.
+    print('Parquet grain regression: tile periodicity and independent boards passed')
+
+
 def test_floor_plank_layout():
     u = np.linspace(.003, .997, 99)[None,:]
     v = np.linspace(.009, .991, 97)[:,None]
@@ -87,6 +126,7 @@ def rgb8(a):
 
 def generate(out, materials, size=512):
     test_floor_plank_layout()
+    test_floor_plank_grain()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -160,11 +200,12 @@ def generate(out, materials, size=512):
             # Periodic grain and staggered joints replace the generic flat finish.
             rows,cols,seam=floor_plank_layout(u,v)
             board=rng.uniform(-12,12,(FLOOR_ROWS,FLOOR_COLUMNS))[rows,cols]
-            grain=.75*noise(rng,size,5,96)+.25*noise(rng,size,13,35)
+            grain=floor_plank_grain(u,v,rng)
             joint=np.clip(seam/.004,0,1)
             joint=joint*joint*(3-2*joint)
             wear=np.clip(.6*broad+.4*medium,0,1)
-            color=base+(board+grain*9+medium*3)[...,None]
+            # At the joint, blend away plank-specific tint and grain as well as relief.
+            color=base+(joint*(board+grain*9)+medium*3)[...,None]
             color-=((1-joint)*23)[...,None]
             color-=wear[...,None]*np.array([12,10,7])
             height=-.0012*(1-joint)+joint*(.00016*grain+.00008*fine)
