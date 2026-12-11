@@ -26,7 +26,32 @@ def parts(polygon):
     return list(constrained_delaunay_triangles(polygon).geoms)
 
 
+def plate_side_quads(poly,lo,hi):
+    # Triangulated caps already have fixed winding; normalize boundary rings
+    # independently because GEOS difference/union may return clockwise shells.
+    poly=orient(poly,sign=1)
+    for ring in [poly.exterior,*poly.interiors]:
+        for a,b in zip(ring.coords[:-1],ring.coords[1:]):
+            yield [(*a,lo),(*b,lo),(*b,hi),(*a,hi)]
+
+
+def test_plate_side_winding():
+    shape=box(0,0,6,4).difference(box(1,1,2,2))
+    for poly in (orient(shape,sign=1),orient(shape,sign=-1),shape):
+        quads=list(plate_side_quads(poly,3.64,3.84))
+        if len(quads)!=8:
+            raise AssertionError("Plate side count changed")
+        for quad in quads:
+            a,b,c=np.asarray(quad[:3]); normal=np.cross(b-a,c-a)[:2]
+            normal/=np.linalg.norm(normal)
+            middle=(a[:2]+b[:2])/2
+            if poly.covers(Point(middle+normal*.01)) or not poly.covers(Point(middle-normal*.01)):
+                raise AssertionError("Plate side normal does not face outside the solid")
+    print("Plate side winding regression: 24 outward-facing quads passed")
+
+
 def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
+    test_plate_side_winding()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -73,9 +98,8 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
             maker.tri(*low[::-1],kind,mat)
             slabs.append({"top":high,"thickness":hi-lo,"kind":kind})
             if road:add_road(high)
-        for ring in [poly.exterior,*poly.interiors]:
-            for a,b in zip(ring.coords[:-1],ring.coords[1:]):
-                maker.quad([(*a,lo),(*b,lo),(*b,hi),(*a,hi)],kind,mat)
+        for quad in plate_side_quads(poly,lo,hi):
+            maker.quad(quad,kind,mat)
         return len(triangles)
 
     # Replace the previously solid ceiling, not just hide its visual mesh.
