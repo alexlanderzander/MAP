@@ -45,8 +45,68 @@ def _test_normal_mips():
         np.testing.assert_allclose(np.linalg.norm(level, axis=-1), 1., atol=1e-6)
 
 
+def _refine_bc3_color(rgba, dds):
+    """Try green-extreme RGB565 endpoints; keep only independently decoded improvements."""
+    h,w=rgba.shape[:2]
+    def blocks(pixels):
+        return pixels.reshape(h//4,4,w//4,4,-1).transpose(0,2,1,3,4).reshape(-1,16,pixels.shape[-1])
+    source=blocks(rgba[...,1:3]).astype(np.int32)
+    original=np.frombuffer(dds[128:],dtype=np.uint8).reshape(-1,16)
+    ids=np.arange(len(source))
+    low=source[ids,source[:,:,0].argmin(axis=1)]
+    high=source[ids,source[:,:,0].argmax(axis=1)]
+    def pack(gb):
+        return ((gb[:,0]*63+127)//255 << 5) | ((gb[:,1]*31+127)//255)
+    e0,e1=pack(high),pack(low)
+    def unpack(e):
+        g,b=(e>>5)&63,e&31
+        return np.stack([(g<<2)|(g>>4),(b<<3)|(b>>2)],axis=1)
+    a,b=unpack(e0),unpack(e1)
+    # BC3 always uses the four-color RGB565 palette, regardless of endpoint order.
+    palette=np.stack([a,b,(2*a+b)//3,(a+2*b)//3],axis=1)
+    error=((source[:,:,None,:]-palette[:,None,:,:])**2).sum(axis=-1)
+    index=error.argmin(axis=-1).astype(np.uint32)
+    bits=np.sum(index << (2*np.arange(16,dtype=np.uint32)),axis=1,dtype=np.uint32)
+    candidate=original.copy()
+    candidate[:,8:10]=e0.astype('<u2').view(np.uint8).reshape(-1,2)
+    candidate[:,10:12]=e1.astype('<u2').view(np.uint8).reshape(-1,2)
+    candidate[:,12:16]=bits.astype('<u4').view(np.uint8).reshape(-1,4)
+    def score(payload):
+        with Image.open(io.BytesIO(dds[:128]+payload.tobytes())) as im:
+            actual=blocks(np.asarray(im.convert('RGBA'))[...,1:3]).astype(np.int32)
+        return ((source-actual)**2).sum(axis=(1,2))
+    better=score(candidate)<score(original)
+    # Preserve the original alpha (normal X), size and all non-improving blocks.
+    return dds[:128]+np.where(better[:,None],candidate,original).tobytes()
+
+
+@cache
+def _test_bc3_color_refinement():
+    rng=np.random.default_rng(42)
+    rgba=np.zeros((16,16,4),dtype=np.uint8)
+    rgba[...,1]=rng.integers(30,220,(16,16))
+    rgba[...,2]=rng.integers(160,256,(16,16))
+    rgba[...,3]=rng.integers(30,220,(16,16))
+    encoded=io.BytesIO()
+    Image.fromarray(rgba).save(encoded,format="DDS",pixel_format="DXT5")
+    old=encoded.getvalue()
+    new=_refine_bc3_color(rgba,old)
+    assert len(old)==len(new)
+    np.testing.assert_array_equal(
+        np.frombuffer(old[128:],np.uint8).reshape(-1,16)[:,:8],
+        np.frombuffer(new[128:],np.uint8).reshape(-1,16)[:,:8])
+    def error(raw):
+        with Image.open(io.BytesIO(raw)) as im:
+            decoded=np.asarray(im.convert("RGBA")).astype(np.int32)
+        np.testing.assert_array_equal(decoded[...,0],0)
+        return ((decoded-rgba)**2).reshape(4,4,4,4,4).sum(axis=(1,3,4))
+    before,after=error(old),error(new)
+    assert np.all(after<=before) and after.sum()<before.sum()
+
+
 def facade_rvmat(source, stem, native_model_path):
     _test_normal_mips()
+    _test_bc3_color_refinement()
     image = Image.open(source).convert("RGB")
     if any(s < 4 or s > 2048 or s & (s-1) for s in image.size):
         raise ValueError("NOHQ texture must be power-of-two, 4–2048 pixels")
@@ -61,6 +121,7 @@ def facade_rvmat(source, stem, native_model_path):
         data = encoded.getvalue()
         if data[84:88] != b"DXT5" or len(data[128:]) != width*height:
             raise ValueError("Unexpected DDS BC3 normal-map output")
+        data = _refine_bc3_color(rgba, data)
         mips.append(struct.pack("<HH",width,height)+len(data[128:]).to_bytes(3,"little")+data[128:])
     swizzle = b"GGATZIWS"+struct.pack("<I",4)+bytes([5,4,2,3])
     offset = 2+len(swizzle)+12+64+2
