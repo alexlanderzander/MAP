@@ -168,13 +168,47 @@ def test_floor_plank_layout():
     print('Parquet layout regression: periodic indices, stagger, physical seam width passed')
 
 
-def roof_seam_distance(u, v):
-    """Metre-scaled staggered joints; even course count preserves tile parity."""
+def roof_tile_layout(u, v):
+    """Periodic slate IDs and physical distance to the nearest joint."""
     rows = np.floor(v * ROOF_COURSES).astype(int)
-    xphase = (u * ROOF_COLUMNS + (rows % 2) * .5) % 1
+    x = u * ROOF_COLUMNS + (rows % 2) * .5
+    cols = np.floor(x).astype(int)
+    xphase = x % 1
     yphase = (v * ROOF_COURSES) % 1
-    return np.minimum(np.minimum(xphase, 1-xphase) * (2/ROOF_COLUMNS),
+    seam = np.minimum(np.minimum(xphase, 1-xphase) * (2/ROOF_COLUMNS),
                       np.minimum(yphase, 1-yphase) * (2/ROOF_COURSES))
+    return rows % ROOF_COURSES, cols % ROOF_COLUMNS, seam
+
+
+def roof_seam_distance(u, v):
+    """Preserve the metre-scaled staggered joints."""
+    return roof_tile_layout(u, v)[2]
+
+
+def roof_tile_finish(u, v, rng):
+    rows, cols, seam = roof_tile_layout(u, v)
+    joint = np.clip(seam/.006, 0, 1)
+    joint = joint*joint*(3-2*joint)
+    tint = rng.uniform(-12, 12, (ROOF_COURSES, ROOF_COLUMNS))[rows, cols]
+    relief = rng.uniform(-.0006, .0006, (ROOF_COURSES, ROOF_COLUMNS))[rows, cols]
+    return joint, joint*tint, joint*relief
+
+
+def test_roof_tile_finish():
+    sample = lambda x,y: roof_tile_finish(x,y,np.random.default_rng(42))
+    u = np.linspace(.003,.997,97)[None,:]
+    v = np.linspace(.009,.991,93)[:,None]
+    reference = sample(u,v)
+    for du,dv in ((1,0),(0,1),(-1,-1)):
+        for actual, expected in zip(sample(u+du,v+dv),reference):
+            np.testing.assert_allclose(actual,expected,atol=1e-12,rtol=0)
+    # Tile centres have independent tones and thickness, and both fade at joints.
+    _,tint,relief = sample(np.arange(10)/10+.05,.05)
+    assert np.ptp(tint)>10 and np.ptp(relief)>.0005
+    for a in sample(np.arange(10)/10,.05):
+        np.testing.assert_allclose(a,0,atol=1e-12,rtol=0)
+    assert np.max(np.abs(reference[2]))<=.0006
+    print('Roof tile finish: periodic IDs, independent tones, joint blending passed')
 
 
 def noise(rng, size, nx, ny):
@@ -210,6 +244,7 @@ def generate(out, materials, size=512):
     test_floor_plank_grain()
     test_brick_layout()
     test_brick_relief()
+    test_roof_tile_finish()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -264,13 +299,12 @@ def generate(out, materials, size=512):
             rough=.53+.24*worn+.04*medium
         elif key=="roof":
             # Staggered slate-like roofing seams and lichen; no photographic sky.
-            seam=roof_seam_distance(u,v)
-            joint=np.clip(seam/.006,0,1)
             patch=np.clip(noise(rng,size,22,17)+broad*.4-.5,0,1)
-            color=base+(broad*9+medium*7+fine*2)[...,None]
+            joint,tile_tint,tile_relief=roof_tile_finish(u,v,rng)
+            color=base+(broad*9+medium*7+fine*2+tile_tint)[...,None]
             color-=((1-joint)*23)[...,None]
             color=color*(1-patch[...,None]*.5)+np.array([122,129,103])*patch[...,None]*.5
-            height=-.0028*(1-joint)+.00045*medium
+            height=-.0028*(1-joint)+.00045*medium+tile_relief
             rough=.78+.10*patch+.04*medium
         elif key=="floor":
             # Inferred worn parquet: 500 x 125 mm boards in a 2 m repeat.
