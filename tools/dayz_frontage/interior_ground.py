@@ -17,6 +17,35 @@ def polygon_parts(shape):
     return list(shape.geoms) if hasattr(shape,"geoms") else [shape]
 
 
+def ground_slab_sides(footprint):
+    # Both caps have fixed winding; GEOS union rings need the same
+    # orientation normalization as the upper-storey plates.
+    for kind,lo,hi,mat in (("interior_ground_floor",-.12,FLOOR,"floor"),
+                           ("interior_ceiling",CEILING,CEILING_TOP,"plaster")):
+        for quad in upper_storey.plate_side_quads(footprint,lo,hi):
+            yield quad,kind,mat
+
+
+def test_ground_slab_side_winding():
+    shape=box(0,0,6,4).difference(box(1,1,2,2))
+    for poly in (orient(shape,sign=-1),orient(shape,sign=1)):
+        sides=list(ground_slab_sides(poly))
+        for kind,lo,hi,mat in (("interior_ground_floor",-.12,FLOOR,"floor"),
+                               ("interior_ceiling",CEILING,CEILING_TOP,"plaster")):
+            quads=[q for q,k,m in sides if k==kind and m==mat]
+            if len(quads)!=8:
+                raise AssertionError("Ground slab side count changed")
+            for quad in quads:
+                if [p[2] for p in quad]!=[lo,lo,hi,hi]:
+                    raise AssertionError("Ground slab side height changed")
+                a,b,c=np.asarray(quad[:3]); normal=np.cross(b-a,c-a)[:2]
+                normal/=np.linalg.norm(normal)
+                middle=(a[:2]+b[:2])/2
+                if poly.covers(Point(middle+normal*.01)) or not poly.covers(Point(middle-normal*.01)):
+                    raise AssertionError("Ground slab side normal does not face outside the solid")
+    print("Ground slab side winding regression: 32 outward-facing quads passed")
+
+
 def build(maker, source, report, origin, entry_xyz, inward):
     if "neighbor_ground_context" not in report:
         raise ValueError("A complete multi-part LoD2 ground context is needed for interior fitting")
@@ -48,11 +77,9 @@ def build(maker, source, report, origin, entry_xyz, inward):
             if kind=="interior_ground_floor":
                 start=len(vertices);vertices.extend(upper)
                 faces.append([start,start+1,start+2])
-    for loop in [footprint.exterior,*footprint.interiors]:
-        for a,b in zip(loop.coords[:-1],loop.coords[1:]):
-            for kind,lo,hi,mat in (("interior_ground_floor",-.12,FLOOR,"floor"),
-                                   ("interior_ceiling",CEILING,CEILING_TOP,"plaster")):
-                maker.quad([(*a,lo),(*b,lo),(*b,hi),(*a,hi)],kind,mat)
+    test_ground_slab_side_winding()
+    for quad,kind,mat in ground_slab_sides(footprint):
+        maker.quad(quad,kind,mat)
     roadway={"surface":r"dz\surfaces\data\roadway\concrete_ext.paa",
              "vertices":vertices,"faces":faces}
 
