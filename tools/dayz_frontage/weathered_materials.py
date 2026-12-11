@@ -42,6 +42,38 @@ def brick_face_weight(distance):
     return weight*weight*(3-2*weight)
 
 
+def brick_relief(distance, medium, fine):
+    """Metre-valued recessed, tooled mortar with mineral micro-relief."""
+    face = brick_face_weight(distance)
+    groove = np.clip(distance/.004, 0, 1)
+    groove = groove*groove*(3-2*groove)
+    joint_height = -.0038-.0006*(1-groove)+.00025*medium+.00018*fine
+    brick_height = .00045*medium+.00034*fine
+    return joint_height*(1-face)+brick_height*face
+
+
+def test_brick_relief():
+    d = np.array([-.002, 0., .002, .004, .008, .016])
+    np.testing.assert_allclose(brick_relief(d, 0., 0.), [-.0044,-.0044,-.0041,-.0038,0.,0.], atol=1e-12, rtol=0)
+    assert brick_relief(0.,1.,1.) < brick_relief(.008,-1.,-1.)
+    np.testing.assert_allclose(brick_relief(.008,1.,1.), .00079, atol=1e-12)
+    np.testing.assert_allclose(brick_relief(0.,1.,1.)-brick_relief(0.,-1.,-1.),.00086,atol=1e-12)
+    # Smooth joint centre, shoulder and full-height transition.
+    eps = 1e-7
+    for edge in (0., .004, .008):
+        left = (brick_relief(edge, .4, -.2)-brick_relief(edge-eps,.4,-.2))/eps
+        right = (brick_relief(edge+eps,.4,-.2)-brick_relief(edge,.4,-.2))/eps
+        assert abs(left-right) < .001
+    u=np.linspace(.003,.997,97)[None,:]; v=np.linspace(.009,.991,93)[:,None]
+    _,_,dist=brick_layout(u,v)
+    medium=np.sin(2*np.pi*u); fine=np.cos(2*np.pi*v)
+    expected=brick_relief(dist,medium,fine)
+    for du,dv in ((1,0),(0,1),(-1,-1)):
+        _,_,dd=brick_layout(u+du,v+dv)
+        np.testing.assert_allclose(brick_relief(dd,medium,fine),expected,atol=1e-12,rtol=0)
+    print('Brick relief: recess, grit, smooth transitions and tile periodicity passed')
+
+
 def test_brick_layout():
     u = np.linspace(.003, .997, 97)[None, :]
     v = np.linspace(.009, .991, 93)[:, None]
@@ -177,6 +209,7 @@ def generate(out, materials, size=512):
     test_floor_plank_layout()
     test_floor_plank_grain()
     test_brick_layout()
+    test_brick_relief()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -207,7 +240,7 @@ def generate(out, materials, size=512):
             color=joint*(1-mortar[...,None])+brick*mortar[...,None]
             color-=runoff[...,None]*np.array([20,19,16])
             color-=damp[...,None]*np.array([24,20,16])
-            height=-.0038*(1-mortar)+mortar*(.00045*medium+.00034*fine)
+            height=brick_relief(dist,medium,fine)
             rough=.83+.10*(1-mortar)+.045*damp+.025*fine
         elif key=="plaster":
             # Pitted render with discolored damp patches; small spalled areas.
