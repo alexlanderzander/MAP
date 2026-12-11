@@ -91,8 +91,10 @@ def block_quads(P,u,v,d,e,lo,hi,adjacent_d=(None,None),omit_bottom=False,front_s
             yield quad[::-1] if reverse else quad
 
 
-def bottom_embedded_in_ground(slabs,shape,z):
-    """Only remove a visual face if the entire face lies inside solid ground slabs."""
+def bottom_embedded_in_ground(slabs,shape,z,upper=None):
+    """Prove ground slab coverage of a visual face or an entire solid."""
+    if not math.isfinite(z) or (upper is not None and (not math.isfinite(upper) or upper<=z)):
+        raise ValueError("Invalid stair height interval")
     support=[]
     for slab in slabs:
         if slab["kind"]!="interior_ground_floor":
@@ -103,7 +105,8 @@ def bottom_embedded_in_ground(slabs,shape,z):
             raise ValueError("Invalid ground slab data")
         if not np.allclose(top[:,2],top[0,2],rtol=0,atol=1e-8) or thickness<=0:
             raise ValueError("Invalid ground slab height")
-        if top[0,2]-thickness+1e-6<z<top[0,2]-1e-6:
+        ceiling=float(top[:,2].min())
+        if top[:,2].max()-thickness+1e-6<z and (z<ceiling-1e-6 if upper is None else upper<=ceiling):
             support.append(Polygon(top[:,:2]))
     return bool(support) and union_all(support).covers(shape)
 
@@ -128,6 +131,30 @@ def test_embedded_stair_bottom():
     if len(reduced)!=5 or any(not np.array_equal(a,b) for a,b in zip(reduced,baseline[1:])):
         raise AssertionError("Removing the bottom changed an exposed face")
     print("Embedded stair bottom regression: 8 cases passed")
+
+
+def test_ground_covered_stair_collision():
+    slabs=[{"kind":"interior_ground_floor","top":tri,"thickness":.16}
+           for tri in ([[0,0,.04],[2,0,.04],[2,2,.04]],
+                       [[0,0,.04],[2,2,.04],[0,2,.04]])]
+    shape=box(.2,.2,1.8,1.8)
+    if not bottom_embedded_in_ground(slabs,shape,.02,.04):
+        raise AssertionError("Ground slabs must cover the entire first tread volume")
+    for support,candidate,lo,hi in (
+            (slabs,shape,.02,.040000001),
+            (slabs,shape,-.121,.04),
+            (slabs[:1],shape,.02,.04),
+            (slabs,box(-.1,.2,1.8,1.8),.02,.04)):
+        if bottom_embedded_in_ground(support,candidate,lo,hi):
+            raise AssertionError("Partially exposed stair collision would be removed")
+    for hi in (.02,float("nan")):
+        try:
+            bottom_embedded_in_ground(slabs,shape,.02,hi)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid collision height accepted")
+    print("Ground-covered stair collision regression: 7 cases passed")
 
 
 def test_stair_tread_seams():
@@ -200,6 +227,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     test_stair_tread_seams()
     test_embedded_stair_bottom()
     test_landing_seam()
+    test_ground_covered_stair_collision()
     # This design must remain inside the measured front building part. The
     # right-side shelf is intentionally omitted upstream to make room.
     hole=Polygon([P(U,D,0)[:2],P(U+2*WIDTH+DIVIDER,D,0)[:2],
@@ -269,9 +297,10 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
     ceiling_n=plate(front,UPPER_CEILING,UPPER_CEILING+.16,"upper_room_ceiling","plaster")
 
     buried_bottoms=0
+    covered_collision=0
 
     def block(u,v,d,e,lo,hi,kind,mat,coll=True,adjacent_d=(None,None),front_spans=None):
-        nonlocal buried_bottoms
+        nonlocal buried_bottoms, covered_collision
         if hi-lo<.005: return
         points=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
                 P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
@@ -282,7 +311,13 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         buried_bottoms+=int(omit_bottom)
         for quad in block_quads(P,u,v,d,e,lo,hi,adjacent_d,omit_bottom=omit_bottom,front_spans=front_spans):
             maker.quad(quad,kind,mat)
-        if coll:
+        # The first tread can be entirely inside the already exported
+        # solid ground slabs. Keep its visual mesh and Roadway, but do not
+        # create a second coincident collision component when coverage of
+        # the full 3D volume (including the top) has been proved.
+        if coll and kind=="stair_tread" and hi<=GROUND and bottom_embedded_in_ground(slabs,shape,lo,hi):
+            covered_collision+=1
+        elif coll:
             maker.collision.append({"plan":[p[:2].tolist() for p in points[:4]],
                                     "limits":[float(lo),float(hi)],"kind":kind})
 
@@ -383,6 +418,7 @@ def extend(maker, source, footprint, front, P, roadway, slabs, receipt):
         "internal_tread_triangles_removed":4*(steps-1),
         "buried_stair_bottom_triangles_removed":2*buried_bottoms,
         "landing_seam_triangles_removed":2,
+        "ground_covered_stair_collision_components_removed":covered_collision,
         "riser_m":round(dz,5),"tread_depth_m":round(dd,5),
         "flight_run_m":round(RUN,5),"roadway_grade":.27,
         "opening_area_m2":round(hole.area,5),"upper_floor_area_m2":round(upper_area.area,5),
