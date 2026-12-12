@@ -491,11 +491,13 @@ class MeshMaker:
         self.prism(u1-.085,u1+.12,-.27,.14,z0,z1+.10,"shop_jamb","trim")
         self.prism(u0,u1,-.25,.15,z1-.20,z1+.055,"shop_head","trim")
         self.prism(u0,u1,-.25,.12,z0-.10,z0+.19,"shop_plinth","stone")
-        self.prism(u0+.11,u1-.11,-.190,-.176,z0+.2,z1-.19,"shop_glazing","glass")
-        for xx in (u0+.115,u1-.155):
-            self.prism(xx,xx+.055,-.2,.035,z0+.19,z1-.20,"shopframe","wood")
+        # Seat the glazing and wooden jambs into the stone surround rather
+        # than leaving daylight gaps at the plinth and behind the side frames.
+        self.prism(u0+.11,u1-.11,-.190,-.176,z0+.18,z1-.18,"shop_glazing","glass")
+        for a,b in ((u0+.075,u0+.17),(u1-.17,u1-.075)):
+            self.prism(a,b,-.2,.035,z0+.18,z1-.18,"shopframe","wood")
         self.prism(u0+.11,u1-.11,-.2,.045,z1-.65,z1-.59,"shop_transom","wood")
-        self.prism(center-.045,center+.045,-.20,.04,z0+.2,z1-.64,"shop_mullion","wood")
+        self.prism(center-.045,center+.045,-.20,.04,z0+.18,z1-.64,"shop_mullion","wood")
         self.prism(u0+.07,u1-.07,-.04,.26,z1+.13,z1+.20,"shop_sign_band","trim")
         self.proofs["shopfront_bays"]+=1
 

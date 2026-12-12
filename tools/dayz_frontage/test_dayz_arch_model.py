@@ -441,6 +441,51 @@ class WindowGlazingTests(unittest.TestCase):
                     self.assertEqual(maker.collision,[])
 
 
+    def test_shop_glazing_and_frames_are_seated_in_stone_surround(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        for direction in ((1.,0.),(.6,.8)):
+            facade=arch.GeoFacade(np.array([origin,origin+16*np.array(direction)]))
+            for op in arch.aperture_schedule():
+                if op["kind"]!="shop":
+                    continue
+                with self.subTest(direction=direction,bay=op["bay"]):
+                    maker=arch.MeshMaker(facade,None)
+                    maker.create_shop(op)
+                    def bounds(kind,mat):
+                        vertices=np.array(maker.groups[(kind,mat)]["vertices"])
+                        self.assertEqual(len(vertices)%36,0)
+                        result=[]
+                        for box in vertices.reshape(-1,36,3):
+                            local=np.column_stack((box[:,:2]@facade.axes[0],
+                                                   box[:,:2]@facade.outward[0],box[:,2]))
+                            result.append((local.min(axis=0),local.max(axis=0)))
+                        return result
+                    def connected(a,b):
+                        overlap=np.minimum(a[1],b[1])-np.maximum(a[0],b[0])
+                        self.assertTrue(np.all(overlap>.003),overlap)
+                    glass,=bounds("shop_glazing","glass")
+                    frames=bounds("shopframe","wood")
+                    jambs=bounds("shop_jamb","trim")
+                    head,=bounds("shop_head","trim")
+                    plinth,=bounds("shop_plinth","stone")
+                    transom,=bounds("shop_transom","wood")
+                    mullion,=bounds("shop_mullion","wood")
+                    self.assertEqual(len(frames),2)
+                    self.assertEqual(len(jambs),2)
+                    for frame,jamb in zip(frames,jambs):
+                        for part in (jamb,glass,head,plinth,transom):
+                            connected(frame,part)
+                    for part in (head,plinth,transom,mullion):
+                        connected(glass,part)
+                    connected(mullion,plinth)
+                    connected(mullion,transom)
+                    self.assertLess(glass[1][1],frames[0][1][1]-.20)
+                    self.assertEqual(maker.proofs["shop_glazing_triangles"],12)
+                    self.assertEqual(maker.proofs["shopframe_triangles"],24)
+                    self.assertEqual(maker.collision,[])
+
+
 class Actual3DModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
