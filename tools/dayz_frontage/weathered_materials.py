@@ -232,6 +232,39 @@ def test_roof_tile_finish():
     print('Roof tile finish: periodic IDs, independent tones, joint blending passed')
 
 
+
+def roof_albedo(base, broad, medium, fine, joint, tile_tint, patch):
+    """Suppress conspicuous repeated macro stains, retaining slate-scale detail.
+
+    The native and GLB mapping still repeats every two metres: reducing the
+    low-frequency contrast makes that repeat less visible, not nonperiodic.
+    """
+    color=base+(broad*2+medium*4+fine*2+tile_tint)[...,None]
+    color-=((1-joint)*23)[...,None]
+    return color*(1-patch[...,None]*.30)+np.array([122,129,103])*patch[...,None]*.30
+
+
+def test_roof_albedo_macro_contrast():
+    base=np.array([79.,74.,72.])
+    zeros=np.zeros((2,2))
+    ones=np.ones_like(zeros)
+    broad=np.array([[-1.,1.],[-1.,1.]])
+    medium=np.array([[-1.,-1.],[1.,1.]])
+    color=roof_albedo(base,broad,medium,zeros,ones,zeros,zeros)
+    # Broad contrast drops from 18 to 4 code values, medium from 14 to 8.
+    np.testing.assert_allclose(color[:,1]-color[:,0],4.)
+    np.testing.assert_allclose(color[1]-color[0],8.)
+    # Do not erase the actual tile joints or independent tile tone.
+    joint=roof_albedo(base,zeros,zeros,zeros,zeros,zeros,zeros)
+    face=roof_albedo(base,zeros,zeros,zeros,ones,zeros,zeros)
+    np.testing.assert_allclose(face-joint,23.)
+    tint=roof_albedo(base,zeros,zeros,zeros,ones,broad*12,zeros)
+    np.testing.assert_allclose(tint[:,1]-tint[:,0],24.)
+    patch=roof_albedo(base,zeros,zeros,zeros,ones,zeros,ones)
+    np.testing.assert_allclose(patch[0,0],.70*base+.30*np.array([122,129,103]))
+    print('Roof albedo: reduced macro contrast, preserved seams and individual tile tones passed')
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -267,6 +300,7 @@ def generate(out, materials, size=512):
     test_brick_layout()
     test_brick_relief()
     test_roof_tile_finish()
+    test_roof_albedo_macro_contrast()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -321,11 +355,9 @@ def generate(out, materials, size=512):
             rough=.53+.24*worn+.04*medium
         elif key=="roof":
             # Staggered slate-like roofing seams and lichen; no photographic sky.
-            patch=np.clip(noise(rng,size,22,17)+broad*.4-.5,0,1)
+            patch=np.clip(noise(rng,size,22,17)-.5,0,1)
             joint,tile_tint,tile_relief=roof_tile_finish(u,v,rng)
-            color=base+(broad*9+medium*7+fine*2+tile_tint)[...,None]
-            color-=((1-joint)*23)[...,None]
-            color=color*(1-patch[...,None]*.5)+np.array([122,129,103])*patch[...,None]*.5
+            color=roof_albedo(base,broad,medium,fine,joint,tile_tint,patch)
             height=-.0028*(1-joint)+.00045*medium+tile_relief
             rough=.78+.10*patch+.04*medium
         elif key=="floor":
