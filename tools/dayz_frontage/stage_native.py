@@ -16,6 +16,87 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_door_receipt(model_dir, door_plan, door_proof):
+    """Check the exact animated MLOD and configs verified by the Rust exporter."""
+    addon = model_dir/"door/addon"
+    tile = addon/"lod2_391_5820"
+    files = {
+        "source_mlod_sha256": tile/(door_plan["name"]+".p3d"),
+        "vehicle_config_sha256": addon/"config.cpp",
+        "model_config_sha256": tile/"model.cfg",
+        "door_plan_sha256": model_dir/"door-plan.json",
+        "base_geometry_sha256": model_dir/"dayz-native-source.json",
+        "model_manifest_sha256": model_dir/"native/manifest.json",
+        "base_mlod_sha256": model_dir/"native/models"/(door_plan["name"]+".p3d"),
+    }
+    for key, file in files.items():
+        if not file.is_file() or door_proof.get(key) != sha(file):
+            raise ValueError(f"Door exporter receipt mismatch: {key}")
+    if (door_proof.get("source_only") is not True
+            or door_proof.get("roadway_unchanged") is not True
+            or door_proof.get("original_geometry_unchanged") is not True
+            or door_proof.get("world_anchor") != door_plan["dayzXYZ"]
+            or door_proof.get("swept_dimensions") != door_plan["proof"]
+            or door_proof.get("base_mlod_sha256") != door_plan["baseMlodSha256"]
+            or door_proof.get("model_manifest_sha256") != door_plan["modelManifestSha256"]
+            or door_proof.get("base_geometry_sha256") != door_plan["baseGeometrySha256"]):
+        raise ValueError("Door exporter receipt does not agree with the source plan")
+
+
+def test_verify_door_receipt():
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        name = "test_house"
+        files = {
+            "source_mlod_sha256": "door/addon/lod2_391_5820/test_house.p3d",
+            "vehicle_config_sha256": "door/addon/config.cpp",
+            "model_config_sha256": "door/addon/lod2_391_5820/model.cfg",
+            "door_plan_sha256": "door-plan.json",
+            "base_geometry_sha256": "dayz-native-source.json",
+            "model_manifest_sha256": "native/manifest.json",
+            "base_mlod_sha256": "native/models/test_house.p3d",
+        }
+        receipt = {"source_only": True, "roadway_unchanged": True,
+                   "original_geometry_unchanged": True, "world_anchor": [1, 2, 3],
+                   "swept_dimensions": {"nativeAnimationTested": False}}
+        for key, relative in files.items():
+            file = root/relative
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(key.encode())
+            receipt[key] = sha(file)
+        plan = {"name": name, "dayzXYZ": [1, 2, 3], "proof": receipt["swept_dimensions"],
+                "baseMlodSha256": receipt["base_mlod_sha256"],
+                "modelManifestSha256": receipt["model_manifest_sha256"],
+                "baseGeometrySha256": receipt["base_geometry_sha256"]}
+        verify_door_receipt(root, plan, receipt)
+        for key, relative in files.items():
+            file = root/relative
+            original = file.read_bytes()
+            file.write_bytes(original + b"changed")
+            try:
+                verify_door_receipt(root, plan, receipt)
+            except ValueError as error:
+                if key not in str(error):
+                    raise
+            else:
+                raise AssertionError(f"Modified {key} accepted")
+            finally:
+                file.write_bytes(original)
+        for key, value in (("source_only", False), ("roadway_unchanged", False),
+                           ("original_geometry_unchanged", False),
+                           ("world_anchor", [3, 2, 1]), ("swept_dimensions", {}),
+                           ("base_mlod_sha256", None)):
+            try:
+                verify_door_receipt(root, plan, {**receipt, key: value})
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"Invalid receipt field accepted: {key}")
+        verify_door_receipt(root, plan, receipt)
+    print("Door exporter receipt regression: 15 cases passed")
+
+
 def stage(model_dir: Path):
     meta = json.loads((model_dir/"validation.json").read_text(encoding="utf-8"))
     door_plan = json.loads((model_dir/"door-plan.json").read_text(encoding="utf-8"))
@@ -31,6 +112,7 @@ def stage(model_dir: Path):
         raise ValueError("Door identity mismatch")
     if not (path/"lod2_391_5820"/(door_plan["name"]+".p3d")).is_file():
         raise ValueError("Animated MLOD is missing")
+    verify_door_receipt(model_dir, door_plan, door_proof)
     if pref.exists():
         raise ValueError("Unexpected addon prefix already exists")
     pref.write_text("riffy\\berlinfull\\models\\city", encoding="ascii")
@@ -87,6 +169,7 @@ def stage(model_dir: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir",type=Path,required=True)
+    test_verify_door_receipt()
     stage(parser.parse_args().model_dir)
 
 
