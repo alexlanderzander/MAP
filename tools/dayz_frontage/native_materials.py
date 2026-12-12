@@ -29,6 +29,28 @@ SPECULAR_STRENGTH = {
 }
 
 
+# Opaque dielectric window proxy: use the stock DayZ land environment
+# from Bohemia's DayZ-Samples Super material rather than a black Stage7.
+# The Fresnel index is an inferred soda-lime glass value, not a survey.
+# No alpha/transmission or actual engine appearance is claimed.
+GLASS_FRESNEL = "#(ai,64,64,1)fresnel(1.5,0)"
+GLASS_ENV = r"dz\data\data\env_land_co.paa"
+
+
+def glass_reflection_profile(content: str) -> str:
+    replacements = (
+        ('#(ai,64,64,1)fresnel(0.9,0.13)', GLASS_FRESNEL),
+        ('#(argb,8,8,3)color(0,0,0,1,CO)', GLASS_ENV),
+        ('specular[]={0.07,0.07,0.07,1};', 'specular[]={0.25,0.25,0.25,1};'),
+        ('specularPower=10;', 'specularPower=100;'),
+    )
+    for old, new in replacements:
+        if content.count(old) != 1:
+            raise ValueError(f"Glass: expected exactly one original setting {old}")
+        content = content.replace(old, new)
+    return content
+
+
 def stage_specular(model_dir, key, family, native_model_path):
     roughness = np.array(Image.open(model_dir/"materials"/(key+"_roughness.png")).convert("L"), dtype=np.float32)/255
     smdi = np.empty((*roughness.shape,3), dtype=np.uint8)
@@ -45,7 +67,10 @@ def stage_specular(model_dir, key, family, native_model_path):
     if content.count(old)!=1:
         raise ValueError(f"{key}: expected one procedural Stage5 SMDI")
     texture = native_model_path.removesuffix(".p3d")+"_smdi.paa"
-    rvmat.write_text(content.replace(old,texture),encoding="ascii")
+    content = content.replace(old, texture)
+    if key == "glass":
+        content = glass_reflection_profile(content)
+    rvmat.write_text(content, encoding="ascii")
     return paa.name
 
 
@@ -296,7 +321,7 @@ def test_mip_filter_and_audit():
             raise AssertionError("Corrupt PAA accepted")
 
 
-def audit_super_rvmat(rvmat: str, virtual: str):
+def audit_super_rvmat(rvmat: str, virtual: str, *, glass: bool = False):
     """Check the generated Super shader contract before packaging source."""
     for shader in ("PixelShaderID", "VertexShaderID"):
         if re.findall(r'\b'+shader+r'\s*=\s*"([^"]+)"\s*;', rvmat) != ["Super"]:
@@ -313,6 +338,12 @@ def audit_super_rvmat(rvmat: str, virtual: str):
         virtual+"_smdi.paa", "#(ai,64,64,1)fresnel(0.9,0.13)",
         "#(argb,8,8,3)color(0,0,0,1,CO)")
     compact = re.sub(r"\s+", "", rvmat)
+    if glass:
+        expected = (*expected[:5], GLASS_FRESNEL, GLASS_ENV)
+        if re.findall(r'\bspecular\[\]=([^;]+);', compact) != ["{0.25,0.25,0.25,1}"]:
+            raise ValueError("Glass: unexpected or duplicate specular setting")
+        if re.findall(r'\bspecularPower=([^;]+);', compact) != ["100"]:
+            raise ValueError("Glass: unexpected or duplicate specular power")
     for number, texture, uv in stages:
         i = int(number)
         if texture != expected[i-1] or uv != ("none" if i == 6 else "tex"):
@@ -341,6 +372,24 @@ def test_super_rvmat_audit():
                   "dir[]={0,0,0}; pos[]={0,0,0}; };") if uv == "tex" else ""
         valid += f'class Stage{i} {{ texture="{texture}"; uvSource="{uv}"; {matrix} }};\n'
     audit_super_rvmat(valid, virtual)
+    glass = glass_reflection_profile(
+        'specular[]={0.07,0.07,0.07,1}; specularPower=10;\n' + valid)
+    audit_super_rvmat(glass, virtual, glass=True)
+    for damaged_glass in (
+        valid,
+        glass.replace(r"dz\data\data\env_land_co.paa", textures[6]),
+        glass.replace("fresnel(1.5,0)", "fresnel(0.9,0.13)"),
+        glass.replace("specularPower=100;", "specularPower=10;"),
+        glass + "specularPower=10;",
+        glass.replace("0.25,0.25,0.25", "0,0,0"),
+        glass + "specular[]={0,0,0,1};",
+    ):
+        try:
+            audit_super_rvmat(damaged_glass, virtual, glass=True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid glass reflection profile accepted")
     for damaged in (
         valid.replace("Stage7", "Stage8"),
         valid.replace("Stage7", "Stage6"),
@@ -372,7 +421,7 @@ def audit_materials(directory: Path, files: dict, model_path: str, source_dir: P
             virtual += "_finish_" + finish
         rvmat = (directory/files[key+"_rvmat"]).read_text(encoding="ascii")
         try:
-            audit_super_rvmat(rvmat, virtual)
+            audit_super_rvmat(rvmat, virtual, glass=key == "glass")
         except ValueError as exc:
             raise ValueError(f"{key}: {exc}") from exc
         for map_key, normal in ((key,False),(key+"_nohq",True),(key+"_smdi",False)):
@@ -468,6 +517,8 @@ def bundle(model_dir: Path):
               "source_p3d_virtual_path":path,
               "required_lods":["Resolution","Geometry","View Geometry","Fire Geometry","Roadway","Memory"],
               "missing":["native ODOL Binarize","DayZ engine acceptance"],
+              "native_glass_profile": {"opaque": True, "environment": GLASS_ENV, "fresnel": GLASS_FRESNEL,
+                                       "engine_verified": False},
               "native_facade_shader":"Super / NOHQ Stage1 + SMDI Stage5 for all 9 materials (ODOL validation pending)"}
     (target/"material_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     return manifest
