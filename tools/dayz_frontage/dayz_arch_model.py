@@ -144,10 +144,10 @@ class MeshMaker:
             u/=np.linalg.norm(u)
             v=np.cross(normal,u)
             if np.dot(v,v_axis)<0:v=-v
-            # The wood texture has longitudinal grain along V. Transoms
-            # run horizontally: rotate their vertical face UV frame by 90°.
+            # Longitudinal wood grain follows V. Horizontal rails/transoms
+            # are separate from vertical stiles in both preview and native source.
             # Leave horizontal caps and all other surfaces unchanged.
-            if mat=="wood" and kind in ("transom","shop_transom") and abs(nz)<.5:
+            if mat=="wood" and kind in ("transom","shop_transom","window_sash_rail","courtyard_sash_rail") and abs(nz)<.5:
                 u,v=-v,u
         group=self.groups[(kind,mat)]; start=len(group["vertices"])
         for p in (a,b,c):
@@ -443,8 +443,8 @@ class MeshMaker:
         # rail into the sill by 8 mm. Avoid visible gaps around the frame.
         self.prism(u0+.08,u0+.16,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
         self.prism(u1-.16,u1-.08,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
-        self.prism(u0+.11,u1-.11,-.18,.065,z0+.025,z0+.13,"window_sash","wood")
-        self.prism(u0+.11,u1-.11,-.18,.065,z1-.13,z1-.06,"window_sash","wood")
+        self.prism(u0+.11,u1-.11,-.18,.065,z0+.025,z0+.13,"window_sash_rail","wood")
+        self.prism(u0+.11,u1-.11,-.18,.065,z1-.13,z1-.06,"window_sash_rail","wood")
         # Recessed glazing must seat inside the sash, not float behind it.
         # Overlap the wood on all four edges (hidden inside the frame).
         # Preserve two separate panes and the original face budget.

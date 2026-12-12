@@ -71,7 +71,7 @@ class RoofMaterialTests(unittest.TestCase):
         import numpy as np
         points=[(0.,0.,0.),(3.,4.,0.),(3.,4.,2.),(0.,0.,2.)]
         expected=[(0.,0.),(0.,2.5),(-1.,2.5),(-1.,0.)]
-        for kind in ("transom","shop_transom"):
+        for kind in ("transom","shop_transom","window_sash_rail","courtyard_sash_rail"):
             for faces in (((0,1,2),(0,2,3)),((2,1,0),(3,2,0))):
                 maker=arch.MeshMaker(None,None)
                 for face in faces:
@@ -81,7 +81,8 @@ class RoofMaterialTests(unittest.TestCase):
                     np.testing.assert_allclose(uv,expected[points.index(tuple(p))],atol=1e-8,rtol=0)
         # Unrotated caps, vertical mullions and nonwood material stay identical.
         for kind,mat,pts in (("transom","wood",[(0.,0.,0.),(3.,4.,0.),(1.,4.,0.)]),
-                             ("mullion","wood",points[:3]),("transom","stone",points[:3])):
+                             ("mullion","wood",points[:3]),("window_sash","wood",points[:3]),
+                             ("courtyard_sash","wood",points[:3]),("transom","stone",points[:3])):
             maker=arch.MeshMaker(None,None)
             maker.tri(*pts,kind,mat)
             maker.tri(*pts,"control",mat)
@@ -510,7 +511,9 @@ class WindowGlazingTests(unittest.TestCase):
                             result.append((local.min(axis=0),local.max(axis=0)))
                         return result
                     panes=bounds("glass_pane","glass")
-                    sashes=bounds("window_sash","wood")
+                    sashes=bounds("window_sash","wood")+bounds("window_sash_rail","wood")
+                    self.assertEqual(len(bounds("window_sash","wood")),2)
+                    self.assertEqual(len(bounds("window_sash_rail","wood")),2)
                     mullion,=bounds("mullion","wood")
                     transom,=bounds("transom","wood")
                     self.assertEqual(len(panes),2)
@@ -650,7 +653,7 @@ class Actual3DModelTests(unittest.TestCase):
 
     def test_window_reveals_glass_and_pediments_are_3d_meshes(self):
         kinds={part["kind"] for part in self.source["visualSurfaces"]}
-        for kind in ("window_jamb","window_sash","glass_pane","shop_mullion",
+        for kind in ("window_jamb","window_sash","window_sash_rail","glass_pane","shop_mullion",
                      "continuous_cornice","pediment_left","pediment_right"):
             self.assertIn(kind,kinds)
         for name in ("static_wood_door","door_kickplate","door_handle"):
@@ -730,7 +733,7 @@ class Actual3DModelTests(unittest.TestCase):
         source = json.loads((OUT/"dayz-native-source.json").read_text())["buildings"][0]
         groups = {}
         for surface in source["visualSurfaces"]:
-            if surface["kind"] in ("courtyard_glass", "courtyard_sash", "courtyard_jamb", "courtyard_sill"):
+            if surface["kind"] in ("courtyard_glass", "courtyard_sash", "courtyard_sash_rail", "courtyard_jamb", "courtyard_sill"):
                 groups[surface["kind"]] = np.asarray(surface["vertices"]).reshape(-1,8,3)
         i = 0
         for wall in self.metrics["courtyard_facades"]:
@@ -744,7 +747,8 @@ class Actual3DModelTests(unittest.TestCase):
             for opening in wall["opening_boxes_local_uz"]:
                 with self.subTest(opening=i):
                     panes = bounds(groups["courtyard_glass"][2*i:2*i+2])
-                    rails_and_stiles = bounds(groups["courtyard_sash"][5*i:5*i+5])
+                    rails_and_stiles = (bounds(groups["courtyard_sash_rail"][2*i:2*i+2])
+                                        + bounds(groups["courtyard_sash"][3*i:3*i+3]))
                     jambs = bounds(groups["courtyard_jamb"][2*i:2*i+2])
                     sill, = bounds(groups["courtyard_sill"][i:i+1])
                     bottom,top,left,center,right = rails_and_stiles
@@ -763,7 +767,8 @@ class Actual3DModelTests(unittest.TestCase):
                 i += 1
         self.assertEqual(i,24)
         self.assertEqual(len(groups["courtyard_glass"]),48)
-        self.assertEqual(len(groups["courtyard_sash"]),120)
+        self.assertEqual(len(groups["courtyard_sash"]),72)
+        self.assertEqual(len(groups["courtyard_sash_rail"]),48)
 
     def test_courtyard_windows_have_real_holes_and_exposure(self):
         import numpy as np
@@ -771,7 +776,7 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertEqual(len(self.metrics["courtyard_facades"]),2)
         self.assertEqual(self.metrics["courtyard_window_apertures_inferred"],24)
         kinds={part["kind"] for part in self.source["visualSurfaces"]}
-        self.assertTrue({"courtyard_masonry","courtyard_reveal","courtyard_sash",
+        self.assertTrue({"courtyard_masonry","courtyard_reveal","courtyard_sash","courtyard_sash_rail",
                          "courtyard_glass","courtyard_sill"}<=kinds)
         for wall in self.metrics["courtyard_facades"]:
             self.assertAlmostEqual(wall["wall_area_m2"],
@@ -892,7 +897,7 @@ class Actual3DModelTests(unittest.TestCase):
                          "interior_bench_seat","interior_bench_support"})
         self.assertTrue(self.source["floorCollisionSlabs"])
         self.assertFalse(any(s.get("omitInFarLod") for s in self.source["visualSurfaces"]
-                             if s["kind"] in {"masonry","wall_original","roof_original","window_sash",
+                             if s["kind"] in {"masonry","wall_original","roof_original","window_sash","window_sash_rail","courtyard_sash_rail",
                                               "courtyard_glass","interior_ground_floor","interior_ceiling"}))
 
     def test_native_source_has_separate_collision_and_roof(self):
@@ -941,7 +946,7 @@ class Actual3DModelTests(unittest.TestCase):
         scene=trimesh.load(OUT/"sophienstrasse5-real-geometry.glb",
                            force="scene",process=False)
         self.assertGreaterEqual(len(scene.geometry),30)
-        for kind in ("masonry_brick","window_jamb_stone","window_sash_wood",
+        for kind in ("masonry_brick","window_jamb_stone","window_sash_wood","window_sash_rail_wood","courtyard_sash_rail_wood",
                      "glass_pane_glass","pediment_left_stone"):
             self.assertIn(kind,scene.geometry)
         self.assertGreater(sum(len(g.faces) for g in scene.geometry.values()),4000)

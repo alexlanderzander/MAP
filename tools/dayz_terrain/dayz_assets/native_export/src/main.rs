@@ -285,9 +285,9 @@ impl Building {
             .enumerate()
         {
             let roof_uv = surface.kind.as_deref() == Some("roof_original");
-            // Explicit horizontal wooden transoms only; legacy city mapping is unchanged.
+            // Explicit horizontal wooden rails/transoms only; legacy city mapping is unchanged.
             let transom_uv = surface.finish.as_deref() == Some("wood")
-                && matches!(surface.kind.as_deref(), Some("transom" | "shop_transom"));
+                && matches!(surface.kind.as_deref(), Some("transom" | "shop_transom" | "window_sash_rail" | "courtyard_sash_rail"));
             ensure!(!roof_uv || (surface.finish.as_deref() == Some("rug")
                     && surface.roof_bounds.is_none()),
                     "Procedural roof surface must use its tiled roof finish");

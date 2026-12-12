@@ -148,7 +148,7 @@ def build(maker, plans, origin):
                 for l,r in ((u,u+.075),(w-.075,w)):
                     maker.prism(l,r,-.25,.04,v,z,"courtyard_jamb","stone")
                 for lo,hi in ((v,v+.075),(z-.075,z)):
-                    maker.prism(u+.07,w-.07,-.24,.035,lo,hi,"courtyard_sash","wood")
+                    maker.prism(u+.07,w-.07,-.24,.035,lo,hi,"courtyard_sash_rail","wood")
                 # Seat every stile into its adjacent jamb/rails and every
                 # pane into the surrounding wood by 5 mm. Exact edge contact
                 # is not robust to native coordinate quantization.
