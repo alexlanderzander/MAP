@@ -68,10 +68,23 @@ def packed_config_checks(addon, animated, report, door):
     )
 
 
+def visual_preview_check(path, validation):
+    """Reject missing, substituted or non-GLB preview bytes before visual review."""
+    if not path.is_file():
+        return False
+    with path.open("rb") as f:
+        header = f.read(12)
+    return (len(header) == 12 and header[:4] == b"glTF"
+            and int.from_bytes(header[4:8], "little") == 2
+            and int.from_bytes(header[8:12], "little") == path.stat().st_size
+            and validation.get("glb_sha256") == sha(path))
+
+
 def inspect(root):
     root=Path(root)
     validation=read(root/"validation.json")
     geometry=root/"dayz-native-source.json"
+    preview=root/"sophienstrasse5-real-geometry.glb"
     manifest=read(root/"native/manifest.json")
     record,=manifest["buildings"]
     source,=read(geometry)["buildings"]
@@ -83,6 +96,7 @@ def inspect(root):
     near=record["lods"]["Resolution 1"];far=record["lods"]["Resolution 3"]
     opt=record["visualOptimization"]
     checks={
+        "visual_preview_hash":visual_preview_check(preview, validation),
         "identity":source["cityGmlId"]==record["cityGmlId"]==validation["survey_citygml_id"],
         "source_hash":manifest["sourceGeometrySha256"]==sha(geometry)==door["base_geometry_sha256"],
         "native_hash":record["sha256"]==sha(model)==door["base_mlod_sha256"],
@@ -115,6 +129,7 @@ def inspect(root):
     return {
         "schema":"dayz.reference-quality.v1","building_id":validation["survey_citygml_id"],
         "source_sha256":sha(geometry),"animated_mlod_sha256":sha(animated),
+        "visual_preview_sha256":sha(preview) if preview.is_file() else None,
         "source_pbo_sha256":sha(source_pbo),
         "source_checks":checks,"source_quality_pass":all(checks.values()),
         "native_odol_verified":False,"engine_verified":False,"visual_approved":False,
