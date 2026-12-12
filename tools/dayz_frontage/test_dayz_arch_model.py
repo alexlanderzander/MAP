@@ -498,6 +498,41 @@ class WindowGlazingTests(unittest.TestCase):
                     self.assertEqual(maker.collision,[])
 
 
+class PortalPanelTests(unittest.TestCase):
+    def test_fixed_upper_panel_closes_portal_above_moving_door(self):
+        import numpy as np
+        from native_door_plan import TOP, WIDTH
+        from shapely.geometry import Polygon
+        origin=arch.ORIGIN[:2]
+        door,=[op for op in arch.aperture_schedule() if op["kind"]=="door"]
+        for direction in ((1.,0.),(.6,.8)):
+            with self.subTest(direction=direction):
+                facade=arch.GeoFacade(np.array([origin,origin+16*np.array(direction)]))
+                maker=arch.MeshMaker(facade,None)
+                maker.create_door(door)
+                def bounds(kind,mat):
+                    vertices=np.array(maker.groups[(kind,mat)]["vertices"])
+                    self.assertEqual(len(vertices)%36,0)
+                    return [(v.min(axis=0),v.max(axis=0)) for box in vertices.reshape(-1,36,3)
+                            for v in [np.column_stack((box[:,:2]@facade.axes[0],
+                                                       box[:,:2]@facade.outward[0],box[:,2]))]]
+                panel,=bounds("portal_upper_panel","wood")
+                jambs=bounds("portal_jamb","trim")
+                head,=bounds("portal_head","trim")
+                self.assertEqual(len(jambs),2)
+                self.assertAlmostEqual(panel[0][2]-TOP,.015,places=7)
+                self.assertGreater(panel[1][0]-panel[0][0],WIDTH)
+                for frame in (*jambs,head):
+                    overlap=np.minimum(panel[1],frame[1])-np.maximum(panel[0],frame[0])
+                    self.assertTrue(np.all(overlap>.005),overlap)
+                component,=maker.collision
+                self.assertEqual(component["kind"],"portal_upper_panel")
+                np.testing.assert_allclose(component["limits"],[panel[0][2],panel[1][2]],atol=1e-8)
+                self.assertAlmostEqual(Polygon(component["plan"]).area,
+                                       (panel[1][0]-panel[0][0])*(panel[1][1]-panel[0][1]),places=7)
+                self.assertEqual(maker.proofs["portal_upper_panel_triangles"],12)
+
+
 class Actual3DModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
