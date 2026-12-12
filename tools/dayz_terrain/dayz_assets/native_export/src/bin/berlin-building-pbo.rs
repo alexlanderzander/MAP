@@ -149,7 +149,7 @@ fn main() -> Result<()> {
         lods = model.lods.iter().map(|l| l.resolution).collect();
     } else {
         if surveyed_pilot {
-            let model_cfg = format!("{}\\\\model.cfg", relative.rsplit_once('\\\\').context("missing tile")?.0);
+            let model_cfg = format!("{}\\model.cfg", relative.rsplit_once('\\').context("missing tile")?.0);
             ensure!(archive.file_data(&model_cfg)?.is_none(), "ODOL archive contains editable skeleton config");
         }
         let model = Odol::read(&mut Cursor::new(model_data))?;
