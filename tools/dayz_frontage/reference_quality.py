@@ -48,6 +48,26 @@ def packed_source_checks(addon, animated, source_pbo, report):
     }
 
 
+def packed_config_checks(addon, animated, report, door):
+    """Bind staged vehicle/skeleton configs to the door proof and packer receipt."""
+    vehicle = addon / "config.cpp"
+    skeleton = animated.parent / "model.cfg"
+    if not vehicle.is_file() or not skeleton.is_file():
+        return False
+    key = skeleton.relative_to(addon).as_posix().replace("/", "\\").lower()
+    vehicle_hash, skeleton_hash = sha(vehicle), sha(skeleton)
+    packed = report.get("packed_config_sha256")
+    return (
+        door.get("vehicle_config_sha256") == vehicle_hash
+        and door.get("model_config_sha256") == skeleton_hash
+        and report.get("source_config_sha256") == {"config.cpp": vehicle_hash, key: skeleton_hash}
+        and isinstance(packed, dict) and packed.keys() == {"config.bin", key}
+        and packed[key] == skeleton_hash
+        and isinstance(packed["config.bin"], str) and len(packed["config.bin"]) == 64
+        and all(c in "0123456789abcdef" for c in packed["config.bin"])
+    )
+
+
 def inspect(root):
     root=Path(root)
     validation=read(root/"validation.json")
@@ -71,6 +91,7 @@ def inspect(root):
         "pbo_checksum_and_class":pbo["pbo_checksum_validated"] is True and pbo["class"]==source["className"]
                                  and pbo["format"]=="MLOD" and pbo["bytes"]==source_pbo.stat().st_size,
         **packed_source_checks(root/"door/addon", animated, source_pbo, pbo),
+        "packed_config_hashes": packed_config_checks(root/"door/addon", animated, pbo, door),
         "material_dependencies":all(len(pbo[k])==9 for k in ("materials","normal_maps","specular_maps")),
         "lods":pbo["lod_count"]==7 and all(k in record["lods"] for k in
                 ("Geometry","View Geometry","Fire Geometry","Roadway")),
