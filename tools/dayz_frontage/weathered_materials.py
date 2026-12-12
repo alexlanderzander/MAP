@@ -291,6 +291,39 @@ def test_plaster_albedo_macro_contrast():
     print('Plaster albedo: reduced macro stains, preserved mineral detail and chips passed')
 
 
+def brick_albedo(base, face, brickvar, tone, medium, fine, runoff, damp):
+    """Reduce repeated macro stains, preserving brick tint, grain and mortar."""
+    brick=base+(brickvar+5*medium+3*fine)[...,None]+tone[...,None]*np.array([6,3,-2])
+    joint=np.array([151,149,137])+6*medium[...,None]+3*fine[...,None]
+    color=joint*(1-face[...,None])+brick*face[...,None]
+    return color-runoff[...,None]*np.array([10,10,8])-damp[...,None]*np.array([12,10,8])
+
+
+def test_brick_albedo_macro_contrast():
+    base=np.array([126.,83.,69.])
+    zeros=np.zeros((2,2))
+    ones=np.ones_like(zeros)
+    gradient=np.array([[-1.,1.],[-1.,1.]])
+    sample=lambda face,var,tone,medium,fine,runoff,damp: brick_albedo(
+        base,face,var,tone,medium,fine,runoff,damp)
+    clean=sample(ones,zeros,zeros,zeros,zeros,zeros,zeros)
+    stained=sample(ones,zeros,zeros,zeros,zeros,ones,ones)
+    np.testing.assert_allclose((clean-stained)[0,0],[22,20,16])
+    # Brick-specific tint and fine grain remain at their original amplitudes.
+    tinted=sample(ones,gradient*14,zeros,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(tinted[:,1]-tinted[:,0],28.)
+    hue=sample(ones,zeros,gradient,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(hue[0,1]-hue[0,0],[12,6,-4])
+    grain=sample(ones,zeros,zeros,zeros,gradient,zeros,zeros)
+    np.testing.assert_allclose(grain[:,1]-grain[:,0],6.)
+    # Mortar is independent of brick-specific variations.
+    joint=sample(zeros,gradient*14,gradient,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(joint,np.broadcast_to([151,149,137],(2,2,3)))
+    half=sample(ones*.5,zeros,zeros,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(half,(clean+joint)*.5)
+    print('Brick albedo: reduced repeated stains, preserved individual tint, grain and mortar passed')
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -328,6 +361,7 @@ def generate(out, materials, size=512):
     test_roof_tile_finish()
     test_roof_albedo_macro_contrast()
     test_plaster_albedo_macro_contrast()
+    test_brick_albedo_macro_contrast()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -353,11 +387,7 @@ def generate(out, materials, size=512):
             mortar=brick_face_weight(dist)
             brickvar=rng.uniform(-17,11,(BRICK_COURSES,BRICK_COLUMNS))[rows,columns]
             tone=rng.uniform(-1,1,(BRICK_COURSES,BRICK_COLUMNS))[rows,columns]
-            brick=base+(brickvar+5*medium+3*fine)[...,None]+tone[...,None]*np.array([6,3,-2])
-            joint=np.array([151,149,137])+6*medium[...,None]+3*fine[...,None]
-            color=joint*(1-mortar[...,None])+brick*mortar[...,None]
-            color-=runoff[...,None]*np.array([20,19,16])
-            color-=damp[...,None]*np.array([24,20,16])
+            color=brick_albedo(base,mortar,brickvar,tone,medium,fine,runoff,damp)
             height=brick_relief(dist,medium,fine)
             rough=.83+.10*(1-mortar)+.045*damp+.025*fine
         elif key=="plaster":
