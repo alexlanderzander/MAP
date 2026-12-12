@@ -387,6 +387,29 @@ class CorniceMeshTests(unittest.TestCase):
                         normals=mesh.face_normals[np.isclose(mesh.triangles_center[:,0],x)]
                         self.assertTrue(np.all(normals[:,0]*sign>.999))
 
+    def test_bent_cornice_mitre_is_closed_without_internal_caps(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        profile=[(-.07,-.18),(.01,-.18),(.01,-.10),(.42,-.05),
+                 (.42,.09),(.03,.17),(-.07,.17)]
+        for sign in (-1,1):
+            with self.subTest(bend=sign):
+                facade=arch.GeoFacade(np.array([origin,origin+[3.,0.],
+                                                origin+[6.,sign*1.]]))
+                maker=arch.MeshMaker(facade,None)
+                maker.profile(0.,facade.length,profile,"cornice_test","stone")
+                raw=maker.groups[("cornice_test","stone")]
+                mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+                self.assertTrue(mesh.is_volume)
+                self.assertEqual(len(mesh.faces),38)
+                n0,n1=facade.outward
+                mitre=(n0+n1)/(1.+np.dot(n0,n1))
+                for d,z in profile:
+                    point=np.array([*(np.array([3.,0.])+d*mitre),z])
+                    self.assertEqual(np.count_nonzero(np.linalg.norm(mesh.vertices-point,axis=1)<1e-7),1)
+                    self.assertAlmostEqual(np.dot(point[:2]-[3.,0.],n0),d,places=8)
+                    self.assertAlmostEqual(np.dot(point[:2]-[3.,0.],n1),d,places=8)
+
     def test_invalid_profile_is_rejected(self):
         import numpy as np
         origin=arch.ORIGIN[:2]

@@ -245,15 +245,36 @@ class MeshMaker:
               for t in constrained_delaunay_triangles(polygon).geoms]
         if len(caps)!=len(zd)-2:
             raise ValueError("Unexpected cornice cap triangulation")
-        for j,a,b in self.facade.spans(u0,u1):
+        spans=list(self.facade.spans(u0,u1))
+        if not spans:
+            return
+        # Intersect the two offset wall lines at each surveyed bend. Simply
+        # extruding each segment independently opens a wedge at the join.
+        # Both adjacent spans must use the exact same cross-section points.
+        joints={}
+        for (j,_,b),(k,a,_) in zip(spans,spans[1:]):
+            if k!=j+1 or abs(a-b)>1e-8:
+                raise ValueError("Non-contiguous cornice spans")
+            n0,n1=self.facade.outward[j],self.facade.outward[k]
+            denom=1.+float(np.dot(n0,n1))
+            if denom<.1:
+                raise ValueError("Cornice bend too sharp for a bounded mitre")
+            offset=(n0+n1)/denom
+            base=self.facade.front[k]-ORIGIN[:2]
+            joints[k]=[np.array([*(base+offset*d),z],dtype=float) for d,z in zd]
+        for index,(j,a,b) in enumerate(spans):
             P=lambda u,v: self.facade.point(u,v[0],v[1],j)
-            left=[P(a,v) for v in zd];right=[P(b,v) for v in zd]
+            left=joints[j] if j in joints else [P(a,v) for v in zd]
+            right=joints[j+1] if j+1 in joints else [P(b,v) for v in zd]
             for i in range(len(zd)):
                 k=(i+1)%len(zd)
                 self.quad([left[i],left[k],right[k],right[i]],kind,mat)
+            # Cap only the actual ends; the shared mitres are not exposed.
             for triangle in caps:
-                self.tri(*(P(a,v) for v in triangle[::-1]),kind,mat)
-                self.tri(*(P(b,v) for v in triangle),kind,mat)
+                if index==0:
+                    self.tri(*(P(a,v) for v in triangle[::-1]),kind,mat)
+                if index==len(spans)-1:
+                    self.tri(*(P(b,v) for v in triangle),kind,mat)
 
     def roof_and_other_walls(self,source:trimesh.Trimesh,front,replace_courtyard=()):
         street=LineString(front)
