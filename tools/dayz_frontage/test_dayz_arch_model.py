@@ -141,6 +141,27 @@ class PackedSourceReceiptTests(unittest.TestCase):
         return self.quality.packed_source_checks(
             self.addon, self.animated, self.pbo, self.report)
 
+    def test_visual_preview_receipt_rejects_missing_or_mutated_glb(self):
+        import struct
+        path = self.pbo.parent / "preview.glb"
+        # Minimal GLB 2.0 with a padded JSON chunk.
+        body = struct.pack("<I4s", 4, b"JSON") + b"{}  "
+        original = struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body
+        path.write_bytes(original)
+        validation = {"glb_sha256": self.quality.sha(path)}
+        check = self.quality.visual_preview_check
+        self.assertTrue(check(path, validation))
+        self.assertFalse(check(path, {}))
+        for changed in (original[:-1] + b"X", original[:-1], b"bad!" + original[4:],
+                        original[:4] + struct.pack("<I", 1) + original[8:]):
+            with self.subTest(data=changed):
+                path.write_bytes(changed)
+                self.assertFalse(check(path, validation))
+                if changed != original[:-1] + b"X":
+                    self.assertFalse(check(path, {"glb_sha256": self.quality.sha(path)}))
+        path.unlink()
+        self.assertFalse(check(path, validation))
+
     def test_exact_receipt_and_same_size_model_or_pbo_tampering(self):
         self.assertTrue(all(self.checks().values()))
         for path, key in ((self.animated, "packed_model_hash"),
