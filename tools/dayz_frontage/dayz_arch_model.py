@@ -554,8 +554,12 @@ class MeshMaker:
         for u in (.57, L-.48):
             self.downpipe(u,.215,.48,14.28)
             for z in (1.4,4.35,7.3,10.25,13.2):
+                # The clamp surrounds the pipe, but needs a wall-facing
+                # stand-off as well; otherwise it floats 138 mm from masonry.
                 self.prism(u-.072,u+.072,.138,.285,z,z+.053,
                            "rainwater_bracket","metal")
+                self.prism(u-.020,u+.020,-.020,.150,z,z+.053,
+                           "rainwater_wall_anchor","metal")
         self.proofs["inferred_metal_downpipes"]=2
         self.proofs["modeled_relief_bands"]+=5
 

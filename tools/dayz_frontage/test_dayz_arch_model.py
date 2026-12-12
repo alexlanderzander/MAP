@@ -441,6 +441,38 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertFalse(self.metrics["source_photo_used_as_texture"])
         self.assertFalse(self.metrics["native_game_runtime_validated"])
 
+    def test_exported_rainwater_clamps_are_connected_to_survey_wall(self):
+        import numpy as np
+        _,_,front,_,_=arch.validate_input(PILOT)
+        facade=arch.GeoFacade(front)
+        parts={}
+        for kind in ("rainwater_pipe","rainwater_bracket","rainwater_wall_anchor"):
+            surface=next(s for s in self.source["visualSurfaces"] if s["kind"]==kind)
+            self.assertFalse(surface["omitInFarLod"])
+            mesh=trimesh.Trimesh(vertices=surface["vertices"],faces=surface["faces"],process=False)
+            parts[kind]=list(face_components(mesh))
+            self.assertTrue(all(p.is_volume for p in parts[kind]))
+        self.assertEqual(len(parts["rainwater_pipe"]),2)
+        self.assertEqual(len(parts["rainwater_bracket"]),10)
+        self.assertEqual(len(parts["rainwater_wall_anchor"]),10)
+        for u in (.57,facade.length-.48):
+            j=facade.segment(u)
+            origin=facade.point(u,0,0,j)[:2]
+            for z in (1.4,4.35,7.3,10.25,13.2):
+                for kind,expected in (("rainwater_bracket",(.138,.285)),
+                                      ("rainwater_wall_anchor",(-.020,.150))):
+                    matched=[]
+                    for part in parts[kind]:
+                        xy=part.vertices[:,:2]-origin
+                        lateral=xy@facade.axes[j]
+                        if np.max(np.abs(lateral))<.08 and abs(part.bounds[0,2]-z)<1e-6:
+                            depths=xy@facade.outward[j]
+                            # Reject the other pipe even on a nearly straight facade.
+                            if abs(depths.mean())<.4:
+                                matched.append((depths.min(),depths.max()))
+                    self.assertEqual(len(matched),1,(kind,u,z))
+                    np.testing.assert_allclose(matched[0],expected,atol=1e-7,rtol=0)
+
     def test_exported_pediments_have_consistent_outward_winding(self):
         for kind in ("pediment_left","pediment_right"):
             surfaces=[part for part in self.source["visualSurfaces"] if part["kind"]==kind]
