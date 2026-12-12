@@ -45,6 +45,15 @@ fn verify_model_bytes(source: &[u8], packed: &[u8], format: &str) -> Result<Stri
     Ok(digest(packed))
 }
 
+// model.cfg can remain editable text; if the packer rapifies it, require
+// the exact serialization of the staged configuration instead.
+fn verify_skeleton_config(source: &[u8], packed: &[u8]) -> Result<()> {
+    if source == packed {
+        return Ok(());
+    }
+    verify_material_bytes(source, packed).context("packed model.cfg differs from staged skeleton")
+}
+
 fn source_asset(folder: &Path, relative: &str) -> Result<Vec<u8>> {
     let path = relative.split('\\').fold(folder.to_path_buf(), |p, part| p.join(part));
     fs::read(&path).with_context(|| format!("Missing staged asset {}", path.display()))
@@ -99,6 +108,15 @@ fn main() -> Result<()> {
     ensure!(archive.checksum().is_some() && archive.checksum() == archive.computed_checksum(), "PBO checksum mismatch");
     let prefix = canonical_path(archive.prefix().context("PBO prefix missing")?);
     let config = archive.file_data("config.bin")?.context("missing config.bin")?;
+    let surveyed_pilot = house_name.eq_ignore_ascii_case("Land_berlin_debe01yyk00006af_exterior");
+    let mut source_config_sha256 = BTreeMap::new();
+    let mut packed_config_sha256 = BTreeMap::new();
+    if surveyed_pilot {
+        let staged = source_asset(folder, "config.cpp")?;
+        verify_material_bytes(&staged, &config).context("packed config.bin differs from staged vehicle config")?;
+        source_config_sha256.insert("config.cpp".to_owned(), digest(&staged));
+        packed_config_sha256.insert("config.bin".to_owned(), digest(&config));
+    }
     let cfg = Config::read_rapified(&mut Cursor::new(config))?;
     let house = class(class(cfg.root(), "CfgVehicles")?, house_name)?;
     ensure!(house.parent() == Some("HouseNoDestruct"), "unexpected house base");
@@ -119,11 +137,21 @@ fn main() -> Result<()> {
     if format == "MLOD" {
         let model = P3D::read(&mut model_data.as_slice())?;
         let model_cfg = format!("{}\\model.cfg", relative.rsplit_once('\\').context("missing tile")?.0);
-        ensure!(archive.file_data(&model_cfg)?.is_some(), "editable skeleton config missing");
+        let packed = archive.file_data(&model_cfg)?.context("editable skeleton config missing")?;
+        if surveyed_pilot {
+            let staged = source_asset(folder, &model_cfg)?;
+            verify_skeleton_config(&staged, &packed)?;
+            source_config_sha256.insert(model_cfg.clone(), digest(&staged));
+            packed_config_sha256.insert(model_cfg, digest(&packed));
+        }
         textures = model.textures().keys().map(|p| canonical_path(p)).collect();
         materials = model.materials().keys().filter(|p| !p.is_empty()).map(|p| canonical_path(p)).collect();
         lods = model.lods.iter().map(|l| l.resolution).collect();
     } else {
+        if surveyed_pilot {
+            let model_cfg = format!("{}\\\\model.cfg", relative.rsplit_once('\\\\').context("missing tile")?.0);
+            ensure!(archive.file_data(&model_cfg)?.is_none(), "ODOL archive contains editable skeleton config");
+        }
         let model = Odol::read(&mut Cursor::new(model_data))?;
         ensure!(model.bone_count > 0 && model.animations.iter().any(|a| a.source.eq_ignore_ascii_case("door1") && a.kind <= 3), "compiled door animation missing");
         textures = model.lods.iter().flat_map(|l| l.textures.iter().map(|p| canonical_path(p))).collect();
@@ -212,7 +240,8 @@ fn main() -> Result<()> {
         "lod_resolution_bits": lod_resolution_bits, "model_sha256": model_sha256,
         "source_model_sha256": source_model_sha256,
         "pbo_sha256": pbo_sha256, "packed_asset_sha256": packed_asset_sha256,
-        "source_asset_sha256": source_asset_sha256
+        "source_asset_sha256": source_asset_sha256,
+        "source_config_sha256": source_config_sha256, "packed_config_sha256": packed_config_sha256
     }))?);
     Ok(())
 }
@@ -301,6 +330,21 @@ mod tests {
             assert!(verify_model_bytes(source, source, if format == "MLOD" { "ODOL" } else { "MLOD" }).is_err());
             assert!(verify_model_bytes(b"", source, format).is_err());
         }
+    }
+
+    #[test]
+    fn skeleton_config_must_match_text_or_exact_rapification() {
+        let source = b"class CfgModels { class House { skeletonName = \"House_Skeleton\"; }; };";
+        let cfg = Config::read(&mut Cursor::new(source), None, &[], &mut Warnings::new()).unwrap();
+        let mut packed = Vec::new();
+        cfg.write_rapified(&mut packed).unwrap();
+        assert!(verify_skeleton_config(source, source).is_ok());
+        assert!(verify_skeleton_config(source, &packed).is_ok());
+        let changed = b"class CfgModels { class House { skeletonName = \"Other_Skeleton\"; }; };";
+        assert!(verify_skeleton_config(source, changed).is_err());
+        assert!(verify_skeleton_config(changed, &packed).is_err());
+        packed[0] ^= 1;
+        assert!(verify_skeleton_config(source, &packed).is_err());
     }
 
     #[test]
