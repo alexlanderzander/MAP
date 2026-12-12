@@ -398,6 +398,49 @@ class MasonryBoundaryTests(unittest.TestCase):
                 self.assertEqual(len(maker.groups[("masonry","stone")]["faces"]),2*len(faces))
 
 
+class WindowGlazingTests(unittest.TestCase):
+    def test_recessed_panes_seat_in_all_four_sash_edges(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        # All three street window dimensions and both orthogonal/oblique
+        # survey frames. Inspect the emitted geometry, not constructor inputs.
+        for direction in ((1.,0.),(.6,.8)):
+            facade=arch.GeoFacade(np.array([origin,origin+10*np.array(direction)]))
+            for op in arch.aperture_schedule():
+                if op["kind"]!="window" or op["bay"]!=0:
+                    continue
+                with self.subTest(direction=direction,storey=op["storey"]):
+                    maker=arch.MeshMaker(facade,None)
+                    maker.create_window(op)
+                    def bounds(kind,mat):
+                        vertices=np.array(maker.groups[(kind,mat)]["vertices"])
+                        self.assertEqual(len(vertices)%36,0)
+                        result=[]
+                        for box in vertices.reshape(-1,36,3):
+                            xy=box[:,:2]
+                            local=np.column_stack((xy@facade.axes[0],
+                                                   xy@facade.outward[0],box[:,2]))
+                            result.append((local.min(axis=0),local.max(axis=0)))
+                        return result
+                    panes=bounds("glass_pane","glass")
+                    sashes=bounds("window_sash","wood")
+                    mullion,=bounds("mullion","wood")
+                    transom,=bounds("transom","wood")
+                    self.assertEqual(len(panes),2)
+                    self.assertEqual(len(sashes),4)
+                    for i,pane in enumerate(panes):
+                        for frame in (sashes[i],sashes[2],sashes[3],mullion,transom):
+                            intersection=np.minimum(pane[1],frame[1])-np.maximum(pane[0],frame[0])
+                            self.assertTrue(np.all(intersection>.003),
+                                            (op["storey"],i,intersection))
+                        # Outside glass surface remains behind the wood face.
+                        self.assertLess(pane[1][1],sashes[i][1][1]-.20)
+                        self.assertAlmostEqual(pane[1][1]-pane[0][1],.020,places=7)
+                    self.assertLess(panes[0][1][0],panes[1][0][0])
+                    self.assertEqual(maker.proofs["glass_pane_triangles"],24)
+                    self.assertEqual(maker.collision,[])
+
+
 class Actual3DModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -438,10 +438,12 @@ class MeshMaker:
         self.prism(u1-.16,u1-.09,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
         self.prism(u0+.11,u1-.11,-.18,.065,z0+.06,z0+.13,"window_sash","wood")
         self.prism(u0+.11,u1-.11,-.18,.065,z1-.13,z1-.06,"window_sash","wood")
-        # Two leaves with their actual own glass behind 3-D muntins.
-        for a,b in ((u0+.17,center-.045),(center+.045,u1-.17)):
+        # Recessed glazing must seat inside the sash, not float behind it.
+        # Overlap the wood on all four edges (hidden inside the frame).
+        # Preserve two separate panes and the original face budget.
+        for a,b in ((u0+.15,center-.038),(center+.038,u1-.15)):
             if b-a>.1:
-                self.prism(a,b,-.215,-.205,z0+.14,z1-.16,"glass_pane","glass")
+                self.prism(a,b,-.190,-.170,z0+.12,z1-.12,"glass_pane","glass")
         self.prism(center-.042,center+.042,-.18,.060,z0+.09,z1-.1,"mullion","wood")
         trans=z1-.50
         self.prism(u0+.11,u1-.11,-.178,.063,trans-.035,trans+.035,"transom","wood")
