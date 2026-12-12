@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dayz_pipeline"))
-from normal_map import facade_rvmat
+from normal_map import facade_rvmat, _normal_mips
 
 from dayz_arch_model import NATIVE_FINISH, ID
 
@@ -147,50 +147,57 @@ def audit_paa(data: bytes, *, normal: bool) -> dict:
             "bytes": len(data)}
 
 
-def audit_paa_pixels(data: bytes, source: Image.Image, *, normal: bool) -> dict:
-    """Decode the base BC mip independently and compare it with its source PNG.
+def audit_paa_pixels(data: bytes, source: Image.Image, *, normal: bool, srgb: bool = False) -> dict:
+    """Independently decode every emitted BC mip and compare with its filtered source.
 
-    Container offsets and byte counts cannot detect a substituted or zeroed
-    compressed payload. These limits are conservative pilot-specific error
-    budgets, not a claim of official engine or general BC codec conformance.
+    The error budgets are pilot-specific, not official engine conformance.
     """
     cursor = 2
     while data[cursor:cursor+4] == b"GGAT":
         cursor += 12 + struct.unpack_from("<I", data, cursor+8)[0]
     cursor += 2
-    width, height = struct.unpack_from("<HH", data, cursor)
-    length = int.from_bytes(data[cursor+4:cursor+7], "little")
-    if source.size != (width, height):
-        raise ValueError("PAA base mip does not match source resolution")
-    fourcc = int.from_bytes(b"DXT5" if normal else b"DXT1", "little")
-    # Standard single-level DDS header for Pillow's independent BC decoder.
-    header = b"DDS " + struct.pack(
-        "<31I", 124, 0x81007, height, width, length, 0, 0,
-        *([0]*11), 32, 4, fourcc, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0)
-    actual = np.asarray(Image.open(io.BytesIO(
-        header + data[cursor+7:cursor+7+length])).convert("RGBA"))
-    rgb = np.asarray(source.convert("RGB"), dtype=np.uint8)
+    rgb = source.convert("RGB")
     if normal:
-        vectors = rgb.astype(np.float32)/127.5-1.
-        length = np.linalg.norm(vectors, axis=-1, keepdims=True)
-        if np.any(length <= 1e-6):
+        if np.any(np.linalg.norm(np.asarray(rgb, dtype=np.float32)/127.5-1., axis=-1) <= 1e-6):
             raise ValueError("Invalid source normal")
-        unit = vectors/length
-        r,g,b = np.moveaxis(np.uint8(np.clip(np.rint((unit+1.)*127.5),0,255)),2,0)
-        expected = np.stack([np.zeros_like(r),255-g,b,255-r],axis=-1)
-        if np.any(actual[:,:,0] != 0):
-            raise ValueError("NOHQ decoded red channel is not zero")
+        levels = _normal_mips(rgb)
     else:
-        expected = np.concatenate((rgb,np.full((*rgb.shape[:2],1),255,dtype=np.uint8)),axis=-1)
-        if np.any(actual[:,:,3] != 255):
-            raise ValueError("Opaque CO/SMDI unexpectedly contains transparent pixels")
-    delta = np.abs(actual.astype(np.int16)-expected.astype(np.int16))
-    mae = delta.mean(axis=(0,1))
-    p99 = np.quantile(delta,.99,axis=(0,1))
-    if np.any(mae > 8) or np.any(p99 > 64):
-        raise ValueError(f"PAA decoded base mip differs from source: MAE={mae}, p99={p99}")
-    return {"base_mip_mae_rgba": mae.round(3).tolist(),
-            "base_mip_p99_abs_error_rgba": p99.round(3).tolist()}
+        levels = _color_mips(rgb, srgb=srgb)
+    fourcc = int.from_bytes(b"DXT5" if normal else b"DXT1", "little")
+    results = []
+    for i, level in enumerate(levels):
+        if normal:
+            r,g,b = np.moveaxis(np.uint8(np.clip(np.rint((level+1.)*127.5),0,255)),2,0)
+            expected = np.stack([np.zeros_like(r),255-g,b,255-r],axis=-1)
+        else:
+            pixels = np.asarray(level, dtype=np.uint8)
+            expected = np.concatenate((pixels,np.full((*pixels.shape[:2],1),255,dtype=np.uint8)),axis=-1)
+        height, width = expected.shape[:2]
+        if cursor+7 > len(data) or struct.unpack_from("<HH",data,cursor) != (width,height):
+            raise ValueError(f"PAA mip {i} does not match source resolution")
+        length = int.from_bytes(data[cursor+4:cursor+7], "little")
+        header = b"DDS " + struct.pack(
+            "<31I", 124, 0x81007, height, width, length, 0, 0,
+            *([0]*11), 32, 4, fourcc, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0)
+        actual = np.asarray(Image.open(io.BytesIO(
+            header + data[cursor+7:cursor+7+length])).convert("RGBA"))
+        if normal and np.any(actual[:,:,0] != 0):
+            raise ValueError(f"NOHQ mip {i} decoded red channel is not zero")
+        if not normal and np.any(actual[:,:,3] != 255):
+            raise ValueError(f"Opaque CO/SMDI mip {i} contains transparent pixels")
+        delta = np.abs(actual.astype(np.int16)-expected.astype(np.int16))
+        mae = delta.mean(axis=(0,1))
+        p99 = np.quantile(delta,.99,axis=(0,1))
+        if np.any(mae > 8) or np.any(p99 > 64):
+            raise ValueError(f"PAA decoded mip {i} differs from source: MAE={mae}, p99={p99}")
+        results.append({"dimensions":[width,height], "mae_rgba":mae.round(3).tolist(),
+                        "p99_abs_error_rgba":p99.round(3).tolist()})
+        cursor += 7+length
+    if data[cursor:] != bytes(6):
+        raise ValueError("PAA/source mip count mismatch")
+    return {"base_mip_mae_rgba":results[0]["mae_rgba"],
+            "base_mip_p99_abs_error_rgba":results[0]["p99_abs_error_rgba"],
+            "decoded_mips":results}
 
 
 def test_mip_filter_and_audit():
@@ -260,6 +267,24 @@ def test_mip_filter_and_audit():
         pass
     else:
         raise AssertionError("Substituted BC1 payload accepted")
+    # A distant mip can be corrupted while every offset and the base remain valid.
+    # Build an independent two-level opaque white BC1 fixture.
+    white_block = struct.pack("<HHI", 65535, 0, 0)
+    base = struct.pack("<HH",8,8) + (32).to_bytes(3,"little") + white_block*4
+    tail = struct.pack("<HH",4,4) + (8).to_bytes(3,"little") + white_block
+    last = offset + len(base)
+    chain = (b"\x01\xffGGATSFFO" + struct.pack("<I16I",64,offset,last,*([0]*14))
+             + b"\0\0" + base + tail + bytes(6))
+    white = Image.new("RGB",(8,8),(255,255,255))
+    assert len(audit_paa_pixels(chain,white,normal=False,srgb=True)["decoded_mips"]) == 2
+    damaged = chain[:last+7] + bytes(8) + chain[last+15:]
+    assert audit_paa(damaged,normal=False)["mip_count"] == 2
+    try:
+        audit_paa_pixels(damaged,white,normal=False,srgb=True)
+    except ValueError as exc:
+        assert "mip 1" in str(exc)
+    else:
+        raise AssertionError("Corrupt distant BC1 mip accepted")
     for pos in (14, offset+4, len(valid)-1):
         damaged = bytearray(valid)
         damaged[pos] ^= 1
@@ -357,7 +382,7 @@ def audit_materials(directory: Path, files: dict, model_path: str, source_dir: P
             source_name = key+"_co" if map_key == key else map_key
             with Image.open(source_dir/(source_name+".png")) as source:
                 try:
-                    audit[file.name].update(audit_paa_pixels(data, source, normal=normal))
+                    audit[file.name].update(audit_paa_pixels(data, source, normal=normal, srgb=map_key == key))
                 except ValueError as exc:
                     raise ValueError(f"{file.name}: {exc}") from exc
         if len({tuple(audit[files[k]]["dimensions"]) for k in (key,key+"_nohq",key+"_smdi")}) != 1:
