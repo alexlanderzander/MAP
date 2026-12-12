@@ -428,6 +428,18 @@ class WindowGlazingTests(unittest.TestCase):
                     transom,=bounds("transom","wood")
                     self.assertEqual(len(panes),2)
                     self.assertEqual(len(sashes),4)
+                    jambs=bounds("window_jamb","stone")
+                    sill,=bounds("sill","stone")
+                    lintel,=bounds("window_lintel","stone")
+                    self.assertEqual(len(jambs),2)
+                    # Verify every exterior frame-to-stone connection and
+                    # the four wooden corners on the emitted mesh.
+                    pairs=[(sashes[0],jambs[0]),(sashes[1],jambs[1]),
+                           (sashes[2],sill),(sashes[3],lintel)]
+                    pairs += [(side,rail) for side in sashes[:2] for rail in sashes[2:]]
+                    for a,b in pairs:
+                        overlap=np.minimum(a[1],b[1])-np.maximum(a[0],b[0])
+                        self.assertTrue(np.all(overlap>.003),overlap)
                     for i,pane in enumerate(panes):
                         for frame in (sashes[i],sashes[2],sashes[3],mullion,transom):
                             intersection=np.minimum(pane[1],frame[1])-np.maximum(pane[0],frame[0])
