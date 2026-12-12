@@ -324,6 +324,29 @@ def test_brick_albedo_macro_contrast():
     print('Brick albedo: reduced repeated stains, preserved individual tint, grain and mortar passed')
 
 
+def stone_albedo(base, broad, medium, fine, vein, runoff, damp):
+    """Subtle mineral variation without high-contrast repeating rain bands."""
+    color=base+(broad*3+medium*3+fine*3+vein*6)[...,None]
+    return color-runoff[...,None]*np.array([12,11,9])-damp[...,None]*np.array([9,8,7])
+
+
+def test_stone_albedo_macro_contrast():
+    zeros=np.zeros((2,2))
+    ones=np.ones_like(zeros)
+    gradient=np.array([[-1.,1.],[-1.,1.]])
+    for base in (np.array([130.,125.,115.]),np.array([195.,187.,170.])):
+        clean=stone_albedo(base,zeros,zeros,zeros,zeros,zeros,zeros)
+        stained=stone_albedo(base,zeros,zeros,zeros,zeros,ones,ones)
+        np.testing.assert_allclose((clean-stained)[0,0],[21,19,16])
+        broad=stone_albedo(base,gradient,zeros,zeros,zeros,zeros,zeros)
+        np.testing.assert_allclose(broad[:,1]-broad[:,0],6.)
+        vein=stone_albedo(base,zeros,zeros,zeros,gradient,zeros,zeros)
+        np.testing.assert_allclose(vein[:,1]-vein[:,0],12.)
+        fine=stone_albedo(base,zeros,zeros,gradient,zeros,zeros,zeros)
+        np.testing.assert_allclose(fine[:,1]-fine[:,0],6.)
+    print('Stone and trim albedo: reduced repeated rain bands, preserved mineral veins and fine grain passed')
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -362,6 +385,7 @@ def generate(out, materials, size=512):
     test_roof_albedo_macro_contrast()
     test_plaster_albedo_macro_contrast()
     test_brick_albedo_macro_contrast()
+    test_stone_albedo_macro_contrast()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -398,8 +422,7 @@ def generate(out, materials, size=512):
             rough=.88+.07*damp+.04*fine
         elif key in ("stone","trim"):
             vein=noise(rng,size,9,17)+.25*noise(rng,size,23,11)
-            color+=(vein*6)[...,None]
-            color-=runoff[...,None]*np.array([26,23,18])+damp[...,None]*np.array([17,16,14])
+            color=stone_albedo(base,broad,medium,fine,vein,runoff,damp)
             height=.00075*medium+.00033*fine
             rough=.80+.09*damp+.03*medium
         elif key=="wood":
