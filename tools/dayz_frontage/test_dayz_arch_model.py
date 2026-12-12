@@ -410,6 +410,32 @@ class CorniceMeshTests(unittest.TestCase):
                     self.assertAlmostEqual(np.dot(point[:2]-[3.,0.],n0),d,places=8)
                     self.assertAlmostEqual(np.dot(point[:2]-[3.,0.],n1),d,places=8)
 
+    def test_shop_sections_cross_survey_vertex_as_one_closed_volume(self):
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        for bend in (0.,-.5,.5):
+            facade=arch.GeoFacade(np.array([origin,origin+[3.,0.],
+                                            origin+[6.,bend]]))
+            for kind,mat in (("shop_plinth","stone"),("shop_transom","wood"),
+                             ("shop_mullion","wood")):
+                with self.subTest(bend=bend,kind=kind):
+                    maker=arch.MeshMaker(facade,None)
+                    maker.prism(2.4,3.6,-.2,.12,1.,1.3,kind,mat)
+                    raw=maker.groups[(kind,mat)]
+                    mesh=trimesh.Trimesh(vertices=raw["vertices"],
+                                         faces=raw["faces"],process=True)
+                    self.assertTrue(mesh.is_volume)
+                    self.assertEqual(len(mesh.faces),20)
+                    self.assertFalse(maker.collision)
+                    self.assertEqual(len({tuple(sorted(f)) for f in mesh.faces}),20)
+                    n0,n1=facade.outward
+                    offset=(n0+n1)/(1.+np.dot(n0,n1))
+                    for d in (-.2,.12):
+                        for z in (1.,1.3):
+                            p=np.array([*(np.array([3.,0.])+offset*d),z])
+                            self.assertEqual(np.count_nonzero(
+                                np.linalg.norm(mesh.vertices-p,axis=1)<1e-7),1)
+
     def test_invalid_profile_is_rejected(self):
         import numpy as np
         origin=arch.ORIGIN[:2]
@@ -964,6 +990,23 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertFalse(any(s.get("omitInFarLod") for s in self.source["visualSurfaces"]
                              if s["kind"] in {"masonry","wall_original","roof_original","window_sash","window_sash_rail","courtyard_sash_rail",
                                               "courtyard_glass","interior_ground_floor","interior_ceiling"}))
+
+    def test_exported_shop_sections_have_no_coincident_internal_caps(self):
+        import numpy as np
+        kinds={"shop_plinth","shop_transom","shop_mullion"}
+        seen=set()
+        found=set()
+        for surface in self.source["visualSurfaces"]:
+            kind=surface["kind"]
+            if kind not in kinds:
+                continue
+            found.add(kind)
+            vertices=np.round(surface["vertices"],5)
+            for face in surface["faces"]:
+                key=(kind,tuple(sorted(tuple(vertices[i]) for i in face)))
+                self.assertNotIn(key,seen)
+                seen.add(key)
+        self.assertEqual(found,kinds)
 
     def test_native_source_has_separate_collision_and_roof(self):
         b=self.source

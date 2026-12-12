@@ -196,6 +196,15 @@ class MeshMaker:
 
     def prism(self,u0,u1,d0,d1,z0,z1,kind,mat,collision=False,face_sink=None,edge_sink=None):
         if u1-u0<.008 or z1-z0<.008 or d1-d0<.003:return
+        # These continuous storefront pieces can cross an almost collinear
+        # survey vertex. Separate prisms leave overlapping internal caps
+        # (or a narrow wedge at a real bend). Use the same joined section as
+        # the cornices, but only for visual geometry, never collision solids.
+        if (kind in ("shop_plinth", "shop_transom", "shop_mullion")
+                and not collision and face_sink is None and edge_sink is None
+                and len(list(self.facade.spans(u0,u1)))>1):
+            self.profile(u0,u1,[(d0,z0),(d1,z0),(d1,z1),(d0,z1)],kind,mat)
+            return
         for j,a,b in self.facade.spans(u0,u1):
             if kind=="masonry":
                 self.proofs["front_wall_area_m2"]+=float((b-a)*(z1-z0))
