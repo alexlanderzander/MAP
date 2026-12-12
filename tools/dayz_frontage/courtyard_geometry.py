@@ -149,10 +149,13 @@ def build(maker, plans, origin):
                     maker.prism(l,r,-.25,.04,v,z,"courtyard_jamb","stone")
                 for lo,hi in ((v,v+.075),(z-.075,z)):
                     maker.prism(u+.07,w-.07,-.24,.035,lo,hi,"courtyard_sash","wood")
-                for l,r in ((u+.075,u+.13),(c-.035,c+.035),(w-.13,w-.075)):
-                    maker.prism(l,r,-.22,.025,v+.075,z-.075,"courtyard_sash","wood")
-                for l,r in ((u+.13,c-.035),(c+.035,w-.13)):
-                    maker.prism(l,r,-.218,-.207,v+.075,z-.075,"courtyard_glass","glass")
+                # Seat every stile into its adjacent jamb/rails and every
+                # pane into the surrounding wood by 5 mm. Exact edge contact
+                # is not robust to native coordinate quantization.
+                for l,r in ((u+.070,u+.13),(c-.035,c+.035),(w-.13,w-.070)):
+                    maker.prism(l,r,-.22,.025,v+.070,z-.070,"courtyard_sash","wood")
+                for l,r in ((u+.125,c-.030),(c+.030,w-.125)):
+                    maker.prism(l,r,-.218,-.207,v+.070,z-.070,"courtyard_glass","glass")
                 maker.prism(u-.09,w+.09,-.09,.135,v-.12,v+.012,"courtyard_sill","stone")
                 maker.prism(u-.06,w+.06,-.035,.065,z+.015,z+.09,"courtyard_lintel","trim")
             maker.prism(.20,L-.20,-.018,.06,.12,.46,"courtyard_base","stone")
