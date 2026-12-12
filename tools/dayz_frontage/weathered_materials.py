@@ -265,6 +265,32 @@ def test_roof_albedo_macro_contrast():
     print('Roof albedo: reduced macro contrast, preserved seams and individual tile tones passed')
 
 
+def plaster_albedo(base, broad, medium, fine, runoff, damp, chips):
+    """Keep local mineral damage but soften the repeating two-metre stain tile."""
+    color=base+(broad*2+medium*3+fine*2)[...,None]
+    color-=runoff[...,None]*np.array([12,11,9])+damp[...,None]*np.array([13,11,9])
+    return color*(1-chips[...,None]*.7)+np.array([148,143,128])*chips[...,None]*.7
+
+
+def test_plaster_albedo_macro_contrast():
+    base=np.array([186.,178.,161.])
+    zeros=np.zeros((2,2))
+    ones=np.ones_like(zeros)
+    broad=np.array([[-1.,1.],[-1.,1.]])
+    medium=np.array([[-1.,-1.],[1.,1.]])
+    a=plaster_albedo(base,broad,medium,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(a[:,1]-a[:,0],4.)
+    np.testing.assert_allclose(a[1]-a[0],6.)
+    clean=plaster_albedo(base,zeros,zeros,zeros,zeros,zeros,zeros)
+    fine=plaster_albedo(base,zeros,zeros,ones,zeros,zeros,zeros)
+    np.testing.assert_allclose(fine-clean,2.)
+    stained=plaster_albedo(base,zeros,zeros,zeros,ones,ones,zeros)
+    np.testing.assert_allclose((clean-stained)[0,0],[25,22,18])
+    chipped=plaster_albedo(base,zeros,zeros,zeros,zeros,zeros,ones)
+    np.testing.assert_allclose(chipped[0,0],.30*base+.70*np.array([148,143,128]))
+    print('Plaster albedo: reduced macro stains, preserved mineral detail and chips passed')
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -301,6 +327,7 @@ def generate(out, materials, size=512):
     test_brick_relief()
     test_roof_tile_finish()
     test_roof_albedo_macro_contrast()
+    test_plaster_albedo_macro_contrast()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -336,8 +363,7 @@ def generate(out, materials, size=512):
         elif key=="plaster":
             # Pitted render with discolored damp patches; small spalled areas.
             chips=np.clip(noise(rng,size,31,29)+medium*.40-.61,0,1)
-            color-=runoff[...,None]*np.array([25,24,20])+damp[...,None]*np.array([30,26,21])
-            color=color*(1-chips[...,None]*.7)+np.array([148,143,128])*chips[...,None]*.7
+            color=plaster_albedo(base,broad,medium,fine,runoff,damp,chips)
             height=.001*medium+.00032*fine-.0025*chips
             rough=.88+.07*damp+.04*fine
         elif key in ("stone","trim"):
