@@ -144,6 +144,11 @@ class MeshMaker:
             u/=np.linalg.norm(u)
             v=np.cross(normal,u)
             if np.dot(v,v_axis)<0:v=-v
+            # The wood texture has longitudinal grain along V. Transoms
+            # run horizontally: rotate their vertical face UV frame by 90°.
+            # Leave horizontal caps and all other surfaces unchanged.
+            if mat=="wood" and kind in ("transom","shop_transom") and abs(nz)<.5:
+                u,v=-v,u
         group=self.groups[(kind,mat)]; start=len(group["vertices"])
         for p in (a,b,c):
             group["vertices"].append(p.tolist())

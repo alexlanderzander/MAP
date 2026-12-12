@@ -67,6 +67,26 @@ class RoofMaterialTests(unittest.TestCase):
                 for p,uv in zip(rec["vertices"],rec["uv"]):
                     np.testing.assert_allclose(uv,expected[points.index(tuple(p))],atol=1e-8,rtol=0)
 
+    def test_transom_grain_follows_horizontal_length_on_rotated_walls(self):
+        import numpy as np
+        points=[(0.,0.,0.),(3.,4.,0.),(3.,4.,2.),(0.,0.,2.)]
+        expected=[(0.,0.),(0.,2.5),(-1.,2.5),(-1.,0.)]
+        for kind in ("transom","shop_transom"):
+            for faces in (((0,1,2),(0,2,3)),((2,1,0),(3,2,0))):
+                maker=arch.MeshMaker(None,None)
+                for face in faces:
+                    maker.tri(*(points[i] for i in face),kind,"wood")
+                rec=maker.groups[(kind,"wood")]
+                for p,uv in zip(rec["vertices"],rec["uv"]):
+                    np.testing.assert_allclose(uv,expected[points.index(tuple(p))],atol=1e-8,rtol=0)
+        # Unrotated caps, vertical mullions and nonwood material stay identical.
+        for kind,mat,pts in (("transom","wood",[(0.,0.,0.),(3.,4.,0.),(1.,4.,0.)]),
+                             ("mullion","wood",points[:3]),("transom","stone",points[:3])):
+            maker=arch.MeshMaker(None,None)
+            maker.tri(*pts,kind,mat)
+            maker.tri(*pts,"control",mat)
+            np.testing.assert_allclose(maker.groups[(kind,mat)]["uv"],maker.groups[("control",mat)]["uv"])
+
     def test_finish_uv_frame_is_computed_once_per_triangle(self):
         import numpy as np
         from unittest.mock import patch

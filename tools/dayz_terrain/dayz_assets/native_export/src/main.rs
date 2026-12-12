@@ -285,6 +285,9 @@ impl Building {
             .enumerate()
         {
             let roof_uv = surface.kind.as_deref() == Some("roof_original");
+            // Explicit horizontal wooden transoms only; legacy city mapping is unchanged.
+            let transom_uv = surface.finish.as_deref() == Some("wood")
+                && matches!(surface.kind.as_deref(), Some("transom" | "shop_transom"));
             ensure!(!roof_uv || (surface.finish.as_deref() == Some("rug")
                     && surface.roof_bounds.is_none()),
                     "Procedural roof surface must use its tiled roof finish");
@@ -341,9 +344,9 @@ impl Building {
             if merge_near {
                 let merged = shared.as_ref().context("Missing shared near mesh")?;
                 near_merged_faces += mesh.faces.len() - merged.faces.len();
-                merged.append_mapped_with_roof_uv(&mut visual, &material, false, surface.roof_bounds, &shader, roof_uv)?;
+                merged.append_mapped_with_finish_uv(&mut visual, &material, false, surface.roof_bounds, &shader, roof_uv, transom_uv)?;
             } else {
-                mesh.append_mapped_with_roof_uv(&mut visual, &material, false, surface.roof_bounds, &shader, roof_uv)?;
+                mesh.append_mapped_with_finish_uv(&mut visual, &material, false, surface.roof_bounds, &shader, roof_uv, transom_uv)?;
             }
             ensure!(!surface.omit_in_far_lod || (!surface.door_part
                     && self.visual_lod_policy.merge_near_coplanar),
@@ -355,7 +358,7 @@ impl Building {
                 } else {
                     let coarse = shared.as_ref().context("Missing shared far mesh")?;
                     exact_pairs += mesh.faces.len() - coarse.faces.len();
-                    coarse.append_mapped_with_roof_uv(&mut far_source, &material, false, surface.roof_bounds, &shader, roof_uv)?;
+                    coarse.append_mapped_with_finish_uv(&mut far_source, &material, false, surface.roof_bounds, &shader, roof_uv, transom_uv)?;
                 }
             }
         }

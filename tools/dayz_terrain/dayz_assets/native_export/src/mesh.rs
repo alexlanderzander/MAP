@@ -176,8 +176,17 @@ impl Mesh {
 
     pub fn append_mapped_with_roof_uv(&self, lod: &mut LOD, texture: &str, upward_native: bool,
                          roof_bounds: Option<[f32; 4]>, shader: &str, roof_uv: bool) -> Result<()> {
+        self.append_mapped_with_finish_uv(lod, texture, upward_native, roof_bounds, shader, roof_uv, false)
+    }
+
+    pub fn append_mapped_with_finish_uv(&self, lod: &mut LOD, texture: &str, upward_native: bool,
+                         roof_bounds: Option<[f32; 4]>, shader: &str, roof_uv: bool,
+                         transom_uv: bool) -> Result<()> {
         ensure!(!roof_uv || (roof_bounds.is_none() && !upward_native),
                 "Physical roof UVs are only for procedural visual surfaces");
+        ensure!(!transom_uv || (!roof_uv && roof_bounds.is_none() && !upward_native
+                && texture.contains("_finish_wood_")),
+                "Horizontal transom UVs require a static wood finish");
         let offset = lod.points.len() as u32;
         lod.points.extend(self.points.iter().map(|&[x, y, z]| {
             let mut point = Point::new();
@@ -201,7 +210,12 @@ impl Mesh {
             // The plane basis depends on the face, not the corner.
             let finish_frame = (roof_bounds.is_none() && !roof_uv
                 && (texture.contains("_finish_") || texture.contains("_door_")))
-                .then(|| finish_tile_frame([x, y, z]));
+                .then(|| {
+                    let (u, v) = finish_tile_frame([x, y, z]);
+                    // Preview rotates (U,V) -> (-V,U); native V has the
+                    // opposite sign, hence the corresponding native frame.
+                    if transom_uv && y.abs() < 0.5 { (v, u.map(|x| -x)) } else { (u, v) }
+                });
             for &index in indices {
                 let mut vertex = Vertex::new();
                 vertex.normal_index = normal_index;
@@ -810,6 +824,37 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    #[test]
+    fn transom_uv_aligns_grain_and_preserves_metric_scale() {
+        let points = vec![[0.,0.,0.], [3.,4.,0.], [3.,4.,2.], [0.,0.,2.]];
+        let expected = [(0.,0.), (0.,-2.5), (-1.,-2.5), (-1.,0.)];
+        for faces in [vec![vec![0,1,2],vec![0,2,3]], vec![vec![2,1,0],vec![3,2,0]]] {
+            let mesh = Mesh::from_source(points.clone(), faces).unwrap();
+            let merged = mesh.coalesce_planar_pairs();
+            for mesh in [&mesh, &merged] {
+                let mut lod = LOD::new(1.);
+                mesh.append_mapped_with_finish_uv(&mut lod, "house_finish_wood_co.paa", false, None, "wood.rvmat", false, true).unwrap();
+                for face in &lod.faces {
+                    check_surface_face_uv(&lod, face).unwrap();
+                    for vertex in &face.vertices {
+                        let (u,v) = expected[vertex.point_index as usize];
+                        assert!((vertex.uv.0-u).abs() < 1e-6);
+                        assert!((vertex.uv.1-v).abs() < 1e-6);
+                    }
+                }
+            }
+        }
+        // Horizontal caps retain their original texture frame.
+        let cap = Mesh::from_source(vec![[0.,0.,0.],[3.,4.,0.],[1.,4.,0.]], vec![vec![0,1,2]]).unwrap();
+        let mut original = LOD::new(1.);
+        let mut rotated = LOD::new(1.);
+        cap.append_mapped(&mut original, "house_finish_wood_co.paa", false, None, "wood.rvmat").unwrap();
+        cap.append_mapped_with_finish_uv(&mut rotated, "house_finish_wood_co.paa", false, None, "wood.rvmat", false, true).unwrap();
+        for (a,b) in original.faces[0].vertices.iter().zip(&rotated.faces[0].vertices) {
+            assert_eq!(a.uv,b.uv);
         }
     }
 
