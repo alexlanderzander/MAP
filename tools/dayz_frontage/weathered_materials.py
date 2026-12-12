@@ -347,6 +347,44 @@ def test_stone_albedo_macro_contrast():
     print('Stone and trim albedo: reduced repeated rain bands, preserved mineral veins and fine grain passed')
 
 
+def glass_finish(base, broad, medium, fine, runoff, damp):
+    """Keep local streaks and optical roughness; soften repeating broad tint.
+
+    This is still an opaque inferred glazing surrogate, not a transmission shader.
+    The existing roughness and flat normal are preserved for native export.
+    """
+    dirt=np.clip(runoff*.65+damp*.45,0,1)
+    # Broad damp/tint repeats every 2 m. Reduce it independently of the
+    # directional runoff, so fine streaks do not vanish with the macro pattern.
+    optical_dirt=np.clip(runoff*.65+damp*.20,0,1)
+    color=base+(.75*broad+medium)[...,None]-optical_dirt[...,None]*np.array([13,15,12])
+    return color,.12+.27*dirt+.01*fine
+
+
+def test_glass_finish():
+    base=np.array([105.,137.,150.])
+    zeros=np.zeros((2,2))
+    ones=np.ones_like(zeros)
+    broad=np.array([[-1.,1.],[-1.,1.]])
+    clean,rough=glass_finish(base,zeros,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(clean,np.broadcast_to(base,(2,2,3)))
+    np.testing.assert_allclose(rough,.12)
+    tint,_=glass_finish(base,broad,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(tint[:,1]-tint[:,0],1.5)
+    streak,streak_rough=glass_finish(base,zeros,zeros,zeros,ones,zeros)
+    np.testing.assert_allclose((clean-streak)[0,0],.65*np.array([13,15,12]))
+    np.testing.assert_allclose(streak_rough,.12+.27*.65)
+    damped,damp_rough=glass_finish(base,zeros,zeros,zeros,zeros,ones)
+    np.testing.assert_allclose((clean-damped)[0,0],.20*np.array([13,15,12]))
+    np.testing.assert_allclose(damp_rough,.12+.27*.45)
+    # Retain exact original roughness, including clipping at full dirt.
+    _,combined=glass_finish(base,broad,broad,-broad,ones,ones)
+    np.testing.assert_allclose(combined,.39-.01*broad)
+    detail,_=glass_finish(base,zeros,broad,zeros,zeros,zeros)
+    np.testing.assert_allclose(detail[:,1]-detail[:,0],2.)
+    print('Glass finish: reduced repeated tint, preserved runoff and optical roughness passed')
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -386,6 +424,7 @@ def generate(out, materials, size=512):
     test_plaster_albedo_macro_contrast()
     test_brick_albedo_macro_contrast()
     test_stone_albedo_macro_contrast()
+    test_glass_finish()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -462,10 +501,8 @@ def generate(out, materials, size=512):
             rough=.34+.37*oxide+.03*medium
         elif key=="glass":
             # A flat normal; clouded glass and streaks are optical, not bumps.
-            dirt=np.clip(runoff*.65+damp*.45,0,1)
-            color=base+(2*broad+medium)[...,None]-dirt[...,None]*np.array([13,15,12])
+            color,rough=glass_finish(base,broad,medium,fine,runoff,damp)
             height=np.zeros((size,size),dtype=float)
-            rough=.12+.27*dirt+.01*fine
         else:
             color-=damp[...,None]*np.array([18,16,12])
             height=.0005*medium+.00025*fine
