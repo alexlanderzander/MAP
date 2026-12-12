@@ -221,6 +221,30 @@ class PedimentMeshTests(unittest.TestCase):
                 self.assertTrue(np.all(recessed[:,1]<-.999))
 
 
+class DownpipeMeshTests(unittest.TestCase):
+    def test_round_pipe_is_closed_outward_and_fits_survey(self):
+        import math
+        import numpy as np
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[3.,4.]]))
+        for u in (.57,facade.length-.48):
+            maker=arch.MeshMaker(facade,None)
+            maker.downpipe(u,.215,.48,14.28)
+            raw=maker.groups[("rainwater_pipe","metal")]
+            mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+            self.assertEqual(len(mesh.faces),44)
+            self.assertTrue(mesh.is_watertight)
+            self.assertTrue(mesh.is_winding_consistent)
+            self.assertTrue(mesh.is_volume)
+            self.assertAlmostEqual(mesh.volume,6*.046**2*math.sin(math.pi/6)*13.8,places=7)
+            center=facade.point(u,.215,0,facade.segment(u))[:2]
+            np.testing.assert_allclose(np.linalg.norm(mesh.vertices[:,:2]-center,axis=1),
+                                       .046,atol=1e-8,rtol=0)
+            self.assertEqual(len(maker.collision),0)
+        with self.assertRaises(ValueError):
+            maker.downpipe(.01,.215,.48,14.28)
+
+
 class CorniceMeshTests(unittest.TestCase):
     def test_concave_cornices_have_exact_caps_and_outward_winding(self):
         import numpy as np

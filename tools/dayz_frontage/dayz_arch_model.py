@@ -511,6 +511,24 @@ class MeshMaker:
         self.prism(u0-.1,u1+.1,-.09,.24,z0-.015,z0+.065,"threshold","stone")
         self.proofs["static_doors_not_animated"]+=1
 
+    def downpipe(self,u,depth,z0,z1,radius=.046,sides=12):
+        """Closed low-poly round pipe in one surveyed facade frame (visual only)."""
+        j=self.facade.segment(u)
+        lo,hi=self.facade.cumulative[j:j+2]
+        if sides<3 or radius<=0 or z1<=z0 or not lo<=u-radius<u+radius<=hi:
+            raise ValueError("Invalid downpipe dimensions or survey segment")
+        ring=[(u+radius*math.cos(2*math.pi*i/sides),
+               depth+radius*math.sin(2*math.pi*i/sides)) for i in range(sides)]
+        bottom=[self.facade.point(a,b,z0,j) for a,b in ring]
+        top=[self.facade.point(a,b,z1,j) for a,b in ring]
+        kind,mat="rainwater_pipe","metal"
+        for i in range(sides):
+            k=(i+1)%sides
+            self.quad([bottom[i],bottom[k],top[k],top[i]],kind,mat)
+        for i in range(1,sides-1):
+            self.tri(bottom[0],bottom[i+1],bottom[i],kind,mat)
+            self.tri(top[0],top[i],top[i+1],kind,mat)
+
     def details(self):
         f=self.facade; L=f.length
         # Ground arcade: pilasters and rusticated horizontal bands.
@@ -534,8 +552,7 @@ class MeshMaker:
         # Their locations are plausible inferred exterior details, not
         # claimed to be measured in the archival facade photo.
         for u in (.57, L-.48):
-            self.prism(u-.046,u+.046,.165,.265,.48,14.28,
-                       "rainwater_pipe","metal")
+            self.downpipe(u,.215,.48,14.28)
             for z in (1.4,4.35,7.3,10.25,13.2):
                 self.prism(u-.072,u+.072,.138,.285,z,z+.053,
                            "rainwater_bracket","metal")
