@@ -309,6 +309,31 @@ class PedimentMeshTests(unittest.TestCase):
                 self.assertTrue(np.all(recessed[:,1]<-.999))
 
 
+    def test_pediment_apex_mitre_closes_notch_without_overlap(self):
+        import math
+        import numpy as np
+        from shapely.geometry import MultiPoint
+        origin=arch.ORIGIN[:2]
+        facade=arch.GeoFacade(np.array([origin,origin+[5.,0.]]))
+        maker=arch.MeshMaker(facade,None)
+        maker.beam2(1.,2.,2.,2.5,"left","stone",mitre_end=True)
+        maker.beam2(2.,2.5,3.,2.,"right","stone",mitre_start=True)
+        corners=[]
+        polygons=[]
+        for kind in ("left","right"):
+            raw=maker.groups[(kind,"stone")]
+            mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+            self.assertEqual(len(mesh.faces),12)
+            self.assertTrue(mesh.is_volume)
+            self.assertAlmostEqual(mesh.volume,math.hypot(1.,.5)*.11*.275,places=7)
+            seam=mesh.vertices[np.isclose(mesh.vertices[:,0],2.)]
+            self.assertEqual(len(seam),4)
+            corners.append(sorted(map(tuple,seam)))
+            polygons.append(MultiPoint(mesh.vertices[:,[0,2]]).convex_hull)
+        np.testing.assert_allclose(corners[0],corners[1],atol=1e-8,rtol=0)
+        self.assertAlmostEqual(polygons[0].intersection(polygons[1]).area,0.,places=10)
+        self.assertAlmostEqual(polygons[0].intersection(polygons[1]).length,.11*math.hypot(1.,.5),places=7)
+
 class DownpipeMeshTests(unittest.TestCase):
     def test_round_pipe_is_closed_outward_and_fits_survey(self):
         import math
@@ -711,6 +736,23 @@ class Actual3DModelTests(unittest.TestCase):
             for beam in components:
                 self.assertEqual(len(beam.faces),12)
                 self.assertTrue(beam.is_volume, f"{kind} has inverted or open faces")
+
+    def test_exported_pediment_apices_share_four_exact_corners(self):
+        groups={}
+        for kind in ("pediment_left","pediment_right"):
+            surface=next(p for p in self.source["visualSurfaces"] if p["kind"]==kind)
+            mesh=trimesh.Trimesh(vertices=surface["vertices"],faces=surface["faces"],process=False)
+            groups[kind]=list(face_components(mesh))
+        for left in groups["pediment_left"]:
+            lv={tuple(round(float(x),7) for x in p) for p in left.vertices}
+            matches=[]
+            for right in groups["pediment_right"]:
+                rv={tuple(round(float(x),7) for x in p) for p in right.vertices}
+                common=lv & rv
+                if common:
+                    matches.append(common)
+            self.assertEqual(len(matches),1)
+            self.assertEqual(len(matches[0]),4)
 
     def test_full_pbr_texture_set_is_generated(self):
         for material in arch.MATERIALS:

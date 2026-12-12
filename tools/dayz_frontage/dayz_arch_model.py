@@ -460,8 +460,10 @@ class MeshMaker:
             # Gabled stone pediment, actual raised 3D relief above each 1st floor window.
             apex=z1+.58;left=u0-.17;right=u1+.17
             apex_u=center
-            self.beam2(left,z1+.16,apex_u,apex,"pediment_left","stone")
-            self.beam2(apex_u,apex,right,z1+.16,"pediment_right","stone")
+            # Vertical mitre at the apex: perpendicular square ends leave a
+            # visible V-notch above and overlapping stone below the joint.
+            self.beam2(left,z1+.16,apex_u,apex,"pediment_left","stone",mitre_end=True)
+            self.beam2(apex_u,apex,right,z1+.16,"pediment_right","stone",mitre_start=True)
             self.prism(u0-.20,u1+.20,-.075,.18,z1+.07,z1+.17,"pediment_base","stone")
             self.prism(center-.23,center+.23,-.025,.075,z1+.21,z1+.29,"frieze","stone")
         elif op["storey"]==2:
@@ -470,11 +472,23 @@ class MeshMaker:
             self.prism(u0-.09,u1+.09,-.045,.09,z1+.05,z1+.13,"top_lintel","trim")
         self.proofs["real_3d_window_sets"]+=1
 
-    def beam2(self,u0,z0,u1,z1,kind,mat,width=.11):
+    def beam2(self,u0,z0,u1,z1,kind,mat,width=.11,*,mitre_start=False,mitre_end=False):
         d=math.hypot(u1-u0,z1-z0)
         if d<.01:return
         nx=-(z1-z0)/d*width*.5; nz=(u1-u0)/d*width*.5
-        outline=[(u0-nx,z0-nz),(u1-nx,z1-nz),(u1+nx,z1+nz),(u0+nx,z0+nz)]
+        start_x,start_z=end_x,end_z=nx,nz
+        if mitre_start or mitre_end:
+            if abs(u1-u0)<.01:
+                raise ValueError("Vertical beam cannot have a vertical mitre")
+            # Intersection of the parallel offset edges with u=endpoint.
+            # Keep the perpendicular beam width and signed winding.
+            mitre_z=width*.5*d/(u1-u0)
+            if mitre_start:
+                start_x,start_z=0.,mitre_z
+            if mitre_end:
+                end_x,end_z=0.,mitre_z
+        outline=[(u0-start_x,z0-start_z),(u1-end_x,z1-end_z),
+                 (u1+end_x,z1+end_z),(u0+start_x,z0+start_z)]
         # Segment chosen by the slope midpoint; window must be inside one surveyed edge.
         center=(u0+u1)/2
         j=self.facade.segment(center)
