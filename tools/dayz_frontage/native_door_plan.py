@@ -152,8 +152,9 @@ def test_ground_roadway_coverage():
 
 
 def collision_sweep_clearance(entry, sweep):
-    """Validate all source wall prisms before filtering by the door's height."""
-    obstacles = []
+    """Measure 3D separation of the conservative swept prism from static prisms."""
+    distances = []
+    overlaps_door_height = False
     for polygon, limits in zip(entry["collisionComponents"], entry["collisionLimits"], strict=True):
         if (len(limits) != 2 or any(type(z) not in (int, float) or not math.isfinite(z)
                                     for z in limits) or limits[0] >= limits[1]):
@@ -165,13 +166,17 @@ def collision_sweep_clearance(entry, sweep):
         if not part.is_valid or not math.isfinite(part.area) or part.area <= 0:
             raise ValueError("Invalid source geometry obstacle")
         lo, hi = limits
-        if lo < TOP and hi > BOTTOM:
-            obstacles.append(part)
-    if not obstacles:
+        overlaps_door_height |= lo < TOP and hi > BOTTOM
+        # The extruded footprints are Cartesian products of XY polygons and
+        # vertical intervals. Their 3D distance is the hypotenuse of the two
+        # independent gaps, including panels above and thresholds below the leaf.
+        vertical_gap = max(0., lo - TOP, BOTTOM - hi)
+        distances.append(math.hypot(sweep.distance(part), vertical_gap))
+    if not overlaps_door_height:
         raise ValueError("Building has no Geometry LOD wall obstacles")
-    min_distance = min(sweep.distance(poly) for poly in obstacles)
+    min_distance = min(distances)
     if not math.isfinite(min_distance) or min_distance <= .009:
-        raise ValueError(f"Door swing hits a static collision component: {min_distance:.4f}m")
+        raise ValueError(f"Door swing hits or approaches a static collision component: {min_distance:.4f}m")
     return min_distance
 
 
@@ -184,9 +189,18 @@ def test_collision_sweep_clearance():
             "collisionComponents": [clear, polygon],
             "collisionLimits": [[0, 3], limits],
         }, sweep)
-    if not math.isclose(check(hit, [3, 4]), 1.):
-        raise AssertionError("Wall above the door should not obstruct its sweep")
+    diagonal = [[1.008, 0], [2, 0], [2, 1], [1.008, 1]]
+    for polygon, limits, expected in (
+        (hit, [3, 4], 3 - TOP),
+        (hit, [TOP + .015, 3], .015),
+        (hit, [-1, BOTTOM - .015], .015),
+        (diagonal, [TOP + .008, 3], math.hypot(.008, .008)),
+    ):
+        if not math.isclose(check(polygon, limits), expected):
+            raise AssertionError(f"Incorrect 3D door clearance: {polygon}, {limits}")
     for polygon, limits in (
+        (hit, [TOP, 3]), (hit, [TOP + .005, 3]),
+        (hit, [-1, BOTTOM]), (hit, [-1, BOTTOM - .005]),
         (hit, [0, 3]), (hit, [float("nan"), 3]),
         (hit, [0, float("inf")]), (hit, [3, 0]), (hit, [3, 3]),
         (hit, [False, 3]), (hit, [0]),
@@ -201,7 +215,7 @@ def test_collision_sweep_clearance():
             pass
         else:
             raise AssertionError(f"Invalid or obstructing wall accepted: {polygon}, {limits}")
-    print("Door collision sweep regression: 12 cases passed")
+    print("Door collision sweep regression: 19 cases passed")
 
 
 def generate(pilot: Path, model: Path, config: Path) -> dict:
