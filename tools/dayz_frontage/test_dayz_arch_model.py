@@ -176,6 +176,52 @@ class PackedSourceReceiptTests(unittest.TestCase):
         self.assertFalse(self.checks()["packed_material_hashes"])
 
 
+    def test_config_receipt_rejects_missing_changed_or_unbound_config(self):
+        import copy
+        vehicle = self.addon / "config.cpp"
+        skeleton = self.animated.parent / "model.cfg"
+        vehicle.write_bytes(b"vehicle config")
+        skeleton.write_bytes(b"skeleton config")
+        key = self.animated.parent.name + "\\model.cfg"
+        vh, sh = self.quality.sha(vehicle), self.quality.sha(skeleton)
+        report = {"source_config_sha256": {"config.cpp": vh, key: sh},
+                  "packed_config_sha256": {"config.bin": "a" * 64, key: sh}}
+        door = {"vehicle_config_sha256": vh, "model_config_sha256": sh}
+
+        def check(r=report, d=door):
+            return self.quality.packed_config_checks(self.addon, self.animated, r, d)
+
+        self.assertTrue(check())
+        for path in (vehicle, skeleton):
+            with self.subTest(path=path.name):
+                original = path.read_bytes()
+                path.write_bytes(b"X" + original[1:])
+                self.assertFalse(check())
+                path.unlink()
+                self.assertFalse(check())
+                path.write_bytes(original)
+        for mapkey in ("source_config_sha256", "packed_config_sha256"):
+            for name in report[mapkey]:
+                with self.subTest(mapkey=mapkey, missing=name):
+                    bad = copy.deepcopy(report)
+                    bad[mapkey].pop(name)
+                    self.assertFalse(check(bad))
+            bad = copy.deepcopy(report)
+            bad[mapkey]["extra.cfg"] = "0" * 64
+            self.assertFalse(check(bad))
+        for name in door:
+            bad = dict(door)
+            bad[name] = "0" * 64
+            self.assertFalse(check(d=bad))
+        bad = copy.deepcopy(report)
+        bad["packed_config_sha256"]["config.bin"] = "invalid"
+        self.assertFalse(check(bad))
+        bad = copy.deepcopy(report)
+        bad["packed_config_sha256"][key] = "0" * 64
+        self.assertFalse(check(bad))
+        self.assertTrue(check())
+
+
 class PedimentMeshTests(unittest.TestCase):
     def test_face_component_audit_rejects_inverted_and_open_mesh(self):
         boxes=[]
