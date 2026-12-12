@@ -434,9 +434,11 @@ class MeshMaker:
         self.prism(u1-.085,u1,-.25,.075,z0-.04,z1+.075,"window_jamb","stone")
         self.prism(u0,u1,-.25,.075,z1-.07,z1+.095,"window_lintel","stone")
         self.prism(u0-.14,u1+.14,-.12,.185,z0-.12,z0+.033,"sill","stone")
-        self.prism(u0+.09,u0+.16,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
-        self.prism(u1-.16,u1-.09,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
-        self.prism(u0+.11,u1-.11,-.18,.065,z0+.06,z0+.13,"window_sash","wood")
+        # Seat sash sides into the stone jambs by 5 mm and the bottom
+        # rail into the sill by 8 mm. Avoid visible gaps around the frame.
+        self.prism(u0+.08,u0+.16,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
+        self.prism(u1-.16,u1-.08,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
+        self.prism(u0+.11,u1-.11,-.18,.065,z0+.025,z0+.13,"window_sash","wood")
         self.prism(u0+.11,u1-.11,-.18,.065,z1-.13,z1-.06,"window_sash","wood")
         # Recessed glazing must seat inside the sash, not float behind it.
         # Overlap the wood on all four edges (hidden inside the frame).
