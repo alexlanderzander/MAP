@@ -703,6 +703,48 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertFalse(any(p.get("finishNormal") for p in facades))
         self.assertFalse(any(p.get("facadeNormal") for p in finishes))
 
+    def test_courtyard_glazing_and_stiles_have_positive_seating(self):
+        # Check all 24 openings in the actual native source, including both
+        # surveyed facade orientations. Each prism emits eight unique points.
+        import numpy as np
+        source = json.loads((OUT/"dayz-native-source.json").read_text())["buildings"][0]
+        groups = {}
+        for surface in source["visualSurfaces"]:
+            if surface["kind"] in ("courtyard_glass", "courtyard_sash", "courtyard_jamb", "courtyard_sill"):
+                groups[surface["kind"]] = np.asarray(surface["vertices"]).reshape(-1,8,3)
+        i = 0
+        for wall in self.metrics["courtyard_facades"]:
+            a,b = np.asarray(wall["wall_outer_edge_local_m"])
+            axis = (b-a)/np.linalg.norm(b-a)
+            normal = np.asarray(wall["outward_local_xy"])
+            def bounds(boxes):
+                xy = boxes[:,:,:2]-a
+                local = np.stack((xy@axis,xy@normal,boxes[:,:,2]),axis=-1)
+                return [(p.min(axis=0),p.max(axis=0)) for p in local]
+            for opening in wall["opening_boxes_local_uz"]:
+                with self.subTest(opening=i):
+                    panes = bounds(groups["courtyard_glass"][2*i:2*i+2])
+                    rails_and_stiles = bounds(groups["courtyard_sash"][5*i:5*i+5])
+                    jambs = bounds(groups["courtyard_jamb"][2*i:2*i+2])
+                    sill, = bounds(groups["courtyard_sill"][i:i+1])
+                    bottom,top,left,center,right = rails_and_stiles
+                    connections = [(panes[0],left),(panes[0],center),
+                                   (panes[1],center),(panes[1],right),
+                                   (left,jambs[0]),(right,jambs[1]),(bottom,sill)]
+                    connections += [(p,r) for p in panes for r in (bottom,top)]
+                    connections += [(s,r) for s in (left,center,right) for r in (bottom,top)]
+                    for first,second in connections:
+                        overlap = np.minimum(first[1],second[1])-np.maximum(first[0],second[0])
+                        self.assertTrue(np.all(overlap>.003), (i,overlap))
+                    self.assertLess(panes[0][1][0],panes[1][0][0])
+                    for pane in panes:
+                        self.assertAlmostEqual(pane[1][1]-pane[0][1],.011,places=7)
+                        self.assertLess(pane[1][1],center[1][1]-.20)
+                i += 1
+        self.assertEqual(i,24)
+        self.assertEqual(len(groups["courtyard_glass"]),48)
+        self.assertEqual(len(groups["courtyard_sash"]),120)
+
     def test_courtyard_windows_have_real_holes_and_exposure(self):
         import numpy as np
         from shapely.geometry import Point, Polygon
