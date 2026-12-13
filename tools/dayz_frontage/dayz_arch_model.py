@@ -598,13 +598,21 @@ class MeshMaker:
             self.tri(bottom[0],bottom[i+1],bottom[i],kind,mat)
             self.tri(top[0],top[i],top[i+1],kind,mat)
 
+    def pilaster_boss(self,u,z):
+        """Inferred beveled stone band; the wall and collision are untouched."""
+        self.profile(u-.25,u+.25,[(-.10,z),(.235,z),
+                     (.28,z+.02),(.28,z+.06),(.235,z+.08),
+                     (-.10,z+.08)],"pilaster_boss","stone")
+
     def details(self):
         f=self.facade; L=f.length
         # Ground arcade: pilasters and rusticated horizontal bands.
         for u in (0.16,3.93,6.62,8.70,11.14,14.71):
             self.prism(u-.20,u+.20,-.12,.235,0.12,4.0,"ground_pilaster","trim")
             for z in (.18,.82,1.56,2.33,3.25):
-                self.prism(u-.25,u+.25,-.10,.28,z,z+.08,"pilaster_boss","stone")
+                # Chamfer the exposed upper/lower edges of the rustication.
+                # Preserve the wall overlap and the old maximum projection.
+                self.pilaster_boss(u,z)
         # Floor divisions are genuinely projected coves, not painted lines.
         for z,projection in ((3.91,.25),(4.18,.14),(7.63,.18),(10.93,.31),(14.36,.42)):
             self.profile(0,L,[(-.07,z-.18),(.01,z-.18),(.01,z-.10),
@@ -728,7 +736,28 @@ def validate_openings(openings,frontage_length):
     return True
 
 
+def test_pilaster_boss_profile():
+    # Straight and bent survey segments, including a band clipped at an end.
+    origin=ORIGIN[:2]
+    for points in ([origin,origin+[5.,0.]],
+                   [origin,origin+[2.,0.],origin+[5.,.3]]):
+        f=GeoFacade(np.array(points))
+        for u in (.16,2.0):
+            maker=MeshMaker(f,None)
+            maker.pilaster_boss(u,1.56)
+            raw=maker.groups[("pilaster_boss","stone")]
+            mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+            assert mesh.is_volume
+            assert not maker.collision
+            np.testing.assert_allclose(mesh.bounds[:,2],[1.56,1.64],atol=1e-8)
+            assert any(abs(p[1]-.28)<1e-7 for p in mesh.vertices)
+            assert any(abs(p[1]-.235)<1e-7 for p in mesh.vertices)
+            assert len(mesh.faces) == (32 if len(list(f.spans(u-.25,u+.25)))>1 else 20)
+    print("Pilaster stone bands: beveled closed profiles, clipped ends and survey mitres passed")
+
+
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
+    test_pilaster_boss_profile()
     out.mkdir(parents=True,exist_ok=True)
     report, ring, front, lengths, source=validate_input(assetdir)
     f=GeoFacade(front)
