@@ -477,8 +477,11 @@ class MeshMaker:
         u0,u1,z0,z1=op["u0"],op["u1"],op["z0"],op["z1"]
         w=u1-u0;h=z1-z0;center=(u0+u1)/2
         # jambs and lintel actually sit inside the new physical aperture.
-        self.prism(u0,u0+.085,-.25,.075,z0-.04,z1+.075,"window_jamb","stone")
-        self.prism(u1-.085,u1,-.25,.075,z0-.04,z1+.075,"window_jamb","stone")
+        # Stop the jambs at the lintel underside. The former 145 mm
+        # overlap produced coincident exposed stone faces (z-fighting).
+        # The lintel already spans their entire depth and width.
+        self.prism(u0,u0+.085,-.25,.075,z0-.04,z1-.07,"window_jamb","stone")
+        self.prism(u1-.085,u1,-.25,.075,z0-.04,z1-.07,"window_jamb","stone")
         self.prism(u0,u1,-.25,.075,z1-.07,z1+.095,"window_lintel","stone")
         self.window_sill(u0,u1,z0)
         # Seat sash sides into the stone jambs by 5 mm and the bottom
@@ -837,7 +840,43 @@ def test_window_transom_profile():
     print("Window crossbar regression: tapered face, rear seating, outward volume and unchanged face budget passed")
 
 
+def test_window_stone_head_seam():
+    # The exterior head and jambs form a butt joint rather than overlapping
+    # coplanar stone surfaces; preserve the union of the old three boxes.
+    for direction in ((1.,0.),(.6,.8)):
+        facade=GeoFacade(np.array([ORIGIN[:2],ORIGIN[:2]+10*np.array(direction)]))
+        for op in aperture_schedule():
+            if op["kind"]!="window" or op["bay"]!=0:
+                continue
+            maker=MeshMaker(facade,None)
+            maker.create_window(op)
+            def local_boxes(kind):
+                rec=maker.groups[(kind,"stone")]
+                vertices=np.array(rec["vertices"])
+                assert len(vertices)%36==0
+                result=[]
+                for box in vertices.reshape(-1,36,3):
+                    local=np.column_stack((box[:,:2]@facade.axes[0],
+                                           box[:,:2]@facade.outward[0],box[:,2]))
+                    result.append((local.min(axis=0),local.max(axis=0)))
+                return result
+            jambs=local_boxes("window_jamb")
+            head,=local_boxes("window_lintel")
+            assert len(jambs)==2
+            z0,z1=op["z0"],op["z1"]
+            for lo,hi in jambs:
+                np.testing.assert_allclose(hi[2],head[0][2],atol=1e-8)
+                np.testing.assert_allclose([lo[2],hi[2]],[z0-.04,z1-.07],atol=1e-8)
+                np.testing.assert_allclose([lo[1],hi[1]],[head[0][1],head[1][1]],atol=1e-8)
+                assert lo[0]>=head[0][0]-1e-8 and hi[0]<=head[1][0]+1e-8
+                np.testing.assert_allclose(hi[0]-lo[0],.085,atol=1e-8)
+            np.testing.assert_allclose([head[0][2],head[1][2]],[z1-.07,z1+.095],atol=1e-8)
+            assert maker.collision==[]
+    print("Window stone head regression: non-overlapping jambs, unchanged outer coverage and seating passed")
+
+
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
+    test_window_stone_head_seam()
     test_window_transom_profile()
     test_pilaster_boss_profile()
     test_sloping_window_sill()
