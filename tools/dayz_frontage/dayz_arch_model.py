@@ -488,8 +488,11 @@ class MeshMaker:
         # rail into the sill by 8 mm. Avoid visible gaps around the frame.
         self.prism(u0+.08,u0+.16,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
         self.prism(u1-.16,u1-.08,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
-        self.prism(u0+.11,u1-.11,-.18,.065,z0+.025,z0+.13,"window_sash_rail","wood")
-        self.prism(u0+.11,u1-.11,-.18,.065,z1-.13,z1-.06,"window_sash_rail","wood")
+        # Recess the rails 3 mm on the street face and extend their rear
+        # seating by 3 mm. The joined timber pieces still overlap, but
+        # no longer share coplanar exposed surfaces with the vertical stiles.
+        self.prism(u0+.11,u1-.11,-.183,.062,z0+.025,z0+.13,"window_sash_rail","wood")
+        self.prism(u0+.11,u1-.11,-.183,.062,z1-.13,z1-.06,"window_sash_rail","wood")
         # Recessed glazing must seat inside the sash, not float behind it.
         # Overlap the wood on all four edges (hidden inside the frame).
         # Preserve two separate panes and the original face budget.
@@ -840,6 +843,39 @@ def test_window_transom_profile():
     print("Window crossbar regression: tapered face, rear seating, outward volume and unchanged face budget passed")
 
 
+def test_window_sash_rail_depth():
+    # The different grain directions must not compete on coincident
+    # front/back faces. Keep the existing positive corner and glass seating.
+    for direction in ((1.,0.),(.6,.8)):
+        facade=GeoFacade(np.array([ORIGIN[:2],ORIGIN[:2]+10*np.array(direction)]))
+        for op in aperture_schedule():
+            if op["kind"]!="window" or op["bay"]!=0:
+                continue
+            maker=MeshMaker(facade,None)
+            maker.create_window(op)
+            def boxes(kind):
+                mat="glass" if kind=="glass_pane" else "wood"
+                vertices=np.array(maker.groups[(kind,mat)]["vertices"])
+                result=[]
+                for box in vertices.reshape(-1,36,3):
+                    local=np.column_stack((box[:,:2]@facade.axes[0],
+                                           box[:,:2]@facade.outward[0],box[:,2]))
+                    result.append((local.min(axis=0),local.max(axis=0)))
+                return result
+            sides,rails,panes=map(boxes,("window_sash","window_sash_rail","glass_pane"))
+            assert len(sides)==len(rails)==len(panes)==2
+            for rail in rails:
+                for side in sides:
+                    np.testing.assert_allclose(
+                        [side[0][1]-rail[0][1],side[1][1]-rail[1][1]],
+                        [.003,.003],atol=1e-8,rtol=0)
+                    assert np.all(np.minimum(side[1],rail[1])-np.maximum(side[0],rail[0])>.003)
+                for pane in panes:
+                    assert np.all(np.minimum(pane[1],rail[1])-np.maximum(pane[0],rail[0])>.003)
+            assert not maker.collision
+    print("Window sash rail regression: distinct face depths, four seated corners and glazing passed")
+
+
 def test_window_stone_head_seam():
     # The exterior head and jambs form a butt joint rather than overlapping
     # coplanar stone surfaces; preserve the union of the old three boxes.
@@ -877,6 +913,7 @@ def test_window_stone_head_seam():
 
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     test_window_stone_head_seam()
+    test_window_sash_rail_depth()
     test_window_transom_profile()
     test_pilaster_boss_profile()
     test_sloping_window_sill()
