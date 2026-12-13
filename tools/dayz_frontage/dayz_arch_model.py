@@ -591,7 +591,9 @@ class MeshMaker:
         # leaf behind it (NOT yet door animation or a declared playable interior).
         self.prism(u0-.17,u0+.11,-.28,.19,z0,z1+.22,"portal_jamb","trim")
         self.prism(u1-.11,u1+.17,-.28,.19,z0,z1+.22,"portal_jamb","trim")
-        self.prism(u0-.15,u1+.15,-.28,.20,z1-.18,z1+.23,"portal_head","trim")
+        # Embed the head rear face 5 mm beyond the jamb rear plane to
+        # eliminate coplanar inward faces without changing visible trim.
+        self.prism(u0-.15,u1+.15,-.285,.20,z1-.18,z1+.23,"portal_head","trim")
         # The native animated leaf ends at 2.21 m (native_door_plan.TOP).
         # Close the otherwise open metre above it with a fixed timber panel.
         # Leave 15 mm of swing clearance and seat the panel into both jambs
