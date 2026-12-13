@@ -1036,7 +1036,8 @@ class Actual3DModelTests(unittest.TestCase):
         # The surveyed facade crosses three sill sections, three casing
         # sections and one pediment base. Each joined span removes four
         # internal cap triangles without dropping the outside shell.
-        expected={"sill":240,"window_casing":456,"pediment_base":80}
+        # Eight-point drip-groove profile: 18 * 28 + 3 * 16 triangles.
+        expected={"sill":552,"window_casing":456,"pediment_base":80}
         counts={kind:0 for kind in expected}
         for surface in self.source["visualSurfaces"]:
             kind=surface["kind"]
