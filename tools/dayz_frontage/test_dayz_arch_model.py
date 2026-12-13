@@ -1097,6 +1097,39 @@ class Actual3DModelTests(unittest.TestCase):
         # The previous artifact had 0.2886 m² of equal-facing overlap.
         self.assertLess(total,1e-7)
 
+    def test_shop_transom_has_no_coplanar_overlap_with_stiles_or_mullions(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+
+        def triangles(kind):
+            surfaces=[s for s in self.source["visualSurfaces"] if s["kind"]==kind]
+            self.assertTrue(surfaces)
+            return np.concatenate([np.asarray(s["vertices"])[np.asarray(s["faces"])]
+                                   for s in surfaces])
+
+        transoms=triangles("shop_transom")
+        self.assertEqual(len(transoms),56)
+        for kind,count in (("shopframe",96),("shop_mullion",56)):
+            with self.subTest(kind=kind):
+                other=triangles(kind)
+                self.assertEqual(len(other),count)
+                total=0.
+                for a in transoms:
+                    n=np.cross(a[1]-a[0],a[2]-a[0])
+                    n/=np.linalg.norm(n)
+                    axis=int(np.argmax(np.abs(n)))
+                    pa=Polygon(np.delete(a,axis,axis=1))
+                    for b in other:
+                        if np.max(np.abs((b-a[0])@n))>1e-6:
+                            continue
+                        m=np.cross(b[1]-b[0],b[2]-b[0])
+                        m/=np.linalg.norm(m)
+                        if float(n@m)<.99999:
+                            continue
+                        total+=pa.intersection(Polygon(np.delete(b,axis,axis=1))).area/abs(n[axis])
+                # Prior artifact: 0.0288 m² at the stiles, 0.0036 at mullions.
+                self.assertLess(total,1e-7)
+
     def test_portal_head_and_jamb_have_no_coplanar_overlap(self):
         import numpy as np
         from shapely.geometry import Polygon
