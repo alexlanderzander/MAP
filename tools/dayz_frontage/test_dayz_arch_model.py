@@ -1055,6 +1055,39 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertEqual(sum(len(s["faces"]) for s in surfaces),56)
         self.assertTrue(all(s["materialName"]=="glass" for s in surfaces))
 
+    def test_shop_glazing_has_no_coplanar_overlap_with_wood_caps(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+
+        def triangles(kind):
+            surfaces=[s for s in self.source["visualSurfaces"] if s["kind"]==kind]
+            self.assertTrue(surfaces)
+            return np.concatenate([np.asarray(s["vertices"])[np.asarray(s["faces"])]
+                                   for s in surfaces])
+
+        glazing=triangles("shop_glazing")
+        self.assertEqual(len(glazing),56)
+        for kind,count in (("shopframe",96),("shop_mullion",56),("shop_transom",56)):
+            with self.subTest(kind=kind):
+                other=triangles(kind)
+                self.assertEqual(len(other),count)
+                total=0.
+                for a in glazing:
+                    n=np.cross(a[1]-a[0],a[2]-a[0])
+                    n/=np.linalg.norm(n)
+                    axis=int(np.argmax(np.abs(n)))
+                    pa=Polygon(np.delete(a,axis,axis=1))
+                    for c in other:
+                        if np.max(np.abs((c-a[0])@n))>1e-6:
+                            continue
+                        m=np.cross(c[1]-c[0],c[2]-c[0])
+                        m/=np.linalg.norm(m)
+                        if float(n@m)<.99999:
+                            continue
+                        total+=pa.intersection(Polygon(np.delete(c,axis,axis=1))).area/abs(n[axis])
+                # CI 155: 0.01344 + 0.00504 + 0.00672 m².
+                self.assertLess(total,1e-7)
+
     def test_exported_shop_head_and_sign_band_have_joined_survey_vertex(self):
         # Four shop bays; one crosses a survey vertex. Both continuous
         # trim sections lose four internal cap triangles (60 -> 56).

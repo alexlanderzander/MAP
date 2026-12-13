@@ -574,7 +574,10 @@ class MeshMaker:
         self.prism(u0,u1,-.25,.12,z0-.10,z0+.19,"shop_plinth","stone")
         # Seat the glazing and wooden jambs into the stone surround rather
         # than leaving daylight gaps at the plinth and behind the side frames.
-        self.prism(u0+.11,u1-.11,-.190,-.176,z0+.18,z1-.18,"shop_glazing","glass")
+        # Bury pane edges 5 mm farther inside the surrounding timber/stone.
+        # Equal-facing glass caps formerly coincided with stile/mullion caps
+        # and transom end faces. Keep the exposed pane depth unchanged.
+        self.prism(u0+.105,u1-.105,-.190,-.176,z0+.175,z1-.175,"shop_glazing","glass")
         for a,b in ((u0+.075,u0+.17),(u1-.17,u1-.075)):
             self.prism(a,b,-.2,.035,z0+.18,z1-.18,"shopframe","wood")
         # Seat the transom 5 mm deeper than both stiles and the mullion.
