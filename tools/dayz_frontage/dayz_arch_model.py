@@ -464,12 +464,14 @@ class MeshMaker:
         self.proofs["collision_solids_front"] = sum(c["kind"]=="masonry" for c in self.collision)
 
     def window_sill(self,u0,u1,z0):
-        """Inferred sloping stone sill; preserve seating and visual face budget."""
-        # 20 mm fall across 305 mm depth, with the original 185 mm projection.
-        # At the outer sash face (d=.065), top is still >5 mm above its
-        # lower rail at z0+.025. No collision or opening geometry changes.
-        self.profile(u0-.14,u1+.14,[(-.12,z0-.12),(.185,z0-.12),
-                     (.185,z0+.023),(-.12,z0+.043)],"sill","stone")
+        """Inferred sloping stone sill with an underside drip groove."""
+        # Preserve the 20 mm fall, sash seating and 185 mm projection.
+        # A 16 mm wide, 10 mm deep underside groove interrupts runoff
+        # outside the wall plane; it is real concave visual geometry.
+        self.profile(u0-.14,u1+.14,[(-.12,z0-.12),(.135,z0-.12),
+                     (.135,z0-.11),(.151,z0-.11),(.151,z0-.12),
+                     (.185,z0-.12),(.185,z0+.023),(-.12,z0+.043)],
+                     "sill","stone")
 
     def create_window(self,op):
         u0,u1,z0,z1=op["u0"],op["u1"],op["z0"],op["z1"]
@@ -776,7 +778,7 @@ def test_sloping_window_sill():
         mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
         assert mesh.is_volume and not maker.collision
         expected_spans=len(list(f.spans(1.26,2.71)))
-        assert len(mesh.faces)==8*expected_spans+4
+        assert len(mesh.faces)==16*expected_spans+12
         np.testing.assert_allclose(mesh.bounds[:,2],[z0-.12,z0+.043],atol=1e-8)
         # Inspect the actual exposed top at the straight left end, not just
         # the nominal profile. Slope must lead away from the window.
@@ -790,7 +792,19 @@ def test_sloping_window_sill():
         np.testing.assert_allclose(rear-nose,.020,atol=1e-8)
         sash_top=rear+(nose-rear)*(.065+.12)/.305
         assert sash_top-(z0+.025)>.005
-    print("Window sills: outward fall, sash seating, closed mitres and unchanged face budget passed")
+        # Both lips of the groove must exist at the exposed end, with
+        # no solid stone in the recessed channel below its ceiling.
+        for d in (.135,.151):
+            heights=end[np.abs(end[:,1]-d)<1e-7,2]
+            np.testing.assert_allclose(np.sort(heights),[z0-.12,z0-.11],atol=1e-8)
+        section=Polygon([(-.12,z0-.12),(.185,z0-.12),
+                         (.185,z0+.023),(-.12,z0+.043)])
+        # Exact end-cap area excludes the groove, not merely its vertices.
+        cap=mesh.triangles[np.all(np.abs((mesh.triangles[:,:,:2]-start[:2])@f.axes[0])<1e-7,axis=1)]
+        assert len(cap)==6
+        area=trimesh.triangles.area(cap).sum()
+        np.testing.assert_allclose(area,section.area-.016*.010,atol=1e-8)
+    print("Window sills: outward fall, sash seating, closed mitres and real drip groove passed")
 
 
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
