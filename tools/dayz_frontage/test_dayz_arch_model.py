@@ -360,6 +360,7 @@ class DownpipeMeshTests(unittest.TestCase):
 
 class CorniceMeshTests(unittest.TestCase):
     def test_second_storey_hood_is_molded_closed_and_visual_only(self):
+        import numpy as np
         origin=arch.ORIGIN[:2]
         for points in ([origin,origin+[5.,0.]],
                        [origin,origin+[2.,0.],origin+[5.,.3]]):
