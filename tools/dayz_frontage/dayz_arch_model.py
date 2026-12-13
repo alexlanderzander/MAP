@@ -577,7 +577,9 @@ class MeshMaker:
         self.prism(u0+.11,u1-.11,-.190,-.176,z0+.18,z1-.18,"shop_glazing","glass")
         for a,b in ((u0+.075,u0+.17),(u1-.17,u1-.075)):
             self.prism(a,b,-.2,.035,z0+.18,z1-.18,"shopframe","wood")
-        self.prism(u0+.11,u1-.11,-.2,.045,z1-.65,z1-.59,"shop_transom","wood")
+        # Seat the transom 5 mm deeper than both stiles and the mullion.
+        # Avoid equal-facing coplanar rear faces while keeping visible projection.
+        self.prism(u0+.11,u1-.11,-.205,.045,z1-.65,z1-.59,"shop_transom","wood")
         self.prism(center-.045,center+.045,-.20,.04,z0+.18,z1-.64,"shop_mullion","wood")
         # The arcade frieze starts at depth -.04 as well. Embed the rear
         # sign-band face 5 mm deeper to avoid coincident inward faces while
