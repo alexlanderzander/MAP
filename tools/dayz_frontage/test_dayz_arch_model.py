@@ -600,9 +600,12 @@ class WindowGlazingTests(unittest.TestCase):
                     maker.create_window(op)
                     def bounds(kind,mat):
                         vertices=np.array(maker.groups[(kind,mat)]["vertices"])
-                        self.assertEqual(len(vertices)%36,0)
+                        # A single-span eight-point sill has 28 triangles;
+                        # the remaining sash/frame pieces are 12-triangle boxes.
+                        stride=84 if kind=="sill" else 36
+                        self.assertEqual(len(vertices)%stride,0)
                         result=[]
-                        for box in vertices.reshape(-1,36,3):
+                        for box in vertices.reshape(-1,stride,3):
                             xy=box[:,:2]
                             local=np.column_stack((xy@facade.axes[0],
                                                    xy@facade.outward[0],box[:,2]))
