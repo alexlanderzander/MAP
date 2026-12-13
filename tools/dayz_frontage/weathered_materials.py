@@ -385,6 +385,36 @@ def test_glass_finish():
     print('Glass finish: reduced repeated tint, preserved runoff and optical roughness passed')
 
 
+def wood_albedo(base, grain, medium, fine, worn):
+    """Dark stained timber with less conspicuous repeated bleaching.
+
+    Preserve longitudinal grain and add fine pores, but do not bake exaggerated
+    bright streaks into the 2 m repeating albedo. Wear still affects roughness.
+    This is inferred game art rather than a measured finish.
+    """
+    color=base+(grain*10+medium*2+fine*2)[...,None]
+    return color*(1-worn[...,None]*.18)+np.array([125,110,92])*worn[...,None]*.18
+
+
+def test_wood_albedo():
+    base=np.array([70.,36.,29.])
+    zeros=np.zeros((2,2))
+    ones=np.ones_like(zeros)
+    gradient=np.array([[-1.,1.],[-1.,1.]])
+    clean=wood_albedo(base,zeros,zeros,zeros,zeros)
+    np.testing.assert_allclose(clean,np.broadcast_to(base,(2,2,3)))
+    worn=wood_albedo(base,zeros,zeros,zeros,ones)
+    np.testing.assert_allclose(worn[0,0],.82*base+.18*np.array([125,110,92]))
+    # Preserve directional grain while limiting bleaching to less than half
+    # its previous strength; retain a separate high-frequency pore signal.
+    grain=wood_albedo(base,gradient,zeros,zeros,zeros)
+    np.testing.assert_allclose(grain[:,1]-grain[:,0],20.)
+    fine=wood_albedo(base,zeros,zeros,gradient,zeros)
+    np.testing.assert_allclose(fine[:,1]-fine[:,0],4.)
+    assert np.max(worn-clean) < .38*np.max(np.array([125,110,92])-base)/2
+    print('Wood albedo: reduced bleaching, longitudinal grain and fine pores passed')
+
+
 def noise(rng, size, nx, ny):
     """Cyclic, smoothly interpolated value noise; no discontinuity at tile edges."""
     lattice=rng.uniform(-1,1,(ny,nx))
@@ -425,6 +455,7 @@ def generate(out, materials, size=512):
     test_brick_albedo_macro_contrast()
     test_stone_albedo_macro_contrast()
     test_glass_finish()
+    test_wood_albedo()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     yy,xx=np.mgrid[0:size,0:size]
     u=(xx+.5)/size; v=(yy+.5)/size
@@ -467,8 +498,7 @@ def generate(out, materials, size=512):
         elif key=="wood":
             grain=noise(rng,size,82,5)*.8+noise(rng,size,23,3)*.2
             worn=np.clip(noise(rng,size,16,4)+broad*.35-.36,0,1)
-            color=base+(grain*14+medium*4)[...,None]
-            color=color*(1-worn[...,None]*.38)+np.array([125,110,92])*worn[...,None]*.38
+            color=wood_albedo(base,grain,medium,fine,worn)
             height=.00035*grain+.00013*fine
             rough=.53+.24*worn+.04*medium
         elif key=="roof":
