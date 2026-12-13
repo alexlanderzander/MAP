@@ -564,8 +564,12 @@ class MeshMaker:
         u0,u1,z0,z1=op["u0"],op["u1"],op["z0"],op["z1"]
         center=(u0+u1)/2
         # Projecting stone storefront frame and wooden glazing in physically recessed opening.
-        self.prism(u0-.12,u0+.085,-.27,.14,z0,z1+.10,"shop_jamb","trim")
-        self.prism(u1-.085,u1+.12,-.27,.14,z0,z1+.10,"shop_jamb","trim")
+        # Keep the street projection and stone/wood seating unchanged, but
+        # recess the rear face 5 mm into the masonry: a jamb ending at
+        # -THICKNESS shares its inward face with the solid wall behind it.
+        rear=-THICKNESS+.005
+        self.prism(u0-.12,u0+.085,rear,.14,z0,z1+.10,"shop_jamb","trim")
+        self.prism(u1-.085,u1+.12,rear,.14,z0,z1+.10,"shop_jamb","trim")
         self.prism(u0,u1,-.25,.15,z1-.20,z1+.055,"shop_head","trim")
         self.prism(u0,u1,-.25,.12,z0-.10,z0+.19,"shop_plinth","stone")
         # Seat the glazing and wooden jambs into the stone surround rather
@@ -911,7 +915,36 @@ def test_window_stone_head_seam():
     print("Window stone head regression: non-overlapping jambs, unchanged outer coverage and seating passed")
 
 
+def test_shop_jamb_rear_seating():
+    # The wall's inward plane is -THICKNESS. Keep the jamb embedded in
+    # the wall without an exposed coincident rear face or an aperture gap.
+    for direction in ((1.,0.),(.6,.8)):
+        facade=GeoFacade(np.array([ORIGIN[:2],ORIGIN[:2]+16*np.array(direction)]))
+        for op in aperture_schedule():
+            if op["kind"]!="shop":
+                continue
+            maker=MeshMaker(facade,None)
+            maker.create_shop(op)
+            vertices=np.array(maker.groups[("shop_jamb","trim")]["vertices"])
+            assert vertices.shape==(72,3)
+            for box,expected_u in zip(vertices.reshape(2,36,3),
+                                      ((op["u0"]-.12,op["u0"]+.085),
+                                       (op["u1"]-.085,op["u1"]+.12))):
+                u=box[:,:2]@facade.axes[0]
+                depth=box[:,:2]@facade.outward[0]
+                np.testing.assert_allclose([u.min(),u.max()],expected_u,atol=1e-8)
+                np.testing.assert_allclose([depth.min(),depth.max()],
+                                           [-THICKNESS+.005,.14],atol=1e-8)
+                np.testing.assert_allclose([box[:,2].min(),box[:,2].max()],
+                                           [op["z0"],op["z1"]+.10],atol=1e-8)
+                assert depth.min()>-THICKNESS+.0049 and depth.min()<-.25
+                assert depth.max()>.035  # unchanged wood frame seating
+            assert maker.collision==[]
+    print("Shop jamb regression: non-coincident rear plane, street projection and wood seating passed")
+
+
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
+    test_shop_jamb_rear_seating()
     test_window_stone_head_seam()
     test_window_sash_rail_depth()
     test_window_transom_profile()
