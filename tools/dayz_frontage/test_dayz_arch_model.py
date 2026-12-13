@@ -1066,6 +1066,37 @@ class Actual3DModelTests(unittest.TestCase):
                 counts[kind]+=len(surface["faces"])
         self.assertEqual(counts,expected)
 
+    def test_shop_sign_band_and_arcade_frieze_have_no_coplanar_overlap(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+
+        def triangles(kind):
+            surfaces=[s for s in self.source["visualSurfaces"] if s["kind"]==kind]
+            self.assertTrue(surfaces)
+            return np.concatenate([np.asarray(s["vertices"])[np.asarray(s["faces"])]
+                                   for s in surfaces])
+
+        sign=triangles("shop_sign_band")
+        frieze=triangles("arcade_frieze")
+        self.assertEqual(len(sign),56)
+        self.assertEqual(len(frieze),72)
+        total=0.
+        for a in sign:
+            n=np.cross(a[1]-a[0],a[2]-a[0])
+            n/=np.linalg.norm(n)
+            axis=int(np.argmax(np.abs(n)))
+            pa=Polygon(np.delete(a,axis,axis=1))
+            for b in frieze:
+                if np.max(np.abs((b-a[0])@n))>1e-6:
+                    continue
+                m=np.cross(b[1]-b[0],b[2]-b[0])
+                m/=np.linalg.norm(m)
+                if float(n@m)<.99999:
+                    continue
+                total+=pa.intersection(Polygon(np.delete(b,axis,axis=1))).area/abs(n[axis])
+        # The previous artifact had 0.2886 m² of equal-facing overlap.
+        self.assertLess(total,1e-7)
+
     def test_exported_portal_trim_is_joined_without_modifying_collision_panel(self):
         # The lintel and threshold each cross one surveyed vertex.
         # The fixed upper panel is collision-bearing and remains segmented.

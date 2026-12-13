@@ -579,7 +579,10 @@ class MeshMaker:
             self.prism(a,b,-.2,.035,z0+.18,z1-.18,"shopframe","wood")
         self.prism(u0+.11,u1-.11,-.2,.045,z1-.65,z1-.59,"shop_transom","wood")
         self.prism(center-.045,center+.045,-.20,.04,z0+.18,z1-.64,"shop_mullion","wood")
-        self.prism(u0+.07,u1-.07,-.04,.26,z1+.13,z1+.20,"shop_sign_band","trim")
+        # The arcade frieze starts at depth -.04 as well. Embed the rear
+        # sign-band face 5 mm deeper to avoid coincident inward faces while
+        # preserving its visible projection and overlap with the frieze.
+        self.prism(u0+.07,u1-.07,-.045,.26,z1+.13,z1+.20,"shop_sign_band","trim")
         self.proofs["shopfront_bays"]+=1
 
     def create_door(self,op):
