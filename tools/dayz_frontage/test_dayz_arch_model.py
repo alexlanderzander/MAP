@@ -418,7 +418,8 @@ class CorniceMeshTests(unittest.TestCase):
                                             origin+[6.,bend]]))
             for kind,mat in (("shop_plinth","stone"),("shop_transom","wood"),
                              ("shop_mullion","wood"),("sill","stone"),
-                             ("window_casing","trim"),("pediment_base","stone")):
+                             ("window_casing","trim"),("pediment_base","stone"),
+                             ("portal_head","trim"),("threshold","stone")):
                 with self.subTest(bend=bend,kind=kind):
                     maker=arch.MeshMaker(facade,None)
                     maker.prism(2.4,3.6,-.2,.12,1.,1.3,kind,mat)
@@ -1014,6 +1015,17 @@ class Actual3DModelTests(unittest.TestCase):
         # sections and one pediment base. Each joined span removes four
         # internal cap triangles without dropping the outside shell.
         expected={"sill":240,"window_casing":456,"pediment_base":80}
+        counts={kind:0 for kind in expected}
+        for surface in self.source["visualSurfaces"]:
+            kind=surface["kind"]
+            if kind in counts:
+                counts[kind]+=len(surface["faces"])
+        self.assertEqual(counts,expected)
+
+    def test_exported_portal_trim_is_joined_without_modifying_collision_panel(self):
+        # The lintel and threshold each cross one surveyed vertex.
+        # The fixed upper panel is collision-bearing and remains segmented.
+        expected={"portal_head":20,"threshold":20,"portal_upper_panel":24}
         counts={kind:0 for kind in expected}
         for surface in self.source["visualSurfaces"]:
             kind=surface["kind"]
