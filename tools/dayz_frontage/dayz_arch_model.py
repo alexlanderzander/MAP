@@ -463,6 +463,14 @@ class MeshMaker:
         self.proofs["actual_cut_openings"] = len(openings)
         self.proofs["collision_solids_front"] = sum(c["kind"]=="masonry" for c in self.collision)
 
+    def window_sill(self,u0,u1,z0):
+        """Inferred sloping stone sill; preserve seating and visual face budget."""
+        # 20 mm fall across 305 mm depth, with the original 185 mm projection.
+        # At the outer sash face (d=.065), top is still >5 mm above its
+        # lower rail at z0+.025. No collision or opening geometry changes.
+        self.profile(u0-.14,u1+.14,[(-.12,z0-.12),(.185,z0-.12),
+                     (.185,z0+.023),(-.12,z0+.043)],"sill","stone")
+
     def create_window(self,op):
         u0,u1,z0,z1=op["u0"],op["u1"],op["z0"],op["z1"]
         w=u1-u0;h=z1-z0;center=(u0+u1)/2
@@ -470,7 +478,7 @@ class MeshMaker:
         self.prism(u0,u0+.085,-.25,.075,z0-.04,z1+.075,"window_jamb","stone")
         self.prism(u1-.085,u1,-.25,.075,z0-.04,z1+.075,"window_jamb","stone")
         self.prism(u0,u1,-.25,.075,z1-.07,z1+.095,"window_lintel","stone")
-        self.prism(u0-.14,u1+.14,-.12,.185,z0-.12,z0+.033,"sill","stone")
+        self.window_sill(u0,u1,z0)
         # Seat sash sides into the stone jambs by 5 mm and the bottom
         # rail into the sill by 8 mm. Avoid visible gaps around the frame.
         self.prism(u0+.08,u0+.16,-.18,.065,z0+.08,z1-.09,"window_sash","wood")
@@ -756,8 +764,38 @@ def test_pilaster_boss_profile():
     print("Pilaster stone bands: beveled closed profiles, clipped ends and survey mitres passed")
 
 
+def test_sloping_window_sill():
+    origin=ORIGIN[:2]
+    z0=4.66
+    for points in ([origin,origin+[5.,0.]],
+                   [origin,origin+[2.,0.],origin+[5.,.3]]):
+        f=GeoFacade(np.array(points))
+        maker=MeshMaker(f,None)
+        maker.window_sill(1.4,2.57,z0)
+        raw=maker.groups[("sill","stone")]
+        mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+        assert mesh.is_volume and not maker.collision
+        expected_spans=len(list(f.spans(1.26,2.71)))
+        assert len(mesh.faces)==8*expected_spans+4
+        np.testing.assert_allclose(mesh.bounds[:,2],[z0-.12,z0+.043],atol=1e-8)
+        # Inspect the actual exposed top at the straight left end, not just
+        # the nominal profile. Slope must lead away from the window.
+        start=f.point(1.26,0.,0.,0)
+        local=np.column_stack(((mesh.vertices[:,:2]-start[:2])@f.axes[0],
+                               (mesh.vertices[:,:2]-start[:2])@f.outward[0],
+                               mesh.vertices[:,2]))
+        end=local[np.abs(local[:,0])<1e-7]
+        rear=end[np.abs(end[:,1]+.12)<1e-7,2].max()
+        nose=end[np.abs(end[:,1]-.185)<1e-7,2].max()
+        np.testing.assert_allclose(rear-nose,.020,atol=1e-8)
+        sash_top=rear+(nose-rear)*(.065+.12)/.305
+        assert sash_top-(z0+.025)>.005
+    print("Window sills: outward fall, sash seating, closed mitres and unchanged face budget passed")
+
+
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
     test_pilaster_boss_profile()
+    test_sloping_window_sill()
     out.mkdir(parents=True,exist_ok=True)
     report, ring, front, lengths, source=validate_input(assetdir)
     f=GeoFacade(front)
