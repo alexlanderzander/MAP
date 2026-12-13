@@ -419,7 +419,8 @@ class CorniceMeshTests(unittest.TestCase):
             for kind,mat in (("shop_plinth","stone"),("shop_transom","wood"),
                              ("shop_mullion","wood"),("sill","stone"),
                              ("window_casing","trim"),("pediment_base","stone"),
-                             ("portal_head","trim"),("threshold","stone")):
+                             ("portal_head","trim"),("threshold","stone"),
+                             ("shop_head","trim"),("shop_sign_band","trim")):
                 with self.subTest(bend=bend,kind=kind):
                     maker=arch.MeshMaker(facade,None)
                     maker.prism(2.4,3.6,-.2,.12,1.,1.3,kind,mat)
@@ -1015,6 +1016,17 @@ class Actual3DModelTests(unittest.TestCase):
         # sections and one pediment base. Each joined span removes four
         # internal cap triangles without dropping the outside shell.
         expected={"sill":240,"window_casing":456,"pediment_base":80}
+        counts={kind:0 for kind in expected}
+        for surface in self.source["visualSurfaces"]:
+            kind=surface["kind"]
+            if kind in counts:
+                counts[kind]+=len(surface["faces"])
+        self.assertEqual(counts,expected)
+
+    def test_exported_shop_head_and_sign_band_have_joined_survey_vertex(self):
+        # Four shop bays; one crosses a survey vertex. Both continuous
+        # trim sections lose four internal cap triangles (60 -> 56).
+        expected={"shop_head":56,"shop_sign_band":56}
         counts={kind:0 for kind in expected}
         for surface in self.source["visualSurfaces"]:
             kind=surface["kind"]

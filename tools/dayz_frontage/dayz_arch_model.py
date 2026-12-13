@@ -202,7 +202,7 @@ class MeshMaker:
         # only for visual geometry, never collision solids.
         if (kind in ("shop_plinth", "shop_transom", "shop_mullion",
                      "sill", "window_casing", "pediment_base",
-                     "portal_head", "threshold")
+                     "portal_head", "threshold", "shop_head", "shop_sign_band")
                 and not collision and face_sink is None and edge_sink is None
                 and len(list(self.facade.spans(u0,u1)))>1):
             self.profile(u0,u1,[(d0,z0),(d1,z0),(d1,z1),(d0,z1)],kind,mat)
