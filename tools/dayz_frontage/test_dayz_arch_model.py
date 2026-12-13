@@ -359,6 +359,25 @@ class DownpipeMeshTests(unittest.TestCase):
 
 
 class CorniceMeshTests(unittest.TestCase):
+    def test_second_storey_hood_is_molded_closed_and_visual_only(self):
+        origin=arch.ORIGIN[:2]
+        for points in ([origin,origin+[5.,0.]],
+                       [origin,origin+[2.,0.],origin+[5.,.3]]):
+            facade=arch.GeoFacade(np.array(points))
+            maker=arch.MeshMaker(facade,None)
+            op={"u0":1.4,"u1":2.57,"z0":8.03,"z1":10.36,"storey":2}
+            maker.create_window(op)
+            raw=maker.groups[("lintel_cap","stone")]
+            mesh=trimesh.Trimesh(vertices=raw["vertices"],faces=raw["faces"],process=True)
+            self.assertTrue(mesh.is_volume)
+            self.assertGreater(len(mesh.faces),12)
+            np.testing.assert_allclose(mesh.bounds[:,2],[10.46,10.57],atol=1e-8)
+            # Sample the middle of the first segment, away from the mitre.
+            self.assertTrue(any(abs(p[1]-.18)<1e-7 for p in mesh.vertices))
+            self.assertTrue(any(abs(p[1]-.045)<1e-7 for p in mesh.vertices))
+            self.assertFalse(maker.collision)
+
+
     def test_concave_cornices_have_exact_caps_and_outward_winding(self):
         import numpy as np
         from shapely.geometry import Polygon

@@ -499,7 +499,13 @@ class MeshMaker:
             self.prism(u0-.20,u1+.20,-.075,.18,z1+.07,z1+.17,"pediment_base","stone")
             self.prism(center-.23,center+.23,-.025,.075,z1+.21,z1+.29,"frieze","stone")
         elif op["storey"]==2:
-            self.prism(u0-.09,u1+.09,-.045,.14,z1+.10,z1+.21,"lintel_cap","stone")
+            # Inferred molded stone hood: a recessed lower shoulder and
+            # projecting drip lip instead of a featureless rectangular bar.
+            # Keep the original height and wall embedment; visual-only.
+            self.profile(u0-.09,u1+.09,[
+                (-.045,z1+.10),(.045,z1+.10),(.045,z1+.125),
+                (.14,z1+.15),(.18,z1+.15),(.18,z1+.185),
+                (.12,z1+.21),(-.045,z1+.21)],"lintel_cap","stone")
         else:
             self.prism(u0-.09,u1+.09,-.045,.09,z1+.05,z1+.13,"top_lintel","trim")
         self.proofs["real_3d_window_sets"]+=1
