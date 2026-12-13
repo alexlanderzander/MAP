@@ -420,7 +420,8 @@ class CorniceMeshTests(unittest.TestCase):
                              ("shop_mullion","wood"),("sill","stone"),
                              ("window_casing","trim"),("pediment_base","stone"),
                              ("portal_head","trim"),("threshold","stone"),
-                             ("shop_head","trim"),("shop_sign_band","trim")):
+                             ("shop_head","trim"),("shop_sign_band","trim"),
+                             ("shop_glazing","glass")):
                 with self.subTest(bend=bend,kind=kind):
                     maker=arch.MeshMaker(facade,None)
                     maker.prism(2.4,3.6,-.2,.12,1.,1.3,kind,mat)
@@ -1022,6 +1023,13 @@ class Actual3DModelTests(unittest.TestCase):
             if kind in counts:
                 counts[kind]+=len(surface["faces"])
         self.assertEqual(counts,expected)
+
+    def test_exported_shop_glazing_has_joined_survey_vertex(self):
+        # Four display panes, one crosses a survey vertex. Remove only
+        # the two hidden cap quads at the joint (60 -> 56 triangles).
+        surfaces=[s for s in self.source["visualSurfaces"] if s["kind"]=="shop_glazing"]
+        self.assertEqual(sum(len(s["faces"]) for s in surfaces),56)
+        self.assertTrue(all(s["materialName"]=="glass" for s in surfaces))
 
     def test_exported_shop_head_and_sign_band_have_joined_survey_vertex(self):
         # Four shop bays; one crosses a survey vertex. Both continuous
