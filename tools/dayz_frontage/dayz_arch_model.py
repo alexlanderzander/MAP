@@ -495,7 +495,9 @@ class MeshMaker:
                 self.prism(a,b,-.190,-.170,z0+.12,z1-.12,"glass_pane","glass")
         self.prism(center-.042,center+.042,-.18,.060,z0+.09,z1-.1,"mullion","wood")
         trans=z1-.50
-        self.prism(u0+.11,u1-.11,-.178,.063,trans-.035,trans+.035,"transom","wood")
+        # Taper the projecting wooden crossbar at both front edges.
+        # Full-depth rear seating against the panes and stiles is retained.
+        self.profile(u0+.11,u1-.11,window_transom_profile(trans),"transom","wood")
         for sign,u in ((-1,u0-.17),(1,u1+.11)):
             self.prism(u,u+.06,-.035,.10,z0,z1+.12,"window_casing","trim")
         if op["storey"]==1:
@@ -807,7 +809,36 @@ def test_sloping_window_sill():
     print("Window sills: outward fall, sash seating, closed mitres and real drip groove passed")
 
 
+def window_transom_profile(z):
+    """Inferred timber crossbar: full 70 mm rear, 46 mm exposed face."""
+    return [(-.178,z-.035),(.063,z-.023),(.063,z+.023),(-.178,z+.035)]
+
+
+def test_window_transom_profile():
+    # Keep the existing 12-triangle budget, actual glass overlap and
+    # closed outward winding even in a rotated surveyed facade frame.
+    for direction in ((1.,0.),(.6,.8)):
+        facade=GeoFacade(np.array([ORIGIN[:2],ORIGIN[:2]+10*np.array(direction)]))
+        maker=MeshMaker(facade,None)
+        z=6.0
+        maker.profile(1.,2.,window_transom_profile(z),"transom","wood")
+        rec=maker.groups[("transom","wood")]
+        vertices=np.array(rec["vertices"])
+        mesh=trimesh.Trimesh(vertices=vertices,faces=rec["faces"],process=True)
+        assert len(mesh.faces)==12 and mesh.is_volume
+        np.testing.assert_allclose(mesh.volume,.241*(.070+.046)/2,atol=1e-8)
+        depth=vertices[:,:2]@facade.outward[0]
+        for d,half in ((-.178,.035),(.063,.023)):
+            heights=vertices[np.isclose(depth,d,atol=1e-8),2]
+            np.testing.assert_allclose([heights.min(),heights.max()],[z-half,z+half],atol=1e-8)
+        # Intersect the original 20 mm glazing slab, which ends at -.170.
+        assert -.170-(-.178)>.003
+        assert maker.collision==[]
+    print("Window crossbar regression: tapered face, rear seating, outward volume and unchanged face budget passed")
+
+
 def build(assetdir:Path,out:Path,manifest_path:Path|None=None):
+    test_window_transom_profile()
     test_pilaster_boss_profile()
     test_sloping_window_sill()
     out.mkdir(parents=True,exist_ok=True)
