@@ -410,14 +410,15 @@ class CorniceMeshTests(unittest.TestCase):
                     self.assertAlmostEqual(np.dot(point[:2]-[3.,0.],n0),d,places=8)
                     self.assertAlmostEqual(np.dot(point[:2]-[3.,0.],n1),d,places=8)
 
-    def test_shop_sections_cross_survey_vertex_as_one_closed_volume(self):
+    def test_trim_sections_cross_survey_vertex_as_one_closed_volume(self):
         import numpy as np
         origin=arch.ORIGIN[:2]
         for bend in (0.,-.5,.5):
             facade=arch.GeoFacade(np.array([origin,origin+[3.,0.],
                                             origin+[6.,bend]]))
             for kind,mat in (("shop_plinth","stone"),("shop_transom","wood"),
-                             ("shop_mullion","wood")):
+                             ("shop_mullion","wood"),("sill","stone"),
+                             ("window_casing","trim"),("pediment_base","stone")):
                 with self.subTest(bend=bend,kind=kind):
                     maker=arch.MeshMaker(facade,None)
                     maker.prism(2.4,3.6,-.2,.12,1.,1.3,kind,mat)
@@ -1007,6 +1008,18 @@ class Actual3DModelTests(unittest.TestCase):
                 self.assertNotIn(key,seen)
                 seen.add(key)
         self.assertEqual(found,kinds)
+
+    def test_exported_window_trim_has_joined_survey_vertices(self):
+        # The surveyed facade crosses three sill sections, three casing
+        # sections and one pediment base. Each joined span removes four
+        # internal cap triangles without dropping the outside shell.
+        expected={"sill":240,"window_casing":456,"pediment_base":80}
+        counts={kind:0 for kind in expected}
+        for surface in self.source["visualSurfaces"]:
+            kind=surface["kind"]
+            if kind in counts:
+                counts[kind]+=len(surface["faces"])
+        self.assertEqual(counts,expected)
 
     def test_native_source_has_separate_collision_and_roof(self):
         b=self.source
