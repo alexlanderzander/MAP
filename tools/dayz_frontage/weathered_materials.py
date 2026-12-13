@@ -241,7 +241,7 @@ def roof_albedo(base, broad, medium, fine, joint, tile_tint, patch):
     """
     color=base+(broad*2+medium*4+fine*2+tile_tint)[...,None]
     color-=((1-joint)*23)[...,None]
-    return color*(1-patch[...,None]*.30)+np.array([122,129,103])*patch[...,None]*.30
+    return color*(1-patch[...,None]*.15)+np.array([122,129,103])*patch[...,None]*.15
 
 
 def test_roof_albedo_macro_contrast():
@@ -261,8 +261,33 @@ def test_roof_albedo_macro_contrast():
     tint=roof_albedo(base,zeros,zeros,zeros,ones,broad*12,zeros)
     np.testing.assert_allclose(tint[:,1]-tint[:,0],24.)
     patch=roof_albedo(base,zeros,zeros,zeros,ones,zeros,ones)
-    np.testing.assert_allclose(patch[0,0],.70*base+.30*np.array([122,129,103]))
+    np.testing.assert_allclose(patch[0,0],.85*base+.15*np.array([122,129,103]))
+    # The repeated lichen tint contributes only half the previous contrast.
+    np.testing.assert_allclose(patch[0,0]-base,.5*(.30*(np.array([122,129,103])-base)))
     print('Roof albedo: reduced macro contrast, preserved seams and individual tile tones passed')
+
+
+def roof_roughness(joint, patch, medium, fine):
+    """Rough recessed joints and local mineral texture, independent of color.
+
+    This is inferred slate-like game art, not measured roof reflectance.
+    """
+    return .78+.10*patch+.04*medium+.09*(1-joint)+.015*joint*fine
+
+
+def test_roof_roughness():
+    joint=np.array([0., .5, 1.])
+    np.testing.assert_allclose(roof_roughness(joint,0.,0.,0.),[.87,.825,.78])
+    np.testing.assert_allclose(roof_roughness(joint,0.,0.,1.)-roof_roughness(joint,0.,0.,-1.),.03*joint,atol=1e-12)
+    np.testing.assert_allclose(roof_roughness(joint,.4,0.,0.)-roof_roughness(joint,0.,0.,0.),.04)
+    u=np.linspace(.003,.997,97)[None,:]; v=np.linspace(.009,.991,93)[:,None]
+    sample=lambda x,y: roof_tile_finish(x,y,np.random.default_rng(42))[0]
+    medium=np.sin(2*np.pi*u); fine=np.cos(2*np.pi*v)
+    expected=roof_roughness(sample(u,v),.25,medium,fine)
+    for du,dv in ((1,0),(0,1),(-1,-1)):
+        np.testing.assert_allclose(roof_roughness(sample(u+du,v+dv),.25,medium,fine),expected,atol=1e-12,rtol=0)
+    assert expected.min() >= .725 and expected.max() <= .98
+    print("Roof roughness: recessed joints, fine detail and periodicity passed")
 
 
 def plaster_albedo(base, broad, medium, fine, runoff, damp, chips):
@@ -451,6 +476,7 @@ def generate(out, materials, size=512):
     test_brick_relief()
     test_roof_tile_finish()
     test_roof_albedo_macro_contrast()
+    test_roof_roughness()
     test_plaster_albedo_macro_contrast()
     test_brick_albedo_macro_contrast()
     test_stone_albedo_macro_contrast()
@@ -507,7 +533,7 @@ def generate(out, materials, size=512):
             joint,tile_tint,tile_relief=roof_tile_finish(u,v,rng)
             color=roof_albedo(base,broad,medium,fine,joint,tile_tint,patch)
             height=-.0028*(1-joint)+.00045*medium+tile_relief
-            rough=.78+.10*patch+.04*medium
+            rough=roof_roughness(joint,patch,medium,fine)
         elif key=="floor":
             # Inferred worn parquet: 500 x 125 mm boards in a 2 m repeat.
             # Periodic grain and staggered joints replace the generic flat finish.
