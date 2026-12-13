@@ -210,7 +210,7 @@ def roof_tile_finish(u, v, rng):
     rows, cols, seam = roof_tile_layout(u, v)
     joint = np.clip(seam/.006, 0, 1)
     joint = joint*joint*(3-2*joint)
-    tint = rng.uniform(-12, 12, (ROOF_COURSES, ROOF_COLUMNS))[rows, cols]
+    tint = rng.uniform(-8, 8, (ROOF_COURSES, ROOF_COLUMNS))[rows, cols]
     relief = rng.uniform(-.0006, .0006, (ROOF_COURSES, ROOF_COLUMNS))[rows, cols]
     return joint, joint*tint, joint*relief
 
@@ -225,12 +225,53 @@ def test_roof_tile_finish():
             np.testing.assert_allclose(actual,expected,atol=1e-12,rtol=0)
     # Tile centres have independent tones and thickness, and both fade at joints.
     _,tint,relief = sample(np.arange(10)/10+.05,.05)
-    assert np.ptp(tint)>10 and np.ptp(relief)>.0005
+    assert np.ptp(tint)>7 and np.ptp(relief)>.0005
+    assert np.max(np.abs(reference[1]))<=8.
     for a in sample(np.arange(10)/10,.05):
         np.testing.assert_allclose(a,0,atol=1e-12,rtol=0)
     assert np.max(np.abs(reference[2]))<=.0006
     print('Roof tile finish: periodic IDs, independent tones, joint blending passed')
 
+
+
+def roof_slate_grain(u, v, joint, rng):
+    """Independent, directional mineral grain per slate, smoothly faded at joints.
+
+    The 200 mm slate keeps its dimensions; the 2 m UV repeat is unchanged.
+    """
+    rows, cols, _ = roof_tile_layout(u, v)
+    x = u * ROOF_COLUMNS + (rows % 2) * .5
+    # More variation across the slate than along its slope.
+    lattice = rng.uniform(-1, 1, (ROOF_COURSES, ROOF_COLUMNS, 4, 9))
+    px = (x % 1) * 8
+    py = ((v * ROOF_COURSES) % 1) * 3
+    ix = np.minimum(np.floor(px).astype(int), 7)
+    iy = np.minimum(np.floor(py).astype(int), 2)
+    fx, fy = px-ix, py-iy
+    fx, fy = fx*fx*(3-2*fx), fy*fy*(3-2*fy)
+    a = lattice[rows,cols,iy,ix]
+    b = lattice[rows,cols,iy,ix+1]
+    d = lattice[rows,cols,iy+1,ix]
+    e = lattice[rows,cols,iy+1,ix+1]
+    return joint*((a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy)
+
+
+def test_roof_slate_grain():
+    def sample(u,v):
+        joint = roof_tile_finish(u,v,np.random.default_rng(42))[0]
+        return roof_slate_grain(u,v,joint,np.random.default_rng(19))
+    u=np.linspace(.003,.997,97)[None,:]; v=np.linspace(.009,.991,93)[:,None]
+    expected=sample(u,v)
+    for du,dv in ((1,0),(0,1),(-1,-1)):
+        np.testing.assert_allclose(sample(u+du,v+dv),expected,atol=1e-12,rtol=0)
+    x=np.linspace(.012,.088,19)[None,:]; y=np.linspace(.012,.088,17)[:,None]
+    assert np.mean(np.abs(sample(x,y)-sample(x+.1,y))) > .1
+    np.testing.assert_allclose(sample(np.arange(10)/10,.05),0,atol=1e-12)
+    np.testing.assert_allclose(sample(u,0.),0,atol=1e-12)
+    assert np.max(np.abs(expected))<=1
+    # Grain vanishes quadratically near the joint, avoiding a normal-map ridge.
+    assert abs(sample(.000001,.05)) < 1e-5
+    print('Roof slate grain: independent tiles, bounded relief, faded joints and periodicity passed')
 
 
 def roof_albedo(base, broad, medium, fine, joint, tile_tint, patch):
@@ -475,6 +516,7 @@ def generate(out, materials, size=512):
     test_brick_layout()
     test_brick_relief()
     test_roof_tile_finish()
+    test_roof_slate_grain()
     test_roof_albedo_macro_contrast()
     test_roof_roughness()
     test_plaster_albedo_macro_contrast()
@@ -531,8 +573,9 @@ def generate(out, materials, size=512):
             # Staggered slate-like roofing seams and lichen; no photographic sky.
             patch=np.clip(noise(rng,size,22,17)-.5,0,1)
             joint,tile_tint,tile_relief=roof_tile_finish(u,v,rng)
-            color=roof_albedo(base,broad,medium,fine,joint,tile_tint,patch)
-            height=-.0028*(1-joint)+.00045*medium+tile_relief
+            grain=roof_slate_grain(u,v,joint,rng)
+            color=roof_albedo(base,broad,medium,fine,joint,tile_tint,patch)+grain[...,None]*4
+            height=-.0028*(1-joint)+.00045*medium+tile_relief+.00022*grain
             rough=roof_roughness(joint,patch,medium,fine)
         elif key=="floor":
             # Inferred worn parquet: 500 x 125 mm boards in a 2 m repeat.
