@@ -767,6 +767,29 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertFalse(self.metrics["source_photo_used_as_texture"])
         self.assertFalse(self.metrics["native_game_runtime_validated"])
 
+    def test_exported_cornices_have_no_equal_facing_coplanar_overlap(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+        surfaces=[s for s in self.source["visualSurfaces"] if s["kind"]=="continuous_cornice"]
+        self.assertEqual(len(surfaces),2)
+        triangles=np.concatenate([np.asarray(s["vertices"])[np.asarray(s["faces"])]
+                                  for s in surfaces])
+        normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
+        lengths=np.linalg.norm(normals,axis=1)
+        self.assertTrue(np.all(lengths>1e-10))
+        normals/=lengths[:,None]
+        area=0.
+        for i,a in enumerate(triangles):
+            n=normals[i]
+            axis=int(np.argmax(np.abs(n)))
+            pa=Polygon(np.delete(a,axis,axis=1))
+            candidates=np.flatnonzero((normals[i+1:]@n>.99999)&
+                       (np.max(np.abs((triangles[i+1:]-a[0])@n),axis=1)<1e-6))+i+1
+            for j in candidates:
+                area+=pa.intersection(Polygon(np.delete(triangles[j],axis,axis=1))).area/abs(n[axis])
+        # CI 156: 1.216418935 m², including the two lower back/end caps.
+        self.assertLess(area,1e-7)
+
     def test_exported_rainwater_clamps_are_connected_to_survey_wall(self):
         import numpy as np
         _,_,front,_,_=arch.validate_input(PILOT)

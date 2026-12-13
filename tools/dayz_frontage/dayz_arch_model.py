@@ -646,9 +646,18 @@ class MeshMaker:
                 # Preserve the wall overlap and the old maximum projection.
                 self.pilaster_boss(u,z)
         # Floor divisions are genuinely projected coves, not painted lines.
-        for z,projection in ((3.91,.25),(4.18,.14),(7.63,.18),(10.93,.31),(14.36,.42)):
-            self.profile(0,L,[(-.07,z-.18),(.01,z-.18),(.01,z-.10),
-                              (projection,z-.05),(projection,z+.09),(.03,z+.17),(-.07,z+.17)],
+        def cornice_section(z,projection):
+            return [(-.07,z-.18),(.01,z-.18),(.01,z-.10),
+                    (projection,z-.05),(projection,z+.09),(.03,z+.17),(-.07,z+.17)]
+        # The two lower moldings intersect. Extrude their exact planar union
+        # rather than two overlapping closed solids (duplicate backs and caps).
+        lower=Polygon(cornice_section(3.91,.25)).union(Polygon(cornice_section(4.18,.14)))
+        lower=lower.simplify(1e-10,preserve_topology=True)
+        if lower.geom_type!="Polygon" or lower.interiors:
+            raise ValueError("Unexpected lower cornice union")
+        self.profile(0,L,list(lower.exterior.coords)[:-1],"continuous_cornice","stone")
+        for z,projection in ((7.63,.18),(10.93,.31),(14.36,.42)):
+            self.profile(0,L,cornice_section(z,projection),
                          "continuous_cornice","stone" if z<11 else "trim")
         # Recessed rectangular frieze and stone panels between mid-storey windows.
         for u in BAYS:
