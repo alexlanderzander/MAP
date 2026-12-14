@@ -842,17 +842,21 @@ class Actual3DModelTests(unittest.TestCase):
             j=facade.segment(u)
             origin=facade.point(u,0,0,j)[:2]
             for z in (1.4,4.35,7.3,10.25,13.2):
-                for kind,expected in (("rainwater_bracket",(.138,.285)),
-                                      ("rainwater_wall_anchor",(-.020,.150))):
+                for kind,expected,vertical in (("rainwater_bracket",(.138,.285),(0,.053)),
+                                      ("rainwater_wall_anchor",(-.020,.150),(.002,.051))):
                     matched=[]
                     for part in parts[kind]:
                         xy=part.vertices[:,:2]-origin
                         lateral=xy@facade.axes[j]
-                        if np.max(np.abs(lateral))<.08 and abs(part.bounds[0,2]-z)<1e-6:
+                        if np.max(np.abs(lateral))<.08 and abs(part.bounds[0,2]-(z+vertical[0]))<1e-6:
                             depths=xy@facade.outward[j]
                             # Reject the other pipe even on a nearly straight facade.
                             if abs(depths.mean())<.4:
                                 matched.append((depths.min(),depths.max()))
+                                # CI 158: 0.0096 m² coplanar top/bottom overlap.
+                                # Both caps must remain strictly inset for the anchor.
+                                np.testing.assert_allclose(part.bounds[:,2],
+                                    (z+vertical[0],z+vertical[1]),atol=1e-7,rtol=0)
                     self.assertEqual(len(matched),1,(kind,u,z))
                     np.testing.assert_allclose(matched[0],expected,atol=1e-7,rtol=0)
 

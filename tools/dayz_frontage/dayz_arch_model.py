@@ -678,7 +678,9 @@ class MeshMaker:
                 # stand-off as well; otherwise it floats 138 mm from masonry.
                 self.prism(u-.072,u+.072,.138,.285,z,z+.053,
                            "rainwater_bracket","metal")
-                self.prism(u-.020,u+.020,-.020,.150,z,z+.053,
+                # Keep the 12 mm depth overlap for a connected clamp, but
+                # inset both anchor caps to avoid coplanar metal faces.
+                self.prism(u-.020,u+.020,-.020,.150,z+.002,z+.051,
                            "rainwater_wall_anchor","metal")
         self.proofs["inferred_metal_downpipes"]=2
         self.proofs["modeled_relief_bands"]+=5
