@@ -46,6 +46,46 @@ def test_ground_slab_side_winding():
     print("Ground slab side winding regression: 32 outward-facing quads passed")
 
 
+
+def lintel_depth_caps_covered(collision, pts, lo, hi):
+    """Both depth end faces must be fully covered by existing partitions."""
+    walls=union_all([Polygon(c["plan"]) for c in collision
+                     if c["kind"]=="interior_partition"
+                     and c["limits"][0]<=lo and c["limits"][1]>=hi])
+    # Require coverage on the far side of each end, not just a wall
+    # touching the same plane from inside the lintel.
+    depth=np.asarray(pts[3][:2])-np.asarray(pts[0][:2])
+    depth/=np.linalg.norm(depth)
+    for a,b,sign in ((0,1,-1),(3,2,1)):
+        edge=LineString([pts[a][:2],pts[b][:2]])
+        sample=LineString([np.asarray(p)+sign*.001*depth for p in edge.coords])
+        if not walls.buffer(1e-8).covers(edge) or not walls.buffer(1e-8).covers(sample):
+            return False
+    return True
+
+
+def part_face_indices(omit_depth_caps=False):
+    faces=((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))
+    return tuple(f for i,f in enumerate(faces) if not omit_depth_caps or i not in (2,4))
+
+
+def test_covered_lintel_caps():
+    pts=[np.array(p,dtype=float) for p in ((0,1,2.3),(.15,1,2.3),(.15,2,2.3),(0,2,2.3))]
+    walls=[{"kind":"interior_partition","plan":list(box(0,a,.15,b).exterior.coords)[:-1],
+            "limits":[FLOOR,CEILING]} for a,b in ((0,1),(2,3))]
+    if not lintel_depth_caps_covered(walls,pts,2.3,CEILING):
+        raise AssertionError("Covered lintel ends not detected")
+    for candidate in (walls[:1], [{**walls[0],"limits":[FLOOR,3.]},walls[1]],
+                      [{**walls[0],"plan":list(box(0,0,.07,1).exterior.coords)[:-1]},walls[1]],
+                      [{**walls[0],"plan":list(box(0,1,.15,1.5).exterior.coords)[:-1]},walls[1]]):
+        if lintel_depth_caps_covered(candidate,pts,2.3,CEILING):
+            raise AssertionError("Uncovered lintel end incorrectly removed")
+    faces=part_face_indices()
+    if part_face_indices(True)!=(faces[0],faces[1],faces[3],faces[5]):
+        raise AssertionError("Removal changed an exposed lintel face")
+    print("Covered lintel end cap regression: four rejection cases and exposed faces preserved")
+
+
 def build(maker, source, report, origin, entry_xyz, inward):
     if "neighbor_ground_context" not in report:
         raise ValueError("A complete multi-part LoD2 ground context is needed for interior fitting")
@@ -78,6 +118,7 @@ def build(maker, source, report, origin, entry_xyz, inward):
                 start=len(vertices);vertices.extend(upper)
                 faces.append([start,start+1,start+2])
     test_ground_slab_side_winding()
+    test_covered_lintel_caps()
     for quad,kind,mat in ground_slab_sides(footprint):
         maker.quad(quad,kind,mat)
     roadway={"surface":r"dz\surfaces\data\roadway\concrete_ext.paa",
@@ -106,8 +147,11 @@ def build(maker, source, report, origin, entry_xyz, inward):
             raise ValueError(f"{kind} intersects the original boundary collision")
         pts=[P(u,d,lo),P(v,d,lo),P(v,e,lo),P(u,e,lo),
              P(u,d,hi),P(v,d,hi),P(v,e,hi),P(u,e,hi)]
-        for indices in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+        omit_depth_caps=kind=="interior_door_lintel" and lintel_depth_caps_covered(maker.collision,pts,lo,hi)
+        for indices in part_face_indices(omit_depth_caps):
             maker.quad([pts[i] for i in indices],kind,mat)
+        if omit_depth_caps:
+            maker.proofs["covered_lintel_end_triangles_removed"]+=4
         if collision:
             maker.collision.append({"plan":[list(map(float,p)) for p in list(outline.exterior.coords)[:-1]],
                                     "limits":[float(lo),float(hi)],"kind":kind})
