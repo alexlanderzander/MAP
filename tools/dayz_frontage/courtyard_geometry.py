@@ -80,6 +80,58 @@ def _polys(geometry):
     return list(geometry.geoms) if hasattr(geometry,"geoms") else [geometry]
 
 
+def _window_prisms(bounds):
+    """Keep the original inner joinery edges, with distinct cap planes."""
+    u,v,w,z=bounds
+    c=(u+w)*.5
+    for l,r in ((u,u+.075),(w-.075,w)):
+        yield l,r,-.25,.04,v,z,"courtyard_jamb","stone"
+    # Move the outer rail caps and lateral ends by 3 mm to separate
+    # their planes from the jambs and stiles. Keep the inner rail edges
+    # and projection unchanged; retain positive seating.
+    for lo,hi in ((v-.003,v+.075),(z-.075,z+.003)):
+        yield u+.067,w-.067,-.24,.035,lo,hi,"courtyard_sash_rail","wood"
+    for l,r in ((u+.070,u+.13),(c-.035,c+.035),(w-.13,w-.070)):
+        yield l,r,-.22,.025,v+.070,z-.070,"courtyard_sash","wood"
+    # Extend the pane caps into the timber rails, rather than sharing
+    # horizontal cap planes with the stiles.
+    for l,r in ((u+.125,c-.030),(c+.030,w-.125)):
+        yield l,r,-.218,-.207,v+.067,z-.067,"courtyard_glass","glass"
+    yield u-.09,w+.09,-.09,.135,v-.12,v+.012,"courtyard_sill","stone"
+    yield u-.06,w+.06,-.035,.065,z+.015,z+.09,"courtyard_lintel","trim"
+
+
+def validate_courtyard_joinery(bounds, parts):
+    # CI 159: 0.132 m² jamb/rail horizontal, 0.1176 m²
+    # rail/stile lateral and 0.01056 m² pane/stile horizontal overlaps.
+    # Validate every surveyed opening before emitting any window prisms.
+    u,v,w,z=bounds
+    boxes=[(np.array(p[:6:2]),np.array(p[1:6:2])) for p in parts]
+    jambs=boxes[:2]
+    rails=boxes[2:4]
+    stiles=boxes[4:7]
+    panes=boxes[7:9]
+    pairs=[(j,r) for j in jambs for r in rails]
+    pairs += [(r,s) for r in rails for s in stiles]
+    pairs += [(panes[0],stiles[0]),(panes[0],stiles[1]),
+              (panes[1],stiles[1]),(panes[1],stiles[2])]
+    for a,b in pairs:
+        overlap=np.minimum(a[1],b[1])-np.maximum(a[0],b[0])
+        if not np.all(overlap>.003):
+            raise ValueError(f"Courtyard joint lost positive seating: {overlap}")
+        for axis in range(3):
+            if abs(a[0][axis]-b[0][axis])<=1e-6 or abs(a[1][axis]-b[1][axis])<=1e-6:
+                raise ValueError("Courtyard joint has coincident same-facing caps")
+    for p in panes:
+        for r in rails:
+            if not np.all(np.minimum(p[1],r[1])-np.maximum(p[0],r[0])>.003):
+                raise ValueError("Courtyard pane lost rail seating")
+    np.testing.assert_allclose([rails[0][1][2],rails[1][0][2]],
+                               [v+.075,z-.075],atol=1e-8,rtol=0)
+    np.testing.assert_allclose([p[1][1]-p[0][1] for p in panes],
+                               [.011,.011],atol=1e-8,rtol=0)
+
+
 def build(maker, plans, origin):
     receipts=[]
     wall_slabs=[]
@@ -144,20 +196,10 @@ def build(maker, plans, origin):
         maker.facade=type(original)(np.stack([plan["a"],plan["b"]])+origin[:2])
         try:
             for h in holes:
-                u,v,w,z=h.bounds;c=(u+w)*.5
-                for l,r in ((u,u+.075),(w-.075,w)):
-                    maker.prism(l,r,-.25,.04,v,z,"courtyard_jamb","stone")
-                for lo,hi in ((v,v+.075),(z-.075,z)):
-                    maker.prism(u+.07,w-.07,-.24,.035,lo,hi,"courtyard_sash_rail","wood")
-                # Seat every stile into its adjacent jamb/rails and every
-                # pane into the surrounding wood by 5 mm. Exact edge contact
-                # is not robust to native coordinate quantization.
-                for l,r in ((u+.070,u+.13),(c-.035,c+.035),(w-.13,w-.070)):
-                    maker.prism(l,r,-.22,.025,v+.070,z-.070,"courtyard_sash","wood")
-                for l,r in ((u+.125,c-.030),(c+.030,w-.125)):
-                    maker.prism(l,r,-.218,-.207,v+.070,z-.070,"courtyard_glass","glass")
-                maker.prism(u-.09,w+.09,-.09,.135,v-.12,v+.012,"courtyard_sill","stone")
-                maker.prism(u-.06,w+.06,-.035,.065,z+.015,z+.09,"courtyard_lintel","trim")
+                prisms=list(_window_prisms(h.bounds))
+                validate_courtyard_joinery(h.bounds,prisms)
+                for prism in prisms:
+                    maker.prism(*prism)
             maker.prism(.20,L-.20,-.018,.06,.12,.46,"courtyard_base","stone")
         finally:
             maker.facade=original
