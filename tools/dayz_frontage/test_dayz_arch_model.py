@@ -767,6 +767,40 @@ class Actual3DModelTests(unittest.TestCase):
         self.assertFalse(self.metrics["source_photo_used_as_texture"])
         self.assertFalse(self.metrics["native_game_runtime_validated"])
 
+    def test_exported_pilaster_end_caps_do_not_overlap_masonry_or_bands(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+
+        def triangles(kind):
+            surfaces=[s for s in self.source["visualSurfaces"] if s["kind"]==kind]
+            self.assertTrue(surfaces, kind)
+            return np.concatenate([np.asarray(s["vertices"])[np.asarray(s["faces"])]
+                                   for s in surfaces])
+
+        def normals(t):
+            n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])
+            lengths=np.linalg.norm(n,axis=1)
+            self.assertTrue(np.all(lengths>1e-10))
+            return n/lengths[:,None]
+
+        # CI 157: 0.4656 m² shaft/wall, 0.04 m² bands/wall,
+        # and 0.134 m² shaft/bands at the clipped street end.
+        for ka,kb in (("ground_pilaster","masonry"),
+                      ("pilaster_boss","masonry"),
+                      ("ground_pilaster","pilaster_boss")):
+            with self.subTest(a=ka,b=kb):
+                a,b=triangles(ka),triangles(kb)
+                na,nb=normals(a),normals(b)
+                area=0.
+                for t,n in zip(a,na):
+                    axis=int(np.argmax(np.abs(n)))
+                    pa=Polygon(np.delete(t,axis,axis=1))
+                    candidates=np.flatnonzero((nb@n>.99999)&
+                       (np.max(np.abs((b-t[0])@n),axis=1)<1e-6))
+                    for j in candidates:
+                        area+=pa.intersection(Polygon(np.delete(b[j],axis,axis=1))).area/abs(n[axis])
+                self.assertLess(area,1e-7)
+
     def test_exported_cornices_have_no_equal_facing_coplanar_overlap(self):
         import numpy as np
         from shapely.geometry import Polygon

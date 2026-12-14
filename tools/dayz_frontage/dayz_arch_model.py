@@ -632,7 +632,9 @@ class MeshMaker:
 
     def pilaster_boss(self,u,z):
         """Inferred beveled stone band; the wall and collision are untouched."""
-        self.profile(u-.25,u+.25,[(-.10,z),(.235,z),
+        # Inset the clipped street-end cap relative to masonry (u=0)
+        # and the pilaster shaft (u=.005), preserving its projection.
+        self.profile(max(.010,u-.25),u+.25,[(-.10,z),(.235,z),
                      (.28,z+.02),(.28,z+.06),(.235,z+.08),
                      (-.10,z+.08)],"pilaster_boss","stone")
 
@@ -640,7 +642,7 @@ class MeshMaker:
         f=self.facade; L=f.length
         # Ground arcade: pilasters and rusticated horizontal bands.
         for u in (0.16,3.93,6.62,8.70,11.14,14.71):
-            self.prism(u-.20,u+.20,-.12,.235,0.12,4.0,"ground_pilaster","trim")
+            self.prism(max(.005,u-.20),u+.20,-.12,.235,0.12,4.0,"ground_pilaster","trim")
             for z in (.18,.82,1.56,2.33,3.25):
                 # Chamfer the exposed upper/lower edges of the rustication.
                 # Preserve the wall overlap and the old maximum projection.
